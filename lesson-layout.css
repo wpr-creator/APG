@@ -58,3 +58,20 @@ body[data-lesson] a[aria-disabled="true"] {opacity:.65;cursor:default}
   body[data-lesson] .opening h1 {font-size:clamp(39px,9vw,60px)}
   .lesson-resource-section {gap:12px;padding:22px 0}
 }
+
+.lesson-material-list h2 {
+  font-size:clamp(23px,2.5vw,32px);
+  line-height:1.15;
+  margin:0;
+  padding:14px 4px 4px;
+}
+.lesson-material-list a:has(h3) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:3px 12px;
+}
+.lesson-material-list a:has(h3) :is(h3,p) {margin:0;grid-column:1}
+.lesson-material-list a>span:not([aria-hidden]),.lesson-material-list a>p {color:var(--muted);font-size:12px}
+.lesson-material-list a>span[aria-hidden] {grid-column:2;grid-row:1/-1}
+.lesson-material-list a:not(:has(h3))>span:first-child {color:var(--ink);font-size:inherit}
+.lesson-resource-list .material-action[aria-hidden] {font-family:'IBM Plex Mono',monospace}
