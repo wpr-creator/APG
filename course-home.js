@@ -38,7 +38,7 @@
       document.getElementById('current-label').textContent = lessonUrl ? 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
       document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
       card.href = lessonUrl || unitUrl;
-      card.querySelector('.current-action').textContent = lessonUrl ? 'Open lesson' : 'Open unit';
+      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
     }
