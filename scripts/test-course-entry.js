@@ -94,9 +94,9 @@ for(const [number,source] of Object.entries(essentialQuestions)){
  const html=fs.readFileSync(path.join(root,'lesson-'+number.replace('.','-')+'.html'),'utf8');
  assert(html.includes('<p class="eq">'+source.question+'</p>'),number+' must show its exact guided-notes EQ.');
  assert(html.indexOf('<p class="eq">')>html.indexOf('<h1'),number+' EQ must follow the lesson title.');
- assert(html.indexOf('<p class="eq">')<html.indexOf('<nav class="primary-materials"'),number+' EQ must be in the opening.');
+ assert(html.indexOf('<p class="eq">')<html.search(/<nav class="primary-materials(?:\s|")/),number+' EQ must be in the opening.');
  assert(html.includes(source.source),number+' must retain its source notes link.');
 }
-console.log('All seven lesson pages show source-verified essential questions beneath their titles.');
+console.log('All lesson pages show source-verified essential questions beneath their titles.');
 
 assert(!fs.readFileSync(path.join(root,'app.js'),'utf8').includes('guide-ballot-cta'),'Move the ballot rather than duplicating it in the guide.');
