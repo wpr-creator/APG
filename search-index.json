@@ -37,36 +37,6 @@
   },
   {
     "type": "Resource",
-    "title": "1.1 · DEMOCRATIC IDEALS REVIEW",
-    "url": "https://wpr-creator.github.io/GOV/founding-ideals-review.html",
-    "detail": "The founding promise · INTERACTIVE REVIEW",
-    "resourceId": "u1-101-democratic-ideals-review",
-    "unitId": "gov-1",
-    "lesson": "1.1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "1.1 · DECLARATION ANNOTATION",
-    "url": "https://docs.google.com/document/d/1mo5aAq_GjYzHbtitMIpRZPDsaUxx3Fvbg-jzP_i5JEU/edit?tab=t.0",
-    "detail": "The founding promise · ASSIGNMENT",
-    "resourceId": "u1-101-declaration-annotation",
-    "unitId": "gov-1",
-    "lesson": "1.1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "1.1 · GETTYSBURG REDUX",
-    "url": "https://docs.google.com/document/d/124osPO5NyPwIFD2SI5m4Lf9iAJffpMUndl-8gOKrUug/edit?tab=t.0",
-    "detail": "The founding promise · PROJECT",
-    "resourceId": "u1-101-gettysburg-redux",
-    "unitId": "gov-1",
-    "lesson": "1.1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
     "title": "1.1 · DECLARATION OF INDEPENDENCE",
     "url": "docs/declaration-of-independence.html",
     "detail": "The founding promise · READ THE TEXT",
@@ -91,6 +61,36 @@
     "url": "docs/gettysburg-address.html",
     "detail": "The founding promise · READ THE TEXT",
     "resourceId": "u1-101-gettysburg",
+    "unitId": "gov-1",
+    "lesson": "1.1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.1 · DEMOCRATIC IDEALS REVIEW",
+    "url": "https://wpr-creator.github.io/GOV/founding-ideals-review.html",
+    "detail": "The founding promise · INTERACTIVE REVIEW",
+    "resourceId": "u1-101-democratic-ideals-review",
+    "unitId": "gov-1",
+    "lesson": "1.1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.1 · DECLARATION ANNOTATION",
+    "url": "https://docs.google.com/document/d/1mo5aAq_GjYzHbtitMIpRZPDsaUxx3Fvbg-jzP_i5JEU/edit?tab=t.0",
+    "detail": "The founding promise · ASSIGNMENT",
+    "resourceId": "u1-101-declaration-annotation",
+    "unitId": "gov-1",
+    "lesson": "1.1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.1 · GETTYSBURG REDUX",
+    "url": "https://docs.google.com/document/d/124osPO5NyPwIFD2SI5m4Lf9iAJffpMUndl-8gOKrUug/edit?tab=t.0",
+    "detail": "The founding promise · PROJECT",
+    "resourceId": "u1-101-gettysburg-redux",
     "unitId": "gov-1",
     "lesson": "1.1",
     "releaseControlled": true
@@ -133,16 +133,6 @@
   },
   {
     "type": "Resource",
-    "title": "1.2 · DEMOCRACY, FILTERED",
-    "url": "democracy-filtered.html",
-    "detail": "Democracy, filtered · ASSIGNMENT · INTERACTIVE LESSON",
-    "resourceId": "u1-102-democracy-filtered",
-    "unitId": "gov-1",
-    "lesson": "1.2",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
     "title": "1.2 · FEDERALIST NO. 10",
     "url": "docs/federalist-10.html",
     "detail": "Democracy, filtered · READ THE TEXT",
@@ -157,6 +147,16 @@
     "url": "docs/brutus-1.html",
     "detail": "Democracy, filtered · READ THE TEXT",
     "resourceId": "u1-102-brutus-1",
+    "unitId": "gov-1",
+    "lesson": "1.2",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.2 · DEMOCRACY, FILTERED",
+    "url": "democracy-filtered.html",
+    "detail": "Democracy, filtered · ASSIGNMENT · INTERACTIVE LESSON",
+    "resourceId": "u1-102-democracy-filtered",
     "unitId": "gov-1",
     "lesson": "1.2",
     "releaseControlled": true
@@ -199,16 +199,6 @@
   },
   {
     "type": "Resource",
-    "title": "1.3 · THE HISTORY LESSON",
-    "url": "history-lesson.html",
-    "detail": "The history lesson · INTERACTIVE LESSON",
-    "resourceId": "u1-103-history-lesson",
-    "unitId": "gov-1",
-    "lesson": "1.3",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
     "title": "1.3 · ARTICLES OF CONFEDERATION",
     "url": "docs/articles-of-confederation.html",
     "detail": "The history lesson · READ THE TEXT",
@@ -223,6 +213,16 @@
     "url": "docs/constitution.html",
     "detail": "The history lesson · READ THE TEXT",
     "resourceId": "u1-103-constitution",
+    "unitId": "gov-1",
+    "lesson": "1.3",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.3 · THE HISTORY LESSON",
+    "url": "history-lesson.html",
+    "detail": "The history lesson · INTERACTIVE LESSON",
+    "resourceId": "u1-103-history-lesson",
     "unitId": "gov-1",
     "lesson": "1.3",
     "releaseControlled": true
@@ -265,6 +265,16 @@
   },
   {
     "type": "Resource",
+    "title": "1.4 · FEDERALIST NO. 51",
+    "url": "docs/federalist-51.html",
+    "detail": "Ambition checks ambition · READ THE TEXT",
+    "resourceId": "u1-104-federalist-51",
+    "unitId": "gov-1",
+    "lesson": "1.4",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
     "title": "1.4 · ARTICLE V EXPLAINED",
     "url": "changing-the-constitution.html",
     "detail": "Ambition checks ambition · INTERACTIVE ACTIVITY",
@@ -279,16 +289,6 @@
     "url": "unit1-practice-frqs.html",
     "detail": "Ambition checks ambition · CONCEPT APPLICATION · WRITE & SELF-SCORE",
     "resourceId": "u1-practice-frqs",
-    "unitId": "gov-1",
-    "lesson": "1.4",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "1.4 · FEDERALIST NO. 51",
-    "url": "docs/federalist-51.html",
-    "detail": "Ambition checks ambition · READ THE TEXT",
-    "resourceId": "u1-104-federalist-51",
     "unitId": "gov-1",
     "lesson": "1.4",
     "releaseControlled": true
@@ -325,26 +325,6 @@
     "url": "unit1-topic-17-19-concept-practice.html",
     "detail": "…but a composition of both. · PRACTICE · IMMEDIATE FEEDBACK",
     "resourceId": "u1-17-19-concept-practice",
-    "unitId": "gov-1",
-    "lesson": "1.5",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "1.5 · THE FEDERAL ROLE IN EDUCATION",
-    "url": "unit1-education-frq.html",
-    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-education-frq",
-    "unitId": "gov-1",
-    "lesson": "1.5",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "1.5 · FEDERALISM'S DESIGN",
-    "url": "unit1-federalism-frq.html",
-    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-federalism-frq",
     "unitId": "gov-1",
     "lesson": "1.5",
     "releaseControlled": true
@@ -395,6 +375,26 @@
     "url": "cases/us-v-lopez.html",
     "detail": "…but a composition of both. · REQUIRED CASE · LIMITS ON NATIONAL POWER",
     "resourceId": "u1-105-lopez",
+    "unitId": "gov-1",
+    "lesson": "1.5",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.5 · THE FEDERAL ROLE IN EDUCATION",
+    "url": "unit1-education-frq.html",
+    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-education-frq",
+    "unitId": "gov-1",
+    "lesson": "1.5",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.5 · FEDERALISM'S DESIGN",
+    "url": "unit1-federalism-frq.html",
+    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-federalism-frq",
     "unitId": "gov-1",
     "lesson": "1.5",
     "releaseControlled": true

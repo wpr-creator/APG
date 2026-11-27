@@ -28,7 +28,7 @@
       const scheduled = Date.parse(settings.assignmentUnlockAt?.[id] || '');
       const unlocked = unitId === 'gov-1' ? Boolean(settings.assignmentUnlocks?.[id] || (Number.isFinite(scheduled) && scheduled <= Date.now())) : !(resource?.category === 'concept-practice' || id === 'u2-21-22-concept-practice') || settings.assignmentUnlocks?.[id] || (Number.isFinite(scheduled) && scheduled <= Date.now());
       if (url && unlocked) link.href = url;
-      else { link.removeAttribute('href');link.setAttribute('aria-disabled','true');const note=link.querySelector('p');if(note)note.textContent='Not open yet';const action=link.querySelector('.material-action');if(action)action.textContent='NOT OPEN YET'; }
+      else { link.removeAttribute('href');link.setAttribute('aria-disabled','true');const note=link.querySelector('p');if(note)note.textContent='Not open yet';const action=link.querySelector('.material-action');if(action){action.textContent='Not open yet';action.removeAttribute('aria-hidden');} }
     });
   } catch (_) { /* Supplied lesson links remain accessible. */ }
 })();
