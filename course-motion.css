@@ -52,3 +52,28 @@
 @keyframes course-page-in {
   from {opacity:0;transform:translateY(9px)}
 }
+
+/* The scroll position controls the movement in both directions. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-live > *,
+    .student-desk .section-heading,
+    .student-desk .desk-links,
+    body[data-lesson] main > .supporting {
+      animation: course-scroll-arrival linear both;
+      animation-timeline: view();
+    }
+
+    .home-live > :focus-within,
+    .student-desk .desk-links:focus-within,
+    body[data-lesson] main > .supporting:is(:focus-within, :target) {
+      animation: none;
+    }
+
+    @keyframes course-scroll-arrival {
+      entry 0% {translate:0 30px;scale:.976;opacity:.72}
+      entry 75%, exit 12% {translate:0 0;scale:1;opacity:1}
+      exit 100% {translate:0 -15px;scale:.985;opacity:.78}
+    }
+  }
+}
