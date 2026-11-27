@@ -111,6 +111,7 @@
     timer = null;
     $('play').textContent = 'Play sequence';
   }
+  let stepMotion;
   function render() {
     const {title,steps,source} = scenarios[id];
     const [heading,description,action] = steps[position];
@@ -120,6 +121,13 @@
     $('step-number').textContent = 'Step '+(position+1)+' of '+steps.length;
     $('step-title').textContent = heading;
     $('step-text').textContent = description;
+    stepMotion?.cancel();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stepMotion = $('scenario-step').animate(
+        [{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:220,easing:'cubic-bezier(.2,.7,.25,1)'}
+      );
+    }
     $('source').href = source;
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length-1;

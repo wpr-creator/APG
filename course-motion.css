@@ -1,0 +1,54 @@
+/* Motion follows the course artwork and the student's navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  #current-title,
+  body[data-lesson] .opening h1 {
+    view-transition-name: course-lesson-title;
+  }
+
+  ::view-transition-old(root) {
+    animation: 120ms ease-in both course-page-out;
+  }
+  ::view-transition-new(root) {
+    animation: 240ms cubic-bezier(.2,.7,.25,1) both course-page-in;
+  }
+  ::view-transition-group(course-lesson-title) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(.2,.7,.25,1);
+  }
+
+  .current-unit-art,
+  .primary-materials .material-title,
+  .lesson-row.available h3 {
+    transition: translate 240ms cubic-bezier(.2,.7,.25,1), rotate 240ms cubic-bezier(.2,.7,.25,1);
+  }
+  .current-unit:focus-visible .current-unit-art {
+    translate: 0 -7px;
+    rotate: -3deg;
+  }
+  .current-unit:active .current-unit-art {
+    translate: 0 4px;
+  }
+  .primary-materials .material:focus-visible .material-title,
+  .lesson-row.available:focus-visible h3 {
+    translate: 5px 0;
+  }
+
+  @media (hover: hover) {
+    .current-unit:hover .current-unit-art {
+      translate: 0 -7px;
+      rotate: -3deg;
+    }
+    .current-unit:active .current-unit-art {translate: 0 4px}
+    .primary-materials .material:hover .material-title,
+    .lesson-row.available:hover h3 {translate: 5px 0}
+  }
+}
+
+@keyframes course-page-out {
+  to {opacity:0;transform:translateY(-4px)}
+}
+@keyframes course-page-in {
+  from {opacity:0;transform:translateY(9px)}
+}
