@@ -30,3 +30,26 @@
 .powers button:disabled {opacity:.5;cursor:default}
 #next {background:var(--ink);color:var(--paper)}
 @media(max-width:760px){.powers-workspace{grid-template-columns:1fr}}
+
+#branch-map {
+  background:radial-gradient(ellipse at 50% 45%, #f3f0e8, #e3e8db);
+}
+.building-art {
+  fill:none;
+  stroke:#226d61;
+  stroke-width:1.8;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.map-node.is-target .building-art {stroke:#91412f}
+.edge-caption {
+  fill:#183630;
+  stroke:#f3f0e8;
+  stroke-width:7px;
+  stroke-linejoin:round;
+  paint-order:stroke fill;
+  font:600 16px 'Public Sans',sans-serif;
+  pointer-events:all;
+}
+.map-edge:is(.is-active,:hover,:focus-visible) .edge-caption {fill:#91412f}
+@media(max-width:950px){.powers-workspace{grid-template-columns:1fr}}

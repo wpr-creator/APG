@@ -1,39 +1,39 @@
 (() => {
   const $ = id => document.getElementById(id);
   const branches = {
-    congress:{name:'Congress',x:132,y:343,default:'override'},
-    president:{name:'President',x:320,y:87,default:'veto'},
-    courts:{name:'Federal courts',x:508,y:343,default:'review-law'}
+    congress:{name:'Congress',x:110,y:410,default:'override'},
+    president:{name:'President',x:320,y:86,default:'veto'},
+    courts:{name:'Federal courts',x:530,y:410,default:'review-law'}
   };
   const constitution = 'https://constitution.congress.gov/constitution/';
   // Each path points from the institution acting to the one receiving the action.
   const scenarios = {
-    veto:{from:'president',to:'congress',path:'M281 124 Q163 176 127 299',title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
+    veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:['Veto',123,198],title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
       ['Congress passes the bill','The House and Senate pass the same text and send it to the president.','override'],
       ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
       ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
     ]},
-    override:{from:'congress',to:'president',path:'M154 299 Q196 195 304 124',title:'Congress attempts an override',source:constitution+'article-1/',steps:[
+    override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:['Override veto',220,259],title:'Congress attempts an override',source:constitution+'article-1/',steps:[
       ['The veto comes back','The president returns the bill with objections. Neither chamber is required to vote again.','veto'],
       ['Both chambers must agree','The chamber where the bill began votes first. If it reaches two-thirds, the other chamber then votes.','override'],
       ['The threshold decides','If both chambers reach two-thirds of those voting, with a quorum present, the bill becomes law despite the veto. Otherwise, the override fails.','override']
     ]},
-    nomination:{from:'president',to:'courts',path:'M359 124 Q477 176 513 299',title:'A president nominates a judge',source:constitution+'article-2/',steps:[
+    nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:['Nominate judges',523,198],title:'A president nominates a judge',source:constitution+'article-2/',steps:[
       ['A federal judgeship opens','The president selects a nominee for an Article III court.','nomination'],
       ['The Senate considers the nomination','The Senate can give or withhold its consent. The House does not vote on judicial confirmation.','confirmation'],
       ['The president can appoint','If the Senate consents, the president can appoint the judge. The judge may then decide cases independently.','nomination']
     ]},
-    confirmation:{from:'congress',to:'courts',path:'M228 325 Q320 277 413 325',title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
+    confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:['Confirm judges',320,335],title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
       ['The president sends a nomination','A nominee does not take the seat simply because the president selected them.','nomination'],
       ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','confirmation'],
       ['Consent opens the way to appointment','Confirmation lets the president complete the appointment. It does not give the Senate control over how the judge rules.','nomination']
     ]},
-    'review-law':{from:'courts',to:'congress',path:'M413 358 Q320 408 235 358',title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
+    'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:['Review federal laws',320,470],title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
       ['A dispute reaches a court','A party in a case argues that a federal statute conflicts with the Constitution.'],
       ['The court weighs the conflict','If the Constitution and the law conflict, the court applies the Constitution. This is judicial review.','review-law'],
       ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.']
     ]},
-    'review-action':{from:'courts',to:'president',path:'M486 299 Q444 195 336 124',title:'A court reviews executive action',source:constitution+'article-3/',steps:[
+    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:['Review executive actions',420,259],title:'A court reviews executive action',source:constitution+'article-3/',steps:[
       ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.'],
       ['The court decides the legal issue','A court with jurisdiction may block unlawful action through an appropriate remedy. The details depend on the case.','review-action'],
       ['The executive can respond','The administration may appeal or revise its action to address the ruling.']
@@ -57,6 +57,12 @@
     for (const [name,value] of Object.entries(attrs)) element.setAttribute(name,value);
     return element;
   }
+  // Line drawings share the course palette and distinguish each institution by its silhouette.
+  const buildings = {
+    congress: 'M-68 28H68M-64 24H64V5H33V-3H19V-12H-19V-3H-33V5H-64ZM-19 -12V-18H19V-12M-16 -18C-16 -39 16 -39 16 -18M0 -34V-46M0 -45H12V-39H0M-12 -15V22M-4 -15V22M4 -15V22M12 -15V22M-55 10V20M-45 10V20M-35 10V20M35 10V20M45 10V20M55 10V20',
+    president: 'M-68 28H68M-62 24V-12H-24M24 -12H62V24M-65 -12H-26M26 -12H65M-33 -11L0 -31L33 -11ZM-27 -8H27M-23 -7V23M-12 -7V23M12 -7V23M23 -7V23M-5 24V8H5V24M0 -31V-45M0 -44H13V-38H0M-53 -4H-44V5H-53ZM-39 -4H-30V5H-39ZM30 -4H39V5H30ZM44 -4H53V5H44ZM-53 10H-44V19H-53ZM44 10H53V19H44Z',
+    courts: 'M-68 28H68M-62 23H62M-57 18H57M-57 -16L0 -43L57 -16ZM-53 -11H53M-51 18V-10M-39 18V-10M-27 18V-10M-15 18V-10M15 18V-10M27 18V-10M39 18V-10M51 18V-10M-6 18V0H6V18M-20 -21L0 -31L20 -21Z'
+  };
   const defs = graphic('defs',{});
   for (const [id,fill] of [['arrow-head','#66796f'],['active-head','#a9442e']]) {
     const marker = graphic('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:8,markerHeight:8,orient:'auto',markerUnits:'userSpaceOnUse'});
@@ -74,13 +80,18 @@
     if (!scenario.path) continue;
     const edge = graphic('a',{href:'#'+id,class:'map-edge','aria-label':branches[scenario.from].name+' to '+branches[scenario.to].name+' · '+scenario.title});
     edge.append(graphic('path',{d:scenario.path,class:'edge-hit'}),graphic('path',{d:scenario.path,class:'edge-line',pathLength:1,'marker-end':'url(#arrow-head)'}));
+    const [caption,x,y] = scenario.label;
+    const label = graphic('text',{x,y,class:'edge-caption','text-anchor':'middle','aria-hidden':'true'});
+    label.textContent = caption;
+    edge.append(label);
     svg.append(edge);
     edges.set(id,edge);
   }
   for (const [id,branch] of Object.entries(branches)) {
     const node = graphic('a',{href:'#'+branch.default,class:'map-node','aria-label':branch.name+' · explore a check'});
-    node.append(graphic('rect',{x:branch.x-95,y:branch.y-37,width:190,height:74}));
-    const label = graphic('text',{x:branch.x,y:branch.y+7,'text-anchor':'middle'});
+    node.append(graphic('rect',{x:branch.x-97,y:branch.y-63,width:194,height:117,rx:4}));
+    node.append(graphic('path',{d:buildings[id],transform:'translate('+branch.x+' '+(branch.y-12)+')',class:'building-art','aria-hidden':'true'}));
+    const label = graphic('text',{x:branch.x,y:branch.y+38,'text-anchor':'middle'});
     label.textContent = branch.name;
     node.append(label);
     svg.append(node);
@@ -113,7 +124,7 @@
       const active = key === (action || id);
       edge.classList.toggle('is-active',active);
       edge.classList.remove('is-acting');
-      edge.lastElementChild.setAttribute('marker-end',active?'url(#active-head)':'url(#arrow-head)');
+      edge.querySelector('.edge-line').setAttribute('marker-end',active?'url(#active-head)':'url(#arrow-head)');
       if (active) { edge.getBoundingClientRect(); edge.classList.add('is-acting'); }
     }
     for (const [key,link] of choices) {
