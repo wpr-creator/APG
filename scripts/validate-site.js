@@ -288,7 +288,7 @@ function validateSharedCourseExperience() {
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
     'voter-guide.css?v=20261103-ballot-moved',
-    'course-data.js?v=20261119-executive-branch-resource',
+    'course-data.js?v=20261127-slide-links',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=20261007-case-summary-audit',
@@ -838,7 +838,7 @@ function validateSharedCourseExperience() {
       !courseData.includes('"2.2": [') ||
       !courseData.includes('id: "u2-202-guided-notes", title: "2.2 GUIDED NOTES · WHOSE CONGRESS?"') ||
       !courseData.includes('https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv') ||
-      !courseData.includes('https://slides.com/westonrogers/apg-22-whose') ||
+      !courseData.includes('https://slides.com/westonrogers/apg-22-whose-congress') ||
       !courseData.includes('id: "u2-202-gerrymander-game", title: "GERRYMANDER", note: "A Voting District Puzzle Game"') ||
       !courseData.includes('https://gametheorytest.com/gerry/game/') ||
       !courseData.includes('url: "unit2-topic-23-concept-practice.html"') ||
@@ -861,7 +861,7 @@ function validateSharedCourseExperience() {
       !courseData.includes('id: "u2-201-guided-notes", title: "2.1 GUIDED NOTES"') ||
       !courseData.includes('https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit?tab=t.0#heading=h.ysjymt4wwmxa') ||
       !courseData.includes('id: "u2-201-lesson-slides", title: "2.1 LESSON SLIDES"') ||
-      !courseData.includes('https://slides.com/westonrogers/apg-201-congress') ||
+      !courseData.includes('https://slides.com/westonrogers/apg-21-two-houses-one-congress') ||
       !courseData.includes('id: "u2-201-bill-to-law-notes", title: "FROM BILL TO LAW"') ||
       !courseData.includes('url: "assets/handouts/unit2/from-bill-to-law.pdf", category: "guided-notes"') ||
       !fs.existsSync(path.join(root, 'assets/handouts/unit2/from-bill-to-law.pdf')) ||

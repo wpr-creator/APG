@@ -103,14 +103,14 @@ window.COURSE_DATA = {
         "2.1": [
           { id: "u2-201-guided-notes", title: "2.1 GUIDED NOTES", note: "GOOGLE DOC", group: "Guided Notes & Handouts", url: "https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit?tab=t.0#heading=h.ysjymt4wwmxa", category: "guided-notes" },
           { id: "u2-201-congress-key", title: "CONGRESS IN FOUR FRAMES", note: "GUIDED NOTES · ANSWER KEY · 4 DIAGRAMS", group: "Guided Notes & Handouts", url: "unit2-congress-in-four-frames.html", category: "guided-notes" },
-          { id: "u2-201-lesson-slides", title: "2.1 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-201-congress", category: "guided-notes" },
+          { id: "u2-201-lesson-slides", title: "2.1 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-21-two-houses-one-congress", category: "guided-notes" },
           { id: "u2-201-bill-to-law-notes", title: "FROM BILL TO LAW", note: "FOCUSED LESSON · PDF", group: "Focused Lessons", url: "assets/handouts/unit2/from-bill-to-law.pdf", category: "guided-notes" },
           { id: "u2-201-follow-the-money-notes", title: "FOLLOW THE MONEY", note: "FOCUSED LESSON · PDF", group: "Focused Lessons", url: "assets/handouts/unit2/follow-the-money.pdf", category: "guided-notes" },
           { id: "u2-21-22-concept-practice", title: "2.1–2.2 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", group: "Practice", category: "guided-notes", url: "unit2-concept-practice.html" }
         ],
         "2.2": [
           { id: "u2-202-guided-notes", title: "2.2 GUIDED NOTES · WHOSE CONGRESS?", note: "GOOGLE DOC", group: "Guided Notes & Handouts", url: "https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv", category: "guided-notes" },
-          { id: "u2-202-lesson-slides", title: "2.2 LESSON SLIDES · WHOSE CONGRESS?", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-22-whose", category: "guided-notes" },
+          { id: "u2-202-lesson-slides", title: "2.2 LESSON SLIDES · WHOSE CONGRESS?", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-22-whose-congress", category: "guided-notes" },
           { id: "u2-202-gerrymander-game", title: "GERRYMANDER", note: "A Voting District Puzzle Game", group: "Practice", url: "https://gametheorytest.com/gerry/game/", category: "interactive" },
           { id: "u2-203-concept-practice", title: "TOPIC 2.3 CONCEPT PRACTICE", note: "PRACTICE · CASES · IMMEDIATE FEEDBACK", group: "Practice", category: "concept-practice", url: "unit2-topic-23-concept-practice.html" },
           { id: "u2-202-districting-frq", title: "DISTRICTING FRQ PRACTICE", note: "GOOGLE DOC · TWO CASE COMPARISONS", group: "Practice", category: "assessment", url: "https://docs.google.com/document/d/1eVUxrwW_t8AhvMXx8suKBGoQMMMcpuZrWkr5HRJcsqE/edit?tab=t.0" },
