@@ -50,6 +50,11 @@
         link.href = item.url;
         link.textContent = item.label;
         link.dataset.recentResource = item.label + ' · Lesson ' + item.lesson;
+        const arrow = document.createElement('span');
+        arrow.className = 'home-material-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = new URL(item.url).origin === location.origin ? '→' : '↗';
+        link.append(arrow);
         shortcuts.append(link);
       }
       shortcuts.hidden = !shortcuts.children.length;
