@@ -1,6 +1,6 @@
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
-import {online} from './rotunda-online.js?v=20261120-sound';
+import {online} from './rotunda-online.js?v=20261127-alltime';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,7 +89,22 @@ function settings(open){$('#settings').hidden=!open;$('#settings-toggle').setAtt
 $('#settings-toggle').addEventListener('click',()=>settings($('#settings').hidden));$('#settings-close').addEventListener('click',()=>settings(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#settings').hidden)settings(false);});$('#reduce-motion').addEventListener('change',()=>{motionOverride=$('#reduce-motion').checked;applyMotion();saveSettings();});
 // Public daily class board; first-name display, device-based score ownership.
 function boardScope(){return document.body.dataset.stage==='finish'&&state?.mode==='daily'?{date:state.date,player:state.nickname}:{date:schedule().activeDate,player:state?.nickname||''};}
-async function loadBoard(){const scope=boardScope();$('#board-date').textContent=scope.date+' · PACIFIC';$('#board-scope').textContent='DAILY CLIMB';$('#board-status').textContent='Loading scores…';$('#board-table').hidden=true;$('#board-own').textContent='';try{const data=await online.board(scope.date,scope.player);$('#board-status').textContent=data.players?data.players+' completed '+(data.players===1?'climb':'climbs'):'No completed climbs yet. Finish a daily climb to join.';const rows=$('#board-rows');rows.replaceChildren();for(const row of data.rows.slice(0,3)){const tr=document.createElement('tr');if(row.isYou===true)tr.className='your-score';for(const value of [row.rank,row.nickname,row.score]){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}rows.append(tr);}$('#board-table').hidden=!data.rows.length;if(data.own){$('#board-own').textContent='You: '+data.own.nickname+' · '+data.own.score+' points · rank '+data.own.rank;if(state?.done&&state.date===scope.date&&state.nickname===data.own.nickname){applyOwnScore(data.own);}}}catch{$('#board-status').textContent='Scores could not load. Try refreshing.';}}
+let boardPeriod='daily',boardRequest=0;
+async function loadBoard(){
+ const scope=boardScope(),period=boardPeriod,request=++boardRequest,all=period==='alltime';
+ $('#board-date').textContent=all?'ROTUNDA':scope.date+' · PACIFIC';$('#board-title').textContent=all?'All-time top three':'Daily top three';
+ $('#board-scope').textContent=all?'BEST SINGLE CLIMB':'DAILY CLIMB';
+ $('#board-status').textContent='Loading scores…';$('#board-table').hidden=true;$('#board-own').textContent='';
+ $('.board-note').textContent=all?'Your highest-scoring completed climb counts. Scores stay with this browser.':'Scores use today’s answer frequencies and may change as more climbs finish. Players use first names.';
+ try{
+  const data=await online.board(scope.date,scope.player,period);if(request!==boardRequest)return;
+  $('#board-status').textContent=all?(data.players?data.players+' players · '+data.climbs+' completed climbs':'No completed climbs yet.'):(data.players?data.players+' completed '+(data.players===1?'climb':'climbs'):'No completed climbs yet. Finish a daily climb to join.');
+  const rows=$('#board-rows');rows.replaceChildren();for(const row of data.rows.slice(0,3)){const tr=document.createElement('tr');if(row.isYou===true)tr.className='your-score';for(const value of [row.rank,row.nickname,row.score]){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}rows.append(tr);}
+  $('#board-table').hidden=!data.rows.length;
+  if(data.own){$('#board-own').textContent='You: '+data.own.nickname+' · '+data.own.score+' points · rank '+data.own.rank+(all?' · '+data.own.climbs+' climbs':'');if(!all&&state?.done&&state.date===scope.date&&state.nickname===data.own.nickname)applyOwnScore(data.own);}
+ }catch{if(request===boardRequest)$('#board-status').textContent='Scores could not load. Try refreshing.';}
+}
+for(const button of document.querySelectorAll('[data-board-period]'))button.addEventListener('click',()=>{boardPeriod=button.dataset.boardPeriod;for(const b of document.querySelectorAll('[data-board-period]'))b.setAttribute('aria-pressed',String(b===button));loadBoard();});
 function openBoard(){$('#board-dialog').showModal();loadBoard();clearInterval(boardTimer);boardTimer=setInterval(()=>{if(!document.hidden)loadBoard();},20000);}
 $('#copy-result').addEventListener('click',async()=>{const text='ROTUNDA · '+state.date+'\n'+levelFor(totalPoints())+' · '+totalPoints()+' points\n'+state.responses.map(r=>r?.correct?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(text);$('#copy-result').textContent='Copied';}catch{$('#copy-result').textContent='Copy unavailable';}});
 $('#board-toggle').addEventListener('click',openBoard);$('#finish-board').addEventListener('click',openBoard);$('#board-refresh').addEventListener('click',loadBoard);$('#board-dialog').addEventListener('close',()=>clearInterval(boardTimer));$('#rules-toggle').addEventListener('click',()=>$('#rules-dialog').showModal());document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));

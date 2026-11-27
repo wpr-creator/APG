@@ -9,3 +9,5 @@
 .pool-controls .sound-toggle{width:44px;height:44px;padding:0;justify-content:center}.sound-toggle[aria-pressed="false"] .sound-waves,.sound-toggle[aria-pressed="true"] .sound-slash{display:none}
 
 body[data-playing="true"] .scene-title{visibility:hidden}@media(max-width:850px){body[data-playing="true"] .scene-title{display:none}}
+
+#lesson-options details{border-top:1px solid #a5a99b55;margin:0 0 14px;padding-top:10px}#lesson-options summary{cursor:pointer;font:500 14px "IBM Plex Mono",monospace;padding:5px 0}.lesson-choices{display:grid;gap:8px;margin:12px 0 5px}.lesson-choices label{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.5}.lesson-choices input{accent-color:#245f56;flex-shrink:0}

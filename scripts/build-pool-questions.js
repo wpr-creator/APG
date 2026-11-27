@@ -2,6 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{}};vm.createContext(ctx);
 for(const file of ['glossary-data.js','foundations-data.js','data-required.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+const {lessons,practiceLessons,contentLessons}=require('./pool-lesson-map.js');
 const cases=vm.runInContext('REQUIRED_CASES',ctx),bank=[],practices={};
 for(const u of ctx.window.APG_GLOSSARY_UNITS)for(const [group,entries] of Object.entries(u.groups))for(const [term,definition] of entries){
  const category=/clause/i.test(term)?'Clauses':/ v\.? |versus/i.test(term)?'Cases':/Federalist|Brutus|Declaration|Articles of Confederation|Birmingham/i.test(term)?'Documents':/principle|sovereignty|federalism|checks and balances|separation of powers|limited government|natural rights|consent of the governed/i.test(term)?'Principles':'Terms';
@@ -15,8 +16,10 @@ for(const [unit,list] of Object.entries(files))for(const file of list){
  for(let end=src.indexOf(']',start);end>=0;end=src.indexOf(']',end+1)){try{questions=vm.runInNewContext('('+src.slice(start,end+1)+')');break;}catch{}}
  if(!questions)throw Error(file);
  practices[file.replace('.js','')] = questions.map(q=>({...q,unit:Number(unit),category:'Scenarios',correct:q.choices[q.answer]}));
- for(const q of questions)if(!q.source&&!q.table&&!q.image&&!q.diagram&&q.prompt&&q.choices&&Number.isInteger(q.answer))bank.push({unit:Number(unit),category:'Scenarios',prompt:q.prompt,choices:q.choices,correct:q.choices[q.answer],why:q.why});
+ for(const q of questions)if(!q.source&&!q.table&&!q.image&&!q.diagram&&q.prompt&&q.choices&&Number.isInteger(q.answer))bank.push({unit:Number(unit),category:'Scenarios',prompt:q.prompt,choices:q.choices,correct:q.choices[q.answer],why:q.why,lessonIds:practiceLessons(file.replace('.js',''),q)});
 }
 const seen=new Set();const clean=bank.filter(q=>q.unit>=1&&q.unit<=5&&q.correct&&q.why).filter(q=>{const key=q.unit+q.prompt;if(seen.has(key))return false;seen.add(key);return true;});
+for(const q of clean)q.lessonIds=q.lessonIds||contentLessons(q);
+fs.writeFileSync('pool-lessons.json',JSON.stringify(lessons,null,2)+'\n');
 fs.writeFileSync('pool-practices.json',JSON.stringify(practices));
 fs.writeFileSync('pool-questions.json',JSON.stringify(clean));console.log('Pool questions:',clean.length);for(let n=1;n<=5;n++)console.log('Unit',n,clean.filter(q=>q.unit===n).length);

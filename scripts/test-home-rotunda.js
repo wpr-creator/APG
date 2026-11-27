@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 class Node{constructor(){this.children=[];this.hidden=false;this.textContent='';this.events={};}append(n){this.children.push(n);}replaceChildren(){this.children=[];}addEventListener(name,fn){this.events[name]=fn;}}
 (async()=>{
  const nodes=Object.fromEntries(['home-board-list','home-board-status','home-board-date','home-board-refresh'].map(id=>[id,new Node()])),events={},win={},timers=new Map(),calls=[],responses=[];let timerId=0;
- const document={hidden:false,getElementById:id=>nodes[id],createElement:()=>new Node(),addEventListener:(name,fn)=>events[name]=fn};
+ const document={hidden:false,getElementById:id=>nodes[id],createElement:()=>new Node(),querySelectorAll:()=>[],addEventListener:(name,fn)=>events[name]=fn};
  class Clock extends Date{constructor(...args){super(...(args.length?args:['2026-11-20T16:00:00Z']));}}
  const queue=data=>responses.push(data);queue({date:'2026-11-20',players:0,rows:[]});
  vm.runInNewContext(fs.readFileSync('home-rotunda.js','utf8'),{document,window:{addEventListener:(name,fn)=>win[name]=fn},Date:Clock,Intl,AbortSignal,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),fetch:async(url,options)=>{calls.push({url,options});const data=responses.shift();if(data instanceof Error)throw data;return{ok:true,json:async()=>data};}});

@@ -1,18 +1,32 @@
 const $=s=>document.querySelector(s);let bank=[],deck=[],current=null,answered=false,visited=0,correct=0,history=[],scene;
-let practiceId=new URLSearchParams(location.search).get('practice'),practices={};
+let practiceId=new URLSearchParams(location.search).get('practice'),practices={},lessons=[];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let n=Math.floor(Math.random()*(i+1));[a[i],a[n]]=[a[n],a[i]];}return a;};
 function save(){try{localStorage.setItem('apg-pool',JSON.stringify({visited,correct,history:history.slice(-40)}));}catch{}}
 try{const saved=JSON.parse(localStorage.getItem('apg-pool')||'null');if(saved&&Array.isArray(saved.history)){visited=Number(saved.visited)||0;correct=Number(saved.correct)||0;history=saved.history;$('#saved').textContent=visited?`${visited} ${visited===1?"question":"questions"} explored on this device.`:'';}}catch{}
-function selection(){return {units:[...document.querySelectorAll('[name="unit"]:checked')].map(x=>+x.value),categories:[...document.querySelectorAll('[name="category"]:checked')].map(x=>x.value)};}
-function selected(){if(practiceId&&practices[practiceId])return practices[practiceId];const {units,categories}=selection();return bank.filter(q=>units.includes(q.unit)&&categories.includes(q.category));}
+function selection(){return {units:[...document.querySelectorAll('[name="unit"]:checked')].map(x=>+x.value),categories:[...document.querySelectorAll('[name="category"]:checked')].map(x=>x.value),lessonIds:[...document.querySelectorAll('[name="lesson"]:checked')].map(x=>x.value)};}
+function selected(){if(practiceId&&practices[practiceId])return practices[practiceId];const {units,categories,lessonIds=[]}=selection();return bank.filter(q=>units.includes(q.unit)&&categories.includes(q.category)&&(lessons.filter(l=>l.unit===q.unit).every(l=>lessonIds.includes(l.id))||q.lessonIds?.some(id=>lessonIds.includes(id))));}
 function availability(){const count=selected().length;$('#availability').textContent=count?`${count} questions available`:'Choose a unit and a category with available questions.';$('#settings button').disabled=!count;}
 function updatePracticeOptions(event){
  if(event.target.name==='unit'){
+  document.querySelectorAll('[name="lesson"]').forEach(option=>{if(option.dataset.unit===event.target.value)option.checked=event.target.checked;});
+  const panel=document.querySelector('[data-lesson-unit="'+event.target.value+'"]');if(panel){panel.hidden=!event.target.checked;panel.open=event.target.checked;}
   const units=selection().units,available=new Set(bank.filter(q=>units.includes(q.unit)).map(q=>q.category));
   document.querySelectorAll('[name="category"]').forEach(option=>{if(event.target.checked)option.checked=available.has(option.value);else if(!available.has(option.value))option.checked=false;});
  }
  availability();
 }
+
+function renderLessonOptions(){
+ const host=$('#lesson-options');host.replaceChildren();
+ for(const unit of [...new Set(lessons.map(l=>l.unit))]){
+  const details=document.createElement('details');details.dataset.lessonUnit=String(unit);details.hidden=true;
+  const summary=document.createElement('summary');summary.textContent='Unit '+unit+' lessons';details.append(summary);
+  const list=document.createElement('div');list.className='lesson-choices';
+  for(const lesson of lessons.filter(l=>l.unit===unit)){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='lesson';input.value=lesson.id;input.dataset.unit=String(unit);label.append(input,document.createTextNode(lesson.id+' · '+lesson.title));list.append(label);}
+  details.append(list);host.append(details);
+ }
+}
+
 $('#settings').addEventListener('change',updatePracticeOptions);
 function next(){if(!deck.length)deck=shuffle(selected());current=deck.shift();if(!current)return;answered=false;$('#feedback').hidden=true;$('#next').hidden=true;$('#topic').textContent=`UNIT ${current.unit} / ${current.category.toUpperCase()}`;$('#question').textContent=current.prompt;renderStimulus(current);$('#choices').replaceChildren();let choices=current.choices;
  if(!choices){const peers=bank.filter(q=>q.category===current.category&&q.correct!==current.correct);const local=shuffle(peers.filter(q=>q.unit===current.unit&&q.group===current.group));const sameUnit=shuffle(peers.filter(q=>q.unit===current.unit));const others=[...new Set([...local,...sameUnit,...shuffle(peers)].map(q=>q.correct))];choices=[current.correct,...others.slice(0,3)];}
@@ -33,7 +47,7 @@ async function updateSound(){fieldAudio.volume=soundEnabled?.45:0;if(!soundEnabl
 function unlockAmbience(event){if(soundEnabled&&!event.target.closest?.('#ambient-sound'))updateSound();}
 document.addEventListener('pointerdown',unlockAmbience);document.addEventListener('keydown',unlockAmbience);
 $('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('apg-pool-sound',String(soundEnabled));}catch{}soundState();updateSound();});document.addEventListener('visibilitychange',updateSound);soundState();updateSound();
-try{const r=await fetch('pool-questions.json?v=20261119-executive-terms');if(!r.ok)throw Error();bank=await r.json();const p=await fetch('pool-practices.json?v=20261113');if(!p.ok)throw Error();practices=await p.json();availability();if(practiceId&&practices[practiceId]){deck=shuffle(selected());$('#setup').hidden=true;$('#practice').hidden=false;document.body.dataset.playing='true';document.title='Concept practice · The Reflecting Pool';next();}}catch{$('#error').hidden=false;$('#error').textContent='The questions could not load. Please refresh to try again.';$('#settings button').disabled=true;}
+try{const r=await fetch('pool-questions.json?v=20261127-lessons');if(!r.ok)throw Error();bank=await r.json();const p=await fetch('pool-practices.json?v=20261127-lessons');if(!p.ok)throw Error();practices=await p.json();const l=await fetch('pool-lessons.json?v=20261127');if(!l.ok)throw Error();lessons=await l.json();renderLessonOptions();availability();if(practiceId&&practices[practiceId]){deck=shuffle(selected());$('#setup').hidden=true;$('#practice').hidden=false;document.body.dataset.playing='true';document.title='Concept practice · The Reflecting Pool';next();}}catch{$('#error').hidden=false;$('#error').textContent='The questions could not load. Please refresh to try again.';$('#settings button').disabled=true;}
 try{const {createPoolScene}=await import('./pool-scene.js?v=20261113-pool-v12');scene=createPoolScene($('#world'));scene.setMotion(!paused);}catch{$('#world').style.background='linear-gradient(#a9cfc8 0%,#e6e5c1 45%,#779b70 46%,#4f8e81 75%,#c5bd9a 76%)';}
 
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}

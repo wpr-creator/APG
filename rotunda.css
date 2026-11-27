@@ -86,3 +86,5 @@ body[data-ascent-tier="bronze"] #ascent-gain{font-size:clamp(36px,6vw,54px)}
 /* Final score keeps the painted dome in view above the results. */
 #finish .finish-possible{grid-column:2;margin:5px 0 0;font:13px/1.4 "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.04em}
 @media(max-width:700px){#finish .finish-possible{font-size:11px}}
+
+.board-periods{display:flex;gap:8px;margin:12px 0 18px}.board-periods button{padding:9px 16px;min-height:42px;background:transparent;color:var(--muted);border:1px solid #789b9777;font:14px "IBM Plex Mono",monospace}.board-periods button[aria-pressed="true"]{color:#102635;background:var(--gold);border-color:var(--gold)}.board-periods button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
