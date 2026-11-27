@@ -120,8 +120,8 @@ body .preview-header .preview-exit .apg-arrow { width:18px!important; height:18p
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  justify-content:space-between;
-  column-gap:24px;
+  justify-content:flex-start;
+  column-gap:clamp(18px,2.5vw,32px);
   border-top:1px solid var(--line,#cbc9bc);
   min-width:0;
 }
@@ -136,12 +136,15 @@ body .preview-header .home-current-strip .preview-current:not([hidden]) {
   padding:0;
 }
 .home-current-strip nav {display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+.home-current-strip :is(.preview-current > span, nav a) {
+  font:500 14px/1.5 "Public Sans", Arial, sans-serif;
+  letter-spacing:0;
+}
 .home-current-strip nav a {
   display:inline-flex;
   align-items:center;
   min-height:44px;
   color:#183630;
-  font:500 12px/1.4 'IBM Plex Mono',monospace;
   text-decoration:none;
 }
 .home-current-strip nav a:hover {text-decoration:underline;text-underline-offset:4px}
