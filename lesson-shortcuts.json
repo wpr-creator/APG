@@ -1,0 +1,138 @@
+{
+  "1.1": [
+    {
+      "label": "Guided Notes",
+      "id": "u1-101-guided-notes",
+      "url": "https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit?usp=sharing"
+    },
+    {
+      "label": "Slides",
+      "id": "u1-101-slides",
+      "url": "slides/unit-1/lesson-01/"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u1-concept-practice",
+      "url": "unit1-concept-practice.html"
+    }
+  ],
+  "1.2": [
+    {
+      "label": "Guided Notes",
+      "id": "u1-102-guided-notes",
+      "url": "https://docs.google.com/document/d/1Aq_lAJypODHhX0IUcOTzjL4Olp8jVyIF95c-evf_6vs/edit?usp=sharing"
+    },
+    {
+      "label": "Slides",
+      "id": "u1-102-slides",
+      "url": "slides/unit-1/lesson-02/"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u1-concept-practice",
+      "url": "unit1-concept-practice.html"
+    }
+  ],
+  "1.3": [
+    {
+      "label": "Guided Notes",
+      "id": "u1-103-guided-notes",
+      "url": "https://docs.google.com/document/d/1zQTQgg852JUmoB1uvhUK9JC4G8Z-wM90IRSutxl4QUs/edit?tab=t.0#heading=h.5rj5ikozzn3j"
+    },
+    {
+      "label": "Slides",
+      "id": "u1-103-slides",
+      "url": "slides/unit-1/lesson-03/"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u1-103-105-concept-practice",
+      "url": "unit1-history-concept-practice.html"
+    }
+  ],
+  "1.4": [
+    {
+      "label": "Guided Notes",
+      "id": "u1-104-guided-notes",
+      "url": "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c"
+    },
+    {
+      "label": "Slides",
+      "id": "u1-104-slides",
+      "url": "slides/unit-1/lesson-04/"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u1-16-concept-practice",
+      "url": "unit1-topic-16-concept-practice.html"
+    }
+  ],
+  "1.5": [
+    {
+      "label": "Guided Notes",
+      "id": "u1-105-guided-notes",
+      "url": "https://docs.google.com/document/d/1IY5uFpgcX44exOioGEW4v9htJZGOkj87WntMy735lwY/edit?usp=sharing"
+    },
+    {
+      "label": "Slides",
+      "id": "u1-105-slides",
+      "url": "slides/unit-1/lesson-05/"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u1-17-19-concept-practice",
+      "url": "unit1-topic-17-19-concept-practice.html"
+    }
+  ],
+  "2.1": [
+    {
+      "label": "Guided Notes",
+      "id": "u2-201-guided-notes",
+      "url": "https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit?tab=t.0#heading=h.ysjymt4wwmxa"
+    },
+    {
+      "label": "Slides",
+      "id": "u2-201-lesson-slides",
+      "url": "https://slides.com/westonrogers/apg-201-congress"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u2-21-22-concept-practice",
+      "url": "unit2-concept-practice.html"
+    }
+  ],
+  "2.2": [
+    {
+      "label": "Guided Notes",
+      "id": "u2-202-guided-notes",
+      "url": "https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv"
+    },
+    {
+      "label": "Slides",
+      "id": "u2-202-lesson-slides",
+      "url": "https://slides.com/westonrogers/apg-22-whose"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u2-203-concept-practice",
+      "url": "unit2-topic-23-concept-practice.html"
+    }
+  ],
+  "2.3": [
+    {
+      "label": "Guided Notes",
+      "id": "u2-203-guided-notes",
+      "url": "https://docs.google.com/document/d/1RQht3EUtblFY8--n6kCwOQRMhRFzSkcL8JGb05aH5oQ/edit?tab=t.0"
+    },
+    {
+      "label": "Slides",
+      "id": "u2-203-lesson-slides",
+      "url": "https://slides.com/westonrogers/apg-23-the-energetic-executive"
+    },
+    {
+      "label": "Concept Practice",
+      "id": "u2-203-executive-practice",
+      "url": "unit2-executive-concept-practice.html"
+    }
+  ]
+}

@@ -31,11 +31,28 @@
     const settings = await response.json();
     const unit = window.COURSE_DATA.units.find(item => item.id === settings.currentUnit);
     if (unit) {
-      document.getElementById('current-label').textContent = 'CURRENT UNIT / ' + unit.number.toUpperCase();
-      document.getElementById('current-title').textContent = unit.title;
-      const artwork = document.querySelector('.current-unit-art');
-      if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.replace('gov-', '') + '.svg';
-      document.getElementById('current-unit').href = unit.id === 'gov-1' ? 'unit1.html' : unit.id === 'gov-2' ? 'unit2.html' : 'index.html#' + unit.id;
+      const lesson = unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
+      const card = document.getElementById('current-unit');
+      const unitUrl = /^gov-[12]$/.test(unit.id) ? 'unit' + unit.id.at(-1) + '.html' : 'units.html';
+      const lessonUrl = lesson && /^[12]\.[1-5]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
+      document.getElementById('current-label').textContent = lessonUrl ? 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
+      document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
+      card.href = lessonUrl || unitUrl;
+      card.querySelector('.current-action').textContent = lessonUrl ? 'Open lesson' : 'Open unit';
+      const artwork = card.querySelector('.current-unit-art');
+      if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
+      const unitLink = document.getElementById('home-unit-link');
+      unitLink.href = unitUrl;
+      unitLink.textContent = 'Browse ' + unit.number;
+      const shortcuts = document.getElementById('home-lesson-shortcuts');
+      for (const item of await window.APG_LESSON_SHORTCUTS(settings)) {
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.label;
+        link.dataset.recentResource = item.label + ' · Lesson ' + item.lesson;
+        shortcuts.append(link);
+      }
+      shortcuts.hidden = !shortcuts.children.length;
     }
     if (settings.classroomUrl) {
       const classroom = new URL(settings.classroomUrl);

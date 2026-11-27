@@ -18,8 +18,51 @@
   if (review && !nav.querySelector('a[href*="rotunda.html"]')) {
     const rotunda = document.createElement('a'); rotunda.href = new URL('rotunda.html',root).href; rotunda.textContent = 'ROTUNDA'; review.after(rotunda);
   }
+  if (nav) {
+    nav.id ||= 'course-primary-navigation';
+    const menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'course-mobile-menu';
+    menu.textContent = 'Menu';
+    menu.setAttribute('aria-controls', nav.id);
+    menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => {
+      const expanded = header.toggleAttribute('data-menu-open');
+      menu.setAttribute('aria-expanded', String(expanded));
+    });
+    nav.before(menu);
+    header.setAttribute('data-menu-ready', '');
+    const mobile = matchMedia('(max-width:650px)');
+    const placeSearch = button => {
+      const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.preview-exit'));
+      mobile.addEventListener('change', place);
+      place();
+    };
+    header.addEventListener('course-search-ready', event => placeSearch(event.detail));
+  }
+  for (const trigger of document.querySelectorAll('[data-project-diagram]')) {
+    const source = document.getElementById(trigger.dataset.projectDiagram);
+    if (!source) continue;
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'course-projection';
+      dialog.setAttribute('aria-label', source.getAttribute('aria-label') || 'Projector view');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = 'Close projector view';
+      close.addEventListener('click', () => dialog.close());
+      const copy = source.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+      dialog.append(close, copy);
+      dialog.addEventListener('close', () => {dialog.remove();trigger.focus();});
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=20261113-election-archive',root).href;
+  searchScript.src = new URL('course-search.js?v=20261127-class',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
   resourceScript.src = new URL('resource-navigation.js?v=20261115-current-lesson',root).href;

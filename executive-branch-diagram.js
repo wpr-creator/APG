@@ -291,6 +291,39 @@
     resize();vp.scrollLeft=cx*scale-vp.clientWidth/2;vp.scrollTop=cy*scale-vp.clientHeight/2;updateMini();
     fullscreen.focus({preventScroll:true});
   }
+  const projector = document.getElementById('projector');
+  const directory = document.getElementById('branch-text-list');
+  function renderDirectory(parent, node) {
+    for (const child of node.children || []) {
+      const row = document.createElement(child.children?.length ? 'details' : 'div');
+      if (child.children?.length) {
+        const summary = document.createElement('summary');
+        summary.textContent = child.title;
+        row.append(summary);
+      }
+      const link = document.createElement('a');
+      link.href = child.url;
+      link.textContent = child.children?.length ? 'Official page for ' + child.title : child.title;
+      row.append(link);
+      if (child.children?.length) renderDirectory(row, child);
+      parent.append(row);
+    }
+  }
+  directory.closest('details').addEventListener('toggle', () => {
+    if (!directory.childElementCount) renderDirectory(directory,root);
+  });
+  projector.addEventListener('click', () => {
+    const active = explorer.classList.toggle('is-projector');
+    projector.setAttribute('aria-pressed', String(active));
+    projector.textContent = active ? 'Exit projector view' : 'Projector view';
+    const list = directory.closest('details');
+    list.open = active;
+    if (active) {
+      if (!directory.childElementCount) renderDirectory(directory,root);
+      directory.querySelectorAll(':scope > details').forEach(group => group.open = true);
+      list.scrollIntoView({block:'nearest'});
+    }
+  });
   fullscreen.addEventListener('click',()=>toggleFullscreen());
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&explorer.classList.contains('is-fullscreen')){event.preventDefault();toggleFullscreen(false);}});
   vp.addEventListener('scroll',updateMini,{passive:true});

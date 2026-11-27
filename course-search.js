@@ -9,6 +9,7 @@
   button.setAttribute('aria-haspopup','dialog');
   button.setAttribute('aria-keyshortcuts','/');
   nav.insertBefore(button,nav.querySelector('.preview-exit'));
+  nav.closest('.preview-header')?.dispatchEvent(new CustomEvent('course-search-ready', {detail:button}));
   const dialog = document.createElement('dialog'); dialog.id = 'course-search';
   dialog.setAttribute('aria-labelledby','course-search-title');
   dialog.innerHTML = `<div class="search-heading"><h2 id="course-search-title">Find your materials.</h2><button type="button" class="search-close" aria-label="Close search">Close <kbd>Esc</kbd></button></div><label for="course-search-input">Search lessons, materials, cases, documents, and terms</label><input id="course-search-input" type="search" autocomplete="off" placeholder="Try 2.2, Federalist, or federalism"><div class="search-filters" role="group" aria-label="Search category"><button type="button" data-search-type="All" aria-pressed="true">All</button><button type="button" data-search-type="Lesson" aria-pressed="false">Lessons</button><button type="button" data-search-type="Resource" aria-pressed="false">Materials</button><button type="button" data-search-type="Case" aria-pressed="false">Cases</button><button type="button" data-search-type="Document" aria-pressed="false">Documents</button><button type="button" data-search-type="Term" aria-pressed="false">Terms</button></div><p class="search-status" role="status" aria-live="polite"></p><div class="search-results"></div><p class="search-help">↑ ↓ Move through results · Enter to open · Esc to close</p>`;
@@ -31,22 +32,61 @@
       element.append(document.createTextNode(text.slice(position,next)));const mark=document.createElement('mark');mark.textContent=text.slice(next,next+word.length);element.append(mark);position=next+word.length;
     }
   }
+  const recentKey = 'apg-recent-materials';
+  function readRecent() {
+    try { return JSON.parse(localStorage.getItem(recentKey) || '[]'); }
+    catch { return []; }
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[data-recent-resource], .primary-materials a[href], .search-results a[href]');
+    if (!link?.href) return;
+    const label = link.dataset.recentResource || link.querySelector('.material-title, strong')?.textContent || link.textContent;
+    const item = {label:label.trim(), url:link.href};
+    try { localStorage.setItem(recentKey, JSON.stringify([item,...readRecent().filter(row => row.url !== item.url)].slice(0,5))); } catch {}
+  });
+  let shortcuts = [];
+  function renderSuggestions(label, items) {
+    if (!items.length) return;
+    const title = document.createElement('h3');
+    title.textContent = label;
+    results.append(title);
+    for (const item of items) {
+      let destination;
+      try { destination = new URL(item.url, root); } catch { continue; }
+      if (!['http:', 'https:'].includes(destination.protocol)) continue;
+      const link = document.createElement('a');
+      link.href = destination.href;
+      const name = document.createElement('strong');
+      name.textContent = item.lesson ? item.label + ' · Lesson ' + item.lesson : item.label;
+      link.append(name);
+      results.append(link);
+    }
+  }
   function render() {
     results.replaceChildren(); active = -1;
     if (!index || !settings) return;
     if(!window.APG_SEARCH)return;
     const query=input.value.trim();
-    if(!query&&category==='All'){status.textContent='Type a title, lesson number, or concept. Try SCOTUS or Fed 10.';return;}
+    if(!query&&category==='All'){status.textContent='';renderSuggestions('Current lesson',shortcuts);renderSuggestions('Recently opened',readRecent().filter(item=>!shortcuts.some(row=>row.url===item.url)));return;}
     const matches=window.APG_SEARCH.search(window.APG_SEARCH.availableEntries(index,settings),query,category);
     status.textContent = matches.length ? `${matches.length} result${matches.length===1?'':'s'}${matches.length>30?' · showing the first 30':''}${matches.some(item=>item.approximate)?' · includes close spelling matches':''}` : 'No matches. Try a shorter title or another concept.';
     for (const {entry,terms} of matches.slice(0,30)) {
       const link = document.createElement('a'); link.href = new URL(entry.url,root).href;
-      const type = document.createElement('span'); type.className='search-type'; type.textContent=entry.type;
+      const type = document.createElement('span'); type.className='search-type'; type.textContent=entry.type==='Resource' ? (/guided notes/i.test(entry.title)?'Guided Notes':/slides/i.test(entry.title)?'Slides':/concept practice/i.test(entry.title)?'Practice':'Material') : entry.type;
       const title=document.createElement('strong');highlight(title,entry.title,terms);
       const detail=document.createElement('span');detail.className='search-detail';highlight(detail,entry.detail,terms);
       if(new URL(link.href).origin!==location.origin){link.target='_blank';link.rel='noopener';detail.append(document.createTextNode(' · opens a new tab'));}
       link.append(type,title,detail);results.append(link);
     }
+  }
+  function loadShortcuts() {
+    if (window.APG_LESSON_SHORTCUTS) return Promise.resolve();
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = new URL('lesson-shortcuts.js?v=20261127',root);
+      script.onload = script.onerror = resolve;
+      document.head.append(script);
+    });
   }
   async function open() {
     if (dialog.open) return;
@@ -54,7 +94,7 @@
     settings=null;results.replaceChildren();status.textContent='Loading search…';
     try {
       request ||= fetch(new URL('search-index.json?v=20261113-election-archive',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();});
-      [index,settings]=await Promise.all([request,fetch(new URL('site-content.json',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();}),loadEngine()]);render();
+      [index,settings]=await Promise.all([request,fetch(new URL('site-content.json',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();}),loadEngine(),loadShortcuts()]);shortcuts=await window.APG_LESSON_SHORTCUTS?.(settings) || [];render();
     } catch (_) {request=null;status.textContent='Search could not load. Close and reopen to retry, or use Units, Library, and Glossary in the navigation.';}
   }
   button.addEventListener('click',open);
