@@ -45,36 +45,3 @@
 @media(max-width:700px){.home-live{grid-template-columns:1fr;gap:16px}.home-live .election-bar,.home-rotunda{padding:24px}.home-live .election-timing strong{font-size:34px;max-width:22ch}.home-live .election-bar{gap:20px}.home-rotunda{min-height:260px}.home-board-heading h2{font-size:34px}}
 
 .home-board-periods{display:flex;gap:6px;margin-top:12px}.home-board-periods button{background:transparent;border:1px solid var(--line);padding:7px 12px;min-height:38px;font:13px "Public Sans",sans-serif;color:var(--ink);cursor:pointer}.home-board-periods button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.home-board-periods button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-
-#home-lesson-shortcuts:not([hidden]) {
-  display: grid;
-  margin-top: 10px;
-}
-#home-lesson-shortcuts a,
-#home-unit-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  padding: 8px 0;
-  text-decoration: none;
-}
-#home-lesson-shortcuts a {
-  border-bottom: 1px solid var(--line);
-  font: 600 13px/1.4 'IBM Plex Mono', monospace;
-}
-#home-lesson-shortcuts a:hover,
-#home-unit-link:hover {
-  color: var(--teal);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-#home-unit-link {
-  font: 400 12px/1.4 'IBM Plex Mono', monospace;
-  color: var(--muted);
-}
-.home-material-arrow {
-  flex: none;
-  font: 400 17px/1 'Public Sans', sans-serif;
-}

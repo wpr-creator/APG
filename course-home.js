@@ -41,23 +41,6 @@
       card.querySelector('.current-action').textContent = lessonUrl ? 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
-      const unitLink = document.getElementById('home-unit-link');
-      unitLink.href = unitUrl;
-      unitLink.textContent = 'Browse ' + unit.number;
-      const shortcuts = document.getElementById('home-lesson-shortcuts');
-      for (const item of await window.APG_LESSON_SHORTCUTS(settings)) {
-        const link = document.createElement('a');
-        link.href = item.url;
-        link.textContent = item.label;
-        link.dataset.recentResource = item.label + ' · Lesson ' + item.lesson;
-        const arrow = document.createElement('span');
-        arrow.className = 'home-material-arrow';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = new URL(item.url).origin === location.origin ? '→' : '↗';
-        link.append(arrow);
-        shortcuts.append(link);
-      }
-      shortcuts.hidden = !shortcuts.children.length;
     }
     if (settings.classroomUrl) {
       const classroom = new URL(settings.classroomUrl);
