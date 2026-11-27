@@ -45,10 +45,10 @@
 .edge-caption {
   fill:#183630;
   stroke:#f3f0e8;
-  stroke-width:7px;
+  stroke-width:8px;
   stroke-linejoin:round;
   paint-order:stroke fill;
-  font:600 16px 'Public Sans',sans-serif;
+  font:700 22px 'Public Sans',sans-serif;
   pointer-events:all;
 }
 .map-edge:is(.is-active,:hover,:focus-visible) .edge-caption {fill:#91412f}
