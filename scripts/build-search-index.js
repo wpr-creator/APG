@@ -34,6 +34,8 @@ for (const [folder,type] of [['cases','Case'],['docs','Document']]) {
   entries.push({type,title,url:folder+'/'+file,detail:type==='Case'?'Supreme Court case guide':'Foundational document reader'});
  }
 }
+entries.push({type:'Page',title:'Powers in Motion',url:'powers-in-motion.html',
+ detail:'Unit 2 · Checks and balances · Interactive branch diagram and scenarios'});
 // Archived course pages remain discoverable after leaving the homepage.
 entries.push({type:'Page',title:'2026 Midterm election results',url:'election-results-2026.html',
  detail:'School votes · San Diego · California · Governor · Congress · City · propositions'});
