@@ -1,5 +1,6 @@
+@import url('course-type-scale.css?v=20261128');
 .course-choice-label {
-  font: 500 13px/1.45 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  font: 500 var(--type-size-control-label)/var(--type-leading-control) var(--type-reading);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -15,7 +16,7 @@
   background: #fffdf7;
   color: #183630;
   box-shadow: none;
-  font: 400 16px/1.45 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  font: 400 var(--type-size-control)/var(--type-leading-control) var(--type-reading);
   letter-spacing: 0;
   text-transform: none;
 }

@@ -17,9 +17,9 @@ body[data-lesson] .material-action{margin-top:0}
 body[data-lesson] .slides>.resource-destination{color:#d5dece}
 body[data-lesson] .activity-links>a{display:flex;flex-direction:column;padding:22px 24px 20px;min-height:210px;border:1px solid #cbc9bc;background:#eeeee4;text-decoration:none}
 body[data-lesson] .activity-links>a:last-child{border-right:1px solid #cbc9bc}
-body[data-lesson] .activity-links h3{margin:12px 0;font-size:clamp(25px,2.5vw,32px);line-height:1.15;padding-right:20px}
-body[data-lesson] .activity-links p{max-width:none;margin-bottom:20px;font-size:14px;line-height:1.65}
-body[data-lesson] .activity-links .resource-type{color:#8e3a29;font-size:10px;line-height:1.7;padding-right:18px}
+body[data-lesson] .activity-links h3{margin:12px 0;font-size:var(--type-size-card);line-height:var(--type-leading-heading);padding-right:20px}
+body[data-lesson] .activity-links p{max-width:none;margin-bottom:20px;font-size:var(--type-size-caption);line-height:var(--type-leading-body)}
+body[data-lesson] .activity-links .resource-type{color:#8e3a29;font-size:var(--type-size-label);line-height:var(--type-leading-label);padding-right:18px}
 body[data-lesson] .activity-links .resource-destination{margin-top:auto;padding-top:14px;border-top:1px solid #cbc9bc}
 body[data-lesson] .activity-links .arrow{top:20px;right:16px;bottom:auto;font-size:20px}
 body[data-lesson] .case-links a{flex-wrap:wrap;gap:8px 15px;padding:16px 0}

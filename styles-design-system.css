@@ -1,17 +1,8 @@
+@import url('course-type-scale.css?v=20261128');
 @import url('course-fonts.css?v=20261113-complete');
 
 /* APG shared design system: typography, palette, surfaces, and editorial tone. */
 :root {
-  --type-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --type-reading: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
-  --type-label: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
-
-  --type-size-label: clamp(.66rem, .63rem + .12vw, .74rem);
-  --type-size-body: clamp(.98rem, .95rem + .16vw, 1.06rem);
-  --type-size-deck: clamp(1.08rem, 1rem + .38vw, 1.34rem);
-  --type-size-section: clamp(1.45rem, 1.18rem + .8vw, 2.05rem);
-  --type-size-display: clamp(2.35rem, 1.45rem + 3.25vw, 4.55rem);
-
   --ink: #17202b;
   --black: #182838;
   --charcoal: #263b52;

@@ -37,6 +37,27 @@ The full Supreme Court case pages live under `cases/`. Same-named case files at
 the repository root are compatibility redirects retained for old bookmarks.
 Do not add independent content to the root redirect files.
 
+## Typography roles
+
+Use the shared variables in `course-type-scale.css` for new or revised components.
+Choose the role by what the text does. Keep semantic heading levels in the HTML.
+
+| Role | Typeface | Size variable |
+| --- | --- | --- |
+| Page title | Newsreader | `--type-size-display` or the established page hero scale |
+| Section heading | Newsreader | `--type-size-section` |
+| Card or linked resource title | Newsreader | `--type-size-card` |
+| Subheading within a section | Newsreader | `--type-size-subheading` |
+| Introductory copy or essential question | Public Sans | `--type-size-deck` |
+| Body copy, glossary definitions, table text | Public Sans | `--type-size-body` |
+| Captions and supporting text | Public Sans | `--type-size-caption` |
+| Section labels and metadata | IBM Plex Mono | `--type-size-label` |
+| Form controls and field labels | Public Sans | `--type-size-control` and `--type-size-control-label` |
+| Original source passages | Georgia | `--type-size-source` |
+
+The games can use their own type for artwork, titles, and scores. Course
+navigation and student sign-in use the site type system.
+
 ## Legacy application files
 
 Files including `index-app.js`, `data-core.js`, `data-content.js`,

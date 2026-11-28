@@ -9,14 +9,14 @@ body[data-library-reader] :is(.doc-hero-title,.page-hero-title,.document-hero h1
  max-width:19ch; margin:0 0 20px!important; color:#183630!important; font:500 clamp(42px,5.6vw,76px)/1.06 'Newsreader',Georgia,serif!important; letter-spacing:-.045em!important; text-transform:none!important; overflow-wrap:normal!important; text-wrap:balance;
 }
 body[data-library-reader] :is(.doc-hero-cite,.page-hero-sub,.document-hero .byline,.reader-meta) { color:#56665f!important; font:400 14px/1.7 'Public Sans',Arial,sans-serif!important; opacity:1; }
-body[data-library-reader] :is(.case-reader-lead,.reader-hero .lede) { color:#183630; max-width:58ch; font:400 clamp(19px,2vw,24px)/1.55 'Public Sans',Arial,sans-serif; }
-body[data-library-reader] :is(.case-hero-eyebrow,.document-hero .eyebrow,.reader-hero .label) { color:#a9442e!important; font:500 10px/1.7 'IBM Plex Mono',monospace!important; letter-spacing:.08em; margin-bottom:18px; }
+body[data-library-reader] :is(.case-reader-lead,.reader-hero .lede) { color:#183630; max-width:58ch; font:400 var(--type-size-deck)/1.55 var(--type-reading); }
+body[data-library-reader] :is(.case-hero-eyebrow,.document-hero .eyebrow,.reader-hero .label) { color:#a9442e!important; font:500 var(--type-size-label)/var(--type-leading-label) var(--type-label)!important; letter-spacing:.08em; margin-bottom:18px; }
 body[data-library-reader] :is(.doc-context,.doc-context-box,.context) { padding:22px 26px!important; margin:0 0 30px!important; border:1px solid #c0cbb8!important; border-left:3px solid #226d61!important; background:#e9edde!important; border-radius:0!important; box-shadow:none!important; }
 body[data-library-reader] :is(.doc-context-label,.doc-margin-label,.doc-annotation-label,.support h3,.support dt) { color:#8e3a29!important; font:500 10px/1.6 'IBM Plex Mono',monospace!important; letter-spacing:.06em!important; }
 body[data-library-reader] :is(.doc-context-text,.doc-context-text p,.context p) { color:#183630!important; font:400 16px/1.8 'Public Sans',Arial,sans-serif!important; }
 body[data-library-reader] :is(.doc-section,.text-section) { margin:0 0 34px!important; padding:28px 0!important; background:transparent!important; border:0!important; border-top:1px solid #cbc9bc!important; border-radius:0!important; box-shadow:none!important; }
-body[data-library-reader] :is(.doc-section-title,.text-section>h2,.context>h2,.case-reader-section>h2,.reader-section>h2,.document-sources>h2) { color:#183630!important; font:500 clamp(28px,3vw,38px)/1.18 'Newsreader',Georgia,serif!important; letter-spacing:-.025em!important; text-transform:none!important; border:0!important; padding:0!important; margin:0 0 22px!important; text-wrap:balance; }
-body[data-library-reader] :is(.doc-passage-text,.doc-text,.doc-paragraph-text,.original) { color:#183630!important; font:400 clamp(19px,1.7vw,22px)/1.85 Georgia,'Times New Roman',serif!important; letter-spacing:0!important; }
+body[data-library-reader] :is(.doc-section-title,.text-section>h2,.context>h2,.case-reader-section>h2,.reader-section>h2,.document-sources>h2) { color:#183630!important; font:500 var(--type-size-section)/var(--type-leading-heading) var(--type-display)!important; letter-spacing:-.025em!important; text-transform:none!important; border:0!important; padding:0!important; margin:0 0 22px!important; text-wrap:balance; }
+body[data-library-reader] :is(.doc-passage-text,.doc-text,.doc-paragraph-text,.original) { color:#183630!important; font:400 var(--type-size-source)/1.85 var(--type-source)!important; letter-spacing:0!important; }
 body[data-library-reader] :is(.doc-passage-row,.doc-row,.doc-paragraph,.passage) { gap:32px!important; padding:26px 0!important; border-bottom-color:#cbc9bc!important; }
 body[data-library-reader] :is(.doc-margin,.doc-annotation,.support) { background:#e9edde!important; color:#183630!important; padding:18px 20px!important; border:0!important; border-left:2px solid #9aad96!important; border-radius:0!important; box-shadow:none!important; }
 body[data-library-reader] .doc-margin::before { display:none; }
@@ -61,9 +61,9 @@ body[data-library-reader] :is(.doc-main,.reader-content,.case-content,.reader) a
 /* The constitutional-clauses reader retains its paired explanations. */
 body[data-library-reader] :is(.big-idea,.plain,.connection){color:#183630!important;background:#e9edde!important;border:0!important;border-left:2px solid #9aad96!important;padding:20px!important;box-shadow:none!important;font-weight:400}
 body[data-library-reader] .clause{background:transparent!important;border:0!important;border-top:1px solid #cbc9bc!important;padding:28px 0!important}
-body[data-library-reader] .clause h2{font:500 clamp(28px,3vw,38px)/1.18 'Newsreader',Georgia,serif;color:#183630;letter-spacing:-.025em}
+body[data-library-reader] .clause h2{font:500 var(--type-size-section)/var(--type-leading-heading) var(--type-display);color:#183630;letter-spacing:-.025em}
 body[data-library-reader] .clause .original{border-left:2px solid #9aad96;background:#ebe8de;padding:20px}
-body[data-library-reader] :is(.plain-label,.connection-label,.clause-label,.reader>.hero .eyebrow){color:#a9442e;font:500 10px/1.7 'IBM Plex Mono',monospace;letter-spacing:.06em}
+body[data-library-reader] :is(.plain-label,.connection-label,.clause-label,.reader>.hero .eyebrow){color:#a9442e;font:500 var(--type-size-label)/var(--type-leading-label) var(--type-label);letter-spacing:.06em}
 body[data-library-reader] .next-source{color:#183630!important;background:#e9edde!important;border-left:2px solid #226d61!important;font-weight:500}
 body[data-library-reader] .next-source span{color:#354c43!important}
 body[data-library-reader] :is(.doc-context-text,.context p){max-width:80ch}
