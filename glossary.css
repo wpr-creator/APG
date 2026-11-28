@@ -55,7 +55,7 @@ body.glossary-page{background:#f3f0e8!important;color:#183630!important}
 #words .glossary-collection-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #words .word-card{display:flex;flex-direction:column;min-height:190px;padding:24px 24px 46px;border:1px solid #cbc9bc;background:#fffdf8;transition:transform .18s ease,box-shadow .18s ease}
 #words .glossary-collection:nth-child(even) .word-card{background:#e9edde;border-color:#c0cbb8}
-#words .word-card h3{margin:0 0 14px;color:#183630;font:500 clamp(25px,2.3vw,32px)/1.15 'Newsreader',Georgia,serif!important;letter-spacing:-.025em;text-transform:none!important;text-align:left;overflow-wrap:break-word}
+#words .word-card h3{margin:0 0 14px;color:#183630;font:500 var(--type-size-card)/var(--type-leading-heading) var(--type-display)!important;letter-spacing:-.025em;text-transform:none!important;text-align:left;overflow-wrap:break-word}
 #words .word-arrow{top:auto;right:21px;bottom:16px;font-size:22px}
 #words .word-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #18363012;background:#edf0e6}
 #words .word-card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
