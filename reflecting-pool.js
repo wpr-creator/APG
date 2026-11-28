@@ -143,14 +143,60 @@ function selectedPractice() {
   };
 }
 
-function updateAvailability() {
+async function attemptKey(period, name, practice) {
+  const fingerprint = JSON.stringify([period, name.trim().replace(/\s+/g, ' ').toLowerCase(), practice.key, practice.lesson,
+    practice.questions.map(question => [question.prompt, question.correct, question.choices])]);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
+  return 'apg-pool-practice:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function loadAttempt(key, practice, count) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (!Array.isArray(saved?.order) || saved.order.length !== count || new Set(saved.order).size !== count ||
+        !Number.isInteger(saved.position) || saved.position < 0 || saved.position > count ||
+        !saved.answers || !saved.choices ||
+        !saved.order.every(id => Number.isInteger(id) && practice.questions[id] &&
+          Array.isArray(saved.choices[id]) && saved.choices[id].includes(practice.questions[id].correct))) return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
+let availabilityRequest = 0;
+async function updateAvailability() {
+  const request = ++availabilityRequest;
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
-  $('#availability').textContent = count ? `${count} questions` : 'Choose at least one unit or lesson.';
-  $('#begin').disabled = starting || !count || !$('#period').value || !$('#student').value;
+  const period = $('#period').value;
+  const name = $('#student').value;
+  const availability = $('#availability');
+  const button = $('#begin');
   const status = $('#recording-status');
-  status.hidden = !practice.lesson || recording !== false;
-  status.textContent = 'Teacher score recording is unavailable. You can still practice and retry saving your score later.';
+  status.hidden = !practice.lesson;
+  status.textContent = recording === false
+    ? 'Score saving is temporarily unavailable. You can practice and retry saving from the results screen.'
+    : 'Your highest score for this lesson is kept for your teacher.';
+  availability.textContent = !period ? 'Choose your period to get started.'
+    : !name ? 'Choose your name.' : !count ? 'Choose at least one unit or lesson.' : `${count} questions`;
+  button.firstChild.nodeValue = 'Start practice ';
+  button.disabled = true;
+  if (starting || !count || !period || !name) return;
+  availability.textContent = 'Checking for saved progress…';
+  let saved;
+  try { saved = loadAttempt(await attemptKey(period, name, practice), practice, count); } catch {}
+  if (request !== availabilityRequest || starting) return;
+  button.disabled = false;
+  if (saved?.position === count) {
+    button.firstChild.nodeValue = 'View results ';
+    availability.textContent = saved.saved ? 'Completed · score saved' : 'Completed on this device';
+  } else if (saved) {
+    button.firstChild.nodeValue = 'Resume practice ';
+    availability.textContent = `Saved on this device · question ${saved.position + 1} of ${count}`;
+  } else {
+    availability.textContent = `${count} questions`;
+  }
 }
 
 function persist() {
@@ -252,7 +298,7 @@ async function submitScore() {
     session.saved = true;
     try { localStorage.removeItem(pendingKey); } catch {}
     persist();
-    $('#score-status').textContent = 'Your teacher’s record keeps your highest score.';
+    $('#score-status').textContent = 'Saved for your teacher. Your highest score for this lesson is kept.';
   } catch (error) {
     $('#score-status').textContent = error.message === 'Failed to fetch'
       ? 'Could not reach the score sheet. Your result is still on this device.'
@@ -273,14 +319,15 @@ function finish() {
   $('#retry-score').hidden = true;
   $('#retake').disabled = false;
   $('#score-status').textContent = selection.lesson
-    ? session.saved ? 'Your teacher’s record keeps your highest score.' : ''
+    ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
     : 'Review score. This session is not sent to your teacher.';
   submitScore();
 }
 
-function chooseAgain() {
+async function chooseAgain() {
   show('setup');
-  $('#period').focus();
+  await updateAvailability();
+  if (!$('#setup').hidden && !$('#begin').disabled) $('#begin').focus();
 }
 
 $('#settings').addEventListener('change', event => {
@@ -305,15 +352,14 @@ $('#settings').addEventListener('submit', async event => {
   if (!selection.questions.length) return;
   starting = true;
   $('#begin').disabled = true;
+  ++availabilityRequest;
+  $('#begin').firstChild.nodeValue = 'Opening practice… ';
   $('#error').hidden = true;
   student = {name, period};
   try {
-    const fingerprint = JSON.stringify([student.period, name.trim().replace(/\s+/g, ' ').toLowerCase(), selection.key, selection.lesson,
-      selection.questions.map(question => [question.prompt, question.correct, question.choices])]);
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
-    sessionKey = 'apg-pool-practice:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-    try { session = JSON.parse(localStorage.getItem(sessionKey)); } catch { session = null; }
-    if (!session?.order || session.order.length !== Math.min(selection.limit ?? Infinity, selection.questions.length)) newAttempt();
+    sessionKey = await attemptKey(period, name, selection);
+    session = loadAttempt(sessionKey, selection, Math.min(selection.limit ?? Infinity, selection.questions.length));
+    if (!session) newAttempt();
     else if (session.position >= session.order.length) finish();
     else renderQuestion();
   } catch {
