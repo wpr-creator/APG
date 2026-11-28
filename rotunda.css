@@ -88,3 +88,6 @@ body[data-ascent-tier="bronze"] #ascent-gain{font-size:clamp(36px,6vw,54px)}
 @media(max-width:700px){#finish .finish-possible{font-size:11px}}
 
 .board-periods{display:flex;gap:8px;margin:12px 0 18px}.board-periods button{padding:9px 16px;min-height:42px;background:transparent;color:var(--muted);border:1px solid #789b9777;font:14px "IBM Plex Mono",monospace}.board-periods button[aria-pressed="true"]{color:#102635;background:var(--gold);border-color:var(--gold)}.board-periods button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.rotunda-roster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+@media(max-width:460px){.rotunda-roster{grid-template-columns:1fr}}

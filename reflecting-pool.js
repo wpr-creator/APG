@@ -1,3 +1,4 @@
+import {fetchCourseRoster, rosterDisplayName} from './course-roster.js';
 const $ = selector => document.querySelector(selector);
 
 const panelToggle = $('#panel-toggle');
@@ -35,21 +36,6 @@ const reviewLength = 20;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
 let bank, practices, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
 
-const preferredRosterNames = new Map([
-  ['1A:Agustin, Joseph T.', 'Agustin, Joshie'],
-  ['1A:Alvarez, Amaya M.', 'Alvarez, Aiden'],
-  ['2B:Guiao, Caeden Homer C.', 'Guiao, Julianne']
-]);
-
-function rosterDisplayName(period, name) {
-  const preferred = preferredRosterNames.get(`${period}:${name}`);
-  if (preferred) return preferred;
-  const [surname, givenNames] = name.split(/,\s*/, 2);
-  if (!givenNames) return name;
-  const [first, ...middleNames] = givenNames.trim().split(/\s+/);
-  return `${surname}, ${[first, ...middleNames.filter(part => !/^\p{L}\.?$/u.test(part))].join(' ')}`;
-}
-
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
   const names = period?.students ?? [];
@@ -60,14 +46,7 @@ function populateStudents() {
 }
 
 async function loadRoster() {
-  const response = await fetch('content.json', {cache: 'no-store'});
-  if (!response.ok) throw Error('Roster unavailable');
-  const content = await response.json();
-  roster = Array.isArray(content.periods)
-    ? content.periods.filter(period => typeof period.id === 'string' && Array.isArray(period.students) &&
-        period.students.length > 0 && period.students.every(name => typeof name === 'string' && name.trim()))
-    : [];
-  if (!roster.length) throw Error('Roster unavailable');
+  roster = await fetchCourseRoster();
   const select = $('#period');
   select.replaceChildren(new Option('Choose your period', ''));
   for (const period of roster) select.add(new Option(period.label || period.id, period.id));
