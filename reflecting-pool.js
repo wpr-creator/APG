@@ -202,7 +202,7 @@ function show(view) {
   document.body.dataset.view = view === 'setup' ? 'memorial' : 'pool';
   document.body.dataset.playing = String(view !== 'setup');
   scene?.setView(document.body.dataset.view);
-  $('#notes').hidden = true;
+  $('#answer-review').hidden = true;
 }
 
 function renderQuestion() {
@@ -370,22 +370,22 @@ $('#summary-change').addEventListener('click', chooseAgain);
 $('#retake').addEventListener('click', newAttempt);
 $('#retry-score').addEventListener('click', submitScore);
 $('#review').addEventListener('click', () => {
-  $('#note-list').replaceChildren();
+  $('#review-list').replaceChildren();
   const answered = session.order.filter(id => session.answers[id] !== undefined);
-  if (!answered.length) $('#note-list').textContent = 'Your explanations will appear here after you answer.';
+  if (!answered.length) $('#review-list').textContent = 'Your explanations will appear here after you answer.';
   for (const id of answered.slice(-15).reverse()) {
     const question = selection.questions[id];
-    const note = document.createElement('p');
+    const entry = document.createElement('p');
     const title = document.createElement('strong');
     title.textContent = question.correct;
-    note.append(title, document.createElement('br'), document.createTextNode(question.why));
-    $('#note-list').append(note);
+    entry.append(title, document.createElement('br'), document.createTextNode(question.why));
+    $('#review-list').append(entry);
   }
-  $('#notes').hidden = false;
-  $('#close-notes').focus();
+  $('#answer-review').hidden = false;
+  $('#close-review').focus();
 });
-$('#close-notes').addEventListener('click', () => {
-  $('#notes').hidden = true;
+$('#close-review').addEventListener('click', () => {
+  $('#answer-review').hidden = true;
   $('#review').focus();
 });
 

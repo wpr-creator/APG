@@ -2,7 +2,6 @@
   --ink: #183630;
   --teal: #226d61;
   --paper: #f3f0e8;
-  --surface: #fffdf7;
   --line: #cbc9bc;
   --muted: #4e6159;
   --rust: #a9442e;
@@ -65,7 +64,7 @@ body[data-playing="true"] main { padding-top: clamp(132px, 22svh, 270px); }
   backdrop-filter: blur(4px) saturate(1.08);
 }
 h2 { font: 500 var(--type-size-section)/var(--type-leading-heading) var(--serif); letter-spacing: -.025em; margin: 0 0 20px; }
-h3 { font: 500 24px/1.2 var(--serif); }
+#answer-review h3 { font: 500 24px/1.2 var(--serif); }
 fieldset { padding: 0; border: 0; margin: 20px 0 0; min-width: 0; }
 legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 .student-fields { display: grid; grid-template-columns: minmax(106px, 1fr) minmax(0, 1.65fr); gap: 12px; }
@@ -94,10 +93,10 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 .choices button:disabled { opacity: 1; cursor: default; }
 .choices .correct { background: #dde8d4; border-color: #5c8064; }
 .choices .missed { background: #f0e1cf; border-color: #a67b58; }
-#feedback, #notes { font-size: 14px; border-top: 1px solid var(--line); padding-top: 12px; margin: 15px 0; }
+#feedback, #answer-review { font-size: 14px; border-top: 1px solid var(--line); padding-top: 12px; margin: 15px 0; }
 #feedback p { margin: 6px 0; }
-#notes { max-height: 350px; overflow: auto; }
-#note-list p { font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+#answer-review { max-height: 350px; overflow: auto; }
+#review-list p { font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 #stimulus { margin: 0 0 16px; font-size: 14px; line-height: 1.65; border-left: 2px solid var(--line); padding-left: 12px; }
 .table-scroll { overflow: auto; }
 #stimulus table { border-collapse: collapse; width: 100%; font-size: 12px; }
@@ -151,7 +150,7 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
     gap: 12px clamp(18px, 3vw, 36px);
     align-items: start;
   }
-  #practice :is(.panel-top, .panel-bottom, #notes) { grid-column: 1 / -1; }
+  #practice :is(.panel-top, .panel-bottom, #answer-review) { grid-column: 1 / -1; }
   .practice-prompt, .practice-response { min-width: 0; }
   #practice #question { margin: 0; }
   #practice #stimulus { margin: 12px 0 0; }
