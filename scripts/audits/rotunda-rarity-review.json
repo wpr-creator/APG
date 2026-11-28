@@ -5723,6 +5723,364 @@
           "basePoints": 40
         }
       ]
+    },
+    {
+      "id": "trivia-numbered-congress-chambers",
+      "prompt": "Name one of the two chambers of Congress.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "House of Representatives",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Senate",
+          "basePoints": 20
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-national-elected-offices",
+      "prompt": "Name an elected federal office.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "President",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Vice president",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "U.S. senator",
+          "basePoints": 20
+        },
+        {
+          "id": "3",
+          "label": "U.S. representative",
+          "basePoints": 40
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-congress-qualification-age",
+      "prompt": "Name a constitutional qualification for serving in Congress.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Minimum age",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "U.S. citizenship",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Inhabit the state represented",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-legislative-action-verbs",
+      "prompt": "Name one action a congressional committee can take while considering a bill.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Hold hearings",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Amend the bill",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Report the bill",
+          "basePoints": 60
+        },
+        {
+          "id": "3",
+          "label": "Decline to act",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-types-of-democracy-situation",
+      "prompt": "Name a way citizens can participate directly in government decisions.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Vote in a referendum",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Propose a ballot initiative",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Vote at a town meeting",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-bill-of-rights-criminal",
+      "prompt": "Name a protection the Constitution gives people accused of crimes.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Right to counsel",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Right to a speedy trial",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Right against self-incrimination",
+          "basePoints": 40
+        },
+        {
+          "id": "3",
+          "label": "Protection against double jeopardy",
+          "basePoints": 60
+        },
+        {
+          "id": "4",
+          "label": "Right to an impartial jury",
+          "basePoints": 40
+        },
+        {
+          "id": "5",
+          "label": "Right to confront witnesses",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-senate-floor-procedure",
+      "prompt": "Name a tool senators use to manage or prolong debate on the Senate floor.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Filibuster",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Cloture",
+          "basePoints": 60
+        },
+        {
+          "id": "2",
+          "label": "Unanimous consent agreement",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-house-constitutional-roles",
+      "prompt": "Name a constitutional responsibility that belongs specifically to the House.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Originate revenue bills",
+          "basePoints": 40
+        },
+        {
+          "id": "1",
+          "label": "Impeach federal officers",
+          "basePoints": 20
+        },
+        {
+          "id": "2",
+          "label": "Choose the president in a contingent election",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-national-government-state-policy",
+      "prompt": "Name a way the federal government can influence a state policy.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Conditional grants",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Federal mandate",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Preemption",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-article-v-paths",
+      "prompt": "Name a body that can propose or ratify a constitutional amendment under Article V.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Congress",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "State legislatures",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Convention for proposing amendments",
+          "basePoints": 80
+        },
+        {
+          "id": "3",
+          "label": "State ratifying conventions",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-electoral-timing-house",
+      "prompt": "Name a reason members of Congress may feel pressure to follow voters back home.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Reelection",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Competitive district",
+          "basePoints": 60
+        },
+        {
+          "id": "2",
+          "label": "Delegate model",
+          "basePoints": 40
+        },
+        {
+          "id": "3",
+          "label": "Primary challenge",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-congress-control-executive",
+      "prompt": "Name a way Congress can limit what a president wants to do.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Control funding",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Override a veto",
+          "basePoints": 20
+        },
+        {
+          "id": "2",
+          "label": "Reject a nominee",
+          "basePoints": 60
+        },
+        {
+          "id": "3",
+          "label": "Reject a treaty",
+          "basePoints": 60
+        },
+        {
+          "id": "4",
+          "label": "Conduct oversight",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-federalist-ten-mechanisms",
+      "prompt": "Name part of Madison’s solution for controlling the effects of factions in Federalist No. 10.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Representative government",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Large republic",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Many competing interests",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-numbered-federalist-70-unity-advantages",
+      "prompt": "Name an advantage Hamilton associated with having one president in Federalist No. 70.",
+      "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Decision",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Activity",
+          "basePoints": 60
+        },
+        {
+          "id": "2",
+          "label": "Secrecy",
+          "basePoints": 60
+        },
+        {
+          "id": "3",
+          "label": "Dispatch",
+          "basePoints": 80
+        },
+        {
+          "id": "4",
+          "label": "Accountability",
+          "basePoints": 40
+        }
+      ]
     }
   ],
   "reviewed": "2026-11-20"

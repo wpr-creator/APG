@@ -26350,5 +26350,853 @@
       "document": "https://docs.google.com/document/d/1RQht3EUtblFY8--n6kCwOQRMhRFzSkcL8JGb05aH5oQ",
       "section": "Lesson concepts and linked course references"
     }
+  },
+  {
+    "id": "trivia-numbered-congress-chambers",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "family": "congress",
+    "kind": "trivia-category",
+    "prompt": "Name one of the two chambers of Congress.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "House of Representatives",
+        "aliases": [
+          "House",
+          "US House",
+          "United States House of Representatives",
+          "US House of Representatives",
+          "federal House of Representatives",
+          "House of Reps",
+          "U.S. House",
+          "United States House",
+          "U.S. House of Representatives"
+        ],
+        "explanation": "Members represent congressional districts.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Senate",
+        "aliases": [
+          "US Senate",
+          "United States Senate",
+          "federal Senate",
+          "U.S. Senate"
+        ],
+        "explanation": "Each state elects two senators.",
+        "basePoints": 20
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-national-elected-offices",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "family": "elections",
+    "kind": "trivia-category",
+    "prompt": "Name an elected federal office.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "President",
+        "aliases": [
+          "US president",
+          "United States president",
+          "president of the US",
+          "federal president",
+          "presidency",
+          "U.S. president",
+          "president of the U.S.",
+          "president of the United States"
+        ],
+        "explanation": "The Electoral College formally elects the president.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Vice president",
+        "aliases": [
+          "VP",
+          "vice presidency",
+          "vice presidents",
+          "US vice president",
+          "United States vice president",
+          "V P",
+          "U.S. vice president"
+        ],
+        "explanation": "The vice president is elected through the Electoral College.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "U.S. senator",
+        "aliases": [
+          "Senator",
+          "Senate member",
+          "US senators",
+          "United States senator",
+          "United States senators",
+          "senators",
+          "member of the Senate",
+          "members of the Senate",
+          "US senator",
+          "U.S. senator",
+          "U.S. senators"
+        ],
+        "explanation": "Voters in each state elect their senators.",
+        "basePoints": 20
+      },
+      {
+        "id": "3",
+        "label": "U.S. representative",
+        "aliases": [
+          "Representative",
+          "House member",
+          "Member of Congress",
+          "US representatives",
+          "United States representative",
+          "United States representatives",
+          "representatives",
+          "congressperson",
+          "members of Congress",
+          "congress member",
+          "members of the House",
+          "US representative",
+          "U.S. representative",
+          "U.S. representatives"
+        ],
+        "explanation": "Voters in each district elect a House member.",
+        "basePoints": 40
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-congress-qualification-age",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "family": "eligibility",
+    "kind": "trivia-category",
+    "prompt": "Name a constitutional qualification for serving in Congress.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Minimum age",
+        "aliases": [
+          "Age",
+          "25 for the House",
+          "30 for the Senate",
+          "25 years old",
+          "30 years old"
+        ],
+        "explanation": "The minimum age is 25 for the House and 30 for the Senate.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "U.S. citizenship",
+        "aliases": [
+          "Citizenship",
+          "Citizen",
+          "US citizen",
+          "US citizenship",
+          "U.S. citizenship",
+          "United States citizenship",
+          "U.S. citizen",
+          "United States citizen"
+        ],
+        "explanation": "The Constitution requires seven years of citizenship for representatives and nine for senators.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Inhabit the state represented",
+        "aliases": [
+          "State residency",
+          "Residency",
+          "Live in the state"
+        ],
+        "explanation": "Members must inhabit the state they represent when elected.",
+        "basePoints": 60
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-legislative-action-verbs",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "family": "legislation",
+    "kind": "trivia-category",
+    "prompt": "Name one action a congressional committee can take while considering a bill.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Hold hearings",
+        "aliases": [
+          "Hearing",
+          "Hear testimony",
+          "Call witnesses"
+        ],
+        "explanation": "Hearings let the committee gather evidence and hear testimony.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Amend the bill",
+        "aliases": [
+          "Amend",
+          "Mark up",
+          "Markup",
+          "Revise the bill"
+        ],
+        "explanation": "Members can propose and debate changes.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Report the bill",
+        "aliases": [
+          "Send it to the floor",
+          "Report it out",
+          "Advance the bill"
+        ],
+        "explanation": "Reporting a bill sends it onward for possible floor consideration.",
+        "basePoints": 60
+      },
+      {
+        "id": "3",
+        "label": "Decline to act",
+        "aliases": [
+          "Table the bill",
+          "Kill the bill",
+          "Let it die",
+          "Block the bill"
+        ],
+        "explanation": "A committee can prevent a bill from moving forward by taking no action.",
+        "basePoints": 60
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-types-of-democracy-situation",
+    "unit": 1,
+    "lesson": "1.2",
+    "apTopics": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "family": "democracy",
+    "kind": "trivia-category",
+    "prompt": "Name a way citizens can participate directly in government decisions.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-1-2.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Vote in a referendum",
+        "aliases": [
+          "Referendum",
+          "Ballot measure",
+          "Vote on a proposition"
+        ],
+        "explanation": "A referendum lets voters decide a policy question directly.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Propose a ballot initiative",
+        "aliases": [
+          "Initiative",
+          "Petition for an initiative"
+        ],
+        "explanation": "An initiative lets citizens propose a measure for the ballot.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Vote at a town meeting",
+        "aliases": [
+          "Town meeting",
+          "Town hall vote"
+        ],
+        "explanation": "Some town meetings let residents vote directly on local decisions.",
+        "basePoints": 60
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-bill-of-rights-criminal",
+    "unit": 1,
+    "lesson": "1.1",
+    "apTopics": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "family": "rights",
+    "kind": "trivia-category",
+    "prompt": "Name a protection the Constitution gives people accused of crimes.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-1-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Right to counsel",
+        "aliases": [
+          "Lawyer",
+          "Attorney",
+          "Right to a lawyer"
+        ],
+        "explanation": "The Sixth Amendment protects the right to assistance of counsel.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Right to a speedy trial",
+        "aliases": [
+          "Speedy trial"
+        ],
+        "explanation": "The Sixth Amendment protects the right to a speedy trial.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Right against self-incrimination",
+        "aliases": [
+          "Right to remain silent",
+          "Plead the fifth",
+          "Self incrimination"
+        ],
+        "explanation": "The Fifth Amendment protects people from compelled self-incrimination.",
+        "basePoints": 40
+      },
+      {
+        "id": "3",
+        "label": "Protection against double jeopardy",
+        "aliases": [
+          "Double jeopardy",
+          "Can’t be tried twice",
+          "cannot be tried twice",
+          "cant be tried twice",
+          "cannot be tried twice for the same offense",
+          "no double jeopardy for the same crime",
+          "no trial twice for the same crime"
+        ],
+        "explanation": "The Fifth Amendment protects against being put in jeopardy twice for the same offense.",
+        "basePoints": 60
+      },
+      {
+        "id": "4",
+        "label": "Right to an impartial jury",
+        "aliases": [
+          "Trial by jury",
+          "Jury trial",
+          "Impartial jury"
+        ],
+        "explanation": "The Sixth Amendment protects the right to an impartial jury in criminal prosecutions.",
+        "basePoints": 40
+      },
+      {
+        "id": "5",
+        "label": "Right to confront witnesses",
+        "aliases": [
+          "Confrontation clause",
+          "Cross examination"
+        ],
+        "explanation": "The Sixth Amendment protects the right to confront adverse witnesses.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-senate-floor-procedure",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.2"
+    ],
+    "difficulty": 4,
+    "family": "congress",
+    "kind": "trivia-category",
+    "prompt": "Name a tool senators use to manage or prolong debate on the Senate floor.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Filibuster",
+        "aliases": [
+          "Filibustering",
+          "Extended debate"
+        ],
+        "explanation": "A filibuster can delay or block action.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Cloture",
+        "aliases": [
+          "Invoke cloture",
+          "End debate"
+        ],
+        "explanation": "Cloture is a procedure for limiting debate.",
+        "basePoints": 60
+      },
+      {
+        "id": "2",
+        "label": "Unanimous consent agreement",
+        "aliases": [
+          "Unanimous consent",
+          "UC agreement",
+          "U.C. agreement"
+        ],
+        "explanation": "Senators may agree to terms for considering a measure if no senator objects.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-house-constitutional-roles",
+    "unit": 2,
+    "lesson": "2.1",
+    "apTopics": [
+      "2.1"
+    ],
+    "difficulty": 4,
+    "family": "house",
+    "kind": "trivia-category",
+    "prompt": "Name a constitutional responsibility that belongs specifically to the House.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-1.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Originate revenue bills",
+        "aliases": [
+          "Start tax bills",
+          "Revenue bills",
+          "Origination clause",
+          "introduce revenue bills",
+          "originate tax bills",
+          "revenue bill origination",
+          "initiate tax bills"
+        ],
+        "explanation": "Bills for raising revenue must originate in the House.",
+        "basePoints": 40
+      },
+      {
+        "id": "1",
+        "label": "Impeach federal officers",
+        "aliases": [
+          "Impeachment",
+          "Bring articles of impeachment",
+          "Impeach the president"
+        ],
+        "explanation": "The House has the sole power of impeachment.",
+        "basePoints": 20
+      },
+      {
+        "id": "2",
+        "label": "Choose the president in a contingent election",
+        "aliases": [
+          "Contingent election",
+          "Elect the president if no majority",
+          "elect president",
+          "choose the president if no electoral majority",
+          "choose the president when no one wins the Electoral College",
+          "contingent presidential election"
+        ],
+        "explanation": "If no presidential candidate wins an electoral majority, the House chooses under the Twelfth Amendment.",
+        "basePoints": 100
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-national-government-state-policy",
+    "unit": 1,
+    "lesson": "1.5",
+    "apTopics": [
+      "1.7"
+    ],
+    "difficulty": 5,
+    "family": "federalism",
+    "kind": "trivia-category",
+    "prompt": "Name a way the federal government can influence a state policy.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-1-5.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Conditional grants",
+        "aliases": [
+          "Grants with conditions",
+          "Federal funding conditions",
+          "Grants in aid"
+        ],
+        "explanation": "Congress can attach qualifying conditions to federal funds.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Federal mandate",
+        "aliases": [
+          "Mandate",
+          "Unfunded mandate"
+        ],
+        "explanation": "Federal law can require certain actions by states within federal authority.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Preemption",
+        "aliases": [
+          "Federal preemption",
+          "Supremacy clause",
+          "Supremacy"
+        ],
+        "explanation": "Valid federal law can displace conflicting state law.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-article-v-paths",
+    "unit": 1,
+    "lesson": "1.3",
+    "apTopics": [
+      "1.5"
+    ],
+    "difficulty": 5,
+    "family": "amendments",
+    "kind": "trivia-category",
+    "prompt": "Name a body that can propose or ratify a constitutional amendment under Article V.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-1-3.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Congress",
+        "aliases": [
+          "House and Senate",
+          "Both houses of Congress",
+          "US Congress",
+          "United States Congress",
+          "Congress of the United States",
+          "federal legislature",
+          "U.S. Congress"
+        ],
+        "explanation": "Two-thirds of each chamber can propose an amendment.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "State legislatures",
+        "aliases": [
+          "State legislature",
+          "Legislatures of the states"
+        ],
+        "explanation": "Three-fourths of state legislatures can ratify when Congress selects that mode.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Convention for proposing amendments",
+        "aliases": [
+          "Constitutional convention",
+          "National convention",
+          "Article V convention"
+        ],
+        "explanation": "Congress calls a proposal convention on application of two-thirds of state legislatures.",
+        "basePoints": 80
+      },
+      {
+        "id": "3",
+        "label": "State ratifying conventions",
+        "aliases": [
+          "State conventions",
+          "Ratifying conventions",
+          "ratification conventions"
+        ],
+        "explanation": "Three-fourths of state conventions can ratify when Congress selects that mode.",
+        "basePoints": 100
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-electoral-timing-house",
+    "unit": 2,
+    "lesson": "2.2",
+    "apTopics": [
+      "2.3"
+    ],
+    "difficulty": 6,
+    "family": "representation",
+    "kind": "trivia-category",
+    "prompt": "Name a reason members of Congress may feel pressure to follow voters back home.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-2.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Reelection",
+        "aliases": [
+          "Elections",
+          "Election pressure",
+          "Want to get reelected"
+        ],
+        "explanation": "Members may need constituent support to win another term.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Competitive district",
+        "aliases": [
+          "Swing district",
+          "Close election",
+          "Competitive election"
+        ],
+        "explanation": "A close race can make small shifts in voter support decisive.",
+        "basePoints": 60
+      },
+      {
+        "id": "2",
+        "label": "Delegate model",
+        "aliases": [
+          "Delegate",
+          "Delegate representation",
+          "Constituent preferences"
+        ],
+        "explanation": "Delegates prioritize the views of the people they represent.",
+        "basePoints": 40
+      },
+      {
+        "id": "3",
+        "label": "Primary challenge",
+        "aliases": [
+          "Primary election",
+          "Primary challenger"
+        ],
+        "explanation": "Members may also face competition from within their party.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-congress-control-executive",
+    "unit": 2,
+    "lesson": "2.3",
+    "apTopics": [
+      "2.5"
+    ],
+    "difficulty": 6,
+    "family": "checks",
+    "kind": "trivia-category",
+    "prompt": "Name a way Congress can limit what a president wants to do.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-3.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Control funding",
+        "aliases": [
+          "Power of the purse",
+          "Appropriations",
+          "Cut funding"
+        ],
+        "explanation": "Congress controls appropriations.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Override a veto",
+        "aliases": [
+          "Veto override",
+          "Override",
+          "overriding a veto",
+          "override presidential veto",
+          "overriding presidential vetoes",
+          "overriding vetoes",
+          "veto overrides",
+          "override the presidents veto",
+          "overrule a veto"
+        ],
+        "explanation": "Two-thirds of each chamber can override a regular veto.",
+        "basePoints": 20
+      },
+      {
+        "id": "2",
+        "label": "Reject a nominee",
+        "aliases": [
+          "Deny confirmation",
+          "Senate confirmation",
+          "Reject appointments"
+        ],
+        "explanation": "The Senate can decline to confirm nominees for offices requiring its consent.",
+        "basePoints": 60
+      },
+      {
+        "id": "3",
+        "label": "Reject a treaty",
+        "aliases": [
+          "Treaty consent",
+          "Refuse treaty consent"
+        ],
+        "explanation": "A treaty requires consent from two-thirds of senators present.",
+        "basePoints": 60
+      },
+      {
+        "id": "4",
+        "label": "Conduct oversight",
+        "aliases": [
+          "Oversight",
+          "Hearings",
+          "Investigate"
+        ],
+        "explanation": "Congress can investigate executive actions and hold oversight hearings.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-federalist-ten-mechanisms",
+    "unit": 1,
+    "lesson": "1.2",
+    "apTopics": [
+      "1.2"
+    ],
+    "difficulty": 7,
+    "family": "founding-documents",
+    "kind": "trivia-category",
+    "prompt": "Name part of Madison’s solution for controlling the effects of factions in Federalist No. 10.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-1-2.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Representative government",
+        "aliases": [
+          "Representation",
+          "Elected representatives",
+          "Republic"
+        ],
+        "explanation": "Madison argued representatives can refine public views.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Large republic",
+        "aliases": [
+          "Extended republic",
+          "Large sphere",
+          "Extended sphere"
+        ],
+        "explanation": "A larger republic encompasses more diverse interests.",
+        "basePoints": 40
+      },
+      {
+        "id": "2",
+        "label": "Many competing interests",
+        "aliases": [
+          "Pluralism",
+          "Diverse interests",
+          "Competing factions",
+          "Many factions"
+        ],
+        "explanation": "A variety of interests makes it harder for one faction to form a lasting oppressive majority.",
+        "basePoints": 80
+      }
+    ]
+  },
+  {
+    "id": "trivia-numbered-federalist-70-unity-advantages",
+    "unit": 2,
+    "lesson": "2.3",
+    "apTopics": [
+      "2.6"
+    ],
+    "difficulty": 7,
+    "family": "executive",
+    "kind": "trivia-category",
+    "prompt": "Name an advantage Hamilton associated with having one president in Federalist No. 70.",
+    "hint": "Name one thing that fits.",
+    "href": "lesson-2-3.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Decision",
+        "aliases": [
+          "Decisiveness",
+          "Choose a course of action"
+        ],
+        "explanation": "One leader can choose a course of action.",
+        "basePoints": 20
+      },
+      {
+        "id": "1",
+        "label": "Activity",
+        "aliases": [
+          "Action",
+          "Putting the choice into action"
+        ],
+        "explanation": "A single executive can carry out decisions.",
+        "basePoints": 60
+      },
+      {
+        "id": "2",
+        "label": "Secrecy",
+        "aliases": [
+          "Confidentiality",
+          "Keep plans secret"
+        ],
+        "explanation": "A unified executive can protect sensitive plans.",
+        "basePoints": 60
+      },
+      {
+        "id": "3",
+        "label": "Dispatch",
+        "aliases": [
+          "Speed",
+          "Swift action",
+          "Act quickly"
+        ],
+        "explanation": "One executive can act promptly when delay matters.",
+        "basePoints": 80
+      },
+      {
+        "id": "4",
+        "label": "Accountability",
+        "aliases": [
+          "Responsibility",
+          "Clear responsibility",
+          "Know who to blame"
+        ],
+        "explanation": "The public can identify who made the decision.",
+        "basePoints": 40
+      }
+    ]
   }
 ]

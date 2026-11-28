@@ -1,6 +1,20 @@
 {
   "description": "Independent student-style phrases, including valid everyday wording, ambiguity, spelling slips, and near-but-wrong government claims.",
   "accepted": [
+    ["numbered-congress-chambers", "US House", "House of Representatives"],
+    ["numbered-national-elected-offices", "VP", "Vice president"],
+    ["numbered-congress-qualification-age", "25 years old", "Minimum age"],
+    ["numbered-legislative-action-verbs", "hear testimony", "Hold hearings"],
+    ["numbered-types-of-democracy-situation", "vote on a proposition", "Vote in a referendum"],
+    ["numbered-bill-of-rights-criminal", "plead the fifth", "Right against self-incrimination"],
+    ["numbered-senate-floor-procedure", "end debate", "Cloture"],
+    ["numbered-house-constitutional-roles", "start tax bills", "Originate revenue bills"],
+    ["numbered-national-government-state-policy", "federal funding conditions", "Conditional grants"],
+    ["numbered-article-v-paths", "ratifying conventions", "State ratifying conventions"],
+    ["numbered-electoral-timing-house", "want to get reelected", "Reelection"],
+    ["numbered-congress-control-executive", "cut funding", "Control funding"],
+    ["numbered-federalist-ten-mechanisms", "extended sphere", "Large republic"],
+    ["numbered-federalist-70-unity-advantages", "know who to blame", "Accountability"],
     [
       "branches",
       "law enforcing branch",

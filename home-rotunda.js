@@ -12,7 +12,7 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Number.isInteger(data.players)||data.players<0||!Array.isArray(data.rows))throw Error('Invalid standings');
     const rows=data.rows.slice(0,3);
     if(rows.some(row=>typeof row.nickname!=='string'||row.nickname.length>60||!Number.isInteger(row.rank)||row.rank<1||!Number.isInteger(row.score)||row.score<0||row.score>(period==='alltime'?Number.MAX_SAFE_INTEGER:700)))throw Error('Invalid score');
-    showDate(data.date);date.hidden=period==='alltime';
+    showDate(data.date);if(period==='daily'&&Number.isInteger(data.number))date.textContent='No. '+data.number+' · '+date.textContent;date.hidden=period==='alltime';
     const next=JSON.stringify([data.date,rows]);
     if(next!==signature){list.replaceChildren();for(const row of rows){const li=document.createElement('li');for(const [className,text]of [['home-board-rank',String(row.rank)],['home-board-name',row.nickname],['home-board-points',row.score+' pts']]){const span=document.createElement('span');span.className=className;span.textContent=text;li.append(span);}list.append(li);}signature=next;}
     list.hidden=!rows.length;

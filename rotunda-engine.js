@@ -22,12 +22,45 @@ function hash(s){let n=2166136261;for(const c of s){n^=c.charCodeAt(0);n=Math.im
 function shuffle(list,seed){const a=[...list];let n=hash(seed);for(let i=a.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;const j=n%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function dateKey(date=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);}
 function deck(bank,mode,units,seed){const selected=units==='all'?[1,2,3,4,5]:(Array.isArray(units)?units:[units]).map(Number).filter(u=>Number.isInteger(u)&&u>=1&&u<=5);const list=bank.filter(p=>selected.includes(p.unit));return shuffle(list,seed).slice(0,7);}
-function schoolSchedule(date=new Date()){const today=dateKey(date),d=new Date(today+'T12:00:00Z'),day=d.getUTCDay(),shift=n=>{const copy=new Date(d);copy.setUTCDate(copy.getUTCDate()+n);return copy.toISOString().slice(0,10);};return{today,activeDate:day===6?shift(-1):day===0?shift(-2):today,open:day>0&&day<6,nextDate:shift(day===5?3:day===6?2:1)};}
+function nextDateKey(day) {
+  const date = new Date(day + 'T12:00:00Z');
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0,10);
+}
+function isSchoolDay(day, calendar) {
+  const weekday = new Date(day + 'T12:00:00Z').getUTCDay();
+  return calendar.gameWeekdays.includes(weekday) &&
+    !calendar.closures.some(([first,last]) => day >= first && day <= last);
+}
+function numberedSchedule(today, calendar) {
+  let activeDate = null, nextDate = null, number = 0;
+  for (let day = calendar.firstGame; day <= calendar.lastSchoolDay; day = nextDateKey(day)) {
+    if (!isSchoolDay(day,calendar)) continue;
+    if (day > today) {
+      nextDate = day;
+      break;
+    }
+    activeDate = day;
+    number++;
+  }
+  return {today,activeDate,open:activeDate===today,nextDate,number:number||null,nextNumber:nextDate?number+1:null};
+}
+function gameNumber(day, calendar) {
+  if (!calendar || day < calendar.firstGame || day > calendar.lastSchoolDay) return null;
+  const schedule = numberedSchedule(day,calendar);
+  return schedule.open ? schedule.number : null;
+}
+function schoolSchedule(date=new Date(),calendar) {
+  const today=dateKey(date);
+  if (calendar) return numberedSchedule(today,calendar);
+  const d=new Date(today+'T12:00:00Z'),day=d.getUTCDay(),shift=n=>{const copy=new Date(d);copy.setUTCDate(copy.getUTCDate()+n);return copy.toISOString().slice(0,10);};
+  return {today,activeDate:day===6?shift(-1):day===0?shift(-2):today,open:day>0&&day<6,nextDate:shift(day===5?3:day===6?2:1)};
+}
 function courseBank(bank,curriculum){const[maxUnit,maxTopic]=curriculum.apTopicLimit.split('.').map(Number);return bank.filter(p=>curriculum.lessons.includes(p.lesson)&&p.apTopics.every(topic=>{const[unit,n]=topic.split('.').map(Number);return unit>0&&(unit<maxUnit||unit===maxUnit&&n<=maxTopic);}));}
 function legacyCourseDeck(bank,curriculum,day){const active=courseBank(bank,curriculum),groups=curriculum.units.map(unit=>shuffle(active.filter(p=>p.unit===unit),curriculum.id+'|unit|'+unit)),sequence=[];for(let i=0;groups.some(g=>i<g.length);i++)for(const group of groups)if(group[i])sequence.push(group[i]);if(!sequence.length)return[];const days=Math.floor((Date.parse(day+'T12:00:00Z')-Date.parse('2020-01-06T12:00:00Z'))/86400000),ordinal=Math.floor(days/7)*5+Math.min(days%7,5),count=Math.min(curriculum.promptsPerDay,sequence.length),start=ordinal*count%sequence.length;return shuffle(Array.from({length:count},(_,i)=>sequence[(start+i)%sequence.length]),day+'|'+curriculum.id);}
 function effectiveCurriculum(curriculum,day){return curriculum.previous&&day<curriculum.effectiveFrom?curriculum.previous:curriculum;}
 function selectBank(current,previous,curriculum,day){return effectiveCurriculum(curriculum,day)===curriculum.previous?previous:current;}
-function courseDeck(bank,curriculum,day){const c=effectiveCurriculum(curriculum,day);if(!c.roundDifficulties)return legacyCourseDeck(bank,c,day);const active=courseBank(bank,c),override=c.dailyOverrides?.[day];if(override){const deck=override.map(id=>active.find(p=>p.id===id));if(deck.length!==c.promptsPerDay||deck.some(p=>!p)||new Set(override).size!==override.length)throw Error('Invalid daily category set.');return deck;}const days=Math.floor((Date.parse(day+'T12:00:00Z')-Date.parse('2020-01-06T12:00:00Z'))/86400000),ordinal=Math.floor(days/7)*5+Math.min(days%7,5),chosen=[],families=new Set(),usedByPool={};for(let index=0;index<c.roundDifficulties.length;index++){const difficulty=c.roundDifficulties[index],kind=c.pyramidFrom&&day>=c.pyramidFrom?'regular':index===6?'letter':index===5?'advanced':'regular',key=difficulty+'|'+kind,pool=shuffle(active.filter(p=>p.difficulty===difficulty&&(kind==='letter'?p.kind==='letter-category':kind==='advanced'?p.kind!=='letter-category':true)),c.revision+'|'+key),slots=kind==='regular'?c.roundDifficulties.filter(n=>n===difficulty).length:1,start=(ordinal*slots+(usedByPool[key]||0))%pool.length;usedByPool[key]=(usedByPool[key]||0)+1;const ordered=Array.from({length:pool.length},(_,i)=>pool[(start+i)%pool.length]),units=new Set(chosen.map(p=>p.unit)),eligible=p=>p&&!chosen.some(q=>q.id===p.id),differentUnit=p=>index<5||units.size!==1||!c.units.some(u=>!units.has(u))||!units.has(p.unit);let pick=ordered.find(p=>eligible(p)&&!families.has(p.family)&&differentUnit(p))||ordered.find(p=>eligible(p)&&!families.has(p.family))||ordered.find(eligible);if(pick){chosen.push(pick);families.add(pick.family);}}return chosen;}
+function courseDeck(bank,curriculum,day){const c=effectiveCurriculum(curriculum,day);if(!c.roundDifficulties)return legacyCourseDeck(bank,c,day);const active=courseBank(bank,c),override=c.dailyOverrides?.[day];if(override){const deck=override.map(id=>active.find(p=>p.id===id));if(deck.length!==c.promptsPerDay||deck.some(p=>!p)||new Set(override).size!==override.length)throw Error('Invalid daily category set.');return deck;}const days=Math.floor((Date.parse(day+'T12:00:00Z')-Date.parse('2020-01-06T12:00:00Z'))/86400000),number=gameNumber(day,c.schoolCalendar),ordinal=number===null?Math.floor(days/7)*5+Math.min(days%7,5):number-1,chosen=[],families=new Set(),usedByPool={};for(let index=0;index<c.roundDifficulties.length;index++){const difficulty=c.roundDifficulties[index],kind=c.pyramidFrom&&day>=c.pyramidFrom?'regular':index===6?'letter':index===5?'advanced':'regular',key=difficulty+'|'+kind,pool=shuffle(active.filter(p=>p.difficulty===difficulty&&(kind==='letter'?p.kind==='letter-category':kind==='advanced'?p.kind!=='letter-category':true)),c.revision+(number===null?'':'|numbered')+'|'+key),slots=kind==='regular'?c.roundDifficulties.filter(n=>n===difficulty).length:1,start=(ordinal*slots+(usedByPool[key]||0))%pool.length;usedByPool[key]=(usedByPool[key]||0)+1;const ordered=Array.from({length:pool.length},(_,i)=>pool[(start+i)%pool.length]),units=new Set(chosen.map(p=>p.unit)),eligible=p=>p&&!chosen.some(q=>q.id===p.id),differentUnit=p=>index<5||units.size!==1||!c.units.some(u=>!units.has(u))||!units.has(p.unit);let pick=ordered.find(p=>eligible(p)&&!families.has(p.family)&&differentUnit(p))||ordered.find(p=>eligible(p)&&!families.has(p.family))||ordered.find(eligible);if(pick){chosen.push(pick);families.add(pick.family);}}return chosen;}
 function answerPoints(prompt,answerId,count,total){const answer=prompt?.answers.find(a=>a.id===answerId),base=answer?.basePoints,prior={20:.70,40:.45,60:.25,80:.13,100:.04},share=prior[base]===undefined?count/Math.max(1,total):(count+prior[base]*20)/(Math.max(1,total)+20);return share<=.1?100:share<=.2?80:share<=.35?60:share<=.5?40:20;}
-const api={normalize,match,ranks,rankFor,shuffle,dateKey,deck,schoolSchedule,courseBank,courseDeck,effectiveCurriculum,selectBank,answerPoints};root.RotundaEngine=api;if(typeof module!=='undefined')module.exports=api;
+const api={normalize,match,ranks,rankFor,shuffle,dateKey,deck,schoolSchedule,gameNumber,courseBank,courseDeck,effectiveCurriculum,selectBank,answerPoints};root.RotundaEngine=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

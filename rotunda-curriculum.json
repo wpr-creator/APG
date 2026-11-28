@@ -19,7 +19,7 @@
   "weekdaysOnly": true,
   "promptsPerDay": 7,
   "secondsPerPrompt": 25,
-  "bankSize": 126,
+  "bankSize": 140,
   "revision": "government-categories-20261120-pyramid",
   "effectiveFrom": "2026-11-19",
   "previous": {
@@ -87,5 +87,37 @@
   ],
   "promptReplacements": {
     "trivia-notes-cooperation-obstacles": "trivia-policy-agenda-tools"
+  },
+  "schoolCalendar": {
+    "firstGame": "2026-11-30",
+    "lastSchoolDay": "2027-05-27",
+    "gameWeekdays": [1, 2, 4, 5],
+    "closures": [
+      [
+        "2026-12-21",
+        "2027-01-01",
+        "Winter Break"
+      ],
+      [
+        "2027-01-04",
+        "2027-01-04",
+        "Teacher PD Day"
+      ],
+      [
+        "2027-01-18",
+        "2027-01-18",
+        "Martin Luther King Jr. Day"
+      ],
+      [
+        "2027-02-12",
+        "2027-02-15",
+        "Presidents’ Day"
+      ],
+      [
+        "2027-03-29",
+        "2027-04-02",
+        "Spring Break"
+      ]
+    ]
   }
 }
