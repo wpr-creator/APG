@@ -1,0 +1,47 @@
+.course-choice-label {
+  font: 500 13px/1.45 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:is(select, input).course-choice {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #a9b3a4;
+  border-radius: 0;
+  background: #fffdf7;
+  color: #183630;
+  box-shadow: none;
+  font: 400 16px/1.45 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+select.course-choice {
+  appearance: none;
+  padding-inline-end: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%233a5b51' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 11px center;
+  background-size: 15px;
+  background-repeat: no-repeat;
+}
+
+:is(select, input).course-choice:enabled:hover { border-color: #226d61; }
+:is(select, input).course-choice:focus-visible {
+  outline: 3px solid #226d61;
+  outline-offset: 3px;
+}
+:is(select, input).course-choice:disabled {
+  opacity: 1;
+  color: #52635b;
+  background-color: #e8ebe2;
+  cursor: default;
+}
+input.course-choice::placeholder { color: #52635b; }
+
+@media (forced-colors: active) {
+  select.course-choice { appearance: auto; background-image: none; }
+}

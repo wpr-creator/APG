@@ -2170,7 +2170,7 @@
     status.textContent = question ? "Choose your class period and name. Your response will be sent to Mr. Rogers." : "";
     if (!question || !exitRoster.length) return;
     const selected = periodSelect.value;
-    periodSelect.replaceChildren(new Option("CHOOSE YOUR PERIOD", ""));
+    periodSelect.replaceChildren(new Option("Choose your period", ""));
     exitRoster.forEach(period => periodSelect.add(new Option(period.label, period.id)));
     if (exitRoster.some(period => period.id === selected)) periodSelect.value = selected;
     populateExitStudents();
@@ -2202,7 +2202,7 @@
     const periodId = document.getElementById("exit-period").value;
     const studentSelect = document.getElementById("exit-student");
     const period = exitRoster.find(item => item.id === periodId);
-    studentSelect.replaceChildren(new Option(period ? "CHOOSE YOUR NAME" : "CHOOSE YOUR PERIOD FIRST", ""));
+    studentSelect.replaceChildren(new Option(period ? "Choose your name" : "Choose a period first", ""));
     (period?.students || []).forEach(name => studentSelect.add(new Option(name, name)));
     studentSelect.disabled = !period;
     validateExitTicket();

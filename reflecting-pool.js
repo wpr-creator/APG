@@ -69,8 +69,8 @@ async function loadRoster() {
     : [];
   if (!roster.length) throw Error('Roster unavailable');
   const select = $('#period');
-  select.replaceChildren(new Option('Select', ''));
-  for (const period of roster) select.add(new Option(period.id, period.id));
+  select.replaceChildren(new Option('Choose your period', ''));
+  for (const period of roster) select.add(new Option(period.label || period.id, period.id));
   select.disabled = false;
   populateStudents();
   if (bank) updateAvailability();
