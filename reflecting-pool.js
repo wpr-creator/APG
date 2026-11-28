@@ -147,7 +147,7 @@ async function attemptKey(period, name, practice) {
   const fingerprint = JSON.stringify([period, name.trim().replace(/\s+/g, ' ').toLowerCase(), practice.key, practice.lesson,
     practice.questions.map(question => [question.prompt, question.correct, question.choices])]);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
-  return 'apg-pool-practice:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  return 'apg-pool-practice:2026-11-28:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
 function loadAttempt(key, practice, count) {
