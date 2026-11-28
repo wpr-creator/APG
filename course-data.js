@@ -51,9 +51,9 @@ window.COURSE_DATA = {
       resources: [
         { id: "u1-101-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.1 The Founding Promise Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "reflecting-pool.html?practice=unit1-founding-promise-concept-practice" },
         { id: "u1-102-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.2 Democracy, Filtered Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "reflecting-pool.html?practice=unit1-democracy-filtered-concept-practice" },
-        { id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3–1.5 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-history-concept-practice.html" },
-        { id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.6 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-16-concept-practice.html" },
-        { id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.7–1.9 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-17-19-concept-practice.html" },
+        { id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3 The History Lesson Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-history-concept-practice.html" },
+        { id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.4 Ambition Checks Ambition Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-16-concept-practice.html" },
+        { id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.5 …but a composition of both. Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-17-19-concept-practice.html" },
         { id: "u1-practice-frqs", lesson: "CONCEPT PRACTICE", title: "CONSTITUTIONAL AMENDMENTS", note: "CONCEPT APPLICATION · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-practice-frqs.html" },
         { id: "u1-education-frq", lesson: "CONCEPT PRACTICE", title: "THE FEDERAL ROLE IN EDUCATION", note: "ARGUMENT ESSAY · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-education-frq.html" },
         { id: "u1-federalism-frq", lesson: "CONCEPT PRACTICE", title: "FEDERALISM'S DESIGN", note: "ARGUMENT ESSAY · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-federalism-frq.html" },
@@ -107,20 +107,20 @@ window.COURSE_DATA = {
           { id: "u2-201-lesson-slides", title: "2.1 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-21-two-houses-one-congress", category: "guided-notes" },
           { id: "u2-201-bill-to-law-notes", title: "FROM BILL TO LAW", note: "FOCUSED LESSON · PDF", group: "Focused Lessons", url: "assets/handouts/unit2/from-bill-to-law.pdf", category: "guided-notes" },
           { id: "u2-201-follow-the-money-notes", title: "FOLLOW THE MONEY", note: "FOCUSED LESSON · PDF", group: "Focused Lessons", url: "assets/handouts/unit2/follow-the-money.pdf", category: "guided-notes" },
-          { id: "u2-21-22-concept-practice", title: "2.1–2.2 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", group: "Practice", category: "guided-notes", url: "unit2-concept-practice.html" }
+          { id: "u2-21-22-concept-practice", title: "2.1 Two Houses, One Congress Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", group: "Practice", category: "guided-notes", url: "unit2-concept-practice.html" }
         ],
         "2.2": [
           { id: "u2-202-guided-notes", title: "2.2 GUIDED NOTES · WHOSE CONGRESS?", note: "GOOGLE DOC", group: "Guided Notes & Handouts", url: "https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv", category: "guided-notes" },
           { id: "u2-202-lesson-slides", title: "2.2 LESSON SLIDES · WHOSE CONGRESS?", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-22-whose-congress", category: "guided-notes" },
           { id: "u2-202-gerrymander-game", title: "GERRYMANDER", note: "A Voting District Puzzle Game", group: "Practice", url: "https://gametheorytest.com/gerry/game/", category: "interactive" },
-          { id: "u2-203-concept-practice", title: "TOPIC 2.3 CONCEPT PRACTICE", note: "PRACTICE · CASES · IMMEDIATE FEEDBACK", group: "Practice", category: "concept-practice", url: "unit2-topic-23-concept-practice.html" },
+          { id: "u2-203-concept-practice", title: "2.2 Whose Congress? Concept Practice", note: "PRACTICE · CASES · IMMEDIATE FEEDBACK", group: "Practice", category: "concept-practice", url: "unit2-topic-23-concept-practice.html" },
           { id: "u2-202-districting-frq", title: "DISTRICTING FRQ PRACTICE", note: "GOOGLE DOC · TWO CASE COMPARISONS", group: "Practice", category: "assessment", url: "https://docs.google.com/document/d/1eVUxrwW_t8AhvMXx8suKBGoQMMMcpuZrWkr5HRJcsqE/edit?tab=t.0" },
           { id: "u2-202-districting-frq-scoring", title: "DISTRICTING FRQ SCORING GUIDE", note: "WEB GUIDE · SELF-CHECK", group: "Practice", category: "assessment", url: "unit2-districting-frq-scoring.html" }
         ],
         "2.3": [
           { id: "u2-203-guided-notes", title: "2.3 GUIDED NOTES · THE ENERGETIC EXECUTIVE", note: "GOOGLE DOC", group: "Guided Notes & Handouts", category: "guided-notes", url: "https://docs.google.com/document/d/1RQht3EUtblFY8--n6kCwOQRMhRFzSkcL8JGb05aH5oQ/edit?tab=t.0" },
           { id: "u2-203-lesson-slides", title: "2.3 LESSON SLIDES · THE ENERGETIC EXECUTIVE", group: "Lesson Slides", category: "guided-notes", url: "https://slides.com/westonrogers/apg-23-the-energetic-executive" },
-          { id: "u2-203-executive-practice", title: "THE ENERGETIC EXECUTIVE CONCEPT PRACTICE", note: "53 QUESTIONS · IMMEDIATE FEEDBACK", group: "Practice", category: "concept-practice", url: "unit2-executive-concept-practice.html" },
+          { id: "u2-203-executive-practice", title: "2.3 The Energetic Executive Concept Practice", note: "53 QUESTIONS · IMMEDIATE FEEDBACK", group: "Practice", category: "concept-practice", url: "unit2-executive-concept-practice.html" },
           { id: "u2-203-federalist-70", title: "FEDERALIST NO. 70", note: "ENERGY · UNITY · ACCOUNTABILITY", group: "Readings & Explanations", category: "reading", url: "docs/federalist-70.html" },
           { id: "u2-203-presidential-tools", title: "THE PRESIDENTIAL TOOLBOX", note: "POWERS · PROCEDURES · LIMITS", group: "Readings & Explanations", category: "reading", url: "presidential-tools.html" },
           { id: "u2-203-presidential-roles", title: "PRESIDENTIAL ROLES", note: "CLASS DEFINITIONS · EXAMPLES · HISTORICAL IMAGES", group: "Readings & Explanations", category: "reading", url: "presidential-roles.html" },

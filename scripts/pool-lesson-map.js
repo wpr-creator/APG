@@ -2,10 +2,10 @@
 const lessons=[
  {id:'1.1',unit:1,title:'The Founding Promise',practice:'unit1-founding-promise-concept-practice'},
  {id:'1.2',unit:1,title:'Democracy, Filtered',practice:'unit1-democracy-filtered-concept-practice'},
- {id:'1.3',unit:1,title:'The history lesson',practice:'unit1-history-concept-practice'},
- {id:'1.4',unit:1,title:'Ambition checks ambition',practice:'unit1-topic-16-concept-practice'},
+ {id:'1.3',unit:1,title:'The History Lesson',practice:'unit1-history-concept-practice'},
+ {id:'1.4',unit:1,title:'Ambition Checks Ambition',practice:'unit1-topic-16-concept-practice'},
  {id:'1.5',unit:1,title:'…but a composition of both.',practice:'unit1-topic-17-19-concept-practice'},
- {id:'2.1',unit:2,title:'Two houses, one Congress',practice:'unit2-concept-practice'},
+ {id:'2.1',unit:2,title:'Two Houses, One Congress',practice:'unit2-concept-practice'},
  {id:'2.2',unit:2,title:'Whose Congress?',practice:'unit2-topic-23-concept-practice'},
  {id:'2.3',unit:2,title:'The Energetic Executive',practice:'unit2-executive-concept-practice'}
 ];

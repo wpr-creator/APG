@@ -288,7 +288,7 @@ function validateSharedCourseExperience() {
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
     'voter-guide.css?v=20261103-ballot-moved',
-    'course-data.js?v=20261128-lesson-banks',
+    'course-data.js?v=20261128-practice-titles',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=20261007-case-summary-audit',
@@ -833,7 +833,7 @@ function validateSharedCourseExperience() {
       !unit2Landing.includes('group.id = number === "2.1" ? "unit2-concept-practice" : `lesson-${number}`') ||
       !unit2Landing.includes('const isConceptPractice = resource.id === "u2-21-22-concept-practice" || resource.category === "concept-practice"') ||
       unit2Landing.includes('resourceItem.append(createCompletionStar(resource, unlocked), card)') ||
-      !courseData.includes('id: "u2-21-22-concept-practice", title: "2.1–2.2 CONCEPT PRACTICE"') ||
+      !courseData.includes('id: "u2-21-22-concept-practice", title: "2.1 Two Houses, One Congress Concept Practice"') ||
       !courseData.includes('group: "Practice"') ||
       !courseData.includes('"2.2": [') ||
       !courseData.includes('id: "u2-202-guided-notes", title: "2.2 GUIDED NOTES · WHOSE CONGRESS?"') ||
@@ -1143,7 +1143,7 @@ function validateSharedCourseExperience() {
       historyConceptScript.includes('Math.random')) {
     errors.push('Topics 1.3–1.5 Concept Practice must keep all 33 assessment-aligned, randomized questions.');
   }
-  if (!courseData.includes('id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3–1.5 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK"') ||
+  if (!courseData.includes('id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3 The History Lesson Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK"') ||
       parsedSiteContent.assignmentUnlocks['u1-103-105-concept-practice'] !== true ||
       parsedSiteContent.assignmentUrls['u1-103-105-concept-practice'] !== 'unit1-history-concept-practice.html') {
     errors.push('Topics 1.3–1.5 Concept Practice must be open in the Unit 1 Concept Practice row.');
@@ -1159,7 +1159,7 @@ function validateSharedCourseExperience() {
       !topic16Script.includes('BICAMERALISM') ||
       !topic16Script.includes('FEDERALIST NO. 51') ||
       !topic16Script.includes('crypto.getRandomValues') || topic16Script.includes('Math.random') ||
-      !courseData.includes('id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.6 CONCEPT PRACTICE"') ||
+      !courseData.includes('id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.4 Ambition Checks Ambition Concept Practice"') ||
       parsedSiteContent.assignmentUnlocks['u1-16-concept-practice'] !== true ||
       parsedSiteContent.assignmentUrls['u1-16-concept-practice'] !== 'unit1-topic-16-concept-practice.html') {
     errors.push('Topic 1.6 Concept Practice must keep all 28 assessment-aligned, randomized questions and remain open.');
@@ -1174,7 +1174,7 @@ function validateSharedCourseExperience() {
       !topic1719Script.includes('BLOCK GRANTS') ||
       !topic1719Script.includes('UNFUNDED MANDATES') ||
       !topic1719Script.includes('crypto.getRandomValues') || topic1719Script.includes('Math.random') ||
-      !courseData.includes('id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.7–1.9 CONCEPT PRACTICE"') ||
+      !courseData.includes('id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.5 …but a composition of both. Concept Practice"') ||
       parsedSiteContent.assignmentUnlocks['u1-17-19-concept-practice'] !== true ||
       parsedSiteContent.assignmentUrls['u1-17-19-concept-practice'] !== 'unit1-topic-17-19-concept-practice.html') {
     errors.push('Topics 1.7–1.9 Concept Practice must keep all 37 assessment-aligned, randomized questions and remain open.');
