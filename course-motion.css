@@ -78,7 +78,7 @@
   }
 }
 
-/* Reflected light crosses the paper once on arrival. */
+/* Reflected light drifts slowly across the homepage paper. */
 @media (prefers-reduced-motion: no-preference) {
   .home-opening {
     position: relative;
@@ -93,12 +93,12 @@
     pointer-events: none;
     background: radial-gradient(ellipse at center, #fff8dd70, transparent 68%)
       15% 50% / 75% 145% no-repeat;
-    animation: course-paper-light 4.8s ease-out both;
+    animation: course-paper-light 72s ease-in-out infinite alternate;
   }
 
   @keyframes course-paper-light {
-    from {background-position: -12% 48%; opacity: .2}
-    to {background-position: 15% 50%; opacity: .65}
+    from {background-position: 4% 48%; opacity: .35}
+    to {background-position: 22% 52%; opacity: .5}
   }
 }
 
