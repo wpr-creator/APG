@@ -35,12 +35,27 @@ const reviewLength = 20;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
 let bank, practices, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
 
+const preferredRosterNames = new Map([
+  ['1A:Agustin, Joseph T.', 'Agustin, Joshie'],
+  ['1A:Alvarez, Amaya M.', 'Alvarez, Aiden'],
+  ['2B:Guiao, Caeden Homer C.', 'Guiao, Julianne']
+]);
+
+function rosterDisplayName(period, name) {
+  const preferred = preferredRosterNames.get(`${period}:${name}`);
+  if (preferred) return preferred;
+  const [surname, givenNames] = name.split(/,\s*/, 2);
+  if (!givenNames) return name;
+  const [first, ...middleNames] = givenNames.trim().split(/\s+/);
+  return `${surname}, ${[first, ...middleNames.filter(part => !/^\p{L}\.?$/u.test(part))].join(' ')}`;
+}
+
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
   const names = period?.students ?? [];
   const studentSelect = $('#student');
   studentSelect.replaceChildren(new Option(period ? 'Choose your name' : 'Choose a period first', ''));
-  for (const name of names) studentSelect.add(new Option(name, name));
+  for (const name of names) studentSelect.add(new Option(rosterDisplayName(period.id, name), name));
   studentSelect.disabled = !names.length;
 }
 

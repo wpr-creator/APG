@@ -25,8 +25,8 @@ async function run() {
     });
 
     await context.route('**/content.json', route => route.fulfill({json: {periods: [
-      {id: '1A', students: ['Practice Test', 'Another 1A Student']},
-      {id: '2B', students: ['A 2B Student']}
+      {id: '1A', students: ['Practice Test', 'Student, Another Q.']},
+      {id: '2B', students: ['Guiao, Caeden Homer C.']}
     ]}}));
 
     async function signIn() {
@@ -57,13 +57,15 @@ async function run() {
     assert(await page.locator('#student').isDisabled());
     await page.locator('#period').selectOption('1A');
     assert.deepEqual(await page.locator('#student option').allTextContents(),
-      ['Choose your name', 'Practice Test', 'Another 1A Student']);
+      ['Choose your name', 'Practice Test', 'Student, Another']);
     await page.locator('#student').selectOption('Practice Test');
     await page.locator('#period').selectOption('2B');
     assert.equal(await page.locator('#student').inputValue(), '');
     assert(await page.locator('#begin').isDisabled());
     assert.deepEqual(await page.locator('#student option').allTextContents(),
-      ['Choose your name', 'A 2B Student']);
+      ['Choose your name', 'Guiao, Julianne']);
+    await page.locator('#student').selectOption({label: 'Guiao, Julianne'});
+    assert.equal(await page.locator('#student').inputValue(), 'Guiao, Caeden Homer C.');
     await signIn();
     await page.locator('#question').waitFor();
     assert.equal(await page.locator('body').getAttribute('data-view'), 'pool');
