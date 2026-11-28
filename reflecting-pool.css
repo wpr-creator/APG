@@ -46,7 +46,7 @@ main {
   justify-items: center;
   align-content: start;
   gap: 16px;
-  padding: clamp(140px, 23svh, 320px) var(--gutter) 42px;
+  padding: clamp(156px, 26svh, 350px) var(--gutter) 42px;
 }
 .scene-title { margin: 0; text-align: center; color: #fff5e5; text-shadow: 0 2px 16px #172a35; }
 .scene-title p, .eyebrow, legend, #progress { font: 500 11px/1.5 var(--mono); letter-spacing: .075em; }
@@ -54,7 +54,7 @@ main {
 .scene-title h1 { font: 500 clamp(36px, 5.2vw, 70px)/.97 var(--serif); letter-spacing: -.045em; margin: 0; }
 body[data-playing="true"] .scene-title,
 main:has(.practice-panel[hidden]) .scene-title { display: none; }
-body[data-playing="true"] main { padding-top: clamp(116px, 19svh, 240px); }
+body[data-playing="true"] main { padding-top: clamp(132px, 22svh, 270px); }
 .practice-panel {
   width: min(100%, 540px);
   min-width: 0;
@@ -108,8 +108,8 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 .no-js { position: relative; background: var(--paper); padding: 20px; }
 @media (max-width: 850px) {
   .pool-header { padding-block: 12px; }
-  main { padding-top: clamp(106px, 19svh, 220px); }
-  body[data-playing="true"] main { padding-top: clamp(92px, 17svh, 200px); }
+  main { padding-top: clamp(132px, 27svh, 280px); }
+  body[data-playing="true"] main { padding-top: clamp(118px, 25svh, 260px); }
 }
 @media (max-width: 360px) {
   .student-fields { grid-template-columns: 1fr; }
