@@ -3,7 +3,7 @@ import { Reflector } from './assets/reflecting-pool/Reflector.js';
 export function createPoolScene(canvas){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#9c9dba');scene.fog=new THREE.FogExp2('#ada6b8',.0036);
  const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;float band=sin(v.x*.035+v.z*.021+h*70.)*.008*(1.-smoothstep(.2,.65,h));gl_FragColor=vec4(c+band,1.);}'}));scene.add(sky);
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='dusk-refinements';
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='memorial-and-pool';
  const camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(0,3,31);camera.lookAt(0,5.6,-75);
  const sun=new THREE.DirectionalLight('#ffc99a',1.7);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.08;sun.shadow.radius=4;sun.target.position.set(0,0,-35);scene.add(sun,sun.target,new THREE.HemisphereLight('#9aaed6','#3d5146',1.2));
  const colors=['#283f34','#63865a','#a7b879'];const gradient=new THREE.DataTexture(new Uint8Array([75,150,245]),3,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
@@ -16,22 +16,28 @@ export function createPoolScene(canvas){
  box(230,.8,210,grass,0,-.7,-55);box(poolWidth+8.4,.15,130,path,0,-.18,-35);box(poolWidth+1,.22,112,stone,0,-.12,-36);
  const shader={uniforms:THREE.UniformsUtils.clone(Reflector.ReflectorShader.uniforms),vertexShader:Reflector.ReflectorShader.vertexShader.replace('varying vec4 vUv;','varying vec4 vUv; varying vec2 surfaceUv;').replace('vUv = textureMatrix','surfaceUv = uv; vUv = textureMatrix'),fragmentShader:Reflector.ReflectorShader.fragmentShader.replace('uniform vec3 color;','uniform vec3 color; uniform float time; varying vec2 surfaceUv;').replace('vec4 base = texture2DProj( tDiffuse, vUv );',`
   vec4 ripple=vUv;float nearWater=pow(1.0-surfaceUv.y,.75);
-  float broad=sin(surfaceUv.x*18.0+surfaceUv.y*63.0-time*.37);
+  float broad=sin(surfaceUv.x*15.0+surfaceUv.y*61.0-time*.42);
+  float swell=sin(surfaceUv.x*7.0-surfaceUv.y*33.0+time*.24);
   float cross=sin(surfaceUv.x*37.0-surfaceUv.y*103.0+time*.29);
   float fine=sin(surfaceUv.x*84.0+surfaceUv.y*281.0-time*.61);
-  float strength=mix(.00018,.00105,nearWater);
-  ripple.x+=(broad*.62+cross*.28+fine*.10)*strength*vUv.w;
+  float strength=mix(.00020,.00155,nearWater);
+  ripple.x+=(broad*.46+cross*.21+fine*.09+swell*.24)*strength*vUv.w;
   ripple.y+=(sin(surfaceUv.x*24.0+surfaceUv.y*89.0+time*.22)*.55+fine*.12)*strength*.55*vUv.w;
-  vec4 base=texture2DProj(tDiffuse,ripple);`).replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
+  vec2 reflectedUV=ripple.xy/ripple.w;
+  vec2 blur=vec2(.00065,.00023)*nearWater;
+  vec4 base=texture2D(tDiffuse,reflectedUV)*.62
+    +(texture2D(tDiffuse,reflectedUV+blur)+texture2D(tDiffuse,reflectedUV-blur))*.19;`).replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
   vec3 reflected=blendOverlay(base.rgb,color);
   float nearWater2=1.0-surfaceUv.y;
   float glint=pow(max(0.0,sin(surfaceUv.x*57.0+surfaceUv.y*341.0-time*.43)*sin(surfaceUv.y*199.0-surfaceUv.x*29.0+time*.31)),18.0);
   float edge=1.0-smoothstep(.0,.012,min(surfaceUv.x,1.0-surfaceUv.x));
-  reflected=mix(reflected,vec3(.18,.29,.34),.055+nearWater2*.09);
+  reflected=mix(reflected,vec3(.10,.23,.29),.045+nearWater2*.20);
+  float warmLight=exp(-pow((surfaceUv.x-.46)/.27,2.0));
+  reflected+=glint*warmLight*.019*vec3(1.0,.64,.38);
   reflected+=glint*nearWater2*.035*vec3(1.0,.87,.72);
   reflected*=1.0-edge*.12;
   gl_FragColor=vec4(reflected,1.0);`)};shader.uniforms.time={value:0};
- const reflectionSize=innerWidth>1100?1024:768;
+ const reflectionSize=innerWidth>1100?1280:768;
  const water=new Reflector(new THREE.PlaneGeometry(poolWidth,poolLength),{color:0xaab5c0,textureWidth:reflectionSize,textureHeight:reflectionSize,clipBias:.003,shader});water.position.set(0,.03,-36);water.rotation.x=-Math.PI/2;scene.add(water);
  // The monument is a tapered shaft with a four-sided pyramidion.
  const stoneCanvas=document.createElement('canvas');stoneCanvas.width=256;stoneCanvas.height=1024;const sc=stoneCanvas.getContext('2d');sc.fillStyle='#e6d5ad';sc.fillRect(0,0,256,1024);for(let row=0;row<100;row++){sc.fillStyle=row%3===0?'#decca6':'#e9d8b3';sc.fillRect(0,row*10,256,10);sc.strokeStyle='#c9ba9b';sc.globalAlpha=.28;sc.beginPath();sc.moveTo(0,row*10);sc.lineTo(256,row*10);sc.stroke();sc.beginPath();sc.moveTo(row%2?64:128,row*10);sc.lineTo(row%2?64:128,row*10+10);sc.stroke();sc.globalAlpha=1;}const stoneMap=new THREE.CanvasTexture(stoneCanvas);stoneMap.colorSpace=THREE.SRGBColorSpace;const monumentStone=stone.clone();monumentStone.map=stoneMap;
@@ -172,43 +178,99 @@ export function createPoolScene(canvas){
  memorialLight.position.set(-25,28,20);
  memorialLight.target.position.set(0,6,52);
  scene.add(memorialLight,memorialLight.target);
- const limestone = mat('#e2d6bc');
- const shadowStone = mat('#a39883');
- const inscription = mat('#b8a98d');
+ const limestone = new THREE.MeshStandardMaterial({color:'#e1d9ca',roughness:.89});
+ const shadowStone = new THREE.MeshStandardMaterial({color:'#6c5d55',roughness:.94});
+ const inscription = new THREE.MeshStandardMaterial({color:'#b1a18c',roughness:.92});
+ const warmMarble = new THREE.MeshStandardMaterial({color:'#ece4d4',emissive:'#8c5f32',emissiveIntensity:.29,roughness:.77});
+ const brass = new THREE.MeshBasicMaterial({color:'#ffe4a9'});
  const memorial = new THREE.Group();
  scene.add(memorial);
  function piece(width, height, depth, material, x, y, z) {
   const block=new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
-  block.position.set(x,y,z);memorial.add(block);
+  block.position.set(x,y,z);memorial.add(block);return block;
  }
  for(let step=0;step<14;step++) {
   const height=.14*(step+1);
   piece(34-step*.23,height,18-step*.7,step%2?limestone:inscription,0,height/2,52+step*.32);
  }
- piece(27,6.7,12,shadowStone,0,5.35,59.9);
- piece(19.8,6.5,1.0,limestone,0,5.35,55.9);
- piece(4.4,5.2,.16,shadowStone,0,4.6,55.34);
+ // The inner chamber leaves the central opening clear for the lit statue.
+ piece(23,6.7,.65,shadowStone,0,5.35,63.4);
+ for(const side of [-1,1]){
+  piece(.55,6.7,8.2,shadowStone,side*10.9,5.35,59);
+  piece(8.2,6.7,1.0,limestone,side*6.5,5.35,55.9);
+  piece(.31,5.35,1.0,inscription,side*2.36,4.78,55.37);
+  piece(.12,.21,.15,brass,side*1.8,2.34,57.7);
+  const lamp = new THREE.PointLight('#ffcc91',19,12,2);
+  lamp.position.set(side*1.8,2.62,57.7);
+  memorial.add(lamp);
+ }
+ piece(5.1,1.17,1.2,limestone,0,7.8,55.8);
+ piece(3.7,.32,3.2,inscription,0,2.26,60.5);
+ piece(2.6,.45,2.04,warmMarble,0,2.63,60.5);
+ piece(1.72,2.45,.32,warmMarble,0,4.08,61.25);
+ function sculpture(rx,ry,rz,x,y,z,tilt=0){
+  const form=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),warmMarble);
+  form.scale.set(rx,ry,rz);form.position.set(x,y,z);form.rotation.x=tilt;memorial.add(form);
+ }
+ sculpture(.63,.83,.4,0,4.15,60.93,-.18);
+ sculpture(.28,.39,.28,0,5.15,60.82,-.12);
+ for(const side of [-1,1]){
+  piece(.32,.23,1.29,warmMarble,side*.78,3.88,60.56);
+  sculpture(.25,.36,.61,side*.31,3.35,60.48);
+  sculpture(.23,.48,.21,side*.31,3.13,59.98,-.12);
+  piece(.34,.19,.55,warmMarble,side*.31,2.94,59.83);
+  sculpture(.18,.16,.47,side*.70,4.02,60.56,.17);
+ }
+
+ const columnGeometry = new THREE.CylinderGeometry(.43,.54,5.8,96,4);
+ const vertices = columnGeometry.attributes.position;
+ for(let i=0;i<vertices.count;i++){
+  const x=vertices.getX(i),z=vertices.getZ(i),y=vertices.getY(i);
+  if(Math.abs(y)>=2.89)continue;
+  const groove=1-.062*(.5+.5*Math.cos(Math.atan2(x,z)*20));
+  vertices.setXYZ(i,x*groove,y,z*groove);
+ }
+ columnGeometry.computeVertexNormals();
  for(let index=0;index<12;index++) {
   const x=(index-5.5)*2.29;
-  piece(1.25,.22,1.27,inscription,x,2.08,52);
-  const column=new THREE.Mesh(new THREE.CylinderGeometry(.43,.54,5.8,20),limestone);
+  piece(1.20,.14,1.24,inscription,x,2.09,52);
+  piece(1.09,.16,1.13,limestone,x,2.20,52);
+  const column=new THREE.Mesh(columnGeometry,limestone);
   column.position.set(x,5.12,52);memorial.add(column);
-  for(let flute=0;flute<16;flute++) {
-   const angle=flute*Math.PI/8;
-   const detail=new THREE.Mesh(new THREE.CylinderGeometry(.027,.034,5.6,5),inscription);
-   detail.position.set(x+Math.cos(angle)*.485,5.12,52+Math.sin(angle)*.485);
-   detail.rotation.z=-Math.cos(angle)*.017;
-   detail.rotation.x=Math.sin(angle)*.017;
-   memorial.add(detail);
-  }
-  piece(1.15,.26,1.1,limestone,x,8.04,52);
+  piece(.99,.12,1.02,inscription,x,7.97,52);
+  piece(1.15,.20,1.13,limestone,x,8.13,52);
  }
  piece(28.7,.46,14.5,limestone,0,8.42,57.3);
  piece(28.2,.94,14.1,inscription,0,9.05,57.3);
  piece(29,.29,14.8,limestone,0,9.68,57.3);
  piece(26.8,1.35,12.6,limestone,0,10.39,57.3);
  piece(27.1,.23,12.9,inscription,0,11.17,57.3);
- const plazaPath = box(32,.12,33,path,0,-.15,36.5);
+ // Fine joints and warm pin lights keep the lower terrace legible at dusk.
+ const terraceMap = pavingTexture.clone();
+ terraceMap.repeat.set(7,8);terraceMap.needsUpdate=true;
+ const terrace = new THREE.MeshStandardMaterial({color:'#bcb1a4',map:terraceMap,roughness:.93});
+ const plazaPath = box(32,.12,33,terrace,0,-.15,36.5);
+ box(142,.4,60,grass,0,-.5,62);
+ const memorialTrees = new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),forestMaterial,32);
+ for(let i=0;i<32;i++){
+  const side=i%2?-1:1;
+  const height=5+rand()*5;
+  dummy.position.set(side*(17+rand()*28),height*.5-.15,50+rand()*20);
+  dummy.rotation.set(0,(rand()-.5)*.4,0);
+  dummy.scale.set(height*.83,height,1);
+  dummy.updateMatrix();memorialTrees.setMatrixAt(i,dummy.matrix);
+  tint.setHSL(.25+rand()*.06,.12,.55+rand()*.26);
+  memorialTrees.setColorAt(i,tint);
+ }
+ scene.add(memorialTrees);
+ for(const side of [-1,1]){
+  piece(1.4,.49,14,inscription,side*17.4,.19,46);
+  for(let i=0;i<5;i++){
+   const z=32+i*3.2;
+   piece(.32,.51,.32,shadowStone,side*14.9,.14,z);
+   piece(.24,.08,.24,brass,side*14.9,.43,z);
+  }
+ }
  plazaPath.castShadow=false;
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,last=0,elapsed=0;
  let view='memorial';
@@ -217,17 +279,19 @@ export function createPoolScene(canvas){
   canvas.dispatchEvent(new Event('poolframe'));
  }
  function positionCamera(){
-  const portrait=innerWidth/innerHeight<1;
+  const narrow=innerWidth<=850;
   memorialLight.visible=view==='memorial';
   if(view==='memorial'){
-   camera.fov=portrait?55:39;
-   camera.position.set(0,3.25,portrait?2.5:-1.2);
-   camera.lookAt(portrait?0:-10.8,6.1,53);
+   camera.fov=narrow?54:41;
+   camera.position.set(0,3.55,narrow?-2:-7);
+   camera.lookAt(0,5.7,53);
   }else{
-   camera.fov=36;
-   camera.position.set(0,3,31);
-   camera.lookAt(0,5.6,-75);
+   camera.fov=narrow?43:36;
+   camera.position.set(0,3.35,29);
+   camera.lookAt(0,7.2,-75);
   }
+  if(narrow)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.215,innerWidth,innerHeight);
+  else camera.clearViewOffset();
   camera.updateProjectionMatrix();
  }
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;positionCamera();render();}

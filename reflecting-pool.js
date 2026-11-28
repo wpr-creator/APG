@@ -1,6 +1,14 @@
 const $ = selector => document.querySelector(selector);
 
-$('#journal-toggle').addEventListener('click',()=>{const journal=$('.journal');journal.hidden=!journal.hidden;const action=journal.hidden?'Open journal':'Close journal';$('#journal-toggle').setAttribute('aria-label',action);$('#journal-toggle').title=action;$('#journal-toggle').innerHTML=journal.hidden?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM5 17h14M7 3v14"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2Z"/></svg>';$('#journal-toggle').setAttribute('aria-expanded',String(!journal.hidden));});
+const panelToggle = $('#panel-toggle');
+panelToggle.addEventListener('click', () => {
+  const panel = $('#practice-panel');
+  panel.hidden = !panel.hidden;
+  const label = panel.hidden ? 'Show practice panel' : 'Hide practice panel';
+  panelToggle.setAttribute('aria-expanded', String(!panel.hidden));
+  panelToggle.setAttribute('aria-label', label);
+  panelToggle.title = label;
+});
 // Natural park ambience defaults on; an explicit mute is remembered.
 const fieldAudio=new Audio('assets/reflecting-pool/park-ambience.m4a');fieldAudio.loop=true;fieldAudio.preload='none';fieldAudio.volume=.45;
 let soundEnabled=true;try{soundEnabled=localStorage.getItem('apg-pool-sound')!=='false';}catch{}
@@ -266,7 +274,7 @@ $('#settings').addEventListener('submit', async event => {
     else if (session.position >= session.order.length) finish();
     else renderQuestion();
   } catch {
-    $('#error').textContent = 'The journal could not open. Refresh this page and try again.';
+    $('#error').textContent = 'Practice could not start. Refresh this page and try again.';
     $('#error').hidden = false;
   } finally {
     $('#begin').disabled = false;
@@ -336,12 +344,12 @@ loadQuestions().catch(() => {
 
 (async () => {
   try {
-    const {createPoolScene} = await import('./pool-scene.js?v=20261128-memorial');
+    const {createPoolScene} = await import('./pool-scene.js?v=20261128-built-landscape');
     scene = createPoolScene($('#world'));
     scene.setView(document.body.dataset.view);
-    const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128');
+    const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128-built-landscape');
     await enablePoolGPU($('#world'), $('#pool-gpu'));
   } catch {
-    // The journal stays available if either graphics backend is unsupported.
+    // Practice stays available if either graphics backend is unsupported.
   }
 })();
