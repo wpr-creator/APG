@@ -21,5 +21,20 @@ for(const p of bank)if(p.id==='trivia-notes-strict-scrutiny-elements'){const aut
 for(const p of letterPrompts){const labels=new Map(p.answers.map(a=>[E.normalize(a.label),a.id])),claims=new Map();for(const a of p.answers)for(const value of a.aliases){const n=E.normalize(value);if(!claims.has(n))claims.set(n,new Set());claims.get(n).add(a.id);}for(const a of p.answers)a.aliases=a.aliases.filter(v=>{const n=E.normalize(v);return(!labels.has(n)||labels.get(n)===a.id)&&claims.get(n).size===1;});}
 // Keep shared surnames only where explicitly marked for a full-name choice.
 for(const p of bank){if(new Set(p.answers.map(a=>a.id)).size!==p.answers.length)throw Error(p.id+': duplicate answer IDs break scoring');const used=new Map();for(const a of p.answers){a.aliases=[...new Set(a.aliases)];for(const v of [a.label,...a.aliases]){const n=E.normalize(v);if(used.has(n)&&used.get(n)!==a.id&&!p.allowAmbiguous)throw Error(p.id+': ambiguous alias '+v);used.set(n,a.id);}}if(p.answers.length<2)throw Error('Too few concepts: '+p.id);}
+// Some questions ask for a complete clause, process, or threshold.
+const phraseRequired = new Set([
+ 'trivia-notes-districting-legal-terms',
+ 'trivia-notes-amendment-proposals',
+ 'trivia-notes-federalist-39-federal',
+ 'trivia-notes-fourteenth-protections'
+]);
+for (const prompt of bank) {
+ const oneWordAnswers = prompt.answers.flatMap(answer => [answer.label, ...answer.aliases])
+  .map(E.normalize).filter(value => /^[a-z0-9]+$/.test(value));
+ if (!oneWordAnswers.some(value => E.match(prompt, value).type === 'correct') && !phraseRequired.has(prompt.id)) {
+  throw Error(prompt.id + ': add a clear one-word answer or document why the prompt requires a phrase.');
+ }
+}
+
 const output=JSON.stringify(bank,null,2)+'\n',target=path.join(root,'rotunda-data.json');if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw Error('Rebuild Rotunda bank with node scripts/build-rotunda-bank.js');}else fs.writeFileSync(target,output);
 console.log('Rotunda trivia:',bank.length,'categories;',bank.reduce((n,p)=>n+p.answers.length,0),'answer groups;',bank.filter(p=>p.kind==='letter-category').length,'letter categories.');

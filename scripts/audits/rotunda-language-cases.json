@@ -984,6 +984,10 @@
     ]
   ],
   "corrections": [
+    ["presidents-first-james", "Madson", "James Madison"],
+    ["baker-concepts", "redistrcting", "Redistricting"],
+    ["notes-strict-scrutiny-elements", "gerreymandiering", "Gerrymandering"],
+    ["numbered-congress-control-executive", "oversigth", "Conduct oversight"],
     [
       "congress-powers",
       "taxs",
