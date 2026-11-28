@@ -29,9 +29,37 @@ async function recordingAvailable() {
   return response.ok && Boolean((await response.json()).poolScores);
 }
 let recording;
+let roster = [];
+let starting = false;
 const reviewLength = 20;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
 let bank, practices, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
+
+function populateStudents() {
+  const period = roster.find(entry => entry.id === $('#period').value);
+  const names = period?.students ?? [];
+  const studentSelect = $('#student');
+  studentSelect.replaceChildren(new Option(period ? 'Choose your name' : 'Choose a period first', ''));
+  for (const name of names) studentSelect.add(new Option(name, name));
+  studentSelect.disabled = !names.length;
+}
+
+async function loadRoster() {
+  const response = await fetch('content.json', {cache: 'no-store'});
+  if (!response.ok) throw Error('Roster unavailable');
+  const content = await response.json();
+  roster = Array.isArray(content.periods)
+    ? content.periods.filter(period => typeof period.id === 'string' && Array.isArray(period.students) &&
+        period.students.length > 0 && period.students.every(name => typeof name === 'string' && name.trim()))
+    : [];
+  if (!roster.length) throw Error('Roster unavailable');
+  const select = $('#period');
+  select.replaceChildren(new Option('Select', ''));
+  for (const period of roster) select.add(new Option(period.id, period.id));
+  select.disabled = false;
+  populateStudents();
+  if (bank) updateAvailability();
+}
 
 function shuffle(items) {
   const result = [...items];
@@ -108,7 +136,7 @@ function updateAvailability() {
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
   $('#availability').textContent = count ? `${count} questions` : 'Choose at least one unit or lesson.';
-  $('#begin').disabled = !count;
+  $('#begin').disabled = starting || !count || !$('#period').value || !$('#student').value;
   const status = $('#recording-status');
   status.hidden = !practice.lesson || recording !== false;
   status.textContent = 'Teacher score recording is unavailable. You can still practice and retry saving your score later.';
@@ -245,6 +273,7 @@ function chooseAgain() {
 }
 
 $('#settings').addEventListener('change', event => {
+  if (event.target.id === 'period') populateStudents();
   if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
     const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
     for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
@@ -254,18 +283,21 @@ $('#settings').addEventListener('change', event => {
 
 $('#settings').addEventListener('submit', async event => {
   event.preventDefault();
-  const name = $('#student').value.trim().replace(/\s+/g, ' ');
-  if (!name) {
+  if (starting || !bank) return;
+  const period = $('#period').value;
+  const name = $('#student').value;
+  if (!roster.find(entry => entry.id === period)?.students.includes(name)) {
     $('#student').focus();
     return;
   }
   selection = selectedPractice();
   if (!selection.questions.length) return;
+  starting = true;
   $('#begin').disabled = true;
   $('#error').hidden = true;
-  student = {name, period: $('#period').value};
+  student = {name, period};
   try {
-    const fingerprint = JSON.stringify([student.period, name.toLowerCase(), selection.key, selection.lesson,
+    const fingerprint = JSON.stringify([student.period, name.trim().replace(/\s+/g, ' ').toLowerCase(), selection.key, selection.lesson,
       selection.questions.map(question => [question.prompt, question.correct, question.choices])]);
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
     sessionKey = 'apg-pool-practice:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
@@ -277,7 +309,8 @@ $('#settings').addEventListener('submit', async event => {
     $('#error').textContent = 'Practice could not start. Refresh this page and try again.';
     $('#error').hidden = false;
   } finally {
-    $('#begin').disabled = false;
+    starting = false;
+    updateAvailability();
   }
 });
 
@@ -336,6 +369,12 @@ async function loadQuestions() {
     () => { recording = false; updateAvailability(); }
   );
 }
+
+loadRoster().catch(() => {
+  $('#period').replaceChildren(new Option('Unavailable', ''));
+  $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
+  $('#roster-status').hidden = false;
+});
 
 loadQuestions().catch(() => {
   $('#error').textContent = 'The questions could not load. Please refresh to try again.';

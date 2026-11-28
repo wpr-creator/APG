@@ -24,9 +24,14 @@ async function run() {
       return route.fulfill({json: {poolScores: recording}});
     });
 
+    await context.route('**/content.json', route => route.fulfill({json: {periods: [
+      {id: '1A', students: ['Practice Test', 'Another 1A Student']},
+      {id: '2B', students: ['A 2B Student']}
+    ]}}));
+
     async function signIn() {
       await page.locator('#period').selectOption('1A');
-      await page.locator('#student').fill('Practice Test');
+      await page.locator('#student').selectOption('Practice Test');
       await page.locator('#begin').click();
     }
 
@@ -49,6 +54,16 @@ async function run() {
     assert.equal(await page.locator('body').getAttribute('data-view'), 'memorial');
     assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'), 'true');
     await page.locator('#ambient-sound').click();
+    assert(await page.locator('#student').isDisabled());
+    await page.locator('#period').selectOption('1A');
+    assert.deepEqual(await page.locator('#student option').allTextContents(),
+      ['Choose your name', 'Practice Test', 'Another 1A Student']);
+    await page.locator('#student').selectOption('Practice Test');
+    await page.locator('#period').selectOption('2B');
+    assert.equal(await page.locator('#student').inputValue(), '');
+    assert(await page.locator('#begin').isDisabled());
+    assert.deepEqual(await page.locator('#student option').allTextContents(),
+      ['Choose your name', 'A 2B Student']);
     await signIn();
     await page.locator('#question').waitFor();
     assert.equal(await page.locator('body').getAttribute('data-view'), 'pool');
@@ -82,6 +97,8 @@ async function run() {
     await page.waitForFunction(() => document.querySelector('#score-status').textContent.includes('highest'));
     assert.equal(submitted.length, 1);
     assert.equal(submitted[0].lesson, '2.2');
+    assert.equal(submitted[0].period, '1A');
+    assert.equal(submitted[0].name, 'Practice Test');
     assert.deepEqual(submitted[0].answers, bank.map(question => question.correct), 'Retry sends the better pending score');
 
     await page.goto(new URL('reflecting-pool.html', base).href);
