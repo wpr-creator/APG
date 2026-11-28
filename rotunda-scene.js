@@ -92,6 +92,22 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   }
   return c;
  }
+ function capitolPhoto(photo){
+  const w=460,h=Math.round(w*photo.naturalHeight/photo.naturalWidth);
+  const plate=surface(w,h),x=plate.getContext('2d');
+  x.imageSmoothingQuality='high';
+  x.filter='saturate(.82) contrast(1.06)';
+  x.drawImage(photo,0,0,w,h);
+  const pixels=x.getImageData(0,0,w,h),warm=[9,5,-3];
+  for(let i=0;i<pixels.data.length;i+=4){
+   for(let channel=0;channel<3;channel++){
+    const tone=pixels.data[i+channel]+warm[channel];
+    pixels.data[i+channel]=Math.round(tone/8)*8;
+   }
+  }
+  x.putImageData(pixels,0,0);
+  return plate;
+ }
  function room(){const c=surface(640,1320),x=c.getContext('2d');rect(x,0,0,640,1320,'#c9b99a');
   // Warm sandstone, not a generic green stone tower.
   for(let y=8;y<1190;y+=23){rect(x,0,y,640,1,'#b6a589');for(let a=(y%2)*36;a<640;a+=76)rect(x,a,y,1,22,'#b6a589');}
@@ -117,9 +133,18 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  }
  function foregroundColumn(){const c=surface(100,800),x=c.getContext('2d');pillar(x,28,50,43,710);for(let i=0;i<7;i++){rect(x,12-i*2,41-i*5,76+i*4,3,i%2?'#b5a185':'#efdfbd');}rect(x,12,761,77,5,'#f1dfbc');rect(x,7,767,86,5,'#9f8b70');const g=x.createLinearGradient(0,0,100,0);g.addColorStop(0,'#3b35334a');g.addColorStop(.65,'#3b353300');x.fillStyle=g;x.fillRect(0,0,100,800);return c;}
  art.foreground=foregroundColumn();art.front=exterior();art.dome=dome();art.room=room();canvas.dataset.artwork='handcrafted-pixels';
+ const westFront=new Image();
+ westFront.onload=()=>{
+  if(disposed)return;
+  try{
+   art.front=capitolPhoto(westFront);
+   canvas.dataset.exterior='capitol-west-front';
+  }catch{}
+ };
+ westFront.src=new URL('./assets/rotunda/capitol-west-front.jpg',import.meta.url).href;
  const painting=new Image();painting.onload=()=>{if(disposed)return;try{art.canopy=paintedCanopy(painting);art.dome=dome();art.room=room();canvas.dataset.fresco='apotheosis-palette';}catch{canvas.dataset.fresco='sprite-fallback';}};painting.onerror=()=>{canvas.dataset.fresco='sprite-fallback';};painting.src=new URL('./assets/rotunda/apotheosis.webp',import.meta.url).href;
  function exteriorView(image){
-  const frame=exteriorFrame(width,height);
+  const frame=exteriorFrame(width,height,image.width,image.height);
   const {x,y,w,h}=frame;
   // Continue the sky and grounds beyond the illustrated plate on wide and tall screens.
   if(y>0)ctx.drawImage(image,0,0,1,1,0,0,width,y);
@@ -180,10 +205,10 @@ export function ascentProfile(points){const p=Math.max(20,Math.min(100,points));
 export function cameraPose(points){const p=Math.max(0,Math.min(700,points))/700,t=Math.max(0,Math.min(1,(points-40)/280));return{wall:Math.pow(p,.65),dome:t*t*(3-2*t),zoom:1+p*.18};}
 
 // Fit both wings on screen, with extra sky and grounds for the welcome controls.
-export function exteriorFrame(width,height){
- const scale=Math.min(width/340,height/228);
- const w=Math.round(460*scale),h=Math.round(200*scale);
+export function exteriorFrame(width,height,imageWidth=460,imageHeight=235){
+ const scale=Math.min(width/(imageWidth*.84),height*.88/imageHeight);
+ const w=Math.round(imageWidth*scale),h=Math.round(imageHeight*scale);
  const x=Math.floor((width-w)/2);
- const y=Math.round((height-h)*(width<height?.15:.42));
+ const y=Math.round((height-h)*(width<height?.15:.27));
  return {x,y,w,h};
 }
