@@ -25,6 +25,7 @@ function doPost(e) {
     const body = JSON.parse(e.postData.contents);
 
     const type = body.type || 'exit';
+    if (type === 'pool-score') return recordPoolScore(body);
 
     // ── Democracy, Filtered final judgment ──
     if (type === 'democracy-filtered') {
@@ -313,7 +314,7 @@ function doGet(e) {
   const submissionId = String((e && e.parameter && e.parameter.submissionId) || '').trim();
   const type = String((e && e.parameter && e.parameter.type) || 'exit').trim();
   const callback = String((e && e.parameter && e.parameter.callback) || '').trim();
-  let payload = { running: true };
+  let payload = type === 'pool-health' ? { poolScores: true } : { running: true };
 
   if (submissionId) {
     const ss = SpreadsheetApp.openByUrl(SHEET_URL);
@@ -331,5 +332,70 @@ function doGet(e) {
 
   return ContentService
     .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Keep one row per period, roster name, and individually assigned lesson.
+function recordPoolScore(body) {
+  const period = String(body.period || '').trim();
+  const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+  const lesson = String(body.lesson || '').trim();
+  const practices = {
+    '1.3': 'unit1-history-concept-practice',
+    '1.4': 'unit1-topic-16-concept-practice',
+    '1.5': 'unit1-topic-17-19-concept-practice',
+    '2.1': 'unit2-concept-practice',
+    '2.2': 'unit2-topic-23-concept-practice',
+    '2.3': 'unit2-executive-concept-practice'
+  };
+  if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || name.length > 100 ||
+      !Object.prototype.hasOwnProperty.call(practices, lesson) || !Array.isArray(body.answers)) {
+    throw new Error('Enter your class period and full roster name.');
+  }
+  const ss = SpreadsheetApp.openByUrl(SHEET_URL);
+  const roster = ss.getSheetByName(ROSTER_TAB);
+  if (!roster || roster.getLastRow() < 2) throw new Error('Your class roster is unavailable.');
+  const normalize = function(value) { return value.trim().replace(/\s+/g, ' ').toLowerCase(); };
+  const match = roster.getRange(2, 1, roster.getLastRow() - 1, 2).getDisplayValues().find(function(row) {
+    return row[0].trim() === period && normalize(row[1]) === normalize(name);
+  });
+  if (!match) throw new Error('Name and period do not match the class roster.');
+
+  const response = UrlFetchApp.fetch('https://wpr-creator.github.io/APG/pool-practices.json');
+  const questions = JSON.parse(response.getContentText())[practices[lesson]];
+  if (!questions || questions.length !== body.answers.length ||
+      questions.some(function(question, i) { return !question.choices.includes(body.answers[i]); })) {
+    throw new Error('Your answers do not match the current practice set.');
+  }
+  const correct = questions.reduce(function(total, question, index) {
+    return total + Number(question.correct === body.answers[index]);
+  }, 0);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const tabName = 'Concept Practice Scores';
+    let tab = ss.getSheetByName(tabName);
+    if (!tab) {
+      tab = ss.insertSheet(tabName);
+      tab.appendRow(['Period', 'Student', 'Lesson', 'Correct', 'Total', 'Best score', 'Updated']);
+      tab.setFrozenRows(1);
+      tab.getRange('F2:F').setNumberFormat('0%');
+    }
+    const count = tab.getLastRow() - 1;
+    const rows = count ? tab.getRange(2, 1, count, 6).getValues() : [];
+    const index = rows.findIndex(function(row) {
+      return row[0] === period && row[1] === match[1] && String(row[2]) === lesson;
+    });
+    const best = correct / questions.length;
+    if (index < 0 || best > Number(rows[index][5])) {
+      const row = index < 0 ? tab.getLastRow() + 1 : index + 2;
+      tab.getRange(row, 3).setNumberFormat('@');
+      tab.getRange(row, 1, 1, 7).setValues([[period, match[1], lesson, correct, questions.length, best, new Date()]]);
+    }
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return ContentService.createTextOutput(JSON.stringify({result: 'success'}))
     .setMimeType(ContentService.MimeType.JSON);
 }

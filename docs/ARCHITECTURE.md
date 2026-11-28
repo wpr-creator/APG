@@ -80,3 +80,25 @@ Actions runs the same validator for every pull request and every push to
 `main`. The validator checks JavaScript and JSON syntax, local references,
 required shell content, compatibility redirects, calendar integrity, basic
 HTML accessibility, duplicate IDs, macOS metadata, and large-image budgets.
+
+## Reflecting Pool scoring
+
+The journal restores an unfinished practice on the same device after the
+student re-enters the same period and name. Whole-unit and mixed review runs
+use up to 20 questions and stay on the device. A single eligible lesson uses
+its complete concept practice bank. The shared Lessons 1.1–1.2 set is review
+only.
+
+In the existing exit-ticket Apps Script project, update the source from
+`exit-ticket-script.gs` and release a new version of the same web app
+deployment. The project owner must authorize the URL Fetch scope for the
+server-side question bank. The endpoint responds with `poolScores: true` to
+`?type=pool-health` once the new version is active. The first accepted score
+creates the **Concept Practice Scores** tab on the existing collector
+spreadsheet. The endpoint checks the roster and calculates the score from the
+submitted choices. Keep the spreadsheet teacher-only. Students retry an
+unconfirmed submission from the result screen or by reopening the same
+practice on the same device.
+
+The WebGPU light pass uses the same scene as the WebGL fallback, so the
+Memorial entrance and pool camera are available on either graphics path.

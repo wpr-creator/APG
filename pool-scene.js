@@ -3,7 +3,7 @@ import { Reflector } from './assets/reflecting-pool/Reflector.js';
 export function createPoolScene(canvas){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#9c9dba');scene.fog=new THREE.FogExp2('#ada6b8',.0036);
  const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;float band=sin(v.x*.035+v.z*.021+h*70.)*.008*(1.-smoothstep(.2,.65,h));gl_FragColor=vec4(c+band,1.);}'}));scene.add(sky);
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='dusk-refinements';
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='dusk-refinements';
  const camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(0,3,31);camera.lookAt(0,5.6,-75);
  const sun=new THREE.DirectionalLight('#ffc99a',1.7);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.08;sun.shadow.radius=4;sun.target.position.set(0,0,-35);scene.add(sun,sun.target,new THREE.HemisphereLight('#9aaed6','#3d5146',1.2));
  const colors=['#283f34','#63865a','#a7b879'];const gradient=new THREE.DataTexture(new Uint8Array([75,150,245]),3,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
@@ -167,8 +167,76 @@ export function createPoolScene(canvas){
  }
  // Low stone edge and a seat establish the near, seated viewpoint.
  const edgeTexture=pavingTexture.clone();edgeTexture.repeat.set(6,1);edgeTexture.needsUpdate=true;const edgeStone=paving.clone();edgeStone.map=edgeTexture;box(poolWidth+3,.5,1.1,edgeStone,0,.1,19.7);box(3,.5,2,stone,-14,.25,23);
+ // Facing west, students see the memorial first. Practice faces east across the pool.
+ const memorialLight = new THREE.DirectionalLight('#ffe2ba',1.9);
+ memorialLight.position.set(-25,28,20);
+ memorialLight.target.position.set(0,6,52);
+ scene.add(memorialLight,memorialLight.target);
+ const limestone = mat('#e2d6bc');
+ const shadowStone = mat('#a39883');
+ const inscription = mat('#b8a98d');
+ const memorial = new THREE.Group();
+ scene.add(memorial);
+ function piece(width, height, depth, material, x, y, z) {
+  const block=new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
+  block.position.set(x,y,z);memorial.add(block);
+ }
+ for(let step=0;step<14;step++) {
+  const height=.14*(step+1);
+  piece(34-step*.23,height,18-step*.7,step%2?limestone:inscription,0,height/2,52+step*.32);
+ }
+ piece(27,6.7,12,shadowStone,0,5.35,59.9);
+ piece(19.8,6.5,1.0,limestone,0,5.35,55.9);
+ piece(4.4,5.2,.16,shadowStone,0,4.6,55.34);
+ for(let index=0;index<12;index++) {
+  const x=(index-5.5)*2.29;
+  piece(1.25,.22,1.27,inscription,x,2.08,52);
+  const column=new THREE.Mesh(new THREE.CylinderGeometry(.43,.54,5.8,20),limestone);
+  column.position.set(x,5.12,52);memorial.add(column);
+  for(let flute=0;flute<16;flute++) {
+   const angle=flute*Math.PI/8;
+   const detail=new THREE.Mesh(new THREE.CylinderGeometry(.027,.034,5.6,5),inscription);
+   detail.position.set(x+Math.cos(angle)*.485,5.12,52+Math.sin(angle)*.485);
+   detail.rotation.z=-Math.cos(angle)*.017;
+   detail.rotation.x=Math.sin(angle)*.017;
+   memorial.add(detail);
+  }
+  piece(1.15,.26,1.1,limestone,x,8.04,52);
+ }
+ piece(28.7,.46,14.5,limestone,0,8.42,57.3);
+ piece(28.2,.94,14.1,inscription,0,9.05,57.3);
+ piece(29,.29,14.8,limestone,0,9.68,57.3);
+ piece(26.8,1.35,12.6,limestone,0,10.39,57.3);
+ piece(27.1,.23,12.9,inscription,0,11.17,57.3);
+ const plazaPath = box(32,.12,33,path,0,-.15,36.5);
+ plazaPath.castShadow=false;
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,last=0,elapsed=0;
- function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.render(scene,camera);}addEventListener('resize',resize);resize();
- function draw(ms){frame=requestAnimationFrame(draw);if(document.hidden||!running||ms-last<33)return;const dt=Math.min((ms-last)/1000,.08);last=ms;elapsed+=dt;const t=elapsed;water.material.uniforms.time.value=t;breezeTime.value=t;animateFountains(t);clouds.forEach(c=>{c.position.x=c.userData.startX+Math.sin(t*.006)*12*c.userData.speed/.06;});dust.position.y=Math.sin(t*.12)*.5;dust.position.x=Math.sin(t*.08)*.45;renderer.render(scene,camera);}frame=requestAnimationFrame(draw);
- return {setMotion(value){running=value;if(!value)renderer.render(scene,camera);},dispose(){cancelAnimationFrame(frame);removeEventListener('resize',resize);renderer.dispose();}};
+ let view='memorial';
+ function render(){
+  renderer.render(scene,camera);
+  canvas.dispatchEvent(new Event('poolframe'));
+ }
+ function positionCamera(){
+  const portrait=innerWidth/innerHeight<1;
+  memorialLight.visible=view==='memorial';
+  if(view==='memorial'){
+   camera.fov=portrait?55:39;
+   camera.position.set(0,3.25,portrait?2.5:-1.2);
+   camera.lookAt(portrait?0:-10.8,6.1,53);
+  }else{
+   camera.fov=36;
+   camera.position.set(0,3,31);
+   camera.lookAt(0,5.6,-75);
+  }
+  camera.updateProjectionMatrix();
+ }
+ function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;positionCamera();render();}
+ addEventListener('resize',resize);resize();
+ function draw(ms){frame=requestAnimationFrame(draw);if(document.hidden||!running||ms-last<33)return;const dt=Math.min((ms-last)/1000,.08);last=ms;elapsed+=dt;const t=elapsed;water.material.uniforms.time.value=t;breezeTime.value=t;animateFountains(t);clouds.forEach(c=>{c.position.x=c.userData.startX+Math.sin(t*.006)*12*c.userData.speed/.06;});dust.position.y=Math.sin(t*.12)*.5;dust.position.x=Math.sin(t*.08)*.45;render();}
+ frame=requestAnimationFrame(draw);
+ return {
+  setView(value){if(value!==view){view=value;positionCamera();render();}},
+  setMotion(value){running=value;if(!value)render();},
+  dispose(){cancelAnimationFrame(frame);removeEventListener('resize',resize);renderer.dispose();}
+ };
 }

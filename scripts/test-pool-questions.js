@@ -14,12 +14,11 @@ console.log('Lesson pool routes passed: all seven complete banks, stimulus table
 
 const poolHtml=fs.readFileSync('reflecting-pool.html','utf8');assert(!poolHtml.includes('id="sound"'));assert(poolHtml.includes('aria-label="Mute ambience" aria-pressed="true"'));assert(poolHtml.includes('class="sound-slash"'));assert(game.includes('let soundEnabled=true')); assert(!poolHtml.includes('type="range"'));assert(!poolHtml.includes('type="checkbox" checked>Ambient sound'));assert(game.includes("localStorage.getItem('apg-pool-sound')!=='false'"));
 
-assert(!/<input[^>]*\bchecked\b/.test(poolHtml),'Review chooser starts with no selections');assert(poolHtml.includes('value="Scenarios">Scenarios'));assert(!poolHtml.includes('Scenarios1')&&!poolHtml.includes('Scenarios2'));
-
-// Exercise the actual chooser filter for single-unit, mixed-unit, and unavailable scenarios.
-const vm=require('node:vm');const lessons=JSON.parse(fs.readFileSync('pool-lessons.json','utf8'));const chooser=game.match(/function selected\(\)\{[^\n]+/)[0];
-for(const units of [[1],[2],[1,2],[3,4,5]]){const result=vm.runInNewContext(chooser+';selected()',{practiceId:null,practices:{},bank,lessons,selection:()=>({units,categories:['Scenarios'],lessonIds:lessons.map(l=>l.id)})});assert(result.every(q=>units.includes(q.unit)&&q.category==='Scenarios'));if(units[0]<3)assert(result.length>0);else assert.equal(result.length,0);if(units.length===2)assert(result.some(q=>q.unit===1)&&result.some(q=>q.unit===2));}
-console.log('Scenario chooser passed: selected units control the single Scenarios category.');
+assert(!/<input[^>]*\bchecked\b/.test(poolHtml), 'Review chooser starts with no selections');
+assert(!poolHtml.includes('name="category"'));
+assert(poolHtml.includes('id="period" required') && poolHtml.includes('id="student" required'));
+const vm = require('node:vm');
+const lessons = JSON.parse(fs.readFileSync('pool-lessons.json', 'utf8'));
 
 const landscape=fs.readFileSync('pool-scene.js','utf8');
 const scaleCode=landscape.match(/const poolLength=110,[^;]+;/)[0]+landscape.match(/const baseWidth=monumentHeight[^;]+;/)[0];
@@ -31,6 +30,6 @@ console.log('Landscape scale passed: pool aspect ratio and monument height/base 
 
 assert.equal(bank.filter(q=>q.category==='Cases'&&q.href?.startsWith('cases/')).length,14,'All required case descriptions are included');for(const [unit,title] of [[1,'McCulloch v. Maryland'],[1,'United States v. Lopez'],[2,'Baker v. Carr'],[2,'Shaw v. Reno']])assert(bank.some(q=>q.category==='Cases'&&q.unit===unit&&q.correct===title));
 
-for(const lesson of lessons){const result=vm.runInNewContext(chooser+';selected()',{practiceId:null,practices:{},bank,lessons,selection:()=>({units:[lesson.unit],categories:['Scenarios'],lessonIds:[lesson.id]})});assert(result.length>0,lesson.id);assert(result.every(q=>q.lessonIds.includes(lesson.id)));}
-const executive=vm.runInNewContext(chooser+';selected()',{practiceId:'unit2-executive-concept-practice',practices,bank,lessons,selection:()=>({units:[1,2,3,4,5],categories:[]})});assert.equal(executive.length,53);assert(executive.every(q=>practices['unit2-executive-concept-practice'].some(p=>p.prompt===q.prompt)));
-console.log('Lesson filters: all eight lessons have scoped practice; direct Lesson 2.3 entry stays in its 53-question bank.');
+assert(lessons.every(lesson => practices[lesson.practice]?.length));
+assert.equal(lessons.filter(lesson => lesson.practice === 'unit1-concept-practice').length, 2);
+console.log('Lesson chooser preserves all seven banks, including the shared Lessons 1.1–1.2 set.');

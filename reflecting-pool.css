@@ -11,3 +11,20 @@
 body[data-playing="true"] .scene-title{visibility:hidden}@media(max-width:850px){body[data-playing="true"] .scene-title{display:none}}
 
 #lesson-options details{border-top:1px solid #a5a99b55;margin:0 0 14px;padding-top:10px}#lesson-options summary{cursor:pointer;font:500 14px "IBM Plex Mono",monospace;padding:5px 0}.lesson-choices{display:grid;gap:8px;margin:12px 0 5px}.lesson-choices label{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.5}.lesson-choices input{accent-color:#245f56;flex-shrink:0}
+
+#pool-gpu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.student-fields{display:grid;grid-template-columns:minmax(96px,1fr) minmax(0,2fr);gap:14px}
+.student-fields label{display:grid;gap:5px;font-size:13px}
+.student-fields :is(input,select){width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:3px;background:#fff9ed;color:var(--ink);font:inherit}
+.student-fields select:focus-visible{outline:3px solid #bb623c;outline-offset:4px}
+.practice-unit{border-top:1px solid var(--line);padding:8px 0}
+.practice-unit>label{display:flex;align-items:center;gap:8px;min-height:38px;font-weight:600;cursor:pointer}
+.practice-unit input{accent-color:var(--teal)}
+.practice-unit details{margin-inline-start:24px}
+#linked-practice{margin:24px 0 0;font-weight:600}
+.primary:disabled{opacity:.6;cursor:default}
+#summary .primary{margin-top:12px}
+body[data-view="memorial"] .scene-title{align-self:start;padding-top:clamp(15px,5vh,55px)}
+body[data-view="memorial"] .journal:has(#linked-practice:not([hidden])){min-height:0}
+@media(max-width:470px){.student-fields{gap:10px}.journal{padding-inline:32px 20px}}
+@media(max-width:850px){body[data-view="memorial"] .scene-title{padding-bottom:clamp(120px,32vh,270px)}}

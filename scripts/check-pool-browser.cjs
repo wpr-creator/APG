@@ -1,12 +1,106 @@
-const assert=require('node:assert/strict');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
-const base=process.env.APG_BASE_URL||'http://127.0.0.1:8765/';
-(async()=>{const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true}),context=await browser.newContext({viewport:{width:1440,height:900}}),errors=[];
-await context.addInitScript(()=>{const Audio=window.Audio;window.Audio=function(...args){const audio=new Audio(...args);window.__poolAudio=audio;return audio;};window.Audio.prototype=Audio.prototype;});
-const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(new URL('reflecting-pool.html',base).href);await page.waitForFunction(()=>document.querySelector('#availability').textContent.includes('Choose'));
-assert.equal(await page.title(),'The Reflecting Pool · AP Government');assert.equal(await page.locator('h1').textContent(),'The Reflecting Pool');assert.equal(await page.locator('a[href="rotunda.html"]').count(),0);assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.scene-title').isVisible(),true);
-await page.locator('[name="unit"][value="1"]').check();await page.waitForFunction(()=>window.__poolAudio&&!window.__poolAudio.paused);assert.equal(await page.evaluate(()=>window.__poolAudio.volume),.45);await page.locator('#settings button').click();await page.locator('#practice').waitFor({state:'visible'});assert.equal(await page.locator('.scene-title').isVisible(),false);assert.ok(await page.locator('#choices button').count()>1);await page.locator('#choices button').first().click();await page.locator('#feedback').waitFor({state:'visible'});await page.locator('#change').click();assert.equal(await page.locator('.scene-title').isVisible(),true);
-await page.locator('#ambient-sound').click();assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>window.__poolAudio.paused),true);await page.reload();await page.waitForFunction(()=>window.__poolAudio);assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>window.__poolAudio.volume),0);await page.locator('[name="unit"][value="2"]').check();assert.equal(await page.evaluate(()=>window.__poolAudio.paused),true);await page.locator('#ambient-sound').click();await page.waitForFunction(()=>!window.__poolAudio.paused);assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'),'true');
-await page.locator('[name="unit"][value="2"]').check();await page.locator('[name="lesson"][value="2.1"]').uncheck();await page.locator('[name="lesson"][value="2.2"]').uncheck();for(const box of await page.locator('[name="category"]').all())await box.setChecked(await box.inputValue()==='Scenarios');assert.equal(await page.locator('#availability').textContent(),'53 questions available');await page.locator('#settings button').click();const executiveBank=require('../pool-practices.json')['unit2-executive-concept-practice'];for(let i=0;i<4;i++){const prompt=await page.locator('#question').textContent();assert(executiveBank.some(q=>q.prompt===prompt),'Lesson filter must stay inside 2.3');await page.locator('#choices button').first().click();await page.locator('#next').click();}await page.locator('#change').click();
-for(const [id,questions] of Object.entries(require('../pool-practices.json'))){await page.goto(new URL('reflecting-pool.html?practice='+id,base).href);await page.locator('#practice').waitFor({state:'visible'});const text=await page.locator('#question').textContent();assert(questions.some(q=>q.prompt===text),'Direct practice route: '+id);}
-const practice=Object.keys(require('../pool-practices.json'))[0];await page.goto(new URL('reflecting-pool.html?practice='+practice,base).href);await page.locator('#practice').waitFor({state:'visible'});assert.equal(await page.locator('.scene-title').isVisible(),false);assert.equal(await page.title(),'Concept practice · The Reflecting Pool');for(const viewport of [{width:820,height:1180},{width:390,height:844}]){await page.setViewportSize(viewport);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await page.locator('.scene-title').isVisible(),false);assert.equal(await page.locator('.journal').isVisible(),true);}const curriculum=require('../rotunda-curriculum.json');await context.route('https://apg-rotunda-scores.endearingbuffalo5.chatgpt.site/curriculum',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({...curriculum,schedule:{open:true,today:'2026-11-20',activeDate:'2026-11-20',nextDate:'2026-11-23'}})}));const rotunda=await context.newPage();await rotunda.goto(new URL('rotunda.html',base).href);await rotunda.waitForFunction(()=>!document.querySelector('#start').disabled);assert.equal(await rotunda.locator('#sound-toggle').getAttribute('aria-pressed'),'true');await rotunda.locator('#sound-toggle').click();assert.equal(await rotunda.locator('#sound-toggle').getAttribute('aria-pressed'),'false');await rotunda.reload();await rotunda.waitForFunction(()=>!document.querySelector('#start').disabled);assert.equal(await rotunda.locator('#sound-toggle').getAttribute('aria-pressed'),'false');await rotunda.locator('#sound-toggle').click();assert.equal(await rotunda.locator('#sound-toggle').getAttribute('aria-pressed'),'true');assert.deepEqual(errors,[]);await browser.close();console.log('Reflecting Pool: name, title hiding in both entry paths, setup return, no Rotunda link, default ambience, trusted-gesture audio, remembered mute, and laptop/iPad/phone layouts passed.');})().catch(e=>{console.error(e);process.exit(1)});
+const assert = require('node:assert/strict');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const practices = require('../pool-practices.json');
+const base = process.env.APG_BASE_URL || 'http://127.0.0.1:8765/';
+const scoreEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?|$)/;
+
+async function run() {
+  const browser = await chromium.launch({
+    executablePath: process.env.BROWSER_EXECUTABLE || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    args: ['--enable-unsafe-webgpu']
+  });
+  try {
+    const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const submitted = [];
+    let recording = false;
+    await context.route(scoreEndpoint, async route => {
+      if (route.request().method() === 'POST') {
+        submitted.push(route.request().postDataJSON());
+        return route.fulfill({json: {result: 'success'}});
+      }
+      return route.fulfill({json: {poolScores: recording}});
+    });
+
+    async function signIn() {
+      await page.locator('#period').selectOption('1A');
+      await page.locator('#student').fill('Practice Test');
+      await page.locator('#begin').click();
+    }
+
+    async function finish(choose) {
+      while (await page.locator('#practice').isVisible()) {
+        const label = await choose(await page.locator('#question').textContent());
+        await page.getByRole('button', {name: label, exact: true}).click();
+        await page.locator('#next').click();
+      }
+    }
+
+    const id = 'unit2-topic-23-concept-practice';
+    const bank = practices[id];
+    const direct = new URL('unit2-topic-23-concept-practice.html', base).href;
+    await page.goto(direct);
+    await page.waitForURL('**/reflecting-pool.html?practice=' + id);
+    await page.locator('#linked-practice').waitFor();
+    assert.match(await page.locator('#linked-practice').textContent(), /Lesson 2.2/);
+    assert(await page.locator('#practice').isHidden());
+    assert.equal(await page.locator('body').getAttribute('data-view'), 'memorial');
+    assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'), 'true');
+    await page.locator('#ambient-sound').click();
+    await signIn();
+    await page.locator('#question').waitFor();
+    assert.equal(await page.locator('body').getAttribute('data-view'), 'pool');
+    assert(await page.locator('.scene-title').isHidden());
+    const first = await page.locator('#question').textContent();
+    const choices = await page.locator('#choices button').allTextContents();
+    const correct = prompt => bank.find(question => question.prompt === prompt).correct;
+    await page.getByRole('button', {name: correct(first), exact: true}).click();
+    await page.reload();
+    await page.locator('#linked-practice').waitFor();
+    assert.equal(await page.locator('#ambient-sound').getAttribute('aria-pressed'), 'false');
+    await signIn();
+    await page.locator('#feedback').waitFor();
+    assert.equal(await page.locator('#question').textContent(), first);
+    assert.deepEqual(await page.locator('#choices button').allTextContents(), choices);
+    await page.locator('#next').click();
+    await finish(correct);
+    assert.match(await page.locator('#score-title').textContent(), /27 of 27.*100%/);
+    await page.locator('#retry-score').waitFor();
+    assert.equal(submitted.length, 0);
+
+    recording = true;
+    await page.locator('#retake').click();
+    const deck = [];
+    await finish(prompt => {
+      deck.push(prompt);
+      return bank.find(question => question.prompt === prompt).choices.find(choice => choice !== correct(prompt));
+    });
+    assert.equal(deck.length, bank.length);
+    assert.equal(new Set(deck).size, bank.length);
+    await page.waitForFunction(() => document.querySelector('#score-status').textContent.includes('highest'));
+    assert.equal(submitted.length, 1);
+    assert.equal(submitted[0].lesson, '2.2');
+    assert.deepEqual(submitted[0].answers, bank.map(question => question.correct), 'Retry sends the better pending score');
+
+    await page.goto(new URL('reflecting-pool.html', base).href);
+    await page.locator('[name=unit][value="3"]').check();
+    await page.locator('[name=unit][value="5"]').check();
+    assert.equal(await page.locator('#availability').textContent(), '20 questions');
+    await signIn();
+    for (const width of [390, 820, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await finish(async () => page.locator('#choices button').first().textContent());
+    assert.match(await page.locator('#score-status').textContent(), /not sent/);
+    assert.equal(submitted.length, 1);
+    assert.deepEqual(errors, []);
+    console.log('Pool browser checks passed: sign-in, resume, results, pending best score, mix-and-match review, and responsive layouts.');
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => {console.error(error);process.exitCode = 1;});

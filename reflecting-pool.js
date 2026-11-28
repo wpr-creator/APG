@@ -1,44 +1,6 @@
-const $=s=>document.querySelector(s);let bank=[],deck=[],current=null,answered=false,visited=0,correct=0,history=[],scene;
-let practiceId=new URLSearchParams(location.search).get('practice'),practices={},lessons=[];
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let n=Math.floor(Math.random()*(i+1));[a[i],a[n]]=[a[n],a[i]];}return a;};
-function save(){try{localStorage.setItem('apg-pool',JSON.stringify({visited,correct,history:history.slice(-40)}));}catch{}}
-try{const saved=JSON.parse(localStorage.getItem('apg-pool')||'null');if(saved&&Array.isArray(saved.history)){visited=Number(saved.visited)||0;correct=Number(saved.correct)||0;history=saved.history;$('#saved').textContent=visited?`${visited} ${visited===1?"question":"questions"} explored on this device.`:'';}}catch{}
-function selection(){return {units:[...document.querySelectorAll('[name="unit"]:checked')].map(x=>+x.value),categories:[...document.querySelectorAll('[name="category"]:checked')].map(x=>x.value),lessonIds:[...document.querySelectorAll('[name="lesson"]:checked')].map(x=>x.value)};}
-function selected(){if(practiceId&&practices[practiceId])return practices[practiceId];const {units,categories,lessonIds=[]}=selection();return bank.filter(q=>units.includes(q.unit)&&categories.includes(q.category)&&(lessons.filter(l=>l.unit===q.unit).every(l=>lessonIds.includes(l.id))||q.lessonIds?.some(id=>lessonIds.includes(id))));}
-function availability(){const count=selected().length;$('#availability').textContent=count?`${count} questions available`:'Choose a unit and a category with available questions.';$('#settings button').disabled=!count;}
-function updatePracticeOptions(event){
- if(event.target.name==='unit'){
-  document.querySelectorAll('[name="lesson"]').forEach(option=>{if(option.dataset.unit===event.target.value)option.checked=event.target.checked;});
-  const panel=document.querySelector('[data-lesson-unit="'+event.target.value+'"]');if(panel){panel.hidden=!event.target.checked;panel.open=event.target.checked;}
-  const units=selection().units,available=new Set(bank.filter(q=>units.includes(q.unit)).map(q=>q.category));
-  document.querySelectorAll('[name="category"]').forEach(option=>{if(event.target.checked)option.checked=available.has(option.value);else if(!available.has(option.value))option.checked=false;});
- }
- availability();
-}
+const $ = selector => document.querySelector(selector);
 
-function renderLessonOptions(){
- const host=$('#lesson-options');host.replaceChildren();
- for(const unit of [...new Set(lessons.map(l=>l.unit))]){
-  const details=document.createElement('details');details.dataset.lessonUnit=String(unit);details.hidden=true;
-  const summary=document.createElement('summary');summary.textContent='Unit '+unit+' lessons';details.append(summary);
-  const list=document.createElement('div');list.className='lesson-choices';
-  for(const lesson of lessons.filter(l=>l.unit===unit)){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='lesson';input.value=lesson.id;input.dataset.unit=String(unit);label.append(input,document.createTextNode(lesson.id+' · '+lesson.title));list.append(label);}
-  details.append(list);host.append(details);
- }
-}
-
-$('#settings').addEventListener('change',updatePracticeOptions);
-function next(){if(!deck.length)deck=shuffle(selected());current=deck.shift();if(!current)return;answered=false;$('#feedback').hidden=true;$('#next').hidden=true;$('#topic').textContent=`UNIT ${current.unit} / ${current.category.toUpperCase()}`;$('#question').textContent=current.prompt;renderStimulus(current);$('#choices').replaceChildren();let choices=current.choices;
- if(!choices){const peers=bank.filter(q=>q.category===current.category&&q.correct!==current.correct);const local=shuffle(peers.filter(q=>q.unit===current.unit&&q.group===current.group));const sameUnit=shuffle(peers.filter(q=>q.unit===current.unit));const others=[...new Set([...local,...sameUnit,...shuffle(peers)].map(q=>q.correct))];choices=[current.correct,...others.slice(0,3)];}
- for(const choice of shuffle([...new Set(choices)])){const b=document.createElement('button');b.type='button';b.textContent=choice;b.addEventListener('click',()=>answer(choice));$('#choices').append(b);}
- $('#progress').textContent=`${visited} explored · ${correct} correct`;$('#question').focus();}
-function answer(choice){if(answered)return;answered=true;visited++;const ok=choice===current.correct;if(ok)correct++;for(const b of $('#choices').children){b.disabled=true;if(b.textContent===current.correct)b.classList.add('correct');else if(b.textContent===choice)b.classList.add('missed');}
- $('#result').textContent=ok?'That’s right.':`The answer is ${current.correct}.`;$('#explanation').textContent=current.why;$('#reading').hidden=!current.href;if(current.href)$('#reading').href=current.href;$('#feedback').hidden=false;$('#next').hidden=false;$('#progress').textContent=`${visited} explored · ${correct} correct`;
- history.push({prompt:current.prompt,answer:current.correct,why:current.why,correct:ok});if(!ok)deck.splice(Math.min(4,deck.length),0,current);save();}
-$('#settings').addEventListener('submit',e=>{e.preventDefault();if(!selected().length)return;deck=shuffle(selected());$('#setup').hidden=true;$('#practice').hidden=false;document.body.dataset.playing='true';next();});$('#next').addEventListener('click',next);$('#change').addEventListener('click',()=>{practiceId=null;window.history.replaceState?.({},'',location.pathname);$('#practice').hidden=true;$('#setup').hidden=false;document.body.dataset.playing='false';document.title='The Reflecting Pool · AP Government';$('#saved').textContent=`${visited} ${visited===1?"question":"questions"} explored on this device.`;$('#settings button').focus();});
-$('#review').addEventListener('click',()=>{$('#note-list').replaceChildren();const notes=history.slice(-15).reverse();if(!notes.length)$('#note-list').textContent='Your explanations will appear here after you answer.';for(const n of notes){const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=n.answer;p.append(strong,document.createElement('br'),document.createTextNode(n.why));$('#note-list').append(p);}$('#notes').hidden=false;$('#close-notes').focus();});$('#close-notes').addEventListener('click',()=>{$('#notes').hidden=true;$('#review').focus();});
 $('#journal-toggle').addEventListener('click',()=>{const journal=$('.journal');journal.hidden=!journal.hidden;const action=journal.hidden?'Open journal':'Close journal';$('#journal-toggle').setAttribute('aria-label',action);$('#journal-toggle').title=action;$('#journal-toggle').innerHTML=journal.hidden?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM5 17h14M7 3v14"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2Z"/></svg>';$('#journal-toggle').setAttribute('aria-expanded',String(!journal.hidden));});
-const paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Natural park ambience defaults on; an explicit mute is remembered.
 const fieldAudio=new Audio('assets/reflecting-pool/park-ambience.m4a');fieldAudio.loop=true;fieldAudio.preload='none';fieldAudio.volume=.45;
 let soundEnabled=true;try{soundEnabled=localStorage.getItem('apg-pool-sound')!=='false';}catch{}
@@ -47,7 +9,339 @@ async function updateSound(){fieldAudio.volume=soundEnabled?.45:0;if(!soundEnabl
 function unlockAmbience(event){if(soundEnabled&&!event.target.closest?.('#ambient-sound'))updateSound();}
 document.addEventListener('pointerdown',unlockAmbience);document.addEventListener('keydown',unlockAmbience);
 $('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('apg-pool-sound',String(soundEnabled));}catch{}soundState();updateSound();});document.addEventListener('visibilitychange',updateSound);soundState();updateSound();
-try{const r=await fetch('pool-questions.json?v=20261127-lessons');if(!r.ok)throw Error();bank=await r.json();const p=await fetch('pool-practices.json?v=20261127-lessons');if(!p.ok)throw Error();practices=await p.json();const l=await fetch('pool-lessons.json?v=20261127');if(!l.ok)throw Error();lessons=await l.json();renderLessonOptions();availability();if(practiceId&&practices[practiceId]){deck=shuffle(selected());$('#setup').hidden=true;$('#practice').hidden=false;document.body.dataset.playing='true';document.title='Concept practice · The Reflecting Pool';next();}}catch{$('#error').hidden=false;$('#error').textContent='The questions could not load. Please refresh to try again.';$('#settings button').disabled=true;}
-try{const {createPoolScene}=await import('./pool-scene.js?v=20261127-dusk');scene=createPoolScene($('#world'));scene.setMotion(!paused);}catch{$('#world').style.background='linear-gradient(#a9cfc8 0%,#e6e5c1 45%,#779b70 46%,#4f8e81 75%,#c5bd9a 76%)';}
 
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
+
+const query = new URLSearchParams(location.search);
+const endpoint = 'https://script.google.com/macros/s/AKfycbyPbD_iSjdjtKO48jc2QDsMysiGl4j_K0ZzKlJeWlRVGgZJ8LSINO6iFWwPjd6a9gfe6w/exec';
+async function recordingAvailable() {
+  const response = await fetch(endpoint + '?type=pool-health', {
+    cache: 'no-store', signal: AbortSignal.timeout(8000)
+  });
+  return response.ok && Boolean((await response.json()).poolScores);
+}
+let recording;
+const reviewLength = 20;
+const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
+let bank, practices, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
+
+function shuffle(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
+
+function checkbox(labelText, name, value) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.name = name;
+  input.value = value;
+  label.append(input, document.createTextNode(labelText));
+  return label;
+}
+
+function renderOptions() {
+  unitTitles.forEach((title, index) => {
+    const unit = index + 1;
+    const section = document.createElement('div');
+    section.className = 'practice-unit';
+    section.append(checkbox(`Unit ${unit} · ${title}`, 'unit', unit));
+    const entries = lessons.filter(lesson => lesson.unit === unit);
+    if (entries.length) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Choose individual lessons';
+      const list = document.createElement('div');
+      list.className = 'lesson-choices';
+      for (const lesson of entries) {
+        if (lesson.id === '1.2') continue;
+        const label = lesson.id === '1.1'
+          ? '1.1–1.2 · The Founding Promise and Democracy, Filtered'
+          : `${lesson.id} · ${lesson.title}`;
+        list.append(checkbox(label, 'lesson', lesson.id));
+      }
+      details.append(summary, list);
+      section.append(details);
+    }
+    $('#lesson-options').append(section);
+  });
+}
+
+function selectedPractice() {
+  const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
+  const selected = lessons.filter(lesson => document.querySelector(`[name=lesson][value="${lesson.id}"]`)?.checked);
+  const single = linkedPractice
+    ? lessons.filter(lesson => lesson.practice === linkedPractice)
+    : !units.length && selected.length === 1 ? selected : [];
+  if (linkedPractice) return {
+    key: linkedPractice,
+    questions: practices[linkedPractice],
+    lesson: single.length === 1 ? single[0].id : null
+  };
+  if (single.length === 1) return {
+    key: single[0].practice,
+    questions: practices[single[0].practice],
+    lesson: single[0].id === '1.1' ? null : single[0].id
+  };
+  const practiceIds = [...new Set(selected.filter(lesson => !units.includes(lesson.unit)).map(lesson => lesson.practice))];
+  return {
+    key: [...units, ...selected.map(lesson => lesson.id)].join(','),
+    limit: reviewLength,
+    questions: [...bank.filter(question => units.includes(question.unit)), ...practiceIds.flatMap(id => practices[id])],
+    lesson: null
+  };
+}
+
+function updateAvailability() {
+  const practice = selectedPractice();
+  const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
+  $('#availability').textContent = count ? `${count} questions` : 'Choose at least one unit or lesson.';
+  $('#begin').disabled = !count;
+  const status = $('#recording-status');
+  status.hidden = !practice.lesson || recording !== false;
+  status.textContent = 'Teacher score recording is unavailable. You can still practice and retry saving your score later.';
+}
+
+function persist() {
+  try {
+    localStorage.setItem(sessionKey, JSON.stringify(session));
+  } catch {
+    $('#error').textContent = 'This browser could not save your progress for later.';
+    $('#error').hidden = false;
+  }
+}
+
+function choicesFor(question) {
+  if (question.choices) return shuffle([...new Set(question.choices)]);
+  const peers = bank.filter(peer => peer.category === question.category && peer.correct !== question.correct);
+  const local = shuffle(peers.filter(peer => peer.unit === question.unit && peer.group === question.group));
+  const sameUnit = shuffle(peers.filter(peer => peer.unit === question.unit));
+  const distractors = [...new Set([...local, ...sameUnit, ...shuffle(peers)].map(peer => peer.correct))];
+  return shuffle([question.correct, ...distractors.slice(0, 3)]);
+}
+
+function show(view) {
+  for (const id of ['setup', 'practice', 'summary']) $(`#${id}`).hidden = id !== view;
+  document.body.dataset.view = view === 'setup' ? 'memorial' : 'pool';
+  document.body.dataset.playing = String(view !== 'setup');
+  scene?.setView(document.body.dataset.view);
+  $('#notes').hidden = true;
+}
+
+function renderQuestion() {
+  show('practice');
+  const id = session.order[session.position];
+  const question = selection.questions[id];
+  const response = session.answers[id];
+  $('#topic').textContent = question.lesson || `Unit ${question.unit} · ${question.category}`;
+  $('#question').textContent = question.prompt;
+  $('#progress').textContent = `Question ${session.position + 1} of ${session.order.length}`;
+  renderStimulus(question);
+  $('#choices').replaceChildren();
+  for (const choice of session.choices[id]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = choice;
+    if (response !== undefined) {
+      button.disabled = true;
+      if (choice === question.correct) button.classList.add('correct');
+      else if (choice === response) button.classList.add('missed');
+    }
+    button.addEventListener('click', () => {
+      session.answers[id] = choice;
+      persist();
+      renderQuestion();
+      $('#next').focus();
+    });
+    $('#choices').append(button);
+  }
+  $('#feedback').hidden = $('#next').hidden = response === undefined;
+  $('#result').textContent = response === question.correct ? 'That’s right.' : `The answer is ${question.correct}.`;
+  $('#explanation').textContent = question.why;
+  $('#reading').hidden = !question.href;
+  if (question.href) $('#reading').href = question.href;
+  $('#next').firstChild.nodeValue = session.position === session.order.length - 1 ? 'See results ' : 'Next question ';
+  $('#question').focus();
+}
+
+function newAttempt() {
+  const order = shuffle(selection.questions.map((_, index) => index)).slice(0, selection.limit);
+  session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
+  for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
+  persist();
+  renderQuestion();
+}
+
+async function submitScore() {
+  if (saving || !selection.lesson || session.saved) return;
+  const answers = selection.questions.map((_, index) => session.answers[index]);
+  const points = answers.filter((answer, index) => answer === selection.questions[index].correct).length;
+  saving = true;
+  $('#retry-score').hidden = true;
+  $('#retake').disabled = true;
+  $('#summary-change').disabled = true;
+  $('#score-status').textContent = 'Saving your score…';
+  try {
+    const pendingKey = sessionKey + ':pending';
+    let pending = {points, answers};
+    try {
+      const earlier = JSON.parse(localStorage.getItem(pendingKey));
+      if (earlier?.points > points) pending = earlier;
+      localStorage.setItem(pendingKey, JSON.stringify(pending));
+    } catch { /* The current attempt can still be sent. */ }
+    if (!(await recordingAvailable())) throw Error('Teacher score recording is not connected yet.');
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: JSON.stringify({type: 'pool-score', ...student, lesson: selection.lesson,
+        answers: pending.answers}),
+      signal: AbortSignal.timeout(20000)
+    });
+    const result = await response.json();
+    if (result.result !== 'success') throw Error(result.message || 'Your score could not be saved.');
+    session.saved = true;
+    try { localStorage.removeItem(pendingKey); } catch {}
+    persist();
+    $('#score-status').textContent = 'Your teacher’s record keeps your highest score.';
+  } catch (error) {
+    $('#score-status').textContent = error.message === 'Failed to fetch'
+      ? 'Could not reach the score sheet. Your result is still on this device.'
+      : error.message;
+    $('#retry-score').hidden = false;
+  } finally {
+    saving = false;
+    $('#retake').disabled = false;
+    $('#summary-change').disabled = false;
+  }
+}
+
+function finish() {
+  show('summary');
+  const correct = session.order.filter(id => selection.questions[id].correct === session.answers[id]).length;
+  $('#score-title').textContent = `${correct} of ${session.order.length} correct · ${Math.round(100 * correct / session.order.length)}%`;
+  $('#score-title').focus();
+  $('#retry-score').hidden = true;
+  $('#retake').disabled = false;
+  $('#score-status').textContent = selection.lesson
+    ? session.saved ? 'Your teacher’s record keeps your highest score.' : ''
+    : 'Review score. This session is not sent to your teacher.';
+  submitScore();
+}
+
+function chooseAgain() {
+  show('setup');
+  $('#period').focus();
+}
+
+$('#settings').addEventListener('change', event => {
+  if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
+    const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
+    for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
+  }
+  if (bank) updateAvailability();
+});
+
+$('#settings').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = $('#student').value.trim().replace(/\s+/g, ' ');
+  if (!name) {
+    $('#student').focus();
+    return;
+  }
+  selection = selectedPractice();
+  if (!selection.questions.length) return;
+  $('#begin').disabled = true;
+  $('#error').hidden = true;
+  student = {name, period: $('#period').value};
+  try {
+    const fingerprint = JSON.stringify([student.period, name.toLowerCase(), selection.key, selection.lesson,
+      selection.questions.map(question => [question.prompt, question.correct, question.choices])]);
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
+    sessionKey = 'apg-pool-practice:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    try { session = JSON.parse(localStorage.getItem(sessionKey)); } catch { session = null; }
+    if (!session?.order || session.order.length !== Math.min(selection.limit ?? Infinity, selection.questions.length)) newAttempt();
+    else if (session.position >= session.order.length) finish();
+    else renderQuestion();
+  } catch {
+    $('#error').textContent = 'The journal could not open. Refresh this page and try again.';
+    $('#error').hidden = false;
+  } finally {
+    $('#begin').disabled = false;
+  }
+});
+
+$('#next').addEventListener('click', () => {
+  if (session.answers[session.order[session.position]] === undefined) return;
+  session.position++;
+  persist();
+  if (session.position === session.order.length) finish();
+  else renderQuestion();
+});
+$('#change').addEventListener('click', chooseAgain);
+$('#summary-change').addEventListener('click', chooseAgain);
+$('#retake').addEventListener('click', newAttempt);
+$('#retry-score').addEventListener('click', submitScore);
+$('#review').addEventListener('click', () => {
+  $('#note-list').replaceChildren();
+  const answered = session.order.filter(id => session.answers[id] !== undefined);
+  if (!answered.length) $('#note-list').textContent = 'Your explanations will appear here after you answer.';
+  for (const id of answered.slice(-15).reverse()) {
+    const question = selection.questions[id];
+    const note = document.createElement('p');
+    const title = document.createElement('strong');
+    title.textContent = question.correct;
+    note.append(title, document.createElement('br'), document.createTextNode(question.why));
+    $('#note-list').append(note);
+  }
+  $('#notes').hidden = false;
+  $('#close-notes').focus();
+});
+$('#close-notes').addEventListener('click', () => {
+  $('#notes').hidden = true;
+  $('#review').focus();
+});
+
+async function loadQuestions() {
+  const files = ['pool-questions.json', 'pool-practices.json', 'pool-lessons.json'];
+  [bank, practices, lessons] = await Promise.all(files.map(async file => {
+    const response = await fetch(file, {cache: 'no-cache'});
+    if (!response.ok) throw Error('Question bank unavailable');
+    return response.json();
+  }));
+  linkedPractice = Object.hasOwn(practices, query.get('practice')) ? query.get('practice') : null;
+  if (linkedPractice) {
+    $('#practice-options').hidden = true;
+    $('#linked-practice').hidden = false;
+    const matching = lessons.filter(lesson => lesson.practice === linkedPractice);
+    $('#linked-practice').textContent = matching.length === 1
+      ? `Lesson ${matching[0].id} · ${matching[0].title}`
+      : 'Lessons 1.1–1.2 · Concept Practice';
+  } else {
+    renderOptions();
+  }
+  updateAvailability();
+  recordingAvailable().then(
+    available => { recording = available; updateAvailability(); },
+    () => { recording = false; updateAvailability(); }
+  );
+}
+
+loadQuestions().catch(() => {
+  $('#error').textContent = 'The questions could not load. Please refresh to try again.';
+  $('#error').hidden = false;
+});
+
+(async () => {
+  try {
+    const {createPoolScene} = await import('./pool-scene.js?v=20261128-memorial');
+    scene = createPoolScene($('#world'));
+    scene.setView(document.body.dataset.view);
+    const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128');
+    await enablePoolGPU($('#world'), $('#pool-gpu'));
+  } catch {
+    // The journal stays available if either graphics backend is unsupported.
+  }
+})();
