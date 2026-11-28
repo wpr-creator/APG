@@ -52,7 +52,8 @@ main {
 .scene-title p, .eyebrow, legend, #progress { font: 500 11px/1.5 var(--mono); letter-spacing: .075em; }
 .scene-title p { margin: 0 0 6px; }
 .scene-title h1 { font: 500 clamp(36px, 5.2vw, 70px)/.97 var(--serif); letter-spacing: -.045em; margin: 0; }
-body[data-playing="true"] .scene-title { display: none; }
+body[data-playing="true"] .scene-title,
+main:has(.practice-panel[hidden]) .scene-title { display: none; }
 body[data-playing="true"] main { padding-top: clamp(116px, 19svh, 240px); }
 .practice-panel {
   width: min(100%, 540px);

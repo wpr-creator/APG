@@ -1,12 +1,13 @@
 import * as THREE from './assets/reflecting-pool/three.module.js';
 import { Reflector } from './assets/reflecting-pool/Reflector.js';
+import { GLTFLoader } from './assets/reflecting-pool/GLTFLoader.js';
 export function createPoolScene(canvas){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#9c9dba');scene.fog=new THREE.FogExp2('#ada6b8',.0036);
  const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;vec3 ray=normalize(v);float az=atan(ray.x,-ray.z); float strands=sin(h*104.+sin(az*5.3)*2.8+sin(az*11.7+h*13.)*.8); float wisps=smoothstep(.31,.92,strands)*smoothstep(.0,.095,h)*(1.-smoothstep(.16,.42,h)); float gap=smoothstep(-.68,.75,sin(az*8.9+h*25.)); c=mix(c,vec3(.87,.68,.73),wisps*gap*.23); gl_FragColor=vec4(c,1.);}'}));scene.add(sky);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='memorial-and-pool';
  const camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(0,3,31);camera.lookAt(0,5.6,-75);
  const sun=new THREE.DirectionalLight('#ffc99a',1.7);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.08;sun.shadow.radius=4;sun.target.position.set(0,0,-35);scene.add(sun,sun.target,new THREE.HemisphereLight('#9aaed6','#3d5146',1.2));
- const colors=['#283f34','#63865a','#a7b879'];const gradient=new THREE.DataTexture(new Uint8Array([75,150,245]),3,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
+ const colors=['#283f34','#63865a','#a7b879'];const gradient=new THREE.DataTexture(new Uint8Array([57,115,183,250]),4,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
  const mat=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gradient});const stone=new THREE.MeshToonMaterial({color:'#f2d7a1',emissive:'#c78e3c',emissiveIntensity:.32,gradientMap:gradient}),grass=mat('#758868'),path=mat('#d0c8b7'),trunk=mat('#6d6256');
  function mesh(g,m,x,y,z){const a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.receiveShadow=true;scene.add(a);return a;}
  function box(w,h,d,m,x,y,z){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);}
@@ -35,6 +36,9 @@ export function createPoolScene(canvas){
   float warmLight=exp(-pow((surfaceUv.x-.46)/.27,2.0));
   reflected+=glint*warmLight*.019*vec3(1.0,.64,.38);
   reflected+=glint*nearWater2*.035*vec3(1.0,.87,.72);
+  float lightness=dot(reflected,vec3(.2126,.7152,.0722));
+  float bands=(floor(lightness*7.0)+smoothstep(.28,.76,fract(lightness*7.0)))/7.0;
+  reflected+=vec3(bands-lightness)*.17;
   reflected*=1.0-edge*.12;
   gl_FragColor=vec4(reflected,1.0);`)};shader.uniforms.time={value:0};
  const reflectionSize=innerWidth>1100?1280:768;
@@ -174,7 +178,7 @@ export function createPoolScene(canvas){
  // Low stone edge and a seat establish the near, seated viewpoint.
  const edgeTexture=pavingTexture.clone();edgeTexture.repeat.set(6,1);edgeTexture.needsUpdate=true;const edgeStone=paving.clone();edgeStone.map=edgeTexture;box(poolWidth+3,.5,1.1,edgeStone,0,.1,19.7);box(3,.5,2,stone,-14,.25,23);
  // Facing west, students see the memorial first. Practice faces east across the pool.
- const memorialLight = new THREE.DirectionalLight('#ffe2ba',1.9);
+ const memorialLight = new THREE.DirectionalLight('#ffe2ba',.68);
  memorialLight.position.set(-25,28,20);
  memorialLight.target.position.set(0,6,52);
  scene.add(memorialLight,memorialLight.target);
@@ -204,16 +208,35 @@ export function createPoolScene(canvas){
   memorial.add(lamp);
  }
  piece(5.1,1.17,1.2,limestone,0,7.8,55.8);
- // The original sculpture is shown using a Library of Congress photograph.
- const statueTexture = new THREE.TextureLoader().load(
-  'assets/reflecting-pool/lincoln-memorial-interior.jpg', () => render()
- );
- statueTexture.colorSpace=THREE.SRGBColorSpace;
- const statueImage=new THREE.Mesh(new THREE.PlaneGeometry(3.55,4.98),
-  new THREE.MeshBasicMaterial({map:statueTexture,color:'#f1e5d2',toneMapped:false}));
- statueImage.rotation.y=Math.PI;
- statueImage.position.set(0,4.77,62.77);
- memorial.add(statueImage);
+ // Fit the artist's scanned study to the chamber, with a shared stone light ramp.
+ const statueMaterial = new THREE.MeshToonMaterial({
+  color:'#b8a891',gradientMap:gradient,emissive:'#75635b',emissiveIntensity:.04,side:THREE.DoubleSide
+ });
+ const statueMount = new THREE.Group();
+ statueMount.position.set(0,2.47,60.65);
+ statueMount.rotation.y=Math.PI;
+ memorial.add(statueMount);
+ piece(3.3,.34,2.75,inscription,0,2.31,60.65);
+ const statueWash = new THREE.SpotLight('#ffe5b8',12,13,.54,.65,2);
+ statueWash.position.set(-1.5,6.5,57.7);
+ statueWash.target.position.set(0,4.6,60.65);
+ memorial.add(statueWash,statueWash.target);
+ new GLTFLoader().load(new URL('./assets/reflecting-pool/seated-lincoln.glb',import.meta.url).href,({scene: sculpture})=>{
+  const bounds=new THREE.Box3().setFromObject(sculpture);
+  const center=bounds.getCenter(new THREE.Vector3());
+  const size=bounds.getSize(new THREE.Vector3());
+  sculpture.position.sub(new THREE.Vector3(center.x,bounds.min.y,center.z));
+  sculpture.traverse(object=>{
+   if(!object.isMesh)return;
+   object.material=statueMaterial;
+   object.castShadow=true;
+   object.receiveShadow=false;
+  });
+  statueMount.scale.setScalar(3.44/size.y);
+  statueMount.add(sculpture);
+  canvas.dataset.statue='mesh';
+  render();
+ });
 
  const columnGeometry = new THREE.CylinderGeometry(.43,.54,5.8,96,4);
  const vertices = columnGeometry.attributes.position;
@@ -260,9 +283,9 @@ export function createPoolScene(canvas){
  const interiorMap=new THREE.CanvasTexture(marbleCanvas);
  interiorMap.colorSpace=THREE.SRGBColorSpace;
  interiorMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const polishedStone=new THREE.MeshStandardMaterial({map:interiorMap,color:'#e7d9c8',roughness:.56});
- const ceilingStone=new THREE.MeshStandardMaterial({color:'#b2a190',roughness:.83});
- const recessedStone=new THREE.MeshStandardMaterial({color:'#6b584f',roughness:.95});
+ const polishedStone=new THREE.MeshToonMaterial({map:interiorMap,color:'#e5d1b7',gradientMap:gradient,emissive:'#665d67',emissiveIntensity:.12});
+ const ceilingStone=mat('#ab9a92');
+ const recessedStone=mat('#625369');
  const floorJoint=new THREE.MeshStandardMaterial({color:'#8b7c70',roughness:.9});
  const interior = new THREE.Group();
  memorial.add(interior);
@@ -305,7 +328,7 @@ export function createPoolScene(canvas){
    inside(1.18,.24,1.18,polishedStone,side*3.43,7.50,z);
   }
  }
- const chamberFill = new THREE.PointLight('#c1d3f2',12,13,2);
+ const chamberFill = new THREE.PointLight('#c1d3f2',6,13,2);
  chamberFill.position.set(0,6,57);
  interior.add(chamberFill);
 
@@ -338,6 +361,16 @@ export function createPoolScene(canvas){
  plazaPath.castShadow=false;
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,last=0,elapsed=0;
  let view='memorial';
+ let lookX=0,lookY=0,targetX=0,targetY=0;
+ const pointerDevice=matchMedia('(hover: hover) and (pointer: fine)');
+ function moveLook(event){
+  if(!running||!pointerDevice.matches||event.pointerType!=='mouse')return;
+  targetX=(event.clientX/innerWidth-.5)*.38;
+  targetY=(event.clientY/innerHeight-.5)*.12;
+ }
+ function resetLook(){targetX=0;targetY=0;}
+ addEventListener('pointermove',moveLook,{passive:true});
+ document.documentElement.addEventListener('pointerleave',resetLook);
  function render(){
   renderer.render(scene,camera);
   canvas.dispatchEvent(new Event('poolframe'));
@@ -346,14 +379,15 @@ export function createPoolScene(canvas){
   const narrow=innerWidth<=850;
   memorialLight.visible=view==='memorial';
   interior.visible=view==='memorial';
+  statueWash.visible=view==='memorial';
   canvas.dataset.viewpoint=view==='memorial'?'inside-memorial':'reflecting-pool';
   if(view==='memorial'){
    camera.fov=narrow?75:70;
-   camera.position.set(0,4.25,56.25);
-   camera.lookAt(0,4.12,61.1);
+   camera.position.set(lookX,3.79+lookY,55.94);
+   camera.lookAt(0,4.3,61.1);
   }else{
    camera.fov=narrow?43:36;
-   camera.position.set(0,3.35,29);
+   camera.position.set(lookX*2,3.35+lookY,29);
    camera.lookAt(0,4.4,-75);
   }
   const offset=view==='memorial'?.09:(narrow?.17:.09);
@@ -362,11 +396,11 @@ export function createPoolScene(canvas){
  }
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;positionCamera();render();}
  addEventListener('resize',resize);resize();
- function draw(ms){frame=requestAnimationFrame(draw);if(document.hidden||!running||ms-last<33)return;const dt=Math.min((ms-last)/1000,.08);last=ms;elapsed+=dt;const t=elapsed;water.material.uniforms.time.value=t;breezeTime.value=t;animateFountains(t);clouds.forEach(c=>{c.position.x=c.userData.startX+Math.sin(t*.006)*12*c.userData.speed/.06;});dust.position.y=Math.sin(t*.12)*.5;dust.position.x=Math.sin(t*.08)*.45;render();}
+ function draw(ms){frame=requestAnimationFrame(draw);if(document.hidden||!running||ms-last<33)return;const dt=Math.min((ms-last)/1000,.08);last=ms;elapsed+=dt;const t=elapsed;const ease=1-Math.exp(-dt*4);if(Math.abs(targetX-lookX)+Math.abs(targetY-lookY)>.0001){lookX+=(targetX-lookX)*ease;lookY+=(targetY-lookY)*ease;positionCamera();}water.material.uniforms.time.value=t;breezeTime.value=t;animateFountains(t);clouds.forEach(c=>{c.position.x=c.userData.startX+Math.sin(t*.006)*12*c.userData.speed/.06;});dust.position.y=Math.sin(t*.12)*.5;dust.position.x=Math.sin(t*.08)*.45;render();}
  frame=requestAnimationFrame(draw);
  return {
   setView(value){if(value!==view){view=value;positionCamera();render();}},
-  setMotion(value){running=value;if(!value)render();},
-  dispose(){cancelAnimationFrame(frame);removeEventListener('resize',resize);renderer.dispose();}
+  setMotion(value){running=value;if(!value){lookX=lookY=0;resetLook();positionCamera();render();}},
+  dispose(){cancelAnimationFrame(frame);removeEventListener('resize',resize);removeEventListener('pointermove',moveLook);document.documentElement.removeEventListener('pointerleave',resetLook);renderer.dispose();}
  };
 }
