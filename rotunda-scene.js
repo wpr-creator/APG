@@ -151,6 +151,15 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   }catch{}
  };
  interior.src=new URL('./assets/rotunda/capitol-rotunda-interior.jpg',import.meta.url).href;
+ const ceiling=new Image();
+ ceiling.onload=()=>{
+  if(disposed)return;
+  try{
+   art.ceiling=capitolPhoto(ceiling,520);
+   canvas.dataset.ceiling='capitol-dome';
+  }catch{}
+ };
+ ceiling.src=new URL('./assets/rotunda/capitol-rotunda-dome.jpg',import.meta.url).href;
  const painting=new Image();painting.onload=()=>{if(disposed)return;try{art.canopy=paintedCanopy(painting);art.dome=dome();art.room=room();canvas.dataset.fresco='apotheosis-palette';}catch{canvas.dataset.fresco='sprite-fallback';}};painting.onerror=()=>{canvas.dataset.fresco='sprite-fallback';};painting.src=new URL('./assets/rotunda/apotheosis.webp',import.meta.url).href;
  function exteriorView(image){
   const frame=exteriorFrame(width,height,image.width,image.height);
@@ -173,12 +182,12 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  function roomView(time,quiet){
   if(!art.room)return;
   const image=art.interior||art.room;
-  const scale=Math.max(width/image.width,height/(image.height*.62));
+  const scale=Math.max(width/image.width,height/(image.height*(art.interior?.56:.62)));
   const viewH=height/scale,travel=Math.max(0,image.height-viewH);
   const look=progress*700+(700-progress*700)*finishLook,pose=cameraPose(look);
   if(art.interior){
    // Start with the floor and paintings, then move past the frieze and windows.
-   const sy=(1-pose.wall)*travel;
+   const sy=(1-look/700)*travel;
    const w=image.width*scale;
    ctx.drawImage(image,0,sy,image.width,viewH,Math.floor((width-w)/2),0,Math.ceil(w),height);
   }else{
@@ -189,8 +198,28 @@ export function createRotundaScene(canvas,{reduced=false}={}){
    }
   }
   const mix=pose.dome;canvas.dataset.domeReveal=mix.toFixed(3);canvas.dataset.wallTravel=pose.wall.toFixed(3);canvas.dataset.finishLook=finishLook.toFixed(3);
-  const canopyMix=art.interior?Math.max(0,Math.min(1,(look-290)/300)):mix;
-  if(canopyMix>.001&&art.dome){ctx.save();ctx.globalAlpha=art.interior?canopyMix:1;const w=width*pose.zoom,h=Math.min(height,width*.8)*mix*pose.zoom,y=-Math.max(0,h-height)*.12;ctx.drawImage(art.dome,Math.round((width-w)/2),Math.round(y),Math.round(w),Math.round(h));if(h+y<height){box(ctx,0,h+y-3,width,3,'#e9d9ba');box(ctx,0,h+y,width,3,'#8c7b62');}ctx.restore();}
+  const canopyMix=art.interior?Math.max(0,Math.min(1,(look-350)/270)):mix;
+  if(art.interior&&art.ceiling){
+   canvas.dataset.interiorView=canopyMix===1?'dome':look<80?'floor':'ascent';
+   if(canopyMix>0){
+    const roof=art.ceiling;
+    const scale=Math.max(width/roof.width,height/roof.height);
+    const w=width/scale,h=height/scale;
+    const x=Math.max(0,Math.min(roof.width-w,roof.width*.39-w/2));
+    const y=Math.max(0,Math.min(roof.height-h,roof.height*.48-h/2));
+    ctx.save();
+    ctx.globalAlpha=canopyMix*canopyMix*(3-2*canopyMix);
+    ctx.drawImage(roof,x,y,w,h,0,0,width,height);
+    ctx.restore();
+   }
+  }else if(canopyMix>.001&&art.dome){
+   ctx.save();
+   ctx.globalAlpha=art.interior?canopyMix:1;
+   const w=width*pose.zoom,h=Math.min(height,width*.8)*mix*pose.zoom,y=-Math.max(0,h-height)*.12;
+   ctx.drawImage(art.dome,Math.round((width-w)/2),Math.round(y),Math.round(w),Math.round(h));
+   if(h+y<height){box(ctx,0,h+y-3,width,3,'#e9d9ba');box(ctx,0,h+y,width,3,'#8c7b62');}
+   ctx.restore();
+  }
   // Close stone passes faster than the rear wall during the climb.
   if(art.foreground&&finishLook<.99){const a=(1-pose.dome)*.85*(1-finishLook)*(art.interior?.42:1),cw=Math.max(76,width*.13),ch=height*1.65,cy=height*.06+pose.wall*height*.95;ctx.save();ctx.globalAlpha=a;ctx.drawImage(art.foreground,-cw*.22,cy-ch*.18,cw,ch);ctx.translate(width,0);ctx.scale(-1,1);ctx.drawImage(art.foreground,-cw*.22,cy-ch*.18,cw,ch);ctx.restore();}
   // Restrained warm window light, with sharp pixel motes at different depths.

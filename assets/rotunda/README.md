@@ -45,3 +45,7 @@ Source: https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_fro
 The climb uses a public-domain Architect of the Capitol interior photograph, reduced to the same pixel palette. The camera moves from its paintings and floor toward the frieze and windows, then blends into the existing fresco view. The illustrated interior remains available as the image-load fallback.
 
 Source: https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Capitol_Rotunda.jpg
+
+The upward view also uses a public-domain Architect of the Capitol photograph. The game uses the same pixel palette for both interior photographs and blends the view upward during the climb.
+
+Dome source: https://commons.wikimedia.org/wiki/File:U.S._Capitol_Rotunda_(30453239555).jpg
