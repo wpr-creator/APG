@@ -107,7 +107,8 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 #error { color: var(--rust); }
 .no-js { position: relative; background: var(--paper); padding: 20px; }
 @media (min-width: 851px) {
-  body[data-view="memorial"] main {
+  body[data-view="memorial"] main,
+  body[data-view="pool"] main:has(#practice:not([hidden])) {
     min-height: calc(100svh - 80px);
     align-content: end;
     padding-top: 30svh;
@@ -121,7 +122,8 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
   body[data-view="memorial"] .scene-title h1 {
     font-size: clamp(31px, 3.1vw, 48px);
   }
-  body[data-view="memorial"] .practice-panel {
+  body[data-view="memorial"] .practice-panel,
+  .practice-panel:has(#practice:not([hidden])) {
     width: min(100%, 1050px);
     padding: 18px clamp(20px, 2.5vw, 32px);
   }
@@ -144,6 +146,19 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
   #lesson-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .practice-unit details { margin-inline-start: 0; }
   .lesson-choices { max-height: 136px; overflow: auto; }
+  #practice {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 12px clamp(18px, 3vw, 36px);
+    align-items: start;
+  }
+  #practice :is(.panel-top, .panel-bottom, #notes) { grid-column: 1 / -1; }
+  .practice-prompt, .practice-response { min-width: 0; }
+  #practice #question { margin: 0; }
+  #practice #stimulus { margin: 12px 0 0; }
+  #practice .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #practice .panel-bottom { margin-top: 0; }
+
 }
 @media (max-width: 850px) {
   .pool-header { padding-block: 12px; }
