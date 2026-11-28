@@ -106,6 +106,45 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 #stimulus th, #stimulus td { border: 1px solid var(--line); padding: 7px; text-align: left; }
 #error { color: var(--rust); }
 .no-js { position: relative; background: var(--paper); padding: 20px; }
+@media (min-width: 851px) {
+  body[data-view="memorial"] main {
+    min-height: calc(100svh - 80px);
+    align-content: end;
+    padding-top: 30svh;
+    padding-bottom: clamp(18px, 3.5svh, 36px);
+  }
+  body[data-view="memorial"] .scene-title {
+    position: absolute;
+    inset: 5px auto auto var(--gutter);
+    text-align: left;
+  }
+  body[data-view="memorial"] .scene-title h1 {
+    font-size: clamp(31px, 3.1vw, 48px);
+  }
+  body[data-view="memorial"] .practice-panel {
+    width: min(100%, 1050px);
+    padding: 18px clamp(20px, 2.5vw, 32px);
+  }
+  #setup h2 {
+    font-size: clamp(24px, 2.3vw, 30px);
+    margin-bottom: 10px;
+  }
+  #settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .44fr);
+    align-items: end;
+    gap: 10px 24px;
+  }
+  #settings .student-fields { grid-column: 1; grid-template-columns: minmax(106px, .4fr) minmax(0, 1fr); }
+  #settings :is(#roster-status, #practice-options) { grid-column: 1 / -1; }
+  #linked-practice { grid-column: 1 / -1; margin: 0; }
+  .setup-actions { grid-column: 2; grid-row: 1; }
+  .setup-actions p { margin: 0 0 5px; }
+  #practice-options { margin: 0; }
+  #lesson-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .practice-unit details { margin-inline-start: 0; }
+  .lesson-choices { max-height: 136px; overflow: auto; }
+}
 @media (max-width: 850px) {
   .pool-header { padding-block: 12px; }
   main { padding-top: clamp(132px, 27svh, 280px); }
