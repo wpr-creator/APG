@@ -1,6 +1,231 @@
 {
   "revision": "20261119-plain-language",
   "description": "Reviewed everyday equivalents for every current answer label. These are explicit per-answer aliases, not keyword or arbitrary substring matching. Unchanged labels already accept the standard name/abbreviation. Scoring and canonical answer IDs stay unchanged.",
+  "shortAliases": {
+    "Protection against double jeopardy": [
+      "jeopardy"
+    ],
+    "Due process": [
+      "DPC"
+    ],
+    "Protection of rights not listed": [
+      "unenumerated"
+    ],
+    "Attorney general": [
+      "AG"
+    ],
+    "Commander in chief": [
+      "CIC"
+    ],
+    "Popular Sovereignty": [
+      "sovereignty"
+    ],
+    "Popular sovereignty": [
+      "sovereignty"
+    ],
+    "Command the armed forces": [
+      "command"
+    ],
+    "Issue executive orders": [
+      "EOs"
+    ],
+    "Recommend legislation": [
+      "recommendations"
+    ],
+    "Receive ambassadors": [
+      "ambassadors"
+    ],
+    "Establish lower federal courts": [
+      "courts"
+    ],
+    "Regulate foreign commerce": [
+      "trade"
+    ],
+    "Make rules concerning captures": [
+      "captures"
+    ],
+    "Govern the federal district": [
+      "DC"
+    ],
+    "White House Staff": [
+      "aides"
+    ],
+    "Bill of Rights": [
+      "BOR"
+    ],
+    "Federalist No. 10": [
+      "Fed10"
+    ],
+    "Federalist No. 51": [
+      "Fed51"
+    ],
+    "Federalist No. 70": [
+      "Fed70"
+    ],
+    "Federalist No. 39": [
+      "Fed39"
+    ],
+    "President Pro Tempore": [
+      "protem"
+    ],
+    "President pro tempore": [
+      "protem"
+    ],
+    "Pocket veto": [
+      "pocket"
+    ],
+    "Executive agreement": [
+      "agreements"
+    ],
+    "Executive order": [
+      "EO"
+    ],
+    "Bully pulpit": [
+      "pulpit"
+    ],
+    "Bully Pulpit": [
+      "pulpit"
+    ],
+    "Override a veto": [
+      "override"
+    ],
+    "Originate revenue bills": [
+      "revenue"
+    ],
+    "Insure domestic tranquility": [
+      "tranquility"
+    ],
+    "Agenda setting": [
+      "agenda"
+    ],
+    "Agenda Setting": [
+      "agenda"
+    ],
+    "Equal Protection Clause": [
+      "EPC"
+    ],
+    "Equal protection": [
+      "EPC"
+    ],
+    "Implied powers": [
+      "implied"
+    ],
+    "Enumerated powers": [
+      "enumerated"
+    ],
+    "Enumerated Powers": [
+      "enumerated"
+    ],
+    "Intergovernmental tax immunity": [
+      "immunity"
+    ],
+    "Due Process Clause": [
+      "DPC"
+    ],
+    "Full Faith and Credit Clause": [
+      "FFCC"
+    ],
+    "Speech or Debate Clause": [
+      "SOD"
+    ],
+    "Ex Post Facto Clauses": [
+      "retroactivity"
+    ],
+    "Bill of Attainder Clauses": [
+      "attainder"
+    ],
+    "No bills of attainder": [
+      "attainder"
+    ],
+    "Spending Clause": [
+      "spending"
+    ],
+    "Three Fifths Clause": [
+      "three-fifths"
+    ],
+    "Importation Clause": [
+      "importation"
+    ],
+    "Territory Clause": [
+      "territories"
+    ],
+    "Senate impeachment trials": [
+      "impeachment"
+    ],
+    "Revenue bills originate in the House": [
+      "revenue"
+    ],
+    "Recess appointments": [
+      "recess"
+    ],
+    "Convene Congress": [
+      "convene"
+    ],
+    "Good behavior tenure": [
+      "tenure"
+    ],
+    "Constitutional cases": [
+      "constitutionality"
+    ],
+    "Two witnesses for treason": [
+      "treason"
+    ],
+    "Separation of powers": [
+      "separation"
+    ],
+    "Separation of Powers": [
+      "separation"
+    ],
+    "Attending a town hall": [
+      "townhall"
+    ],
+    "Request troops": [
+      "troops"
+    ],
+    "Federal supremacy": [
+      "supremacy"
+    ],
+    "Federal agencies": [
+      "agencies"
+    ],
+    "New Jersey Plan": [
+      "NJ"
+    ],
+    "Great Compromise": [
+      "Connecticut"
+    ],
+    "Unfunded Mandate": [
+      "unfunded"
+    ],
+    "Social Security": [
+      "OASDI"
+    ],
+    "Personal judgment": [
+      "judgment"
+    ],
+    "Unanimous Consent Agreement": [
+      "UCA"
+    ],
+    "Unanimous consent agreement": [
+      "UCA"
+    ],
+    "Declare war": [
+      "war"
+    ],
+    "Lame Duck Period": [
+      "lameduck"
+    ],
+    "Narrow tailoring": [
+      "tailoring"
+    ],
+    "Necessary and Proper Clause": [
+      "elastic",
+      "NPC"
+    ],
+    "Convention for proposing amendments": [
+      "convention"
+    ]
+  },
   "reviewedLabels": [
     "Minimum age",
     "U.S. citizenship",

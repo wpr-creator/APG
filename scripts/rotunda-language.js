@@ -20,6 +20,22 @@ function applyAnswerLanguage(bank,language){
    if(/\bu\.?\s?s\.?(?=\s|$)/i.test(v))for(const form of ['US','U.S.','United States'])add(a.aliases,v.replace(/\bu\.?\s?s\.?(?=\s|$)/ig,form));
   }
  }
+ // Reviewed shorthand only applies when it names one answer in this prompt.
+ for (const prompt of bank) {
+  const claims = new Map();
+  for (const answer of prompt.answers) {
+   for (const value of [answer.label, ...answer.aliases, ...(language.shortAliases?.[answer.label] || [])]) {
+    const key = E.normalize(value);
+    if (!claims.has(key)) claims.set(key, new Set());
+    claims.get(key).add(answer.id);
+   }
+  }
+  for (const answer of prompt.answers) {
+   for (const value of language.shortAliases?.[answer.label] || []) {
+    if (claims.get(E.normalize(value)).size === 1) add(answer.aliases, value);
+   }
+  }
+ }
  // Natural answer frames are valid only for the named actor and a reviewed action.
  // Never strip arbitrary words: "the president can tax" is not "Congress can tax".
  const actions={

@@ -944,7 +944,8 @@
           "cant be tried twice",
           "cannot be tried twice for the same offense",
           "no double jeopardy for the same crime",
-          "no trial twice for the same crime"
+          "no trial twice for the same crime",
+          "jeopardy"
         ],
         "basePoints": 60,
         "explanation": "Protection against double jeopardy is a protection in the Bill of Rights."
@@ -981,7 +982,8 @@
           "fair trial",
           "right to a fair trial",
           "right to due process",
-          "procedural due process"
+          "procedural due process",
+          "DPC"
         ],
         "basePoints": 40,
         "explanation": "Due process is a protection in the Bill of Rights."
@@ -1171,7 +1173,8 @@
           "rights not listed",
           "rights retained by the people",
           "unenumerated individual rights",
-          "rights not enumerated"
+          "rights not enumerated",
+          "unenumerated"
         ],
         "explanation": "The Ninth Amendment says listing some rights does not deny other rights retained by the people.",
         "basePoints": 100
@@ -1350,7 +1353,8 @@
         "aliases": [
           "state attorney general",
           "attorneys general",
-          "attorney generals"
+          "attorney generals",
+          "AG"
         ],
         "basePoints": 100,
         "explanation": "Attorney general."
@@ -1708,7 +1712,8 @@
           "commander of the military",
           "head of the armed forces",
           "head of the military",
-          "military commander"
+          "military commander",
+          "CIC"
         ],
         "explanation": "The president leads the armed forces; Congress declares war and controls military funding.",
         "basePoints": 20
@@ -1928,7 +1933,8 @@
           "people have the power",
           "people rule",
           "sovereignty of the people",
-          "power belongs to the people"
+          "power belongs to the people",
+          "sovereignty"
         ],
         "explanation": "The people are the source of government power. Elections and constitutional ratification are ways people authorize officials to govern.",
         "basePoints": 20
@@ -2160,6 +2166,7 @@
           "commander of the military",
           "head of the military",
           "military command",
+          "command",
           "the president can command the military",
           "the president may command the military",
           "the president has the power to command the military",
@@ -2300,6 +2307,7 @@
           "executive order power",
           "make executive orders",
           "sign executive orders",
+          "EOs",
           "the president can issue executive orders",
           "the president may issue executive orders",
           "the president has the power to issue executive orders",
@@ -2342,6 +2350,7 @@
           "proposing legislation",
           "suggest laws",
           "suggest legislation",
+          "recommendations",
           "the president can recommend legislation",
           "the president may recommend legislation",
           "the president has the power to recommend legislation",
@@ -2382,6 +2391,7 @@
           "accept ambassadors",
           "receive foreign ambassadors",
           "receiving foreign diplomats",
+          "ambassadors",
           "the president can receive ambassadors",
           "the president may receive ambassadors",
           "the president has the power to receive ambassadors",
@@ -2756,6 +2766,7 @@
           "create lower federal courts",
           "set up federal courts",
           "create district courts",
+          "courts",
           "Congress can create federal courts",
           "Congress may create federal courts",
           "Congress has the power to create federal courts",
@@ -2938,6 +2949,7 @@
           "rules about captures",
           "regulate wartime captures",
           "capture rules",
+          "captures",
           "Congress can make rules concerning captures",
           "Congress may make rules concerning captures",
           "Congress has the power to make rules concerning captures",
@@ -3004,6 +3016,7 @@
           "govern Washington D.C.",
           "legislate for D.C.",
           "legislate for Washington D.C.",
+          "DC",
           "Congress can govern Washington DC",
           "Congress may govern Washington DC",
           "Congress has the power to govern Washington DC",
@@ -3105,7 +3118,8 @@
           "presidents staff",
           "White House aides",
           "White House advisors",
-          "White House advisers"
+          "White House advisers",
+          "aides"
         ],
         "explanation": "Close presidential advisers who help manage the president’s schedule, choices, and public message. Many do not require Senate confirmation.",
         "basePoints": 60
@@ -3195,7 +3209,8 @@
           "first 10 amendments",
           "ten amendments",
           "10 amendments",
-          "first ten constitutional amendments"
+          "first ten constitutional amendments",
+          "BOR"
         ],
         "basePoints": 20,
         "explanation": "Bill of Rights."
@@ -3211,7 +3226,8 @@
           "Federalist essay 10",
           "Federalist Paper No 10",
           "Federalist ten",
-          "Federalist no ten"
+          "Federalist no ten",
+          "Fed10"
         ],
         "basePoints": 40,
         "explanation": "Federalist No. 10."
@@ -3227,7 +3243,8 @@
           "Federalist essay 51",
           "Federalist Paper No 51",
           "Federalist fifty one",
-          "Federalist no fifty one"
+          "Federalist no fifty one",
+          "Fed51"
         ],
         "basePoints": 60,
         "explanation": "Federalist No. 51."
@@ -3243,7 +3260,8 @@
           "Federalist essay 70",
           "Federalist Paper No 70",
           "Federalist seventy",
-          "Federalist no seventy"
+          "Federalist no seventy",
+          "Fed70"
         ],
         "basePoints": 40,
         "explanation": "Federalist No. 70."
@@ -3258,7 +3276,8 @@
           "Federalist number 39",
           "Federalist essay 39",
           "Federalist Paper No 39",
-          "Federalist thirty nine"
+          "Federalist thirty nine",
+          "Fed39"
         ],
         "basePoints": 100,
         "explanation": "Federalist No. 39."
@@ -3602,7 +3621,8 @@
           "pro tem",
           "Senate president pro tempore",
           "president protempore",
-          "president pro temp"
+          "president pro temp",
+          "protem"
         ],
         "explanation": "The senator who acts in the absence of the vice president; usually the most senior senator of the majority party.",
         "basePoints": 100
@@ -3696,7 +3716,8 @@
           "pocket veto power",
           "pocket vetoes",
           "pocket vetoing",
-          "pocket vetoing a bill"
+          "pocket vetoing a bill",
+          "pocket"
         ],
         "explanation": "A bill fails after 10 days, excluding Sundays, if Congress’s adjournment prevents its return and the president has not signed it.",
         "basePoints": 80
@@ -3730,7 +3751,8 @@
           "executive agreements",
           "make executive agreements",
           "making executive agreements",
-          "sign executive agreements"
+          "sign executive agreements",
+          "agreements"
         ],
         "explanation": "An international agreement without the Senate’s two-thirds treaty vote must still rest on valid legal authority.",
         "basePoints": 80
@@ -3745,7 +3767,8 @@
           "issue executive orders",
           "issuing executive orders",
           "sign executive orders",
-          "executive order power"
+          "executive order power",
+          "EO"
         ],
         "explanation": "Written directions to executive officials must follow existing law and stay within presidential authority.",
         "basePoints": 20
@@ -3793,7 +3816,8 @@
           "using public speeches to build support",
           "presidential bully pulpit",
           "use the bully pulpit",
-          "using the bully pulpit"
+          "using the bully pulpit",
+          "pulpit"
         ],
         "explanation": "The president uses public attention to highlight issues and build support. Public support does not guarantee legislation.",
         "basePoints": 40
@@ -3831,7 +3855,8 @@
           "overriding vetoes",
           "veto overrides",
           "override the presidents veto",
-          "overrule a veto"
+          "overrule a veto",
+          "override"
         ],
         "explanation": "Two-thirds of each chamber can override a regular presidential veto.",
         "basePoints": 20
@@ -4109,7 +4134,8 @@
           "introduce revenue bills",
           "originate tax bills",
           "revenue bill origination",
-          "initiate tax bills"
+          "initiate tax bills",
+          "revenue"
         ],
         "explanation": "Bills for raising revenue must begin in the House. The Senate may propose amendments.",
         "basePoints": 60
@@ -14066,7 +14092,8 @@
           "peace at home",
           "ensure peace at home",
           "maintain domestic peace",
-          "keep domestic peace"
+          "keep domestic peace",
+          "tranquility"
         ],
         "basePoints": 80,
         "explanation": "Insure domestic tranquility fits this government category."
@@ -16537,6 +16564,7 @@
           "commander of the military",
           "head of the military",
           "military command",
+          "command",
           "the president can command the military",
           "the president may command the military",
           "the president has the power to command the military",
@@ -16680,6 +16708,7 @@
           "proposing legislation",
           "suggest laws",
           "suggest legislation",
+          "recommendations",
           "the president can recommend legislation",
           "the president may recommend legislation",
           "the president has the power to recommend legislation",
@@ -16720,6 +16749,7 @@
           "accept ambassadors",
           "receive foreign ambassadors",
           "receiving foreign diplomats",
+          "ambassadors",
           "the president can receive ambassadors",
           "the president may receive ambassadors",
           "the president has the power to receive ambassadors",
@@ -16780,7 +16810,8 @@
           "executive agreements",
           "make executive agreements",
           "making executive agreements",
-          "sign executive agreements"
+          "sign executive agreements",
+          "agreements"
         ],
         "explanation": "An international agreement without the Senate’s two-thirds treaty vote must still rest on valid legal authority.",
         "basePoints": 80
@@ -16795,7 +16826,8 @@
           "issue executive orders",
           "issuing executive orders",
           "sign executive orders",
-          "executive order power"
+          "executive order power",
+          "EO"
         ],
         "explanation": "Written directions to executive officials must follow existing law and stay within presidential authority.",
         "basePoints": 20
@@ -16843,7 +16875,8 @@
           "using public speeches to build support",
           "presidential bully pulpit",
           "use the bully pulpit",
-          "using the bully pulpit"
+          "using the bully pulpit",
+          "pulpit"
         ],
         "explanation": "The president uses public attention to highlight issues and build support. Public support does not guarantee legislation.",
         "basePoints": 40
@@ -16878,7 +16911,8 @@
           "policy agenda",
           "set policy agenda",
           "setting the policy agenda",
-          "establish policy priorities"
+          "establish policy priorities",
+          "agenda"
         ],
         "basePoints": 80,
         "explanation": "Presidents draw attention to policy priorities and shape what government discusses."
@@ -17227,6 +17261,7 @@
           "create lower federal courts",
           "set up federal courts",
           "create district courts",
+          "courts",
           "Congress can create federal courts",
           "Congress may create federal courts",
           "Congress has the power to create federal courts",
@@ -17409,6 +17444,7 @@
           "rules about captures",
           "regulate wartime captures",
           "capture rules",
+          "captures",
           "Congress can make rules concerning captures",
           "Congress may make rules concerning captures",
           "Congress has the power to make rules concerning captures",
@@ -17475,6 +17511,7 @@
           "govern Washington D.C.",
           "legislate for D.C.",
           "legislate for Washington D.C.",
+          "DC",
           "Congress can govern Washington DC",
           "Congress may govern Washington DC",
           "Congress has the power to govern Washington DC",
@@ -17522,6 +17559,7 @@
           "veto overrides",
           "override the presidents veto",
           "overrule a veto",
+          "override",
           "Congress can override a veto",
           "Congress may override a veto",
           "Congress has the power to override a veto",
@@ -18056,7 +18094,8 @@
           "pro tem",
           "Senate president pro tempore",
           "president protempore",
-          "president pro temp"
+          "president pro temp",
+          "protem"
         ],
         "explanation": "The senator who acts in the absence of the vice president; usually the most senior senator of the majority party.",
         "basePoints": 100
@@ -18130,7 +18169,8 @@
           "equal protection of the laws",
           "equal protection under the law",
           "equal treatment under the law",
-          "equality before the law"
+          "equality before the law",
+          "EPC"
         ],
         "explanation": "Baker made an Equal Protection challenge to legislative apportionment justiciable.",
         "basePoints": 20
@@ -18316,7 +18356,8 @@
           "necessary proper clause",
           "necessary proper",
           "necessary and proper powers",
-          "necessary and proper law clause"
+          "necessary and proper law clause",
+          "NPC"
         ],
         "explanation": "Supports congressional choice of appropriate means to carry out enumerated powers.",
         "basePoints": 20
@@ -18329,7 +18370,8 @@
           "implied congressional powers",
           "implied authority",
           "powers implied by the Constitution",
-          "implied national powers"
+          "implied national powers",
+          "implied"
         ],
         "explanation": "Congress could create a national bank as a means to carry out its constitutional responsibilities.",
         "basePoints": 20
@@ -18396,7 +18438,8 @@
           "states cannot tax a national bank",
           "Maryland cant tax the bank",
           "Maryland cannot tax a federal bank",
-          "taxing power is power to destroy"
+          "taxing power is power to destroy",
+          "immunity"
         ],
         "explanation": "Maryland could not tax the federal bank in a way that interfered with federal constitutional powers.",
         "basePoints": 100
@@ -18411,7 +18454,8 @@
           "enumerated authority",
           "expressly listed powers",
           "explicit powers",
-          "listed powers"
+          "listed powers",
+          "enumerated"
         ],
         "explanation": "Implied means help Congress carry out its enumerated powers.",
         "basePoints": 60
@@ -18534,7 +18578,8 @@
           "elastic",
           "necessary proper",
           "necessary and proper powers",
-          "necessary and proper law clause"
+          "necessary and proper law clause",
+          "NPC"
         ],
         "explanation": "Allows Congress to choose appropriate means for its enumerated powers.",
         "basePoints": 20
@@ -18561,7 +18606,8 @@
           "faith and credit",
           "full faith credit",
           "full faith and credit provision",
-          "full faith credit clause"
+          "full faith credit clause",
+          "FFCC"
         ],
         "explanation": "Addresses state recognition of other states’ public acts, records, and judicial proceedings.",
         "basePoints": 60
@@ -18586,7 +18632,8 @@
           "equal protection",
           "equal protection under the law",
           "equal treatment under the law",
-          "equality before the law"
+          "equality before the law",
+          "EPC"
         ],
         "explanation": "The Fourteenth Amendment prohibits states from denying equal protection of the laws.",
         "basePoints": 40
@@ -18599,7 +18646,8 @@
           "5th amendment due process",
           "14th amendment due process",
           "due process of law clause",
-          "due process of law"
+          "due process of law",
+          "DPC"
         ],
         "explanation": "The Fifth and Fourteenth Amendments contain due process protections.",
         "basePoints": 40
@@ -18715,7 +18763,8 @@
           "speech or debate",
           "speech and debate clause",
           "speech and debate",
-          "speech debate clause"
+          "speech debate clause",
+          "SOD"
         ],
         "explanation": "Protects legislative speech and debate in Congress.",
         "basePoints": 100
@@ -18741,7 +18790,8 @@
           "ex post facto",
           "ex post facto laws",
           "ex post facto prohibition",
-          "no ex post facto laws"
+          "no ex post facto laws",
+          "retroactivity"
         ],
         "explanation": "Prohibit federal and state ex post facto laws.",
         "basePoints": 100
@@ -18754,7 +18804,8 @@
           "bill of attainder",
           "bills of attainder",
           "attainder clause",
-          "no bills of attainder"
+          "no bills of attainder",
+          "attainder"
         ],
         "explanation": "Prohibit legislative bills of attainder.",
         "basePoints": 100
@@ -18835,7 +18886,8 @@
           "taxing clause",
           "taxing and spending",
           "spending power clause",
-          "general welfare"
+          "general welfare",
+          "spending"
         ],
         "explanation": "Allows taxing and spending for debts, common defense, and general welfare.",
         "basePoints": 80
@@ -18887,7 +18939,8 @@
           "migration or importation clause",
           "slave importation clause",
           "slave importation",
-          "slave trade provision"
+          "slave trade provision",
+          "importation"
         ],
         "explanation": "The original text barred Congress from banning the importation of enslaved people before 1808.",
         "basePoints": 100
@@ -18900,7 +18953,8 @@
           "property clause",
           "property and territory clause",
           "territorial power clause",
-          "territories clause"
+          "territories clause",
+          "territories"
         ],
         "explanation": "Grants Congress authority over federal territory and property.",
         "basePoints": 100
@@ -19334,6 +19388,7 @@
           "create lower federal courts",
           "set up federal courts",
           "create district courts",
+          "courts",
           "Congress can create federal courts",
           "Congress may create federal courts",
           "Congress has the power to create federal courts",
@@ -19516,6 +19571,7 @@
           "rules about captures",
           "regulate wartime captures",
           "capture rules",
+          "captures",
           "Congress can make rules concerning captures",
           "Congress may make rules concerning captures",
           "Congress has the power to make rules concerning captures",
@@ -19582,6 +19638,7 @@
           "govern Washington D.C.",
           "legislate for D.C.",
           "legislate for Washington D.C.",
+          "DC",
           "Congress can govern Washington DC",
           "Congress may govern Washington DC",
           "Congress has the power to govern Washington DC",
@@ -19742,7 +19799,8 @@
           "president pro tem",
           "Senate president pro tempore",
           "president protempore",
-          "president pro temp"
+          "president pro temp",
+          "protem"
         ],
         "explanation": "The Senate chooses a president pro tempore.",
         "basePoints": 100
@@ -19907,7 +19965,8 @@
           "revenue bills start in the House",
           "originate revenue bills",
           "originate tax bills",
-          "start tax bills in the House"
+          "start tax bills in the House",
+          "revenue"
         ],
         "explanation": "Bills for raising revenue originate in the House.",
         "basePoints": 60
@@ -19974,7 +20033,8 @@
         "aliases": [
           "pocket vetoes",
           "pocket vetoing",
-          "pocket vetoing a bill"
+          "pocket vetoing a bill",
+          "pocket"
         ],
         "explanation": "Article I describes the effect of adjournment preventing a bill’s return.",
         "basePoints": 80
@@ -20040,7 +20100,8 @@
           "speech or debate",
           "legislative immunity",
           "speech and debate",
-          "speech debate clause"
+          "speech debate clause",
+          "SOD"
         ],
         "explanation": "Protects members for speech or debate in either house.",
         "basePoints": 100
@@ -20080,7 +20141,8 @@
           "bill of attainder",
           "bills of attainder",
           "ban on bills of attainder",
-          "prohibition of bills of attainder"
+          "prohibition of bills of attainder",
+          "attainder"
         ],
         "explanation": "Article I prohibits bills of attainder.",
         "basePoints": 100
@@ -20172,7 +20234,8 @@
           "slave trade clause",
           "slave importation",
           "importation of enslaved people",
-          "slave trade provision"
+          "slave trade provision",
+          "importation"
         ],
         "explanation": "An original restriction on Congress banning slave importation before 1808.",
         "basePoints": 100
@@ -20358,7 +20421,8 @@
           "commander of the military",
           "head of the armed forces",
           "head of the military",
-          "military commander"
+          "military commander",
+          "CIC"
         ],
         "explanation": "The president commands the armed forces.",
         "basePoints": 20
@@ -20455,7 +20519,8 @@
           "recess appointment",
           "appointments during Senate recess",
           "make recess appointments",
-          "recess appointment power"
+          "recess appointment power",
+          "recess"
         ],
         "explanation": "Article II authorizes filling certain vacancies during a Senate recess.",
         "basePoints": 80
@@ -20487,7 +20552,8 @@
           "recommending laws",
           "proposing legislation",
           "suggest laws",
-          "suggest legislation"
+          "suggest legislation",
+          "recommendations"
         ],
         "explanation": "The president recommends measures to Congress.",
         "basePoints": 60
@@ -20502,7 +20568,8 @@
           "call Congress into special session",
           "call a special session of Congress",
           "calling Congress into session",
-          "special session of Congress"
+          "special session of Congress",
+          "convene"
         ],
         "explanation": "The president may convene either or both chambers on extraordinary occasions.",
         "basePoints": 80
@@ -20694,7 +20761,8 @@
           "lifetime service",
           "life in office",
           "judges serve for life",
-          "good behavior appointments"
+          "good behavior appointments",
+          "tenure"
         ],
         "explanation": "Federal judges hold office during good behavior.",
         "basePoints": 40
@@ -20742,7 +20810,8 @@
           "constitutional questions",
           "cases under the Constitution",
           "cases involving the Constitution",
-          "constitutional disputes"
+          "constitutional disputes",
+          "constitutionality"
         ],
         "explanation": "The judicial power extends to cases arising under the Constitution.",
         "basePoints": 60
@@ -21048,7 +21117,8 @@
           "people hold the power",
           "people have the power",
           "people rule",
-          "power belongs to the people"
+          "power belongs to the people",
+          "sovereignty"
         ],
         "explanation": "The people are the source of legitimate governmental authority.",
         "basePoints": 20
@@ -21077,7 +21147,8 @@
           "dividing power among branches",
           "powers divided among three branches",
           "separate branches of government",
-          "division of powers among branches"
+          "division of powers among branches",
+          "separation"
         ],
         "explanation": "Legislative, executive, and judicial responsibilities are assigned to different branches.",
         "basePoints": 20
@@ -21174,7 +21245,8 @@
         "aliases": [
           "town hall",
           "town halls",
-          "public meeting"
+          "public meeting",
+          "townhall"
         ],
         "explanation": "Public meetings give citizens a chance to raise concerns.",
         "basePoints": 60
@@ -21458,7 +21530,8 @@
           "people have the power",
           "people rule",
           "sovereignty of the people",
-          "power belongs to the people"
+          "power belongs to the people",
+          "sovereignty"
         ],
         "explanation": "The people are the source of government power. Elections and constitutional ratification are ways people authorize officials to govern.",
         "basePoints": 60
@@ -21522,7 +21595,8 @@
           "dividing power among branches",
           "powers divided among three branches",
           "separate branches of government",
-          "division of powers among branches"
+          "division of powers among branches",
+          "separation"
         ],
         "explanation": "The division of national authority among legislative, executive, and judicial branches: Congress makes laws, the president carries them out, and courts interpret them.",
         "basePoints": 20
@@ -21645,7 +21719,8 @@
         "label": "Request troops",
         "aliases": [
           "ask states for troops",
-          "request soldiers"
+          "request soldiers",
+          "troops"
         ],
         "explanation": "Congress depended on the states when requesting troops.",
         "basePoints": 80
@@ -21734,7 +21809,8 @@
         "id": "4",
         "label": "Federal supremacy",
         "aliases": [
-          "supremacy clause"
+          "supremacy clause",
+          "supremacy"
         ],
         "explanation": "Valid federal law took precedence over conflicting state law.",
         "basePoints": 60
@@ -21769,7 +21845,8 @@
           "enumerated authority",
           "expressly listed powers",
           "explicit powers",
-          "listed powers"
+          "listed powers",
+          "enumerated"
         ],
         "explanation": "Powers written into the Constitution, such as Congress’s powers to tax, borrow money, regulate interstate commerce, and raise armed forces.",
         "basePoints": 40
@@ -21781,7 +21858,8 @@
           "dividing power among branches",
           "powers divided among three branches",
           "separate branches of government",
-          "division of powers among branches"
+          "division of powers among branches",
+          "separation"
         ],
         "explanation": "The division of national authority among legislative, executive, and judicial branches: Congress makes laws, the president carries them out, and courts interpret them.",
         "basePoints": 20
@@ -21929,7 +22007,8 @@
         "id": "1",
         "label": "Federal agencies",
         "aliases": [
-          "federal agency"
+          "federal agency",
+          "agencies"
         ],
         "explanation": "People can seek action from agencies implementing national law.",
         "basePoints": 60
@@ -22163,7 +22242,8 @@
         "id": "1",
         "label": "New Jersey Plan",
         "aliases": [
-          "new jersey"
+          "new jersey",
+          "NJ"
         ],
         "explanation": "A plan of government that provided for a unicameral legislature with equal votes for each state.",
         "basePoints": 60
@@ -22172,7 +22252,8 @@
         "id": "2",
         "label": "Great Compromise",
         "aliases": [
-          "connecticut compromise"
+          "connecticut compromise",
+          "Connecticut"
         ],
         "explanation": "The agreement creating a House with representation based on population and a Senate with two members from each state, resolving the large-state and small-state dispute.",
         "basePoints": 20
@@ -22487,7 +22568,8 @@
         "aliases": [
           "unfunded mandates",
           "a requirement without funding",
-          "federal requirement without funding"
+          "federal requirement without funding",
+          "unfunded"
         ],
         "explanation": "A federal requirement without enough federal money to cover its cost.",
         "basePoints": 60
@@ -22518,7 +22600,8 @@
         "id": "0",
         "label": "Social Security",
         "aliases": [
-          "social security"
+          "social security",
+          "OASDI"
         ],
         "explanation": "Social Security spending follows benefit commitments established by law.",
         "basePoints": 20
@@ -22861,7 +22944,8 @@
         "label": "Personal judgment",
         "aliases": [
           "own judgment",
-          "independent judgment"
+          "independent judgment",
+          "judgment"
         ],
         "explanation": "Members may use their own assessment of the public interest.",
         "basePoints": 60
@@ -23066,7 +23150,8 @@
           "using public speeches to build support",
           "presidential bully pulpit",
           "use the bully pulpit",
-          "using the bully pulpit"
+          "using the bully pulpit",
+          "pulpit"
         ],
         "explanation": "Use public attention to highlight issues and build support for proposals. Public support does not guarantee action; Congress still decides whether to pass legislation.",
         "basePoints": 40
@@ -23093,7 +23178,8 @@
           "setting the agenda",
           "set policy agenda",
           "setting the policy agenda",
-          "establish policy priorities"
+          "establish policy priorities",
+          "agenda"
         ],
         "explanation": "Influencing which problems officials and the public treat as priorities. A presidential address can draw attention to a proposal without itself making the proposal law.",
         "basePoints": 60
@@ -23375,7 +23461,8 @@
         "id": "3",
         "label": "Unanimous Consent Agreement",
         "aliases": [
-          "unanimous consent"
+          "unanimous consent",
+          "UCA"
         ],
         "explanation": "A Senate agreement to proceed without objection, often used to bring up bills and manage debate.",
         "basePoints": 100
@@ -23517,7 +23604,8 @@
           "fourteenth amendment equal protection",
           "equal protection under the law",
           "equal treatment under the law",
-          "equality before the law"
+          "equality before the law",
+          "EPC"
         ],
         "explanation": "The Fourteenth Amendment’s requirement that states provide equal protection of the laws. Voters used it to challenge unequal representation in Baker and race-based district boundaries in Shaw.",
         "basePoints": 20
@@ -23853,7 +23941,8 @@
           "declaring war",
           "war powers",
           "declare a war",
-          "declarations of war"
+          "declarations of war",
+          "war"
         ],
         "explanation": "Commander-in-chief authority does not transfer Congress’s power to declare war.",
         "basePoints": 20
@@ -23928,7 +24017,8 @@
         "label": "Lame Duck Period",
         "aliases": [
           "lame duck",
-          "lame duck presidency"
+          "lame duck presidency",
+          "lameduck"
         ],
         "explanation": "A period when a president is leaving office without another term ahead, such as after a successor is elected or when the president will not seek reelection. Lawmakers may become less responsive as they look toward the next president.",
         "basePoints": 60
@@ -24464,7 +24554,8 @@
           "recognizing other states court judgments",
           "recognize other states records",
           "full faith and credit provision",
-          "full faith credit clause"
+          "full faith credit clause",
+          "FFCC"
         ],
         "explanation": "The Article IV clause requiring states to recognize one another’s public acts, records, and court decisions. It does not require states to adopt identical laws.",
         "basePoints": 20
@@ -24520,7 +24611,9 @@
           "elastic clause",
           "necessary proper",
           "necessary and proper powers",
-          "necessary and proper law clause"
+          "necessary and proper law clause",
+          "elastic",
+          "NPC"
         ],
         "explanation": "The clause supported Congress’s implied authority to create the bank.",
         "basePoints": 20
@@ -24615,7 +24708,8 @@
         "aliases": [
           "due process",
           "due process of law clause",
-          "due process of law"
+          "due process of law",
+          "DPC"
         ],
         "explanation": "The Fourteenth Amendment’s Due Process Clause protects people against certain unlawful state action.",
         "basePoints": 20
@@ -24630,7 +24724,8 @@
           "fourteenth amendment equal protection",
           "equal protection under the law",
           "equal treatment under the law",
-          "equality before the law"
+          "equality before the law",
+          "EPC"
         ],
         "explanation": "The Fourteenth Amendment requires states to provide equal protection of the laws.",
         "basePoints": 20
@@ -26240,7 +26335,8 @@
           "pocket veto power",
           "pocket vetoes",
           "pocket vetoing",
-          "pocket vetoing a bill"
+          "pocket vetoing a bill",
+          "pocket"
         ],
         "explanation": "A bill fails after 10 days, excluding Sundays, if Congress’s adjournment prevents its return and the president has not signed it.",
         "basePoints": 80
@@ -26274,7 +26370,8 @@
           "executive agreements",
           "make executive agreements",
           "making executive agreements",
-          "sign executive agreements"
+          "sign executive agreements",
+          "agreements"
         ],
         "explanation": "An international agreement without the Senate’s two-thirds treaty vote must still rest on valid legal authority.",
         "basePoints": 80
@@ -26289,7 +26386,8 @@
           "issue executive orders",
           "issuing executive orders",
           "sign executive orders",
-          "executive order power"
+          "executive order power",
+          "EO"
         ],
         "explanation": "Written directions to executive officials must follow existing law and stay within presidential authority.",
         "basePoints": 20
@@ -26337,7 +26435,8 @@
           "using public speeches to build support",
           "presidential bully pulpit",
           "use the bully pulpit",
-          "using the bully pulpit"
+          "using the bully pulpit",
+          "pulpit"
         ],
         "explanation": "The president uses public attention to highlight issues and build support. Public support does not guarantee legislation.",
         "basePoints": 40
@@ -26704,7 +26803,8 @@
           "cant be tried twice",
           "cannot be tried twice for the same offense",
           "no double jeopardy for the same crime",
-          "no trial twice for the same crime"
+          "no trial twice for the same crime",
+          "jeopardy"
         ],
         "explanation": "The Fifth Amendment protects against being put in jeopardy twice for the same offense.",
         "basePoints": 60
@@ -26772,7 +26872,8 @@
         "aliases": [
           "Unanimous consent",
           "UC agreement",
-          "U.C. agreement"
+          "U.C. agreement",
+          "UCA"
         ],
         "explanation": "Senators may agree to terms for considering a measure if no senator objects.",
         "basePoints": 80
@@ -26803,7 +26904,8 @@
           "introduce revenue bills",
           "originate tax bills",
           "revenue bill origination",
-          "initiate tax bills"
+          "initiate tax bills",
+          "revenue"
         ],
         "explanation": "Bills for raising revenue must originate in the House.",
         "basePoints": 40
@@ -26928,7 +27030,8 @@
         "aliases": [
           "Constitutional convention",
           "National convention",
-          "Article V convention"
+          "Article V convention",
+          "convention"
         ],
         "explanation": "Congress calls a proposal convention on application of two-thirds of state legislatures.",
         "basePoints": 80
