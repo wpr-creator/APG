@@ -1,4 +1,4 @@
-// Optional WebGPU color and light pass over the shared Memorial and pool scene.
+// WebGPU finish for the shared Memorial and pool geometry.
 export async function enablePoolGPU(source, canvas) {
   const adapter = await navigator.gpu?.requestAdapter({powerPreference: 'low-power'});
   if (!adapter) return;
@@ -18,17 +18,27 @@ export async function enablePoolGPU(source, canvas) {
       let p = corners[i];
       return Vertex(vec4f(p, 0., 1.), vec2f(p.x * .5 + .5, .5 - p.y * .5));
     }
+    fn luminance(color: vec3f) -> f32 {
+      return dot(color, vec3f(.2126, .7152, .0722));
+    }
     @fragment fn fragment(in: Vertex) -> @location(0) vec4f {
       let base = textureSample(frame, linearSampler, in.uv).rgb;
-      var glow = vec3f(0.);
-      let delta = vec2f(.006, .01);
+      let pixel = 1. / vec2f(textureDimensions(frame));
+      let directions = array<vec2f, 4>(vec2f(1.,0.), vec2f(-1.,0.), vec2f(0.,1.), vec2f(0.,-1.));
+      var neighborhood = vec3f(0.);
+      var bloom = vec3f(0.);
       for (var j = 0; j < 4; j++) {
-        let direction = array<vec2f, 4>(vec2f(1.,0.), vec2f(-1.,0.), vec2f(0.,1.), vec2f(0.,-1.));
-        let light = textureSample(frame, linearSampler, in.uv + direction[j] * delta).rgb;
-        glow += max(light - vec3f(.62), vec3f(0.)) * .25;
+        let axis = directions[j];
+        neighborhood += textureSample(frame, linearSampler, in.uv + axis * pixel * 1.6).rgb * .25;
+        let nearLight = textureSample(frame, linearSampler, in.uv + axis * pixel * 7.).rgb;
+        let farLight = textureSample(frame, linearSampler, in.uv + axis * pixel * 23.).rgb;
+        bloom += nearLight * smoothstep(.56, .92, luminance(nearLight)) * .14;
+        bloom += farLight * smoothstep(.61, .95, luminance(farLight)) * .075;
       }
-      let dusk = vec3f(1.012, .993, 1.008);
-      return vec4f(base * dusk + glow * vec3f(.15, .10, .065), 1.);
+      let stoneAndRipples = base + clamp((base - neighborhood) * .18, vec3f(-.018), vec3f(.018));
+      let glow = bloom * vec3f(.105, .081, .062);
+      let grain = (fract(52.9829189 * fract(dot(in.position.xy, vec2f(.06711056, .00583715)))) - .5) / 255.;
+      return vec4f(stoneAndRipples + glow + vec3f(grain), 1.);
     }
   `});
   const pipeline = await device.createRenderPipelineAsync({

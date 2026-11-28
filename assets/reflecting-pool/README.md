@@ -14,3 +14,5 @@ Units 1–2 reuse concept practice without attached passages, tables, or images.
 The distant World War II Memorial is modeled as a simplified Rainbow Pool, 56 pillars, and two pavilions. Reference: https://www.nps.gov/articles/ww2memorialguide.htm. The camera looks east along the pool axis from the Lincoln Memorial end; spacing and peripheral landscaping remain stylized.
 
 The page is named The Reflecting Pool. Its scene title is visible during setup and hidden during both selected review and direct lesson practice; mobile layout removes the title space during play. The standalone header links back to the AP Government site, with no Rotunda cross-link.
+
+The Memorial chamber uses [Carol M. Highsmith’s Lincoln Memorial photograph](https://www.loc.gov/pictures/item/2010630879/) from the Library of Congress, digital image `highsm.04899`.

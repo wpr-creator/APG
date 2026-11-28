@@ -2,7 +2,7 @@ import * as THREE from './assets/reflecting-pool/three.module.js';
 import { Reflector } from './assets/reflecting-pool/Reflector.js';
 export function createPoolScene(canvas){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#9c9dba');scene.fog=new THREE.FogExp2('#ada6b8',.0036);
- const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;float band=sin(v.x*.035+v.z*.021+h*70.)*.008*(1.-smoothstep(.2,.65,h));gl_FragColor=vec4(c+band,1.);}'}));scene.add(sky);
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;vec3 ray=normalize(v);float az=atan(ray.x,-ray.z); float strands=sin(h*104.+sin(az*5.3)*2.8+sin(az*11.7+h*13.)*.8); float wisps=smoothstep(.31,.92,strands)*smoothstep(.0,.095,h)*(1.-smoothstep(.16,.42,h)); float gap=smoothstep(-.68,.75,sin(az*8.9+h*25.)); c=mix(c,vec3(.87,.68,.73),wisps*gap*.23); gl_FragColor=vec4(c,1.);}'}));scene.add(sky);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='memorial-and-pool';
  const camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(0,3,31);camera.lookAt(0,5.6,-75);
  const sun=new THREE.DirectionalLight('#ffc99a',1.7);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.08;sun.shadow.radius=4;sun.target.position.set(0,0,-35);scene.add(sun,sun.target,new THREE.HemisphereLight('#9aaed6','#3d5146',1.2));
@@ -181,7 +181,6 @@ export function createPoolScene(canvas){
  const limestone = new THREE.MeshStandardMaterial({color:'#e1d9ca',roughness:.89});
  const shadowStone = new THREE.MeshStandardMaterial({color:'#6c5d55',roughness:.94});
  const inscription = new THREE.MeshStandardMaterial({color:'#b1a18c',roughness:.92});
- const warmMarble = new THREE.MeshStandardMaterial({color:'#ece4d4',emissive:'#8c5f32',emissiveIntensity:.29,roughness:.77});
  const brass = new THREE.MeshBasicMaterial({color:'#ffe4a9'});
  const memorial = new THREE.Group();
  scene.add(memorial);
@@ -205,22 +204,16 @@ export function createPoolScene(canvas){
   memorial.add(lamp);
  }
  piece(5.1,1.17,1.2,limestone,0,7.8,55.8);
- piece(3.7,.32,3.2,inscription,0,2.26,60.5);
- piece(2.6,.45,2.04,warmMarble,0,2.63,60.5);
- piece(1.72,2.45,.32,warmMarble,0,4.08,61.25);
- function sculpture(rx,ry,rz,x,y,z,tilt=0){
-  const form=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),warmMarble);
-  form.scale.set(rx,ry,rz);form.position.set(x,y,z);form.rotation.x=tilt;memorial.add(form);
- }
- sculpture(.63,.83,.4,0,4.15,60.93,-.18);
- sculpture(.28,.39,.28,0,5.15,60.82,-.12);
- for(const side of [-1,1]){
-  piece(.32,.23,1.29,warmMarble,side*.78,3.88,60.56);
-  sculpture(.25,.36,.61,side*.31,3.35,60.48);
-  sculpture(.23,.48,.21,side*.31,3.13,59.98,-.12);
-  piece(.34,.19,.55,warmMarble,side*.31,2.94,59.83);
-  sculpture(.18,.16,.47,side*.70,4.02,60.56,.17);
- }
+ // The original sculpture is shown using a Library of Congress photograph.
+ const statueTexture = new THREE.TextureLoader().load(
+  'assets/reflecting-pool/lincoln-memorial-interior.jpg', () => render()
+ );
+ statueTexture.colorSpace=THREE.SRGBColorSpace;
+ const statueImage=new THREE.Mesh(new THREE.PlaneGeometry(3.55,4.98),
+  new THREE.MeshBasicMaterial({map:statueTexture,color:'#f1e5d2',toneMapped:false}));
+ statueImage.rotation.y=Math.PI;
+ statueImage.position.set(0,4.77,62.77);
+ memorial.add(statueImage);
 
  const columnGeometry = new THREE.CylinderGeometry(.43,.54,5.8,96,4);
  const vertices = columnGeometry.attributes.position;
@@ -245,6 +238,77 @@ export function createPoolScene(canvas){
  piece(29,.29,14.8,limestone,0,9.68,57.3);
  piece(26.8,1.35,12.6,limestone,0,10.39,57.3);
  piece(27.1,.23,12.9,inscription,0,11.17,57.3);
+ // Interior materials and coffered ceiling frame the statue from inside the chamber.
+ const marbleCanvas=document.createElement('canvas');
+ marbleCanvas.width=512;marbleCanvas.height=512;
+ const mc=marbleCanvas.getContext('2d');
+ mc.fillStyle='#ddd5c6';mc.fillRect(0,0,512,512);
+ for(let i=0;i<3600;i++){
+  const x=rand()*512,y=rand()*512;
+  mc.fillStyle=i%2?'#f8f1de18':'#72666a12';
+  mc.fillRect(x,y,2+rand()*17,1+rand()*2);
+ }
+ for(let i=0;i<16;i++){
+  const y=i*34-34;
+  mc.strokeStyle=i%4?'#90829223':'#a17f6750';
+  mc.lineWidth=.5+rand()*2.3;
+  mc.beginPath();mc.moveTo(-30,y);
+  mc.bezierCurveTo(100,y-49,156,y+92,296,y+28);
+  mc.bezierCurveTo(366,y-8,430,y+59,550,y+44);
+  mc.stroke();
+ }
+ const interiorMap=new THREE.CanvasTexture(marbleCanvas);
+ interiorMap.colorSpace=THREE.SRGBColorSpace;
+ interiorMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ const polishedStone=new THREE.MeshStandardMaterial({map:interiorMap,color:'#e7d9c8',roughness:.56});
+ const ceilingStone=new THREE.MeshStandardMaterial({color:'#b2a190',roughness:.83});
+ const recessedStone=new THREE.MeshStandardMaterial({color:'#6b584f',roughness:.95});
+ const floorJoint=new THREE.MeshStandardMaterial({color:'#8b7c70',roughness:.9});
+ const interior = new THREE.Group();
+ memorial.add(interior);
+ function inside(w,h,d,material,x,y,z){
+  const object=piece(w,h,d,material,x,y,z);
+  interior.add(object);
+  return object;
+ }
+ inside(9,.15,8.15,floorJoint,0,2.035,59.5);
+ const tile = new THREE.BoxGeometry(.995,.09,.995);
+ const tiles = new THREE.InstancedMesh(tile,polishedStone,72);
+ for(let z=0;z<8;z++)for(let x=0;x<9;x++){
+  dummy.position.set(x-4,2.143,56+z);
+  dummy.rotation.set(0,((x+z)%4)*Math.PI/2,0);
+  dummy.scale.set(1,1,1);dummy.updateMatrix();tiles.setMatrixAt(z*9+x,dummy.matrix);
+  tint.setScalar(.8+rand()*.2);tiles.setColorAt(z*9+x,tint);
+ }
+ interior.add(tiles);
+ inside(10,.20,8.1,recessedStone,0,8.04,59.7);
+ for(let row=0;row<4;row++)for(let col=0;col<5;col++){
+  const x=(col-2)*1.76,z=56.9+row*1.84;
+  inside(1.67,.08,1.74,ceilingStone,x,7.90,z);
+  inside(1.32,.10,1.39,polishedStone,x,7.84,z);
+  inside(1.08,.08,1.14,recessedStone,x,7.77,z);
+ }
+ inside(9.2,5.72,.28,polishedStone,0,5.27,63.2);
+ inside(4.3,4.92,.3,shadowStone,0,4.71,62.95);
+ inside(4.8,.16,.47,polishedStone,0,7.25,62.79);
+ inside(4.8,.15,.35,polishedStone,0,2.28,62.79);
+ for(const side of [-1,1]){
+  inside(.3,5.62,8.1,polishedStone,side*4.55,5.05,59.56);
+  inside(.26,.30,8.1,ceilingStone,side*4.30,7.58,59.56);
+  inside(.26,.25,8.1,shadowStone,side*4.31,2.32,59.56);
+  inside(.24,4.9,.53,polishedStone,side*2.27,4.82,62.80);
+  for(let j=0;j<2;j++){
+   const z=58.4+j*2.8;
+   inside(1.25,.27,1.22,ceilingStone,side*3.43,2.32,z);
+   const support=new THREE.Mesh(columnGeometry,polishedStone);
+   support.position.set(side*3.43,4.98,z);support.scale.y=.88;interior.add(support);
+   inside(1.18,.24,1.18,polishedStone,side*3.43,7.50,z);
+  }
+ }
+ const chamberFill = new THREE.PointLight('#c1d3f2',12,13,2);
+ chamberFill.position.set(0,6,57);
+ interior.add(chamberFill);
+
  // Fine joints and warm pin lights keep the lower terrace legible at dusk.
  const terraceMap = pavingTexture.clone();
  terraceMap.repeat.set(7,8);terraceMap.needsUpdate=true;
@@ -281,17 +345,19 @@ export function createPoolScene(canvas){
  function positionCamera(){
   const narrow=innerWidth<=850;
   memorialLight.visible=view==='memorial';
+  interior.visible=view==='memorial';
+  canvas.dataset.viewpoint=view==='memorial'?'inside-memorial':'reflecting-pool';
   if(view==='memorial'){
-   camera.fov=narrow?54:41;
-   camera.position.set(0,3.55,narrow?-2:-7);
-   camera.lookAt(0,5.7,53);
+   camera.fov=narrow?75:70;
+   camera.position.set(0,4.25,56.25);
+   camera.lookAt(0,4.12,61.1);
   }else{
    camera.fov=narrow?43:36;
    camera.position.set(0,3.35,29);
-   camera.lookAt(0,7.2,-75);
+   camera.lookAt(0,4.4,-75);
   }
-  if(narrow)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.215,innerWidth,innerHeight);
-  else camera.clearViewOffset();
+  const offset=view==='memorial'?.09:(narrow?.17:.09);
+  camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*offset,innerWidth,innerHeight);
   camera.updateProjectionMatrix();
  }
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;positionCamera();render();}
