@@ -77,3 +77,62 @@
     }
   }
 }
+
+/* Reflected light crosses the paper once on arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-opening {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-opening::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, #fff8dd70, transparent 68%)
+      15% 50% / 75% 145% no-repeat;
+    animation: course-paper-light 4.8s ease-out both;
+  }
+
+  @keyframes course-paper-light {
+    from {background-position: -12% 48%; opacity: .2}
+    to {background-position: 15% 50%; opacity: .65}
+  }
+}
+
+body[data-lesson] .primary-materials {
+  position: relative;
+}
+
+body[data-lesson] .primary-materials::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-lesson] .primary-materials {view-timeline-name: --lesson-materials}
+
+    body[data-lesson] .primary-materials::before {
+      animation: course-rule-in linear both;
+      animation-timeline: --lesson-materials;
+      animation-range: entry 0% entry 65%;
+    }
+
+    body[data-lesson] .primary-materials:focus-within::before {
+      animation: none;
+    }
+
+    @keyframes course-rule-in {
+      from {transform: scaleX(.08)}
+      to {transform: scaleX(1)}
+    }
+  }
+}

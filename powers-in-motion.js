@@ -80,6 +80,7 @@
     if (!scenario.path) continue;
     const edge = graphic('a',{href:'#'+id,class:'map-edge','aria-label':branches[scenario.from].name+' to '+branches[scenario.to].name+' · '+scenario.title});
     edge.append(graphic('path',{d:scenario.path,class:'edge-hit'}),graphic('path',{d:scenario.path,class:'edge-line',pathLength:1,'marker-end':'url(#arrow-head)'}));
+    edge.append(graphic('path',{d:scenario.path,class:'edge-pulse',pathLength:1,'aria-hidden':'true'}));
     svg.append(edge);
     const [caption, fraction] = scenario.label;
     const line = edge.querySelector('.edge-line');
@@ -140,7 +141,10 @@
       edge.classList.toggle('is-active',active);
       edge.classList.remove('is-acting');
       edge.querySelector('.edge-line').setAttribute('marker-end',active?'url(#active-head)':'url(#arrow-head)');
-      if (active) { edge.getBoundingClientRect(); edge.classList.add('is-acting'); }
+      if (active && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        edge.getBoundingClientRect();
+        edge.classList.add('is-acting');
+      }
     }
     for (const [key,link] of choices) {
       if (key === id) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
@@ -155,6 +159,14 @@
     render();
   }
   addEventListener('hashchange',select);
+  for (const link of [...edges.values(), ...choices.values()]) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.getAttribute('href') !== location.hash) return;
+      event.preventDefault();
+      select();
+    });
+  }
   $('previous').addEventListener('click',() => { stop(); position--; render(); });
   $('next').addEventListener('click',() => { stop(); position++; render(); });
   $('play').addEventListener('click',() => {
