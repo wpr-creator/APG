@@ -41,3 +41,7 @@ Teacher-authorized November 20 named-board reset: the Worker performs one atomic
 The welcome scene uses an Architect of the Capitol photograph of the Capitol’s West Front, public domain in the United States. The Wikimedia Commons copy was straightened by Crisco 1492. The game samples it on a 460-pixel grid and applies the scene palette at runtime. The original hand-drawn exterior remains the image-load fallback.
 
 Source: https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_front_tilt_correct.jpg
+
+The climb uses a public-domain Architect of the Capitol interior photograph, reduced to the same pixel palette. The camera moves from its paintings and floor toward the frieze and windows, then blends into the existing fresco view. The illustrated interior remains available as the image-load fallback.
+
+Source: https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Capitol_Rotunda.jpg
