@@ -78,14 +78,14 @@
   }
 }
 
-/* Reflected light drifts slowly across the homepage paper. */
+/* Reflected light drifts slowly across course openings and legacy unit content. */
 @media (prefers-reduced-motion: no-preference) {
-  .home-opening {
+  :is(.home-opening, .course-opening, .unit-opening, body[data-lesson] .opening, .unit-main[data-paper-drift]) {
     position: relative;
     isolation: isolate;
   }
 
-  .home-opening::before {
+  :is(.home-opening, .course-opening, .unit-opening, body[data-lesson] .opening, .unit-main[data-paper-drift])::before {
     content: '';
     position: absolute;
     inset: 0;
