@@ -18,3 +18,5 @@ The page is named The Reflecting Pool. Its scene title is visible during setup a
 The earlier photo-based scene used [Carol M. Highsmith’s Lincoln Memorial photograph](https://www.loc.gov/pictures/item/2010630879/) from the Library of Congress, digital image `highsm.04899`.
 
 The seated sculpture is based on [Lincoln Memorial Sketch Model](https://sketchfab.com/3d-models/lincoln-memorial-sketch-model-bcbee3da51a347709f5b53a81bd7f2b9), a scan by **jerryfisher**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). APG reduced the mesh to about 38,000 triangles, removed vertex colors, and applied a cel-shaded stone material. `GLTFLoader.js` and `BufferGeometryUtils.js` are from Three.js 0.170.0 under the bundled MIT license, with imports adjusted for self-hosting.
+
+The in-game central chamber follows the [National Park Service’s published proportions](https://www.nps.gov/linc/learn/historyculture/lincoln-memorial-building-statistics.htm), including the two Ionic colonnades and the statue’s pedestal height. The side chambers and decorative details are simplified.
