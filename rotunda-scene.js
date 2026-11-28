@@ -95,7 +95,24 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  function foregroundColumn(){const c=surface(100,800),x=c.getContext('2d');pillar(x,28,50,43,710);for(let i=0;i<7;i++){rect(x,12-i*2,41-i*5,76+i*4,3,i%2?'#b5a185':'#efdfbd');}rect(x,12,761,77,5,'#f1dfbc');rect(x,7,767,86,5,'#9f8b70');const g=x.createLinearGradient(0,0,100,0);g.addColorStop(0,'#3b35334a');g.addColorStop(.65,'#3b353300');x.fillStyle=g;x.fillRect(0,0,100,800);return c;}
  art.foreground=foregroundColumn();art.front=exterior();art.dome=dome();art.room=room();canvas.dataset.artwork='handcrafted-pixels';
  const painting=new Image();painting.onload=()=>{if(disposed)return;try{art.canopy=paintedCanopy(painting);art.dome=dome();art.room=room();canvas.dataset.fresco='apotheosis-palette';}catch{canvas.dataset.fresco='sprite-fallback';}};painting.onerror=()=>{canvas.dataset.fresco='sprite-fallback';};painting.src=new URL('./assets/rotunda/apotheosis.webp',import.meta.url).href;
- function cover(image,{focus=.5,zoom=1}={}){const scale=Math.max(width/image.width,height/image.height)*zoom,w=image.width*scale,h=image.height*scale;ctx.drawImage(image,Math.round((width-w)/2),Math.round((height-h)*focus),Math.round(w),Math.round(h));}
+ function exteriorView(image){
+  const frame=exteriorFrame(width,height);
+  const {x,y,w,h}=frame;
+  // Continue the sky and grounds beyond the illustrated plate on wide and tall screens.
+  if(y>0)ctx.drawImage(image,0,0,1,1,0,0,width,y);
+  if(x>0){
+   ctx.drawImage(image,0,0,1,image.height,0,y,x,h);
+   ctx.drawImage(image,image.width-1,0,1,image.height,x+w,y,width-x-w,h);
+  }
+  if(y+h<height){
+   ctx.drawImage(image,0,image.height-1,image.width,1,x,y+h,w,height-y-h);
+   if(x>0){
+    ctx.drawImage(image,0,image.height-1,1,1,0,y+h,x,height-y-h);
+    ctx.drawImage(image,image.width-1,image.height-1,1,1,x+w,y+h,width-x-w,height-y-h);
+   }
+  }
+  ctx.drawImage(image,x,y,w,h);
+ }
  function roomView(time,quiet){
   if(!art.room)return;
   const image=art.room,scale=Math.max(width/image.width,height/(image.height*.62)),viewH=height/scale,travel=Math.max(0,image.height-viewH),look=progress*700+(700-progress*700)*finishLook,pose=cameraPose(look),sy=(1-pose.wall)*Math.max(0,travel-viewH*.25);
@@ -126,7 +143,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   else progress=reduced?target:progress+(target-progress)*(1-Math.exp(-dt/.35));
   finishLook=reduced?(stage==='finish'?1:0):finishLook+((stage==='finish'?1:0)-finishLook)*(1-Math.exp(-dt/.65));if(finishLook>.999)finishLook=1;if(stage!=='finish'&&finishLook<.001)finishLook=0;
   eagleX=reduced?.18:eagleX+((flight?.5:.18)-eagleX)*(1-Math.exp(-dt/.22));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;box(ctx,0,0,width,height,'#122c3b');
-  if(stage==='welcome'){if(art.front)cover(art.front,{focus:.42});eagle(time,reduced,.78);}else roomView(time,reduced);
+  if(stage==='welcome'){if(art.front)exteriorView(art.front);eagle(time,reduced,.78);}else roomView(time,reduced);
   budget.sample(performance.now()-begin);canvas.dataset.renderFps=String(budget.fps);canvas.dataset.eagleX=eagleX.toFixed(3);canvas.dataset.cameraProgress=progress.toFixed(3);
  }
  frame=requestAnimationFrame(draw);const visibility=()=>{active=!document.hidden;};document.addEventListener('visibilitychange',visibility);
@@ -138,3 +155,12 @@ export function ascentProfile(points){const p=Math.max(20,Math.min(100,points));
 
 // Score remains linear for ranks; the architectural camera eases upward earlier.
 export function cameraPose(points){const p=Math.max(0,Math.min(700,points))/700,t=Math.max(0,Math.min(1,(points-40)/280));return{wall:Math.pow(p,.65),dome:t*t*(3-2*t),zoom:1+p*.18};}
+
+// Fit both wings on screen, with extra sky and grounds for the welcome controls.
+export function exteriorFrame(width,height){
+ const scale=Math.min(width/360,height/224);
+ const w=Math.round(320*scale),h=Math.round(200*scale);
+ const x=Math.floor((width-w)/2);
+ const y=Math.round((height-h)*(width<height?.15:.42));
+ return {x,y,w,h};
+}
