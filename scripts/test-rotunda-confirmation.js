@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const source=fs.readFileSync('rotunda.js','utf8'),elements=new Map(),sent=[];
 const $=selector=>{if(!elements.has(selector))elements.set(selector,{value:'',hidden:false,focus(){this.focused=true;},addEventListener(type,handler){this[type]=handler;}});return elements.get(selector);};
 let result;const answer={label:'George Washington'};
-const context=vm.createContext({$,record:()=>null,busy:false,E:{match:()=>result},current:()=>({}),submitDaily:text=>sent.push(text),clearFeedback:()=>{},feedback:()=>{},answerChoices:()=>{},suggestion:null});
+const context=vm.createContext({$,record:()=>null,busy:false,E:{match:()=>result},current:()=>({}),submitAnswer:text=>sent.push(text),clearFeedback:()=>{},feedback:()=>{},answerChoices:()=>{},suggestion:null});
 vm.runInContext(source.match(/function accept\(answer\)\{[^\n]+/)[0],context);
 vm.runInContext(source.match(/\$\('#answer-form'\)\.addEventListener[^\n]+/)[0],context);
 const submit=()=>$('#answer-form').submit({preventDefault(){}});

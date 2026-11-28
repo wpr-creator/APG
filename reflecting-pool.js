@@ -169,13 +169,14 @@ async function updateAvailability() {
   const request = ++availabilityRequest;
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
-  const period = $('#period').value;
-  const name = $('#student').value;
+  const guest = $('#guest-practice').checked;
+  const period = guest ? 'guest' : $('#period').value;
+  const name = guest ? 'guest' : $('#student').value;
   const availability = $('#availability');
   const button = $('#begin');
   const status = $('#recording-status');
-  status.hidden = !practice.lesson;
-  status.textContent = recording === false
+  status.hidden = !guest && !practice.lesson;
+  status.textContent = guest ? 'Guest scores stay on this device.' : recording === false
     ? 'Score saving is temporarily unavailable. You can practice and retry saving from the results screen.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? 'Choose your period to get started.'
@@ -270,7 +271,7 @@ function newAttempt() {
 }
 
 async function submitScore() {
-  if (saving || !selection.lesson || session.saved) return;
+  if (saving || !student || !selection.lesson || session.saved) return;
   const answers = selection.questions.map((_, index) => session.answers[index]);
   const points = answers.filter((answer, index) => answer === selection.questions[index].correct).length;
   saving = true;
@@ -318,7 +319,7 @@ function finish() {
   $('#score-title').focus();
   $('#retry-score').hidden = true;
   $('#retake').disabled = false;
-  $('#score-status').textContent = selection.lesson
+  $('#score-status').textContent = !student ? 'Guest practice · score stays on this device.' : selection.lesson
     ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
     : 'Review score. This session is not sent to your teacher.';
   submitScore();
@@ -332,6 +333,12 @@ async function chooseAgain() {
 
 $('#settings').addEventListener('change', event => {
   if (event.target.id === 'period') populateStudents();
+  if (event.target.id === 'guest-practice') {
+    const guest = event.target.checked;
+    $('#student-fields').hidden = guest;
+    $('#period').required = !guest;
+    $('#student').required = !guest;
+  }
   if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
     const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
     for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
@@ -344,7 +351,8 @@ $('#settings').addEventListener('submit', async event => {
   if (starting || !bank) return;
   const period = $('#period').value;
   const name = $('#student').value;
-  if (!roster.find(entry => entry.id === period)?.students.includes(name)) {
+  const guest = $('#guest-practice').checked;
+  if (!guest && !roster.find(entry => entry.id === period)?.students.includes(name)) {
     $('#student').focus();
     return;
   }
@@ -355,9 +363,9 @@ $('#settings').addEventListener('submit', async event => {
   ++availabilityRequest;
   $('#begin').firstChild.nodeValue = 'Opening practice… ';
   $('#error').hidden = true;
-  student = {name, period};
+  student = guest ? null : {name, period};
   try {
-    sessionKey = await attemptKey(period, name, selection);
+    sessionKey = await attemptKey(guest ? 'guest' : period, guest ? 'guest' : name, selection);
     session = loadAttempt(sessionKey, selection, Math.min(selection.limit ?? Infinity, selection.questions.length));
     if (!session) newAttempt();
     else if (session.position >= session.order.length) finish();
