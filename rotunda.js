@@ -1,6 +1,6 @@
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
-import {online} from './rotunda-online.js?v=20261127-alltime';
+import {online,completionLink} from './rotunda-online.js?v=do-now';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,7 +76,18 @@ function applyOwnScore(own){
  if(ordered.reduce((n,r)=>n+r.points,0)!==own.score)return false;
  if(Number.isInteger(own.maximumScore)&&own.maximumScore>=own.score&&own.maximumScore<=state.ids.length*100)state.maximumScore=own.maximumScore;else delete state.maximumScore;document.body.dataset.dailyLeader=String(own.rank===1);state.responses=ordered.map((r,i)=>({...state.responses[i],correct:r.correct,answer:r.answer,points:r.points}));delete state.liveScore;updateClimb();renderFinishScores();$('#finish-placement').textContent='Daily place: #'+own.rank;persist();return true;
 }
+const doNowUrl = document.querySelector('meta[name="rotunda-do-now"]')?.content || '';
+const doNowEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(doNowUrl);
+if (doNowEnabled) {
+  const teacherLink = document.querySelector('#rotunda-teacher-mode');
+  teacherLink.href = doNowUrl;
+  teacherLink.hidden = false;
+}
+
 async function finish(){
+ const completion = $('#rotunda-record-completion');
+ completion.hidden = !doNowEnabled || state.mode !== 'daily' || state.date !== E.dateKey();
+ if (!completion.hidden) completion.href = completionLink(doNowUrl,state.sessionId);
  audio.play('finish');delete document.body.dataset.dailyLeader;view('finish');state.done=true;updateClimb();renderFinishScores();$('#copy-result').textContent='Copy result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#daily-score').hidden=true;$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
  if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'&&board.own)applyOwnScore(board.own);}catch{}}
 }

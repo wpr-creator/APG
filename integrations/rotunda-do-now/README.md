@@ -1,0 +1,38 @@
+# Rotunda Do Now
+
+The Senate floor uses the Rotunda palette and pixel lettering. It shows every
+active student in the selected class in first-name order, with one lamp per
+student. The floor checks for updates every 10 seconds.
+
+## Apps Script deployment
+
+Create a standalone Apps Script project in the school Google Workspace. Copy
+`Code.gs` into its script file and copy `Senate.html.template` into an HTML
+file named `Senate`. Deploy as the owner with access restricted to the school
+Workspace. Access to the spreadsheet stays with the deployment owner. The app
+requires the active account's email from Apps Script and fails closed if the
+Workspace does not make it available. Confirm authorization with both a teacher
+and a student account before enabling the link.
+
+Set the script property `ROSTER_SHEET_ID` to the private teacher spreadsheet ID.
+Add the following tabs and headers in the order shown. Reuse the existing `Rosters` tab in AP Gov Student Responses. Its period and canonical names match Concept Practice. Use the same class labels in the teacher tab.
+
+| Tab | Columns, in order |
+| --- | --- |
+| Rosters (existing) | Period, Student |
+| Rotunda Teachers | Email, Classroom, Active |
+| Rotunda Do Now | Activity Date, Classroom, Student, Submitted At, Climb ID |
+
+Give each teacher one active row per assigned classroom. Keep teacher email
+addresses and the spreadsheet configuration out of the public repository.
+The period and canonical roster name identify one desk. The presentation shows
+first names, including the same preferred names as Concept Practice.
+
+Set the `rotunda-do-now` metadata value in `rotunda.html` to the deployed
+`https://script.google.com/macros/s/…/exec` URL. Teacher Mode is linked from
+Rotunda Settings. The script verifies classroom access on every board read.
+Students open **Record Do Now completion** from the finish screen, choose their
+period and name, and receive a confirmation. Use a date in the board to view historical
+completion. Each new date has its own records. The score service confirms that
+the climb was completed for the current school day. The classroom sheet
+contains no scores or answers.
