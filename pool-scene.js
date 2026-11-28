@@ -6,8 +6,10 @@ export function createPoolScene(canvas){
  const sky=new THREE.Mesh(new THREE.SphereGeometry(200,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y;vec3 low=vec3(.98,.69,.50);vec3 mid=vec3(.63,.54,.72);vec3 high=vec3(.19,.29,.49);vec3 c=mix(low,mid,smoothstep(-.03,.22,h));c=mix(c,high,smoothstep(.18,.88,h));float glow=pow(max(0.,dot(normalize(v),normalize(vec3(-.34,.08,-1.)))),18.);c+=vec3(.15,.055,.012)*glow;vec3 ray=normalize(v);float az=atan(ray.x,-ray.z); float strands=sin(h*104.+sin(az*5.3)*2.8+sin(az*11.7+h*13.)*.8); float wisps=smoothstep(.31,.92,strands)*smoothstep(.0,.095,h)*(1.-smoothstep(.16,.42,h)); float gap=smoothstep(-.68,.75,sin(az*8.9+h*25.)); c=mix(c,vec3(.87,.68,.73),wisps*gap*.23); gl_FragColor=vec4(c,1.);}'}));scene.add(sky);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:Boolean(navigator.gpu)});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;canvas.dataset.scenery='memorial-and-pool';
  const camera=new THREE.PerspectiveCamera(36,1,.1,300);camera.position.set(0,3,31);camera.lookAt(0,5.6,-75);
- const sun=new THREE.DirectionalLight('#ffc99a',1.7);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.08;sun.shadow.radius=4;sun.target.position.set(0,0,-35);scene.add(sun,sun.target,new THREE.HemisphereLight('#9aaed6','#3d5146',1.2));
- const colors=['#283f34','#63865a','#a7b879'];const gradient=new THREE.DataTexture(new Uint8Array([57,115,183,250]),4,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
+ const sun=new THREE.DirectionalLight('#ffd1a0',1.65);sun.position.set(-37,23,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-80,far:180});sun.shadow.bias=-.0004;sun.shadow.normalBias=.055;sun.shadow.radius=3;sun.target.position.set(0,0,-35);
+ const skyFill=new THREE.HemisphereLight('#afc5f5','#4b6373',.76);
+ scene.add(sun,sun.target,skyFill);
+ const gradient=new THREE.DataTexture(new Uint8Array([35,81,155,245]),4,1,THREE.RedFormat);gradient.needsUpdate=true;gradient.minFilter=gradient.magFilter=THREE.NearestFilter;
  const mat=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gradient});const stone=new THREE.MeshToonMaterial({color:'#f2d7a1',emissive:'#c78e3c',emissiveIntensity:.32,gradientMap:gradient}),grass=mat('#758868'),path=mat('#d0c8b7'),trunk=mat('#6d6256');
  function mesh(g,m,x,y,z){const a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.receiveShadow=true;scene.add(a);return a;}
  function box(w,h,d,m,x,y,z){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);}
@@ -34,7 +36,10 @@ export function createPoolScene(canvas){
   float edge=1.0-smoothstep(.0,.012,min(surfaceUv.x,1.0-surfaceUv.x));
   reflected=mix(reflected,vec3(.10,.23,.29),.045+nearWater2*.20);
   float warmLight=exp(-pow((surfaceUv.x-.46)/.27,2.0));
-  reflected+=glint*warmLight*.019*vec3(1.0,.64,.38);
+  float lightStreak=sin(surfaceUv.y*188.0+sin(surfaceUv.x*17.0)*1.4-time*.54);
+  float rim=smoothstep(.68,.93,lightStreak)*smoothstep(.10,.86,warmLight);
+  reflected+=rim*.028*vec3(1.0,.67,.39);
+  reflected+=glint*warmLight*.031*vec3(1.0,.64,.38);
   reflected+=glint*nearWater2*.035*vec3(1.0,.87,.72);
   float lightness=dot(reflected,vec3(.2126,.7152,.0722));
   float bands=(floor(lightness*7.0)+smoothstep(.28,.76,fract(lightness*7.0)))/7.0;
@@ -178,7 +183,7 @@ export function createPoolScene(canvas){
  // Low stone edge and a seat establish the near, seated viewpoint.
  const edgeTexture=pavingTexture.clone();edgeTexture.repeat.set(6,1);edgeTexture.needsUpdate=true;const edgeStone=paving.clone();edgeStone.map=edgeTexture;box(poolWidth+3,.5,1.1,edgeStone,0,.1,19.7);box(3,.5,2,stone,-14,.25,23);
  // Facing west, students see the memorial first. Practice faces east across the pool.
- const memorialLight = new THREE.DirectionalLight('#ffe2ba',.68);
+ const memorialLight = new THREE.DirectionalLight('#c4cfef',.32);
  memorialLight.position.set(-25,28,20);
  memorialLight.target.position.set(0,6,52);
  scene.add(memorialLight,memorialLight.target);
@@ -217,9 +222,15 @@ export function createPoolScene(canvas){
  statueMount.rotation.y=Math.PI;
  memorial.add(statueMount);
  piece(3.3,.34,2.75,inscription,0,2.31,60.65);
- const statueWash = new THREE.SpotLight('#ffe5b8',12,13,.54,.65,2);
- statueWash.position.set(-1.5,6.5,57.7);
- statueWash.target.position.set(0,4.6,60.65);
+ const statueWash = new THREE.SpotLight('#ffe0a9',58,17,.59,.53,2);
+ statueWash.position.set(-3.45,6.35,55.85);
+ statueWash.target.position.set(.25,3.7,61.4);
+ statueWash.castShadow=true;
+ statueWash.shadow.mapSize.set(1024,1024);
+ statueWash.shadow.camera.near=.7;
+ statueWash.shadow.camera.far=15;
+ statueWash.shadow.bias=-.00045;
+ statueWash.shadow.normalBias=.025;
  memorial.add(statueWash,statueWash.target);
  new GLTFLoader().load(new URL('./assets/reflecting-pool/seated-lincoln.glb',import.meta.url).href,({scene: sculpture})=>{
   const bounds=new THREE.Box3().setFromObject(sculpture);
@@ -283,14 +294,30 @@ export function createPoolScene(canvas){
  const interiorMap=new THREE.CanvasTexture(marbleCanvas);
  interiorMap.colorSpace=THREE.SRGBColorSpace;
  interiorMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const polishedStone=new THREE.MeshToonMaterial({map:interiorMap,color:'#e5d1b7',gradientMap:gradient,emissive:'#665d67',emissiveIntensity:.12});
+ const polishedStone=new THREE.MeshToonMaterial({map:interiorMap,color:'#dfcdb5',gradientMap:gradient,emissive:'#4e4356',emissiveIntensity:.11});
  const ceilingStone=mat('#ab9a92');
  const recessedStone=mat('#625369');
  const floorJoint=new THREE.MeshStandardMaterial({color:'#8b7c70',roughness:.9});
  const interior = new THREE.Group();
  memorial.add(interior);
- function inside(w,h,d,material,x,y,z){
-  const object=piece(w,h,d,material,x,y,z);
+ const chamfers=new Map();
+ function inside(w,h,d,material,x,y,z,edge=0){
+  let geometry;
+  if(edge){
+   const key=[w,h,d,edge].join(':');
+   geometry=chamfers.get(key);
+   if(!geometry){
+    const profile=new THREE.Shape();
+    const a=w/2-edge,b=h/2-edge;
+    profile.moveTo(-a,-b);profile.lineTo(a,-b);profile.lineTo(a,b);profile.lineTo(-a,b);profile.closePath();
+    geometry=new THREE.ExtrudeGeometry(profile,{depth:d-2*edge,bevelEnabled:true,bevelSize:edge,bevelThickness:edge,bevelSegments:2,steps:1});
+    geometry.translate(0,0,-(d-2*edge)/2);
+    chamfers.set(key,geometry);
+   }
+  }else geometry=new THREE.BoxGeometry(w,h,d);
+  const object=new THREE.Mesh(geometry,material);
+  object.position.set(x,y,z);
+  object.receiveShadow=true;
   interior.add(object);
   return object;
  }
@@ -303,18 +330,19 @@ export function createPoolScene(canvas){
   dummy.scale.set(1,1,1);dummy.updateMatrix();tiles.setMatrixAt(z*9+x,dummy.matrix);
   tint.setScalar(.8+rand()*.2);tiles.setColorAt(z*9+x,tint);
  }
+ tiles.receiveShadow=true;
  interior.add(tiles);
  inside(10,.20,8.1,recessedStone,0,8.04,59.7);
  for(let row=0;row<4;row++)for(let col=0;col<5;col++){
   const x=(col-2)*1.76,z=56.9+row*1.84;
-  inside(1.67,.08,1.74,ceilingStone,x,7.90,z);
-  inside(1.32,.10,1.39,polishedStone,x,7.84,z);
-  inside(1.08,.08,1.14,recessedStone,x,7.77,z);
+  inside(1.67,.08,1.74,ceilingStone,x,7.90,z,.018);
+  inside(1.32,.10,1.39,polishedStone,x,7.84,z,.024);
+  inside(1.08,.08,1.14,recessedStone,x,7.77,z,.015);
  }
  inside(9.2,5.72,.28,polishedStone,0,5.27,63.2);
  inside(4.3,4.92,.3,shadowStone,0,4.71,62.95);
- inside(4.8,.16,.47,polishedStone,0,7.25,62.79);
- inside(4.8,.15,.35,polishedStone,0,2.28,62.79);
+ inside(4.8,.16,.47,polishedStone,0,7.25,62.79,.04);
+ inside(4.8,.15,.35,polishedStone,0,2.28,62.79,.03);
  for(const side of [-1,1]){
   inside(.3,5.62,8.1,polishedStone,side*4.55,5.05,59.56);
   inside(.26,.30,8.1,ceilingStone,side*4.30,7.58,59.56);
@@ -322,13 +350,13 @@ export function createPoolScene(canvas){
   inside(.24,4.9,.53,polishedStone,side*2.27,4.82,62.80);
   for(let j=0;j<2;j++){
    const z=58.4+j*2.8;
-   inside(1.25,.27,1.22,ceilingStone,side*3.43,2.32,z);
+   inside(1.25,.27,1.22,ceilingStone,side*3.43,2.32,z,.055);
    const support=new THREE.Mesh(columnGeometry,polishedStone);
-   support.position.set(side*3.43,4.98,z);support.scale.y=.88;interior.add(support);
-   inside(1.18,.24,1.18,polishedStone,side*3.43,7.50,z);
+   support.position.set(side*3.43,4.98,z);support.scale.y=.88;support.castShadow=true;support.receiveShadow=true;interior.add(support);
+   inside(1.18,.24,1.18,polishedStone,side*3.43,7.50,z,.045);
   }
  }
- const chamberFill = new THREE.PointLight('#c1d3f2',6,13,2);
+ const chamberFill = new THREE.PointLight('#a6b9eb',7,13,2);
  chamberFill.position.set(0,6,57);
  interior.add(chamberFill);
 
@@ -377,7 +405,10 @@ export function createPoolScene(canvas){
  }
  function positionCamera(){
   const narrow=innerWidth<=850;
-  memorialLight.visible=view==='memorial';
+  const insideMemorial=view==='memorial';
+  sun.visible=!insideMemorial;
+  skyFill.intensity=insideMemorial?.63:.91;
+  memorialLight.visible=insideMemorial;
   interior.visible=view==='memorial';
   statueWash.visible=view==='memorial';
   canvas.dataset.viewpoint=view==='memorial'?'inside-memorial':'reflecting-pool';

@@ -398,7 +398,7 @@ loadQuestions().catch(() => {
 
 (async () => {
   try {
-    const {createPoolScene} = await import('./pool-scene.js?v=20261128-seated-lincoln');
+    const {createPoolScene} = await import('./pool-scene.js?v=20261128-cel-light');
     scene = createPoolScene($('#world'));
     scene.setView(document.body.dataset.view);
     const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128-seated-lincoln');
