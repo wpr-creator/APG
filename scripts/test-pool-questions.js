@@ -31,5 +31,16 @@ console.log('Landscape scale passed: pool aspect ratio and monument height/base 
 assert.equal(bank.filter(q=>q.category==='Cases'&&q.href?.startsWith('cases/')).length,14,'All required case descriptions are included');for(const [unit,title] of [[1,'McCulloch v. Maryland'],[1,'United States v. Lopez'],[2,'Baker v. Carr'],[2,'Shaw v. Reno']])assert(bank.some(q=>q.category==='Cases'&&q.unit===unit&&q.correct===title));
 
 assert(lessons.every(lesson => practices[lesson.practice]?.length));
-assert.equal(lessons.filter(lesson => lesson.practice === 'unit1-concept-practice').length, 2);
-console.log('Lesson chooser preserves all seven banks, including the shared Lessons 1.1–1.2 set.');
+assert.equal(new Set(lessons.map(lesson => lesson.practice)).size, lessons.length);
+const split = lessons.slice(0, 2).flatMap(lesson => practices[lesson.practice]);
+assert.equal(split.length, practices['unit1-concept-practice'].length);
+assert.equal(new Set(split.map(question => question.prompt)).size, split.length);
+const shortcuts = JSON.parse(fs.readFileSync('lesson-shortcuts.json', 'utf8'));
+for (const lesson of lessons) {
+  const source = fs.readFileSync('lesson-' + lesson.id.replace('.', '-') + '.html', 'utf8');
+  const href = shortcuts[lesson.id].find(item => item.label === 'Concept Practice').url;
+  assert(source.includes('href="' + href + '"'), lesson.id + ' card and shortcut must agree');
+  if (href.startsWith('reflecting-pool.html?')) assert.equal(href, 'reflecting-pool.html?practice=' + lesson.practice);
+  else assert(fs.readFileSync(href, 'utf8').includes('reflecting-pool.html?practice=' + lesson.practice));
+}
+console.log('All eight lessons link to distinct banks; the two split sets preserve all 42 original questions.');

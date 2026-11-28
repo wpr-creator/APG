@@ -57,10 +57,10 @@
   },
   {
     "type": "Resource",
-    "title": "1.1 · 1.1–1.2 CONCEPT PRACTICE",
-    "url": "unit1-concept-practice.html",
+    "title": "1.1 · The Founding Promise Concept Practice",
+    "url": "reflecting-pool.html?practice=unit1-founding-promise-concept-practice",
     "detail": "The founding promise · PRACTICE · IMMEDIATE FEEDBACK",
-    "resourceId": "u1-concept-practice",
+    "resourceId": "u1-101-concept-practice",
     "unitId": "gov-1",
     "lesson": "1.1",
     "releaseControlled": true
@@ -143,10 +143,10 @@
   },
   {
     "type": "Resource",
-    "title": "1.2 · 1.1–1.2 CONCEPT PRACTICE",
-    "url": "unit1-concept-practice.html",
+    "title": "1.2 · Democracy, Filtered Concept Practice",
+    "url": "reflecting-pool.html?practice=unit1-democracy-filtered-concept-practice",
     "detail": "Democracy, filtered · PRACTICE · IMMEDIATE FEEDBACK",
-    "resourceId": "u1-concept-practice",
+    "resourceId": "u1-102-concept-practice",
     "unitId": "gov-1",
     "lesson": "1.2",
     "releaseControlled": true

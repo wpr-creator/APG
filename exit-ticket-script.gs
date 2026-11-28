@@ -341,6 +341,8 @@ function recordPoolScore(body) {
   const name = String(body.name || '').trim().replace(/\s+/g, ' ');
   const lesson = String(body.lesson || '').trim();
   const practices = {
+    '1.1': 'unit1-founding-promise-concept-practice',
+    '1.2': 'unit1-democracy-filtered-concept-practice',
     '1.3': 'unit1-history-concept-practice',
     '1.4': 'unit1-topic-16-concept-practice',
     '1.5': 'unit1-topic-17-19-concept-practice',

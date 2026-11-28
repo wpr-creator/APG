@@ -288,7 +288,7 @@ function validateSharedCourseExperience() {
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
     'voter-guide.css?v=20261103-ballot-moved',
-    'course-data.js?v=20261127-slide-links',
+    'course-data.js?v=20261128-lesson-banks',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=20261007-case-summary-audit',
@@ -923,10 +923,16 @@ function validateSharedCourseExperience() {
   if (!courseData.includes('id: "u1-102-guided-notes", lesson: "1.2 — DEMOCRACY, FILTERED", title: "1.2 GUIDED NOTES", note: "GUIDED NOTES", url: "' + unit102Resources['u1-102-guided-notes'] + '"')) {
     errors.push('Unit 1.2 Guided Notes card is missing or has the wrong URL.');
   }
-  if (!courseData.includes('id: "u1-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.1–1.2 CONCEPT PRACTICE", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-concept-practice.html"') ||
-      parsedSiteContent.assignmentUnlocks['u1-concept-practice'] !== true ||
-      parsedSiteContent.assignmentUrls['u1-concept-practice'] !== 'unit1-concept-practice.html') {
-    errors.push('The open Unit 1.1 + 1.2 Concept Practice card is missing or incorrect.');
+  for (const [id, practice] of [
+    ['u1-101-concept-practice', 'unit1-founding-promise-concept-practice'],
+    ['u1-102-concept-practice', 'unit1-democracy-filtered-concept-practice']
+  ]) {
+    const url = 'reflecting-pool.html?practice=' + practice;
+    if (!courseData.includes('id: "' + id + '"') ||
+        parsedSiteContent.assignmentUnlocks[id] !== true ||
+        parsedSiteContent.assignmentUrls[id] !== url) {
+      errors.push('Missing open lesson Concept Practice: ' + id);
+    }
   }
   const unit103Resources = {
     'u1-103-history-lesson': 'history-lesson.html',
@@ -1180,9 +1186,9 @@ function validateSharedCourseExperience() {
     errors.push('Topic 1.5 Guided Notes must remain open with its assigned Google Doc URL.');
   }
   const unit1ResourceStart = courseData.indexOf('resources: [', courseData.indexOf('id: "gov-1"'));
-  const firstUnit1Resource = courseData.indexOf('id: "u1-concept-practice"', unit1ResourceStart);
+  const firstUnit1Resource = courseData.indexOf('id: "u1-101-concept-practice"', unit1ResourceStart);
   const firstLessonResource = courseData.indexOf('id: "u1-104-changing-constitution"', unit1ResourceStart);
-  const unit1PracticeIds = ['u1-concept-practice', 'u1-103-105-concept-practice', 'u1-16-concept-practice', 'u1-17-19-concept-practice'];
+  const unit1PracticeIds = ['u1-101-concept-practice', 'u1-102-concept-practice', 'u1-103-105-concept-practice', 'u1-16-concept-practice', 'u1-17-19-concept-practice'];
   const frqPracticeScript = fs.readFileSync(path.join(root, 'unit1-practice-frqs.js'), 'utf8');
   const frqPages = [
     ['u1-practice-frqs', 'unit1-practice-frqs.html', 'CONCEPT APPLICATION', 'The Twenty-Seventh Amendment'],

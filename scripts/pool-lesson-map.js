@@ -1,7 +1,7 @@
 // Lesson numbers are course lessons, not AP topic numbers.
 const lessons=[
- {id:'1.1',unit:1,title:'The founding promise',practice:'unit1-concept-practice'},
- {id:'1.2',unit:1,title:'Democracy, filtered',practice:'unit1-concept-practice'},
+ {id:'1.1',unit:1,title:'The Founding Promise',practice:'unit1-founding-promise-concept-practice'},
+ {id:'1.2',unit:1,title:'Democracy, Filtered',practice:'unit1-democracy-filtered-concept-practice'},
  {id:'1.3',unit:1,title:'The history lesson',practice:'unit1-history-concept-practice'},
  {id:'1.4',unit:1,title:'Ambition checks ambition',practice:'unit1-topic-16-concept-practice'},
  {id:'1.5',unit:1,title:'…but a composition of both.',practice:'unit1-topic-17-19-concept-practice'},
@@ -10,7 +10,10 @@ const lessons=[
  {id:'2.3',unit:2,title:'The Energetic Executive',practice:'unit2-executive-concept-practice'}
 ];
 function practiceLessons(id,q){
- if(id==='unit1-concept-practice')return /CLUSTER 1/.test(q.lesson)?['1.1']:/CLUSTER [23]/.test(q.lesson)?['1.2']:['1.1','1.2'];
+ if(id==='unit1-concept-practice'){
+  const foundingComparison=/^Which statement correctly separates |^The Constitution forbids Congress |^House members are chosen |^A president can be investigated |^A movement argues that people denied |^An argument says government should rarely /;
+  return [/^CLUSTER 1 /.test(q.lesson)||foundingComparison.test(q.prompt)?'1.1':'1.2'];
+ }
  return lessons.filter(l=>l.practice===id).map(l=>l.id);
 }
 function contentLessons(q){

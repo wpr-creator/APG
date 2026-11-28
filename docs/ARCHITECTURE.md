@@ -86,8 +86,7 @@ HTML accessibility, duplicate IDs, macOS metadata, and large-image budgets.
 The journal restores an unfinished practice on the same device after the
 student re-enters the same period and name. Whole-unit and mixed review runs
 use up to 20 questions and stay on the device. A single eligible lesson uses
-its complete concept practice bank. The shared Lessons 1.1–1.2 set is review
-only.
+its complete concept practice bank. The legacy combined 1.1–1.2 URL remains available for review. Each lesson has a separate scored bank.
 
 In the existing exit-ticket Apps Script project, update the source from
 `exit-ticket-script.gs` and release a new version of the same web app

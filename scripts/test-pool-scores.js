@@ -59,3 +59,16 @@ assert.equal(submit(['invalid', ...correct.slice(1)]).result, 'error');
 assert.equal(submit(correct.slice(1)).result, 'error');
 assert.equal(rows.length, 2);
 console.log('Pool score collector passed: server-side scoring, roster matching, higher-score replacement, and invalid submission handling.');
+
+for (const [lesson, id] of [
+  ['1.1', 'unit1-founding-promise-concept-practice'],
+  ['1.2', 'unit1-democracy-filtered-concept-practice']
+]) {
+  const answers = bank[id].map(question => question.correct);
+  assert.equal(submit(answers, {lesson}).result, 'success');
+  const record = rows.find(row => row[2] === lesson);
+  assert.equal(record[3], answers.length);
+  assert.equal(record[5], 1);
+}
+assert.equal(rows.length, 4);
+console.log('Lessons 1.1 and 1.2 save separate best-score rows.');

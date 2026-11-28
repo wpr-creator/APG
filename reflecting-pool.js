@@ -109,11 +109,7 @@ function renderOptions() {
       const list = document.createElement('div');
       list.className = 'lesson-choices';
       for (const lesson of entries) {
-        if (lesson.id === '1.2') continue;
-        const label = lesson.id === '1.1'
-          ? '1.1–1.2 · The Founding Promise and Democracy, Filtered'
-          : `${lesson.id} · ${lesson.title}`;
-        list.append(checkbox(label, 'lesson', lesson.id));
+        list.append(checkbox(`${lesson.id} · ${lesson.title}`, 'lesson', lesson.id));
       }
       details.append(summary, list);
       section.append(details);
@@ -136,7 +132,7 @@ function selectedPractice() {
   if (single.length === 1) return {
     key: single[0].practice,
     questions: practices[single[0].practice],
-    lesson: single[0].id === '1.1' ? null : single[0].id
+    lesson: single[0].id
   };
   const practiceIds = [...new Set(selected.filter(lesson => !units.includes(lesson.unit)).map(lesson => lesson.practice))];
   return {
@@ -374,7 +370,7 @@ async function loadQuestions() {
     const matching = lessons.filter(lesson => lesson.practice === linkedPractice);
     $('#linked-practice').textContent = matching.length === 1
       ? `Lesson ${matching[0].id} · ${matching[0].title}`
-      : 'Lessons 1.1–1.2 · Concept Practice';
+      : 'Lessons 1.1–1.2 · Combined review';
   } else {
     renderOptions();
   }
