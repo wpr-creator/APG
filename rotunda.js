@@ -133,6 +133,24 @@ function applyOwnScore(own){
  if(ordered.reduce((n,r)=>n+r.points,0)!==own.score)return false;
  if(Number.isInteger(own.maximumScore)&&own.maximumScore>=own.score&&own.maximumScore<=state.ids.length*100)state.maximumScore=own.maximumScore;else delete state.maximumScore;document.body.dataset.dailyLeader=String(own.rank===1);state.responses=ordered.map((r,i)=>({...state.responses[i],correct:r.correct,answer:r.answer,points:r.points}));delete state.liveScore;updateClimb();renderFinishScores();$('#finish-placement').textContent='Daily place: #'+own.rank;persist();return true;
 }
+// The private entry only reveals the shortcut. Apps Script authorizes classroom access.
+async function enableTeacherShortcut() {
+  const prefix = '#teacher=';
+  const fromLink = location.hash.startsWith(prefix);
+  let key = fromLink ? location.hash.slice(prefix.length) : '';
+  if (fromLink) history.replaceState(history.state, '', location.pathname + location.search);
+  if (!fromLink) {
+    try { key = sessionStorage.getItem('rotunda-teacher-entry') || ''; } catch {}
+  }
+  if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+  const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  if (hash !== 'f2ccee1c34a460c08ff8c63b205edd83eff43c103adb45c6898c8cc94cd878d2') return;
+  try { sessionStorage.setItem('rotunda-teacher-entry', key); } catch {}
+  document.getElementById('rotunda-teacher-mode').hidden = false;
+}
+enableTeacherShortcut().catch(() => { /* Keep the shortcut hidden. */ });
+
 const doNowUrl = document.querySelector('meta[name="rotunda-do-now"]')?.content || '';
 const doNowEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(doNowUrl);
 
