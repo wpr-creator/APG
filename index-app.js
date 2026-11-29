@@ -626,7 +626,7 @@
       block.dataset.period = p.id;
       var studentRows = (p.students || []).map(function(s) {
         return '<div class="admin-student-row"><input class="admin-input student-name-input" value="' +
-          s.replace(/"/g, '&quot;') + '" placeholder="Last, First" />' +
+          s.replace(/"/g, '&quot;') + '" placeholder="First L." />' +
           '<button class="admin-remove-btn" onclick="this.parentElement.remove()">✕</button></div>';
       }).join('');
       block.innerHTML = '<div class="admin-period-head"><span>Period ' + p.id +
@@ -735,7 +735,7 @@
     var list = block.querySelector('.admin-student-list');
     var row = document.createElement('div');
     row.className = 'admin-student-row';
-    row.innerHTML = '<input class="admin-input student-name-input" placeholder="Last, First" />' +
+    row.innerHTML = '<input class="admin-input student-name-input" placeholder="First L." />' +
       '<button class="admin-remove-btn" onclick="this.parentElement.remove()">✕</button>';
     list.appendChild(row);
     row.querySelector('input').focus();
@@ -894,6 +894,13 @@
     }
 
     var json = adminBuildJSON();
+    if (json.periods.some(function(period) {
+      return period.students.some(function(name) { return !/^\S+ [\p{L}]\.$/u.test(name); }) ||
+        new Set(period.students.map(function(name) { return name.toLowerCase(); })).size !== period.students.length;
+    })) {
+      adminToast('Use a unique first name and last initial in each period, like Alex R.');
+      return;
+    }
     var jsonStr = JSON.stringify(json, null, 2);
     var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
 

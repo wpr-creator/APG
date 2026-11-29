@@ -25,13 +25,13 @@ async function run() {
     });
 
     await context.route('**/content.json', route => route.fulfill({json: {periods: [
-      {id: '1A', students: ['Practice Test', 'Student, Another Q.']},
-      {id: '2B', students: ['Guiao, Caeden Homer C.']}
+      {id: '1A', students: ['Practice T.', 'Another S.']},
+      {id: '2B', students: ['Jordan E.']}
     ]}}));
 
     async function signIn() {
       await page.locator('#period').selectOption('1A');
-      await page.locator('#student').selectOption('Practice Test');
+      await page.locator('#student').selectOption('Practice T.');
       await page.locator('#begin').click();
     }
 
@@ -57,15 +57,15 @@ async function run() {
     assert(await page.locator('#student').isDisabled());
     await page.locator('#period').selectOption('1A');
     assert.deepEqual(await page.locator('#student option').allTextContents(),
-      ['Choose your name', 'Practice Test', 'Student, Another']);
-    await page.locator('#student').selectOption('Practice Test');
+      ['Choose your name', 'Practice T.', 'Another S.']);
+    await page.locator('#student').selectOption('Practice T.');
     await page.locator('#period').selectOption('2B');
     assert.equal(await page.locator('#student').inputValue(), '');
     assert(await page.locator('#begin').isDisabled());
     assert.deepEqual(await page.locator('#student option').allTextContents(),
-      ['Choose your name', 'Guiao, Julianne']);
-    await page.locator('#student').selectOption({label: 'Guiao, Julianne'});
-    assert.equal(await page.locator('#student').inputValue(), 'Guiao, Caeden Homer C.');
+      ['Choose your name', 'Jordan E.']);
+    await page.locator('#student').selectOption({label: 'Jordan E.'});
+    assert.equal(await page.locator('#student').inputValue(), 'Jordan E.');
     await signIn();
     await page.locator('#question').waitFor();
     assert.equal(await page.locator('body').getAttribute('data-view'), 'pool');
@@ -100,13 +100,13 @@ async function run() {
     assert.equal(submitted.length, 1);
     assert.equal(submitted[0].lesson, '2.2');
     assert.equal(submitted[0].period, '1A');
-    assert.equal(submitted[0].name, 'Practice Test');
+    assert.equal(submitted[0].name, 'Practice T.');
     assert.deepEqual(submitted[0].answers, bank.map(question => question.correct), 'Retry sends the better pending score');
 
     await page.goto(new URL('reflecting-pool.html', base).href);
     await page.locator('[name=unit][value="3"]').check();
     await page.locator('[name=unit][value="5"]').check();
-    assert.equal(await page.locator('#availability').textContent(), '20 questions');
+    assert.match(await page.locator('#availability').textContent(), /Choose your period/);
     await signIn();
     for (const width of [390, 820, 1440]) {
       await page.setViewportSize({width, height: 900});

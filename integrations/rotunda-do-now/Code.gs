@@ -37,20 +37,15 @@ function classes_() {
     .map(([, classroom]) => classroom.trim()))].sort();
 }
 
-const PREFERRED_FIRST_NAMES = {
-  '1A:Agustin, Joseph T.': 'Joshie',
-  '1A:Alvarez, Amaya M.': 'Aiden',
-  '2B:Guiao, Caeden Homer C.': 'Julianne'
-};
-
 // Use the same canonical period and roster name as Concept Practice scoring.
 function roster_() {
-  return rows_('Rosters').filter(([period, name]) => period.trim() && name.trim()).map(([period, name]) => {
+  return rows_('Rosters').filter(([period, name]) => period.trim() && name.trim()).map(([period, name, , preferredName]) => {
     const classroom = period.trim();
     const id = name.trim();
     const givenNames = id.includes(',') ? id.split(',')[1].trim() : id;
-    const firstName = PREFERRED_FIRST_NAMES[classroom + ':' + id] || givenNames.split(/\s+/)[0];
-    return {id, classroom, firstName};
+    const firstName = String(preferredName || '').trim() || givenNames.split(/\s+/)[0];
+    const initial = id.includes(',') ? [...id][0].toUpperCase() : '';
+    return {id, classroom, firstName, alias: initial ? firstName + ' ' + initial + '.' : firstName};
   });
 }
 
@@ -105,21 +100,21 @@ function record_(body) {
   if (climb.done !== true || climb.sessionId !== body.sessionId || climb.date !== today_() || !Array.isArray(climb.ids) || climb.ids.length !== 7 || /^\d(,\d)*$/.test(climb.curriculumId || '') || !climb.curriculumId) {
     throw Error('Finish today’s seven-prompt climb first.');
   }
-  const matches = roster_().filter(student => student.classroom === classroom && student.id === id);
+  const matches = roster_().filter(student => student.classroom === classroom && (student.id === id || student.alias === id));
   if (matches.length !== 1) throw Error('That name and period do not match the AP Gov roster.');
   const student = matches[0];
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const submissions = rows_('Rotunda Do Now').filter(row => row[0] === climb.date);
-    if (submissions.some(row => row[4] === climb.sessionId && (row[1] !== classroom || row[2] !== id))) {
+    if (submissions.some(row => row[4] === climb.sessionId && (row[1] !== classroom || row[2] !== student.id))) {
       throw Error('This climb has already been recorded for another student.');
     }
-    if (!submissions.some(row => row[1] === student.classroom && row[2] === id)) {
+    if (!submissions.some(row => row[1] === student.classroom && row[2] === student.id)) {
       const sheet = sheet_('Rotunda Do Now');
       const range = sheet.getRange(sheet.getLastRow() + 1, 1, 1, 5);
       range.setNumberFormat('@');
-      range.setValues([[climb.date, student.classroom, id, new Date().toISOString(), climb.sessionId]]);
+      range.setValues([[climb.date, student.classroom, student.id, new Date().toISOString(), climb.sessionId]]);
       SpreadsheetApp.flush();
     }
     return {ok:true};

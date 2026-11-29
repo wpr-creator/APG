@@ -1,4 +1,4 @@
-import {fetchCourseRoster, rosterDisplayName} from './course-roster.js';
+import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
 import {online,completionLink} from './rotunda-online.js?v=do-now';
@@ -13,8 +13,7 @@ function enteredName() {
  const period = roster.find(entry => entry.id === periodSelect.value);
  const name = studentSelect.value;
  if (!period?.students.includes(name)) return null;
- const display = rosterDisplayName(period.id,name);
- return (display.split(',')[1] || display).trim().split(/\s+/)[0];
+ return name.replace(/ [\p{L}]\.$/u, '');
 }
 function updateStartAvailability() {
  const day = schedule();
@@ -24,7 +23,7 @@ function updateStartAvailability() {
 function populateStudents() {
  const period = roster.find(entry => entry.id === periodSelect.value);
  studentSelect.replaceChildren(new Option(period?'Choose your name':'Choose a period first',''));
- for (const name of period?.students || []) studentSelect.add(new Option(rosterDisplayName(period.id,name),name));
+ for (const name of period?.students || []) studentSelect.add(new Option(name,name));
  studentSelect.disabled = !period;
  updateStartAvailability();
 }

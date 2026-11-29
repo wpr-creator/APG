@@ -1,4 +1,4 @@
-import {fetchCourseRoster, rosterDisplayName} from './course-roster.js';
+import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 const $ = selector => document.querySelector(selector);
 
 const panelToggle = $('#panel-toggle');
@@ -41,7 +41,7 @@ function populateStudents() {
   const names = period?.students ?? [];
   const studentSelect = $('#student');
   studentSelect.replaceChildren(new Option(period ? 'Choose your name' : 'Choose a period first', ''));
-  for (const name of names) studentSelect.add(new Option(rosterDisplayName(period.id, name), name));
+  for (const name of names) studentSelect.add(new Option(name, name));
   studentSelect.disabled = !names.length;
 }
 

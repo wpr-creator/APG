@@ -40,7 +40,7 @@ function doPost(e) {
       const ss = SpreadsheetApp.openByUrl(SHEET_URL);
       const timestamp = new Date().toLocaleString('en-US', { timeZone: TIME_ZONE });
       const row = [
-        body.date || new Date().toLocaleDateString('en-US'), body.period, body.name,
+        body.date || new Date().toLocaleDateString('en-US'), body.period, resolveRosterName_(ss, body.period, body.name),
         body.participatoryMeaning, body.participatoryPro, body.participatoryCon,
         body.pluralistMeaning, body.pluralistPro, body.pluralistCon,
         body.eliteMeaning, body.elitePro, body.eliteCon, timestamp, submissionId
@@ -73,7 +73,7 @@ function doPost(e) {
 
       const ss = SpreadsheetApp.openByUrl(SHEET_URL);
       const timeSpent = body.timeSpent || 'Unknown';
-      const skillRow = [date, period, name, activity, level, score, total, percent, timeSpent, timestamp];
+      const skillRow = [date, period, resolveRosterName_(ss, period, name), activity, level, score, total, percent, timeSpent, timestamp];
       writeSkillTab(ss, skillRow);
 
       return ContentService
@@ -102,8 +102,7 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       if (!submissionExists(ss, submissionId)) {
-        if (!studentIsOnRoster(ss, period, name)) throw new Error('Student is not on the AP Government roster.');
-        writeExitTicket(ss, date, period, name, question, response, timestamp);
+        writeExitTicket(ss, date, period, resolveRosterName_(ss, period, name), question, response, timestamp);
         rememberSubmission(submissionId);
       }
     } finally {
@@ -161,13 +160,27 @@ function submissionKey(submissionId) {
   return 'exit_' + compact;
 }
 
-function studentIsOnRoster(ss, period, name) {
+// Set preferred-name overrides only in the private collector deployment.
+const PRIVATE_ROSTER_FIRST_NAMES = {};
+
+function resolveRosterName_(ss, period, name) {
   const sheet = ss.getSheetByName(ROSTER_TAB);
   if (!sheet || sheet.getLastRow() < 2) throw new Error('The AP Government roster is unavailable.');
-  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues();
-  return rows.some(function(row) {
-    return row[0].trim() === period && row[1].trim() === name;
-  });
+  const normalize = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const submitted = normalize(name);
+  const matches = new Set();
+  for (const [classroom, value] of sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues()) {
+    const canonical = value.trim();
+    if (classroom.trim() !== period || !canonical) continue;
+    if (normalize(canonical) === submitted) matches.add(canonical);
+    const [surname, given] = canonical.split(/,\s*/, 2);
+    if (!surname || !given) continue;
+    const firstName = PRIVATE_ROSTER_FIRST_NAMES[period + ':' + canonical] || given.trim().split(/\s+/)[0];
+    const initial = [...surname.trim()][0].toUpperCase();
+    if (normalize(firstName + ' ' + initial + '.') === submitted) matches.add(canonical);
+  }
+  if (matches.size !== 1) throw new Error('Choose a name that matches your class period.');
+  return matches.values().next().value;
 }
 
 function normalizeTicketDate(rawDate) {
@@ -314,7 +327,7 @@ function doGet(e) {
   const submissionId = String((e && e.parameter && e.parameter.submissionId) || '').trim();
   const type = String((e && e.parameter && e.parameter.type) || 'exit').trim();
   const callback = String((e && e.parameter && e.parameter.callback) || '').trim();
-  let payload = type === 'pool-health' ? { poolScores: true } : { running: true };
+  let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true } : { running: true };
 
   if (submissionId) {
     const ss = SpreadsheetApp.openByUrl(SHEET_URL);
@@ -352,16 +365,10 @@ function recordPoolScore(body) {
   };
   if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || name.length > 100 ||
       !Object.prototype.hasOwnProperty.call(practices, lesson) || !Array.isArray(body.answers)) {
-    throw new Error('Enter your class period and full roster name.');
+    throw new Error('Choose your class period and name.');
   }
   const ss = SpreadsheetApp.openByUrl(SHEET_URL);
-  const roster = ss.getSheetByName(ROSTER_TAB);
-  if (!roster || roster.getLastRow() < 2) throw new Error('Your class roster is unavailable.');
-  const normalize = function(value) { return value.trim().replace(/\s+/g, ' ').toLowerCase(); };
-  const match = roster.getRange(2, 1, roster.getLastRow() - 1, 2).getDisplayValues().find(function(row) {
-    return row[0].trim() === period && normalize(row[1]) === normalize(name);
-  });
-  if (!match) throw new Error('Name and period do not match the class roster.');
+  const canonical = resolveRosterName_(ss, period, name);
 
   const response = UrlFetchApp.fetch('https://wpr-creator.github.io/APG/pool-practices.json');
   const questions = JSON.parse(response.getContentText())[practices[lesson]];
@@ -386,13 +393,13 @@ function recordPoolScore(body) {
     const count = tab.getLastRow() - 1;
     const rows = count ? tab.getRange(2, 1, count, 6).getValues() : [];
     const index = rows.findIndex(function(row) {
-      return row[0] === period && row[1] === match[1] && String(row[2]) === lesson;
+      return row[0] === period && row[1] === canonical && String(row[2]) === lesson;
     });
     const best = correct / questions.length;
     if (index < 0 || best > Number(rows[index][5])) {
       const row = index < 0 ? tab.getLastRow() + 1 : index + 2;
       tab.getRange(row, 3).setNumberFormat('@');
-      tab.getRange(row, 1, 1, 7).setValues([[period, match[1], lesson, correct, questions.length, best, new Date()]]);
+      tab.getRange(row, 1, 1, 7).setValues([[period, canonical, lesson, correct, questions.length, best, new Date()]]);
     }
     SpreadsheetApp.flush();
   } finally {

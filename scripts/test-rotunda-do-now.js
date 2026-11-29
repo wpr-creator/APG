@@ -8,7 +8,7 @@ const sessionId = '2aaac357-6ae5-4711-bd24-fea393d64ec4';
 const clientId = '7efc7c94-a823-4b37-8eaa-df709755f12b';
 const tables = {
   'Rotunda Teachers': [['teacher@school.example','1A','TRUE']],
-  'Rosters': [['1A','Example, Zoe'], ['1A','Alvarez, Amaya M.'], ['2B','Example, Casey']],
+  'Rosters': [['1A','Example, Zoe'], ['1A','Adams, Anne F.', '', 'Aiden'], ['2B','Example, Casey']],
   'Rotunda Do Now': [['2026-11-26','1A','Example, Zoe','yesterday','prior']]
 };
 let email = 'teacher@school.example';
@@ -48,19 +48,19 @@ assert.deepEqual(run('getSenateLeaders("1A","2026-11-27")'), [1,2,3].map(rank =>
 assert.throws(() => run('getSenateLeaders("1A","2026-11-26")'), /Standings are unavailable/);
 assert.throws(() => run('getSenateBoard("1A","2026-02-30")'), /Choose an activity date/);
 email = '';
-assert.throws(() => submit('Alvarez, Amaya M.'), /Sign in/);
+assert.throws(() => submit('Aiden A.'), /Sign in/);
 assert.throws(() => run('getSenateBoard("1A","2026-11-27")'), /unavailable/);
 email = 'student@school.example';
 assert.throws(() => run('getSenateBoard("1A","2026-11-27")'), /unavailable/);
 completed = false;
-assert.throws(() => submit('Alvarez, Amaya M.'), /Finish today/);
+assert.throws(() => submit('Aiden A.'), /Finish today/);
 completed = true;
 scoreDate = '2026-11-26';
-assert.throws(() => submit('Alvarez, Amaya M.'), /Finish today/);
+assert.throws(() => submit('Aiden A.'), /Finish today/);
 scoreDate = date;
 assert.throws(() => submit('Example, Casey'), /AP Gov roster/);
-assert.deepEqual(submit('Alvarez, Amaya M.'), {ok:true});
-assert.deepEqual(submit('Alvarez, Amaya M.'), {ok:true});
+assert.deepEqual(submit('Aiden A.'), {ok:true});
+assert.deepEqual(submit('Aiden A.'), {ok:true});
 assert.throws(() => submit('Example, Zoe'), /another student/);
 assert.equal(tables['Rotunda Do Now'].length, 2);
 email = 'teacher@school.example';

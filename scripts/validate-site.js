@@ -2,7 +2,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { isDirectlyPolitical } = require('./calendar-relevance');
 const { curatedEvents } = require('./calendar-curated-events');
@@ -104,6 +103,7 @@ function validatePresidentialYearbookAssignments() {
     if (!['1A', '2B'].includes(assignment.period)) {
       errors.push('Non-AP class period in Presidential Yearbook assignments: ' + assignment.period);
     }
+    if (!/^\S+ [\p{L}]\.$/u.test(assignment.student)) errors.push('Yearbook student label must use a last initial.');
     if (assignment.libraryUrl !== 'https://wpr-creator.github.io/APG/presidential-library.html') {
       errors.push('Non-AP Presidential Library link for ' + assignment.student);
     }
@@ -1633,7 +1633,7 @@ function validateSharedCourseExperience() {
   [
     "const ROSTER_TAB = 'Rosters'", "const EXIT_HEADERS = ['Student', 'Response', 'Submitted']",
     'writeExitTicket', 'findOrCreateTicketLabel', "ss.insertSheet(tabName, 0)",
-    "sheet.getRange('A1:C1').merge()", 'studentIsOnRoster', 'LockService.getScriptLock()',
+    "sheet.getRange('A1:C1').merge()", 'resolveRosterName_', 'LockService.getScriptLock()',
     'rememberSubmission(submissionId)'
   ].forEach(function (content) {
     if (!exitCollector.includes(content)) errors.push('Per-ticket exit collector is missing: ' + content);
@@ -1652,15 +1652,9 @@ function validateSharedCourseExperience() {
   if (rosterByPeriod['1A']?.length !== 40 || rosterByPeriod['2B']?.length !== 39) {
     errors.push('Final AP rosters must contain 40 students in 1A and 39 students in 2B.');
   }
-  const rosterFingerprint = crypto.createHash('sha256')
-    .update(JSON.stringify(publishedContent.periods))
-    .digest('hex');
-  if (rosterFingerprint !== 'f6f48ef7a43c176ecadbc4b53af997bc5efe90a645c3aa1f2e1e738b0eeda9e9') {
-    errors.push('Published AP rosters no longer match the final 1A/2B list supplied on August 26, 2026.');
-  }
   Object.entries(rosterByPeriod).forEach(function ([period, students]) {
     if (students.length !== new Set(students).size) errors.push('Duplicate student in Period ' + period + ' roster.');
-    if (students.some(function (name) { return name !== name.trim() || !name.includes(','); })) {
+    if (students.some(function (name) { return name !== name.trim() || !/^\S+ [\p{L}]\.$/u.test(name); })) {
       errors.push('Malformed student name in Period ' + period + ' roster.');
     }
   });

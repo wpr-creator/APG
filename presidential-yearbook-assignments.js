@@ -3,7 +3,7 @@
 window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   {
     "period": "1A",
-    "student": "Abucejo, Aaliyah Jade F.",
+    "student": "Aaliyah A.",
     "presidentNumber": 36,
     "president": "Lyndon B. Johnson",
     "term": "1963–1969",
@@ -12,7 +12,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Agustin, Joseph T.",
+    "student": "Joshie A.",
     "presidentNumber": 29,
     "president": "Warren G. Harding",
     "term": "1921–1923",
@@ -21,7 +21,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Alvarez, Amaya M.",
+    "student": "Aiden A.",
     "presidentNumber": 3,
     "president": "Thomas Jefferson",
     "term": "1801–1809",
@@ -30,7 +30,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Ayuyao, Glenn Nicholas B.",
+    "student": "Glenn A.",
     "presidentNumber": 18,
     "president": "Ulysses S. Grant",
     "term": "1869–1877",
@@ -39,7 +39,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Begonia, Erica Tricia Mariae P.",
+    "student": "Erica B.",
     "presidentNumber": 12,
     "president": "Zachary Taylor",
     "term": "1849–1850",
@@ -48,7 +48,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Boatman, Johnny R.",
+    "student": "Johnny B.",
     "presidentNumber": 8,
     "president": "Martin Van Buren",
     "term": "1837–1841",
@@ -57,7 +57,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Buan, Angel B.",
+    "student": "Angel B.",
     "presidentNumber": 25,
     "president": "William McKinley",
     "term": "1897–1901",
@@ -66,7 +66,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Carrillo, Brianna A.",
+    "student": "Brianna C.",
     "presidentNumber": 40,
     "president": "Ronald Reagan",
     "term": "1981–1989",
@@ -75,7 +75,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Castelan, Dania P.",
+    "student": "Dania C.",
     "presidentNumber": 27,
     "president": "William Howard Taft",
     "term": "1909–1913",
@@ -84,7 +84,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Coleman, Daijana J.",
+    "student": "Daijana C.",
     "presidentNumber": 15,
     "president": "James Buchanan",
     "term": "1857–1861",
@@ -93,7 +93,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Cota, Byron E.",
+    "student": "Byron C.",
     "presidentNumber": 46,
     "president": "Joe Biden",
     "term": "2021–2025",
@@ -102,7 +102,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Curtis, Malcolm A.",
+    "student": "Malcolm C.",
     "presidentNumber": 7,
     "president": "Andrew Jackson",
     "term": "1829–1837",
@@ -111,7 +111,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Esquivel, Mila M.",
+    "student": "Mila E.",
     "presidentNumber": 42,
     "president": "Bill Clinton",
     "term": "1993–2001",
@@ -120,7 +120,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Garcia-Rosas, Samuel V.",
+    "student": "Samuel G.",
     "presidentNumber": 34,
     "president": "Dwight D. Eisenhower",
     "term": "1953–1961",
@@ -129,7 +129,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Giles, Leila M.",
+    "student": "Leila G.",
     "presidentNumber": 41,
     "president": "George H. W. Bush",
     "term": "1989–1993",
@@ -138,7 +138,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Guevara, Jennifer",
+    "student": "Jennifer G.",
     "presidentNumber": 28,
     "president": "Woodrow Wilson",
     "term": "1913–1921",
@@ -147,7 +147,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Haro Miranda, Emily G.",
+    "student": "Emily H.",
     "presidentNumber": 17,
     "president": "Andrew Johnson",
     "term": "1865–1869",
@@ -156,7 +156,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Hawkins, Jayden C.",
+    "student": "Jayden H.",
     "presidentNumber": 47,
     "president": "Donald Trump",
     "term": "2025–present",
@@ -165,7 +165,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Kinder, Delila M.",
+    "student": "Delila K.",
     "presidentNumber": 38,
     "president": "Gerald Ford",
     "term": "1974–1977",
@@ -174,7 +174,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "LaPierre, Robert",
+    "student": "Robert L.",
     "presidentNumber": 33,
     "president": "Harry S. Truman",
     "term": "1945–1953",
@@ -183,7 +183,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Lopez Magana, Jimena A.",
+    "student": "Jimena L.",
     "presidentNumber": 13,
     "president": "Millard Fillmore",
     "term": "1850–1853",
@@ -192,7 +192,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Lopez, Clarence A.",
+    "student": "Clarence L.",
     "presidentNumber": 20,
     "president": "James A. Garfield",
     "term": "1881",
@@ -201,7 +201,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Ly, Morgan L.",
+    "student": "Morgan L.",
     "presidentNumber": 24,
     "president": "Grover Cleveland",
     "term": "1893–1897",
@@ -210,7 +210,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Macasinag, Jyrehl Ponce",
+    "student": "Jyrehl M.",
     "presidentNumber": 35,
     "president": "John F. Kennedy",
     "term": "1961–1963",
@@ -219,7 +219,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Nguyen, Christina",
+    "student": "Christina N.",
     "presidentNumber": 4,
     "president": "James Madison",
     "term": "1809–1817",
@@ -228,7 +228,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Ofoegbu, Daniel K.",
+    "student": "Daniel O.",
     "presidentNumber": 23,
     "president": "Benjamin Harrison",
     "term": "1889–1893",
@@ -237,7 +237,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Olguin Roman, Abigail",
+    "student": "Abigail O.",
     "presidentNumber": 31,
     "president": "Herbert Hoover",
     "term": "1929–1933",
@@ -246,7 +246,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Ortiz, Sumayyah A.",
+    "student": "Sumayyah O.",
     "presidentNumber": 39,
     "president": "Jimmy Carter",
     "term": "1977–1981",
@@ -255,7 +255,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Pascua, Renata S.",
+    "student": "Renata P.",
     "presidentNumber": 22,
     "president": "Grover Cleveland",
     "term": "1885–1889",
@@ -264,7 +264,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Perales, Emiliano",
+    "student": "Emiliano P.",
     "presidentNumber": 14,
     "president": "Franklin Pierce",
     "term": "1853–1857",
@@ -273,7 +273,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Quiroz, Brandon",
+    "student": "Brandon Q.",
     "presidentNumber": 1,
     "president": "George Washington",
     "term": "1789–1797",
@@ -282,7 +282,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Ramos, Cyler",
+    "student": "Cyler R.",
     "presidentNumber": 19,
     "president": "Rutherford B. Hayes",
     "term": "1877–1881",
@@ -291,7 +291,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Rodriguez, Sophia L.",
+    "student": "Sophia R.",
     "presidentNumber": 45,
     "president": "Donald Trump",
     "term": "2017–2021",
@@ -300,7 +300,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Tinoco Mora, Ytzel",
+    "student": "Ytzel T.",
     "presidentNumber": 2,
     "president": "John Adams",
     "term": "1797–1801",
@@ -309,7 +309,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Tojino, Adrian B.",
+    "student": "Adrian T.",
     "presidentNumber": 5,
     "president": "James Monroe",
     "term": "1817–1825",
@@ -318,7 +318,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Vargas Portillo, Miguel A.",
+    "student": "Miguel V.",
     "presidentNumber": 16,
     "president": "Abraham Lincoln",
     "term": "1861–1865",
@@ -327,7 +327,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Vargas, Rogelio J.",
+    "student": "Rogelio V.",
     "presidentNumber": 10,
     "president": "John Tyler",
     "term": "1841–1845",
@@ -336,7 +336,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Velasco, Mattiello Aidan O.",
+    "student": "Mattiello V.",
     "presidentNumber": 32,
     "president": "Franklin D. Roosevelt",
     "term": "1933–1945",
@@ -345,7 +345,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "1A",
-    "student": "Woldeyesus, Natal B.",
+    "student": "Natal W.",
     "presidentNumber": 26,
     "president": "Theodore Roosevelt",
     "term": "1901–1909",
@@ -354,7 +354,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Alvarez, Ana S.",
+    "student": "Ana A.",
     "presidentNumber": 9,
     "president": "William Henry Harrison",
     "term": "1841",
@@ -363,7 +363,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Asanas, Noah Alfredo R.",
+    "student": "Noah A.",
     "presidentNumber": 35,
     "president": "John F. Kennedy",
     "term": "1961–1963",
@@ -372,7 +372,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Barragan, Kathia",
+    "student": "Kathia B.",
     "presidentNumber": 29,
     "president": "Warren G. Harding",
     "term": "1921–1923",
@@ -381,7 +381,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Bontty, Charlize A.",
+    "student": "Charlize B.",
     "presidentNumber": 20,
     "president": "James A. Garfield",
     "term": "1881",
@@ -390,7 +390,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Cortez Vega, Aldo J.",
+    "student": "Aldo C.",
     "presidentNumber": 41,
     "president": "George H. W. Bush",
     "term": "1989–1993",
@@ -399,7 +399,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Covarrubias, Adriana A.",
+    "student": "Adriana C.",
     "presidentNumber": 5,
     "president": "James Monroe",
     "term": "1817–1825",
@@ -408,7 +408,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Covarrubias, Javier M.",
+    "student": "Javier C.",
     "presidentNumber": 19,
     "president": "Rutherford B. Hayes",
     "term": "1877–1881",
@@ -417,7 +417,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Edquiban, Frecia Claire B.",
+    "student": "Frecia E.",
     "presidentNumber": 27,
     "president": "William Howard Taft",
     "term": "1909–1913",
@@ -426,7 +426,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Golmes, Abraham",
+    "student": "Abraham G.",
     "presidentNumber": 11,
     "president": "James K. Polk",
     "term": "1845–1849",
@@ -435,7 +435,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Guiao, Caeden Homer C.",
+    "student": "Julianne G.",
     "presidentNumber": 47,
     "president": "Donald Trump",
     "term": "2025–present",
@@ -444,7 +444,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Johnson, Tyler D.",
+    "student": "Tyler J.",
     "presidentNumber": 24,
     "president": "Grover Cleveland",
     "term": "1893–1897",
@@ -453,7 +453,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Jones, Jeyron",
+    "student": "Jeyron J.",
     "presidentNumber": 36,
     "president": "Lyndon B. Johnson",
     "term": "1963–1969",
@@ -462,7 +462,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Lares Minquini, Diego",
+    "student": "Diego L.",
     "presidentNumber": 4,
     "president": "James Madison",
     "term": "1809–1817",
@@ -471,7 +471,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Lopez Lomeli, Giovanny",
+    "student": "Giovanny L.",
     "presidentNumber": 2,
     "president": "John Adams",
     "term": "1797–1801",
@@ -480,7 +480,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Lozano, Cassandra",
+    "student": "Cassandra L.",
     "presidentNumber": 12,
     "president": "Zachary Taylor",
     "term": "1849–1850",
@@ -489,7 +489,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Luna, Izel",
+    "student": "Izel L.",
     "presidentNumber": 33,
     "president": "Harry S. Truman",
     "term": "1945–1953",
@@ -498,7 +498,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Magallanes, Samirah M.",
+    "student": "Samirah M.",
     "presidentNumber": 37,
     "president": "Richard Nixon",
     "term": "1969–1974",
@@ -507,7 +507,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Magno, Reuben A.",
+    "student": "Reuben M.",
     "presidentNumber": 45,
     "president": "Donald Trump",
     "term": "2017–2021",
@@ -516,7 +516,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Medina, Liliana I.",
+    "student": "Liliana M.",
     "presidentNumber": 38,
     "president": "Gerald Ford",
     "term": "1974–1977",
@@ -525,7 +525,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Mendez, Sarai P.",
+    "student": "Sarai M.",
     "presidentNumber": 34,
     "president": "Dwight D. Eisenhower",
     "term": "1953–1961",
@@ -534,7 +534,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Mendivil, Sebastian I.",
+    "student": "Sebastian M.",
     "presidentNumber": 39,
     "president": "Jimmy Carter",
     "term": "1977–1981",
@@ -543,7 +543,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Mompremier, Nolan C.",
+    "student": "Nolan M.",
     "presidentNumber": 17,
     "president": "Andrew Johnson",
     "term": "1865–1869",
@@ -552,7 +552,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Mora, Pia M.",
+    "student": "Pia M.",
     "presidentNumber": 44,
     "president": "Barack Obama",
     "term": "2009–2017",
@@ -561,7 +561,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Moreno Munoz, Stephanie",
+    "student": "Stephanie M.",
     "presidentNumber": 16,
     "president": "Abraham Lincoln",
     "term": "1861–1865",
@@ -570,7 +570,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Onephonesy, Ava C.",
+    "student": "Ava O.",
     "presidentNumber": 15,
     "president": "James Buchanan",
     "term": "1857–1861",
@@ -579,7 +579,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Ramirez, Jan Isaac F.",
+    "student": "Jan R.",
     "presidentNumber": 46,
     "president": "Joe Biden",
     "term": "2021–2025",
@@ -588,7 +588,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Reynoso, Airam A.",
+    "student": "Airam R.",
     "presidentNumber": 10,
     "president": "John Tyler",
     "term": "1841–1845",
@@ -597,7 +597,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Roasa, Jirell Z.",
+    "student": "Jirell R.",
     "presidentNumber": 23,
     "president": "Benjamin Harrison",
     "term": "1889–1893",
@@ -606,7 +606,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Roman, Marco A.",
+    "student": "Marco R.",
     "presidentNumber": 1,
     "president": "George Washington",
     "term": "1789–1797",
@@ -615,7 +615,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Sagisi, Jaiden M.",
+    "student": "Jaiden S.",
     "presidentNumber": 26,
     "president": "Theodore Roosevelt",
     "term": "1901–1909",
@@ -624,7 +624,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Sanchez, Gerald I.",
+    "student": "Gerald S.",
     "presidentNumber": 7,
     "president": "Andrew Jackson",
     "term": "1829–1837",
@@ -633,7 +633,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Suarez Cruz, Rebeca M.",
+    "student": "Rebeca S.",
     "presidentNumber": 22,
     "president": "Grover Cleveland",
     "term": "1885–1889",
@@ -642,7 +642,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Sweet, Marquise",
+    "student": "Marquise S.",
     "presidentNumber": 18,
     "president": "Ulysses S. Grant",
     "term": "1869–1877",
@@ -651,7 +651,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Tamayo, Michael A.",
+    "student": "Michael T.",
     "presidentNumber": 8,
     "president": "Martin Van Buren",
     "term": "1837–1841",
@@ -660,7 +660,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Vigil, Camila A.",
+    "student": "Camila V.",
     "presidentNumber": 31,
     "president": "Herbert Hoover",
     "term": "1929–1933",
@@ -669,7 +669,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Villa Araujo, Vicente",
+    "student": "Vicente V.",
     "presidentNumber": 43,
     "president": "George W. Bush",
     "term": "2001–2009",
@@ -678,7 +678,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Villarin, Kian Jasper D.",
+    "student": "Kian V.",
     "presidentNumber": 30,
     "president": "Calvin Coolidge",
     "term": "1923–1929",
@@ -687,7 +687,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Wibowo-Garcia, Aiwa",
+    "student": "Aiwa W.",
     "presidentNumber": 42,
     "president": "Bill Clinton",
     "term": "1993–2001",
@@ -696,7 +696,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Wong, Aizen J.",
+    "student": "Aizen W.",
     "presidentNumber": 6,
     "president": "John Quincy Adams",
     "term": "1825–1829",
@@ -705,7 +705,7 @@ window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS = [
   },
   {
     "period": "2B",
-    "student": "Zamora, Blanca I.",
+    "student": "Blanca Z.",
     "presidentNumber": 14,
     "president": "Franklin Pierce",
     "term": "1853–1857",

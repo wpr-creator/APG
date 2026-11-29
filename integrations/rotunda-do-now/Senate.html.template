@@ -224,23 +224,12 @@ google.script.url.getLocation(async location => {
     const response = await fetch('https://wpr-creator.github.io/APG/content.json', {cache:'no-store'});
     if (!response.ok) throw Error();
     const {periods} = await response.json();
-    const preferred = {
-      '1A:Agustin, Joseph T.': 'Agustin, Joshie',
-      '1A:Alvarez, Amaya M.': 'Alvarez, Aiden',
-      '2B:Guiao, Caeden Homer C.': 'Guiao, Julianne'
-    };
-    const displayName = (id, fullName) => {
-      const [surname, given] = fullName.split(/,\s*/, 2);
-      if (!given) return fullName;
-      const [first, ...middle] = given.trim().split(/\s+/);
-      return preferred[id + ':' + fullName] || surname + ', ' + [first, ...middle.filter(part => !/^\p{L}\.?$/u.test(part))].join(' ');
-    };
     period.replaceChildren(new Option('Choose your period', ''), ...periods.map(entry => new Option(entry.label || entry.id, entry.id)));
     period.disabled = false;
     const populateNames = () => {
       const selected = periods.find(entry => entry.id === period.value);
       name.replaceChildren(new Option(selected ? 'Choose your name' : 'Choose a period first', ''));
-      for (const fullName of selected?.students || []) name.add(new Option(displayName(selected.id, fullName), fullName));
+      for (const alias of selected?.students || []) name.add(new Option(alias, alias));
       name.disabled = !selected;
       button.disabled = !name.value;
     };
