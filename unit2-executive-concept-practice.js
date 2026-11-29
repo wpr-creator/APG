@@ -499,15 +499,15 @@ window.startConceptPractice([
   {
     "sourceQuestion": null,
     "lesson": "EXECUTIVE ORDERS",
-    "prompt": "A president directs an agency to create a program that no statute or constitutional power authorizes. What is the strongest objection?",
+    "prompt": "A president issues an executive order and cites authority from a statute. The order requires an action the statute expressly forbids. What is the strongest legal objection?",
     "choices": [
-      "An executive order needs a valid constitutional or statutory basis.",
-      "Every executive order requires approval by two-thirds of senators present.",
-      "An executive order is valid only after the House ratifies its exact wording.",
-      "An executive order can address foreign policy but never domestic policy."
+      "The order exceeds the authority Congress granted.",
+      "All executive orders need a new Senate vote.",
+      "Only department secretaries may issue executive orders.",
+      "Every executive order must amend the law it implements."
     ],
     "answer": 0,
-    "why": "An order directs executive action under existing authority. The label executive order does not itself supply a new power."
+    "why": "An executive order can direct action under valid existing authority. It cannot override a statutory limit."
   },
   {
     "sourceQuestion": null,
@@ -642,15 +642,15 @@ window.startConceptPractice([
   {
     "sourceQuestion": null,
     "lesson": "THE PRESIDENT’S TEAM",
-    "prompt": "A president needs budget analysis and coordination across departments before choosing a policy. Which part of the executive organization most directly supplies that support?",
+    "prompt": "A president asks several departments to prepare spending plans. Their requests conflict, so a White House office helps compare them and prepares a single budget proposal. Where is that coordination most likely based?",
     "choices": [
-      "Offices within the Executive Office of the President.",
-      "The judicial conference responsible for federal court administration.",
-      "The committees that set the House’s legislative debate rules.",
-      "The state agencies that administer congressional elections."
+      "Executive Office of the President",
+      "House Appropriations Committee",
+      "Congressional Budget Office",
+      "Government Accountability Office"
     ],
     "answer": 0,
-    "why": "The EOP includes offices that support policy development, budgeting, and national security coordination. They assist presidential decisions without creating new powers."
+    "why": "The Executive Office of the President helps coordinate administration policy, including the president’s budget proposal. Congress sets appropriations."
   },
   {
     "lesson": "FEDERALIST NO. 70",

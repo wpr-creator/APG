@@ -290,16 +290,16 @@
       why: "Strict scrutiny requires a compelling governmental interest and narrow tailoring. A state’s stated goal alone does not establish that its use of race was justified."
     },
     {
-      lesson: "TOPIC 2.3 · JUDICIAL REVIEW",
-      prompt: "After a federal court agrees to hear an unequal-representation claim, legislators argue judges should leave map disputes to elected officials. What institutional tension does this illustrate?",
+      lesson: "TOPIC 2.3 · GERRYMANDERING",
+      prompt: "Mapmakers put most voters from the opposing party into one district, leaving them outnumbered in nearby districts. What strategy are the mapmakers using?",
       choices: [
-        "Judicial review versus legislative discretion",
-        "Vetoes versus confirmation",
-        "State lawmaking versus the federal power to conduct the census",
-        "Party leadership versus a representative’s independent judgment"
+        "Packing",
+        "Cracking across several districts",
+        "Reapportioning seats among the states",
+        "Changing the rules for voter registration"
       ],
       answer: 0,
-      why: "Baker opened a route for judicial review of certain constitutional claims about maps drawn by legislatures. That raised questions about the judicial role without deciding that Tennessee must redraw its map."
+      why: "Packing concentrates opposing voters in one or a few districts. Cracking spreads them among districts to weaken their influence in each."
     }
   ];
 
