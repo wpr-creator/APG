@@ -133,23 +133,48 @@ function applyOwnScore(own){
  if(ordered.reduce((n,r)=>n+r.points,0)!==own.score)return false;
  if(Number.isInteger(own.maximumScore)&&own.maximumScore>=own.score&&own.maximumScore<=state.ids.length*100)state.maximumScore=own.maximumScore;else delete state.maximumScore;document.body.dataset.dailyLeader=String(own.rank===1);state.responses=ordered.map((r,i)=>({...state.responses[i],correct:r.correct,answer:r.answer,points:r.points}));delete state.liveScore;updateClimb();renderFinishScores();$('#finish-placement').textContent='Daily place: #'+own.rank;persist();return true;
 }
-// The private entry only reveals the shortcut. Apps Script authorizes classroom access.
-async function enableTeacherShortcut() {
-  const prefix = '#teacher=';
-  const fromLink = location.hash.startsWith(prefix);
-  let key = fromLink ? location.hash.slice(prefix.length) : '';
-  if (fromLink) history.replaceState(history.state, '', location.pathname + location.search);
-  if (!fromLink) {
-    try { key = sessionStorage.getItem('rotunda-teacher-entry') || ''; } catch {}
+// Apps Script verifies the Google account. A signed, tab-bound response reveals the shortcut.
+async function enableSchoolSignIn() {
+  const signIn = document.getElementById('rotunda-school-sign-in');
+  const teacher = document.getElementById('rotunda-teacher-mode');
+  const nonceKey = 'rotunda-school-nonce';
+  const proofKey = 'rotunda-school-proof';
+  const prefix = '#school=';
+  const returning = location.hash.startsWith(prefix);
+  const proof = returning ? location.hash.slice(prefix.length) : sessionStorage.getItem(proofKey);
+  if (returning || location.hash.startsWith('#teacher=')) {
+    history.replaceState(history.state, '', location.pathname + location.search);
   }
-  if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
-  const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-  if (hash !== 'f2ccee1c34a460c08ff8c63b205edd83eff43c103adb45c6898c8cc94cd878d2') return;
-  try { sessionStorage.setItem('rotunda-teacher-entry', key); } catch {}
-  document.getElementById('rotunda-teacher-mode').hidden = false;
+  sessionStorage.removeItem('rotunda-teacher-entry');
+
+  if (proof && /^[a-f0-9]{32}\.[0-9]{13}\.[A-Za-z0-9_-]{342}$/.test(proof)) {
+    const [nonce, expires, signature] = proof.split('.');
+    const remaining = Number(expires) - Date.now();
+    const decode = value => Uint8Array.from(atob(value.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
+    if (nonce === sessionStorage.getItem(nonceKey) && remaining > 0 && remaining <= 4 * 60 * 60 * 1000) {
+      const key = await crypto.subtle.importKey('spki', decode('MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmj0yCAnltCvme3kcr9SfWuUVAMm9bCPnruEwQOSy79kJdhcHFhGjmtPJNsTVFS9/mQFgYtA6VcrhWRQoLeNETgWVf2Hb5ILirwb7F+isO59FzkNDsqbMdczZtqtPRsbMS3JH9SboQ8jRz3QRTJ/kRalU59y/to+eP6mCrzyrTcwu0f+rFFKAWMfUsi4k0uvCAFCbp/AK9L4ogV+qXLz3ZB1DP2xFRidauxaBH/J68uQXlY5b+oAS2LkUUYUR9xxlGSZIC3PMwdoogZ2xFpBRlCSpGPx55dkCFA2QZ2L8Gn4Yl6gxW70H3dYGnpHofq94VPbEqM1fSoKrb/IbY9gbXwIDAQAB'), {name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'}, false, ['verify']);
+      if (await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, decode(signature), new TextEncoder().encode(nonce + '.' + expires))) {
+        sessionStorage.setItem(proofKey, proof);
+        signIn.hidden = true;
+        teacher.hidden = false;
+        document.querySelector('.settings-toggle')?.focus();
+        setTimeout(() => { teacher.hidden = true; signIn.hidden = false; }, remaining);
+      }
+    }
+  }
+
+  signIn.addEventListener('click', event => {
+    event.preventDefault();
+    const nonce = crypto.randomUUID().replaceAll('-', '');
+    sessionStorage.setItem(nonceKey, nonce);
+    sessionStorage.removeItem(proofKey);
+    const url = new URL(teacher.href);
+    url.searchParams.set('mode', 'rotunda-sign-in');
+    url.searchParams.set('nonce', nonce);
+    location.assign(url);
+  });
 }
-enableTeacherShortcut().catch(() => { /* Keep the shortcut hidden. */ });
+enableSchoolSignIn().catch(() => { /* Fail closed. */ });
 
 const doNowUrl = document.querySelector('meta[name="rotunda-do-now"]')?.content || '';
 const doNowEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(doNowUrl);
