@@ -169,18 +169,6 @@
       }
     },
     {
-      lesson: "TOPIC 2.3 · REDISTRICTING",
-      prompt: "After reapportionment, a state needs to redraw its House districts. Its law assigns that job to an independent commission. What is the commission deciding?",
-      choices: [
-        "Which communities share a House district.",
-        "How many House seats each state receives.",
-        "Which party wins each congressional race.",
-        "How many senators the state sends to Congress."
-      ],
-      answer: 0,
-      why: "Redistricting sets boundaries within a state. Reapportionment distributes House seats among states, while voters choose the representatives."
-    },
-    {
       lesson: "TOPIC 2.3 · DISTRICT BOUNDARIES",
       prompt: "The table describes two versions of a district. Which inference is best supported by the boundary changes alone?",
       choices: [
@@ -232,18 +220,6 @@
       ],
       answer: 2,
       why: "The key inquiry is whether race predominated over ordinary criteria. A majority-minority population or an unusual shape can be evidence in context, but neither automatically determines the result."
-    },
-    {
-      lesson: "TOPIC 2.3 · SHAW v. RENO",
-      prompt: "Which issue best distinguishes the North Carolina voters’ allegation in Shaw from the Tennessee voters’ allegation in Baker?",
-      choices: [
-        "How heavily race influenced the placement of boundaries",
-        "How many state residents shared a legislative seat",
-        "Whether a state gained seats after reapportionment",
-        "Whether a representative followed constituent preferences"
-      ],
-      answer: 0,
-      why: "Shaw concerned race in drawing congressional boundaries. Baker concerned population disparities among state legislative districts and whether courts could hear the claim."
     },
     {
       lesson: "TOPIC 2.3 · CASE COMPARISON",

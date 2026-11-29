@@ -1,5 +1,6 @@
 // Source audit: booklet questions omitted only for stimulus dependence or repeated coverage.
 // {"passage_or_visual": [1, 2, 3, 6, 11, 18, 20, 21, 22, 23, 25, 26, 27, 28, 32, 34, 35, 43, 50, 51, 54, 59, 60], "duplicates": {"9": "8 and 41", "31": "7", "42": "10 and 41", "44": "46", "47": "7 and 40", "49": "16 and 48", "55": "17 and 36", "57": "10"}}
+// The shorter live set also omits booklet items 14, 40, and 41. It retains distinct questions on constituencies, judicial appointments, and the bully pulpit.
 // Question 5 is divided into five targeted items. Nineteen items apply additional guided-note concepts.
 window.startConceptPractice([
   {
@@ -144,19 +145,6 @@ window.startConceptPractice([
     ],
     "answer": 0,
     "why": "Presidents often prioritize trust and loyalty among close White House staff. These staff members help advance the administration’s agenda."
-  },
-  {
-    "sourceQuestion": 14,
-    "lesson": "BARGAINING WITH CONGRESS",
-    "prompt": "A president’s party controls both chambers, yet several same-party legislators reject a major proposal. What best explains why party control does not guarantee passage?",
-    "choices": [
-      "Members retain their own electoral interests and policy preferences.",
-      "The Constitution requires same-party members to oppose some bills.",
-      "The president’s party loses its committee seats after an election.",
-      "Members become part of the executive branch during unified government."
-    ],
-    "answer": 0,
-    "why": "Party ties matter, but legislators have their own constituencies and judgments. A president cannot command their votes."
   },
   {
     "sourceQuestion": 15,
@@ -313,32 +301,6 @@ window.startConceptPractice([
     ],
     "answer": 0,
     "why": "The president nominates many executive officials, and the Senate provides advice and consent. Hearings and votes can expose political or ethical conflicts."
-  },
-  {
-    "sourceQuestion": 40,
-    "lesson": "APPOINTMENTS AND CHECKS",
-    "prompt": "A president faces an opposition-controlled Senate. Which nomination is especially likely to draw scrutiny because its policy influence may last for decades?",
-    "choices": [
-      "A nominee to serve as a Supreme Court justice.",
-      "A nominee to serve as ambassador to Germany.",
-      "A nominee to serve as secretary of defense.",
-      "A nominee to chair the Council of Economic Advisers."
-    ],
-    "answer": 0,
-    "why": "Life tenure and the Court’s constitutional role make judicial appointments especially consequential. The Senate may oppose a nominee’s expected approach to the law."
-  },
-  {
-    "sourceQuestion": 41,
-    "lesson": "PUBLIC SUPPORT AND LEGISLATION",
-    "prompt": "A president wants lawmakers to support a tax bill but cannot command their votes. Which action can increase political pressure for passage?",
-    "choices": [
-      "Build public support for the bill through a national appeal.",
-      "Require the Supreme Court to endorse the bill before a vote.",
-      "Replace the Speaker with an official chosen by the president.",
-      "Cancel the next election for lawmakers who oppose the bill."
-    ],
-    "answer": 0,
-    "why": "Public persuasion may encourage constituents to pressure Congress. It is an informal source of influence, not a command over legislative votes."
   },
   {
     "sourceQuestion": 45,

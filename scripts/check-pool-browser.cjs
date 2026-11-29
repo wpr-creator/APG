@@ -83,7 +83,7 @@ async function run() {
     assert.deepEqual(await page.locator('#choices button').allTextContents(), choices);
     await page.locator('#next').click();
     await finish(correct);
-    assert.match(await page.locator('#score-title').textContent(), /27 of 27.*100%/);
+    assert.match(await page.locator('#score-title').textContent(), new RegExp(`^${bank.length} of ${bank.length} correct.*100%`));
     await page.locator('#retry-score').waitFor();
     assert.equal(submitted.length, 0);
 

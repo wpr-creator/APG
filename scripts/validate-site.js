@@ -799,22 +799,22 @@ function validateSharedCourseExperience() {
   const unit2Topic23PracticeHtml = fs.readFileSync(path.join(root, 'unit2-topic-23-concept-practice.html'), 'utf8');
   const requiredTestCoverage = [
     'Federalist No. 57', 'Republicanism', 'Incumbency',
-    'discretionary and mandatory', 'A comparison of the two chambers',
+    'discretionary spending', 'mandatory spending', 'A comparison of the two chambers',
     'Adapted summary of James Madison, Federalist No. 57', 'question-stimulus'
   ];
-  if ((unit2ConceptPractice.match(/prompt: "/g) || []).length !== 49 ||
+  if ((unit2ConceptPractice.match(/prompt: "/g) || []).length !== 43 ||
       requiredTestCoverage.some(function (phrase) { return !unit2ConceptPractice.includes(phrase); }) ||
-      !unit2ConceptPracticeHtml.includes('QUESTION 1 OF 49') ||
-      !unit2ConceptPracticeHtml.includes('aria-valuemax="49"') ||
+      !unit2ConceptPracticeHtml.includes('QUESTION 1 OF 43') ||
+      !unit2ConceptPracticeHtml.includes('aria-valuemax="43"') ||
       !unit2ConceptPracticeHtml.includes('unit2-concept-practice.css?v=20261029-source-comparison-practice') ||
       !unit2ConceptPracticeHtml.includes('unit2-concept-practice.js?v=20261029-source-comparison-practice')) {
-    errors.push('Topics 2.1–2.2 practice must cover the upcoming test topics with source and comparison practice, without image-dependent items, and report its 49-question progress accurately.');
+    errors.push('Topics 2.1–2.2 practice must cover the upcoming test topics with source and comparison practice, without image-dependent items, and report its 43-question progress accurately.');
   }
   const topic23Coverage = ['delegate', 'trustee', 'politico', 'Baker v. Carr', 'Shaw v. Reno', 'Federalist No. 10', 'reapportionment', 'redistricting', 'gerrymandering', 'party leader', 'gridlock'];
-  if ((unit2Topic23Practice.match(/prompt: "/g) || []).length !== 27 ||
+  if ((unit2Topic23Practice.match(/prompt: "/g) || []).length !== 25 ||
       topic23Coverage.some(function (phrase) { return !unit2Topic23Practice.toLowerCase().includes(phrase.toLowerCase()); }) ||
-      !unit2Topic23PracticeHtml.includes('QUESTION 1 OF 27') ||
-      !unit2Topic23PracticeHtml.includes('aria-valuemax="27"') ||
+      !unit2Topic23PracticeHtml.includes('QUESTION 1 OF 25') ||
+      !unit2Topic23PracticeHtml.includes('aria-valuemax="25"') ||
       !unit2Topic23PracticeHtml.includes('unit2-topic-23-concept-practice.js?v=20261112-shared-engine')) {
     errors.push('Topic 2.3 practice must cover representation models, districting concepts, required cases, and political behavior with accurate progress.');
   }
