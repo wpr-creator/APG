@@ -169,16 +169,16 @@
       }
     },
     {
-      lesson: "TOPIC 2.3 · BAKER v. CARR",
-      prompt: "A judge dismisses a state districting challenge solely because drawing districts is political. Which argument best uses Baker?",
+      lesson: "TOPIC 2.3 · REDISTRICTING",
+      prompt: "After reapportionment, a state needs to redraw its House districts. Its law assigns that job to an independent commission. What is the commission deciding?",
       choices: [
-        "Judges must draw maps.",
-        "State courts must review all maps before an election.",
-        "Some districting claims are justiciable.",
-        "Any political dispute automatically belongs in federal court."
+        "Which communities share a House district.",
+        "How many House seats each state receives.",
+        "Which party wins each congressional race.",
+        "How many senators the state sends to Congress."
       ],
-      answer: 2,
-      why: "Baker allowed a specific Equal Protection claim to proceed despite its political setting. It neither mandated a new map nor made every political dispute justiciable."
+      answer: 0,
+      why: "Redistricting sets boundaries within a state. Reapportionment distributes House seats among states, while voters choose the representatives."
     },
     {
       lesson: "TOPIC 2.3 · DISTRICT BOUNDARIES",

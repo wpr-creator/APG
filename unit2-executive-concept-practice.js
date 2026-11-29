@@ -667,15 +667,15 @@ window.startConceptPractice([
   },
   {
     "lesson": "THE EXPANDING PRESIDENCY",
-    "prompt": "Which concern is most closely associated with the idea of an imperial presidency?",
+    "prompt": "A president repeatedly commits troops overseas while Congress rarely holds hearings or revisits funding. Why might critics call this an imperial presidency?",
     "choices": [
-      "Presidential authority grows beyond effective checks by other institutions.",
-      "Congressional committees permanently absorb all executive responsibilities.",
-      "Presidential elections become less competitive because states gain more powers.",
-      "Federal judges replace the Cabinet as the president’s primary policy advisers."
+      "Executive power grows as checks weaken.",
+      "Congress directs military operations in the field.",
+      "Courts assume the president’s command authority.",
+      "State officials decide which deployments receive funding."
     ],
     "answer": 0,
-    "why": "The imperial presidency describes concerns about power expanding beyond effective constitutional checks, especially in war and foreign affairs.",
+    "why": "An imperial presidency describes presidential power that grows beyond effective checks. Congress has tools such as oversight and appropriations, even when it chooses not to use them.",
     "sourceQuestion": null
   },
   {
