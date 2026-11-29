@@ -643,9 +643,9 @@ function validateSharedCourseExperience() {
     if (legacyGlossary.includes('Adam Smith / The Wealth of Nations')) errors.push('AP study-tools glossary must use the document title for The Wealth of Nations.');
   }
   const apTools = fs.readFileSync(path.join(root, 'ap-tools.html'), 'utf8');
-  if (!apTools.includes('data-core.js?v=20261119-executive-terms') ||
-      !apTools.includes('glossary-data.js?v=20261119-executive-terms') ||
-      apTools.indexOf('glossary-data.js?v=20261119-executive-terms') > apTools.indexOf('data-core.js?v=20261119-executive-terms') ||
+  const glossaryScript = apTools.indexOf('src="glossary-data.js');
+  const dataCoreScript = apTools.indexOf('src="data-core.js');
+  if (glossaryScript < 0 || dataCoreScript < 0 || glossaryScript > dataCoreScript ||
       !dataCoreSource.includes('const GLOSSARY_UNITS = window.APG_GLOSSARY_UNITS || [')) {
     errors.push('AP study tools must load the canonical course glossary before their application data.');
   }
