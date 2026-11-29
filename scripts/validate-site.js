@@ -1122,7 +1122,7 @@ function validateSharedCourseExperience() {
       !unit1ConceptScript.includes('FEDERALIST NO. 10') ||
       !unit1ConceptScript.includes('CLUSTER 4 · BUILD AN ARGUMENT') ||
       !unit1ConceptScript.includes('REFERENDUM') ||
-      !unit1ConceptScript.includes('upper-class accent') ||
+      !unit1ConceptScript.includes('resources can shape access') ||
       !unit1ConceptScript.includes('crypto.getRandomValues') ||
       !unit1ConceptScript.includes('sessionQuestions = buildSessionQuestions()') ||
       unit1ConceptScript.includes('Math.random')) {
