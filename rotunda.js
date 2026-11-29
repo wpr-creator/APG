@@ -135,11 +135,7 @@ function applyOwnScore(own){
 }
 const doNowUrl = document.querySelector('meta[name="rotunda-do-now"]')?.content || '';
 const doNowEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(doNowUrl);
-if (doNowEnabled) {
-  const teacherLink = document.querySelector('#rotunda-teacher-mode');
-  teacherLink.href = doNowUrl;
-  teacherLink.hidden = false;
-}
+
 
 async function finish(){
  const completion = $('#rotunda-record-completion');
