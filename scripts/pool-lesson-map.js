@@ -11,7 +11,7 @@ const lessons=[
 ];
 function practiceLessons(id,q){
  if(id==='unit1-concept-practice'){
-  const foundingComparison=/^Which statement correctly separates |^The Constitution forbids Congress |^House members are chosen |^A president can be investigated |^A state gains a House seat after the census |^An argument says government should rarely /;
+  const foundingComparison=/^Which statement correctly separates (?:popular sovereignty|natural rights|social contract) |^The Constitution forbids Congress |^House members are chosen |^A president can be investigated |^A state gains a House seat after the census |^An argument says government should rarely /;
   return [/^CLUSTER 1 /.test(q.lesson)||foundingComparison.test(q.prompt)?'1.1':'1.2'];
  }
  return lessons.filter(l=>l.practice===id).map(l=>l.id);
