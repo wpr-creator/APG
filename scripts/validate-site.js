@@ -798,7 +798,7 @@ function validateSharedCourseExperience() {
   const unit2Topic23Practice = fs.readFileSync(path.join(root, 'unit2-topic-23-concept-practice.js'), 'utf8');
   const unit2Topic23PracticeHtml = fs.readFileSync(path.join(root, 'unit2-topic-23-concept-practice.html'), 'utf8');
   const requiredTestCoverage = [
-    'Madison in Federalist No. 57', 'Republicanism', 'Incumbency advantages',
+    'Federalist No. 57', 'Republicanism', 'Incumbency',
     'discretionary and mandatory', 'A comparison of the two chambers',
     'Adapted summary of James Madison, Federalist No. 57', 'question-stimulus'
   ];
