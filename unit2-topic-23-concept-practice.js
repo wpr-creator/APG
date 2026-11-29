@@ -14,14 +14,14 @@
     {
       lesson: "TOPIC 2.3 · REPRESENTATION",
       prompt: "A representative votes for a disaster-relief bill after concluding that it serves the national interest, despite strong opposition from some constituents. Which model best describes the representative’s reasoning?",
-      choices: ["Delegate, because the member follows a public poll", "Trustee, because the member uses independent judgment", "Politico, because the member follows a party leader", "Whip, because the member counts votes"],
+      choices: ["Delegate, because the member follows a public poll", "Trustee, using independent judgment", "Politico, because the member follows a party leader", "Whip, because the member counts votes"],
       answer: 1,
       why: "A trustee uses independent judgment, even when some constituents disagree. The scenario does not say that the member is following a party leader or counting votes."
     },
     {
       lesson: "TOPIC 2.3 · REPRESENTATION",
       prompt: "A senator follows constituent preferences on a widely discussed local issue but relies on personal policy expertise on a technical national-security bill. Which model best fits this combination?",
-      choices: ["Delegate in both cases", "Trustee in both cases", "Politico, adjusting the approach by issue", "Partisan, voting with the majority party"],
+      choices: ["Delegate in both cases", "Trustee in both cases", "Politico, switching by issue", "Partisan, voting with the majority party"],
       answer: 2,
       why: "A politico combines delegate and trustee approaches, changing emphasis with the issue or situation."
     },
@@ -51,23 +51,23 @@
       lesson: "TOPIC 2.3 · REQUIRED CASE · BAKER v. CARR",
       prompt: "Tennessee had not updated its state legislative districts as population shifted. Voters argued that residents of some districts had much less influence than residents elsewhere. Which result followed from Baker v. Carr (1962)?",
       source: { label: "Case summary", text: "Baker v. Carr (1962): The Supreme Court held that federal courts could hear an equal-protection challenge to legislative districting." },
-      choices: ["Federal courts may hear certain equal-protection districting claims", "Every state district map must use the same geographic boundaries", "Congress must redraw state legislative districts after each census", "Any districting dispute is reserved exclusively to state lawmakers"],
+      choices: ["Some equal-protection claims are justiciable", "Every district needs matching boundaries", "Congress must redraw state legislative districts after each census", "Any districting dispute is reserved exclusively to state lawmakers"],
       answer: 0,
       why: "Baker made federal court review of certain districting challenges possible. It opened the courthouse door; it did not itself establish the one-person, one-vote rule."
     },
     {
       lesson: "TOPIC 2.3 · REQUIRED CASE · BAKER v. CARR",
-      prompt: "Which conclusion about Baker v. Carr is best supported by the case summary?",
+      prompt: "What issue remained unresolved immediately after the Court’s Baker v. Carr decision?",
       source: { label: "Case summary", text: "The Court ruled that federal courts could consider voters’ equal-protection claims about legislative districts. It did not decide that every state map was unconstitutional." },
-      choices: ["The Court allowed the type of claim to be heard", "The Court required every district to have identical shape", "The Court declared all state district maps invalid", "The Court transferred redistricting power to Congress"],
+      choices: ["Whether the challenged map violated equal protection", "Whether Tennessee had legislative districts", "Whether the plaintiffs had alleged unequal representation", "Whether the case concerned state legislative elections"],
       answer: 0,
-      why: "Baker addressed whether federal courts could hear an equal-protection districting challenge. It did not automatically invalidate all maps or dictate their shapes."
+      why: "Baker held the equal-protection claim could be heard. It did not decide the merits of the challenged map."
     },
     {
       lesson: "TOPIC 2.3 · REQUIRED CASE · SHAW v. RENO",
       prompt: "Voters challenged an unusually shaped North Carolina congressional district, arguing that race had been the main factor in drawing its boundaries. Which principle did Shaw v. Reno (1993) apply?",
       source: { label: "Case summary", text: "Shaw v. Reno (1993): The Court allowed voters’ Fourteenth Amendment equal-protection claim about race and district boundaries to proceed." },
-      choices: ["Race-based districting may raise an equal-protection question", "Any majority-minority district violates the Constitution", "Federal courts cannot review racial classifications in maps", "Congressional districts must follow county boundaries"],
+      choices: ["Racial line drawing may implicate equal protection", "Any majority-minority district violates the Constitution", "Federal courts cannot review racial classifications in maps", "Districts must follow county lines"],
       answer: 0,
       why: "Shaw allowed the voters’ equal-protection claim to proceed because race had allegedly driven the district’s design. It did not hold that every majority-minority district is unconstitutional."
     },
@@ -75,14 +75,14 @@
       lesson: "TOPIC 2.3 · CASE COMPARISON",
       prompt: "Which comparison accurately distinguishes Baker v. Carr from Shaw v. Reno?",
       table: { caption: "Two equal-protection districting cases", headers: ["Case", "Issue highlighted"], rows: [["Baker v. Carr", "Whether federal courts may hear an unequal-representation claim"], ["Shaw v. Reno", "Whether race drove district boundaries in a way that raises an equal-protection claim"]] },
-      choices: ["Baker concerns court access; Shaw concerns race in drawing district lines", "Baker bans racial classifications; Shaw sets district population totals", "Baker assigns House seats; Shaw transfers that power to the Senate", "Both cases require states to use independent redistricting commissions"],
+      choices: ["Baker addresses justiciability; Shaw addresses race", "Baker bans racial classifications; Shaw sets district population totals", "Baker assigns House seats; Shaw transfers that power to the Senate", "Both cases require states to use independent redistricting commissions"],
       answer: 0,
       why: "Baker established that federal courts can hear certain equal-protection districting claims. Shaw concerned an equal-protection claim about the use of race in drawing a district."
     },
     {
       lesson: "TOPIC 2.3 · DISTRICTS AND ELECTIONS",
       prompt: "A representative in a district where one party is strongly favored faces little competition in the general election. Which effect is most likely?",
-      choices: ["The representative may feel less pressure to appeal beyond the party’s base", "The district automatically receives an additional House seat", "The representative becomes accountable to voters in every state", "The district’s map is automatically ruled unconstitutional"],
+      choices: ["Less incentive to appeal across parties", "The district automatically receives an additional House seat", "The representative becomes accountable to voters in every state", "Automatic invalidation of the map"],
       answer: 0,
       why: "A safe seat may reduce electoral competition and the incentive to respond to voters outside the member’s strongest base. A safe seat alone does not prove that a map is unconstitutional."
     },
@@ -118,21 +118,21 @@
       lesson: "TOPIC 2.3 · FOUNDATIONAL DOCUMENT",
       prompt: "Madison argues that factions arise when people share interests and may pursue them at others’ expense. Which application best fits his concern in the context of Congress?",
       source: { label: "Adapted summary of Federalist No. 10", text: "A faction is a group of citizens united by a shared interest or passion that may conflict with the rights of others or the long-term public good." },
-      choices: ["Members may face competing organized interests when making policy", "Every interest group must be represented by one senator", "Factions disappear when representatives serve longer terms", "Congress can prevent disagreement by ending elections"],
+      choices: ["Organized interests compete for influence", "Every interest group must be represented by one senator", "Factions disappear when representatives serve longer terms", "Congress can prevent disagreement by ending elections"],
       answer: 0,
       why: "Madison’s concern about factions helps explain why representatives weigh competing interests. Terms such as polarization and gerrymandering describe modern political patterns, not Madison’s own wording."
     },
     {
       lesson: "TOPIC 2.3 · DIVIDED GOVERNMENT",
       prompt: "The president’s party does not control either chamber of Congress. Members of the opposing party block several proposals, but lawmakers negotiate and pass a compromise bill. Which conclusion is best supported?",
-      choices: ["Divided government can make agreement harder without making gridlock inevitable", "Divided government requires Congress to reject every presidential proposal", "The compromise proves that one party controls all branches", "Gridlock occurs whenever the president and Congress disagree"],
+      choices: ["Agreement gets harder, but remains possible", "Divided government requires Congress to reject every presidential proposal", "One party controls both branches", "Gridlock occurs whenever the president and Congress disagree"],
       answer: 0,
       why: "Divided government can intensify disagreement, but members may still negotiate or form coalitions. Gridlock occurs when a lack of consensus prevents Congress from acting."
     },
     {
       lesson: "TOPIC 2.3 · DIVIDED GOVERNMENT",
       prompt: "An outgoing president near the end of the term asks the Senate to confirm a nominee. Senators from the opposing party delay action, and the nominee is not considered. Which pair of concepts best describes the context and possible institutional result?",
-      choices: ["Lame-duck presidency and potential gridlock", "Reapportionment and redistricting", "Delegate representation and logrolling", "Federalism and judicial review"],
+      choices: ["Lame duck and gridlock", "Reapportionment and redistricting", "Delegate representation and logrolling", "Judicial review"],
       answer: 0,
       why: "A lame duck is an outgoing president nearing the end of the term. If disagreement prevents government action, it may contribute to gridlock; opposition alone does not always produce it."
     },
@@ -172,9 +172,9 @@
       lesson: "TOPIC 2.3 · BAKER v. CARR",
       prompt: "A judge dismisses a state districting challenge solely because drawing districts is political. Which argument best uses Baker?",
       choices: [
-        "Federal judges should draw every map after a census.",
+        "Judges must draw maps.",
         "State courts must review all maps before an election.",
-        "A districting dispute can present a claim federal courts may hear.",
+        "Some districting claims are justiciable.",
         "Any political dispute automatically belongs in federal court."
       ],
       answer: 2,
@@ -185,9 +185,9 @@
       prompt: "The table describes two versions of a district. Which inference is best supported by the boundary changes alone?",
       choices: [
         "The state gained a House seat through reapportionment.",
-        "Race was the main factor in the mapmakers’ decisions.",
+        "Race drove the changes.",
         "Federal courts are required to strike down the new map.",
-        "The changes may strengthen Party A’s position in the district."
+        "Party A may gain an advantage."
       ],
       answer: 3,
       why: "Replacing a Party B area with a Party A area can make the district safer for Party A. The table does not establish a racial motive or constitutional violation. Baker opened review of certain equal-protection claims, while Rucho limits federal constitutional claims of partisan gerrymandering.",
@@ -227,7 +227,7 @@
       choices: [
         "Latino residents make up a majority of the district.",
         "The district was redrawn after the latest census.",
-        "The commission subordinated ordinary criteria to a racial target.",
+        "The racial target displaced ordinary criteria.",
         "The district’s overall shape is compact."
       ],
       answer: 2,
@@ -250,7 +250,7 @@
       prompt: "Which statement best explains how precedent connects the two decisions?",
       choices: [
         "Wesberry applied Baker’s ruling that all districts must have equal populations.",
-        "Wesberry followed Baker on court review and separately decided the population issue.",
+        "Wesberry drew on Baker, then ruled on population.",
         "Wesberry overruled Baker by barring federal courts from hearing districting cases.",
         "Wesberry applied Baker’s strict-scrutiny rule to Georgia’s population disparities."
       ],
@@ -267,7 +267,7 @@
       choices: [
         "Both rulings upheld the maps because the Voting Rights Act controlled.",
         "Shaw resolved the map’s validity; Bush ruled only that voters could sue.",
-        "Shaw allowed the claim to proceed; Bush upheld invalidation of the challenged districts.",
+        "Shaw let a claim proceed; Bush upheld invalidation.",
         "Both rulings required every majority-minority district to be redrawn."
       ],
       answer: 2,
@@ -293,8 +293,8 @@
       lesson: "TOPIC 2.3 · JUDICIAL REVIEW",
       prompt: "After a federal court agrees to hear an unequal-representation claim, legislators argue judges should leave map disputes to elected officials. What institutional tension does this illustrate?",
       choices: [
-        "Federal review versus lawmakers’ discretion in drawing districts",
-        "Presidential veto power versus the Senate’s confirmation power",
+        "Judicial review versus legislative discretion",
+        "Vetoes versus confirmation",
         "State lawmaking versus the federal power to conduct the census",
         "Party leadership versus a representative’s independent judgment"
       ],
