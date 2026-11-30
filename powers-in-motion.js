@@ -13,7 +13,7 @@
       ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
       ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
     ]},
-    override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:['Override|veto',.53],title:'Congress attempts an override',source:constitution+'article-1/',steps:[
+    override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:['Override|veto',.29],title:'Congress attempts an override',source:constitution+'article-1/',steps:[
       ['The veto comes back','The president returns the bill with objections. Neither chamber is required to vote again.','veto'],
       ['Both chambers must agree','The chamber where the bill began votes first. If it reaches two-thirds, the other chamber then votes.','override'],
       ['The threshold decides','If both chambers reach two-thirds of those voting, with a quorum present, the bill becomes law despite the veto. Otherwise, the override fails.','override']
@@ -33,19 +33,19 @@
       ['The court weighs the conflict','If the Constitution and the law conflict, the court applies the Constitution. This is judicial review.','review-law'],
       ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.']
     ]},
-    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:['Review executive|actions',.31],title:'A court reviews executive action',source:constitution+'article-3/',steps:[
+    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:['Review executive|actions',.50],title:'A court reviews executive action',source:constitution+'article-3/',steps:[
       ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.'],
       ['The court decides the legal issue','A court with jurisdiction may block unlawful action through an appropriate remedy. The details depend on the case.','review-action'],
       ['The executive can respond','The administration may appeal or revise its action to address the ruling.']
     ]},
-    impeachment:{from:'congress',to:'courts',title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
-      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.'],
-      ['The Senate holds a trial','Conviction requires two-thirds of senators present.'],
-      ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.']
+    impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:['Impeach and|remove judges',.5],title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
+      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','impeachment'],
+      ['The Senate holds a trial','Conviction requires two-thirds of senators present.','impeachment'],
+      ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.','impeachment']
     ]},
-    funding:{from:'congress',to:'president',title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
+    funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:['Agency|funding',.70],title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
       ['The executive proposes a program','The administration may ask Congress to fund a new program.'],
-      ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.'],
+      ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.','funding'],
       ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.']
     ]}
   };
@@ -152,7 +152,7 @@
     const overview = id === 'all-checks';
     svg.classList.toggle('is-overview',overview);
     $('all-checks').toggleAttribute('aria-current',overview);
-    const {title,steps} = overview ? {title:'All checks',steps:[['Three pairs of branches','Each color connects two branches. The arrow points from the branch acting to the branch affected. All eight checks are listed below.']]} : scenarios[id];
+    const {title,steps} = overview ? {title:'All checks',steps:[['Three pairs of branches','Each color connects two branches. The arrow points from the branch acting to the branch affected. The list below gives a short explanation of each check.']]} : scenarios[id];
     const [heading,description,action] = steps[position];
     const direction = action ? scenarios[action] : null;
     $('scenario-title').textContent = title;
