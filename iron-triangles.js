@@ -184,10 +184,75 @@ const scenarios = [
       ['Public debate', 'Patients, advocates, and news outlets', 'Experiences and public attention', 'Patient advocates raised concerns about coverage and affordability. News outlets reported how the law affected families and providers.', -1]
     ],
     source: ['CMS overview of Affordable Care Act insurance oversight', 'https://beta.cms.gov/marketplace/about/oversight']
+  },
+  {
+    title: 'Artemis Moon rocket',
+    shortActors: ['Senate Commerce', 'NASA', 'Boeing'],
+    actors: ['Senate Commerce, Science, and Transportation Committee', 'NASA', 'Boeing'],
+    groupRole: 'Aerospace contractor',
+    image: ['assets/iron-triangles/artemis-i.jpg', 'The Space Launch System rocket lifting off on Artemis I', 'NASA launch photograph', 'https://images.nasa.gov/details/KSC-20221116-PH-ILW01_0076'],
+    exchanges: [
+      ['Program authority', 'The committee can advance legislation that sets NASA’s program direction and ask how the rocket supports the Artemis missions. Congress must enact the legislation.'],
+      ['Launch plans', 'NASA can report estimated costs, schedules, and test results to lawmakers.'],
+      ['Industry hearings', 'The committee can invite aerospace companies to explain production problems and what they need to deliver hardware.'],
+      ['Production estimates', 'Boeing can explain how changes in launch schedules, orders, or staffing would affect production.'],
+      ['Build contracts', 'NASA contracts with Boeing to build the core stage of the Space Launch System rocket and oversees the work.'],
+      ['Rocket stages', 'Boeing builds and tests the core stage and reports progress and problems to NASA.']
+    ],
+    actions: [
+      ['Review the launch schedule', [0, 1, 3], 'Lawmakers can compare NASA’s schedule with what the contractor expects to deliver. They can request more reporting before deciding whether to change program direction.'],
+      ['Review a late delivery', [4, 5], 'NASA could ask for a revised delivery plan. Extra time could let the contractor finish testing while delaying when a launch can happen.']
+    ],
+    source: ['NASA Artemis II press kit and contractor roles', 'https://www.nasa.gov/artemis-ii-press-kit/']
+  },
+  {
+    title: 'School meals',
+    shortActors: ['Senate Agriculture', 'USDA', 'School Nutrition Assn.'],
+    actors: ['Senate Agriculture, Nutrition, and Forestry Committee', 'U.S. Department of Agriculture (USDA)', 'School Nutrition Association (SNA)'],
+    image: ['assets/iron-triangles/school-meal.jpg', 'A school meal served on a tray', 'USDA school meals photograph', 'https://www.fna.usda.gov/schoolmeals'],
+    exchanges: [
+      ['Program oversight', 'Senators can review how meals programs work and propose changes to eligibility or federal reimbursements. Congress decides whether to pass changes.'],
+      ['Meal program data', 'USDA can report how many students receive meals and how schools are meeting meal requirements.'],
+      ['Cafeteria testimony', 'The committee can invite school nutrition professionals to explain what it costs to serve meals and how students respond.'],
+      ['Funding requests', 'The SNA can ask Congress for higher reimbursements and explain how food and staffing costs affect cafeterias.'],
+      ['Meal standards', 'USDA writes nutrition standards and provides guidance to the school meal programs that cafeteria professionals run.'],
+      ['Kitchen feedback', 'School nutrition professionals can tell USDA what it takes to meet updated nutrition rules in real kitchens.']
+    ],
+    actions: [
+      ['Hold a school meals hearing', [0, 1, 3], 'Senators could compare USDA participation data with reports from cafeteria directors. A higher reimbursement could help schools cover food and staff costs while increasing federal spending.'],
+      ['Update meal standards', [4, 5], 'USDA can consider how schools would meet new standards. A gradual rollout gives kitchens time to adjust while taking longer to change what students are served.']
+    ],
+    source: ['School Nutrition Association testimony before Senate Agriculture', 'https://www.agriculture.senate.gov/imo/media/doc/Testimony_Bauscher.pdf']
+  },
+  {
+    title: 'TikTok ownership law',
+    image: ['assets/organization-logos/tiktok.png', 'TikTok logo'],
+    network: [
+      ['Congress', 'Members of Congress', 'Ownership law', 'Congress enacted a law that restricted distribution and hosting of TikTok unless there was a qualifying separation from ByteDance.', 0],
+      ['Federal government', 'Justice Department', 'Defending the law', 'The government defended the law in court, citing risks from data collection and control by a foreign adversary.', 1],
+      ['Company', 'TikTok and ByteDance', 'Court challenge', 'The companies challenged the law, arguing it violated the First Amendment.', 2],
+      ['Users', 'TikTok creators', 'Free speech arguments', 'Creators brought their own challenge and argued the law limited an important place to speak and reach audiences.', -1],
+      ['Federal courts', 'U.S. Supreme Court', 'Judicial review', 'In January 2025 the Court upheld the challenged provisions as applied to the parties before it.', -1]
+    ],
+    source: ['Supreme Court decision in TikTok Inc. v. Garland', 'https://www.supremecourt.gov/opinions/24pdf/24-656_ca7d.pdf']
+  },
+  {
+    title: 'Electric vehicle charging',
+    image: ['assets/iron-triangles/ev-charging.jpg', 'A public electric vehicle charging station', 'U.S. Department of Energy charging photograph', 'https://afdc.energy.gov/fuels/electricity-charging-public'],
+    network: [
+      ['Congress', 'Members of Congress', 'Infrastructure funding', 'Congress created the National Electric Vehicle Infrastructure Formula Program to help states build charging along travel corridors.', 0],
+      ['Federal agency', 'Federal Highway Administration', 'Program standards', 'FHWA administers the program and sets federal requirements for federally funded charging stations.', 1],
+      ['Industry', 'Charging station operators', 'Build and maintain stations', 'Private companies can install and operate stations under contracts and must meet applicable program requirements.', 2],
+      ['Utilities', 'Electric power providers', 'Grid connections', 'Utilities work with station developers to connect equipment and determine whether a site needs more electrical capacity.', -1],
+      ['State government', 'State transportation agencies', 'Placement and contracts', 'States plan where chargers are needed and select projects, taking into account gaps along travel corridors and what is feasible at each site.', -1]
+    ],
+    source: ['FHWA overview of the national charging program', 'https://highways.fhwa.dot.gov/iija/fact-sheets/national-electric-vehicle-infrastructure-formula-program']
   }
 ];
 
 const marks = {
+  'U.S. Department of Agriculture (USDA)': 'usda.svg',
+  'TikTok and ByteDance': '../tiktok.png',
   'American Medical Association (AMA)': '../ama-reproductive.png',
   'Federal Aviation Administration (FAA)': 'faa.svg',
   'USDA Risk Management Agency (RMA)': 'usda.svg',
