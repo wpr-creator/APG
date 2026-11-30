@@ -7,28 +7,35 @@
 <title>Iron Triangles &amp; Issue Networks · AP Government</title>
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-<link rel="stylesheet" href="iron-triangles.css?v=more-policy-cases">
-<script type="module" src="iron-triangles.js?v=more-policy-cases"></script>
+<link rel="stylesheet" href="iron-triangles.css?v=map-first">
+<script type="module" src="iron-triangles.js?v=map-first"></script>
 </head>
 <body>
 <main class="iron-page">
   <header class="iron-opening">
     <h1>Iron Triangles <span>&amp; Issue Networks</span></h1>
-    <a href="unit2.html?overview=1">Unit 2</a>
   </header>
-  <div class="iron-toolbar">
-    <label for="iron-case">Case</label>
-    <select id="iron-case"></select>
-    <div class="iron-zoom" role="group" aria-label="Diagram zoom">
-      <button type="button" id="iron-minus" aria-label="Zoom out">−</button>
-      <output id="iron-scale" aria-live="polite">100%</output>
-      <button type="button" id="iron-plus" aria-label="Zoom in">+</button>
-      <button type="button" id="iron-fit">Fit</button>
+  <div class="iron-workspace">
+    <div class="iron-toolbar">
+      <label for="iron-case">Case</label>
+      <select id="iron-case"></select>
+      <div id="example-actions" hidden>
+        <select id="iron-action" aria-label="Action to trace"></select>
+        <button type="button" id="iron-play">Trace action</button>
+      </div>
+      <button type="button" id="iron-network" aria-controls="iron-network-view" hidden>Issue network</button>
+      <button type="button" id="iron-back" hidden>← Iron triangle</button>
+      <div class="iron-zoom" role="group" aria-label="Diagram zoom">
+        <button type="button" id="iron-minus" aria-label="Zoom out">−</button>
+        <output id="iron-scale" aria-live="polite">100%</output>
+        <button type="button" id="iron-plus" aria-label="Zoom in">+</button>
+        <button type="button" id="iron-fit">Fit</button>
+      </div>
     </div>
-  </div>
-  <div id="iron-viewport" tabindex="0" aria-label="Case diagram. Drag or use arrow keys to move. Use plus or minus to zoom.">
-  <div id="iron-canvas">
-  <div class="iron-layout">
+    <div class="iron-map-shell">
+      <div id="iron-viewport" tabindex="0" aria-label="Case diagram. Drag or use arrow keys to move. Use plus or minus to zoom.">
+        <div id="iron-canvas">
+          <div class="iron-layout">
     <section class="iron-stage" aria-label="Interactive iron triangle">
       <div class="iron-map" id="iron-map">
         <svg viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true">
@@ -49,22 +56,8 @@
         </div>
       </div>
     </section>
-    <section class="iron-controls" aria-label="Explore the exchanges">
-      <div id="example-actions" hidden>
-      <label for="iron-action">Choose an action</label>
-      <select id="iron-action"></select>
-      <button type="button" id="iron-play">Trace action</button>
-
-      </div>
-      <div id="iron-result" aria-live="polite"></div>
-      <button type="button" class="iron-network-button" id="iron-network" aria-controls="iron-network-view" hidden>Show issue network</button>
-    </section>
-  </div>
-  <section class="iron-network-view" id="iron-network-view" aria-labelledby="network-title" hidden>
-    <header class="iron-network-heading">
-      <h2 id="network-title" tabindex="-1">Issue network</h2>
-      <button class="iron-network-button" id="iron-back" type="button">← Iron triangle</button>
-    </header>
+          </div>
+          <section class="iron-network-view" id="iron-network-view" aria-label="Issue network" hidden>
     <div class="iron-network-map">
       <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d="M300 190L300 55"/>
@@ -76,8 +69,15 @@
       <div class="iron-network-hub"><img id="iron-network-image" hidden alt=""><div id="iron-network-topic"></div></div>
       <ul id="iron-network-actors"></ul>
     </div>
-  </section>
-  </div>
+          </section>
+        </div>
+      </div>
+      <p class="iron-map-hint" aria-hidden="true">Drag to move · + / − to zoom</p>
+      <aside id="iron-inspector" aria-label="Selected relationship" hidden>
+        <button id="iron-close" type="button" aria-label="Close details">×</button>
+        <div id="iron-result" aria-live="polite"></div>
+      </aside>
+    </div>
   </div>
   <section class="iron-exchanges" aria-labelledby="exchange-title">
     <h2 id="exchange-title">What moves in each direction?</h2>

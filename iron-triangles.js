@@ -322,6 +322,7 @@ const arrowButtons = directions.map((_, i) => {
 });
 
 function showResult(title, explanation, active) {
+  byId('iron-inspector').hidden = !title;
   result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
   for (const animation of motion) animation.cancel();
   motion = [];
@@ -336,9 +337,9 @@ function showResult(title, explanation, active) {
       ], {duration: 720, delay: step * 660, easing: 'ease-in-out'}));
       const recipient = actorControls[directions[index][1]].closest('.actor');
       motion.push(recipient.animate([
-        {backgroundColor: '#f3f0e8'},
-        {backgroundColor: '#f3dfba', offset: .32},
-        {backgroundColor: '#f3f0e8'}
+        {filter: 'drop-shadow(0 0 0 transparent)'},
+        {filter: 'drop-shadow(0 0 13px #c38248)', offset: .32},
+        {filter: 'drop-shadow(0 0 0 transparent)'}
       ], {duration: 440, delay: step * 660 + 485, easing: 'ease-out'}));
     }
   }
@@ -354,7 +355,10 @@ function renderNetwork(show = false) {
   networkView.hidden = !show;
   triangleView.hidden = show;
   exchangeView.hidden = show;
-  networkButton.hidden = !current.outsiders?.length;
+  networkButton.hidden = show || !current.outsiders?.length;
+  byId('iron-back').hidden = !show || Boolean(current.network);
+  byId('example-actions').hidden = show || !current.actions?.length;
+  showResult('', '', []);
   if (!show) return;
 
   const people = current.network || [
@@ -365,22 +369,28 @@ function renderNetwork(show = false) {
   ];
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
-  byId('iron-back').hidden = Boolean(current.network);
   byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole]) => {
     const item = element('li', '');
-    const heading = element('div', '');
+    const heading = element('button', '');
+    heading.type = 'button';
     heading.className = 'network-actor-heading';
+    heading.addEventListener('click', () => {
+      for (const node of byId('iron-network-actors').querySelectorAll('button')) {
+        node.setAttribute('aria-pressed', String(node === heading));
+      }
+      showResult(name, detail, []);
+    });
+    heading.setAttribute('aria-pressed', 'false');
     const words = element('div', '');
     words.append(element('small', role), element('h3', name));
     const actorIndex = current.actors?.indexOf(name) ?? -1;
     heading.append(actorMark(name, markRole ?? actorIndex, current.shortActors?.[actorIndex]));
     heading.append(words);
     item.append(heading);
-    if (label) item.append(element('strong', label));
-    item.append(element('p', detail));
+    if (label) heading.append(element('strong', label));
     return item;
   }));
-  if (!current.network) byId('network-title').focus({preventScroll:true});
+  if (!current.network) byId('iron-back').focus({preventScroll:true});
 }
 
 function setCaseImage(id) {
@@ -514,5 +524,14 @@ byId('iron-back').addEventListener('click', () => {
   renderNetwork();
   fitDiagram();
   networkButton.focus({preventScroll:true});
+});
+byId('iron-close').addEventListener('click', () => {
+  const selected = viewport.querySelector('button[aria-pressed="true"]');
+  if (selected?.closest('#iron-network-actors')) selected.setAttribute('aria-pressed', 'false');
+  showResult('', '', []);
+  (selected || viewport).focus({preventScroll:true});
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !byId('iron-inspector').hidden) byId('iron-close').click();
 });
 renderScenario(0);
