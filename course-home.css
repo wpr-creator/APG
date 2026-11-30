@@ -45,3 +45,76 @@
 @media(max-width:700px){.home-live{grid-template-columns:1fr;gap:16px}.home-live .election-bar,.home-rotunda{padding:24px}.home-live .election-timing strong{font-size:34px;max-width:22ch}.home-live .election-bar{gap:20px}.home-rotunda{min-height:260px}.home-board-heading h2{font-size:34px}}
 
 .home-board-periods{display:flex;gap:6px;margin-top:12px}.home-board-periods button{background:transparent;border:1px solid var(--line);padding:7px 12px;min-height:38px;font:13px "Public Sans",sans-serif;color:var(--ink);cursor:pointer}.home-board-periods button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.home-board-periods button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+
+/* Homepage hierarchy */
+.home-opening {
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding-block: clamp(32px, 4vw, 54px);
+}
+.home-title h1 {
+  font-size: clamp(54px, 6.8vw, 100px);
+  margin-bottom: 20px;
+}
+.home-title > .label { margin-bottom: 24px; }
+.home-opening .class-panel .current-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 16px;
+  min-height: 0;
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.current-unit .unit-meta,
+.current-unit .current-action { grid-column: 1 / -1; }
+.home-opening .class-panel .current-unit h2 {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.02;
+  margin: 0;
+}
+.home-opening .class-panel .current-unit-art {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  width: clamp(54px, 6vw, 96px);
+  margin: 0;
+}
+.current-unit .current-action { margin: 0; }
+
+.home-live {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
+}
+.home-live .election-bar {
+  justify-content: flex-start;
+  gap: 14px;
+  padding: clamp(18px, 2vw, 26px);
+}
+.home-live .election-timing strong {
+  font-size: clamp(26px, 2.5vw, 36px);
+  max-width: 24ch;
+  text-wrap: pretty;
+}
+.home-live .election-timing time { margin-top: 6px; }
+.home-rotunda {
+  min-height: 0;
+  padding: clamp(18px, 2vw, 26px);
+}
+.home-board-heading h2 {
+  font-size: clamp(29px, 3vw, 37px);
+  margin-top: 4px;
+}
+.home-board-periods { margin-top: 9px; }
+.home-board-status { margin-block: 9px; }
+.home-board-list { margin-bottom: 8px; }
+
+@media (max-width: 700px) {
+  .home-opening, .home-live {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .home-title h1 { font-size: clamp(48px, 11.5vw, 78px); }
+}
