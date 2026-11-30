@@ -236,3 +236,24 @@
   .actor.has-mark { grid-template-columns: minmax(0, 1fr); }
   .actor.has-mark .actor-mark { display: none; }
 }
+
+.actor-mark.actor-badge {
+  display: grid;
+  place-items: center;
+  width: min(100%, 45px);
+  aspect-ratio: 1;
+  height: auto;
+  border: 1px solid #829b88;
+  border-radius: 50%;
+  color: #254e43;
+  background: #dde8da;
+  font: 600 11px 'IBM Plex Mono', monospace;
+}
+.actor-badge[data-role="2"], .actor-badge[data-role="-1"] {
+  background: #f1e0d3;
+  border-color: #b17d64;
+  color: #793521;
+}
+@media (max-width: 760px) {
+  .actor.has-mark .actor-badge { display: none; }
+}

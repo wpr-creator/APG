@@ -191,14 +191,23 @@ function element(tag, text) {
   return node;
 }
 
-function actorMark(name, role) {
+function actorMark(name, role, shortName = '') {
   const file = marks[name];
-  if (!file && role !== 0) return null;
-  const image = element('img', '');
-  image.className = 'actor-mark';
-  image.alt = '';
-  image.src = file ? 'assets/organization-logos/iron-triangles/' + file : 'assets/capitol-mark.svg';
-  return image;
+  if (file || role === 0) {
+    const image = element('img', '');
+    image.className = 'actor-mark';
+    image.alt = '';
+    image.src = file ? 'assets/organization-logos/iron-triangles/' + file : 'assets/capitol-mark.svg';
+    return image;
+  }
+  const acronym = shortName.match(/\b[A-Z]{2,5}\b/)?.[0];
+  const initials = acronym || name.split(/\s+/).filter(word => !/^(for|and|of|the)$/i.test(word))
+    .slice(0, 3).map(word => word[0]).join('').toUpperCase();
+  const badge = element('span', initials);
+  badge.className = 'actor-mark actor-badge';
+  badge.dataset.role = role;
+  badge.setAttribute('aria-hidden', 'true');
+  return badge;
 }
 
 const arrowButtons = directions.map((_, i) => {
@@ -255,8 +264,8 @@ function renderNetwork(show = false) {
     heading.className = 'network-actor-heading';
     const words = element('div', '');
     words.append(element('small', role), element('h3', name));
-    const mark = actorMark(name, role === 'Congressional committee' ? 0 : -1);
-    if (mark) heading.append(mark);
+    const actorIndex = current.actors.indexOf(name);
+    heading.append(actorMark(name, actorIndex, current.shortActors[actorIndex]));
     heading.append(words);
     item.append(heading);
     if (label) item.append(element('strong', label));
@@ -275,9 +284,8 @@ function renderScenario(index, animate = false) {
     select.title = current.actors[role];
     const corner = select.closest('.actor');
     corner.querySelector('.actor-mark')?.remove();
-    const mark = index === 0 ? null : actorMark(current.actors[role], role);
-    corner.classList.toggle('has-mark', Boolean(mark));
-    if (mark) corner.prepend(mark);
+    corner.classList.add('has-mark');
+    corner.prepend(actorMark(current.actors[role], role, current.shortActors[role]));
   });
   const isBase = index === 0;
   byId('base-model').setAttribute('aria-pressed', String(isBase));
