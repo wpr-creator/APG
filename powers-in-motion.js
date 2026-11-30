@@ -68,7 +68,12 @@
   ];
   const groupByCheck = new Map();
   const reference = $('scenario-list');
+  const legend = $('pair-legend');
   for (const group of groups) {
+    const key = document.createElement('li');
+    key.style.setProperty('--pair-color',group.color);
+    key.textContent = group.title;
+    legend.append(key);
     const section = document.createElement('section');
     section.style.setProperty('--pair-color',group.color);
     const heading = document.createElement('h3');
@@ -151,8 +156,11 @@
   function render() {
     const overview = id === 'all-checks';
     svg.classList.toggle('is-overview',overview);
-    $('all-checks').toggleAttribute('aria-current',overview);
-    const {title,steps} = overview ? {title:'All checks',steps:[['Three pairs of branches','Each color connects two branches. The arrow points from the branch acting to the branch affected. The list below gives a short explanation of each check.']]} : scenarios[id];
+    $('all-checks').hidden = overview;
+    legend.hidden = !overview;
+    $('scenario-title').hidden = overview;
+    $('scenario-step').hidden = overview;
+    const {title,steps} = overview ? {title:'',steps:[['','']]} : scenarios[id];
     const [heading,description,action] = steps[position];
     const direction = action ? scenarios[action] : null;
     $('scenario-title').textContent = title;
@@ -162,7 +170,7 @@
     $('step-title').textContent = heading;
     $('step-text').textContent = description;
     stepMotion?.cancel();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!overview && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       stepMotion = $('scenario-step').animate(
         [{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
         {duration:220,easing:'cubic-bezier(.2,.7,.25,1)'}
@@ -209,9 +217,14 @@
   for (const link of choices.values()) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      document.querySelector('.powers-modes').scrollIntoView({block:'start'});
+      document.querySelector('.powers-workspace').scrollIntoView({block:'start'});
     });
   }
+  $('all-checks').addEventListener('click', event => {
+    event.preventDefault();
+    location.hash = 'all-checks';
+    document.querySelector('.map-edge')?.focus({preventScroll:true});
+  });
   $('previous').addEventListener('click',() => { stop(); position--; render(); });
   $('next').addEventListener('click',() => { stop(); position++; render(); });
   $('play').addEventListener('click',() => {
