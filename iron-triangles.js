@@ -29,7 +29,13 @@ const scenarios = [
       ['Propose an alert requirement', [4, 5], 'The FAA could propose requiring new cockpit alerts. Airlines could flag installation or training constraints. A phased rollout could ease implementation while delaying some benefits.'],
       ['Ask for a longer phase-in', [5, 3, 0], 'A4A could ask the FAA and lawmakers for more time to equip aircraft. A longer phase-in may reduce disruptions but leaves some aircraft without the alerts for longer.']
     ],
-    outsiders: [['Passenger advocates', 'Tell Congress about travelers’ safety concerns and ask for public reporting.'], ['Safety researchers', 'Give the FAA independent evidence about risks and the effectiveness of proposed fixes.']],
+    issueNetwork: [
+      ["Congressional committee", "House Aviation Subcommittee", "Held a modernization hearing", "In March 2025, the subcommittee heard from airlines, controllers, and government auditors about the country’s air traffic control system. That put staffing and outdated equipment on the same hearing agenda.", 0, ["House hearing record", "https://transportation.house.gov/calendar/eventsingle.aspx?EventID=408260"]],
+      ["Federal agency", "Federal Aviation Administration (FAA)", "Ran the controller academy", "The FAA trained air traffic controllers at its academy. The 2024 reauthorization law told the agency to hire as many controllers as its academy could train. That made training capacity part of the policy response.", 1, ["House hearing record", "https://transportation.house.gov/calendar/eventsingle.aspx?EventID=408260"]],
+      ["Government auditor", "Government Accountability Office", "Flagged aging equipment", "GAO testified about the work still needed to modernize air traffic control. Its testimony gave lawmakers an independent account of equipment and technology risks.", -1, ["GAO testimony and hearing", "https://transportation.house.gov/calendar/eventsingle.aspx?EventID=408260"]],
+      ["Controllers’ union", "National Air Traffic Controllers Association", "Testified about staffing", "Union president Nick Daniels testified at the March 2025 hearing. Controllers’ testimony gave lawmakers a frontline perspective alongside the airline and auditor accounts.", -1, ["Witness list and testimony", "https://transportation.house.gov/calendar/eventsingle.aspx?EventID=408260"]],
+      ["Industry association", "Airlines for America (A4A)", "Asked for long-term funding", "A4A asked Congress for a funding approach that would let the FAA plan major technology projects over multiple years. It gave lawmakers a specific way industry wanted them to address aging systems.", 2, ["A4A testimony", "https://transportation.house.gov/uploadedfiles/03-04-2025_aviation_hearing_-_nicholas_calio_-_testimony.pdf"]]
+    ],
     source: ['House aviation hearing and A4A testimony', 'https://transportation.house.gov/uploadedfiles/03-04-2025_aviation_hearing_-_nicholas_calio_-_testimony.pdf']
   },
   {
@@ -49,7 +55,13 @@ const scenarios = [
       ['Revise a pilot policy', [4, 5], 'RMA could use growers’ feedback to revise a pilot within existing authority. A program that fits more farms may also need stronger safeguards against inaccurate claims.'],
       ['Propose simpler enrollment', [3, 5, 4], 'The alliance could ask lawmakers and RMA to simplify requirements. Easier enrollment can improve access, while fewer records may make eligibility harder to verify.']
     ],
-    outsiders: [['Agricultural economists', 'Estimate costs and compare which types of farms benefit.'], ['Crop insurance agents', 'Explain how paperwork and coverage decisions play out during enrollment and claims.']],
+    issueNetwork: [
+      ["Congressional committee", "House Agriculture Committee", "Heard from growers", "In February 2025, the committee took testimony from farm groups, including a grower from Arroyo Grande, California. His testimony brought specialty crops into a hearing on the farm economy.", 0, ["House hearing record", "https://agriculture.house.gov/calendar/eventsingle.aspx?EventID=7839"]],
+      ["Federal agency", "USDA Risk Management Agency (RMA)", "Reviewed growers’ ideas", "The alliance included RMA in discussions of proposals for specialty crop insurance. The agency’s participation gave growers a route to share ideas with the office that administers federal crop insurance.", 1, ["Specialty Crop Farm Bill Alliance testimony", "https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf"]],
+      ["Insurance practitioners", "Crop insurance agents", "Gave feedback on proposals", "The alliance circulated crop insurance ideas to agents. Their input helped test whether proposals could work through the people who sell and service the policies.", -1, ["Specialty Crop Farm Bill Alliance testimony", "https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf"]],
+      ["Researchers", "Academics and actuaries", "Reviewed insurance options", "The alliance asked academics and actuaries for feedback on its proposals. Their review brought research and insurance-risk expertise into recommendations that growers later took to lawmakers.", -1, ["Specialty Crop Farm Bill Alliance testimony", "https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf"]],
+      ["Grower alliance", "Specialty Crop Farm Bill Alliance", "Proposed coverage changes", "Ryan Talley told the committee the alliance wanted changes to Whole-Farm Revenue Protection. He connected the proposal to feedback gathered from growers, agents, researchers, and government officials.", 2, ["Specialty Crop Farm Bill Alliance testimony", "https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf"]]
+    ],
     source: ['Grower testimony to the House Agriculture Committee', 'https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf']
   },
   {
@@ -69,7 +81,13 @@ const scenarios = [
       ['Update evidence guidance', [4, 5], 'The FDA could clarify the evidence it expects. Clear guidance can reduce rework, but some applicants may need time or resources to adjust.'],
       ['Request review targets', [5, 3, 0], 'PhRMA could seek more predictable review timelines. Targets can help companies plan, while enough time is still needed to evaluate safety and effectiveness.']
     ],
-    outsiders: [['Patient advocates', 'Describe the consequences of delays and raise questions about drug safety or access.'], ['Independent clinical researchers', 'Assess how well trial evidence supports the agency’s decisions.']],
+    issueNetwork: [
+      ["Congressional subcommittee", "House Energy & Commerce Health Subcommittee", "Held a fee hearing", "In February 2022, lawmakers considered extending the FDA’s authority to collect fees from certain drug companies. The hearing gave FDA officials, companies, and doctors a place to explain what they wanted the bill to do.", 0, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]],
+      ["Federal agency", "Food and Drug Administration (FDA)", "Explained how reviews work", "FDA officials Patricia Cavazzoni and Peter Marks testified about the fee programs. Lawmakers heard directly from the agency responsible for reviewing drug and biologic applications.", 1, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]],
+      ["Physicians’ group", "Doctors for America", "Raised evidence concerns", "Dr. Reshma Ramachandran testified for Doctors for America. Her testimony brought a clinician’s perspective on how the FDA should judge evidence of a drug’s safety and effectiveness.", -1, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]],
+      ["Generic drug association", "Association for Accessible Medicines", "Testified on generic drugs", "David Gaugh testified for companies that make generic drugs. The hearing put the generic-drug review program alongside the separate fee program for brand-name drugs.", -1, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]],
+      ["Industry association", "Pharmaceutical Research and Manufacturers of America (PhRMA)", "Urged fee renewal", "PhRMA asked Congress to renew the prescription drug fee program. That put the companies’ case for a predictable FDA review process on the hearing record.", 2, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]]
+    ],
     source: ['House hearing on FDA user-fee reauthorization', 'https://www.govinfo.gov/content/pkg/CHRG-117hhrg57563/html/CHRG-117hhrg57563.htm']
   },
   {
@@ -89,7 +107,13 @@ const scenarios = [
       ['Propose a rule', [4, 5], 'EPA could propose a rule and review comments about available technology. A staged approach could give facilities time to adjust while extending exposure to pollution.'],
       ['Ask for more time', [3, 5, 0], 'NAM could seek more time to make equipment changes. Lawmakers and regulators would weigh those constraints against the health costs of delaying improvements.']
     ],
-    outsiders: [['Public health researchers', 'Provide evidence about the health effects of pollution exposure.'], ['Residents near industrial facilities', 'Describe local exposure and ask regulators to address uneven impacts.']],
+    issueNetwork: [
+      ["Congressional subcommittee", "House Energy & Commerce Environment Subcommittee", "Reviewed a draft bill", "In 2024, the subcommittee heard testimony on a draft bill changing how air quality standards would be reviewed and put into practice. The hearing gave lawmakers examples to consider before markup.", 0, ["House air quality hearing", "https://energycommerce.house.gov/events/environment-manufacturing-and-critical-materials-subcommittee-hearing-safeguarding-american-prosperity-and-people-s-livelihoods-legislation-to-modernize-air-quality-standards-1"]],
+      ["Federal agency", "Environmental Protection Agency (EPA)", "Tightened the particle limit", "In February 2024, EPA announced a stricter annual standard for fine-particle pollution, lowering it from 12 to 9 micrograms per cubic meter. The new standard was a focus of the congressional debate.", 1, ["EPA final rule", "https://www.epa.gov/pm-pollution/final-reconsideration-national-ambient-air-quality-standards-particulate-matter-pm"]],
+      ["State regulator", "Georgia Environmental Protection Division", "Testified on implementation", "Georgia’s deputy environmental protection director testified at the hearing. That gave lawmakers the perspective of a state responsible for putting federal air standards into practice.", -1, ["House air quality hearing", "https://energycommerce.house.gov/events/environment-manufacturing-and-critical-materials-subcommittee-hearing-safeguarding-american-prosperity-and-people-s-livelihoods-legislation-to-modernize-air-quality-standards-1"]],
+      ["Industry association", "American Forest & Paper Association", "Testified on permitting", "The paper and wood products industry testified while the subcommittee considered changes. Its testimony put permitting and implementation concerns before lawmakers.", -1, ["House air quality hearing", "https://energycommerce.house.gov/events/environment-manufacturing-and-critical-materials-subcommittee-hearing-safeguarding-american-prosperity-and-people-s-livelihoods-legislation-to-modernize-air-quality-standards-1"]],
+      ["Industry association", "National Association of Manufacturers (NAM)", "Testified on manufacturing", "NAM’s Christopher Netram testified during the bill hearing. He gave lawmakers manufacturers’ perspective on how the standards would affect facilities and permits.", 2, ["House air quality hearing", "https://energycommerce.house.gov/events/environment-manufacturing-and-critical-materials-subcommittee-hearing-safeguarding-american-prosperity-and-people-s-livelihoods-legislation-to-modernize-air-quality-standards-1"]]
+    ],
     source: ['House subcommittee record on air quality standards and industry testimony', 'https://energycommerce.house.gov/posts/subcommittee-chair-carter-opening-remarks-at-environment-subcommittee-markup-of-a-bill-to-modernize-air-quality-standards']
   },
   {
@@ -109,7 +133,13 @@ const scenarios = [
       ['Set license conditions', [4, 5], 'The FCC could limit transmitter power to reduce interference. That could protect nearby users while requiring carriers to install more equipment.'],
       ['Ask for more spectrum', [3, 0, 1], 'CTIA could press for additional auctions. The FCC could explain whether those frequencies are already needed for other services.']
     ],
-    outsiders: [['Rural broadband providers', 'Explain how auction rules affect small carriers and places that lack reliable service.'], ['Weather forecasters', 'Explain how interference could affect measurements used in weather predictions.']],
+    issueNetwork: [
+      ["Congressional subcommittee", "House Communications and Technology Subcommittee", "Held a spectrum hearing", "In July 2019, the subcommittee held a hearing on how radio frequencies should be allocated. It heard from federal agencies and wireless companies, including smaller carriers.", 0, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]],
+      ["Federal agency", "Federal Communications Commission (FCC)", "Explained spectrum management", "FCC engineer Julius Knapp briefed lawmakers on the agency’s work managing radio frequencies. This gave the committee technical context for considering how to make more bands available.", 1, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]],
+      ["Federal agency", "National Telecommunications and Information Administration", "Represented federal users", "Derek Khlopin testified for NTIA, which manages federal government uses of radio frequencies. That put existing federal uses in the discussion alongside demand from commercial wireless networks.", -1, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]],
+      ["Carrier association", "Competitive Carriers Association", "Spoke for smaller carriers", "Tim Donovan testified for the Competitive Carriers Association. Lawmakers heard from carriers outside the largest national providers when considering how spectrum policy would affect competition.", -1, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]],
+      ["Industry association", "CTIA", "Testified on wireless demand", "CTIA’s representative testified at the spectrum hearing. Its testimony gave lawmakers the wireless industry’s case for making more frequencies available for broadband.", 2, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]]
+    ],
     source: ['House spectrum hearing with FCC and CTIA testimony', 'https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797']
   },
   {
@@ -129,7 +159,13 @@ const scenarios = [
       ['Revise assessment rates', [4, 5], 'The FDIC could propose changes to what banks pay. Higher assessments can strengthen the fund and raise costs for insured banks.'],
       ['Ask for more coverage', [3, 0, 1], 'The association could ask for broader coverage for certain deposits. That could build depositor confidence and increase the fund’s exposure when banks fail.']
     ],
-    outsiders: [['Small business owners', 'Explain why payroll accounts sometimes hold more than the standard insurance limit.'], ['Banking researchers', 'Estimate how expanded coverage might change banks’ incentives to take risks.']],
+    issueNetwork: [
+      ["Congressional committee", "House Financial Services Committee", "Compared coverage proposals", "At a November 2025 hearing, the committee considered changes to deposit insurance, including possible protection for more business deposits. It put costs and depositor confidence on the same agenda.", 0, ["Financial Services Committee hearing recap", "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=410910"]],
+      ["Federal agency", "Federal Deposit Insurance Corporation (FDIC)", "Published reform options", "After the 2023 bank failures, the FDIC published options including higher coverage for certain business payment accounts. That gave Congress a concrete alternative to consider alongside broader coverage changes.", 1, ["FDIC reform options", "https://www.fdic.gov/analysis/options-deposit-insurance-reforms"]],
+      ["Bank executive", "James Ryan, Old National Bancorp", "Urged targeted coverage", "Ryan asked Congress to expand coverage for business operating accounts. His testimony explained why a business account used for ordinary expenses might need different treatment from other large deposits.", -1, ["Financial Services Committee hearing recap", "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=410910"]],
+      ["Community bank executive", "Jill Castilla, Citizens Bank of Edmond", "Described new reporting costs", "Castilla told lawmakers that collecting more detailed deposit data could require new software and staff time. That gave the committee a concrete example of what new reporting requirements could cost a small bank.", -1, ["Financial Services Committee hearing recap", "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=410910"]],
+      ["Banking association", "Texas Bankers Association", "Urged further review", "The association’s president, Chris Furlow, told lawmakers that more work was needed before changing coverage. This put a cautionary industry view next to calls for targeted expansion.", 2, ["Financial Services Committee hearing recap", "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=410910"]]
+    ],
     source: ['House hearing on deposit insurance with Texas Bankers Association testimony', 'https://financialservices.house.gov/calendar/eventsingle.aspx?EventID=410904']
   },
   {
@@ -149,7 +185,13 @@ const scenarios = [
       ['Propose a rest rule', [4, 5], 'The agency could propose changing how drivers take rest breaks. More flexibility could help carriers handle delays, while poorly timed breaks could leave drivers more fatigued.'],
       ['Ask for flexible breaks', [5, 3, 0], 'ATA could provide fleet data and ask regulators and lawmakers to consider different break schedules. Those proposals would still need to address safety risks.']
     ],
-    outsiders: [['Independent truck drivers', 'Describe how driving-hour limits affect their income and rest schedules.'], ['Road safety researchers', 'Compare crash risks under different work and rest schedules.']],
+    issueNetwork: [
+      ["Congressional subcommittee", "House Small Business Contracting and Workforce Subcommittee", "Heard from small trucking firms", "In November 2013, the subcommittee held a hearing on what new driving-hour rules meant for small businesses. It gave carriers and freight brokers a place to describe how the rules affected their work.", 0, ["House hearing on driving-hour rules", "https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593"]],
+      ["Federal agency", "Federal Motor Carrier Safety Administration (FMCSA)", "Changed rest requirements", "FMCSA’s rule required a driver using the 34-hour restart to take two overnight periods and limited use of the restart to once in seven days. The rules applied beginning in July 2013.", 1, ["FMCSA summary of the 2013 rule", "https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/Visor_Cards_Summary_of_Hours-Of-Service_Regulations_July_2013.pdf"]],
+      ["Freight brokers", "Transportation Intermediaries Association", "Testified on delivery effects", "A witness for freight brokers testified at the 2013 hearing. The committee heard from businesses arranging shipments as well as companies actually driving the trucks.", -1, ["House hearing on driving-hour rules", "https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593"]],
+      ["Congress", "House and Senate", "Suspended parts of the rule", "Congress used spending legislation to suspend parts of the restart requirements pending research. FMCSA later removed those provisions, showing a concrete way lawmakers affected implementation.", 0, ["FMCSA notice on the restart provisions", "https://www.fmcsa.dot.gov/regulations/federal-register-documents/2019-19648"]],
+      ["Trucking association", "American Trucking Associations (ATA)", "Testified on carrier schedules", "Duane Long testified for ATA about the effects of the hours-of-service rule. His testimony gave lawmakers an example of how a federal rule changed day-to-day carrier operations.", 2, ["House hearing on driving-hour rules", "https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593"]]
+    ],
     source: ['House hearing on FMCSA driving-hour rules with ATA testimony', 'https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593']
   },
   {
@@ -240,11 +282,11 @@ const scenarios = [
     title: 'Electric vehicle charging',
     image: ['assets/iron-triangles/ev-charging.jpg', 'A public electric vehicle charging station', 'U.S. Department of Energy charging photograph', 'https://afdc.energy.gov/fuels/electricity-charging-public'],
     network: [
-      ['Congress', 'Members of Congress', 'Infrastructure funding', 'Congress created the National Electric Vehicle Infrastructure Formula Program to help states build charging along travel corridors.', 0],
-      ['Federal agency', 'Federal Highway Administration', 'Program standards', 'FHWA administers the program and sets federal requirements for federally funded charging stations.', 1],
-      ['Industry', 'Charging station operators', 'Build and maintain stations', 'Private companies can install and operate stations under contracts and must meet applicable program requirements.', 2],
-      ['Utilities', 'Electric power providers', 'Grid connections', 'Utilities work with station developers to connect equipment and determine whether a site needs more electrical capacity.', -1],
-      ['State government', 'State transportation agencies', 'Placement and contracts', 'States plan where chargers are needed and select projects, taking into account gaps along travel corridors and what is feasible at each site.', -1]
+      ['Congress', '117th Congress', 'Created the charging program', 'The 2021 infrastructure law created the National Electric Vehicle Infrastructure Formula Program. It set aside federal money so states could build chargers along major routes.', 0, ['FHWA program overview', 'https://highways.fhwa.dot.gov/iija/fact-sheets/national-electric-vehicle-infrastructure-formula-program']],
+      ['Federal agency', 'Federal Highway Administration', 'Set charging requirements', 'FHWA required federally funded charging stations to meet minimum standards. The federal program helped pay for the Ohio site, which opened with four fast-charging ports.', 1, ['Ohio’s first station', 'https://content.govdelivery.com/accounts/USEERE/bulletins/37ff771']],
+      ['Charging operator', 'EVgo', 'Installed four fast chargers', 'EVgo installed the fast chargers at a Pilot Travel Center in London, Ohio. That turned federal and state plans into a place where drivers could plug in.', 2, ['DriveOhio opening announcement', 'https://drive.ohio.gov/about/news/december-2023-governor-dewine-odot-celebrate-opening-of-first-new-ev']],
+      ['Site owner', 'Pilot Travel Centers', 'Provided the site and owned the chargers', 'Pilot owned the chargers and put them at an existing travel center off Interstate 70. Drivers gained a charging stop at a location already serving highway travelers.', -1, ['DriveOhio opening announcement', 'https://drive.ohio.gov/about/news/december-2023-governor-dewine-odot-celebrate-opening-of-first-new-ev']],
+      ['State agency', 'Ohio Department of Transportation', 'Selected projects and opened the site', 'Ohio DOT selected charging sites for the federal program. In December 2023, it opened the London site, the first new charging station built under the program.', -1, ['Ohio deployment plan', 'https://dam.assets.ohio.gov/image/upload/drive.ohio.gov/programs/electric/presentations/2024-public-meeting.pdf']]
     ],
     source: ['FHWA overview of the national charging program', 'https://highways.fhwa.dot.gov/iija/fact-sheets/national-electric-vehicle-infrastructure-formula-program']
   }
@@ -284,13 +326,26 @@ const result = byId('iron-result');
 const list = byId('exchange-list');
 const labelPanel = byId('arrow-labels');
 const paths = [...map.querySelectorAll('[data-line]')];
+const svgNamespace = 'http://www.w3.org/2000/svg';
+const traceLayer = document.createElementNS(svgNamespace, 'svg');
+traceLayer.setAttribute('viewBox', '0 0 600 450');
+traceLayer.setAttribute('preserveAspectRatio', 'none');
+traceLayer.setAttribute('aria-hidden', 'true');
+traceLayer.classList.add('iron-trace-layer');
+map.append(traceLayer);
+
 const trails = paths.map(path => {
-  const trail = path.cloneNode();
-  trail.removeAttribute('data-line');
-  trail.setAttribute('class', 'iron-trail');
-  trail.setAttribute('pathLength', '1');
-  path.after(trail);
-  return trail;
+  const pulse = document.createElementNS(svgNamespace, 'circle');
+  pulse.setAttribute('r', '6');
+  pulse.classList.add('iron-trail');
+  traceLayer.append(pulse);
+  const length = path.getTotalLength();
+  const frames = Array.from({length: 17}, (_, index) => {
+    const point = path.getPointAtLength(length * index / 16);
+    return {transform: 'translate(' + point.x + 'px, ' + point.y + 'px)', opacity: 1, offset: index / 16 * .94};
+  });
+  frames.push({...frames.at(-1), opacity: 0, offset: 1});
+  return {pulse, frames};
 });
 let current = scenarios[0];
 let motion = [];
@@ -345,18 +400,15 @@ function showResult(title, explanation, active, source) {
   paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const [step, index] of active.entries()) {
-      motion.push(trails[index].animate([
-        {strokeDashoffset: .18, opacity: 0},
-        {opacity: 1, offset: .18},
-        {opacity: 1, offset: .72},
-        {strokeDashoffset: -1, opacity: 0}
-      ], {duration: 720, delay: step * 660, easing: 'ease-in-out'}));
+      const {pulse, frames} = trails[index];
+      const delay = step * 1020;
+      motion.push(pulse.animate(frames, {duration: 990, delay, easing: 'linear'}));
       const recipient = actorControls[directions[index][1]].closest('.actor');
       motion.push(recipient.animate([
         {filter: 'drop-shadow(0 0 0 transparent)'},
         {filter: 'drop-shadow(0 0 13px #c38248)', offset: .32},
         {filter: 'drop-shadow(0 0 0 transparent)'}
-      ], {duration: 440, delay: step * 660 + 485, easing: 'ease-out'}));
+      ], {duration: 440, delay: delay + 905, easing: 'ease-out'}));
     }
   }
   arrowButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(active.includes(i))));
@@ -371,18 +423,13 @@ function renderNetwork(show = false) {
   networkView.hidden = !show;
   triangleView.hidden = show;
   exchangeView.hidden = show;
-  networkButton.hidden = show || !current.outsiders?.length;
+  networkButton.hidden = show || !current.issueNetwork?.length;
   byId('iron-back').hidden = !show || Boolean(current.network);
   byId('example-actions').hidden = show || !current.actions?.length;
   showResult('', '', []);
   if (!show) return;
 
-  const people = current.network || [
-    ['Congressional committee', current.actors[0], ...current.exchanges[0]],
-    ['Federal agency', current.actors[1], ...current.exchanges[1]],
-    ...current.outsiders.map(([name, detail]) => ['Other voices', name, '', detail]),
-    [current.groupRole || 'Interest group', current.actors[2], ...current.exchanges[3]]
-  ];
+  const people = current.network || current.issueNetwork;
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
   byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source]) => {
