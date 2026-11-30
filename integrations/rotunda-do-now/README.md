@@ -28,14 +28,17 @@ addresses and the spreadsheet configuration out of the public repository.
 The period and canonical roster name identify one desk. The presentation shows
 first names, including the same preferred names as Concept Practice.
 
-Set the `rotunda-teacher-mode` link in `rotunda.html` to the deployed
-Apps Script `/exec` URL. Rotunda uses this deployment for both Teacher Mode
-in Settings and student completion from the daily results screen. The script verifies classroom access on every board read.
-After deploying the current Senate template, test the Apps Script URL with a
-completed test climb and period/name in the URL fragment. Once verified, set
-`data-auto-completion="true"` on the Teacher Mode link and publish Rotunda.
-Today’s signed-in results then open the completion page automatically with
-the selected roster identity. The manual completion link remains a fallback. Use a date in the board to view historical
-completion. Each new date has its own records. The score service confirms that
-the climb was completed for the current school day. The classroom sheet
-contains no scores or answers.
+The `rotunda-teacher-mode` link in `rotunda.html` opens the school Apps Script.
+The deployed board verifies teacher access on each classroom read.
+
+Student completion is recorded in the background by the school submission
+collector, `exit-ticket-script.gs`. After the score service completes a daily
+climb, Rotunda submits its session and the period and initials selected at
+the start. The collector confirms that the session finished today and matches
+the period and roster label before it records a single completion. Students
+stay on the results screen. Guest climbs do not light classroom desks.
+
+Deploy the collector to the existing school collector URL before publishing
+frontend changes. Keep the private preferred-name configuration in place.
+The completion tab contains verification and timing information, with scores
+remaining in the score service.

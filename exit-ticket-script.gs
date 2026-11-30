@@ -25,6 +25,7 @@ function doPost(e) {
     const body = JSON.parse(e.postData.contents);
 
     const type = body.type || 'exit';
+    if (type === 'rotunda-completion') return recordRotundaCompletion_(body);
     if (type === 'pool-score') return recordPoolScore(body);
 
     // ── Democracy, Filtered final judgment ──
@@ -329,6 +330,8 @@ function doGet(e) {
   const callback = String((e && e.parameter && e.parameter.callback) || '').trim();
   let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true } : { running: true };
 
+  if (type === 'rotunda-completion-health') payload.rotundaCompletion = true;
+
   if (submissionId) {
     const ss = SpreadsheetApp.openByUrl(SHEET_URL);
     const saved = type === 'democracy-filtered'
@@ -345,6 +348,51 @@ function doGet(e) {
 
   return ContentService
     .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function recordRotundaCompletion_(body) {
+  const {period, name, sessionId, clientId} = body;
+  const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+  if (!Object.hasOwn(TABS, period) || typeof name !== 'string' || !/^\S+ [\p{L}]\.$/u.test(name) ||
+      typeof sessionId !== 'string' || typeof clientId !== 'string' ||
+      !uuid.test(sessionId) || !uuid.test(clientId)) {
+    throw Error('Rotunda completion details are missing.');
+  }
+  const ss = SpreadsheetApp.openByUrl(SHEET_URL);
+  const student = resolveRosterName_(ss, period, name);
+  const response = UrlFetchApp.fetch('https://apg-rotunda-scores.endearingbuffalo5.chatgpt.site/state', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({sessionId, clientId})
+  });
+  if (response.getResponseCode() !== 200) throw Error('Rotunda could not verify the climb.');
+  const climb = JSON.parse(response.getContentText());
+  const today = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd');
+  if (climb.done !== true || climb.sessionId !== sessionId || climb.date !== today ||
+      !climb.curriculumId || /^\d(,\d)*$/.test(climb.curriculumId) || !Array.isArray(climb.ids) || climb.ids.length !== 7) {
+    throw Error('Finish today’s daily climb before recording completion.');
+  }
+
+  const sheet = ss.getSheetByName('Rotunda Do Now');
+  if (!sheet) throw Error('The classroom board is unavailable.');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const last = sheet.getLastRow();
+    const rows = last > 1 ? sheet.getRange(2, 1, last - 1, 5).getDisplayValues() : [];
+    if (rows.some(row => row[0] === today && row[4] === sessionId && (row[1] !== period || row[2] !== student))) {
+      throw Error('This climb is already recorded for another student.');
+    }
+    if (!rows.some(row => row[0] === today && row[1] === period && row[2] === student)) {
+      const target = sheet.getRange(last + 1, 1, 1, 5);
+      target.setNumberFormat('@');
+      target.setValues([[today, period, student, new Date().toISOString(), sessionId]]);
+      SpreadsheetApp.flush();
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return ContentService.createTextOutput(JSON.stringify({result: 'success'}))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
