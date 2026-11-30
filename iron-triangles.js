@@ -1,0 +1,282 @@
+const scenarios = [
+  {
+    title: 'The basic model',
+    shortActors: ['Congressional Committee', 'Federal Agency', 'Interest Group'],
+    actors: ['Congressional committee', 'Federal agency', 'Interest group'],
+    exchanges: [
+      ['Funding & authority', 'A committee can recommend how much money an agency receives and propose changes to what it is allowed to do. Congress must enact those changes. The committee can also hold oversight hearings.'],
+      ['Reports & expertise', 'An agency gives the committee data, testimony, and technical advice about how a law is working.'],
+      ['Hearings & access', 'A committee can invite an interest group to testify and consider its proposals when writing legislation.'],
+      ['Lobbying & support', 'An interest group tells lawmakers what policies it wants and why. It can rally members or publicly support lawmakers who share its goals.'],
+      ['Rules & enforcement', 'An agency writes and enforces rules that affect the people or businesses the group represents.'],
+      ['Data & comments', 'An interest group shares practical information and can comment on proposed rules.']
+    ],
+    outsiders: [['Researchers', 'Offer independent evidence about whether the policy works.'], ['Community advocates', 'Bring concerns from people affected by the policy to lawmakers and agencies.']]
+  },
+  {
+    title: 'Airline safety',
+    shortActors: ["House Aviation", "FAA", "A4A"],
+    actors: ['House Aviation Subcommittee', 'Federal Aviation Administration (FAA)', 'Airlines for America (A4A)'],
+    exchanges: [
+      ['Oversight', 'The subcommittee can ask the FAA to explain its safety record and recommend changes to the FAA’s legal authority.'],
+      ['Safety evidence', 'The FAA can give lawmakers incident data, cost estimates, and testimony about how safety rules work.'],
+      ['Hearings', 'The subcommittee can invite the airline association to testify and consider requests when developing legislation.'],
+      ['Industry testimony', 'A4A can tell lawmakers what airlines have observed and lobby for policies its members favor.'],
+      ['Safety standards', 'The FAA can set or enforce training and equipment requirements that apply to member airlines.'],
+      ['Flight data', 'Airlines can submit operating data or comment on how a proposed rule would work in practice.']
+    ],
+    actions: [
+      ['Hold a safety hearing', [0, 1, 3], 'Lawmakers could compare FAA incident data with what carriers report and then propose changes to federal law. A hearing can expose gaps, but the hearing itself does not change a rule.'],
+      ['Propose an alert requirement', [4, 5], 'The FAA could propose requiring new cockpit alerts. Airlines could flag installation or training constraints. A phased rollout could ease implementation while delaying some benefits.'],
+      ['Ask for a longer phase-in', [5, 3, 0], 'A4A could ask the FAA and lawmakers for more time to equip aircraft. A longer phase-in may reduce disruptions but leaves some aircraft without the alerts for longer.']
+    ],
+    outsiders: [['Passenger advocates', 'Tell Congress about travelers’ safety concerns and ask for public reporting.'], ['Safety researchers', 'Give the FAA independent evidence about risks and the effectiveness of proposed fixes.']],
+    source: ['House aviation hearing and A4A testimony', 'https://transportation.house.gov/uploadedfiles/03-04-2025_aviation_hearing_-_nicholas_calio_-_testimony.pdf']
+  },
+  {
+    title: 'Crop insurance',
+    shortActors: ["House Agriculture", "USDA Risk Agency", "Crop Alliance"],
+    actors: ['House Agriculture Committee', 'USDA Risk Management Agency (RMA)', 'Specialty Crop Farm Bill Alliance'],
+    exchanges: [
+      ['Program authority', 'The committee can develop legislation that changes which crops or losses are eligible for coverage. Congress must enact the change.'],
+      ['Program results', 'RMA can report participation, claims, and how coverage works for different types of farms.'],
+      ['Stakeholder input', 'The committee can hear growers’ concerns and consider them when writing a farm bill.'],
+      ['Grower proposals', 'The alliance can testify about coverage gaps and advocate changes to federal crop insurance.'],
+      ['Coverage design', 'RMA can help develop or administer insurance options that affect growers represented by the alliance.'],
+      ['Farm experience', 'Growers can explain which crops lack usable coverage and where paperwork or costs discourage participation.']
+    ],
+    actions: [
+      ['Review coverage gaps', [0, 1, 3], 'The committee could compare participation data with testimony from growers. Expanding eligibility may help more farms manage risk and raise program costs.'],
+      ['Revise a pilot policy', [4, 5], 'RMA could use growers’ feedback to revise a pilot within existing authority. A program that fits more farms may also need stronger safeguards against inaccurate claims.'],
+      ['Propose simpler enrollment', [3, 5, 4], 'The alliance could ask lawmakers and RMA to simplify requirements. Easier enrollment can improve access, while fewer records may make eligibility harder to verify.']
+    ],
+    outsiders: [['Agricultural economists', 'Estimate costs and compare which types of farms benefit.'], ['Crop insurance agents', 'Explain how paperwork and coverage decisions play out during enrollment and claims.']],
+    source: ['Grower testimony to the House Agriculture Committee', 'https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf']
+  },
+  {
+    title: 'Prescription drug review',
+    shortActors: ["House Health", "FDA", "PhRMA"],
+    actors: ['House Energy & Commerce Health Subcommittee', 'Food and Drug Administration (FDA)', 'Pharmaceutical Research and Manufacturers of America (PhRMA)'],
+    exchanges: [
+      ['Fee legislation', 'The subcommittee can review and advance legislation on the FDA’s authority to collect certain industry fees. Congress must enact it.'],
+      ['Review data', 'The FDA can report application volume, review times, and how it uses staff and fee revenue.'],
+      ['Testimony access', 'The subcommittee can invite industry testimony about how a user-fee program affects drug development.'],
+      ['Industry proposals', 'PhRMA can lobby Congress on user-fee reauthorization and explain what its members want changed.'],
+      ['Review guidance', 'The FDA can give drugmakers guidance on what evidence to submit and how applications are reviewed.'],
+      ['Fees and input', 'Eligible drug companies pay statutory fees. PhRMA can give industry input about how the review process operates.']
+    ],
+    actions: [
+      ['Review the fee program', [0, 1, 3], 'Members could compare FDA workload data with industry requests and revise the bill. More review resources could reduce delays, while lawmakers may ask for more public reporting about performance.'],
+      ['Update evidence guidance', [4, 5], 'The FDA could clarify the evidence it expects. Clear guidance can reduce rework, but some applicants may need time or resources to adjust.'],
+      ['Request review targets', [5, 3, 0], 'PhRMA could seek more predictable review timelines. Targets can help companies plan, while enough time is still needed to evaluate safety and effectiveness.']
+    ],
+    outsiders: [['Patient advocates', 'Describe the consequences of delays and raise questions about drug safety or access.'], ['Independent clinical researchers', 'Assess how well trial evidence supports the agency’s decisions.']],
+    source: ['House hearing on FDA user-fee reauthorization', 'https://www.govinfo.gov/content/pkg/CHRG-117hhrg57563/html/CHRG-117hhrg57563.htm']
+  },
+  {
+    title: 'Air quality standards',
+    shortActors: ["House Environment", "EPA", "Manufacturers (NAM)"],
+    actors: ['House Energy & Commerce Environment Subcommittee', 'Environmental Protection Agency (EPA)', 'National Association of Manufacturers (NAM)'],
+    exchanges: [
+      ['Law and oversight', 'The subcommittee can review EPA air quality policy and propose changes to deadlines or implementation requirements in federal law.'],
+      ['Air quality evidence', 'EPA can explain its monitoring data, scientific findings, and implementation challenges to lawmakers.'],
+      ['Legislative hearing', 'The subcommittee can invite manufacturers to explain how a proposed change might affect facilities and jobs.'],
+      ['Manufacturing input', 'NAM can lobby lawmakers and describe how policies affect the manufacturers it represents.'],
+      ['Standards and rules', 'EPA sets national air quality standards under the Clean Air Act. EPA and state agencies have roles in putting those standards into effect.'],
+      ['Costs and comments', 'Manufacturers and their associations can submit comments or data on proposed rules and implementation costs.']
+    ],
+    actions: [
+      ['Hold a standards hearing', [0, 1, 3], 'Lawmakers could hear about EPA’s scientific basis and concerns about compliance costs. Testimony can inform legislation while the agency remains bound by existing law.'],
+      ['Propose a rule', [4, 5], 'EPA could propose a rule and review comments about available technology. A staged approach could give facilities time to adjust while extending exposure to pollution.'],
+      ['Ask for more time', [3, 5, 0], 'NAM could seek more time to make equipment changes. Lawmakers and regulators would weigh those constraints against the health costs of delaying improvements.']
+    ],
+    outsiders: [['Public health researchers', 'Provide evidence about the health effects of pollution exposure.'], ['Residents near industrial facilities', 'Describe local exposure and ask regulators to address uneven impacts.']],
+    source: ['House subcommittee record on air quality standards and industry testimony', 'https://energycommerce.house.gov/posts/subcommittee-chair-carter-opening-remarks-at-environment-subcommittee-markup-of-a-bill-to-modernize-air-quality-standards']
+  },
+  {
+    title: 'Wireless networks',
+    shortActors: ['House Communications', 'FCC', 'CTIA'],
+    actors: ['House Communications and Technology Subcommittee', 'Federal Communications Commission (FCC)', 'CTIA'],
+    exchanges: [
+      ['Auction authority', 'The subcommittee can advance legislation giving the FCC authority to auction licenses for certain radio frequencies. Congress must enact it.'],
+      ['Spectrum plans', 'The FCC can tell lawmakers which frequencies could be made available and what might interfere with existing users.'],
+      ['Wireless hearing', 'The subcommittee can invite CTIA, a wireless industry association, to explain what its members need to expand service.'],
+      ['Auction requests', 'CTIA can ask lawmakers for a schedule of future auctions so carriers know when more licenses may be available.'],
+      ['Wireless licenses', 'The FCC can auction licenses to eligible carriers and set conditions for using those frequencies.'],
+      ['Interference data', 'Carriers and CTIA can submit engineering data and comments on whether new uses might interfere with current users.']
+    ],
+    actions: [
+      ['Hold a spectrum hearing', [0, 1, 3], 'Lawmakers could compare the FCC’s technical plans with carriers’ demand for frequencies. Moving faster could expand service sooner and give existing users less time to adjust.'],
+      ['Set license conditions', [4, 5], 'The FCC could limit transmitter power to reduce interference. That could protect nearby users while requiring carriers to install more equipment.'],
+      ['Ask for more spectrum', [3, 0, 1], 'CTIA could press for additional auctions. The FCC could explain whether those frequencies are already needed for other services.']
+    ],
+    outsiders: [['Rural broadband providers', 'Explain how auction rules affect small carriers and places that lack reliable service.'], ['Weather forecasters', 'Explain how interference could affect measurements used in weather predictions.']],
+    source: ['House spectrum hearing with FCC and CTIA testimony', 'https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797']
+  },
+  {
+    title: 'Bank deposit insurance',
+    shortActors: ['House Financial Services', 'FDIC', 'Texas Bankers'],
+    actors: ['House Financial Services Committee', 'Federal Deposit Insurance Corporation (FDIC)', 'Texas Bankers Association'],
+    exchanges: [
+      ['Coverage legislation', 'The committee can propose a change to the deposits protected under federal law. Congress must pass the change.'],
+      ['Failure data', 'The FDIC can report how bank failures affect depositors and estimate the cost of different coverage options.'],
+      ['Banking hearing', 'The committee can invite the association to explain how coverage and assessment costs affect banks and their customers.'],
+      ['Coverage proposals', 'The association can ask committee members to change which accounts are covered or how reforms affect community banks.'],
+      ['Insurance rules', 'The FDIC administers deposit insurance and sets the assessments insured banks pay under federal law.'],
+      ['Bank assessments', 'Insured banks pay assessments into the Deposit Insurance Fund. Their trade association can comment on how those assessments are designed.']
+    ],
+    actions: [
+      ['Review bank failures', [0, 1, 3], 'The committee could compare FDIC data with bankers’ accounts of deposit withdrawals. That could help lawmakers decide which accounts, if any, warrant broader coverage.'],
+      ['Revise assessment rates', [4, 5], 'The FDIC could propose changes to what banks pay. Higher assessments can strengthen the fund and raise costs for insured banks.'],
+      ['Ask for more coverage', [3, 0, 1], 'The association could ask for broader coverage for certain deposits. That could build depositor confidence and increase the fund’s exposure when banks fail.']
+    ],
+    outsiders: [['Small business owners', 'Explain why payroll accounts sometimes hold more than the standard insurance limit.'], ['Banking researchers', 'Estimate how expanded coverage might change banks’ incentives to take risks.']],
+    source: ['House hearing on deposit insurance with Texas Bankers Association testimony', 'https://financialservices.house.gov/calendar/eventsingle.aspx?EventID=410904']
+  },
+  {
+    title: 'Commercial trucking',
+    shortActors: ['House Small Business', 'FMCSA', 'Trucking Associations'],
+    actors: ['House Small Business Contracting and Workforce Subcommittee', 'Federal Motor Carrier Safety Administration (FMCSA)', 'American Trucking Associations (ATA)'],
+    exchanges: [
+      ['Rule oversight', 'The subcommittee can examine how a driving-hours rule affects small businesses and recommend that Congress act.'],
+      ['Safety analysis', 'FMCSA can explain how it weighed fatigue, crash risks, and operating costs when setting limits.'],
+      ['Trucking hearing', 'The subcommittee can invite ATA to testify about how a rule affects carriers and their schedules.'],
+      ['Scheduling concerns', 'ATA can tell lawmakers where a rule creates scheduling problems and advocate changes.'],
+      ['Driving-hour limits', 'FMCSA sets and enforces rules that limit how long covered drivers can drive and when they must rest.'],
+      ['Fleet data', 'Carriers and their association can submit safety records, operating experience, and comments during rulemaking.']
+    ],
+    actions: [
+      ['Question the hours rule', [0, 1, 3], 'Lawmakers could compare agency fatigue research with carrier schedules. The hearing could inform a legislative proposal or a request for the agency to revisit its rule.'],
+      ['Propose a rest rule', [4, 5], 'The agency could propose changing how drivers take rest breaks. More flexibility could help carriers handle delays, while poorly timed breaks could leave drivers more fatigued.'],
+      ['Ask for flexible breaks', [5, 3, 0], 'ATA could provide fleet data and ask regulators and lawmakers to consider different break schedules. Those proposals would still need to address safety risks.']
+    ],
+    outsiders: [['Independent truck drivers', 'Describe how driving-hour limits affect their income and rest schedules.'], ['Road safety researchers', 'Compare crash risks under different work and rest schedules.']],
+    source: ['House hearing on FMCSA driving-hour rules with ATA testimony', 'https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593']
+  }
+];
+
+// Exchange indexes correspond to the six directed paths in the diagram.
+const directions = [[0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1]];
+const byId = id => document.getElementById(id);
+const map = byId('iron-map');
+const actorControls = [0, 1, 2].map(role => byId('actor-' + role));
+const actionControl = byId('iron-action');
+const result = byId('iron-result');
+const list = byId('exchange-list');
+const labelPanel = byId('arrow-labels');
+const paths = [...map.querySelectorAll('[data-line]')];
+const trails = paths.map(path => {
+  const trail = path.cloneNode();
+  trail.removeAttribute('data-line');
+  trail.setAttribute('class', 'iron-trail');
+  trail.setAttribute('pathLength', '1');
+  path.after(trail);
+  return trail;
+});
+let current = scenarios[0];
+let motion = [];
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+const arrowButtons = directions.map((_, i) => {
+  const button = element('button', '');
+  button.type = 'button';
+  button.className = 'arrow-' + i;
+  button.addEventListener('click', () => {
+    showResult(button.getAttribute('aria-label'), current.exchanges[i][1], [i]);
+  });
+  labelPanel.append(button);
+  return button;
+});
+
+function showResult(title, explanation, active) {
+  result.replaceChildren(element('h3', title), element('p', explanation));
+  for (const animation of motion) animation.cancel();
+  motion = [];
+  paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const [step, index] of active.entries()) {
+      motion.push(trails[index].animate([
+        {strokeDashoffset: .18, opacity: 0},
+        {opacity: 1, offset: .18},
+        {opacity: 1, offset: .72},
+        {strokeDashoffset: -1, opacity: 0}
+      ], {duration: 720, delay: step * 530, easing: 'ease-in-out'}));
+    }
+  }
+  arrowButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(active.includes(i))));
+}
+
+function renderNetwork() {
+  const network = byId('iron-network').checked;
+  const panel = byId('iron-outsiders');
+  panel.hidden = !network;
+  byId('network-node').hidden = !network;
+  map.classList.toggle('network-open', network);
+  if (!network) return;
+  const others = element('ul', '');
+  for (const [actor, exchange] of current.outsiders) {
+    const item = element('li', '');
+    item.append(element('strong', actor), document.createTextNode(' · ' + exchange));
+    others.append(item);
+  }
+  panel.replaceChildren(
+    element('h3', 'A wider issue network'),
+    element('p', 'An issue network includes more participants. New evidence and competing priorities can change whose input matters.'),
+    others
+  );
+}
+
+function renderScenario(index, animate = false) {
+  current = scenarios[index];
+  byId('scenario-title').textContent = current.title;
+  actorControls.forEach((select, role) => {
+    select.value = String(index);
+    select.title = current.actors[role];
+  });
+  const isBase = index === 0;
+  byId('base-model').setAttribute('aria-pressed', String(isBase));
+  byId('example-actions').hidden = isBase;
+  actionControl.replaceChildren(...(current.actions || []).map(([title], i) => new Option(title, i)));
+  list.replaceChildren();
+  current.exchanges.forEach(([label, explanation], i) => {
+    const [from, to] = directions[i];
+    const direction = current.actors[from] + ' → ' + current.actors[to];
+    arrowButtons[i].textContent = label;
+    arrowButtons[i].setAttribute('aria-label', direction + ' · ' + label);
+    const item = element('li', '');
+    item.append(element('h3', label), element('strong', direction), element('p', explanation));
+    list.append(item);
+  });
+  const source = byId('iron-source');
+  source.closest('footer').hidden = isBase;
+  if (current.source) {
+    const [label, url] = current.source;
+    source.textContent = label;
+    source.href = url;
+  }
+  showResult('Read the arrows', 'Select a label to see what one actor gives another.', []);
+  renderNetwork();
+  if (animate) {
+    map.classList.remove('changing');
+    requestAnimationFrame(() => requestAnimationFrame(() => map.classList.add('changing')));
+  }
+}
+
+actorControls.forEach((select, role) => {
+  for (const [i, scenario] of scenarios.entries()) select.add(new Option(scenario.shortActors[role], i));
+  select.addEventListener('change', () => renderScenario(Number(select.value), true));
+});
+byId('base-model').addEventListener('click', () => {
+  if (current !== scenarios[0]) renderScenario(0, true);
+});
+byId('iron-play').addEventListener('click', () => {
+  const [title, affected, explanation] = current.actions[Number(actionControl.value)];
+  showResult(title, explanation, affected);
+});
+byId('iron-network').addEventListener('change', renderNetwork);
+renderScenario(0);

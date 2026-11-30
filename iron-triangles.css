@@ -1,0 +1,150 @@
+.iron-page { max-width: 1250px; margin: auto; padding: 20px clamp(16px, 4vw, 54px) 60px; }
+.iron-opening { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 0 14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.iron-opening a { flex:none; }
+.iron-opening h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1; }
+.iron-controls p, .iron-exchanges p { line-height: 1.55; }
+
+.iron-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr); gap: clamp(16px, 3vw, 36px); }
+.iron-stage, .iron-controls { border: 1px solid var(--line); }
+.iron-stage { background: #e7ebdf; padding: 16px 8px 4px; }
+.iron-stage h2 { margin-inline: 12px; font-size: clamp(26px, 4vw, 42px); }
+.iron-map { position: relative; aspect-ratio: 4 / 3; min-height: 345px; }
+.iron-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.iron-map svg path[data-line] { stroke: #496b60; stroke-width: 2.2; fill: none; marker-end: url(#iron-arrow); }
+.iron-map svg path.active { stroke: #a23e2b; stroke-width: 4; }
+
+.iron-map.changing svg { animation: iron-switch .45s ease-out; transform-origin: center; }
+@keyframes iron-switch { from { opacity: .3; transform: rotate(-5deg) scale(.97); } }
+.actor { position: absolute; z-index: 1; display: grid; gap: 5px; padding: 7px; border: 1px solid #a9b9a5; background: var(--paper); width: min(40%, 240px); }
+.actor span { font: 500 11px 'IBM Plex Mono', monospace; text-transform: uppercase; }
+.actor-congress { left: 50%; top: 3%; transform: translateX(-50%); }
+.actor-agency { left: 1%; top: 72%; }
+.actor-group { right: 1%; top: 72%; }
+.iron-page select { width: 100%; min-width: 0; min-height: 40px; padding: 6px; border: 1px solid #9daa9b; background: var(--paper); color: var(--ink); font: inherit; }
+#arrow-labels button { position: absolute; transform: translate(-50%, -50%); z-index: 2; font: 600 clamp(10px, 1.2vw, 14px)/1.15 'Public Sans', sans-serif; padding: 5px 4px; min-height: 30px; width: min(22%, 106px); color: var(--ink); border: 1px solid #a9b9a5; background: var(--paper); cursor: pointer; }
+#arrow-labels button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.arrow-0 { left: 26%; top: 38%; }.arrow-1 { left: 29%; top: 57%; }
+.arrow-2 { left: 74%; top: 38%; }.arrow-3 { left: 71%; top: 57%; }
+.arrow-4 { left: 50%; top: 76%; }.arrow-5 { left: 50%; top: 89%; }
+.iron-controls { background: var(--paper); padding: clamp(15px, 2vw, 24px); align-self: start; }
+.iron-controls label { display: block; font-weight: 600; margin-bottom: 6px; }
+#iron-play { margin-top: 10px; min-height: 44px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 8px 12px; font: inherit; cursor: pointer; }
+#iron-result { margin-block: 18px; }
+#iron-result h3, #iron-outsiders h3 { font-size: 23px; margin-bottom: 6px; }
+.network-switch { border-top: 1px solid var(--line); padding-top: 12px; }
+#iron-outsiders ul { margin: 8px 0 12px; padding-left: 22px; }
+.iron-exchanges { margin-top: 28px; }
+.iron-exchanges ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+.iron-exchanges li { padding: 12px 0; border-top: 1px solid var(--line); }
+.iron-exchanges h3 { font-size: 22px; }
+.iron-source { display: block; margin-top: 20px; padding: 16px 0; }
+.iron-source h2 { font-size: 23px; margin-bottom: 5px; }
+@media (max-width: 760px) {
+  .iron-layout, .iron-exchanges ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iron-map svg path.active, .iron-map.changing svg { animation: none; }
+}
+
+#network-node { position: absolute; inset: 38% auto auto 50%; transform: translateX(-50%); width: 88px; padding: 6px; text-align: center; font: 500 11px 'IBM Plex Mono', monospace; color: #793521; background: var(--paper); border: 1px dashed #a23e2b; }
+
+.action-note { color: var(--muted); font-size: .875rem; margin-top: 10px; }
+@media (max-width: 500px) { .actor-agency, .actor-group { width: 37%; } }
+
+.iron-layout { grid-template-columns: minmax(0, 2.45fr) minmax(235px, 1fr); }
+.iron-stage {
+  min-width: 0;
+  padding: 22px clamp(6px, 1vw, 16px) 10px;
+  background: radial-gradient(ellipse at 50% 45%, #e5ebdb, #f1efe5 77%);
+}
+.iron-stage h2 { color: var(--ink); }
+.iron-map { width: 100%; aspect-ratio: auto; height: clamp(350px, 44vw, 530px); min-height: 0; isolation: isolate; }
+.iron-outline { fill: #dbe4d5; fill-opacity: .45; stroke: #a8b7a5; stroke-width: 1; stroke-dasharray: 3 5; }
+.iron-map svg path[data-line] { stroke-width: 3; }
+.iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #9c573d; }
+.iron-map svg path.active { stroke: #a23e2b; stroke-width: 5; }
+.actor {
+  box-sizing: border-box;
+  width: min(36%, 225px);
+  padding: 9px 10px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 #19372c13;
+  border: 1px solid #a4b39f;
+  border-top: 3px solid #386961;
+}
+.actor-group { border-top-color: #9c573d; }
+.actor-congress { top: 2%; }
+.actor-agency, .actor-group { top: 72%; }
+.actor select { font-size: clamp(12px, 1.5vw, 16px); font-weight: 600; }
+#arrow-labels button {
+  transform: translate(-50%, -50%) rotate(var(--slope, 0deg));
+  width: max-content;
+  max-width: 38%;
+  padding: 5px 8px;
+  border-color: transparent;
+  background: var(--paper);
+  box-shadow: 0 1px 0 #19372c25;
+}
+#arrow-labels button:hover { border-color: #9bab97; }
+#arrow-labels button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.arrow-0, .arrow-1 { --slope: -51deg; }
+.arrow-2, .arrow-3 { --slope: 51deg; }
+.arrow-0 { left: 28%; top: 44%; }
+.arrow-1 { left: 34%; top: 52%; }
+.arrow-2 { left: 73%; top: 44%; }
+.arrow-3 { left: 65%; top: 52%; }
+#network-node { z-index: 1; top: 35%; }
+@media (max-width: 760px) {
+  .iron-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  .actor { padding: 5px 4px; }
+  .actor select { padding: 4px; }
+  .actor span { font-size: 9px; }
+  .arrow-0, .arrow-1 { --slope: -64deg; }
+  .arrow-2, .arrow-3 { --slope: 64deg; }
+  #arrow-labels button { font-size: 11px; padding-inline: 4px; }
+}
+
+.network-spokes { display: none; fill: none; stroke: #a23e2b; stroke-width: 2; stroke-dasharray: 4 6; opacity: .48; }
+.network-open .network-spokes { display: block; }
+.iron-map.changing #arrow-labels { animation: iron-appear .45s ease-out; }
+@keyframes iron-appear { from { opacity: .28; } }
+@media (prefers-reduced-motion: reduce) { .iron-map.changing #arrow-labels { animation: none; } }
+
+@media (min-width: 850px) {
+  .iron-layout { grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 24px; }
+  .iron-map svg path[data-line] { stroke-width: 4; }
+  .iron-map svg path[data-line].active { stroke-width: 6; }
+  .actor span { font-size: 13px; }
+  .actor select { font-size: 18px; }
+  #arrow-labels button { font-size: clamp(17px, 1.65vw, 22px); padding: 6px 9px; }
+  .arrow-4, .arrow-5 { max-width: 27%; }
+}
+
+.iron-trail {
+  fill: none;
+  stroke: #f6d8a4;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: .16 1.15;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#base-model {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  padding: 7px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+#base-model[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+#example-actions { margin-top: 14px; }
+.iron-source[hidden] { display: none; }
+
+@media (min-width: 850px) {
+  .actor-congress { width: min(42%, 280px); }
+}

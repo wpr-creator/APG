@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Iron Triangles · Lesson 2.4</title>
+<link rel="stylesheet" href="styles-design-system.css">
+<link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
+<link rel="stylesheet" href="iron-triangles.css">
+<script type="module" src="iron-triangles.js"></script>
+</head>
+<body>
+<main class="iron-page">
+  <header class="iron-opening">
+    <h1>Iron Triangles</h1>
+    <a href="unit2.html?overview=1">Unit 2</a>
+  </header>
+  <div class="iron-layout">
+    <section class="iron-stage" aria-label="Interactive iron triangle">
+      <h2 id="scenario-title"></h2>
+      <div class="iron-map" id="iron-map">
+        <svg viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="iron-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+          <path class="iron-outline" d="M300 65L88 340H512Z"/>
+          <path data-line="0" d="M236 96L103 306"/><path data-line="1" d="M133 318L265 102"/>
+          <path data-line="2" d="M367 96L504 306"/><path data-line="3" d="M473 318L336 102"/>
+          <path data-line="4" d="M228 366H370"/><path data-line="5" d="M370 422H228"/>
+          <path class="network-spokes" d="M300 102V174 M300 184L112 312 M300 184L488 312"/>
+        </svg>
+        <label class="actor actor-congress"><span>Committee</span><select id="actor-0"></select></label>
+        <label class="actor actor-agency"><span>Agency</span><select id="actor-1"></select></label>
+        <label class="actor actor-group"><span>Interest group</span><select id="actor-2"></select></label>
+        <div id="arrow-labels"></div>
+        <span id="network-node" hidden>Issue network<br>+ additional voices</span>
+      </div>
+    </section>
+    <section class="iron-controls" aria-label="Explore the exchanges">
+      <button type="button" id="base-model" aria-pressed="true">Basic model</button>
+      <div id="example-actions" hidden>
+      <label for="iron-action">Try an action</label>
+      <select id="iron-action"></select>
+      <button type="button" id="iron-play">Trace action</button>
+      <p class="action-note">The actors are real. The actions show what each could do.</p>
+      </div>
+      <div id="iron-result" aria-live="polite"></div>
+      <label class="network-switch"><input type="checkbox" id="iron-network"> Show the issue network</label>
+      <div id="iron-outsiders" hidden></div>
+    </section>
+  </div>
+  <section class="iron-exchanges" aria-labelledby="exchange-title">
+    <h2 id="exchange-title">What moves in each direction?</h2>
+    <p>An <strong>iron triangle</strong> is an ongoing relationship among a congressional committee, a federal agency, and an interest group working in the same policy area.</p>
+    <ol id="exchange-list"></ol>
+    <p><strong>Explain one exchange.</strong> What does the sender give, and how might it change the way a law is carried out?</p>
+  </section>
+  <footer class="iron-source"><h2>Source</h2><a id="iron-source"></a></footer>
+</main>
+</body>
+</html>
