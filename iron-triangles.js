@@ -154,6 +154,16 @@ const scenarios = [
   }
 ];
 
+const marks = {
+  'Federal Aviation Administration (FAA)': 'faa.svg',
+  'USDA Risk Management Agency (RMA)': 'usda.svg',
+  'Food and Drug Administration (FDA)': 'fda.png',
+  'Environmental Protection Agency (EPA)': 'epa.png',
+  'Federal Deposit Insurance Corporation (FDIC)': 'fdic.svg',
+  'Airlines for America (A4A)': 'a4a.png',
+  'American Trucking Associations (ATA)': 'ata.svg'
+};
+
 // Exchange indexes correspond to the six directed paths in the diagram.
 const directions = [[0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1]];
 const byId = id => document.getElementById(id);
@@ -179,6 +189,16 @@ function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
+}
+
+function actorMark(name, role) {
+  const file = marks[name];
+  if (!file && role !== 0) return null;
+  const image = element('img', '');
+  image.className = 'actor-mark';
+  image.alt = '';
+  image.src = file ? 'assets/organization-logos/iron-triangles/' + file : 'assets/capitol-mark.svg';
+  return image;
 }
 
 const arrowButtons = directions.map((_, i) => {
@@ -231,7 +251,14 @@ function renderNetwork(show = false) {
   byId('iron-network-topic').textContent = current.title;
   byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail]) => {
     const item = element('li', '');
-    item.append(element('small', role), element('h3', name));
+    const heading = element('div', '');
+    heading.className = 'network-actor-heading';
+    const words = element('div', '');
+    words.append(element('small', role), element('h3', name));
+    const mark = actorMark(name, role === 'Congressional committee' ? 0 : -1);
+    if (mark) heading.append(mark);
+    heading.append(words);
+    item.append(heading);
     if (label) item.append(element('strong', label));
     item.append(element('p', detail));
     return item;
@@ -246,6 +273,11 @@ function renderScenario(index, animate = false) {
   actorControls.forEach((select, role) => {
     select.value = String(index);
     select.title = current.actors[role];
+    const corner = select.closest('.actor');
+    corner.querySelector('.actor-mark')?.remove();
+    const mark = index === 0 ? null : actorMark(current.actors[role], role);
+    corner.classList.toggle('has-mark', Boolean(mark));
+    if (mark) corner.prepend(mark);
   });
   const isBase = index === 0;
   byId('base-model').setAttribute('aria-pressed', String(isBase));

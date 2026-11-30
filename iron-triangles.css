@@ -226,3 +226,13 @@
   #iron-network-actors { display: grid; gap: 10px; margin-top: 10px; }
   .iron-topic span { display: none; }
 }
+
+.actor.has-mark { grid-template-columns: minmax(32px, 23%) minmax(0, 1fr); }
+.actor.has-mark .actor-mark { grid-area: 1 / 1 / span 2; align-self: center; }
+.actor-mark { display: block; width: 100%; height: 39px; object-fit: contain; }
+.network-actor-heading { display: flex; align-items: center; gap: 10px; }
+.network-actor-heading .actor-mark { width: 48px; flex: none; }
+@media (max-width: 760px) {
+  .actor.has-mark { grid-template-columns: minmax(0, 1fr); }
+  .actor.has-mark .actor-mark { display: none; }
+}
