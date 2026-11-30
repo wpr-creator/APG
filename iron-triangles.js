@@ -177,11 +177,11 @@ const scenarios = [
     title: 'Affordable Care Act (Obamacare)',
     image: ['assets/presidents/barack-obama.jpg', 'President Barack Obama'],
     network: [
-      ['Congress', 'Members of Congress', 'Legislation and oversight', 'Lawmakers debated and passed the law. Committees later held hearings on how the law was put into practice.', 0],
-      ['Federal agencies', 'HHS and CMS', 'Insurance rules and markets', 'The Department of Health and Human Services and its Centers for Medicare & Medicaid Services helped implement insurance reforms and the federal Marketplace.', 1],
-      ['Professional association', 'American Medical Association (AMA)', 'Advocacy and guidance', 'The AMA supported the 2010 reform and helped physicians understand coverage changes. It has also advocated changes to the law.', 2],
-      ['Researchers', 'Policy analysts and academics', 'Costs and coverage', 'Researchers studied how many people gained insurance and what the changes cost, giving lawmakers and the public evidence to evaluate the law.', -1],
-      ['Public debate', 'Patients, advocates, and news outlets', 'Experiences and public attention', 'Patient advocates raised concerns about coverage and affordability. News outlets reported how the law affected families and providers.', -1]
+      ['Congress', '111th Congress', 'Passed the law', 'In 2010, Congress passed the ACA and President Obama signed it. One provision let young adults stay on a parent’s health plan until age 26. The statute gave federal agencies and states provisions to carry out.', 0, ['Text of the ACA', 'https://www.govinfo.gov/app/details/PLAW-111publ148']],
+      ['Federal agencies', 'HHS and CMS', 'Opened HealthCare.gov', 'CMS operated the federal Marketplace so people in participating states could compare and select insurance plans. HHS tracked plan selections, publishing data that lawmakers and the public could use to evaluate the rollout.', 1, ['First enrollment report', 'https://aspe.hhs.gov/reports/health-insurance-marketplace-summary-enrollment-report-initial-annual-open-enrollment-period-1']],
+      ['Professional association', 'American Medical Association (AMA)', 'Supported the reform', 'The AMA backed health reform in 2010. After passage, it published a guide explaining what the ACA meant for doctors and patients. It participated both as an advocate during debate and as a source of guidance during implementation.', 2, ['AMA guide for physicians', 'https://www.ama-assn.org/media/11121/download']],
+      ['Congressional analysis', 'Congressional Budget Office', 'Estimated the cost', 'CBO and the Joint Committee on Taxation estimated how the bill would affect federal spending, revenues, and insurance coverage. That gave lawmakers a way to weigh expected costs and coverage before voting.', -1, ['CBO’s analysis', 'https://www.cbo.gov/publication/44008']],
+      ['State government', 'Covered California', 'Ran a state marketplace', 'California set up its own marketplace. During the first enrollment period, Californians could shop for plans through Covered California, showing how a national law could be carried out through a state-run program.', -1, ['Enrollment by state', 'https://aspe.hhs.gov/reports/health-insurance-marketplace-summary-enrollment-report-initial-annual-open-enrollment-period-1']]
     ],
     source: ['CMS overview of Affordable Care Act insurance oversight', 'https://beta.cms.gov/marketplace/about/oversight']
   },
@@ -228,11 +228,11 @@ const scenarios = [
     title: 'TikTok ownership law',
     image: ['assets/organization-logos/tiktok.png', 'TikTok logo'],
     network: [
-      ['Congress', 'Members of Congress', 'Ownership law', 'Congress enacted a law that restricted distribution and hosting of TikTok unless there was a qualifying separation from ByteDance.', 0],
-      ['Federal government', 'Justice Department', 'Defending the law', 'The government defended the law in court, citing risks from data collection and control by a foreign adversary.', 1],
-      ['Company', 'TikTok and ByteDance', 'Court challenge', 'The companies challenged the law, arguing it violated the First Amendment.', 2],
-      ['Users', 'TikTok creators', 'Free speech arguments', 'Creators brought their own challenge and argued the law limited an important place to speak and reach audiences.', -1],
-      ['Federal courts', 'U.S. Supreme Court', 'Judicial review', 'In January 2025 the Court upheld the challenged provisions as applied to the parties before it.', -1]
+      ['Congress', '118th Congress', 'Passed a divestiture law', 'Congress passed a law in April 2024 that barred app stores and hosting services from supporting TikTok unless it separated from ByteDance in a way that met the law’s requirements. That put a potential change of ownership at the center of the dispute.', 0],
+      ['Federal executive', 'Justice Department', 'Defended the law in court', 'Government lawyers argued that ByteDance’s control could give China access to sensitive U.S. user data. That concern became a central reason the Supreme Court gave for upholding the challenged provisions.', 1],
+      ['Company', 'TikTok and ByteDance', 'Challenged the law', 'TikTok and ByteDance sued, arguing that the law burdened their speech and would disrupt how TikTok selected videos for users. Their challenge brought Congress’s national security rationale before the courts.', 2],
+      ['Users', 'TikTok creators', 'Filed their own challenge', 'Two groups of TikTok users and creators petitioned for review. They argued the law would take away a platform they used to speak and reach audiences. The Supreme Court considered their case alongside the companies’ case.', -1],
+      ['Federal courts', 'U.S. Supreme Court', 'Upheld the challenged provisions', 'On January 17, 2025, the Court ruled that the challenged provisions did not violate these parties’ First Amendment rights. The ruling allowed the law to stand against their challenge.', -1]
     ],
     source: ['Supreme Court decision in TikTok Inc. v. Garland', 'https://www.supremecourt.gov/opinions/24pdf/24-656_ca7d.pdf']
   },
@@ -332,9 +332,14 @@ const arrowButtons = directions.map((_, i) => {
   return button;
 });
 
-function showResult(title, explanation, active) {
+function showResult(title, explanation, active, source) {
   byId('iron-inspector').hidden = !title;
   result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
+  if (source) {
+    const link = element('a', source[0]);
+    link.href = source[1];
+    result.append(link);
+  }
   for (const animation of motion) animation.cancel();
   motion = [];
   paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
@@ -380,7 +385,7 @@ function renderNetwork(show = false) {
   ];
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
-  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole]) => {
+  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source]) => {
     const item = element('li', '');
     const heading = element('button', '');
     heading.type = 'button';
@@ -389,7 +394,7 @@ function renderNetwork(show = false) {
       for (const node of byId('iron-network-actors').querySelectorAll('button')) {
         node.setAttribute('aria-pressed', String(node === heading));
       }
-      showResult(name, detail, []);
+      showResult(name, detail, [], source);
     });
     heading.setAttribute('aria-pressed', 'false');
     const words = element('div', '');
