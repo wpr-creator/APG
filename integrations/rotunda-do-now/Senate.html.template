@@ -106,7 +106,7 @@ button{cursor:pointer}button:hover{background:#32354e}:focus-visible{outline:3px
 <label>Activity date<input id="date" type="date" value="<?= today ?>" required></label><button id="present" type="button">Open Senate floor</button></div></header>
 <div class="briefing">
   <section class="directions" aria-labelledby="directions-title"><h2 id="directions-title">Do Now</h2>
-    <p>Log on to Rotunda on our APG site. When you’ve finished, record your completion and close your laptop or device so I know you’re ready.</p>
+    <p>Log on to Rotunda on our APG site. When your desk lamp lights up, close your laptop or device so I know you’re ready.</p>
   </section>
   <section class="standings" aria-labelledby="leaders-title"><h2 id="leaders-title">Live Top 3</h2>
     <ol class="leaders" id="leaders"></ol><p id="leaders-status">Open the floor to see the day’s leaders.</p>
@@ -219,29 +219,7 @@ google.script.url.getLocation(async location => {
   document.getElementById('entry').hidden = true;
   const period = document.getElementById('student-period');
   const name = document.getElementById('student-name');
-  button.disabled = true;
-  try {
-    const response = await fetch('https://wpr-creator.github.io/APG/content.json', {cache:'no-store'});
-    if (!response.ok) throw Error();
-    const {periods} = await response.json();
-    period.replaceChildren(new Option('Choose your period', ''), ...periods.map(entry => new Option(entry.label || entry.id, entry.id)));
-    period.disabled = false;
-    const populateNames = () => {
-      const selected = periods.find(entry => entry.id === period.value);
-      name.replaceChildren(new Option(selected ? 'Choose your name' : 'Choose a period first', ''));
-      for (const alias of selected?.students || []) name.add(new Option(alias, alias));
-      name.disabled = !selected;
-      button.disabled = !name.value;
-    };
-    period.addEventListener('change', populateNames);
-    name.addEventListener('change', () => { button.disabled = !name.value; });
-    populateNames();
-  } catch {
-    receipt.textContent = 'The AP Gov roster could not load. Reopen this page to try again.';
-    return;
-  }
-  form.onsubmit = event => {
-    event.preventDefault();
+  function record(selectedPeriod, selectedName, onFailure) {
     button.disabled = true;
     receipt.textContent = 'Verifying your climb…';
     google.script.run.withSuccessHandler(() => {
@@ -249,10 +227,50 @@ google.script.url.getLocation(async location => {
       form.hidden = true;
       receipt.textContent = 'Completion recorded. Your desk lamp will turn on shortly.';
     }).withFailureHandler(error => {
-      button.disabled = false;
       receipt.textContent = error.message || 'Could not record completion. Try again.';
-    }).submitRotundaCompletion({period:period.value, name:name.value, sessionId, clientId});
-  };
+      onFailure();
+    }).submitRotundaCompletion({period:selectedPeriod, name:selectedName, sessionId, clientId});
+  }
+
+  const selectedPeriod = params.get('period');
+  const selectedName = params.get('name');
+  if (selectedPeriod && selectedName) {
+    form.hidden = true;
+    record(selectedPeriod, selectedName, () => {
+      form.hidden = false;
+      loadForm();
+    });
+  } else {
+    loadForm();
+  }
+
+  async function loadForm() {
+    button.disabled = true;
+    try {
+      const response = await fetch('https://wpr-creator.github.io/APG/content.json', {cache:'no-store'});
+      if (!response.ok) throw Error();
+      const {periods} = await response.json();
+      period.replaceChildren(new Option('Choose your period', ''), ...periods.map(entry => new Option(entry.label || entry.id, entry.id)));
+      period.disabled = false;
+      const populateNames = () => {
+        const selected = periods.find(entry => entry.id === period.value);
+        name.replaceChildren(new Option(selected ? 'Choose your name' : 'Choose a period first', ''));
+        for (const alias of selected?.students || []) name.add(new Option(alias, alias));
+        name.disabled = !selected;
+        button.disabled = !name.value;
+      };
+      period.addEventListener('change', populateNames);
+      name.addEventListener('change', () => { button.disabled = !name.value; });
+      populateNames();
+    } catch {
+      receipt.textContent = 'The AP Gov roster could not load. Reopen this page to try again.';
+      return;
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      record(period.value, name.value, () => { button.disabled = false; });
+    };
+  }
 });
 </script>
 </main></body></html>

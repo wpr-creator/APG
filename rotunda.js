@@ -1,13 +1,14 @@
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
-import {online,completionLink} from './rotunda-online.js?v=do-now';
+import {online,completionLink} from './rotunda-online.js?v=auto-do-now';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch{storageOK=false;return null;}}
 function writeStorage(k,value){try{localStorage.setItem(k,JSON.stringify(value));}catch{storageOK=false;$('#storage-message').textContent='Saving is unavailable in this browser. You can still play.';}}
 let roster = [];
+let climbStudent = null;
 const periodSelect = $('#period'), studentSelect = $('#student');
 function enteredName() {
  const period = roster.find(entry => entry.id === periodSelect.value);
@@ -78,7 +79,7 @@ async function completed(animate=false){stopTimer();const result=record();if(ani
 function tick(){if(!state||state.mode!=='daily'||record()||busy||retry)return;const remaining=Math.max(0,Math.ceil((state.deadline-(Date.now()+(state.serverOffset||0)))/1000));$('#round-timer').textContent=remaining+'s';$('#round-timer').setAttribute('aria-label',remaining+' seconds remaining');$('#round-timer').classList.toggle('low-time',remaining<=5);if(!remaining){stopTimer();submitDaily('',true);}}
 function startTimer(){stopTimer();if(state.mode!=='daily'||record()||retry)return;$('#round-timer').hidden=false;timer=setInterval(tick,200);tick();}
 function render(){view('round');const p=current();const pyramid=state.ids.every((id,i)=>bank.find(q=>q.id===id)?.difficulty===i+1);$('#round-meta').textContent=pyramid?'LEVEL '+(state.index+1)+' · '+curriculum.levelLabels[state.index].toUpperCase():state.mode==='guest'?'GUEST CLIMB':'DAILY CLIMB';$('#prompt-counter').textContent='PROMPT '+(state.index+1)+' / '+state.ids.length;$('#prompt').textContent=p.prompt;$('#answer').value='';$('#answer-form').hidden=false;$('#help-actions').hidden=false;$('#reveal').textContent=state.mode==='daily'?'Pass':'Reveal answers';$('#round-complete').hidden=true;$('#other-answers').hidden=true;$('#explore').hidden=false;$('#round-timer').hidden=true;$('#answer-result').hidden=true;clearFeedback();updateClimb();if(record())completed();else startTimer();persist();requestAnimationFrame(()=>{$('#prompt').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant',block:'start'});});}
-function sync(server){bank=E.selectBank(activeBank,previousBank,curriculum,server.date);state={leaderboardResetId:server.leaderboardResetId||null,gameNumber:server.gameNumber,version:1,mode:'daily',curriculumId:server.curriculumId,units:server.units,date:server.date,ids:server.ids,index:server.index,deadline:server.deadline,serverOffset:server.serverTime-Date.now(),sessionId:server.sessionId,nickname:server.nickname,done:server.done,responses:[]};for(const r of server.responses)state.responses[r.position]={correct:r.correct,answer:r.answer,points:r.points||0};persist();}
+function sync(server){bank=E.selectBank(activeBank,previousBank,curriculum,server.date);state={leaderboardResetId:server.leaderboardResetId||null,gameNumber:server.gameNumber,version:1,mode:'daily',curriculumId:server.curriculumId,units:server.units,date:server.date,ids:server.ids,index:server.index,deadline:server.deadline,serverOffset:server.serverTime-Date.now(),sessionId:server.sessionId,student:save?.sessionId===server.sessionId ? save.student || climbStudent : climbStudent,completionOpened:save?.sessionId===server.sessionId && save.completionOpened,nickname:server.nickname,done:server.done,responses:[]};for(const r of server.responses)state.responses[r.position]={correct:r.correct,answer:r.answer,points:r.points||0};persist();}
 function networkError(action,error){const message=error?.message||'';if(/competition has been updated/.test(message)){feedback('The competition has been updated.','Reload Rotunda to get the current course questions.','miss');retry=()=>location.reload();$('#connection-retry').textContent='Reload Rotunda';}else if(/available on school days|Monday–Friday/.test(message)){feedback('The daily competition is closed.',message,'miss');retry=()=>location.reload();$('#connection-retry').textContent='Back to Rotunda';}else{feedback('Connection interrupted.','Your daily climb is saved. Reconnect to continue.','miss');retry=action;$('#connection-retry').textContent='Reconnect';}$('#connection-retry').hidden=false;}
 function nextFocus(){$('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest',behavior:'instant'});}
 async function submitDaily(answer,timeout=false){if(busy||record())return;busy=true;stopTimer();$('#submit-answer').disabled=true;$('#reveal').disabled=true;try{const server=await online.submit(state,answer);sync(server);if(timeout&&record())record().timeout=true;clearFeedback();if(server.retry&&!record()){feedback('Not recognized.','Try another answer.','miss');$('#answer').select();return;}await completed(true);updateClimb();persist();nextFocus();}catch(error){networkError(()=>submitDaily(answer,timeout),error);}finally{busy=false;$('#submit-answer').disabled=false;$('#reveal').disabled=false;if(state&&!state.done&&!record())startTimer();}}
@@ -175,14 +176,23 @@ async function enableSchoolSignIn() {
 }
 enableSchoolSignIn().catch(() => { /* Fail closed. */ });
 
-const doNowUrl = document.getElementById('rotunda-teacher-mode').getAttribute('href') || '';
+const senateLink = document.getElementById('rotunda-teacher-mode');
+const doNowUrl = senateLink.getAttribute('href') || '';
+const autoDoNow = senateLink.dataset.autoCompletion === 'true';
 const doNowEnabled = /^https:\/\/script\.google\.com\/(?:a\/macros\/ofarrellschool\.org|macros)\/s\/[\w-]+\/exec$/.test(doNowUrl);
 
 async function finish(){
  const completion = $('#rotunda-record-completion');
  completion.hidden = !doNowEnabled || state.mode !== 'daily' || state.date !== E.dateKey();
- if (!completion.hidden) completion.href = completionLink(doNowUrl,state.sessionId);
+ const student = autoDoNow ? state.student : null;
+ if (!completion.hidden) completion.href = completionLink(doNowUrl,state.sessionId,student);
  audio.play('finish');delete document.body.dataset.dailyLeader;view('finish');state.done=true;updateClimb();renderFinishScores();$('#copy-result').textContent='Copy result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
+ if (!completion.hidden && student && !state.completionOpened) {
+   state.completionOpened = true;
+   persist();
+   location.assign(completion.href);
+   return;
+ }
  if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'&&board.own)applyOwnScore(board.own);}catch{}}
 }
 async function advance(){if(!record()||busy)return;
@@ -193,7 +203,7 @@ async function advance(){if(!record()||busy)return;
  }
  busy=true;$('#next').disabled=true;try{sync(await online.next(state));if(state.done)finish();else render();}catch(error){networkError(advance,error);}finally{busy=false;$('#next').disabled=false;if(state&&!state.done&&!record())startTimer();}}
 $('#next').addEventListener('click',advance);
-async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='START';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
+async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;climbStudent={period:periodSelect.value,name:studentSelect.value};const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,student:save.student||climbStudent,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='START';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
 $('#guest-climb').addEventListener('click',()=>{
  if(busy||!curriculum)return;
  const date=schedule().activeDate||schedule().today;

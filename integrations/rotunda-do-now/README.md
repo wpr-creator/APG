@@ -31,8 +31,11 @@ first names, including the same preferred names as Concept Practice.
 Set the `rotunda-teacher-mode` link in `rotunda.html` to the deployed
 Apps Script `/exec` URL. Rotunda uses this deployment for both Teacher Mode
 in Settings and student completion from the daily results screen. The script verifies classroom access on every board read.
-Students open **Record Do Now completion** from the finish screen, choose their
-period and name, and receive a confirmation. Use a date in the board to view historical
+After deploying the current Senate template, test the Apps Script URL with a
+completed test climb and period/name in the URL fragment. Once verified, set
+`data-auto-completion="true"` on the Teacher Mode link and publish Rotunda.
+Today’s signed-in results then open the completion page automatically with
+the selected roster identity. The manual completion link remains a fallback. Use a date in the board to view historical
 completion. Each new date has its own records. The score service confirms that
 the climb was completed for the current school day. The classroom sheet
 contains no scores or answers.
