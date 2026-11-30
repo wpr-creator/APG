@@ -156,7 +156,7 @@ async function enableSchoolSignIn() {
         sessionStorage.setItem(proofKey, proof);
         signIn.hidden = true;
         teacher.hidden = false;
-        document.querySelector('.settings-toggle')?.focus();
+        document.getElementById('settings-toggle').focus();
         setTimeout(() => { teacher.hidden = true; signIn.hidden = false; }, remaining);
       }
     }
@@ -175,9 +175,8 @@ async function enableSchoolSignIn() {
 }
 enableSchoolSignIn().catch(() => { /* Fail closed. */ });
 
-const doNowUrl = document.querySelector('meta[name="rotunda-do-now"]')?.content || '';
-const doNowEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(doNowUrl);
-
+const doNowUrl = document.getElementById('rotunda-teacher-mode').getAttribute('href') || '';
+const doNowEnabled = /^https:\/\/script\.google\.com\/(?:a\/macros\/ofarrellschool\.org|macros)\/s\/[\w-]+\/exec$/.test(doNowUrl);
 
 async function finish(){
  const completion = $('#rotunda-record-completion');

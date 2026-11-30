@@ -28,9 +28,9 @@ addresses and the spreadsheet configuration out of the public repository.
 The period and canonical roster name identify one desk. The presentation shows
 first names, including the same preferred names as Concept Practice.
 
-Set the `rotunda-do-now` metadata value in `rotunda.html` to the deployed
-`https://script.google.com/macros/s/…/exec` URL. Teacher Mode is linked from
-Rotunda Settings. The script verifies classroom access on every board read.
+Set the `rotunda-teacher-mode` link in `rotunda.html` to the deployed
+Apps Script `/exec` URL. Rotunda uses this deployment for both Teacher Mode
+in Settings and student completion from the daily results screen. The script verifies classroom access on every board read.
 Students open **Record Do Now completion** from the finish screen, choose their
 period and name, and receive a confirmation. Use a date in the board to view historical
 completion. Each new date has its own records. The score service confirms that
