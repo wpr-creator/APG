@@ -72,7 +72,7 @@
   padding: 6px;
   background: radial-gradient(ellipse, #e8ede0 48%, transparent 76%);
 }
-.actor-congress { top: 1%; left: 50%; transform: translateX(-50%); }
+.actor-congress { top: 0; width: 34%; left: 50%; transform: translateX(-50%); }
 .actor-agency { top: 71%; left: 0; }
 .actor-group { top: 71%; right: 0; }
 .actor span:not(.actor-mark), .network-actor-heading small, .iron-topic > span {
@@ -82,14 +82,14 @@
   letter-spacing: .045em;
 }
 .actor strong { font: 650 22px/1.1 'Public Sans', sans-serif; }
-.actor-mark { display: block; width: 90px; height: 56px; object-fit: contain; }
+.actor-mark { display: block; width: clamp(114px, 14vw, 174px); height: 78px; object-fit: contain; }
 .actor .actor-mark { margin-bottom: 5px; }
 .actor-mark.actor-badge {
   display: grid; place-items: center;
-  width: 56px; height: 56px;
+  width: 72px; height: 72px;
   border: 1px solid #829b88; border-radius: 50%;
   color: #254e43; background: #dde8da;
-  font: 600 16px 'IBM Plex Mono', monospace;
+  font: 600 20px 'IBM Plex Mono', monospace;
 }
 .actor-badge[data-role="2"], .actor-badge[data-role="-1"] {
   background: #f1e0d3; border-color: #b17d64; color: #793521;
@@ -197,3 +197,5 @@
   .iron-exchanges ol { grid-template-columns: minmax(0, 1fr); }
   .iron-map-hint { display: none; }
 }
+
+.actor-mark.mark-on-dark { background: #183630; border-radius: 4px; padding: 8px; }

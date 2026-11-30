@@ -17,12 +17,12 @@ const scenarios = [
     shortActors: ["House Aviation", "FAA", "A4A"],
     actors: ['House Aviation Subcommittee', 'Federal Aviation Administration (FAA)', 'Airlines for America (A4A)'],
     exchanges: [
-      ['Oversight', 'The subcommittee can ask the FAA to explain its safety record and recommend changes to the FAA’s legal authority.'],
-      ['Safety evidence', 'The FAA can give lawmakers incident data, cost estimates, and testimony about how safety rules work.'],
-      ['Hearings', 'The subcommittee can invite the airline association to testify and consider requests when developing legislation.'],
-      ['Industry testimony', 'A4A can tell lawmakers what airlines have observed and lobby for policies its members favor.'],
-      ['Safety standards', 'The FAA can set or enforce training and equipment requirements that apply to member airlines.'],
-      ['Flight data', 'Airlines can submit operating data or comment on how a proposed rule would work in practice.']
+      ['Oversight', 'At a runway-safety hearing, the aviation subcommittee could ask the FAA why planes keep crossing an active runway and whether the agency needs a change in law.'],
+      ['Safety evidence', 'The FAA could give lawmakers a chart of runway incidents and explain which airports need better warning systems.'],
+      ['Hearings', 'At the same hearing, lawmakers could invite Airlines for America to explain how its members train crews to avoid runway collisions.'],
+      ['Industry testimony', 'The association could tell lawmakers that airlines need time to install new warning equipment and ask for a phased deadline.'],
+      ['Safety standards', 'The FAA could require airlines to train pilots on a new warning system and check whether carriers are following the requirement.'],
+      ['Flight data', 'Airlines could send the FAA reports showing when a warning worked, went off by mistake, or failed to appear.']
     ],
     actions: [
       ['Hold a safety hearing', [0, 1, 3], 'Lawmakers could compare FAA incident data with what carriers report and then propose changes to federal law. A hearing can expose gaps, but the hearing itself does not change a rule.'],
@@ -37,12 +37,12 @@ const scenarios = [
     shortActors: ["House Agriculture", "USDA Risk Agency", "Crop Alliance"],
     actors: ['House Agriculture Committee', 'USDA Risk Management Agency (RMA)', 'Specialty Crop Farm Bill Alliance'],
     exchanges: [
-      ['Program authority', 'The committee can develop legislation that changes which crops or losses are eligible for coverage. Congress must enact the change.'],
-      ['Program results', 'RMA can report participation, claims, and how coverage works for different types of farms.'],
-      ['Stakeholder input', 'The committee can hear growers’ concerns and consider them when writing a farm bill.'],
-      ['Grower proposals', 'The alliance can testify about coverage gaps and advocate changes to federal crop insurance.'],
-      ['Coverage design', 'RMA can help develop or administer insurance options that affect growers represented by the alliance.'],
-      ['Farm experience', 'Growers can explain which crops lack usable coverage and where paperwork or costs discourage participation.']
+      ['Program authority', 'If growers say their crops lack workable insurance, the committee could propose changing the farm bill to make more coverage available.'],
+      ['Program results', 'RMA could show lawmakers how many orchards buy coverage and how much insurers pay out after freezes.'],
+      ['Stakeholder input', 'The committee can invite growers to describe what a bad harvest means for a farm that still owes its workers and suppliers.'],
+      ['Grower proposals', 'The alliance can tell lawmakers that a policy based on typical field crops may not fit an orchard that takes years to recover after a freeze.'],
+      ['Coverage design', 'RMA could develop a pilot policy for eligible growers whose crop losses are hard to measure under existing coverage.'],
+      ['Farm experience', 'Growers can give RMA harvest records and explain which paperwork would make a pilot impractical for smaller farms.']
     ],
     actions: [
       ['Review coverage gaps', [0, 1, 3], 'The committee could compare participation data with testimony from growers. Expanding eligibility may help more farms manage risk and raise program costs.'],
@@ -57,12 +57,12 @@ const scenarios = [
     shortActors: ["House Health", "FDA", "PhRMA"],
     actors: ['House Energy & Commerce Health Subcommittee', 'Food and Drug Administration (FDA)', 'Pharmaceutical Research and Manufacturers of America (PhRMA)'],
     exchanges: [
-      ['Fee legislation', 'The subcommittee can review and advance legislation on the FDA’s authority to collect certain industry fees. Congress must enact it.'],
-      ['Review data', 'The FDA can report application volume, review times, and how it uses staff and fee revenue.'],
-      ['Testimony access', 'The subcommittee can invite industry testimony about how a user-fee program affects drug development.'],
-      ['Industry proposals', 'PhRMA can lobby Congress on user-fee reauthorization and explain what its members want changed.'],
-      ['Review guidance', 'The FDA can give drugmakers guidance on what evidence to submit and how applications are reviewed.'],
-      ['Fees and input', 'Eligible drug companies pay statutory fees. PhRMA can give industry input about how the review process operates.']
+      ['Fee legislation', 'Lawmakers can write a bill giving the FDA another period of authority to collect fees for reviewing certain drug applications.'],
+      ['Review data', 'The FDA can show lawmakers how long reviews take and where gaps in staffing are slowing them down.'],
+      ['Testimony access', 'At a fee hearing, the subcommittee can ask drugmakers which parts of the application process routinely delay their work.'],
+      ['Industry proposals', 'PhRMA can ask lawmakers to renew the fee program and advocate more predictable FDA review timelines.'],
+      ['Review guidance', 'The FDA can tell a drugmaker what trial results and safety data it should include in an application.'],
+      ['Fees and input', 'Eligible companies pay application fees under federal law. PhRMA can also tell the FDA where applicants have trouble meeting review requirements.']
     ],
     actions: [
       ['Review the fee program', [0, 1, 3], 'Members could compare FDA workload data with industry requests and revise the bill. More review resources could reduce delays, while lawmakers may ask for more public reporting about performance.'],
@@ -77,12 +77,12 @@ const scenarios = [
     shortActors: ["House Environment", "EPA", "Manufacturers (NAM)"],
     actors: ['House Energy & Commerce Environment Subcommittee', 'Environmental Protection Agency (EPA)', 'National Association of Manufacturers (NAM)'],
     exchanges: [
-      ['Law and oversight', 'The subcommittee can review EPA air quality policy and propose changes to deadlines or implementation requirements in federal law.'],
-      ['Air quality evidence', 'EPA can explain its monitoring data, scientific findings, and implementation challenges to lawmakers.'],
-      ['Legislative hearing', 'The subcommittee can invite manufacturers to explain how a proposed change might affect facilities and jobs.'],
-      ['Manufacturing input', 'NAM can lobby lawmakers and describe how policies affect the manufacturers it represents.'],
-      ['Standards and rules', 'EPA sets national air quality standards under the Clean Air Act. EPA and state agencies have roles in putting those standards into effect.'],
-      ['Costs and comments', 'Manufacturers and their associations can submit comments or data on proposed rules and implementation costs.']
+      ['Law and oversight', 'If states are struggling to meet a deadline, the subcommittee can hold a hearing and propose changing the timeline in federal law.'],
+      ['Air quality evidence', 'EPA can show lawmakers where monitors record unhealthy air and explain how it used those measurements.'],
+      ['Legislative hearing', 'The subcommittee can invite manufacturers to explain what a new air standard could mean for equipment purchases and production schedules.'],
+      ['Manufacturing input', 'NAM could describe how long it takes factories to order cleaner equipment and ask Congress to change an implementation deadline.'],
+      ['Standards and rules', 'EPA can set a national air quality standard. States then have roles in carrying it out, including developing plans to reduce pollution where needed.'],
+      ['Costs and comments', 'Manufacturers can send EPA estimates of how much pollution particular equipment would prevent and what installation would cost.']
     ],
     actions: [
       ['Hold a standards hearing', [0, 1, 3], 'Lawmakers could hear about EPA’s scientific basis and concerns about compliance costs. Testimony can inform legislation while the agency remains bound by existing law.'],
@@ -97,12 +97,12 @@ const scenarios = [
     shortActors: ['House Communications', 'FCC', 'CTIA'],
     actors: ['House Communications and Technology Subcommittee', 'Federal Communications Commission (FCC)', 'CTIA'],
     exchanges: [
-      ['Auction authority', 'The subcommittee can advance legislation giving the FCC authority to auction licenses for certain radio frequencies. Congress must enact it.'],
-      ['Spectrum plans', 'The FCC can tell lawmakers which frequencies could be made available and what might interfere with existing users.'],
-      ['Wireless hearing', 'The subcommittee can invite CTIA, a wireless industry association, to explain what its members need to expand service.'],
-      ['Auction requests', 'CTIA can ask lawmakers for a schedule of future auctions so carriers know when more licenses may be available.'],
-      ['Wireless licenses', 'The FCC can auction licenses to eligible carriers and set conditions for using those frequencies.'],
-      ['Interference data', 'Carriers and CTIA can submit engineering data and comments on whether new uses might interfere with current users.']
+      ['Auction authority', 'The subcommittee can work on a bill authorizing the FCC to auction licenses for frequencies that wireless carriers can use.'],
+      ['Spectrum plans', 'The FCC can tell lawmakers which bands are available and which already carry signals people depend on.'],
+      ['Wireless hearing', 'In a House spectrum hearing, the subcommittee can ask CTIA where wireless networks are running out of room to carry data.'],
+      ['Auction requests', 'CTIA can ask Congress to authorize future auctions so carriers can plan where to expand service.'],
+      ['Wireless licenses', 'The FCC can auction a license and set limits on how much power a carrier’s towers can use on that frequency.'],
+      ['Interference data', 'Carriers can submit measurements showing whether equipment on a nearby frequency would interfere with the proposed wireless service.']
     ],
     actions: [
       ['Hold a spectrum hearing', [0, 1, 3], 'Lawmakers could compare the FCC’s technical plans with carriers’ demand for frequencies. Moving faster could expand service sooner and give existing users less time to adjust.'],
@@ -117,12 +117,12 @@ const scenarios = [
     shortActors: ['House Financial Services', 'FDIC', 'Texas Bankers'],
     actors: ['House Financial Services Committee', 'Federal Deposit Insurance Corporation (FDIC)', 'Texas Bankers Association'],
     exchanges: [
-      ['Coverage legislation', 'The committee can propose a change to the deposits protected under federal law. Congress must pass the change.'],
-      ['Failure data', 'The FDIC can report how bank failures affect depositors and estimate the cost of different coverage options.'],
-      ['Banking hearing', 'The committee can invite the association to explain how coverage and assessment costs affect banks and their customers.'],
-      ['Coverage proposals', 'The association can ask committee members to change which accounts are covered or how reforms affect community banks.'],
-      ['Insurance rules', 'The FDIC administers deposit insurance and sets the assessments insured banks pay under federal law.'],
-      ['Bank assessments', 'Insured banks pay assessments into the Deposit Insurance Fund. Their trade association can comment on how those assessments are designed.']
+      ['Coverage legislation', 'After bank failures, the committee can write a bill to change which deposits are insured. Congress must pass it before coverage changes.'],
+      ['Failure data', 'The FDIC can compare how much a failure would cost its fund under current coverage and under a proposal to cover more payroll accounts.'],
+      ['Banking hearing', 'The committee can ask the association how a proposed change would affect a neighborhood bank and the businesses that use it.'],
+      ['Coverage proposals', 'Bankers can explain how quickly customers pulled money during a recent scare and argue for changes to coverage or assessments.'],
+      ['Insurance rules', 'The FDIC administers the insurance fund and sets the assessments insured banks pay under federal law.'],
+      ['Bank assessments', 'Insured banks contribute assessments to the fund. Their association can comment on a proposed rate and show how it might affect smaller banks.']
     ],
     actions: [
       ['Review bank failures', [0, 1, 3], 'The committee could compare FDIC data with bankers’ accounts of deposit withdrawals. That could help lawmakers decide which accounts, if any, warrant broader coverage.'],
@@ -137,12 +137,12 @@ const scenarios = [
     shortActors: ['House Small Business', 'FMCSA', 'Trucking Associations'],
     actors: ['House Small Business Contracting and Workforce Subcommittee', 'Federal Motor Carrier Safety Administration (FMCSA)', 'American Trucking Associations (ATA)'],
     exchanges: [
-      ['Rule oversight', 'The subcommittee can examine how a driving-hours rule affects small businesses and recommend that Congress act.'],
-      ['Safety analysis', 'FMCSA can explain how it weighed fatigue, crash risks, and operating costs when setting limits.'],
-      ['Trucking hearing', 'The subcommittee can invite ATA to testify about how a rule affects carriers and their schedules.'],
-      ['Scheduling concerns', 'ATA can tell lawmakers where a rule creates scheduling problems and advocate changes.'],
-      ['Driving-hour limits', 'FMCSA sets and enforces rules that limit how long covered drivers can drive and when they must rest.'],
-      ['Fleet data', 'Carriers and their association can submit safety records, operating experience, and comments during rulemaking.']
+      ['Rule oversight', 'At a hearing about driving-hour limits, lawmakers can ask whether the rule is reducing fatigue and how it affects small trucking companies.'],
+      ['Safety analysis', 'FMCSA can explain the crash data and fatigue research it used to set driving or rest limits.'],
+      ['Trucking hearing', 'The subcommittee can invite ATA to explain what a required break means for a driver who is still waiting for a warehouse to unload the truck.'],
+      ['Scheduling concerns', 'ATA can give lawmakers examples of routes disrupted by a rule and ask for more flexibility in when drivers take breaks.'],
+      ['Driving-hour limits', 'FMCSA sets hours-of-service limits and can check records to see whether a carrier followed them.'],
+      ['Fleet data', 'A trucking company can submit dispatch records and explain how a proposed break rule would work on a long route.']
     ],
     actions: [
       ['Question the hours rule', [0, 1, 3], 'Lawmakers could compare agency fatigue research with carrier schedules. The hearing could inform a legislative proposal or a request for the agency to revisit its rule.'],
@@ -155,16 +155,16 @@ const scenarios = [
   {
     title: 'F-35 Lightning II',
     shortActors: ['Senate Armed Services', 'F-35 Program Office', 'Lockheed Martin'],
-    actors: ['Senate Armed Services Committee', 'Department of Defense F-35 Joint Program Office', 'Lockheed Martin'],
+    actors: ['Senate Armed Services Committee', 'Department of Defense F-35 Joint Program Office (JPO)', 'Lockheed Martin'],
     groupRole: 'Defense contractor',
     image: ['assets/iron-triangles/f35-lightning-ii.jpg', 'An F-35A Lightning II taking flight', 'Photo by Airman 1st Class Ericka Woolever', 'https://www.dvidshub.net/image/5410487/f-35a-lightning-ii-takes-flight-aviano-air-base'],
     exchanges: [
-      ['Program oversight', 'The committee reviews the defense authorization request, recommends what Congress should authorize, and holds hearings on the F-35 program.'],
-      ['Cost and test reports', 'Program officials can tell the committee what aircraft cost, how testing is going, and where deliveries are delayed.'],
-      ['Industry hearings', 'The committee can call the company to testify about production, costs, and delays.'],
-      ['Production testimony', 'Lockheed Martin can explain production plans to lawmakers and advocate continued support for the program.'],
-      ['Contracts and testing', 'The Department of Defense sets contract requirements, oversees testing, and pays for work under the contract.'],
-      ['Aircraft and updates', 'Lockheed Martin builds and delivers aircraft under the contract and reports on its work to the program office.']
+      ['Program oversight', 'The Senate Armed Services Committee can ask program officials about aircraft delays and recommend changes to what the defense bill authorizes.'],
+      ['Cost and test reports', 'The program office can tell senators how many aircraft were scheduled for delivery and explain why any are behind schedule.'],
+      ['Industry hearings', 'The committee can call Lockheed Martin to testify about how quickly its production line can deliver F-35s.'],
+      ['Production testimony', 'Lockheed Martin can tell lawmakers whether ordering more planes at once would change unit costs or supplier staffing.'],
+      ['Contracts and testing', 'The program office can set delivery and testing requirements in the contract and check whether aircraft meet them.'],
+      ['Aircraft and updates', 'Lockheed Martin builds and delivers the aircraft and tells the program office how it plans to address problems found during production or testing.']
     ],
     actions: [
       ['Hold a cost hearing', [0, 1, 3], 'The committee could compare the program office’s cost estimates with the contractor’s production plans. Lawmakers could then request more reporting or revise what the defense bill authorizes.'],
@@ -192,12 +192,12 @@ const scenarios = [
     groupRole: 'Aerospace contractor',
     image: ['assets/iron-triangles/artemis-i.jpg', 'The Space Launch System rocket lifting off on Artemis I', 'NASA launch photograph', 'https://images.nasa.gov/details/KSC-20221116-PH-ILW01_0076'],
     exchanges: [
-      ['Program authority', 'The committee can advance legislation that sets NASA’s program direction and ask how the rocket supports the Artemis missions. Congress must enact the legislation.'],
-      ['Launch plans', 'NASA can report estimated costs, schedules, and test results to lawmakers.'],
-      ['Industry hearings', 'The committee can invite aerospace companies to explain production problems and what they need to deliver hardware.'],
-      ['Production estimates', 'Boeing can explain how changes in launch schedules, orders, or staffing would affect production.'],
-      ['Build contracts', 'NASA contracts with Boeing to build the core stage of the Space Launch System rocket and oversees the work.'],
-      ['Rocket stages', 'Boeing builds and tests the core stage and reports progress and problems to NASA.']
+      ['Program authority', 'The committee can ask NASA where the Space Launch System fits in its lunar plans and propose changing the program’s direction in an authorization bill.'],
+      ['Launch plans', 'NASA can tell lawmakers how late rocket hardware would affect a launch date and explain the costs of revising the schedule.'],
+      ['Industry hearings', 'Lawmakers can invite Boeing or another contractor to explain what is slowing delivery of a rocket component.'],
+      ['Production estimates', 'Boeing can tell lawmakers how much lead time it needs to order parts and hire workers for future rocket stages.'],
+      ['Build contracts', 'NASA contracts with Boeing to build the core stage and oversees tests before it accepts the hardware for a mission.'],
+      ['Rocket stages', 'Boeing delivers core stages to NASA and reports test results and production delays while the agency plans launches.']
     ],
     actions: [
       ['Review the launch schedule', [0, 1, 3], 'Lawmakers can compare NASA’s schedule with what the contractor expects to deliver. They can request more reporting before deciding whether to change program direction.'],
@@ -211,12 +211,12 @@ const scenarios = [
     actors: ['Senate Agriculture, Nutrition, and Forestry Committee', 'U.S. Department of Agriculture (USDA)', 'School Nutrition Association (SNA)'],
     image: ['assets/iron-triangles/school-meal.jpg', 'A school meal served on a tray', 'USDA school meals photograph', 'https://www.fna.usda.gov/schoolmeals'],
     exchanges: [
-      ['Program oversight', 'Senators can review how meals programs work and propose changes to eligibility or federal reimbursements. Congress decides whether to pass changes.'],
-      ['Meal program data', 'USDA can report how many students receive meals and how schools are meeting meal requirements.'],
-      ['Cafeteria testimony', 'The committee can invite school nutrition professionals to explain what it costs to serve meals and how students respond.'],
-      ['Funding requests', 'The SNA can ask Congress for higher reimbursements and explain how food and staffing costs affect cafeterias.'],
-      ['Meal standards', 'USDA writes nutrition standards and provides guidance to the school meal programs that cafeteria professionals run.'],
-      ['Kitchen feedback', 'School nutrition professionals can tell USDA what it takes to meet updated nutrition rules in real kitchens.']
+      ['Program oversight', 'Senators can ask whether federal reimbursements keep pace with meal costs and propose changes for Congress to enact.'],
+      ['Meal program data', 'USDA can provide meal participation numbers and explain how schools are implementing nutrition standards.'],
+      ['Cafeteria testimony', 'A Senate committee can invite a school nutrition director to describe the cost of preparing lunch for hundreds of students each day.'],
+      ['Funding requests', 'The School Nutrition Association can ask Congress to raise reimbursements, explaining how food prices, wages, and equipment affect school kitchens.'],
+      ['Meal standards', 'USDA can set meal standards and give districts guidance on how to meet them, such as how to phase in new nutrition requirements.'],
+      ['Kitchen feedback', 'Cafeteria staff can tell USDA which ingredients are available from suppliers and whether changing a menu would require equipment they do not have.']
     ],
     actions: [
       ['Hold a school meals hearing', [0, 1, 3], 'Senators could compare USDA participation data with reports from cafeteria directors. A higher reimbursement could help schools cover food and staff costs while increasing federal spending.'],
@@ -251,6 +251,16 @@ const scenarios = [
 ];
 
 const marks = {
+  'House Aviation Subcommittee': 'house-transportation.png',
+  'House Agriculture Committee': 'house-agriculture.png',
+  'House Energy & Commerce Health Subcommittee': 'house-energy-commerce.png',
+  'House Energy & Commerce Environment Subcommittee': 'house-energy-commerce.png',
+  'House Communications and Technology Subcommittee': 'house-energy-commerce.png',
+  'House Financial Services Committee': 'house-financial-services.svg',
+  'House Small Business Contracting and Workforce Subcommittee': 'house-small-business.png',
+  'Senate Armed Services Committee': 'senate-armed-services.svg',
+  'Senate Commerce, Science, and Transportation Committee': 'senate-commerce.png',
+  'Senate Agriculture, Nutrition, and Forestry Committee': 'senate-agriculture.svg',
   'U.S. Department of Agriculture (USDA)': 'usda.svg',
   'TikTok and ByteDance': '../tiktok.png',
   'American Medical Association (AMA)': '../ama-reproductive.png',
@@ -297,6 +307,7 @@ function actorMark(name, role, shortName = '') {
     const image = element('img', '');
     image.className = 'actor-mark';
     image.alt = '';
+    if (['senate-armed-services.svg', 'senate-agriculture.svg', 'house-financial-services.svg'].includes(file)) image.classList.add('mark-on-dark');
     image.src = file ? 'assets/organization-logos/iron-triangles/' + file : 'assets/capitol-mark.svg';
     return image;
   }
