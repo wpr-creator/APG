@@ -222,7 +222,7 @@ const arrowButtons = directions.map((_, i) => {
 });
 
 function showResult(title, explanation, active) {
-  result.replaceChildren(element('h3', title), element('p', explanation));
+  result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
   for (const animation of motion) animation.cancel();
   motion = [];
   paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
@@ -233,7 +233,13 @@ function showResult(title, explanation, active) {
         {opacity: 1, offset: .18},
         {opacity: 1, offset: .72},
         {strokeDashoffset: -1, opacity: 0}
-      ], {duration: 720, delay: step * 530, easing: 'ease-in-out'}));
+      ], {duration: 720, delay: step * 660, easing: 'ease-in-out'}));
+      const recipient = actorControls[directions[index][1]].closest('.actor');
+      motion.push(recipient.animate([
+        {backgroundColor: '#f3f0e8'},
+        {backgroundColor: '#f3dfba', offset: .32},
+        {backgroundColor: '#f3f0e8'}
+      ], {duration: 440, delay: step * 660 + 485, easing: 'ease-out'}));
     }
   }
   arrowButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(active.includes(i))));
@@ -254,7 +260,7 @@ function renderNetwork(show = false) {
   const people = [
     ['Congressional committee', current.actors[0], ...current.exchanges[0]],
     ['Federal agency', current.actors[1], ...current.exchanges[1]],
-    ...current.outsiders.map(([name, detail]) => ['Additional participant', name, '', detail]),
+    ...current.outsiders.map(([name, detail]) => ['Other voices', name, '', detail]),
     ['Interest group', current.actors[2], ...current.exchanges[3]]
   ];
   byId('iron-network-topic').textContent = current.title;
@@ -308,7 +314,7 @@ function renderScenario(index, animate = false) {
     source.textContent = label;
     source.href = url;
   }
-  showResult('Read the arrows', 'Select a label to see what one actor gives another.', []);
+  showResult('', '', []);
   renderNetwork();
   if (animate) {
     map.classList.remove('changing');

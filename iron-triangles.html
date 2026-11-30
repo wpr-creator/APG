@@ -7,8 +7,8 @@
 <title>Iron Triangles · Lesson 2.4</title>
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-<link rel="stylesheet" href="iron-triangles.css?v=participant-emblems">
-<script type="module" src="iron-triangles.js?v=participant-emblems"></script>
+<link rel="stylesheet" href="iron-triangles.css?v=classroom-emblems">
+<script type="module" src="iron-triangles.js?v=classroom-emblems"></script>
 </head>
 <body>
 <main class="iron-page">
@@ -39,10 +39,10 @@
     <section class="iron-controls" aria-label="Explore the exchanges">
       <button type="button" id="base-model" aria-pressed="true">Basic model</button>
       <div id="example-actions" hidden>
-      <label for="iron-action">Try an action</label>
+      <label for="iron-action">Choose an action</label>
       <select id="iron-action"></select>
       <button type="button" id="iron-play">Trace action</button>
-      <p class="action-note">The actors are real. The actions show what each could do.</p>
+
       </div>
       <div id="iron-result" aria-live="polite"></div>
       <button type="button" class="iron-network-button" id="iron-network" aria-controls="iron-network-view" hidden>Show issue network</button>
@@ -55,7 +55,11 @@
     </header>
     <div class="iron-network-map">
       <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M300 190L300 55 M300 190L510 190 M300 190L510 325 M300 190L90 325 M300 190L90 190"/>
+        <path pathLength="1" d="M300 190L300 55"/>
+        <path pathLength="1" d="M300 190L510 190"/>
+        <path pathLength="1" d="M300 190L90 190"/>
+        <path pathLength="1" d="M300 190L510 325"/>
+        <path pathLength="1" d="M300 190L90 325"/>
       </svg>
       <div class="iron-network-hub" id="iron-network-topic"></div>
       <ul id="iron-network-actors"></ul>

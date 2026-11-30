@@ -227,11 +227,11 @@
   .iron-topic span { display: none; }
 }
 
-.actor.has-mark { grid-template-columns: minmax(32px, 23%) minmax(0, 1fr); }
+.actor.has-mark { grid-template-columns: clamp(46px, 5vw, 72px) minmax(0, 1fr); align-content: center; column-gap: 9px; }
 .actor.has-mark .actor-mark { grid-area: 1 / 1 / span 2; align-self: center; }
-.actor-mark { display: block; width: 100%; height: 39px; object-fit: contain; }
+.actor-mark { display: block; width: 100%; height: 62px; object-fit: contain; }
 .network-actor-heading { display: flex; align-items: center; gap: 10px; }
-.network-actor-heading .actor-mark { width: 48px; flex: none; }
+.network-actor-heading .actor-mark { width: clamp(55px, 6vw, 88px); height: 72px; flex: none; }
 @media (max-width: 760px) {
   .actor.has-mark { grid-template-columns: minmax(0, 1fr); }
   .actor.has-mark .actor-mark { display: none; }
@@ -240,14 +240,14 @@
 .actor-mark.actor-badge {
   display: grid;
   place-items: center;
-  width: min(100%, 45px);
+  width: min(100%, 58px);
   aspect-ratio: 1;
   height: auto;
   border: 1px solid #829b88;
   border-radius: 50%;
   color: #254e43;
   background: #dde8da;
-  font: 600 11px 'IBM Plex Mono', monospace;
+  font: 600 16px 'IBM Plex Mono', monospace;
 }
 .actor-badge[data-role="2"], .actor-badge[data-role="-1"] {
   background: #f1e0d3;
@@ -256,4 +256,19 @@
 }
 @media (max-width: 760px) {
   .actor.has-mark .actor-badge { display: none; }
+}
+
+#iron-result:empty { margin: 0; }
+#iron-network { margin-top: 14px; }
+.network-actor-heading > div { min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .iron-network-map path {
+    stroke-dasharray: 1;
+    animation: network-connect .6s .15s ease-out both;
+  }
+  .iron-network-map path:nth-child(n+4) { animation-delay: .35s; }
+  #iron-network-actors li { animation: network-participant .34s .28s ease-out both; }
+  #iron-network-actors li:nth-child(3), #iron-network-actors li:nth-child(4) { animation-delay: .48s; }
+  @keyframes network-connect { from { stroke-dashoffset: 1; } }
+  @keyframes network-participant { from { transform: translateY(7px); opacity: .4; } }
 }
