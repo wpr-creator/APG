@@ -10,8 +10,7 @@ const scenarios = [
       ['Lobbying & support', 'An interest group tells lawmakers what policies it wants and why. It can rally members or publicly support lawmakers who share its goals.'],
       ['Rules & enforcement', 'An agency writes and enforces rules that affect the people or businesses the group represents.'],
       ['Data & comments', 'An interest group shares practical information and can comment on proposed rules.']
-    ],
-    outsiders: [['Researchers', 'Offer independent evidence about whether the policy works.'], ['Community advocates', 'Bring concerns from people affected by the policy to lawmakers and agencies.']]
+    ]
   },
   {
     title: 'Airline safety',
@@ -211,29 +210,39 @@ function showResult(title, explanation, active) {
   arrowButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(active.includes(i))));
 }
 
-function renderNetwork() {
-  const network = byId('iron-network').checked;
-  const panel = byId('iron-outsiders');
-  panel.hidden = !network;
-  byId('network-node').hidden = !network;
-  map.classList.toggle('network-open', network);
-  if (!network) return;
-  const others = element('ul', '');
-  for (const [actor, exchange] of current.outsiders) {
+const networkView = byId('iron-network-view');
+const networkButton = byId('iron-network');
+const triangleView = map.closest('.iron-layout');
+const exchangeView = list.closest('.iron-exchanges');
+
+function renderNetwork(show = false) {
+  networkView.hidden = !show;
+  triangleView.hidden = show;
+  exchangeView.hidden = show;
+  networkButton.hidden = !current.outsiders?.length;
+  if (!show) return;
+
+  const people = [
+    ['Congressional committee', current.actors[0], ...current.exchanges[0]],
+    ['Federal agency', current.actors[1], ...current.exchanges[1]],
+    ...current.outsiders.map(([name, detail]) => ['Additional participant', name, '', detail]),
+    ['Interest group', current.actors[2], ...current.exchanges[3]]
+  ];
+  byId('iron-network-topic').textContent = current.title;
+  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail]) => {
     const item = element('li', '');
-    item.append(element('strong', actor), document.createTextNode(' · ' + exchange));
-    others.append(item);
-  }
-  panel.replaceChildren(
-    element('h3', 'A wider issue network'),
-    element('p', 'An issue network includes more participants. New evidence and competing priorities can change whose input matters.'),
-    others
-  );
+    item.append(element('small', role), element('h3', name));
+    if (label) item.append(element('strong', label));
+    item.append(element('p', detail));
+    return item;
+  }));
+  byId('network-title').focus({preventScroll:true});
 }
 
 function renderScenario(index, animate = false) {
   current = scenarios[index];
-  byId('scenario-title').textContent = current.title;
+  byId('scenario-title').textContent = index === 0 ? 'Iron triangle' : current.title;
+  byId('topic-caption').textContent = index === 0 ? 'Basic model' : 'Policy area';
   actorControls.forEach((select, role) => {
     select.value = String(index);
     select.title = current.actors[role];
@@ -278,5 +287,9 @@ byId('iron-play').addEventListener('click', () => {
   const [title, affected, explanation] = current.actions[Number(actionControl.value)];
   showResult(title, explanation, affected);
 });
-byId('iron-network').addEventListener('change', renderNetwork);
+networkButton.addEventListener('click', () => renderNetwork(true));
+byId('iron-back').addEventListener('click', () => {
+  renderNetwork();
+  networkButton.focus({preventScroll:true});
+});
 renderScenario(0);

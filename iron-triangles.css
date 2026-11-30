@@ -7,7 +7,7 @@
 .iron-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr); gap: clamp(16px, 3vw, 36px); }
 .iron-stage, .iron-controls { border: 1px solid var(--line); }
 .iron-stage { background: #e7ebdf; padding: 16px 8px 4px; }
-.iron-stage h2 { margin-inline: 12px; font-size: clamp(26px, 4vw, 42px); }
+
 .iron-map { position: relative; aspect-ratio: 4 / 3; min-height: 345px; }
 .iron-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .iron-map svg path[data-line] { stroke: #496b60; stroke-width: 2.2; fill: none; marker-end: url(#iron-arrow); }
@@ -30,9 +30,7 @@
 .iron-controls label { display: block; font-weight: 600; margin-bottom: 6px; }
 #iron-play { margin-top: 10px; min-height: 44px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 8px 12px; font: inherit; cursor: pointer; }
 #iron-result { margin-block: 18px; }
-#iron-result h3, #iron-outsiders h3 { font-size: 23px; margin-bottom: 6px; }
-.network-switch { border-top: 1px solid var(--line); padding-top: 12px; }
-#iron-outsiders ul { margin: 8px 0 12px; padding-left: 22px; }
+#iron-result h3 { font-size: 23px; margin-bottom: 6px; }
 .iron-exchanges { margin-top: 28px; }
 .iron-exchanges ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
 .iron-exchanges li { padding: 12px 0; border-top: 1px solid var(--line); }
@@ -46,9 +44,7 @@
   .iron-map svg path.active, .iron-map.changing svg { animation: none; }
 }
 
-#network-node { position: absolute; inset: 38% auto auto 50%; transform: translateX(-50%); width: 88px; padding: 6px; text-align: center; font: 500 11px 'IBM Plex Mono', monospace; color: #793521; background: var(--paper); border: 1px dashed #a23e2b; }
 
-.action-note { color: var(--muted); font-size: .875rem; margin-top: 10px; }
 @media (max-width: 500px) { .actor-agency, .actor-group { width: 37%; } }
 
 .iron-layout { grid-template-columns: minmax(0, 2.45fr) minmax(235px, 1fr); }
@@ -59,7 +55,7 @@
 }
 .iron-stage h2 { color: var(--ink); }
 .iron-map { width: 100%; aspect-ratio: auto; height: clamp(350px, 44vw, 530px); min-height: 0; isolation: isolate; }
-.iron-outline { fill: #dbe4d5; fill-opacity: .45; stroke: #a8b7a5; stroke-width: 1; stroke-dasharray: 3 5; }
+.iron-outline { fill: #dbe4d5; fill-opacity: .52; stroke: #7d9381; stroke-width: 2; }
 .iron-map svg path[data-line] { stroke-width: 3; }
 .iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #9c573d; }
 .iron-map svg path.active { stroke: #a23e2b; stroke-width: 5; }
@@ -93,7 +89,6 @@
 .arrow-1 { left: 34%; top: 52%; }
 .arrow-2 { left: 73%; top: 44%; }
 .arrow-3 { left: 65%; top: 52%; }
-#network-node { z-index: 1; top: 35%; }
 @media (max-width: 760px) {
   .iron-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -106,8 +101,6 @@
   #arrow-labels button { font-size: 11px; padding-inline: 4px; }
 }
 
-.network-spokes { display: none; fill: none; stroke: #a23e2b; stroke-width: 2; stroke-dasharray: 4 6; opacity: .48; }
-.network-open .network-spokes { display: block; }
 .iron-map.changing #arrow-labels { animation: iron-appear .45s ease-out; }
 @keyframes iron-appear { from { opacity: .28; } }
 @media (prefers-reduced-motion: reduce) { .iron-map.changing #arrow-labels { animation: none; } }
@@ -147,4 +140,89 @@
 
 @media (min-width: 850px) {
   .actor-congress { width: min(42%, 280px); }
+}
+
+.iron-layout[hidden], .iron-network-view[hidden], .iron-network-button[hidden] { display: none; }
+.iron-topic {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22%;
+  text-align: center;
+}
+.iron-topic span, #iron-network-actors small {
+  display: block;
+  color: var(--rust);
+  font: 500 11px 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+.iron-topic h2 { font-size: clamp(19px, 2.5vw, 34px); line-height: 1.05; margin-top: 7px; }
+.iron-network-button {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.iron-network-button:hover { background: var(--ink); color: var(--paper); }
+.iron-network-view {
+  border: 1px solid var(--line);
+  padding: clamp(14px, 3vw, 32px);
+  background: radial-gradient(ellipse at center, #dbe6d6, var(--paper) 73%);
+}
+.iron-network-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.iron-network-heading h2 { font-size: clamp(28px, 4vw, 46px); }
+
+.iron-network-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, auto));
+  align-items: center;
+  gap: 18px 9%;
+  min-height: 590px;
+  margin-top: 20px;
+}
+.iron-network-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.iron-network-map path { fill: none; stroke: #527366; stroke-width: 3; }
+.iron-network-hub {
+  grid-area: 2 / 2;
+  z-index: 1;
+  padding: 18px 10px;
+  color: var(--paper);
+  background: var(--ink);
+  text-align: center;
+  font: 600 clamp(23px, 3vw, 41px)/1.07 'Newsreader', Georgia, serif;
+}
+#iron-network-actors { display: contents; }
+#iron-network-actors li {
+  position: relative;
+  list-style: none;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid #a4b39f;
+  border-block-start: 3px solid #386961;
+}
+#iron-network-actors h3 { margin: 5px 0; font-size: clamp(20px, 2vw, 27px); }
+#iron-network-actors p { margin: 5px 0 0; line-height: 1.4; }
+#iron-network-actors li:nth-child(1) { grid-area: 1 / 2; }
+#iron-network-actors li:nth-child(2) { grid-area: 2 / 3; }
+#iron-network-actors li:nth-child(3) { grid-area: 3 / 3; }
+#iron-network-actors li:nth-child(4) { grid-area: 3 / 1; }
+#iron-network-actors li:nth-child(5) { grid-area: 2 / 1; }
+#iron-network-actors li:nth-child(3), #iron-network-actors li:nth-child(4) { border-block-start-color: var(--rust); }
+@media (prefers-reduced-motion: no-preference) {
+  .iron-network-view:not([hidden]) .iron-network-map { animation: network-expand .36s ease-out; }
+  @keyframes network-expand { from { transform: scale(.93); opacity: .4; } }
+}
+@media (max-width: 760px) {
+  .iron-network-map { display: block; min-height: 0; }
+  .iron-network-map svg { display: none; }
+  #iron-network-actors { padding: 0; }
+  #iron-network-actors { display: grid; gap: 10px; margin-top: 10px; }
+  .iron-topic span { display: none; }
 }
