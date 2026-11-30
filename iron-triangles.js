@@ -151,10 +151,44 @@ const scenarios = [
     ],
     outsiders: [['Independent truck drivers', 'Describe how driving-hour limits affect their income and rest schedules.'], ['Road safety researchers', 'Compare crash risks under different work and rest schedules.']],
     source: ['House hearing on FMCSA driving-hour rules with ATA testimony', 'https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593']
+  },
+  {
+    title: 'F-35 Lightning II',
+    shortActors: ['Senate Armed Services', 'F-35 Program Office', 'Lockheed Martin'],
+    actors: ['Senate Armed Services Committee', 'Department of Defense F-35 Joint Program Office', 'Lockheed Martin'],
+    groupRole: 'Defense contractor',
+    image: ['assets/iron-triangles/f35-lightning-ii.jpg', 'An F-35A Lightning II taking flight', 'Photo by Airman 1st Class Ericka Woolever', 'https://www.dvidshub.net/image/5410487/f-35a-lightning-ii-takes-flight-aviano-air-base'],
+    exchanges: [
+      ['Program oversight', 'The committee reviews the defense authorization request, recommends what Congress should authorize, and holds hearings on the F-35 program.'],
+      ['Cost and test reports', 'Program officials can tell the committee what aircraft cost, how testing is going, and where deliveries are delayed.'],
+      ['Industry hearings', 'The committee can call the company to testify about production, costs, and delays.'],
+      ['Production testimony', 'Lockheed Martin can explain production plans to lawmakers and advocate continued support for the program.'],
+      ['Contracts and testing', 'The Department of Defense sets contract requirements, oversees testing, and pays for work under the contract.'],
+      ['Aircraft and updates', 'Lockheed Martin builds and delivers aircraft under the contract and reports on its work to the program office.']
+    ],
+    actions: [
+      ['Hold a cost hearing', [0, 1, 3], 'The committee could compare the program office’s cost estimates with the contractor’s production plans. Lawmakers could then request more reporting or revise what the defense bill authorizes.'],
+      ['Review a delivery delay', [4, 5], 'The program office could ask the contractor to explain a delay and propose a revised schedule. Accepting a delay can give workers time to address problems, but the services would receive aircraft later.'],
+      ['Request a larger order', [3, 0, 1], 'The contractor could explain how larger orders might affect costs. Lawmakers and the program office would weigh those estimates against other defense needs.']
+    ],
+    source: ['Senate hearing on the F-35 Joint Strike Fighter program', 'https://www.armed-services.senate.gov/hearings/16-04-26-f-35-joint-strike-fighter-program-']
+  },
+  {
+    title: 'Affordable Care Act (Obamacare)',
+    image: ['assets/presidents/barack-obama.jpg', 'President Barack Obama'],
+    network: [
+      ['Congress', 'Members of Congress', 'Legislation and oversight', 'Lawmakers debated and passed the law. Committees later held hearings on how the law was put into practice.', 0],
+      ['Federal agencies', 'HHS and CMS', 'Insurance rules and markets', 'The Department of Health and Human Services and its Centers for Medicare & Medicaid Services helped implement insurance reforms and the federal Marketplace.', 1],
+      ['Professional association', 'American Medical Association (AMA)', 'Advocacy and guidance', 'The AMA supported the 2010 reform and helped physicians understand coverage changes. It has also advocated changes to the law.', 2],
+      ['Researchers', 'Policy analysts and academics', 'Costs and coverage', 'Researchers studied how many people gained insurance and what the changes cost, giving lawmakers and the public evidence to evaluate the law.', -1],
+      ['Public debate', 'Patients, advocates, and news outlets', 'Experiences and public attention', 'Patient advocates raised concerns about coverage and affordability. News outlets reported how the law affected families and providers.', -1]
+    ],
+    source: ['CMS overview of Affordable Care Act insurance oversight', 'https://beta.cms.gov/marketplace/about/oversight']
   }
 ];
 
 const marks = {
+  'American Medical Association (AMA)': '../ama-reproductive.png',
   'Federal Aviation Administration (FAA)': 'faa.svg',
   'USDA Risk Management Agency (RMA)': 'usda.svg',
   'Food and Drug Administration (FDA)': 'fda.png',
@@ -170,6 +204,7 @@ const byId = id => document.getElementById(id);
 const map = byId('iron-map');
 const actorControls = [0, 1, 2].map(role => byId('actor-' + role));
 const actionControl = byId('iron-action');
+const caseControl = byId('iron-case');
 const result = byId('iron-result');
 const list = byId('exchange-list');
 const labelPanel = byId('arrow-labels');
@@ -200,7 +235,7 @@ function actorMark(name, role, shortName = '') {
     image.src = file ? 'assets/organization-logos/iron-triangles/' + file : 'assets/capitol-mark.svg';
     return image;
   }
-  const acronym = shortName.match(/\b[A-Z]{2,5}\b/)?.[0];
+  const acronym = name.match(/\(([A-Z][A-Z0-9]{1,5})\)/)?.[1] || shortName.match(/\b[A-Z]{2,5}\b/)?.[0];
   const initials = acronym || name.split(/\s+/).filter(word => !/^(for|and|of|the)$/i.test(word))
     .slice(0, 3).map(word => word[0]).join('').toUpperCase();
   const badge = element('span', initials);
@@ -257,44 +292,65 @@ function renderNetwork(show = false) {
   networkButton.hidden = !current.outsiders?.length;
   if (!show) return;
 
-  const people = [
+  const people = current.network || [
     ['Congressional committee', current.actors[0], ...current.exchanges[0]],
     ['Federal agency', current.actors[1], ...current.exchanges[1]],
     ...current.outsiders.map(([name, detail]) => ['Other voices', name, '', detail]),
-    ['Interest group', current.actors[2], ...current.exchanges[3]]
+    [current.groupRole || 'Interest group', current.actors[2], ...current.exchanges[3]]
   ];
   byId('iron-network-topic').textContent = current.title;
-  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail]) => {
+  setCaseImage('iron-network-image');
+  byId('iron-back').hidden = Boolean(current.network);
+  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole]) => {
     const item = element('li', '');
     const heading = element('div', '');
     heading.className = 'network-actor-heading';
     const words = element('div', '');
     words.append(element('small', role), element('h3', name));
-    const actorIndex = current.actors.indexOf(name);
-    heading.append(actorMark(name, actorIndex, current.shortActors[actorIndex]));
+    const actorIndex = current.actors?.indexOf(name) ?? -1;
+    heading.append(actorMark(name, markRole ?? actorIndex, current.shortActors?.[actorIndex]));
     heading.append(words);
     item.append(heading);
     if (label) item.append(element('strong', label));
     item.append(element('p', detail));
     return item;
   }));
-  byId('network-title').focus({preventScroll:true});
+  if (!current.network) byId('network-title').focus({preventScroll:true});
+}
+
+function setCaseImage(id) {
+  const image = byId(id);
+  image.hidden = !current.image;
+  if (current.image) [image.src, image.alt] = current.image;
 }
 
 function renderScenario(index, animate = false) {
   current = scenarios[index];
-  byId('scenario-title').textContent = index === 0 ? 'Iron triangle' : current.title;
-  byId('topic-caption').textContent = index === 0 ? 'Basic model' : 'Policy area';
-  actorControls.forEach((select, role) => {
-    select.value = String(index);
-    select.title = current.actors[role];
-    const corner = select.closest('.actor');
+  caseControl.value = String(index);
+  const isBase = index === 0;
+  const source = byId('iron-source');
+  source.closest('footer').hidden = isBase;
+  if (current.source) [source.textContent, source.href] = current.source;
+  const credit = byId('iron-photo-credit');
+  credit.hidden = !current.image?.[2];
+  if (!credit.hidden) [credit.textContent, credit.href] = current.image.slice(2);
+  showResult('', '', []);
+  if (current.network) {
+    renderNetwork(true);
+    return;
+  }
+  byId('scenario-title').textContent = isBase ? 'Iron triangle' : current.title;
+  byId('topic-caption').textContent = isBase ? 'Basic model' : '';
+  byId('group-role').textContent = current.groupRole || 'Interest group';
+  setCaseImage('iron-topic-image');
+  actorControls.forEach((node, role) => {
+    node.textContent = current.shortActors[role];
+    node.title = current.actors[role];
+    const corner = node.closest('.actor');
     corner.querySelector('.actor-mark')?.remove();
     corner.classList.add('has-mark');
     corner.prepend(actorMark(current.actors[role], role, current.shortActors[role]));
   });
-  const isBase = index === 0;
-  byId('base-model').setAttribute('aria-pressed', String(isBase));
   byId('example-actions').hidden = isBase;
   actionControl.replaceChildren(...(current.actions || []).map(([title], i) => new Option(title, i)));
   list.replaceChildren();
@@ -307,14 +363,6 @@ function renderScenario(index, animate = false) {
     item.append(element('h3', label), element('strong', direction), element('p', explanation));
     list.append(item);
   });
-  const source = byId('iron-source');
-  source.closest('footer').hidden = isBase;
-  if (current.source) {
-    const [label, url] = current.source;
-    source.textContent = label;
-    source.href = url;
-  }
-  showResult('', '', []);
   renderNetwork();
   if (animate) {
     map.classList.remove('changing');
@@ -322,20 +370,84 @@ function renderScenario(index, animate = false) {
   }
 }
 
-actorControls.forEach((select, role) => {
-  for (const [i, scenario] of scenarios.entries()) select.add(new Option(scenario.shortActors[role], i));
-  select.addEventListener('change', () => renderScenario(Number(select.value), true));
+const viewport = byId('iron-viewport');
+const canvas = byId('iron-canvas');
+const zoomOut = byId('iron-minus');
+const zoomIn = byId('iron-plus');
+let scale = 1;
+let drag = null;
+
+function setZoom(value, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) {
+  const next = Math.max(.5, Math.min(2.5, value));
+  const ratio = next / scale;
+  const left = (viewport.scrollLeft + x) * ratio - x;
+  const top = (viewport.scrollTop + y) * ratio - y;
+  scale = next;
+  canvas.style.zoom = scale;
+  viewport.scrollTo(left, top);
+  byId('iron-scale').textContent = Math.round(scale * 100) + '%';
+  zoomOut.disabled = scale <= .5;
+  zoomIn.disabled = scale >= 2.5;
+}
+
+function fitDiagram() {
+  setZoom(1, 0, 0);
+  setZoom(Math.min(1, viewport.clientWidth / canvas.offsetWidth, viewport.clientHeight / canvas.offsetHeight), 0, 0);
+  viewport.scrollTo(0, 0);
+}
+
+new ResizeObserver(() => {
+  canvas.style.width = Math.max(920, viewport.clientWidth) + 'px';
+}).observe(viewport);
+zoomOut.addEventListener('click', () => setZoom(scale / 1.25));
+zoomIn.addEventListener('click', () => setZoom(scale * 1.25));
+byId('iron-fit').addEventListener('click', fitDiagram);
+viewport.addEventListener('wheel', event => {
+  if (!event.ctrlKey && !event.metaKey) return;
+  event.preventDefault();
+  const bounds = viewport.getBoundingClientRect();
+  setZoom(scale * Math.exp(-event.deltaY * .012), event.clientX - bounds.left, event.clientY - bounds.top);
+}, {passive:false});
+
+viewport.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || event.pointerType === 'touch' || event.target.closest('button, select, a')) return;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:viewport.scrollLeft, top:viewport.scrollTop};
+  viewport.setPointerCapture(event.pointerId);
+  viewport.classList.add('dragging');
 });
-byId('base-model').addEventListener('click', () => {
-  if (current !== scenarios[0]) renderScenario(0, true);
+viewport.addEventListener('pointermove', event => {
+  if (event.pointerId !== drag?.id) return;
+  viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
+});
+viewport.addEventListener('lostpointercapture', () => {
+  drag = null;
+  viewport.classList.remove('dragging');
+});
+viewport.addEventListener('keydown', event => {
+  if (event.target !== viewport) return;
+  if (event.key === '+' || event.key === '=') setZoom(scale * 1.25);
+  else if (event.key === '-') setZoom(scale / 1.25);
+  else if (event.key === '0') fitDiagram();
+  else return;
+  event.preventDefault();
+});
+
+for (const [index, scenario] of scenarios.entries()) caseControl.add(new Option(scenario.title, index));
+caseControl.addEventListener('change', () => {
+  renderScenario(Number(caseControl.value), true);
+  fitDiagram();
 });
 byId('iron-play').addEventListener('click', () => {
   const [title, affected, explanation] = current.actions[Number(actionControl.value)];
   showResult(title, explanation, affected);
 });
-networkButton.addEventListener('click', () => renderNetwork(true));
+networkButton.addEventListener('click', () => {
+  renderNetwork(true);
+  fitDiagram();
+});
 byId('iron-back').addEventListener('click', () => {
   renderNetwork();
+  fitDiagram();
   networkButton.focus({preventScroll:true});
 });
 renderScenario(0);

@@ -125,16 +125,6 @@
   pointer-events: none;
 }
 
-#base-model {
-  min-height: 44px;
-  border: 1px solid var(--ink);
-  padding: 7px 12px;
-  font: inherit;
-  color: var(--ink);
-  background: transparent;
-  cursor: pointer;
-}
-#base-model[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
 #example-actions { margin-top: 14px; }
 .iron-source[hidden] { display: none; }
 
@@ -272,3 +262,38 @@
   @keyframes network-connect { from { stroke-dashoffset: 1; } }
   @keyframes network-participant { from { transform: translateY(7px); opacity: .4; } }
 }
+
+.iron-opening h1 span { color: var(--teal); }
+.iron-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:10px; }
+.iron-toolbar label { font-weight:650; }
+.iron-toolbar select { width:min(100%, 370px); }
+.iron-zoom { display:flex; align-items:center; gap:7px; margin-inline-start:auto; }
+.iron-zoom button {
+  min-width:44px; min-height:44px; background:var(--paper);
+  color:var(--ink); border:1px solid var(--line); font:inherit; cursor:pointer;
+}
+.iron-zoom button:disabled { opacity:.5; cursor:default; }
+.iron-zoom output { min-width:52px; text-align:center; font:500 13px 'IBM Plex Mono', monospace; }
+#iron-viewport {
+  overflow:auto;
+  max-height:75svh;
+  min-height:330px;
+  background:#e9ebdf;
+  border:1px solid var(--line);
+  cursor:grab;
+  overscroll-behavior:contain;
+}
+#iron-viewport.dragging { cursor:grabbing; user-select:none; }
+#iron-canvas { min-width:920px; margin-inline:auto; }
+.iron-layout { gap:12px; padding:10px; }
+.iron-controls { padding:16px; }
+.iron-network-view { border:0; }
+.actor strong { align-self:center; font-size:clamp(14px, 1.5vw, 20px); line-height:1.15; }
+.actor.has-mark strong { grid-area:2 / 2; }
+.iron-topic:has(img:not([hidden])) { top:42%; }
+.iron-topic #topic-caption:empty { display:none; }
+#iron-topic-image, #iron-network-image { display:block; max-width:100%; margin:0 auto; object-fit:cover; }
+#iron-topic-image { width:125px; max-height:76px; border:1px solid #839b8b; }
+#iron-network-image { width:86px; height:100px; margin-bottom:10px; }
+#iron-topic-image[hidden], #iron-network-image[hidden] { display:none; }
+.iron-source a + a:not([hidden]) { margin-inline-start:12px; }
