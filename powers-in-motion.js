@@ -9,7 +9,7 @@
   // Each path points from the institution acting to the one receiving the action.
   const scenarios = {
     veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:['Veto',.35],title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
-      ['Congress passes the bill','The House and Senate pass the same text and send it to the president.','override'],
+      ['Congress passes the bill','The House and Senate pass the same text and send it to the president.'],
       ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
       ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
     ]},
@@ -24,7 +24,7 @@
       ['The president can appoint','If the Senate consents, the president can appoint the judge. The judge may then decide cases independently.','nomination']
     ]},
     confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:['Confirm judges',.5],title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
-      ['The president sends a nomination','A nominee does not take the seat simply because the president selected them.','nomination'],
+      ['The president sends a nomination','The president sends the nomination to the Senate for its consent.'],
       ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','confirmation'],
       ['Consent opens the way to appointment','Confirmation lets the president complete the appointment. It does not give the Senate control over how the judge rules.','nomination']
     ]},
@@ -39,16 +39,45 @@
       ['The executive can respond','The administration may appeal or revise its action to address the ruling.']
     ]},
     impeachment:{from:'congress',to:'courts',title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
-      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','confirmation'],
-      ['The Senate holds a trial','Conviction requires two-thirds of senators present.','confirmation'],
+      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.'],
+      ['The Senate holds a trial','Conviction requires two-thirds of senators present.'],
       ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.']
     ]},
     funding:{from:'congress',to:'president',title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
       ['The executive proposes a program','The administration may ask Congress to fund a new program.'],
-      ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.','override'],
+      ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.'],
       ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.']
     ]}
   };
+
+  const groups = [
+    {title:'Congress and the president', color:'#28685c', checks:{
+      veto:'The president returns a bill with objections.',
+      override:'Congress can make a vetoed bill law with a two-thirds vote in each chamber.',
+      funding:'Congress sets limits on what executive agencies may spend.'
+    }},
+    {title:'The president and the courts', color:'#963f2d', checks:{
+      nomination:'The president nominates federal judges and can appoint them with Senate consent.',
+      'review-action':'Federal courts can review executive actions and block unlawful actions in cases they hear.'
+    }},
+    {title:'Congress and the courts', color:'#465484', checks:{
+      confirmation:'The Senate can confirm a federal judicial nominee or withhold consent.',
+      'review-law':'Federal courts can decline to apply a federal law that conflicts with the Constitution.',
+      impeachment:'The House can impeach a federal judge. The Senate can convict and remove the judge.'
+    }}
+  ];
+  const groupByCheck = new Map();
+  const reference = $('scenario-list');
+  for (const group of groups) {
+    const section = document.createElement('section');
+    section.style.setProperty('--pair-color',group.color);
+    const heading = document.createElement('h3');
+    heading.textContent = group.title;
+    const list = document.createElement('ul');
+    section.append(heading,list);
+    reference.append(section);
+    for (const [key,summary] of Object.entries(group.checks)) groupByCheck.set(key,{group,list,summary});
+  }
 
   const svg = $('branch-map');
   const ns = 'http://www.w3.org/2000/svg';
@@ -64,7 +93,7 @@
     courts: 'M-68 28H68M-62 23H62M-57 18H57M-57 -16L0 -43L57 -16ZM-53 -11H53M-51 18V-10M-39 18V-10M-27 18V-10M-15 18V-10M15 18V-10M27 18V-10M39 18V-10M51 18V-10M-6 18V0H6V18M-20 -21L0 -31L20 -21Z'
   };
   const defs = graphic('defs',{});
-  for (const [id,fill] of [['arrow-head','#66796f'],['active-head','#a9442e']]) {
+  for (const [id,fill] of [['arrow-head','#66796f'],['active-head','#a9442e'], ...groups.map((group,i) => ['pair-head-'+i, group.color])]) {
     const marker = graphic('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:14,markerHeight:14,orient:'auto',markerUnits:'userSpaceOnUse'});
     marker.append(graphic('path',{d:'M0 0 L10 5 L0 10 Z',fill}));
     defs.append(marker);
@@ -75,10 +104,16 @@
     const choice = document.createElement('a');
     choice.href = '#'+id;
     choice.textContent = scenario.title;
-    $('scenario-list').append(choice);
+    const {group,list,summary} = groupByCheck.get(id);
+    const item = document.createElement('li');
+    const description = document.createElement('p');
+    description.textContent = summary;
+    item.append(choice,description);
+    list.append(item);
     choices.set(id,choice);
     if (!scenario.path) continue;
     const edge = graphic('a',{href:'#'+id,class:'map-edge','aria-label':branches[scenario.from].name+' to '+branches[scenario.to].name+' · '+scenario.title});
+    edge.style.setProperty('--pair-color',group.color);
     edge.append(graphic('path',{d:scenario.path,class:'edge-hit'}),graphic('path',{d:scenario.path,class:'edge-line',pathLength:1,'marker-end':'url(#arrow-head)'}));
     edge.append(graphic('path',{d:scenario.path,class:'edge-pulse',pathLength:1,'aria-hidden':'true'}));
     svg.append(edge);
@@ -114,12 +149,16 @@
   }
   let stepMotion;
   function render() {
-    const {title,steps,source} = scenarios[id];
+    const overview = id === 'all-checks';
+    svg.classList.toggle('is-overview',overview);
+    $('all-checks').toggleAttribute('aria-current',overview);
+    const {title,steps} = overview ? {title:'All checks',steps:[['Three pairs of branches','Each color connects two branches. The arrow points from the branch acting to the branch affected. All eight checks are listed below.']]} : scenarios[id];
     const [heading,description,action] = steps[position];
-    const direction = action ? scenarios[action] : scenarios[id];
+    const direction = action ? scenarios[action] : null;
     $('scenario-title').textContent = title;
-    $('scenario-direction').textContent = branches[direction.from].name+' → '+branches[direction.to].name;
-    $('step-number').textContent = 'Step '+(position+1)+' of '+steps.length;
+    $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : '';
+    $('step-number').textContent = overview ? '' : 'Step '+(position+1)+' of '+steps.length;
+    $('play').parentElement.hidden = overview;
     $('step-title').textContent = heading;
     $('step-text').textContent = description;
     stepMotion?.cancel();
@@ -129,19 +168,18 @@
         {duration:220,easing:'cubic-bezier(.2,.7,.25,1)'}
       );
     }
-    $('source').href = source;
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length-1;
     for (const [key,node] of nodes) {
-      node.classList.toggle('is-source',key === direction.from);
-      node.classList.toggle('is-target',key === direction.to);
+      node.classList.toggle('is-source',key === direction?.from);
+      node.classList.toggle('is-target',key === direction?.to);
       node.classList.remove('is-receiving');
     }
     for (const [key,edge] of edges) {
-      const active = key === (action || id);
+      const active = key === action;
       edge.classList.toggle('is-active',active);
       edge.classList.remove('is-acting');
-      edge.querySelector('.edge-line').setAttribute('marker-end',active?'url(#active-head)':'url(#arrow-head)');
+      edge.querySelector('.edge-line').setAttribute('marker-end',overview ? 'url(#pair-head-'+groups.indexOf(groupByCheck.get(key).group)+')' : active ? 'url(#active-head)' : 'url(#arrow-head)');
       if (active && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         edge.getBoundingClientRect();
         edge.classList.add('is-acting');
@@ -155,9 +193,8 @@
   function select() {
     stop();
     const key = location.hash.slice(1);
-    id = Object.hasOwn(scenarios,key) ? key : 'veto';
+    id = Object.hasOwn(scenarios,key) ? key : 'all-checks';
     position = 0;
-    $('share-status').textContent = '';
     render();
   }
   addEventListener('hashchange',select);
@@ -167,6 +204,12 @@
       if (link.getAttribute('href') !== location.hash) return;
       event.preventDefault();
       select();
+    });
+  }
+  for (const link of choices.values()) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      document.querySelector('.powers-modes').scrollIntoView({block:'start'});
     });
   }
   $('previous').addEventListener('click',() => { stop(); position--; render(); });
@@ -181,12 +224,6 @@
       render();
       if (position === scenarios[id].steps.length-1) stop();
     },5500);
-  });
-  $('share').addEventListener('click',async () => {
-    const url = new URL(location.href);
-    url.hash = id;
-    try { await navigator.clipboard.writeText(url.href); $('share-status').textContent = 'Scenario link copied.'; }
-    catch { $('share-status').textContent = url.href; }
   });
   select();
 })();

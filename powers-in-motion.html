@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="editorial-base.css">
 <link rel="stylesheet" href="course-header.css?v=20261127-class">
-<link rel="stylesheet" href="powers-in-motion.css?v=classroom-motion">
+<link rel="stylesheet" href="powers-in-motion.css?v=checks-overview">
 <script defer src="course-data.js?v=20261119-executive-branch-resource"></script>
 <script defer src="course-header.js?v=20261127-class"></script>
-<script defer src="powers-in-motion.js?v=classroom-motion"></script>
+<script defer src="powers-in-motion.js?v=checks-overview"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to diagram</a>
@@ -19,12 +19,13 @@
 <header class="powers-intro">
 <a class="unit-return" href="unit2.html?overview=1">Unit 2</a>
 <h1>Powers in <em>Motion</em></h1>
-<p>Choose a branch or arrow to see who can act, how another branch can respond, and what happens next.</p>
+<p>Select an arrow to follow a check step by step. Use All checks for the worksheet.</p>
 </header>
+<nav class="powers-modes" aria-label="Diagram view"><a id="all-checks" href="#all-checks">All checks</a></nav>
 <div class="powers-workspace">
 <section aria-label="Branch diagram" class="powers-map">
 <svg id="branch-map" viewBox="0 0 640 505" aria-label="Six directions of checks between Congress, the president, and the courts"></svg>
-<nav id="scenario-list" aria-label="Scenarios"></nav>
+
 </section>
 <section class="powers-panel" aria-labelledby="scenario-title">
 <p id="scenario-direction" class="label"></p>
@@ -39,10 +40,13 @@
 <button type="button" id="play">Play sequence</button>
 <button type="button" id="next">Next step</button>
 </div>
-<p class="powers-links"><a id="source">Read the source</a><button type="button" id="share">Copy scenario link</button></p>
-<p id="share-status" role="status"></p>
+
 </section>
 </div>
+<section class="powers-reference" aria-labelledby="checks-title">
+<h2 id="checks-title">Checks and balances</h2>
+<div id="scenario-list"></div>
+</section>
 <noscript><p>Enable JavaScript to explore the diagram, or read the <a href="docs/federalist-51.html">Federalist No. 51 guide</a>.</p></noscript>
 </main>
 </body>
