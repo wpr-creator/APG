@@ -27,6 +27,10 @@ Unit 0 · First Bell is shared across the courses. Keep its five lesson titles, 
 
 The editor’s GitHub token remains in that browser only. Never commit a token to this repository.
 
+## Maintainer handoff
+
+For work across devices, start with **APG RES: WEBSITE HANDOFF** in the school Drive under **~APG → RES**. Check the history and working tree in the relevant checkout before editing. The Drive handoff records verified deployments, decisions, and next actions. GitHub records source changes.
+
 ## Main content files
 
 - `index.html` — GOV-style APG application shell
