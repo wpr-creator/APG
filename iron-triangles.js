@@ -4,12 +4,12 @@ const scenarios = [
     shortActors: ['Congressional Committee', 'Federal Agency', 'Interest Group'],
     actors: ['Congressional committee', 'Federal agency', 'Interest group'],
     exchanges: [
-      ['Funding & authority', 'A committee can recommend how much money an agency receives and propose changes to what it is allowed to do. Congress must enact those changes. The committee can also hold oversight hearings.'],
-      ['Reports & expertise', 'An agency gives the committee data, testimony, and technical advice about how a law is working.'],
-      ['Hearings & access', 'A committee can invite an interest group to testify and consider its proposals when writing legislation.'],
-      ['Lobbying & support', 'An interest group tells lawmakers what policies it wants and why. It can rally members or publicly support lawmakers who share its goals.'],
-      ['Rules & enforcement', 'An agency writes and enforces rules that affect the people or businesses the group represents.'],
-      ['Data & comments', 'An interest group shares practical information and can comment on proposed rules.']
+      ['Funding & authority', 'Recommends funding and proposes changes to agency authority.'],
+      ['Reports & expertise', 'Shares data, reports, and expert advice.'],
+      ['Hearings & access', 'Invites testimony and considers policy proposals.'],
+      ['Lobbying & support', 'Pushes for policies and rallies political support.'],
+      ['Rules & enforcement', 'Writes and enforces rules that affect the group.'],
+      ['Data & comments', 'Shares industry or community data and comments on proposed rules.']
     ]
   },
   {
