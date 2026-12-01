@@ -96,10 +96,12 @@
 #arrow-labels button {
   position: absolute;
   z-index: 2;
-  transform: translate(-50%, -50%) rotate(var(--slope, 0deg));
-  border: 0;
-  border-radius: 3px;
-  padding: 5px 7px;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  inline-size: 38px;
+  block-size: 38px;
+  padding: 0;
   color: var(--ink);
   background: #e8ede0;
   font: 650 20px/1.15 'Public Sans', sans-serif;
@@ -107,8 +109,6 @@
   cursor: pointer;
 }
 #arrow-labels button:hover, #arrow-labels button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
-.arrow-0, .arrow-1 { --slope: -53deg; }
-.arrow-2, .arrow-3 { --slope: 53deg; }
 .arrow-0 { left: 28%; top: 44%; }
 .arrow-1 { left: 34%; top: 52%; }
 .arrow-2 { left: 73%; top: 44%; }

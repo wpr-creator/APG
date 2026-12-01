@@ -56,12 +56,9 @@
   stroke-linecap:round;
 }
 .map-node.is-target .building-art {stroke:#91412f}
+.edge-badge { fill:#f3f0e8; stroke:var(--pair-color); stroke-width:2; }
 .edge-caption {
   fill:#183630;
-  stroke:#f3f0e8;
-  stroke-width:8px;
-  stroke-linejoin:round;
-  paint-order:stroke fill;
   font:700 25px 'Public Sans',sans-serif;
   pointer-events:all;
 }

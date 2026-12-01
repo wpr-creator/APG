@@ -8,42 +8,42 @@
   const constitution = 'https://constitution.congress.gov/constitution/';
   // Each path points from the institution acting to the one receiving the action.
   const scenarios = {
-    veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:['Veto',.35],title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
+    veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:'Veto',labelPosition:.35,title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
       ['Congress passes the bill','The House and Senate pass the same text and send it to the president.'],
       ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
       ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
     ]},
-    override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:['Override|veto',.29],title:'Congress attempts an override',source:constitution+'article-1/',steps:[
+    override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:'Override|veto',labelPosition:.29,title:'Congress attempts an override',source:constitution+'article-1/',steps:[
       ['The veto comes back','The president returns the bill with objections. Neither chamber is required to vote again.','veto'],
       ['Both chambers must agree','The chamber where the bill began votes first. If it reaches two-thirds, the other chamber then votes.','override'],
       ['The threshold decides','If both chambers reach two-thirds of those voting, with a quorum present, the bill becomes law despite the veto. Otherwise, the override fails.','override']
     ]},
-    nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:['Nominate|judges',.32],title:'A president nominates a judge',source:constitution+'article-2/',steps:[
+    nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:'Nominate|judges',labelPosition:.32,title:'A president nominates a judge',source:constitution+'article-2/',steps:[
       ['A federal judgeship opens','The president selects a nominee for an Article III court.','nomination'],
       ['The Senate considers the nomination','The Senate can give or withhold its consent. The House does not vote on judicial confirmation.','confirmation'],
       ['The president can appoint','If the Senate consents, the president can appoint the judge. The judge may then decide cases independently.','nomination']
     ]},
-    confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:['Confirm judges',.5],title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
+    confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:'Confirm judges',labelPosition:.5,title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
       ['The president sends a nomination','The president sends the nomination to the Senate for its consent.'],
       ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','confirmation'],
       ['Consent opens the way to appointment','Confirmation lets the president complete the appointment. It does not give the Senate control over how the judge rules.','nomination']
     ]},
-    'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:['Review federal|laws',.5],title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
+    'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:'Review federal|laws',labelPosition:.5,title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
       ['A dispute reaches a court','A party in a case argues that a federal statute conflicts with the Constitution.'],
       ['The court weighs the conflict','If the Constitution and the law conflict, the court applies the Constitution. This is judicial review.','review-law'],
       ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.']
     ]},
-    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:['Review executive|actions',.50],title:'A court reviews executive action',source:constitution+'article-3/',steps:[
+    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:'Review executive|actions',labelPosition:.50,title:'A court reviews executive action',source:constitution+'article-3/',steps:[
       ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.'],
       ['The court decides the legal issue','A court with jurisdiction may block unlawful action through an appropriate remedy. The details depend on the case.','review-action'],
       ['The executive can respond','The administration may appeal or revise its action to address the ruling.']
     ]},
-    impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:['Impeach and|remove judges',.5],title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
+    impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:'Impeach and|remove judges',labelPosition:.5,title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
       ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','impeachment'],
       ['The Senate holds a trial','Conviction requires two-thirds of senators present.','impeachment'],
       ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.','impeachment']
     ]},
-    funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:['Agency|funding',.70],title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
+    funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Agency|funding',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
       ['The executive proposes a program','The administration may ask Congress to fund a new program.'],
       ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.','funding'],
       ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.']
@@ -125,17 +125,12 @@
     edge.append(graphic('path',{d:scenario.path,class:'edge-hit'}),graphic('path',{d:scenario.path,class:'edge-line',pathLength:1,'marker-end':'url(#arrow-head)'}));
     edge.append(graphic('path',{d:scenario.path,class:'edge-pulse',pathLength:1,'aria-hidden':'true'}));
     svg.append(edge);
-    const [caption, fraction] = scenario.label;
     const line = edge.querySelector('.edge-line');
-    const {x,y} = line.getPointAtLength(line.getTotalLength() * fraction);
-    const label = graphic('text',{class:'edge-caption','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true'});
-    const lines = (number + '. ' + caption).split('|');
-    for (const [index,text] of lines.entries()) {
-      const segment = graphic('tspan',{x,y:y+(index-(lines.length-1)/2)*27});
-      segment.textContent = text;
-      label.append(segment);
-    }
-    edge.append(label);
+    const {x,y} = line.getPointAtLength(line.getTotalLength() * scenario.labelPosition);
+    const badge = graphic('circle',{cx:x,cy:y,r:19,class:'edge-badge','aria-hidden':'true'});
+    const label = graphic('text',{x,y,class:'edge-caption','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true'});
+    label.textContent = number;
+    edge.append(badge,label);
     edges.set(id,edge);
   }
   for (const [id,branch] of Object.entries(branches)) {
@@ -163,10 +158,10 @@
     legend.hidden = !overview;
     $('scenario-title').hidden = overview;
     $('scenario-step').hidden = overview;
-    const {title,steps} = overview ? {title:'',steps:[['','']]} : scenarios[id];
+    const steps = overview ? [['','']] : scenarios[id].steps;
     const [heading,description,action] = steps[position];
     const direction = action ? scenarios[action] : null;
-    $('scenario-title').textContent = overview ? '' : (checkNumbers.indexOf(id) + 1) + '. ' + title;
+    $('scenario-title').textContent = overview ? '' : (checkNumbers.indexOf(id) + 1) + '. ' + scenarios[id].label.replace('|',' ');
     $('scenario-summary').textContent = overview ? '' : groupByCheck.get(id).summary;
     $('scenario-summary').hidden = overview;
     $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : '';

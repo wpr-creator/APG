@@ -381,7 +381,8 @@ const arrowButtons = directions.map((_, i) => {
   button.type = 'button';
   button.className = 'arrow-' + i;
   button.addEventListener('click', () => {
-    showResult(button.getAttribute('aria-label'), current.exchanges[i][1], [i]);
+    const [label, explanation] = current.exchanges[i];
+    showResult((i + 1) + '. ' + label, explanation, [i]);
   });
   labelPanel.append(button);
   return button;
@@ -496,7 +497,7 @@ function renderScenario(index, animate = false) {
     const [from, to] = directions[i];
     const direction = current.actors[from] + ' → ' + current.actors[to];
     const numberedLabel = (i + 1) + '. ' + label;
-    arrowButtons[i].textContent = numberedLabel;
+    arrowButtons[i].textContent = i + 1;
     arrowButtons[i].setAttribute('aria-label', numberedLabel + ' · ' + direction);
     const item = element('li', '');
     item.append(element('h3', numberedLabel), element('strong', direction), element('p', explanation));
