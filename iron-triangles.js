@@ -416,7 +416,6 @@ function showResult(title, explanation, active, source) {
 }
 
 const networkView = byId('iron-network-view');
-const networkButton = byId('iron-network');
 const triangleView = map.closest('.iron-layout');
 const exchangeView = list.closest('.iron-exchanges');
 
@@ -424,13 +423,11 @@ function renderNetwork(show = false) {
   networkView.hidden = !show;
   triangleView.hidden = show;
   exchangeView.hidden = show;
-  networkButton.hidden = show || !current.issueNetwork?.length;
-  byId('iron-back').hidden = !show || Boolean(current.network);
   byId('example-actions').hidden = show || !current.actions?.length;
   showResult('', '', []);
   if (!show) return;
 
-  const people = current.network || current.issueNetwork;
+  const people = current.network;
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
   byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source]) => {
@@ -572,7 +569,17 @@ viewport.addEventListener('keydown', event => {
   event.preventDefault();
 });
 
-for (const [index, scenario] of scenarios.entries()) caseControl.add(new Option(scenario.title, index));
+const triangleCases = document.createElement('optgroup');
+triangleCases.label = 'Iron triangles';
+const networkCases = document.createElement('optgroup');
+networkCases.label = 'Issue networks';
+caseControl.add(new Option(scenarios[0].title, 0));
+for (const [index, scenario] of scenarios.entries()) {
+  if (index === 0) continue;
+  const group = scenario.network ? networkCases : triangleCases;
+  group.append(new Option(scenario.title, index));
+}
+caseControl.append(triangleCases, networkCases);
 caseControl.addEventListener('change', () => {
   renderScenario(Number(caseControl.value), true);
   fitDiagram();
@@ -580,15 +587,6 @@ caseControl.addEventListener('change', () => {
 byId('iron-play').addEventListener('click', () => {
   const [title, affected, explanation] = current.actions[Number(actionControl.value)];
   showResult(title, explanation, affected);
-});
-networkButton.addEventListener('click', () => {
-  renderNetwork(true);
-  fitDiagram();
-});
-byId('iron-back').addEventListener('click', () => {
-  renderNetwork();
-  fitDiagram();
-  networkButton.focus({preventScroll:true});
 });
 byId('iron-close').addEventListener('click', () => {
   const selected = viewport.querySelector('button[aria-pressed="true"]');
