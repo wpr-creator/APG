@@ -150,20 +150,21 @@ function renderScoreComparison(board) {
   return;
  }
 
- const bins = Array(state.ids.length).fill(0);
- for (const score of scores) bins[Math.min(Math.floor(score / 100), bins.length - 1)]++;
  const below = scores.filter(score => score < own).length;
- const tied = scores.filter(score => score === own).length - 1;
  const others = scores.length - 1;
- const comparison = others ? 'Ahead of ' + below + ' of ' + others + ' other players' + (tied ? ' · tied with ' + tied : '') + '.' : 'You’re the first player to finish.';
- const label = 'Today’s scores. Your score: ' + own + ' points. ' + comparison;
+ const comparison = others
+  ? 'You scored higher than ' + Math.floor(100 * below / others) + '% of other players.'
+  : 'You’re the first player to finish.';
  status.textContent = comparison;
- svg.setAttribute('aria-label', label);
+ svg.setAttribute('aria-label', 'Smoothed distribution of ' + scores.length + ' completed climbs. Your score: ' + own + ' points. ' + comparison);
  svg.hidden = false;
 
+ // Each completed climb contributes a bump centered on its actual score.
+ const density = points => scores.reduce((sum, score) => sum + Math.exp(-0.5 * ((points - score) / 45) ** 2), 0);
+ const samples = Array.from({length:maximum / 5 + 1}, (_, i) => density(i * 5));
+ const peak = Math.max(...samples);
  const x = points => 28 + points * 306 / maximum;
- const peak = Math.max(...bins);
- const y = count => 104 - count * 76 / peak;
+ const y = value => 104 - value * 73 / peak;
  const draw = (tag, attributes, value = '', parent = svg) => {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, data] of Object.entries(attributes)) node.setAttribute(key, data);
@@ -172,21 +173,17 @@ function renderScoreComparison(board) {
   return node;
  };
 
- for (const count of [0, peak]) {
-  draw('line', {x1:x(0), x2:x(maximum), y1:y(count), y2:y(count), class:'climb-grid'});
-  draw('text', {x:21, y:y(count)+3, 'text-anchor':'end'}, count);
- }
- bins.forEach((count, i) => {
-  const start = i * 100;
-  const end = start + 100;
-  const bar = draw('rect', {x:x(start)+2, y:y(count), width:x(end)-x(start)-4, height:104-y(count), rx:2, class:'distribution-bar'});
-  draw('title', {}, start + '–' + (i === bins.length - 1 ? end : end - 1) + ' points: ' + count + ' players', bar);
- });
+ draw('line', {x1:x(0), x2:x(maximum), y1:104, y2:104, class:'climb-grid'});
+ const curve = samples.map((value, i) => x(i * 5).toFixed(2) + ',' + y(value).toFixed(2)).join(' ');
+ draw('polygon', {points:x(0)+',104 '+curve+' '+x(maximum)+',104', class:'distribution-area'});
+ draw('polyline', {points:curve, class:'distribution-curve'});
  for (const points of [0, 200, 400, 600, maximum].filter((points, i, ticks) => points <= maximum && ticks.indexOf(points) === i)) {
   draw('text', {x:x(points), y:123, 'text-anchor':'middle'}, points);
  }
  const marker = x(own);
- draw('line', {x1:marker, x2:marker, y1:22, y2:105, class:'distribution-marker'});
+ const markerY = y(density(own));
+ draw('line', {x1:marker, x2:marker, y1:markerY, y2:104, class:'distribution-marker'});
+ draw('circle', {cx:marker, cy:markerY, r:4, class:'distribution-dot'});
  draw('text', {x:Math.max(49, Math.min(313, marker)), y:14, 'text-anchor':'middle', class:'distribution-you'}, 'You · ' + own);
 }
 
