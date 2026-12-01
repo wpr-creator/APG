@@ -41,9 +41,9 @@ function numberedSchedule(today, calendar) {
       break;
     }
     activeDate = day;
-    number++;
+    if (!calendar.variations?.[day]) number++;
   }
-  return {today,activeDate,open:activeDate===today,nextDate,number:number||null,nextNumber:nextDate?number+1:null};
+  return {today,activeDate,open:activeDate===today,nextDate,number:number||null,nextNumber:nextDate?number+(calendar.variations?.[nextDate]?0:1):null};
 }
 function gameNumber(day, calendar) {
   if (!calendar || day < calendar.firstGame || day > calendar.lastSchoolDay) return null;

@@ -3112,7 +3112,7 @@
     "apTopics": [
       "1.7"
     ],
-    "prompt": "Name a category of government power: national, state, or shared.",
+    "prompt": "Name a category of power based on which level of government can exercise it.",
     "hint": "Name one thing that fits.",
     "href": "lesson-1-5.html",
     "answers": [

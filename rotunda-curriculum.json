@@ -56,6 +56,15 @@
   ],
   "minimumAnswerGroups": 2,
   "dailyOverrides": {
+    "2026-12-01": [
+      "trivia-levels-of-government",
+      "trivia-presidents-first-william",
+      "trivia-presidential-duties",
+      "trivia-legislative-offices",
+      "trivia-districting-terms",
+      "trivia-policy-agenda-tools",
+      "trivia-numbered-federalist-70-unity-advantages"
+    ],
     "2026-11-19": [
       "trivia-presidents",
       "trivia-states-letter-m",
@@ -91,6 +100,9 @@
   "schoolCalendar": {
     "firstGame": "2026-11-30",
     "lastSchoolDay": "2027-05-27",
+    "variations": {
+      "2026-12-01": "Variation B"
+    },
     "gameWeekdays": [1, 2, 4, 5],
     "closures": [
       [

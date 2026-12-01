@@ -47,22 +47,27 @@ const getSchoolDay = day => E.schoolSchedule(new Date(day+'T12:00:00Z'),calendar
 for (const [day,open,number,next] of [
  ['2026-11-28',false,null,'2026-11-30'],
  ['2026-11-30',true,1,'2026-12-01'],
- ['2026-12-02',false,2,'2026-12-03'],
- ['2026-12-03',true,3,'2026-12-04'],
- ['2026-12-05',false,4,'2026-12-07'],
- ['2026-12-18',true,12,'2027-01-05'],
- ['2027-01-04',false,12,'2027-01-05'],
- ['2027-01-05',true,13,'2027-01-07'],
- ['2027-01-18',false,19,'2027-01-19'],
- ['2027-02-12',false,33,'2027-02-16'],
- ['2027-02-15',false,33,'2027-02-16'],
- ['2027-03-29',false,56,'2027-04-05'],
- ['2027-05-28',false,87,null]
+ ['2026-12-01',true,1,'2026-12-03'],
+ ['2026-12-02',false,1,'2026-12-03'],
+ ['2026-12-03',true,2,'2026-12-04'],
+ ['2026-12-05',false,3,'2026-12-07'],
+ ['2026-12-18',true,11,'2027-01-05'],
+ ['2027-01-04',false,11,'2027-01-05'],
+ ['2027-01-05',true,12,'2027-01-07'],
+ ['2027-01-18',false,18,'2027-01-19'],
+ ['2027-02-12',false,32,'2027-02-16'],
+ ['2027-02-15',false,32,'2027-02-16'],
+ ['2027-03-29',false,55,'2027-04-05'],
+ ['2027-05-28',false,86,null]
 ]) {
  const actual = getSchoolDay(day);
  assert.deepEqual([actual.open,actual.number,actual.nextDate],[open,number,next],day);
 }
 const rounds = E.courseDeck(bank,school,calendar.firstGame);
 assert.deepEqual(rounds.map(p=>p.difficulty),school.roundDifficulties);
-assert.notDeepEqual(rounds.map(p=>p.id),E.courseDeck(bank,school,'2026-12-01').map(p=>p.id));
+const variation = E.courseDeck(bank,school,'2026-12-01');
+assert.deepEqual(variation.map(p=>p.difficulty),school.roundDifficulties);
+assert.ok(variation.every(p=>!rounds.some(original=>original.id===p.id)));
+assert.equal(getSchoolDay('2026-11-30').nextNumber,1);
+assert.equal(getSchoolDay('2026-12-01').nextNumber,2);
 console.log('Numbered school-day calendar and deck rotation passed.');

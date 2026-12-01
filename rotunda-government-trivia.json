@@ -7,7 +7,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with M.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -325,7 +325,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with T.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -657,7 +657,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with H.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -992,7 +992,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with J.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -1319,7 +1319,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with C.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -1644,7 +1644,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with R.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -1964,7 +1964,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president whose last name starts with B.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -2292,8 +2292,8 @@
     "apTopics": [
       "2.4"
     ],
-    "prompt": "Name a U.S. president whose first name is James.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "prompt": "Give the last name of a U.S. president whose first name is James.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -2631,8 +2631,8 @@
     "apTopics": [
       "2.4"
     ],
-    "prompt": "Name a U.S. president whose first name is John.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "prompt": "Give the last name of a U.S. president whose first name is John.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -2958,8 +2958,8 @@
     "apTopics": [
       "2.4"
     ],
-    "prompt": "Name a U.S. president whose first name is William.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "prompt": "Give the last name of a U.S. president whose first name is William.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -3283,8 +3283,8 @@
     "apTopics": [
       "2.4"
     ],
-    "prompt": "Name a U.S. president whose first name is George.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "prompt": "Give the last name of a U.S. president whose first name is George.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -3606,7 +3606,7 @@
       "2.4"
     ],
     "prompt": "Name one of the first five U.S. presidents.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -3938,7 +3938,7 @@
       "2.4"
     ],
     "prompt": "Name one of the first ten U.S. presidents.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -4307,7 +4307,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who served at any time from January 1, 2000 through January 20, 2025.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -4664,7 +4664,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who served at any time during the 1900s (1900–1999).",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -5061,7 +5061,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who took office before 1820.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -5393,7 +5393,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who also served as a U.S. senator.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -5813,7 +5813,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who also served as vice president.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -6217,7 +6217,7 @@
       "2.4"
     ],
     "prompt": "Name a vice president who became president when the president died or resigned.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -6579,7 +6579,7 @@
       "2.4"
     ],
     "prompt": "Name a president pictured on one of the seven current U.S. paper-money denominations.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -6910,8 +6910,8 @@
     "apTopics": [
       "2.4"
     ],
-    "prompt": "Name a U.S. president whose first name is John or James.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "prompt": "Give the last name of a U.S. president whose first name is John or James.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -7280,7 +7280,7 @@
       "2.4"
     ],
     "prompt": "Name a U.S. president who served before Abraham Lincoln.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {
@@ -7684,7 +7684,7 @@
       "2.4"
     ],
     "prompt": "Name a last name shared by more than one U.S. president.",
-    "hint": "Give one president who fits. A last name or familiar nickname is fine; choose a full name if asked.",
+    "hint": "Give one president who fits. A last name or familiar nickname is fine if it identifies one person. Use a full name when needed.",
     "href": "presidential-library.html",
     "answers": [
       {

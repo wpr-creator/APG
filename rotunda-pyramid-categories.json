@@ -2,7 +2,7 @@
   {
     "id": "trivia-notes-founding-principles",
     "unit": 1,
-    "prompt": "Name one of these constitutional principles: power comes from the people, government is limited, branches have separate jobs, branches restrain each other, or levels share power.",
+    "prompt": "Name a constitutional principle that shapes how government power is granted or limited.",
     "hint": "Name the principle, rather than an example.",
     "href": "lesson-1-2.html",
     "answers": [

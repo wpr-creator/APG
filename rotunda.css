@@ -16,7 +16,7 @@ body[data-motion="full"] .climb-track span{transition:width .55s ease}body[data-
 @media(max-height:740px) and (min-width:701px){.scene-caption{top:11svh}.scene-caption h1{font-size:84px}body[data-stage="welcome"] .game-panel{top:43%;transform:translate(-50%,-8%);padding:19px 24px}body[data-stage="round"] .game-panel{padding:16px 23px;top:52%}.round-top{margin-bottom:0}#prompt{font-size:26px;margin-bottom:15px}.game-panel{max-height:calc(100svh - 200px)}body[data-stage="finish"] .game-panel{top:158px;padding:16px 24px;max-height:calc(100svh - 175px)}#finish-title{font-size:28px}.finish-score{font-size:50px;margin:8px 0}.finish-stats{padding:8px 0;margin:10px 0}#finish-rounds{height:105px;margin-top:12px}#finish-description{display:none}}
 body[data-stage="finish"] .scene-shade{background:#0b2336b0}body[data-stage="finish"] .game-panel{background:transparent;border:0;box-shadow:none}body[data-stage="finish"] #finish-rounds button{background:#d4ae4d55}
 
-#answer-choices{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}#answer-choices p{width:100%;margin:0;font-size:13px;color:var(--muted)}#answer-choices button{border:1px solid #8caaa1;background:#20434d;color:#f4e9c9;padding:10px 13px;font-size:13px}#suggestion{font-size:13px;background:none;color:#c5e7d7;border:1px solid #719a8a66;padding:10px;margin-top:12px;text-align:left}#suggestion:hover,#answer-choices button:hover{background:#315c60}
+#suggestion{font-size:13px;background:none;color:#c5e7d7;border:1px solid #719a8a66;padding:10px;margin-top:12px;text-align:left}#suggestion:hover,
 
 /* Crisp illustration, soft light, and restrained glass over the illustrated room. */
 .game-header{background:#102a35d9;backdrop-filter:blur(8px)}
