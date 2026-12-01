@@ -1,6 +1,6 @@
 {
   "id": "government-categories-20261119",
-  "label": "Unit 1 · Unit 2 through Lesson 2.3",
+  "label": "Unit 1 \u00b7 Unit 2 through Lesson 2.3",
   "apTopicLimit": "2.7",
   "lessons": [
     "1.1",
@@ -19,12 +19,12 @@
   "weekdaysOnly": true,
   "promptsPerDay": 7,
   "secondsPerPrompt": 25,
-  "bankSize": 140,
+  "bankSize": 148,
   "revision": "government-categories-20261120-pyramid",
   "effectiveFrom": "2026-11-19",
   "previous": {
     "id": "course-through-2-3-notes-157",
-    "label": "Unit 1 · Unit 2 through Lesson 2.3",
+    "label": "Unit 1 \u00b7 Unit 2 through Lesson 2.3",
     "apTopicLimit": "2.7",
     "lessons": [
       "1.1",
@@ -103,7 +103,12 @@
     "variations": {
       "2026-12-01": "Variation B"
     },
-    "gameWeekdays": [1, 2, 4, 5],
+    "gameWeekdays": [
+      1,
+      2,
+      4,
+      5
+    ],
     "closures": [
       [
         "2026-12-21",
@@ -123,13 +128,23 @@
       [
         "2027-02-12",
         "2027-02-15",
-        "Presidents’ Day"
+        "Presidents\u2019 Day"
       ],
       [
         "2027-03-29",
         "2027-04-02",
         "Spring Break"
       ]
+    ]
+  },
+  "rotationReview": {
+    "effectiveFrom": "2026-12-03",
+    "retired": [
+      "trivia-notes-strict-scrutiny-elements",
+      "trivia-policy-agenda-tools",
+      "trivia-first-five-presidents",
+      "trivia-federal-elected-jobs",
+      "trivia-notes-unity"
     ]
   }
 }

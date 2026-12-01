@@ -105,3 +105,7 @@ body[data-stage="welcome"] .game-panel{width:min(900px,calc(100% - 32px));max-wi
  #welcome .rotunda-roster{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
  #welcome #start{width:100%;min-width:0}
 }
+
+#hud-score-label{letter-spacing:0;font-size:clamp(8px,1vw,11px)}
+#finish-score-note{font-size:13px;color:var(--muted);margin:6px auto;max-width:46ch}
+#finish-score-note:empty{display:none}

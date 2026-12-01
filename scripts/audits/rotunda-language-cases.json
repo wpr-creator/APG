@@ -924,7 +924,15 @@
       "policy-agenda-tools",
       "executive agreement",
       "Executive agreement"
-    ]
+    ],
+    ["shaw-legal-concepts", "race cannot predominate without a compelling reason", "Compelling reason"],
+    ["summit-articles-weakness", "regulate trade between states", "Power to regulate interstate commerce"],
+    ["summit-war-powers", "fund the military", "Raise and support armies"],
+    ["summit-baker-logic", "courts can hear it", "Justiciability"],
+    ["summit-impeachment-roles", "house brings charges", "House impeaches"],
+    ["summit-presidential-checks", "appoint an ambassador", "Make a principal-officer appointment"],
+    ["summit-constitutional-prohibitions", "retroactive criminal law", "Ex post facto law"],
+    ["summit-tax-federalism", "tax the bank", "Maryland taxed the national bank"]
   ],
   "choices": [
     [

@@ -900,7 +900,7 @@
     },
     {
       "id": "trivia-founding-documents",
-      "prompt": "Name a founding document or political text .",
+      "prompt": "Name a founding document or political text from Unit 1.",
       "rationale": "Foundational texts and the currently taught Federalist 70 are familiar; the less prominent Federalist 39 earns the largest bonus.",
       "answers": [
         {
@@ -962,7 +962,7 @@
     },
     {
       "id": "trivia-government-levels",
-      "prompt": "Name a category of government power: national, state, or shared.",
+      "prompt": "Name a category of power based on which level of government can exercise it.",
       "rationale": "Delegated, reserved and concurrent powers get a modest graduated spread; none is treated as exceptional trivia.",
       "answers": [
         {
@@ -1196,6 +1196,11 @@
           "id": "2",
           "label": "Try impeachments",
           "basePoints": 60
+        },
+        {
+          "id": "elect-vice-president",
+          "label": "Elect the vice president in a contingent election",
+          "basePoints": 100
         }
       ]
     },
@@ -1486,7 +1491,7 @@
     },
     {
       "id": "trivia-presidents-first-james",
-      "prompt": "Name a U.S. president whose first name is James.",
+      "prompt": "Give the last name of a U.S. president whose first name is James.",
       "rationale": "Madison and Monroe are accessible; Polk, Buchanan and Garfield are progressively less recalled; James Carter is also accepted.",
       "answers": [
         {
@@ -1523,7 +1528,7 @@
     },
     {
       "id": "trivia-presidents-first-john",
-      "prompt": "Name a U.S. president whose first name is John.",
+      "prompt": "Give the last name of a U.S. president whose first name is John.",
       "rationale": "Kennedy and Adams are accessible; John Quincy Adams and Tyler require more recall.",
       "answers": [
         {
@@ -1550,7 +1555,7 @@
     },
     {
       "id": "trivia-presidents-first-william",
-      "prompt": "Name a U.S. president whose first name is William.",
+      "prompt": "Give the last name of a U.S. president whose first name is William.",
       "rationale": "Bill Clinton is accessible; Taft, McKinley and Harrison require more recall.",
       "answers": [
         {
@@ -1577,7 +1582,7 @@
     },
     {
       "id": "trivia-presidents-first-george",
-      "prompt": "Name a U.S. president whose first name is George.",
+      "prompt": "Give the last name of a U.S. president whose first name is George.",
       "rationale": "Washington is immediate; the two Bush administrations earn modest larger steps.",
       "answers": [
         {
@@ -2102,7 +2107,7 @@
     },
     {
       "id": "trivia-presidents-johns-james",
-      "prompt": "Name a U.S. president whose first name is John or James.",
+      "prompt": "Give the last name of a U.S. president whose first name is John or James.",
       "rationale": "Kennedy, Adams and Madison are accessible; Garfield, Buchanan and Tyler require broader recall.",
       "answers": [
         {
@@ -3994,7 +3999,7 @@
     },
     {
       "id": "trivia-notes-founding-principles",
-      "prompt": "Name one of these constitutional principles: power comes from the people, government is limited, branches have separate jobs, branches restrain each other, or levels share power.",
+      "prompt": "Name a constitutional principle that shapes how government power is granted or limited.",
       "rationale": "These five core founding principles are all central course vocabulary; equal rewards avoid arbitrary list-order scoring.",
       "answers": [
         {
@@ -6079,6 +6084,167 @@
           "id": "4",
           "label": "Accountability",
           "basePoints": 40
+        }
+      ]
+    },
+    {
+      "id": "trivia-shaw-legal-concepts",
+      "prompt": "Name a constitutional issue or legal standard tied to Shaw v. Reno and racial redistricting.",
+      "rationale": "Racial gerrymandering is the most direct classroom answer. The constitutional claim and elements of the legal test are more specific recalls.",
+      "answers": [
+        {
+          "id": "racial-gerrymandering",
+          "label": "Racial gerrymandering",
+          "basePoints": 20
+        },
+        {
+          "id": "equal-protection",
+          "label": "Equal protection",
+          "basePoints": 80
+        },
+        {
+          "id": "strict-scrutiny",
+          "label": "Strict scrutiny",
+          "basePoints": 100
+        },
+        {
+          "id": "0",
+          "label": "Compelling reason",
+          "basePoints": 80
+        },
+        {
+          "id": "1",
+          "label": "Narrow tailoring",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-articles-weakness",
+      "prompt": "Name one missing national power under the Articles of Confederation that made it hard to raise revenue or manage trade.",
+      "rationale": "Students most often recall the inability to tax. The precise weakness in interstate commerce is a less commonly recalled alternative.",
+      "answers": [
+        {
+          "id": "tax",
+          "label": "Power to tax",
+          "basePoints": 20
+        },
+        {
+          "id": "trade",
+          "label": "Power to regulate interstate commerce",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-war-powers",
+      "prompt": "Name a constitutional military power assigned to Congress, even though the president commands the armed forces.",
+      "rationale": "Declaring war is the familiar contrast with commander in chief. Funding and regulating forces require progressively more specific recall.",
+      "answers": [
+        {
+          "id": "war",
+          "label": "Declare war",
+          "basePoints": 20
+        },
+        {
+          "id": "armies",
+          "label": "Raise and support armies",
+          "basePoints": 60
+        },
+        {
+          "id": "navy",
+          "label": "Provide and maintain a navy",
+          "basePoints": 80
+        },
+        {
+          "id": "rules",
+          "label": "Make rules for the armed forces",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-baker-logic",
+      "prompt": "Name the constitutional basis of the claim in Baker v. Carr or the principle that let courts hear it.",
+      "rationale": "The familiar Fourteenth Amendment claim earns the starting reward. Justiciability identifies the procedural principle that let the case proceed.",
+      "answers": [
+        {
+          "id": "equal",
+          "label": "Equal Protection Clause",
+          "basePoints": 20
+        },
+        {
+          "id": "justiciability",
+          "label": "Justiciability",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-impeachment-roles",
+      "prompt": "Name one constitutional role a chamber of Congress has in impeachment and removal.",
+      "rationale": "Bringing impeachment charges is the most familiar use of the term. The Senate trial is a distinct constitutional role.",
+      "answers": [
+        {
+          "id": "house",
+          "label": "House impeaches",
+          "basePoints": 20
+        },
+        {
+          "id": "senate",
+          "label": "Senate tries impeachments",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-presidential-checks",
+      "prompt": "Name an action a president can take only with the Senate’s advice and consent under Article II.",
+      "rationale": "Treaties supply the familiar example. A principal-officer appointment is a distinct application of advice and consent.",
+      "answers": [
+        {
+          "id": "treaty",
+          "label": "Make a treaty",
+          "basePoints": 20
+        },
+        {
+          "id": "appointments",
+          "label": "Make a principal-officer appointment",
+          "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-constitutional-prohibitions",
+      "prompt": "Name a kind of law Congress is forbidden to pass under Article I, Section 9.",
+      "rationale": "Retroactive criminal laws are typically easier to recall than the distinction between a bill of attainder and a judicial trial.",
+      "answers": [
+        {
+          "id": "attainder",
+          "label": "Bill of attainder",
+          "basePoints": 80
+        },
+        {
+          "id": "ex-post",
+          "label": "Ex post facto law",
+          "basePoints": 20
+        }
+      ]
+    },
+    {
+      "id": "trivia-summit-tax-federalism",
+      "prompt": "In McCulloch v. Maryland, name either action at the center of the dispute over federal power.",
+      "rationale": "Students commonly recall the national bank first. Identifying Maryland’s tax connects the other side of the case to federal supremacy.",
+      "answers": [
+        {
+          "id": "bank",
+          "label": "Congress created a national bank",
+          "basePoints": 20
+        },
+        {
+          "id": "tax",
+          "label": "Maryland taxed the national bank",
+          "basePoints": 60
         }
       ]
     }

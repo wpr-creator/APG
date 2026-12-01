@@ -7,3 +7,18 @@ assert.deepEqual(bank.filter(p=>!seen.has(p.id)).map(p=>p.id),[],'The draw must 
 const flags=bank.find(p=>p.id==='trivia-flag-star-counts'),counts=[13,15,20,21,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,43,44,45,46,48,49,50];assert.deepEqual(flags.answers.map(a=>Number(a.id.slice(6))),counts);for(let i=0;i<=100;i++)assert.equal(E.match(flags,String(i)).type,counts.includes(i)?'correct':'miss','Official flag star count '+i);assert.equal(E.match(flags,'thirty nine').type,'miss');assert.equal(E.match(flags,'fifty stars').answer.id,'stars-50');
 for(const [id,input]of [['notes-amendment-proposals','Congress'],['notes-madison-resistance','powers'],['notes-federalist-39-national','House'],['notes-federalist-39-federal','Senate']])assert.equal(E.match(bank.find(p=>p.id==='trivia-'+id),input).type,'miss','Summit requires the actual concept: '+input);
 console.log('Pyramid: two years of deterministic weekday climbs, all seven rising levels, every category drawn, notes-based two/three-answer summits and all official flag counts passed.');
+
+const retired=new Set(c.rotationReview.retired);
+const signature=p=>p.answers.map(a=>E.normalize(a.label)).sort().join('|');
+const summits=new Set();
+for(const date=new Date('2026-11-30T20:00:00Z');date<=new Date('2027-05-27T20:00:00Z');date.setUTCDate(date.getUTCDate()+1)){
+ const day=E.dateKey(date),scored=E.courseDeck(bank,c,day),guest=E.guestDeck(bank,c,day);
+ assert.deepEqual(guest.map(p=>p.difficulty),c.roundDifficulties,day);
+ assert.ok(guest.every(p=>!scored.some(q=>p.id===q.id||signature(p)===signature(q))),day);
+ if(day>=c.rotationReview.effectiveFrom&&E.gameNumber(day,c.schoolCalendar)){
+  assert.ok(scored.every(p=>!retired.has(p.id)),day);
+  summits.add(scored[6].id);
+ }
+}
+assert.ok(summits.size>=18,'New summit questions spread out the school-year rotation');
+console.log('Guest decks are distinct, retired duplicates stay out of scored play, and summit rotation expands.');

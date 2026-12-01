@@ -2163,10 +2163,15 @@
           "chief executive",
           "direct federal agencies",
           "carry out laws",
-          "enforce laws"
+          "enforce laws",
+          "Faithfully execute the laws",
+          "take care that the laws are faithfully executed",
+          "enforce federal laws",
+          "faithful execution",
+          "carry out federal laws"
         ],
         "basePoints": 20,
-        "explanation": "Lead the executive branch."
+        "explanation": "As head of the executive branch, the president directs federal agencies and must take care that the laws are faithfully executed."
       },
       {
         "id": "command-the-armed-forces",
@@ -2663,7 +2668,9 @@
         "label": "Executive Office of the President",
         "aliases": [
           "eop",
-          "executive office"
+          "executive office",
+          "national security advisor",
+          "national security adviser"
         ],
         "explanation": "Offices that help the president with policy, budgets, and national security by bringing information together for presidential decisions.",
         "basePoints": 80
@@ -2671,7 +2678,12 @@
       {
         "id": "3",
         "label": "White House Staff",
-        "aliases": [],
+        "aliases": [
+          "chief of staff",
+          "White House chief of staff",
+          "press secretary",
+          "White House press secretary"
+        ],
         "explanation": "Close presidential advisers who help manage the president’s schedule, choices, and public message. Many do not require Senate confirmation.",
         "basePoints": 60
       }
@@ -2693,7 +2705,7 @@
       "1.3",
       "1.4"
     ],
-    "prompt": "Name a founding document or political text .",
+    "prompt": "Name a founding document or political text from Unit 1.",
     "hint": "Name one thing that fits.",
     "href": "lesson-1-3.html",
     "answers": [
@@ -4852,6 +4864,17 @@
         ],
         "explanation": "The House impeaches; the Senate holds the trial. Conviction requires two-thirds of senators present.",
         "basePoints": 60
+      },
+      {
+        "id": "elect-vice-president",
+        "label": "Elect the vice president in a contingent election",
+        "aliases": [
+          "elect the vice president",
+          "choose the vice president",
+          "contingent election for vice president"
+        ],
+        "explanation": "The Twelfth Amendment gives the Senate this choice when no vice-presidential candidate wins a majority of electoral votes.",
+        "basePoints": 100
       }
     ],
     "difficulty": 6,
