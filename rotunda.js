@@ -124,18 +124,67 @@ $('#suggestion').addEventListener('click',()=>{if(suggestion)accept(suggestion);
 $('#reveal').addEventListener('click',()=>{if(!record()&&!busy)submitAnswer('');});$('#explore').addEventListener('click',showAnswers);
 
 async function climbAnimation(points){
- ascending=true;const to=totalPoints(),from=Math.max(0,to-points);document.body.dataset.stage='ascent';$('#game').setAttribute('aria-busy','true');$('#game').inert=true;$('#ascent-overlay').hidden=false;$('#skip-ascent').focus({preventScroll:true});document.body.dataset.ascentTier=tiers[points][1];$('#ascent-award').textContent=tiers[points][0].toUpperCase();$('#ascent-gain').textContent='+'+points;$('#ascent-answer').textContent=current().answers.find(a=>a.id===record().answer)?.label||'';$('#ascent-rank').textContent=levelFor(from);$('#ascent-crossing').textContent='';$('#ascent-status').textContent='Ascending the Rotunda.';updateClimb(false);audio.play('rise',points);
+ ascending=true;const to=totalPoints(),from=Math.max(0,to-points);document.body.dataset.stage='ascent';$('#game').setAttribute('aria-busy','true');$('#game').inert=true;$('#ascent-overlay').hidden=false;$('#skip-ascent').focus({preventScroll:true});document.body.dataset.ascentTier=tiers[points][1];$('#ascent-award').textContent=tiers[points][0].toUpperCase();$('#ascent-gain').textContent='+'+points;$('#ascent-answer').textContent=current().answers.find(a=>a.id===record().answer)?.label||'';$('#ascent-rank').textContent=levelFor(from);$('#ascent-crossing').textContent='';$('#ascent-landing').textContent=scene?.locationFor(from).name||'';$('#ascent-status').textContent='Ascending the Rotunda.';updateClimb(false);audio.play('rise',points);
  try{if(scene?.ascend)await scene.ascend(from,to,points);}finally{ascending=false;$('#ascent-overlay').hidden=true;$('#game').removeAttribute('aria-busy');$('#game').inert=false;$('#ascent-status').textContent=levelFor(to)+' · '+to+' points.';}
 }
 $('#skip-ascent').addEventListener('click',()=>scene?.skipAscent());
 document.addEventListener('keydown',e=>{if(ascending&&e.key==='Escape'){e.preventDefault();scene?.skipAscent();}});
-function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.mode==='guest'?'Guest · score is not posted':state.nickname+' · '+gameTitle(state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);const top=state.responses.find(r=>r?.correct&&r.points===best),q=top&&bank.find(q=>q.id===state.ids[state.responses.indexOf(top)]),a=q?.answers.find(a=>a.id===top.answer);$('#finish-description').textContent=a?'Best answer: '+a.label+' · '+tiers[best][0]:'';}
+function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.mode==='guest'?'Guest · score is not posted':state.nickname+' · '+gameTitle(state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?' · '+scene.locationFor(points).name:'';const top=state.responses.find(r=>r?.correct&&r.points===best),q=top&&bank.find(q=>q.id===state.ids[state.responses.indexOf(top)]),a=q?.answers.find(a=>a.id===top.answer);$('#finish-description').textContent=a?'Best answer: '+a.label+' · '+tiers[best][0]:'';}
 
 function renderFinishScores(){
  finishSummary();$('#finish-title').textContent=levelFor(totalPoints());$('#finish-score').textContent=totalPoints()+' points';$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':state.mode==='guest'?'PRACTICE SCORE':'Checking leaderboard…';
- const rounds=$('#finish-rounds');rounds.replaceChildren();state.responses.forEach((r,i)=>{const item=document.createElement('button'),value=document.createElement('strong'),label=document.createElement('span');item.type='button';item.style.setProperty('--points',r?.points||0);item.setAttribute('aria-label','Round '+(i+1)+': '+(r?.points||0)+' points');item.addEventListener('click',()=>{$('#finish-details').open=true;const row=$('#recap').children[i];if(row){row.open=true;row.scrollIntoView({block:'nearest',behavior:'instant'});}});item.dataset.tier=(tiers[r?.points||0]||tiers[0])[1];value.textContent='+'+(r?.points||0);label.textContent=String(i+1);item.append(value,label);rounds.append(item);});
- const svg=$('#finish-height'),ns='http://www.w3.org/2000/svg';svg.replaceChildren();svg.setAttribute('aria-label','Your height: '+totalPoints()+' of 700 points');const add=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(text)n.textContent=text;svg.append(n);};add('line',{x1:10,y1:12,x2:690,y2:12,stroke:'#729a96'});for(let n=0;n<=700;n+=100){const x=10+n/700*680;add('line',{x1:x,y1:8,x2:x,y2:17,stroke:'#729a96'});add('text',{x,y:36,'text-anchor':n===0?'start':n===700?'end':'middle'},String(n));}add('path',{d:'M '+(10+Math.min(700,totalPoints())/700*680)+' 0 l -6 8 h 12 z',fill:'#f0cf8a'});
- const list=$('#recap'),open=new Set([...list.children].flatMap((d,i)=>d.open?[i]:[]));list.replaceChildren();for(let i=0;i<state.ids.length;i++){const p=bank.find(p=>p.id===state.ids[i]),r=state.responses[i],d=document.createElement('details'),summary=document.createElement('summary');summary.textContent='+'+(r?.points||0)+' · '+(r?.correct?p.answers.find(a=>a.id===r.answer)?.label||p.prompt:'Pass / missed')+' · '+p.prompt;d.append(summary);d.open=open.has(i);for(const a of p.answers){const row=document.createElement('p'),name=document.createElement('strong');name.textContent=a.label+'. ';row.append(name,document.createTextNode(a.explanation));d.append(row);}list.append(d);}
+ const rounds=$('#finish-rounds'),list=$('#recap');
+ const open=new Set([...list.children].flatMap((row,index)=>row.open?[index]:[]));
+ const selected=document.activeElement?.closest('#finish-rounds button')?.dataset.stop;
+ rounds.replaceChildren();
+ list.replaceChildren();
+ let height=0;
+ for(let i=0;i<state.ids.length;i++){
+  const prompt=bank.find(p=>p.id===state.ids[i]),response=state.responses[i],points=response?.points||0;
+  const answer=response?.correct?prompt.answers.find(a=>a.id===response.answer):null;
+  height+=points;
+
+  const item=document.createElement('button'),value=document.createElement('strong'),label=document.createElement('span');
+  item.type='button';item.dataset.stop=String(i);item.dataset.tier=tiers[points][1];
+  item.setAttribute('aria-label','Round '+(i+1)+', '+points+' points, climb total '+height);
+  item.setAttribute('aria-controls','climb-stop-'+i);
+  value.textContent='+'+points;label.textContent='Round '+(i+1);
+  item.append(label,value);
+  rounds.append(item);
+
+  const detail=document.createElement('details'),title=document.createElement('summary');
+  detail.id='climb-stop-'+i;
+  title.textContent='+'+points+' · '+(answer?.label||'Round '+(i+1)+' · No points');
+  detail.append(title);
+  const question=document.createElement('p');
+  question.className='log-question';question.textContent=prompt.prompt;detail.append(question);
+  const explanation=document.createElement('p');
+  const example=answer||prompt.answers[0];
+  explanation.textContent=answer?answer.explanation:'One accepted answer is '+example.label+'. '+example.explanation;
+  detail.append(explanation);
+  const alternatives=prompt.answers.filter(a=>a.id!==example.id);
+  if(alternatives.length){
+   const extra=document.createElement('details'),trigger=document.createElement('summary');
+   trigger.textContent='Other accepted answers';extra.append(trigger);
+   extra.addEventListener('toggle',()=>{
+    if(!extra.open||extra.children.length>1)return;
+    for(const alternative of alternatives){
+     const row=document.createElement('p'),name=document.createElement('strong');
+     name.textContent=alternative.label+'. ';row.append(name,document.createTextNode(alternative.explanation));extra.append(row);
+    }
+   });
+   detail.append(extra);
+  }
+  detail.open=open.has(i);list.append(detail);
+  const select=()=>item.setAttribute('aria-expanded',String(detail.open));
+  detail.addEventListener('toggle',select);select();
+  item.addEventListener('click',()=>{
+   $('#finish-details').open=true;
+   for(const other of list.children)other.open=other===detail;
+   detail.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  if(selected===String(i))item.focus({preventScroll:true});
+ }
 }
 function applyOwnScore(own){
  // Total, individual rounds, and answer tiers come from one server snapshot.
@@ -270,7 +319,7 @@ for(const button of document.querySelectorAll('[data-board-period]'))button.addE
 function openBoard(){$('#board-dialog').showModal();loadBoard();clearInterval(boardTimer);boardTimer=setInterval(()=>{if(!document.hidden)loadBoard();},20000);}
 $('#copy-result').addEventListener('click',async()=>{const text=(state.mode==='guest'?'Rotunda · Guest':gameTitle(state.gameNumber))+' · '+state.date+'\n'+levelFor(totalPoints())+' · '+totalPoints()+' points\n'+state.responses.map(r=>r?.correct?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(text);$('#copy-result').textContent='Copied';}catch{$('#copy-result').textContent='Copy unavailable';}});
 $('#board-toggle').addEventListener('click',openBoard);$('#finish-board').addEventListener('click',openBoard);$('#board-refresh').addEventListener('click',loadBoard);$('#board-dialog').addEventListener('close',()=>clearInterval(boardTimer));$('#rules-toggle').addEventListener('click',()=>$('#rules-dialog').showModal());document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
-const canvas=$('#rotunda-world');function fallback(){canvas.hidden=true;$('#scene-status').textContent='The animated view is unavailable. The full game still works.';}canvas.addEventListener('scene-unavailable',fallback);canvas.addEventListener('rotunda-ascent',event=>{const d=event.detail;if(!ascending)return;const text=(id,value)=>{const node=$(id),next=String(value);if(node.textContent!==next)node.textContent=next;};text('#hud-score',Math.round(d.points));text('#hud-level',d.rank.short);text('#ascent-rank',d.rank.title);if(d.crossed){$('#ascent-crossing').textContent='RANK '+(E.ranks.indexOf(d.rank)+1)+' / '+E.ranks.length;audio.play('rank');}});
-(async()=>{try{const {createRotundaScene}=await import('./rotunda-scene.js?v=stable-entry');scene=createRotundaScene(canvas,{reduced});scene.setStage(document.body.dataset.stage);if(state&&document.body.dataset.stage!=='welcome'){updateClimb();if(state.done)scene.setFinish?.(totalPoints());}}catch{fallback();}})();
+const canvas=$('#rotunda-world');function fallback(){canvas.hidden=true;$('#scene-status').textContent='The animated view is unavailable. The full game still works.';}canvas.addEventListener('scene-unavailable',fallback);canvas.addEventListener('rotunda-ascent',event=>{const d=event.detail;if(!ascending)return;const landing=scene?.locationFor(d.points).name||'';if($('#ascent-landing').textContent!==landing)$('#ascent-landing').textContent=landing;const text=(id,value)=>{const node=$(id),next=String(value);if(node.textContent!==next)node.textContent=next;};text('#hud-score',Math.round(d.points));text('#hud-level',d.rank.short);text('#ascent-rank',d.rank.title);if(d.crossed){$('#ascent-crossing').textContent='RANK '+(E.ranks.indexOf(d.rank)+1)+' / '+E.ranks.length;audio.play('rank');}});
+(async()=>{try{const {createRotundaScene}=await import('./rotunda-scene.js?v=rotunda-landings');scene=createRotundaScene(canvas,{reduced});scene.setStage(document.body.dataset.stage);if(state&&document.body.dataset.stage!=='welcome'){updateClimb();if(state.done){scene.setFinish?.(totalPoints());$('#finish-landing').textContent=' · '+scene.locationFor(totalPoints()).name;}}}catch{fallback();}})();
 $('#start').disabled=true;
 try{const responses=await Promise.all([fetch('rotunda-data.json?v=reviewed-rotation'),fetch('rotunda-archive.json?v=20261120-sound')]);if(responses.some(r=>!r.ok))throw Error();[activeBank,previousBank]=await Promise.all(responses.map(r=>r.json()));curriculum=await online.curriculum();bank=E.selectBank(activeBank,previousBank,curriculum,schedule().activeDate);let saved=readStorage(key);if(saved&&curriculum.leaderboardReset&&saved.leaderboardResetId!==curriculum.leaderboardReset.id&&(curriculum.leaderboardReset.all||(saved.done&&saved.date===curriculum.leaderboardReset.day))){saved=null;try{localStorage.removeItem(key);}catch{}}if(saved?.version===1&&Array.isArray(saved.ids)&&saved.ids.length>0&&saved.ids.length<=7&&new Set(saved.ids).size===saved.ids.length&&saved.ids.every(id=>bank.some(p=>p.id===id))&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<saved.ids.length&&Array.isArray(saved.responses)&&saved.responses.every((r,i)=>!r||(typeof r.correct==='boolean'&&(!r.correct||bank.find(p=>p.id===saved.ids[i])?.answers.some(a=>a.id===r.answer))))){save=saved;void updateSenateFloor(save);}$('#load-status').hidden=true;welcome();}catch{$('#load-status').textContent='The competition could not load. Refresh to try again.';}
