@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const practices = require('../pool-practices.json');
+const extended = require('../pool-extended.json');
 const base = process.env.APG_BASE_URL || 'http://127.0.0.1:8765/';
 const scoreEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?|$)/;
 
@@ -102,6 +103,14 @@ async function run() {
     assert.equal(submitted[0].period, '1A');
     assert.equal(submitted[0].name, 'Practice T.');
     assert.deepEqual(submitted[0].answers, bank.map(question => question.correct), 'Retry sends the better pending score');
+
+    await page.locator('#summary-change').click();
+    await page.getByRole('radio', {name: /Extended Practice/}).check();
+    await signIn();
+    await finish(prompt => extended[id].find(question => question.prompt === prompt).correct);
+    assert.match(await page.locator('#score-title').textContent(), /^5 of 5 correct/);
+    assert.match(await page.locator('#score-status').textContent(), /not sent/);
+    assert.equal(submitted.length, 1);
 
     await page.goto(new URL('reflecting-pool.html', base).href);
     await page.locator('[name=unit][value="3"]').check();

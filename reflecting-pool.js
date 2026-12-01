@@ -34,7 +34,7 @@ let roster = [];
 let starting = false;
 const reviewLength = 20;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
-let bank, practices, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
+let bank, practices, extended, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
 
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
@@ -103,21 +103,25 @@ function selectedPractice() {
   const single = linkedPractice
     ? lessons.filter(lesson => lesson.practice === linkedPractice)
     : !units.length && selected.length === 1 ? selected : [];
-  if (linkedPractice) return {
-    key: linkedPractice,
-    questions: practices[linkedPractice],
-    lesson: single.length === 1 ? single[0].id : null
-  };
-  if (single.length === 1) return {
-    key: single[0].practice,
-    questions: practices[single[0].practice],
-    lesson: single[0].id
-  };
+  const assigned = single.length === 1 ? single[0] : null;
+  const extras = assigned ? extended[assigned.practice] : null;
+  $('#practice-mode').hidden = !extras?.length;
+  if (extras?.length) {
+    $('#core-count').textContent = `· ${practices[assigned.practice].length} questions`;
+    $('#extended-count').textContent = `· ${extras.length} questions · ungraded`;
+    if ($('#extended-mode').checked) return {
+      key: assigned.practice + ':extended', questions: extras, lesson: null, mode: 'extended'
+    };
+  }
+  if (assigned || linkedPractice) {
+    const key = assigned?.practice ?? linkedPractice;
+    return {key, questions: practices[key], lesson: assigned?.id ?? null};
+  }
   const practiceIds = [...new Set(selected.filter(lesson => !units.includes(lesson.unit)).map(lesson => lesson.practice))];
   return {
     key: [...units, ...selected.map(lesson => lesson.id)].join(','),
     limit: reviewLength,
-    questions: [...bank.filter(question => units.includes(question.unit)), ...practiceIds.flatMap(id => practices[id])],
+    questions: [...bank.filter(question => units.includes(question.unit)), ...practiceIds.flatMap(id => [...practices[id], ...(extended[id] ?? [])])],
     lesson: null
   };
 }
@@ -154,8 +158,8 @@ async function updateAvailability() {
   const availability = $('#availability');
   const button = $('#begin');
   const status = $('#recording-status');
-  status.hidden = !guest && !practice.lesson;
-  status.textContent = guest ? 'Guest scores stay on this device.' : recording === false
+  status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
+  status.textContent = guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording === false
     ? 'Score saving is temporarily unavailable. You can practice and retry saving from the results screen.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? 'Choose your period to get started.'
@@ -311,6 +315,7 @@ async function chooseAgain() {
 }
 
 $('#settings').addEventListener('change', event => {
+  if (['unit', 'lesson'].includes(event.target.name)) $('#core-mode').checked = true;
   if (event.target.id === 'period') populateStudents();
   if (event.target.id === 'guest-practice') {
     const guest = event.target.checked;
@@ -390,9 +395,10 @@ $('#close-review').addEventListener('click', () => {
 });
 
 async function loadQuestions() {
-  const files = ['pool-questions.json', 'pool-practices.json', 'pool-lessons.json'];
-  [bank, practices, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file, {cache: 'no-cache'});
+  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-lessons.json'];
+  $('#core-mode').checked = true;
+  [bank, practices, extended, lessons] = await Promise.all(files.map(async file => {
+    const response = await fetch(file + '?v=core-extended', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));

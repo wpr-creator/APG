@@ -1,6 +1,6 @@
 // Original raster scenery, composed on a fixed pixel grid with an automatic ascent.
 export function createRotundaScene(canvas,{reduced=false}={}){
- const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
  const C={cream:'#f5e9ca',gold:'#d1a75b',light:'#fff5db'};
  let width=1200,height=800,dpr=1,stage='welcome',progress=0,target=0,eagleX=.18,flight=null,frame,last=0,active=!document.hidden,disposed=false,rewardPoints=0,rewardAt=-1e4,finishPoints=0,finishLook=0;
  const budget=createFrameBudget(),art={};

@@ -24,6 +24,26 @@ for (const lesson of lessons.filter(entry => entry.id === '1.1' || entry.id === 
 }
 const seen=new Set();const clean=bank.filter(q=>q.unit>=1&&q.unit<=5&&q.correct&&q.why).filter(q=>{const key=q.unit+q.prompt;if(seen.has(key))return false;seen.add(key);return true;});
 for(const q of clean)q.lessonIds=q.lessonIds||contentLessons(q);
+// Keep the graded set consistent across students and attempts. Indices follow the lesson source order.
+const coreByLesson = {
+ '1.2': [0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21],
+ '1.3': [0,1,2,3,6,8,9,10,11,13,15,17,18,19,20,22,23,24,25,26],
+ '1.4': [0,1,2,3,4,5,6,7,8,11,12,13,14,15,16,17,20,22,23,27],
+ '1.5': [0,1,2,3,4,5,6,8,10,12,13,16,18,24,25,27,29,31,32,35],
+ '2.1': [0,1,2,3,4,5,6,7,8,11,12,14,15,16,19,20,21,22,27,30],
+ '2.2': [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,23,24],
+ '2.3': [1,2,5,8,9,11,14,15,16,23,26,32,34,35,37,39,40,42,45,46]
+};
+const extended = {};
+for (const {id, practice} of lessons) {
+ const questions = practices[practice], indices = coreByLesson[id];
+ if (!indices && questions.length <= 20) continue;
+ const core = new Set(indices);
+ if (core.size !== 20 || [...core].some(index => !questions[index])) throw Error('Invalid Core Concepts selection for ' + id);
+ practices[practice] = questions.filter((_, index) => core.has(index));
+ extended[practice] = questions.filter((_, index) => !core.has(index));
+}
+fs.writeFileSync('pool-extended.json',JSON.stringify(extended));
 fs.writeFileSync('pool-lessons.json',JSON.stringify(lessons,null,2)+'\n');
 fs.writeFileSync('pool-practices.json',JSON.stringify(practices));
 fs.writeFileSync('pool-questions.json',JSON.stringify(clean));console.log('Pool questions:',clean.length);for(let n=1;n<=5;n++)console.log('Unit',n,clean.filter(q=>q.unit===n).length);

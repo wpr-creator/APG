@@ -7,8 +7,10 @@ for(const category of ['Terms','Clauses','Principles','Cases','Documents','Scena
 console.log('Pool bank passed: units, categories, source links, scenario answers, and Units 3–5 scope.');
 
 const practices=JSON.parse(fs.readFileSync('pool-practices.json','utf8'));
+const extended=require('../pool-extended.json');
+const fullSet=id=>[...practices[id],...(extended[id]??[])];
 const expected={'unit1-concept-practice':42,'unit1-history-concept-practice':33,'unit1-topic-16-concept-practice':28,'unit1-topic-17-19-concept-practice':37,'unit2-concept-practice':43,'unit2-topic-23-concept-practice':25,'unit2-executive-concept-practice':50};
-for(const [id,count] of Object.entries(expected)){assert.equal(practices[id].length,count,id+' retains its complete question set');assert(fs.readFileSync(id+'.html','utf8').includes('reflecting-pool.html?practice='+id));for(const q of practices[id]){assert(q.choices.includes(q.correct));if(q.table)assert(q.table.headers.length&&q.table.rows.length);if(q.source)assert(typeof q.source==='string'||q.source.text);}}
+for(const [id,count] of Object.entries(expected)){assert.equal(fullSet(id).length,count,id+' retains its complete question set');assert(fs.readFileSync(id+'.html','utf8').includes('reflecting-pool.html?practice='+id));for(const q of fullSet(id)){assert(q.choices.includes(q.correct));if(q.table)assert(q.table.headers.length&&q.table.rows.length);if(q.source)assert(typeof q.source==='string'||q.source.text);}}
 const game=fs.readFileSync('reflecting-pool.js','utf8');assert(!game.includes('createOscillator'));assert(game.includes('park-ambience.m4a'));assert(!fs.readFileSync('reflecting-pool.html','utf8').includes('id="motion"'));
 console.log('Lesson pool routes passed: all seven complete banks, stimulus tables, field-recorded audio, and no pause control.');
 
@@ -32,9 +34,13 @@ console.log('Landscape scale passed: pool aspect ratio and monument height/base 
 
 assert.equal(bank.filter(q=>q.category==='Cases'&&q.href?.startsWith('cases/')).length,14,'All required case descriptions are included');for(const [unit,title] of [[1,'McCulloch v. Maryland'],[1,'United States v. Lopez'],[2,'Baker v. Carr'],[2,'Shaw v. Reno']])assert(bank.some(q=>q.category==='Cases'&&q.unit===unit&&q.correct===title));
 
-assert(lessons.every(lesson => practices[lesson.practice]?.length));
+for (const lesson of lessons) {
+  assert.equal(practices[lesson.practice].length, 20);
+  const prompts = fullSet(lesson.practice).map(question => question.prompt);
+  assert.equal(new Set(prompts).size, prompts.length, lesson.id + ' has distinct Core and Extended questions');
+}
 assert.equal(new Set(lessons.map(lesson => lesson.practice)).size, lessons.length);
-const split = lessons.slice(0, 2).flatMap(lesson => practices[lesson.practice]);
+const split = lessons.slice(0, 2).flatMap(lesson => fullSet(lesson.practice));
 assert.equal(split.length, practices['unit1-concept-practice'].length);
 assert.equal(new Set(split.map(question => question.prompt)).size, split.length);
 const shortcuts = JSON.parse(fs.readFileSync('lesson-shortcuts.json', 'utf8'));
