@@ -53,17 +53,17 @@
   const groups = [
     {title:'Congress and the president', color:'#28685c', checks:{
       veto:'The president returns a bill with objections.',
-      override:'Congress can make a vetoed bill law with a two-thirds vote in each chamber.',
-      funding:'Congress sets limits on what executive agencies may spend.'
+      override:'Congress can override with a two-thirds vote in each chamber.',
+      funding:'Congress controls agency funding and spending.'
     }},
     {title:'The president and the courts', color:'#963f2d', checks:{
-      nomination:'The president nominates federal judges and can appoint them with Senate consent.',
-      'review-action':'Federal courts can review executive actions and block unlawful actions in cases they hear.'
+      nomination:'The president selects nominees for federal judgeships.',
+      'review-action':'Federal courts can block unlawful executive actions.'
     }},
     {title:'Congress and the courts', color:'#465484', checks:{
-      confirmation:'The Senate can confirm a federal judicial nominee or withhold consent.',
-      'review-law':'Federal courts can decline to apply a federal law that conflicts with the Constitution.',
-      impeachment:'The House can impeach a federal judge. The Senate can convict and remove the judge.'
+      confirmation:'The Senate can approve or reject judicial nominees.',
+      'review-law':'Federal courts can decline to apply unconstitutional laws.',
+      impeachment:'The House impeaches. Senate conviction removes the judge.'
     }}
   ];
   // Order follows the corresponding arrows on the Unit 2 worksheet.
