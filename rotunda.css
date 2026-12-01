@@ -151,12 +151,11 @@ body[data-stage="finish"][data-finish-tier="summit"] .game-panel {
 #finish-chart { display:block; width:100%; height:auto; }
 #finish-chart text { fill:#ccd4cc; font:10px 'IBM Plex Mono',monospace; }
 .climb-grid { stroke:#9bad9b52; stroke-dasharray:3 4; }
-.climb-area { fill:#82c6ad27; }
-.climb-line { fill:none; stroke:#9ed9be; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
-.climb-dot { fill:#eacd88; stroke:#102e3a; stroke-width:1.5; }
-.climb-dot.miss { fill:#aab8b4; }
-.climb-dot.teal,.climb-dot.blue { fill:#b0e0dc; }
-.climb-dot.star { fill:#fff0ae; }
+#finish-chart[hidden] { display:none; }
+#finish-chart .distribution-you { fill:#ffe39b; font-weight:700; }
+.distribution-bar { fill:#79b8a7; }
+.distribution-marker { stroke:#ffe39b; stroke-width:2; }
+#finish-chart-status { color:#ebdfb9; font-size:13px; margin:3px 0 0; }
 #finish-details #finish-rounds { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); max-width:none; padding:0; margin:10px 0 0; }
 #finish-rounds::before, #finish-rounds li::before { content:none; }
 #finish #finish-rounds li {
