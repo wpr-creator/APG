@@ -105,9 +105,21 @@ async function submitAnswer(answer, timeout=false) {
  }
 }
 function accept(answer){if(record()||busy)return;$('#answer').value=answer.label;clearFeedback();feedback('Answer corrected.',' Submit '+answer.label+' to confirm.');$('#answer').focus({preventScroll:true});}
-function previewAnswer(){if(record()||busy)return;const text=$('#answer').value,result=E.match(current(),text);suggestion=null;$('#suggestion').hidden=true;if(result.type==='correct'&&E.normalize(text)!==E.normalize(result.answer.label)){suggestion=result.answer;$('#suggestion').textContent='Did you mean '+result.answer.label+'?';$('#suggestion').hidden=false;}}
+const equalClausePrompts = new Set([
+ 'trivia-baker-concepts', 'trivia-shaw-legal-concepts',
+ 'trivia-summit-baker-logic', 'trivia-notes-fourteenth-protections'
+]);
+function matchTypedAnswer(prompt,text){
+ const result=E.match(prompt,text);
+ if(result.type!=='miss'||!equalClausePrompts.has(prompt.id)||E.normalize(text)!=='equal clause')return result;
+ const label='Equal Protection Clause',correction=E.match(prompt,label);
+ return correction.type==='correct'
+  ? {...correction,answer:{...correction.answer,label},spellingAdjusted:true}
+  : result;
+}
+function previewAnswer(){if(record()||busy)return;const text=$('#answer').value,result=matchTypedAnswer(current(),text);suggestion=null;$('#suggestion').hidden=true;if(result.type==='correct'&&E.normalize(text)!==E.normalize(result.answer.label)){suggestion=result.answer;$('#suggestion').textContent='Did you mean '+result.answer.label+'?';$('#suggestion').hidden=false;}}
 $('#answer').addEventListener('input',previewAnswer);
-$('#answer-form').addEventListener('submit',event=>{event.preventDefault();if(record()||busy)return;const input=$('#answer'),result=E.match(current(),input.value);$('#suggestion').hidden=true;suggestion=null;if(result.type==='choice'){feedback('Be more specific.',' Enter one complete answer.','miss');return;}if(result.type==='correct'){if(result.spellingAdjusted){accept(result.answer);return;}submitAnswer(input.value);return;}if(result.type==='empty'){feedback('Enter an answer.','','miss');return;}submitAnswer(input.value);});
+$('#answer-form').addEventListener('submit',event=>{event.preventDefault();if(record()||busy)return;const input=$('#answer'),result=matchTypedAnswer(current(),input.value);$('#suggestion').hidden=true;suggestion=null;if(result.type==='choice'){feedback('Be more specific.',' Enter one complete answer.','miss');return;}if(result.type==='correct'){if(result.spellingAdjusted){accept(result.answer);return;}submitAnswer(input.value);return;}if(result.type==='empty'){feedback('Enter an answer.','','miss');return;}submitAnswer(input.value);});
 $('#suggestion').addEventListener('click',()=>{if(suggestion)accept(suggestion);});$('#connection-retry').addEventListener('click',()=>{if(retry){const action=retry;clearFeedback();action();}});
 $('#reveal').addEventListener('click',()=>{if(!record()&&!busy)submitAnswer('');});$('#explore').addEventListener('click',showAnswers);
 
