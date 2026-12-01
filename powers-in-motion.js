@@ -66,6 +66,8 @@
       impeachment:'The House can impeach a federal judge. The Senate can convict and remove the judge.'
     }}
   ];
+  // Order follows the corresponding arrows on the Unit 2 worksheet.
+  const checkNumbers = ['veto','override','funding','nomination','review-action','confirmation','impeachment','review-law'];
   const groupByCheck = new Map();
   const reference = $('scenario-list');
   const legend = $('pair-legend');
@@ -108,7 +110,8 @@
   for (const [id,scenario] of Object.entries(scenarios)) {
     const choice = document.createElement('a');
     choice.href = '#'+id;
-    choice.textContent = scenario.title;
+    const number = checkNumbers.indexOf(id) + 1;
+    choice.textContent = number + '. ' + scenario.title;
     const {group,list,summary} = groupByCheck.get(id);
     const item = document.createElement('li');
     const description = document.createElement('p');
@@ -117,7 +120,7 @@
     list.append(item);
     choices.set(id,choice);
     if (!scenario.path) continue;
-    const edge = graphic('a',{href:'#'+id,class:'map-edge','aria-label':branches[scenario.from].name+' to '+branches[scenario.to].name+' · '+scenario.title});
+    const edge = graphic('a',{href:'#'+id,class:'map-edge','aria-label':number + '. ' + branches[scenario.from].name+' to '+branches[scenario.to].name+' · '+scenario.title});
     edge.style.setProperty('--pair-color',group.color);
     edge.append(graphic('path',{d:scenario.path,class:'edge-hit'}),graphic('path',{d:scenario.path,class:'edge-line',pathLength:1,'marker-end':'url(#arrow-head)'}));
     edge.append(graphic('path',{d:scenario.path,class:'edge-pulse',pathLength:1,'aria-hidden':'true'}));
@@ -126,7 +129,7 @@
     const line = edge.querySelector('.edge-line');
     const {x,y} = line.getPointAtLength(line.getTotalLength() * fraction);
     const label = graphic('text',{class:'edge-caption','text-anchor':'middle','dominant-baseline':'central','aria-hidden':'true'});
-    const lines = caption.split('|');
+    const lines = (number + '. ' + caption).split('|');
     for (const [index,text] of lines.entries()) {
       const segment = graphic('tspan',{x,y:y+(index-(lines.length-1)/2)*27});
       segment.textContent = text;
@@ -163,7 +166,9 @@
     const {title,steps} = overview ? {title:'',steps:[['','']]} : scenarios[id];
     const [heading,description,action] = steps[position];
     const direction = action ? scenarios[action] : null;
-    $('scenario-title').textContent = title;
+    $('scenario-title').textContent = overview ? '' : (checkNumbers.indexOf(id) + 1) + '. ' + title;
+    $('scenario-summary').textContent = overview ? '' : groupByCheck.get(id).summary;
+    $('scenario-summary').hidden = overview;
     $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : '';
     $('step-number').textContent = overview ? '' : 'Step '+(position+1)+' of '+steps.length;
     $('play').parentElement.hidden = overview;

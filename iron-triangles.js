@@ -495,10 +495,11 @@ function renderScenario(index, animate = false) {
   current.exchanges.forEach(([label, explanation], i) => {
     const [from, to] = directions[i];
     const direction = current.actors[from] + ' → ' + current.actors[to];
-    arrowButtons[i].textContent = label;
-    arrowButtons[i].setAttribute('aria-label', direction + ' · ' + label);
+    const numberedLabel = (i + 1) + '. ' + label;
+    arrowButtons[i].textContent = numberedLabel;
+    arrowButtons[i].setAttribute('aria-label', numberedLabel + ' · ' + direction);
     const item = element('li', '');
-    item.append(element('h3', label), element('strong', direction), element('p', explanation));
+    item.append(element('h3', numberedLabel), element('strong', direction), element('p', explanation));
     list.append(item);
   });
   renderNetwork();
