@@ -114,10 +114,6 @@ body[data-stage="welcome"] .game-panel{width:min(900px,calc(100% - 32px));max-wi
 #ascent-landing{color:var(--gold);font:500 clamp(19px,2.8vw,28px)/1.2 'Pixelify Sans',monospace;margin:6px 0 12px}
 #finish-landing{color:#e1d6b7}
 #finish-landing:empty,#ascent-landing:empty{display:none}
-#finish #finish-details #finish-rounds{display:flex;flex-direction:column-reverse;gap:6px;margin:12px 0 0;position:relative;padding-left:14px;list-style:none;max-width:190px}
-#finish-rounds::before{content:"";position:absolute;inset:9px auto 9px 3px;width:1px;background:#91a8a17d}
-#finish #finish-rounds li{width:100%;min-height:34px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border:1px solid #91a8a170;background:#142f3d;color:#eacc8f}
-#finish #finish-rounds li::before{content:"";position:absolute;left:-14px;top:calc(50% - 3px);width:7px;height:7px;background:currentColor;box-shadow:0 0 0 2px #142f3d}
 #finish #finish-rounds li[data-tier="miss"]{color:#a5b1ad}
 #finish #finish-rounds li[data-tier="teal"]{color:#8ccec0}
 #finish #finish-rounds li[data-tier="blue"]{color:#95cbdc}
@@ -126,3 +122,53 @@ body[data-stage="welcome"] .game-panel{width:min(900px,calc(100% - 32px));max-wi
 #finish #finish-rounds li span{color:#e4e4d4;font-size:12px}
 #finish #finish-rounds li strong{color:inherit;font-size:15px}
 @media(max-height:760px){body[data-stage="finish"] .game-panel:has(#finish-details[open]){max-height:66svh}}
+
+/* Results sit over the Capitol ceiling with enough contrast for projection. */
+body[data-stage="finish"] .game-panel,
+body[data-stage="finish"][data-finish-tier="summit"] .game-panel {
+  width: min(1000px, calc(100% - 32px));
+  max-height: min(70svh, calc(100svh - 80px));
+  padding: clamp(14px, 2.1vw, 26px);
+  background: linear-gradient(130deg, #142f3bf2, #0b2634ef);
+  border-color: #d9bd7b7d;
+}
+#finish {
+  grid-template-columns: minmax(220px, .8fr) minmax(310px, 1.2fr);
+  grid-template-areas: "score chart" "meta chart" "controls controls" "rounds rounds";
+  row-gap: 9px;
+}
+#finish .finish-heading { grid-area: score; }
+#finish .finish-meta { grid-area: meta; }
+#finish .finish-controls { grid-area: controls; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding-top:10px; border-top:1px solid #b9c6ba45; }
+#finish #finish-details { grid-area: rounds; margin-top:0; }
+#finish #finish-score { font-size: clamp(45px, 6vw, 78px); line-height:.92; color:#fff2c7; display:flex; align-items:baseline; gap:8px; white-space:nowrap; }
+#finish .finish-heading { grid-template-columns: 80px minmax(0, 1fr); }
+#finish #finish-classroom-status { grid-column: 1 / -1; }
+#finish #finish-possible { grid-column: 2; }
+#finish .finish-actions { flex-direction:row; flex-wrap:wrap; margin:0; gap:8px 14px; }
+.finish-chart { grid-area: chart; margin:0; padding:10px 12px; color:#ebdfb9; border-left:1px solid #b9c6ba45; }
+.finish-chart figcaption { margin:0 0 5px; font:600 15px 'Pixelify Sans',monospace; letter-spacing:.06em; }
+#finish-chart { display:block; width:100%; height:auto; }
+#finish-chart text { fill:#ccd4cc; font:10px 'IBM Plex Mono',monospace; }
+.climb-grid { stroke:#9bad9b52; stroke-dasharray:3 4; }
+.climb-area { fill:#82c6ad27; }
+.climb-line { fill:none; stroke:#9ed9be; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.climb-dot { fill:#eacd88; stroke:#102e3a; stroke-width:1.5; }
+.climb-dot.miss { fill:#aab8b4; }
+.climb-dot.teal,.climb-dot.blue { fill:#b0e0dc; }
+.climb-dot.star { fill:#fff0ae; }
+#finish-details #finish-rounds { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); max-width:none; padding:0; margin:10px 0 0; }
+#finish-rounds::before, #finish-rounds li::before { content:none; }
+#finish #finish-rounds li {
+  display:grid; gap:3px; min-height:42px; padding:5px 9px; border:1px solid #91a8a170; color:#eacc8f;
+  background:linear-gradient(to top,#9ed9be30 var(--round-score),#142f3d var(--round-score));
+}
+@media(max-width:700px) {
+  #finish { grid-template-columns:minmax(0,1fr); grid-template-areas:"score" "chart" "meta" "controls" "rounds"; }
+  #finish #finish-possible { margin-top:6px; }
+  .finish-chart { padding:8px 0; border-left:0; }
+  #finish-details #finish-rounds { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
+#finish #finish-score small { font-size:16px; }
+#finish #finish-classroom-status:empty { display:none; }

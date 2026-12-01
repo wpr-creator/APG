@@ -131,14 +131,47 @@ $('#skip-ascent').addEventListener('click',()=>scene?.skipAscent());
 document.addEventListener('keydown',e=>{if(ascending&&e.key==='Escape'){e.preventDefault();scene?.skipAscent();}});
 function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.mode==='guest'?'Guest · score is not posted':state.nickname+' · '+gameTitle(state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?' · '+scene.locationFor(points).name:'';}
 
+function renderClimbChart(awards) {
+ const svg = $('#finish-chart');
+ const namespace = 'http://www.w3.org/2000/svg';
+ const maximum = awards.length * 100;
+ const x = i => 34 + i * 308 / awards.length;
+ const y = points => 114 - points * 100 / maximum;
+ const draw = (tag, attributes, value = '') => {
+  const node = document.createElementNS(namespace, tag);
+  for (const [key, data] of Object.entries(attributes)) node.setAttribute(key, data);
+  node.textContent = value;
+  svg.append(node);
+ };
+ const totals = [0];
+ for (const points of awards) totals.push(totals.at(-1) + points);
+ svg.replaceChildren();
+ svg.setAttribute('aria-label', 'Cumulative points by round: ' + totals.slice(1).join(', '));
+ for (const points of [0, maximum / 2, maximum]) {
+  draw('line', {x1:x(0), x2:x(awards.length), y1:y(points), y2:y(points), class:'climb-grid'});
+  draw('text', {x:28, y:y(points)+3, 'text-anchor':'end'}, points);
+ }
+ const coordinates = totals.map((total, i) => x(i)+','+y(total));
+ draw('polygon', {points:coordinates.join(' ')+' '+x(awards.length)+',114 '+x(0)+',114', class:'climb-area'});
+ draw('polyline', {points:coordinates.join(' '), class:'climb-line'});
+ awards.forEach((points, index) => {
+  const round = index + 1;
+  draw('circle', {cx:x(round), cy:y(totals[round]), r:round===awards.length?4.5:3, class:'climb-dot '+tiers[points][1]});
+  draw('text', {x:x(round), y:132, 'text-anchor':'middle'}, round);
+ });
+}
+
 function renderFinishScores(){
- finishSummary();$('#finish-title').textContent=levelFor(totalPoints());$('#finish-score').textContent=totalPoints()+' points';$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':state.mode==='guest'?'PRACTICE SCORE':'Checking leaderboard…';
+ finishSummary();$('#finish-title').textContent=levelFor(totalPoints());const unit=document.createElement('small');unit.textContent=' points';$('#finish-score').replaceChildren(String(totalPoints()),unit);$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':state.mode==='guest'?'PRACTICE SCORE':'Checking leaderboard…';
+ const awards = Array.from({length:state.ids.length}, (_, i) => state.responses[i]?.points || 0);
+ renderClimbChart(awards);
  const rounds=$('#finish-rounds');
  rounds.replaceChildren();
  for(let i=0;i<state.ids.length;i++){
-  const points=state.responses[i]?.points||0;
+  const points=awards[i];
   const item=document.createElement('li'),value=document.createElement('strong'),label=document.createElement('span');
   item.dataset.tier=tiers[points][1];
+  item.style.setProperty('--round-score',points+'%');
   value.textContent='+'+points;label.textContent='Round '+(i+1);
   item.append(label,value);rounds.append(item);
  }
