@@ -37,6 +37,8 @@
       const lessonUrl = lesson && /^[12]\.[1-5]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
       document.getElementById('current-label').textContent = lessonUrl ? 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
       document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
+      const focus = document.getElementById('current-focus');
+      if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
       card.href = lessonUrl || unitUrl;
       card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
@@ -45,6 +47,17 @@
     if (settings.classroomUrl) {
       const classroom = new URL(settings.classroomUrl);
       if (classroom.protocol === 'https:') document.getElementById('classroom-link').href = classroom.href;
+    }
+    const focus = document.getElementById('current-focus');
+    if (focus?.hidden && settings.currentLesson) {
+      const response = await fetch('lesson-essential-questions.json?v=lesson-preview');
+      if (!response.ok) return;
+      const {question} = (await response.json())[settings.currentLesson] || {};
+      if (question) {
+        document.getElementById('current-question').textContent = question;
+        focus.dataset.lesson = settings.currentLesson;
+        focus.hidden = false;
+      }
     }
   } catch (_) { /* Keep the course-unit link and default Classroom URL available. */ }
 })();
