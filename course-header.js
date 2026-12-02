@@ -18,20 +18,21 @@
   if (review) review.href = new URL('review.html',root).href;
   const menuIcons = {
     Resources: 'M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14',
-    Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9'
+    Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9',
+    Lesson: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7'
   };
-  function groupLinks(title, links, first = links[0]) {
+  function groupLinks(title, links, first = links[0], iconKey = title) {
     const disclosure = document.createElement('details');
     disclosure.className = 'course-nav-dropdown';
     const summary = document.createElement('summary');
-    if (Object.hasOwn(menuIcons, title)) {
+    if (Object.hasOwn(menuIcons, iconKey)) {
       const ns = 'http://www.w3.org/2000/svg';
       const icon = document.createElementNS(ns, 'svg');
       const path = document.createElementNS(ns, 'path');
       icon.setAttribute('viewBox', '0 0 24 24');
       icon.setAttribute('aria-hidden', 'true');
       icon.classList.add('course-nav-icon');
-      path.setAttribute('d', menuIcons[title]);
+      path.setAttribute('d', menuIcons[iconKey]);
       icon.append(path);
       summary.append(icon);
     }
@@ -194,7 +195,7 @@
       lessonLink.href = new URL(currentPage, root).href;
       lessonLink.textContent = currentLesson[1];
       if (lessonLink.pathname === location.pathname) lessonLink.setAttribute('aria-current', 'page');
-      const dropdown = groupLinks('Lesson ' + number, [lessonLink], current);
+      const dropdown = groupLinks('Lesson ' + number, [lessonLink], current, 'Lesson');
       dropdown.classList.add('home-lesson-menu');
       exit.before(dropdown);
       if (contextDestination && current.href !== lessonLink.href) {
