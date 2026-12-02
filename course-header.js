@@ -128,7 +128,7 @@
   searchScript.src = new URL('course-search.js?v=20261127-class',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=20261115-current-lesson',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=unit-menu',root).href;
   document.head.appendChild(resourceScript);
   header.querySelectorAll('.preview-exit').forEach(link => {
     link.href = new URL('exit-ticket.html',root).href;
@@ -178,6 +178,32 @@
     } catch (_) {}
     const current = document.querySelector('.preview-current');
     if (!current) return;
+    const exit = nav?.querySelector('.preview-exit');
+    const pageUnit = filename.match(/^(?:unit([12])|lesson-([12])-\d)\.html$/);
+    if (pageUnit && exit) {
+      const number = pageUnit[1] || pageUnit[2];
+      const page = window.COURSE_DATA?.units.find(item => item.id === 'gov-' + number);
+      if (page) {
+        const overview = document.createElement('a');
+        overview.href = new URL('unit' + number + '.html', root).href;
+        overview.textContent = 'Unit ' + number + ' overview';
+        const links = [overview];
+        for (const [id, title] of page.lessonTitles) {
+          if (!page.lessonResources?.[id]?.length) continue;
+          const link = document.createElement('a');
+          link.href = new URL('lesson-' + id.replace('.', '-') + '.html', root).href;
+          link.textContent = id + ' · ' + title;
+          links.push(link);
+        }
+        for (const link of links) {
+          if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+        }
+        const dropdown = groupLinks('Unit ' + number, links, current, 'Lesson');
+        dropdown.classList.add('home-lesson-menu');
+        exit.before(dropdown);
+        return;
+      }
+    }
     if (!lesson) { current.hidden = true; return; }
     current.querySelector('small').textContent = contextLabel;
     const destination = contextDestination || (unit.id === 'gov-1' ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : lesson[0] === '2.2' ? 'lesson-2-2.html' : lesson[0] === '2.1' ? 'lesson-2-1.html' : lesson[0] === '2.3' ? 'lesson-2-3.html' : lesson[0] === '2.4' ? 'lesson-2-4.html' : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + lesson[0]) + '#' + unit.id);
@@ -185,7 +211,6 @@
     current.hidden = false;
     const title = current.querySelector('span'); title.textContent = (lesson[0].startsWith('lesson-') ? lesson[1] : lesson[0] + ' · ' + lesson[1]);const arrow=document.createElement('span');arrow.textContent=contextLabel === 'BACK TO LESSON' ? '←' : '→';arrow.setAttribute('aria-hidden','true');title.appendChild(arrow);
     if (filename === 'lesson-' + lesson[0].replace('.', '-') + '.html') current.setAttribute('aria-current','page');
-    const exit = nav?.querySelector('.preview-exit');
     if (currentLesson && exit) {
       const number = currentLesson[0];
       const currentPage = /^1\.[1-5]$|^2\.[1-4]$/.test(number)

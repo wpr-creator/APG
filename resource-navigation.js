@@ -29,15 +29,8 @@
     breadcrumb.append(list);main.prepend(breadcrumb);
   }
   if (lessonMatch) {
-    const primary=main.querySelector('.primary-materials');
-    if(primary){
-      primary.id ||= 'lesson-materials';
-      const nav=document.createElement('nav');nav.className='lesson-shortcuts';nav.setAttribute('aria-label','Lesson sections');
-      const add=(label,id)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=label;nav.append(a);};
-      add('Notes & slides',primary.id);
-      main.querySelectorAll('section.supporting,section.case-section').forEach(section=>{const h=section.querySelector('h2[id]');if(h){const labels={'practice-title':lessonMatch[1]+'.'+lessonMatch[2]==='2.1'?'Notes & practice':'Practice & assignments','reading-title':'Readings','case-title':'Case guides','focused-title':'Focused lessons'};add(labels[h.id]||h.textContent.trim(),h.id);}});
-      main.querySelector('.course-breadcrumb').after(nav);
-    }
+    const primary = main.querySelector('.primary-materials');
+    if (primary) primary.id ||= 'lesson-materials';
   }
   const selector='body[data-lesson] .material,body[data-lesson] .activity-links>a,body[data-lesson] .case-links>a';
   function decorate(link){

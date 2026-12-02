@@ -125,6 +125,12 @@ window.COURSE_DATA = {
           { id: "u2-203-presidential-tools", title: "THE PRESIDENTIAL TOOLBOX", note: "POWERS · PROCEDURES · LIMITS", group: "Readings & Explanations", category: "reading", url: "presidential-tools.html" },
           { id: "u2-203-presidential-roles", title: "PRESIDENTIAL ROLES", note: "CLASS DEFINITIONS · EXAMPLES · HISTORICAL IMAGES", group: "Readings & Explanations", category: "reading", url: "presidential-roles.html" },
           { id: "u2-203-executive-branch", title: "THE EXECUTIVE BRANCH", note: "INTERACTIVE DIAGRAM · DEPARTMENTS · AGENCIES", group: "Readings & Explanations", category: "interactive", url: "executive-branch-diagram.html" }
+        ],
+        "2.4": [
+          { id: "u2-204-guided-notes", title: "2.4 GUIDED NOTES", url: "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit" },
+          { id: "u2-204-lesson-slides", title: "2.4 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-24-the-fourth-branch" },
+          { id: "u2-204-recall", title: "RECALL PRACTICE", url: "harrison-briefing.html?lesson=2.4" },
+          { id: "u2-204-iron-triangles", title: "IRON TRIANGLES & ISSUE NETWORKS", url: "iron-triangles.html" }
         ]
       },
       lessons: [
