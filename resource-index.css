@@ -1,0 +1,7 @@
+.resource-index { max-width: 68rem; width: calc(100% - 2rem); margin: auto; padding: 0 0 4rem; }
+.resource-index .unit-opening { margin-inline: 0; }
+.resource-index .unit-opening p { margin-top: .9rem; color: var(--muted); }
+.resource-index .lesson-row { border-top: 0; border-bottom: 1px solid var(--line); padding-block: 1.15rem; }
+.resource-index .lesson-row h2 { font-size: var(--type-size-card); margin: 0 0 .2rem; }
+.resource-index .lesson-row:is(:hover,:focus-visible) h2 { text-decoration: underline; text-underline-offset: .16em; }
+.resource-index .lesson-no { font-size: var(--type-size-label); }

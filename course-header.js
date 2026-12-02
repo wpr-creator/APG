@@ -40,7 +40,20 @@
   const resources = [...(nav?.children ?? [])].filter(link =>
     link.matches('a') && /^(units|library|glossary)$/i.test(link.textContent.trim())
   );
-  if (resources.length) groupLinks('Resources', resources);
+  if (resources.length) {
+    const destinations = resources.flatMap(link => {
+      if (link.textContent.trim().toLowerCase() !== 'library') return [link];
+      return [['Foundational Documents', 'foundational-documents.html'], ['Landmark Cases', 'landmark-cases.html']].map(([title, file]) => {
+        const item = document.createElement('a');
+        item.textContent = title;
+        item.href = new URL(file, root).href;
+        if (item.pathname === location.pathname) item.setAttribute('aria-current', 'page');
+        return item;
+      });
+    });
+    groupLinks('Resources', destinations, resources[0]);
+    resources.filter(link => !destinations.includes(link)).forEach(link => link.remove());
+  }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
     const choices = [['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']].map(([label, file]) => {
