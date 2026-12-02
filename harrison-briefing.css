@@ -10,15 +10,15 @@ h1 span{display:block;margin:.5rem 0 .75rem;color:var(--rust);font:600 var(--typ
 .scene{position:relative;width:min(100%,86svh);margin:auto;overflow:hidden;border:1px solid var(--line);background:#d1b48a url("assets/harrison-briefing/cartoon-room.jpg") center/cover}
 .harrison{position:relative;width:89%;margin:6% auto 0;transform-origin:17% 95%}
 .harrison img{display:block;width:100%;height:auto}
-.placard{position:absolute;inset:31% 5% 13% 35%;display:grid;place-items:center;padding:3% 5%;overflow:hidden}
-h2{color:var(--ink);font-size:clamp(1.1rem,3svh,2rem);font-weight:600;line-height:1.16;margin:0;text-align:center}
+.placard{position:absolute;inset:37% 7% 11% 33%;display:grid;place-items:center;padding:3% 5%;overflow:hidden}
+h2{color:var(--ink);font-size:clamp(1.1rem,min(3svh,3.25vw),2rem);font-weight:600;line-height:1.16;margin:0;text-align:center}
 .harrison.turn{animation:harrison-present .68s both}
 .harrison.correct-reaction{animation:harrison-cheer .4s both}
 .harrison.miss-reaction{animation:harrison-tilt .36s both}
 @keyframes harrison-present{
-  0%{transform:translate(-5%,16%) rotate(-8deg) scale(1.045,.87)}
-  21%{transform:translate(-2%,8%) rotate(-4deg) scale(1.04,.94)}
-  56%{transform:translate(1%,-4%) rotate(2deg) scale(.98,1.045)}
+  0%{transform:translate(-4%,10%) rotate(-5deg) scale(1.025,.92)}
+  21%{transform:translate(-2%,5%) rotate(-3deg) scale(1.02,.96)}
+  56%{transform:translate(1%,-2.5%) rotate(1.25deg) scale(.99,1.025)}
   82%{transform:translate(0,1.5%) rotate(-1deg) scale(1.01,.985)}
   100%{transform:none}
 }
