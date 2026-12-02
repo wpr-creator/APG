@@ -16,9 +16,6 @@
   const nav = header.querySelector?.('.preview-nav');
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
-  if (review && !nav.querySelector('a[href*="rotunda.html"]')) {
-    const rotunda = document.createElement('a'); rotunda.href = new URL('rotunda.html',root).href; rotunda.textContent = 'ROTUNDA'; review.after(rotunda);
-  }
   function groupLinks(title, links, first = links[0]) {
     const disclosure = document.createElement('details');
     disclosure.className = 'course-nav-dropdown';
@@ -45,13 +42,15 @@
   );
   if (resources.length) groupLinks('Resources', resources);
   if (review) {
-    const choices = [['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']].map(([label, file]) => {
+    const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
+    const choices = [['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;
       return link;
     });
     groupLinks('Review', choices, review);
+    standalone?.remove();
   }
   if (nav) {
     nav.id ||= 'course-primary-navigation';

@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose AP-style Concept Practice or Quick Recall with President Harrison.">
+  <meta name="description" content="Play Rotunda, recall course concepts with President Harrison, or work through AP-style practice.">
   <title>Review · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
   <link rel="stylesheet" href="course-header.css?v=resources-menu">
-  <script src="course-header.js?v=resources-menu" defer></script>
+  <script src="course-header.js?v=review-rotunda" defer></script>
   <style>
     .review-main{width:min(76rem,calc(100% - 2.5rem));margin:clamp(2rem,5vw,4.5rem) auto}
     .review-main h1{font-size:var(--type-size-display);line-height:1;margin:0 0 clamp(1.3rem,3vw,2.2rem)}
-    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+    .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
     .review-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);background:#e2e8d9;border:1px solid var(--line);text-decoration:none}
+    .review-card--rotunda{background:var(--ink);color:var(--paper)}
+    .review-card--rotunda .review-art{color:#bcd7cc;border-bottom-color:#bcd7cc55}
+    .review-card--rotunda .label{color:#bcd7cc}
     .review-card--recall{background:#fffdf5}
     .review-art{display:block;width:100%;height:clamp(7rem,14vw,11rem);padding:1.1rem;color:var(--teal);border-bottom:1px solid var(--line)}
     .review-copy{padding:clamp(1rem,3vw,2.1rem);display:grid;gap:.5rem;grid-template-columns:1fr auto;align-content:start}
@@ -22,7 +25,7 @@
     .review-copy p{grid-column:1/-1;line-height:1.5}
     .review-arrow{font-size:1.5rem;line-height:1}
     .review-card:hover h2,.review-card:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
-    @media(max-width:640px){.review-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.review-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -30,6 +33,16 @@
   <main class="review-main" id="main">
     <h1>Review</h1>
     <div class="review-grid">
+      <a class="review-card review-card--rotunda" href="rotunda.html">
+        <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M61 88h138m-129-6h120m-112-5h104v-8H78zm14-8V57h76v12m-72-12v-5h68v5m-65-5c1-15 10-27 24-30m38 30c-1-15-10-27-24-30m-26 30c1-14 6-25 15-30m23 30c-1-14-6-25-15-30m-4 30V22m-7 0h14v-8h-14zm7-8V8m-28 53v5m14-5v5m14-5v5m14-5v5m14-5v5"/>
+        </svg>
+        <div class="review-copy">
+          <span class="label">Daily competition</span>
+          <h2>Rotunda</h2><span class="review-arrow" aria-hidden="true">→</span>
+          <p>Answer seven civics prompts and see how high you climb.</p>
+        </div>
+      </a>
       <a class="review-card review-card--recall" href="harrison-briefing.html">
         <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
           <path d="m80 30 77-16 13 63-77 16zM94 88l-13 3-17-61 14-4m80-7 24 4-8 61-17-3"/>
