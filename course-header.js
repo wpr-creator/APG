@@ -142,6 +142,8 @@
     });
     let unit = window.COURSE_DATA?.units.find(item => item.id === settings.currentUnit);
     let lesson = unit?.lessonTitles?.find(item => item[0] === settings.currentLesson);
+    const currentLesson = lesson;
+    const currentUnit = unit;
     let contextDestination = null;
     let contextLabel = 'CURRENT LESSON';
     try {
@@ -154,7 +156,7 @@
         if (sourceLesson || sourceResource) {
           unit = sourceUnit; lesson = sourceLesson || [saved.lesson,sourceResource.lesson];
           contextLabel = 'BACK TO LESSON';
-          contextDestination = sourceUnit.id === 'gov-1' && sourceLesson ? 'lesson-' + sourceLesson[0].replace('.', '-') + '.html' : sourceLesson?.[0] === '2.1' ? 'lesson-2-1.html' : sourceLesson?.[0] === '2.2' ? 'lesson-2-2.html' : sourceLesson?.[0] === '2.3' ? 'lesson-2-3.html' : 'index.html?lesson=' + encodeURIComponent(saved.lesson) + '#' + saved.unit;
+          contextDestination = sourceUnit.id === 'gov-1' && sourceLesson ? 'lesson-' + sourceLesson[0].replace('.', '-') + '.html' : sourceLesson?.[0] === '2.1' ? 'lesson-2-1.html' : sourceLesson?.[0] === '2.2' ? 'lesson-2-2.html' : sourceLesson?.[0] === '2.3' ? 'lesson-2-3.html' : sourceLesson?.[0] === '2.4' ? 'lesson-2-4.html' : 'index.html?lesson=' + encodeURIComponent(saved.lesson) + '#' + saved.unit;
         }
       }
     } catch (_) {}
@@ -162,23 +164,41 @@
     if (!current) return;
     if (!lesson) { current.hidden = true; return; }
     current.querySelector('small').textContent = contextLabel;
-    const destination = contextDestination || (unit.id === 'gov-1' ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : lesson[0] === '2.2' ? 'lesson-2-2.html' : lesson[0] === '2.1' ? 'lesson-2-1.html' : lesson[0] === '2.3' ? 'lesson-2-3.html' : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + lesson[0]) + '#' + unit.id);
+    const destination = contextDestination || (unit.id === 'gov-1' ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : lesson[0] === '2.2' ? 'lesson-2-2.html' : lesson[0] === '2.1' ? 'lesson-2-1.html' : lesson[0] === '2.3' ? 'lesson-2-3.html' : lesson[0] === '2.4' ? 'lesson-2-4.html' : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + lesson[0]) + '#' + unit.id);
     current.href = new URL(destination,root).href;
     current.hidden = false;
     const title = current.querySelector('span'); title.textContent = (lesson[0].startsWith('lesson-') ? lesson[1] : lesson[0] + ' · ' + lesson[1]);const arrow=document.createElement('span');arrow.textContent=contextLabel === 'BACK TO LESSON' ? '←' : '→';arrow.setAttribute('aria-hidden','true');title.appendChild(arrow);
     if (filename === 'lesson-' + lesson[0].replace('.', '-') + '.html') current.setAttribute('aria-current','page');
     const exit = nav?.querySelector('.preview-exit');
-    if (filename === 'index.html' && contextLabel === 'CURRENT LESSON' && exit) {
+    if (currentLesson && exit) {
+      const number = currentLesson[0];
+      const currentPage = /^1\.[1-5]$|^2\.[1-4]$/.test(number)
+        ? 'lesson-' + number.replace('.', '-') + '.html'
+        : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + number) + '#' + currentUnit.id;
       const lessonLink = document.createElement('a');
-      lessonLink.href = current.href;
-      lessonLink.textContent = lesson[1];
-      const links = [lessonLink];
-      const dropdown = groupLinks('Lesson ' + lesson[0], links, current);
+      lessonLink.href = new URL(currentPage, root).href;
+      lessonLink.textContent = currentLesson[1];
+      if (lessonLink.pathname === location.pathname) lessonLink.setAttribute('aria-current', 'page');
+      const dropdown = groupLinks('Lesson ' + number, [lessonLink], current);
       dropdown.classList.add('home-lesson-menu');
       exit.before(dropdown);
+      if (contextDestination && current.href !== lessonLink.href) {
+        const back = document.createElement('a');
+        back.href = current.href;
+        back.textContent = 'Back to ' + lesson[1];
+        lessonLink.after(back);
+      }
+      if (!window.APG_LESSON_SHORTCUTS) {
+        await new Promise(resolve => {
+          const script = document.createElement('script');
+          script.src = new URL('lesson-shortcuts.js?v=current-lesson', root).href;
+          script.onload = script.onerror = resolve;
+          document.head.append(script);
+        });
+      }
       if (window.APG_LESSON_SHORTCUTS) {
         const materials = await window.APG_LESSON_SHORTCUTS(settings);
-        const labels = {'Guided Notes':'Notes', 'Slides':'Slides', 'Concept Practice':'Practice'};
+        const labels = {'Guided Notes':'Notes', 'Slides':'Slides', 'Concept Practice':'Practice', 'Recall':'Recall'};
         for (const material of materials) {
           const link = document.createElement('a');
           link.href = material.url;

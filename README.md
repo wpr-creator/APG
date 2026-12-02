@@ -25,6 +25,8 @@ Unit 0 · First Bell is shared across the courses. Keep its five lesson titles, 
 4. Preview the changes.
 5. Publish the generated `site-content.json` update to the APG repository.
 
+Set `currentUnit` and `currentLesson` in `site-content.json` when the class moves on. The homepage card and shared header read those settings. Lesson titles come from `course-data.js`, and Notes, Slides, and practice shortcuts come from `lesson-shortcuts.json`.
+
 The editor’s GitHub token remains in that browser only. Never commit a token to this repository.
 
 ## Maintainer handoff

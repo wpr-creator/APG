@@ -134,5 +134,22 @@
       "id": "u2-203-executive-practice",
       "url": "unit2-executive-concept-practice.html"
     }
+  ],
+  "2.4": [
+    {
+      "label": "Guided Notes",
+      "id": "u2-204-guided-notes",
+      "url": "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit"
+    },
+    {
+      "label": "Slides",
+      "id": "u2-204-lesson-slides",
+      "url": "https://slides.com/westonrogers/apg-24-the-fourth-branch"
+    },
+    {
+      "label": "Recall",
+      "id": "u2-204-recall",
+      "url": "harrison-briefing.html?lesson=2.4"
+    }
   ]
 }
