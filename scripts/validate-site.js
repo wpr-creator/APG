@@ -253,7 +253,7 @@ function validateSharedCourseExperience() {
   rootPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
     if (/http-equiv=["']refresh/i.test(html)) return;
-    const isEditorialPage = ['index.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
+    const isEditorialPage = ['index.html','review.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
     const isNewShell = ['index.html', 'course-tools.html'].includes(relative(file)) && html.includes('href="styles.css');
     const isUnitZeroRedirect = relative(file) === 'unit0.html' && html.includes('url=./#gov-0');
     const isAgendaRedirect = relative(file) === 'agenda.html' && html.includes('url=./#home');
@@ -263,7 +263,8 @@ function validateSharedCourseExperience() {
     const isHistoryHub = relative(file) === 'history-lesson.html' && html.includes('history-hub.css');
     const isHistoryReader = relative(file) === 'history-reader.html' && html.includes('history-reader-theme.css');
     const isHistoryPresenter = relative(file) === 'history-presenter.html' && html.includes('history-presenter.css');
-    const isPoolGame = (relative(file) === 'reflecting-pool.html' && html.includes('reflecting-pool.css') || relative(file) === 'rotunda.html' && html.includes('rotunda.css')) && html.includes('course-fonts.css');
+    const immersivePages = ['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html'];
+    const isPoolGame = immersivePages.includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'));
     if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !html.includes('styles-gov-theme.css')) {
       errors.push('Root page is missing the shared visual theme: ' + relative(file));
     }
@@ -276,8 +277,8 @@ function validateSharedCourseExperience() {
   });
   typographyPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
-    if (['reflecting-pool.html', 'rotunda.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
-    if (/http-equiv=["']refresh/i.test(html) || (['index.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
+    if (['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
+    if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
     const stylesheet = path.relative(path.dirname(file), path.join(root, 'styles-design-system.css')).split(path.sep).join('/');
     if (!html.includes('href="' + stylesheet + '?v=') && !html.includes('href="' + stylesheet + '"')) {
       errors.push('Page is missing the shared typography system: ' + relative(file));
