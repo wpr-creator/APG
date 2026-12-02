@@ -115,43 +115,9 @@ body .preview-header .preview-exit .apg-arrow { width:18px!important; height:18p
 .course-projection .venn :is(p,li){font-size:clamp(17px,2cqi,29px);line-height:1.45}
 @container(max-width:670px){.course-projection .venn{grid-template-columns:1fr}}
 
-.home-current-strip {
-  grid-area:2 / 1 / auto / -1;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:flex-start;
-  column-gap:clamp(18px,2.5vw,32px);
-  border-top:1px solid var(--line,#cbc9bc);
-  min-width:0;
-}
-body .preview-header .home-current-strip .preview-current:not([hidden]) {
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  width:auto;
-  min-height:44px;
-  gap:12px;
-  border:0;
-  padding:0;
-}
-.home-current-strip nav {display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
-body .preview-header .home-current-strip :is(.preview-current > span, nav a) {
-  font:500 12px/1.5 'IBM Plex Mono',monospace!important;
-  letter-spacing:0!important;
-}
-.home-current-strip nav a {
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  color:#183630;
-  text-decoration:none;
-}
-.home-current-strip nav a:hover {text-decoration:underline;text-underline-offset:4px}
-@media(max-width:650px){
-  .home-current-strip nav {width:100%}
-  body .preview-header .home-current-strip .preview-current {order:0}
-}
+body .preview-header .preview-nav:has(.home-lesson-menu) .preview-exit[data-ticket-state="closed"] { display:none; }
+.home-lesson-menu summary { white-space:nowrap; }
+.home-lesson-menu .course-nav-options { left:auto; right:0; }
 
 .course-nav-dropdown { position:relative; }
 .course-nav-dropdown summary {

@@ -38,6 +38,7 @@
         summary.focus();
       }
     });
+    return disclosure;
   }
   const resources = [...(nav?.children ?? [])].filter(link =>
     link.matches('a') && /^(units|library|glossary)$/i.test(link.textContent.trim())
@@ -68,7 +69,7 @@
     header.setAttribute('data-menu-ready', '');
     const mobile = matchMedia('(max-width:650px)');
     const placeSearch = button => {
-      const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.preview-exit'));
+      const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.home-lesson-menu, .preview-exit'));
       mobile.addEventListener('change', place);
       place();
     };
@@ -154,13 +155,17 @@
     current.hidden = false;
     const title = current.querySelector('span'); title.textContent = (lesson[0].startsWith('lesson-') ? lesson[1] : lesson[0] + ' · ' + lesson[1]);const arrow=document.createElement('span');arrow.textContent=contextLabel === 'BACK TO LESSON' ? '←' : '→';arrow.setAttribute('aria-hidden','true');title.appendChild(arrow);
     if (filename === 'lesson-' + lesson[0].replace('.', '-') + '.html') current.setAttribute('aria-current','page');
-    if (filename === 'index.html' && contextLabel === 'CURRENT LESSON' && window.APG_LESSON_SHORTCUTS) {
-      const materials = await window.APG_LESSON_SHORTCUTS(settings);
-      if (materials.length) {
-        const strip = document.createElement('div');
-        strip.className = 'home-current-strip';
-        const nav = document.createElement('nav');
-        nav.setAttribute('aria-label', 'Current lesson materials');
+    const exit = nav?.querySelector('.preview-exit');
+    if (filename === 'index.html' && contextLabel === 'CURRENT LESSON' && exit) {
+      const lessonLink = document.createElement('a');
+      lessonLink.href = current.href;
+      lessonLink.textContent = lesson[1];
+      const links = [lessonLink];
+      const dropdown = groupLinks('Lesson ' + lesson[0], links, current);
+      dropdown.classList.add('home-lesson-menu');
+      exit.before(dropdown);
+      if (window.APG_LESSON_SHORTCUTS) {
+        const materials = await window.APG_LESSON_SHORTCUTS(settings);
         const labels = {'Guided Notes':'Notes', 'Slides':'Slides', 'Concept Practice':'Practice'};
         for (const material of materials) {
           const link = document.createElement('a');
@@ -168,10 +173,8 @@
           link.textContent = labels[material.label];
           link.setAttribute('aria-label', material.label + ' for Lesson ' + material.lesson);
           link.dataset.recentResource = material.label + ' · Lesson ' + material.lesson;
-          nav.append(link);
+          lessonLink.parentElement.append(link);
         }
-        current.before(strip);
-        strip.append(current, nav);
       }
     }
   } catch (_) { /* Static navigation remains available. */ }
