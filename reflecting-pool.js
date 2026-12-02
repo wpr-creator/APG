@@ -429,10 +429,10 @@ $('#close-review').addEventListener('click', () => {
 });
 
 async function loadQuestions() {
-  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json?v=lesson-order', 'pool-lessons.json'];
+  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=core-extended', {cache: 'no-cache'});
+    const response = await fetch(file + '?v=lesson-order', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
