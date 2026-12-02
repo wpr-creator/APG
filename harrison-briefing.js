@@ -13,6 +13,26 @@ const titles = {
 };
 let practiceSets, deck, previous;
 
+const choiceMarks = [
+  ['path', {d:'M12 4 21 20H3Z'}],
+  ['rect', {x:5,y:5,width:14,height:14,rx:1}],
+  ['circle', {cx:12,cy:12,r:8}],
+  ['path', {d:'m12 3 9 9-9 9-9-9Z'}]
+];
+
+function choiceMark(index) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('choice-mark');
+  const [tag, attributes] = choiceMarks[index];
+  const shape = document.createElementNS(ns, tag);
+  for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
+  svg.append(shape);
+  return svg;
+}
+
 function shuffle(values) {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
@@ -35,10 +55,10 @@ function showCard(focus = true) {
   feedback.textContent = '';
   delete feedback.dataset.correct;
   next.hidden = true;
-  const buttons = shuffle(card.choices).map(choice => {
+  const buttons = shuffle([...card.choices, card.harrisonDistractor]).map((choice, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = choice;
+    button.append(choiceMark(index), document.createTextNode(choice));
     button.addEventListener('click', () => {
       for (const option of buttons) {
         option.disabled = true;
@@ -74,7 +94,7 @@ next.addEventListener('click', () => showCard());
 lesson.addEventListener('change', () => changeLesson(true));
 
 try {
-  const response = await fetch('pool-quick-recall.json');
+  const response = await fetch('pool-quick-recall.json?v=harrison-four');
   if (!response.ok) throw Error('Questions unavailable');
   const bank = await response.json();
   practiceSets = new Map();
