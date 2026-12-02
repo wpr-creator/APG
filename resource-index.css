@@ -2,6 +2,11 @@
 .resource-index .unit-opening { margin-inline: 0; }
 .resource-index .unit-opening p { margin-top: .9rem; color: var(--muted); }
 .resource-index .lesson-row { border-top: 0; border-bottom: 1px solid var(--line); padding-block: 1.15rem; }
-.resource-index .lesson-row h2 { font-size: var(--type-size-card); margin: 0 0 .2rem; }
-.resource-index .lesson-row:is(:hover,:focus-visible) h2 { text-decoration: underline; text-underline-offset: .16em; }
+.resource-index .lesson-row h3 { font-size: var(--type-size-card); margin: 0 0 .2rem; }
+.resource-index .lesson-row:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: .16em; }
 .resource-index .lesson-no { font-size: var(--type-size-label); }
+
+.resource-index-jump { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; padding:.5rem 0; border-bottom:1px solid var(--line); }
+.resource-index-jump a { display:inline-flex; align-items:center; min-height:44px; font:500 var(--type-size-label)/1.4 var(--type-label); color:var(--teal); text-underline-offset:.2em; }
+.resource-index-entries section { margin-top:clamp(1.75rem,4vw,3rem); }
+.resource-index-entries section > h2 { font-size:var(--type-size-section); padding-bottom:.65rem; border-bottom:1px solid var(--ink); }
