@@ -13,9 +13,11 @@ h1 span{display:block;margin:.5rem 0 .75rem;color:var(--rust);font:600 var(--typ
 .placard{position:absolute;inset:37% 7% 11% 33%;display:grid;place-items:center;padding:3% 5%;overflow:hidden}
 h2{color:var(--ink);font-size:clamp(1.1rem,min(3svh,3.25vw),2rem);font-weight:600;line-height:1.16;margin:0;text-align:center}
 .harrison-head{transform-origin:386px 377px}
+.harrison-sign{transform-origin:63% 63%}
 .harrison-eyelids{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .harrison-eyelids{animation:harrison-blink 7s steps(1,end) infinite}
+  .harrison.turn .harrison-sign{animation:harrison-sign-settle .58s ease-out}
   .harrison.turn .harrison-head{animation:harrison-present .55s ease-out}
   .harrison.correct-reaction .harrison-head{animation:harrison-nod .55s ease-in-out}
   .harrison.miss-reaction .harrison-head{animation:harrison-tilt .5s ease-in-out}
@@ -25,6 +27,15 @@ h2{color:var(--ink);font-size:clamp(1.1rem,min(3svh,3.25vw),2rem);font-weight:60
   39%,90%{opacity:1}
 }
 @keyframes harrison-present{0%{transform:rotate(-2deg)}55%{transform:rotate(1.8deg)}}
+@media(min-width:601px) and (prefers-reduced-motion:no-preference){
+  .harrison.turn .placard{animation:harrison-sign-settle .58s ease-out}
+}
+@keyframes harrison-sign-settle{
+  0%{transform:rotate(-1.15deg)}
+  45%{transform:rotate(.6deg)}
+  75%{transform:rotate(-.16deg)}
+  100%{transform:none}
+}
 @keyframes harrison-nod{30%{transform:translateY(3px) rotate(3deg)}65%{transform:rotate(-1.5deg)}}
 @keyframes harrison-tilt{55%{transform:rotate(-3deg)}}
 .response{max-width:49rem;margin:.75rem auto 0}

@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
   <link rel="stylesheet" href="course-choice.css?v=20261128">
-  <link rel="stylesheet" href="harrison-briefing.css?v=cartoon-motion">
+  <link rel="stylesheet" href="harrison-briefing.css?v=sign-motion">
   <script type="module" src="harrison-briefing.js?v=cartoon-motion"></script>
 </head>
 <body>
@@ -26,13 +26,19 @@
           <defs>
             <image id="harrison-print" href="assets/harrison-briefing/harrison-lithograph.webp" width="1536" height="1024"/>
             <clipPath id="harrison-body-clip">
-              <path clip-rule="evenodd" d="M0 0H1536V1024H0Z M125 0H458V324L435 353 403 395 333 400 270 365 224 320 174 297 125 255Z"/>
+              <path clip-rule="evenodd" d="M0 0H1536V1024H0Z M125 0H458V324L435 353 403 395 333 400 270 365 224 320 174 297 125 255Z M454 342H1074L1101 222H1379V339H1485V945H641L629 997H350L338 917 366 864H454Z"/>
+            </clipPath>
+            <clipPath id="harrison-sign-clip">
+              <path d="M449 337H1070L1097 217H1385V334H1490V950H645L633 1002H345L331 916 363 859H449Z"/>
             </clipPath>
             <clipPath id="harrison-head-clip">
               <path d="M115 0H466V326L442 357 408 400 332 406 265 369 220 325 169 302 115 258Z"/>
             </clipPath>
           </defs>
           <use href="#harrison-print" clip-path="url(#harrison-body-clip)"/>
+          <g class="harrison-sign">
+            <use href="#harrison-print" clip-path="url(#harrison-sign-clip)"/>
+          </g>
           <g class="harrison-head">
             <use href="#harrison-print" clip-path="url(#harrison-head-clip)"/>
             <g class="harrison-eyelids" aria-hidden="true">
