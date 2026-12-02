@@ -10,13 +10,19 @@
   <link rel="stylesheet" href="course-header.css?v=20261127-class">
   <script src="course-header.js?v=review" defer></script>
   <style>
-    .review-main{width:min(64rem,calc(100% - 2rem));margin:clamp(2rem,8vw,7rem) auto}
-    .review-main h1{margin:0 0 clamp(1.5rem,4vw,3rem)}
-    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
-    .review-card{display:block;padding:clamp(1.25rem,4vw,2.75rem);border:1px solid #a5ab99;background:#fffdf5;color:#183630;text-decoration:none}
-    .review-card:hover,.review-card:focus-visible{background:#eaece1}
-    .review-card h2{margin:0 0 .6rem}
-    .review-card p{margin:0;line-height:1.55}
+    .review-main{width:min(76rem,calc(100% - 2.5rem));margin:clamp(2rem,5vw,4.5rem) auto}
+    .review-main h1{font-size:var(--type-size-display);line-height:1;margin:0 0 clamp(1.3rem,3vw,2.2rem)}
+    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+    .review-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);background:#e2e8d9;border:1px solid var(--line);text-decoration:none}
+    .review-card--recall{background:#fffdf5}
+    .review-card img{display:block;width:100%;aspect-ratio:2.25;object-fit:cover;object-position:center 18%;border-bottom:1px solid var(--line)}
+    .review-card--recall img{object-position:center 26%;background:#d1b48a url("assets/harrison-briefing/cartoon-room.jpg") center/cover}
+    .review-copy{padding:clamp(1rem,3vw,2.1rem);display:grid;gap:.5rem;grid-template-columns:1fr auto;align-content:start}
+    .review-copy .label{grid-column:1/-1;color:var(--rust);text-transform:uppercase}
+    .review-copy h2{font-size:var(--type-size-section)}
+    .review-copy p{grid-column:1/-1;line-height:1.5}
+    .review-arrow{font-size:1.5rem;line-height:1}
+    .review-card:hover h2,.review-card:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
     @media(max-width:640px){.review-grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -26,12 +32,20 @@
     <h1>Review</h1>
     <div class="review-grid">
       <a class="review-card" href="reflecting-pool.html">
-        <h2>Reflecting Pool</h2>
-        <p>Work through AP-style Concept Practice for your lesson.</p>
+        <img src="assets/reflecting-pool/lincoln-memorial-interior.jpg" alt="">
+        <div class="review-copy">
+          <span class="label">Concept Practice</span>
+          <h2>The Reflecting Pool</h2><span class="review-arrow" aria-hidden="true">→</span>
+          <p>Work through AP-style questions for your lesson.</p>
+        </div>
       </a>
-      <a class="review-card" href="harrison-briefing.html">
-        <h2>Recall with President Harrison</h2>
-        <p>Review key facts and terms at your own pace. Ungraded.</p>
+      <a class="review-card review-card--recall" href="harrison-briefing.html">
+        <img src="assets/harrison-briefing/harrison-refined.webp" alt="">
+        <div class="review-copy">
+          <span class="label">Recall</span>
+          <h2>Recall with President Harrison</h2><span class="review-arrow" aria-hidden="true">→</span>
+          <p>Review key facts and terms at your own pace. Ungraded.</p>
+        </div>
       </a>
     </div>
   </main>

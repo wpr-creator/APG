@@ -1,4 +1,16 @@
 (() => {
+  const reviewMenu = document.querySelector('.home-review-menu');
+  if (reviewMenu) {
+    document.addEventListener('click', event => {
+      if (!reviewMenu.contains(event.target)) reviewMenu.open = false;
+    });
+    reviewMenu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && reviewMenu.open) {
+        reviewMenu.open = false;
+        reviewMenu.querySelector('summary').focus();
+      }
+    });
+  }
   const start = Date.parse('2026-11-04');
   const target = Date.parse('2027-01-03');
   const day = 86400000;

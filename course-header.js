@@ -14,7 +14,7 @@
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  const review = nav?.querySelector('a[href*="review.html"], a[href*="reflecting-pool.html"]');
+  const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
   if (review && !nav.querySelector('a[href*="rotunda.html"]')) {
     const rotunda = document.createElement('a'); rotunda.href = new URL('rotunda.html',root).href; rotunda.textContent = 'ROTUNDA'; review.after(rotunda);
