@@ -19,6 +19,31 @@
   if (review && !nav.querySelector('a[href*="rotunda.html"]')) {
     const rotunda = document.createElement('a'); rotunda.href = new URL('rotunda.html',root).href; rotunda.textContent = 'ROTUNDA'; review.after(rotunda);
   }
+  if (review) {
+    const disclosure = document.createElement('details');
+    disclosure.className = 'course-review-menu';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Review';
+    const options = document.createElement('div');
+    options.className = 'course-review-options';
+    for (const [label, file] of [['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']]) {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = new URL(file, root).href;
+      options.append(link);
+    }
+    disclosure.append(summary, options);
+    review.replaceWith(disclosure);
+    document.addEventListener('click', event => {
+      if (!disclosure.contains(event.target)) disclosure.open = false;
+    });
+    disclosure.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && disclosure.open) {
+        disclosure.open = false;
+        summary.focus();
+      }
+    });
+  }
   if (nav) {
     nav.id ||= 'course-primary-navigation';
     const menu = document.createElement('button');

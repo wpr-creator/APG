@@ -7,16 +7,15 @@
   <title>Review · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-  <link rel="stylesheet" href="course-header.css?v=20261127-class">
-  <script src="course-header.js?v=review" defer></script>
+  <link rel="stylesheet" href="course-header.css?v=shared-review">
+  <script src="course-header.js?v=shared-review" defer></script>
   <style>
     .review-main{width:min(76rem,calc(100% - 2.5rem));margin:clamp(2rem,5vw,4.5rem) auto}
     .review-main h1{font-size:var(--type-size-display);line-height:1;margin:0 0 clamp(1.3rem,3vw,2.2rem)}
     .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
     .review-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);background:#e2e8d9;border:1px solid var(--line);text-decoration:none}
     .review-card--recall{background:#fffdf5}
-    .review-card img{display:block;width:100%;aspect-ratio:2.25;object-fit:cover;object-position:center 18%;border-bottom:1px solid var(--line)}
-    .review-card--recall img{object-position:center 26%;background:#d1b48a url("assets/harrison-briefing/cartoon-room.jpg") center/cover}
+    .review-art{display:block;width:100%;height:clamp(7rem,14vw,11rem);padding:1.1rem;color:var(--teal);border-bottom:1px solid var(--line)}
     .review-copy{padding:clamp(1rem,3vw,2.1rem);display:grid;gap:.5rem;grid-template-columns:1fr auto;align-content:start}
     .review-copy .label{grid-column:1/-1;color:var(--rust);text-transform:uppercase}
     .review-copy h2{font-size:var(--type-size-section)}
@@ -32,7 +31,9 @@
     <h1>Review</h1>
     <div class="review-grid">
       <a class="review-card" href="reflecting-pool.html">
-        <img src="assets/reflecting-pool/lincoln-memorial-interior.jpg" alt="">
+        <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M42 62h176m-151-5h126m-121-5h116m-110 0V30h104v22M75 30h110v-7H75zm9-7v-5h92v5M89 34v14m12-14v14m12-14v14m12-14v14m10-14v14m12-14v14m12-14v14m12-14v14M76 67l-31 25h170l-31-25M103 75h54m-77 9h100"/>
+        </svg>
         <div class="review-copy">
           <span class="label">Concept Practice</span>
           <h2>The Reflecting Pool</h2><span class="review-arrow" aria-hidden="true">→</span>
@@ -40,7 +41,11 @@
         </div>
       </a>
       <a class="review-card review-card--recall" href="harrison-briefing.html">
-        <img src="assets/harrison-briefing/harrison-refined.webp" alt="">
+        <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m80 30 77-16 13 63-77 16zM94 88l-13 3-17-61 14-4m80-7 24 4-8 61-17-3"/>
+          <path d="m111 41 7-1m-4 21 9-2m-4 20 9-2m8-41 13-3m-9 22 13-3m-9 21 13-3"/>
+          <circle cx="104" cy="43" r="3"/><path d="m105 63 3-5 5 4-3 5zm4 17 4-6 5 4z"/>
+        </svg>
         <div class="review-copy">
           <span class="label">Recall</span>
           <h2>Recall with President Harrison</h2><span class="review-arrow" aria-hidden="true">→</span>

@@ -118,33 +118,3 @@
   }
   .home-title h1 { font-size: clamp(48px, 11.5vw, 78px); }
 }
-
-.home-review-menu { position:relative; }
-.home-review-menu summary {
-  display:flex; align-items:center; gap:.4em; min-height:44px; list-style:none; cursor:pointer;
-  font:500 10px/1.4 var(--type-label); letter-spacing:.035em; text-transform:uppercase; user-select:none;
-}
-.home-review-menu summary::-webkit-details-marker { display:none; }
-.home-review-menu summary::after {
-  content:""; width:.38em; height:.38em; border:solid currentColor; border-width:0 1px 1px 0;
-  transform:translateY(-.13em) rotate(45deg);
-}
-.home-review-menu[open] summary::after { transform:translateY(.13em) rotate(225deg); }
-.home-review-options {
-  position:absolute; top:100%; left:0; min-width:max-content; z-index:2;
-  background:var(--paper); border:1px solid var(--line);
-}
-body .preview-header .home-review-options a {
-  display:flex; align-items:center; min-height:44px; padding:0 .75rem;
-  font:500 14px/1.5 var(--type-reading)!important; letter-spacing:0; text-transform:none;
-  border-radius:0;
-}
-.home-review-options a + a { border-top:1px solid var(--line); }
-.home-review-options a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
-@media(max-width:1100px) {
-  body .preview-header .home-review-options a { font-size:12px!important; }
-}
-@media(max-width:650px) {
-  .home-review-menu summary { font-size:13px; }
-  .home-review-options { position:static; min-width:0; box-shadow:none; }
-}
