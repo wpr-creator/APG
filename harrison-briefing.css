@@ -9,24 +9,24 @@ h1{font-size:clamp(1.65rem,4vw,3.1rem);margin:.5em 0;text-align:center;line-heig
 h1 span{display:block;margin:.5rem 0 .75rem;color:var(--rust);font:600 var(--type-size-label)/var(--type-leading-label) var(--type-label);letter-spacing:.06em;text-transform:uppercase}
 .scene{position:relative;width:min(100%,86svh);margin:auto;overflow:hidden;border:1px solid var(--line);background:#d1b48a url("assets/harrison-briefing/cartoon-room.jpg") center/cover}
 .harrison{position:relative;width:89%;margin:6% auto 0;transform-origin:17% 95%}
-.harrison img{display:block;width:100%;height:auto}
+.harrison-art{display:block;width:100%;height:auto}
 .placard{position:absolute;inset:37% 7% 11% 33%;display:grid;place-items:center;padding:3% 5%;overflow:hidden}
 h2{color:var(--ink);font-size:clamp(1.1rem,min(3svh,3.25vw),2rem);font-weight:600;line-height:1.16;margin:0;text-align:center}
-.harrison.turn{animation:harrison-present .68s both}
-.harrison.correct-reaction{animation:harrison-cheer .4s both}
-.harrison.miss-reaction{animation:harrison-tilt .36s both}
-@keyframes harrison-present{
-  0%{transform:translate(-4%,10%) rotate(-5deg) scale(1.025,.92)}
-  21%{transform:translate(-2%,5%) rotate(-3deg) scale(1.02,.96)}
-  56%{transform:translate(1%,-2.5%) rotate(1.25deg) scale(.99,1.025)}
-  82%{transform:translate(0,1.5%) rotate(-1deg) scale(1.01,.985)}
-  100%{transform:none}
+.harrison-head{transform-origin:386px 377px}
+.harrison-eyelids{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .harrison-eyelids{animation:harrison-blink 7s steps(1,end) infinite}
+  .harrison.turn .harrison-head{animation:harrison-present .55s ease-out}
+  .harrison.correct-reaction .harrison-head{animation:harrison-nod .55s ease-in-out}
+  .harrison.miss-reaction .harrison-head{animation:harrison-tilt .5s ease-in-out}
 }
-@keyframes harrison-cheer{
-  37%{transform:translateY(-3%) rotate(2deg) scale(.99,1.035)}
-  73%{transform:translateY(1%) rotate(-.6deg) scale(1.015,.98)}
+@keyframes harrison-blink{
+  0%,38%,41%,89%,92%,100%{opacity:0}
+  39%,90%{opacity:1}
 }
-@keyframes harrison-tilt{45%{transform:rotate(-2.5deg) translateY(1.5%)}}
+@keyframes harrison-present{0%{transform:rotate(-2deg)}55%{transform:rotate(1.8deg)}}
+@keyframes harrison-nod{30%{transform:translateY(3px) rotate(3deg)}65%{transform:rotate(-1.5deg)}}
+@keyframes harrison-tilt{55%{transform:rotate(-3deg)}}
 .response{max-width:49rem;margin:.75rem auto 0}
 #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 button{min-height:44px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:0;color:var(--ink);background:#fffdf7;cursor:pointer;font:600 var(--type-size-control)/var(--type-leading-control) var(--type-reading)}
@@ -52,4 +52,4 @@ button:disabled{cursor:default}
   .harrison{width:100%;margin-top:0}
   #choices{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.scene .harrison,#feedback[data-correct]::before{animation:none}}
+@media(prefers-reduced-motion:reduce){#feedback[data-correct]::before{animation:none}}
