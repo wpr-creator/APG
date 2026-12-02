@@ -46,5 +46,17 @@
     "unit": 2,
     "title": "The Energetic Executive",
     "practice": "unit2-executive-concept-practice"
+  },
+  {
+    "id": "2.4",
+    "unit": 2,
+    "title": "The Fourth Branch",
+    "practice": "unit2-bureaucracy-concept-practice"
+  },
+  {
+    "id": "2.5",
+    "unit": 2,
+    "title": "The Least Dangerous?",
+    "practice": "unit2-judiciary-concept-practice"
   }
 ]

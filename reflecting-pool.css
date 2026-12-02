@@ -172,3 +172,23 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
+
+/* Keep the entry panel compact while the memorial remains visible above it. */
+body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min(100%, 800px); padding:clamp(14px,2vw,22px); }
+#setup h2 { margin:0 0 .65rem; }
+#settings .guest-option { font-size:.875rem; grid-column:1 / -1; }
+#settings #practice-mode { margin:.25rem 0 0; }
+#settings #practice-mode legend { padding-bottom:0; }
+#settings #practice-mode label { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.25rem; padding:.3rem .75rem .3rem 0; font-size:.875rem; }
+#my-progress { margin-top:.7rem; border-top:1px solid var(--line); }
+#my-progress summary { padding:.6rem 0 .1rem; color:var(--ink); cursor:pointer; font-weight:600; }
+#progress-tally { margin-inline-start:.5rem; font:500 .8rem var(--mono); color:var(--muted); }
+#progress-lessons { padding:0; margin:.4rem 0; list-style:none; }
+#progress-lessons li { display:flex; justify-content:space-between; gap:.75rem; border-top:1px solid var(--line); padding:.4rem 0; font-size:.875rem; }
+#progress-lessons li span:last-child { text-align:end; flex:none; }
+.progress-complete { color:var(--teal); font-weight:650; }
+@media(min-width:801px) {
+  #settings { grid-template-columns:minmax(0,1fr) minmax(160px,.45fr); align-items:end; gap:.45rem 1rem; }
+  #settings .student-fields { grid-template-columns:minmax(135px,.5fr) minmax(0,1fr); }
+  .setup-actions { grid-row:2; align-self:end; }
+}

@@ -33,6 +33,12 @@ The editor’s GitHub token remains in that browser only. Never commit a token t
 
 For work across devices, start with **APG RES: WEBSITE HANDOFF** in the school Drive under **~APG → RES**. Check the history and working tree in the relevant checkout before editing. The Drive handoff records verified deployments, decisions, and next actions. GitHub records source changes.
 
+## Unit 2 Concept Practice
+
+My Progress in the Reflecting Pool counts confirmed saves on the current browser for the selected period and student. The teacher spreadsheet remains the record across devices. A guest or recall attempt does not count.
+
+When the home-computer banks are ready, add the actual questions to `pool-practices.json` under `unit2-bureaucracy-concept-practice` (2.4) and `unit2-judiciary-concept-practice` (2.5). The lesson catalog already reserves both keys. Publish the banks, update the lesson links, and deploy the matching `recordPoolScore` mapping in the Apps Script collector before assigning either as scored work. Verify a confirmed save for each set.
+
 ## Main content files
 
 - `index.html` — GOV-style APG application shell

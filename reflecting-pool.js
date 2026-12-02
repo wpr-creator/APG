@@ -49,7 +49,7 @@ function populateStudents() {
 async function loadRoster() {
   roster = await fetchCourseRoster();
   const select = $('#period');
-  select.replaceChildren(new Option('Choose your period', ''));
+  select.replaceChildren(new Option('Select period', ''));
   for (const period of roster) select.add(new Option(period.label || period.id, period.id));
   select.disabled = false;
   populateStudents();
@@ -158,6 +158,69 @@ function loadAttempt(key, practice, count) {
   }
 }
 
+let progressRequest = 0;
+let unitProgress = [];
+
+function completionKey(period, name, lesson) {
+  return attemptKey(period, name, {key: 'completed', lesson, questions: []});
+}
+
+async function renderProgress(period, name) {
+  const request = ++progressRequest;
+  const panel = $('#my-progress');
+  panel.hidden = true;
+  if (!period || !name || $('#guest-practice').checked) return;
+  try {
+    const rows = await Promise.all(unitProgress.map(async lesson => {
+      const questions = practices[lesson.practice];
+      if (!questions?.length) return [lesson, 'Not open yet'];
+      const receipt = await completionKey(period, name, lesson.id);
+      const key = await attemptKey(period, name, {key: lesson.practice, lesson: lesson.id, questions});
+      const attempt = loadAttempt(key, {questions}, questions.length);
+      if (attempt?.saved) localStorage.setItem(receipt, '1');
+      const status = localStorage.getItem(receipt) === '1' ? 'Completed' :
+        attempt?.position === questions.length ? 'Save pending' :
+        attempt ? 'Resume' : 'Not started';
+      return [lesson, status];
+    }));
+    if (request !== progressRequest) return;
+    $('#progress-tally').textContent = rows.filter(([, status]) => status === 'Completed').length + ' of 5 complete';
+    $('#progress-lessons').replaceChildren(...rows.map(([lesson, status]) => {
+      const item = document.createElement('li');
+      const title = document.createElement(status === 'Not open yet' ? 'span' : 'a');
+      if (title.tagName === 'A') {
+        title.href = '?practice=' + encodeURIComponent(lesson.practice);
+        title.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          linkedPractice = lesson.practice;
+          query.delete('recall');
+          query.delete('mode');
+          query.set('practice', linkedPractice);
+          history.replaceState(null, '', title.href);
+          $('#core-mode').checked = true;
+          $('#practice-options').hidden = true;
+          $('#linked-practice').textContent = 'Lesson ' + lesson.id + ' · ' + lesson.title;
+          $('#linked-practice').hidden = false;
+          void updateAvailability();
+        });
+      }
+      title.textContent = lesson.id + ' · ' + lesson.title;
+      const state = document.createElement('span');
+      state.textContent = status;
+      if (status === 'Completed') state.className = 'progress-complete';
+      item.append(title, state);
+      return item;
+    }));
+    panel.hidden = false;
+  } catch {
+    if (request !== progressRequest) return;
+    $('#progress-tally').textContent = 'Unavailable in this browser';
+    $('#progress-lessons').replaceChildren();
+    panel.hidden = false;
+  }
+}
+
 let availabilityRequest = 0;
 async function updateAvailability() {
   const request = ++availabilityRequest;
@@ -173,6 +236,7 @@ async function updateAvailability() {
   const name = guest ? 'guest' : $('#student').value;
   const availability = $('#availability');
   const button = $('#begin');
+  void renderProgress(guest ? '' : period, guest ? '' : name);
   const status = $('#recording-status');
   status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
   status.textContent = quick ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording === false
@@ -299,7 +363,11 @@ async function submitScore() {
     const result = await response.json();
     if (result.result !== 'success') throw Error(result.message || 'Your score could not be saved.');
     session.saved = true;
-    try { localStorage.removeItem(pendingKey); } catch {}
+    try {
+      const receipt = await completionKey(student.period, student.name, selection.lesson);
+      localStorage.setItem(receipt, '1');
+      localStorage.removeItem(pendingKey);
+    } catch {}
     persist();
     $('#score-status').textContent = 'Saved for your teacher. Your highest score for this lesson is kept.';
   } catch (error) {
@@ -432,15 +500,16 @@ async function loadQuestions() {
   const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=lesson-order', {cache: 'no-cache'});
+    const response = await fetch(file + '?v=my-progress', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
-  const recallOnly = [
-    {id: '2.4', unit: 2, title: 'The Fourth Branch', practice: null},
-    {id: '2.5', unit: 2, title: 'The Least Dangerous?', practice: null}
-  ];
-  lessons = [...lessons, ...recallOnly.filter(lesson => lesson.id === query.get('recall'))];
+  unitProgress = lessons.filter(lesson => lesson.unit === 2);
+  lessons = lessons.flatMap(lesson => {
+    if (practices[lesson.practice]?.length) return [lesson];
+    if (lesson.id === query.get('recall')) return [{...lesson, practice: null}];
+    return [];
+  });
   const directRecall = lessons.find(lesson => lesson.id === query.get('recall') && recall[lesson.id]?.length);
   linkedPractice = Object.hasOwn(practices, query.get('practice')) ? query.get('practice') : null;
   if (directRecall) {

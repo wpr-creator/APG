@@ -409,7 +409,9 @@ function recordPoolScore(body) {
     '1.5': 'unit1-topic-17-19-concept-practice',
     '2.1': 'unit2-concept-practice',
     '2.2': 'unit2-topic-23-concept-practice',
-    '2.3': 'unit2-executive-concept-practice'
+    '2.3': 'unit2-executive-concept-practice',
+    '2.4': 'unit2-bureaucracy-concept-practice',
+    '2.5': 'unit2-judiciary-concept-practice'
   };
   if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || name.length > 100 ||
       !Object.prototype.hasOwnProperty.call(practices, lesson) || !Array.isArray(body.answers)) {
