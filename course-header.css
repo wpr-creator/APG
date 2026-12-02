@@ -14,7 +14,7 @@
 .preview-header .preview-brand strong{font-family:'Newsreader',Georgia,serif!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1!important;text-transform:none!important}
 .preview-header .preview-brand small{font-family:'Public Sans',Arial,sans-serif!important;font-weight:500!important;letter-spacing:.09em!important;line-height:1.4!important}
 .preview-header .preview-current small,.preview-header .preview-nav a{font-family:'IBM Plex Mono',monospace!important;font-weight:500!important}
-.preview-header .preview-current span,.preview-header .home-current-strip nav a{font-family:'Public Sans',Arial,sans-serif!important;font-weight:500!important;letter-spacing:0!important}
+.preview-header .preview-current span{font-family:'Public Sans',Arial,sans-serif!important;font-weight:500!important;letter-spacing:0!important}
 .preview-header .preview-current small{color:#a9442e!important}
 .preview-header .preview-nav{background:transparent!important;border:0!important}
 .preview-header .preview-nav .preview-exit{background:#183630!important;color:#f3f0e8!important}
@@ -136,17 +136,16 @@ body .preview-header .home-current-strip .preview-current:not([hidden]) {
   padding:0;
 }
 .home-current-strip nav {display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+body .preview-header .home-current-strip :is(.preview-current > span, nav a) {
+  font:500 12px/1.5 'IBM Plex Mono',monospace!important;
+  letter-spacing:0!important;
+}
 .home-current-strip nav a {
   display:inline-flex;
   align-items:center;
   min-height:44px;
   color:#183630;
-  font-size:14px;
-  line-height:1.5;
   text-decoration:none;
-}
-@media(max-width:1100px) {
-  .home-current-strip nav a {font-size:12px}
 }
 .home-current-strip nav a:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:650px){
