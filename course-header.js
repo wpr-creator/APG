@@ -16,11 +16,26 @@
   const nav = header.querySelector?.('.preview-nav');
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
+  const menuIcons = {
+    Resources: 'M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14',
+    Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9'
+  };
   function groupLinks(title, links, first = links[0]) {
     const disclosure = document.createElement('details');
     disclosure.className = 'course-nav-dropdown';
     const summary = document.createElement('summary');
-    summary.textContent = title;
+    if (Object.hasOwn(menuIcons, title)) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const icon = document.createElementNS(ns, 'svg');
+      const path = document.createElementNS(ns, 'path');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.classList.add('course-nav-icon');
+      path.setAttribute('d', menuIcons[title]);
+      icon.append(path);
+      summary.append(icon);
+    }
+    summary.append(title);
     const options = document.createElement('div');
     options.className = 'course-nav-options';
     disclosure.append(summary, options);

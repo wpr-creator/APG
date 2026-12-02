@@ -127,6 +127,10 @@ body .preview-header .preview-nav:has(.home-lesson-menu) .preview-exit[data-tick
   display:flex; align-items:center; gap:.4em; min-height:44px; list-style:none; cursor:pointer;
   font:500 10px/1.4 'IBM Plex Mono',monospace; letter-spacing:.035em; text-transform:uppercase; user-select:none;
 }
+.course-nav-icon {
+  flex:none; width:15px; height:15px; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
 .course-nav-dropdown summary:focus-visible { outline:2px solid #226d61; outline-offset:3px; }
 .course-nav-dropdown summary::-webkit-details-marker { display:none; }
 .course-nav-dropdown summary::after {
