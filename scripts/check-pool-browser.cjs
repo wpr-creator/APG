@@ -130,7 +130,7 @@ async function run() {
       await page.locator('#begin').waitFor();
       await page.waitForFunction(() => !document.querySelector('#begin').disabled);
       assert(await page.locator('#student-fields').isHidden());
-      assert.match(await page.locator('#availability').textContent(), new RegExp(questions.length + ' questions'));
+      assert.match(await page.locator('#availability').textContent(), new RegExp(Math.min(10, questions.length) + ' questions'));
     }
     const recall = recallBanks['2.5'];
     await page.locator('#begin').click();
@@ -147,12 +147,14 @@ async function run() {
       seen.add(prompt);
       return recall.find(question => question.prompt === prompt).correct;
     });
-    assert.equal(seen.size, recall.length, 'All lesson concepts appear in a complete Quick Recall round');
+    assert.equal(seen.size, Math.min(10, recall.length), 'Each Quick Recall round samples unique lesson questions');
     assert.match(await page.locator('#score-status').textContent(), /ungraded/);
     await page.locator('#retry-missed').click();
     assert.equal(await page.locator('#question').textContent(), recallFirst);
     assert.match(await page.locator('#progress').textContent(), /1 of 1/);
     await finish(prompt => recall.find(question => question.prompt === prompt).correct);
+    await page.locator('#retake').click();
+    assert.match(await page.locator('#progress').textContent(), /1 of 10$/);
     assert.equal(submitted.length, 1, 'Quick Recall never posts a grade');
     assert.deepEqual(errors, []);
     console.log('Pool browser checks passed: sign-in, resume, results, pending best score, mix-and-match review, and responsive layouts.');

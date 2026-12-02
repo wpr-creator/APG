@@ -33,6 +33,7 @@ let recording;
 let roster = [];
 let starting = false;
 const reviewLength = 20;
+const recallLength = 10;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
 let bank, practices, extended, recall, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
@@ -112,9 +113,9 @@ function selectedPractice() {
   $('#core-mode').closest('label').hidden = !!assigned && !assigned.practice;
   if (assigned?.practice) $('#core-count').textContent = `· ${practices[assigned.practice].length} questions`;
   if (recallQuestions?.length) {
-    $('#recall-count').textContent = `· ${recallQuestions.length} questions · ungraded`;
+    $('#recall-count').textContent = `· ${Math.min(recallLength, recallQuestions.length)} questions · ungraded`;
     if (!assigned.practice || $('#recall-mode').checked) return {
-      key: assigned.id + ':recall', questions: recallQuestions, lesson: null, mode: 'recall'
+      key: assigned.id + ':recall', questions: recallQuestions, limit: recallLength, lesson: null, mode: 'recall'
     };
   }
   if (extras?.length) {
