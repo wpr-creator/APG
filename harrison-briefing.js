@@ -8,8 +8,8 @@ const titles = {
   '2.1': 'Two Houses, One Congress',
   '2.2': 'Whose Congress?',
   '2.3': 'The Energetic Executive',
-  '2.4': 'The Least Dangerous?',
-  '2.5': 'The Fourth Branch'
+  '2.4': 'The Fourth Branch',
+  '2.5': 'The Least Dangerous?'
 };
 let practiceSets, deck, previous;
 
@@ -94,7 +94,7 @@ next.addEventListener('click', () => showCard());
 lesson.addEventListener('change', () => changeLesson(true));
 
 try {
-  const response = await fetch('pool-quick-recall.json?v=harrison-four');
+  const response = await fetch('pool-quick-recall.json?v=lesson-order');
   if (!response.ok) throw Error('Questions unavailable');
   const bank = await response.json();
   practiceSets = new Map();

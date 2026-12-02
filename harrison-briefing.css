@@ -2,8 +2,6 @@
 :focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 .briefing-header{display:flex;align-items:center;gap:.75rem;padding:.65rem max(1rem,calc((100vw - 62rem)/2));border-bottom:1px solid var(--line)}
 .briefing-header a{margin-inline-end:auto;color:var(--teal);font:500 12px/1.4 var(--type-label);letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;text-underline-offset:.2em}
-.briefing-header label,.briefing-header select.course-choice{font:500 12px/1.4 var(--type-label);letter-spacing:0}
-.briefing-header label{text-transform:uppercase}
 .briefing-header select.course-choice{width:min(50vw,23rem);min-width:0}
 main{max-width:64rem;margin:auto;padding:0 1rem 1.25rem}
 h1,h2{text-wrap:balance}

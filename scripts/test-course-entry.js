@@ -43,15 +43,15 @@ const tools=fs.readFileSync(path.join(root,'course-tools.html'),'utf8');
 for(const id of ['exit-ticket-form','exit-period','exit-student','exit-response','exit-question','exit-status','exit-ticket-success']) assert(tools.includes('id="'+id+'"'));
 function checkHeaders(directory) {
  for(const entry of fs.readdirSync(directory,{withFileTypes:true})) {
-  if (['.git', 'planning', 'slides'].includes(entry.name)) continue;
+  if (['.git', '.work', 'planning', 'slides'].includes(entry.name)) continue;
   const filename=path.join(directory,entry.name);
   if(entry.isDirectory())checkHeaders(filename);
   else if(filename.endsWith('.html')) {
    const html=fs.readFileSync(filename,'utf8');
    if(/http-equiv=["']refresh/i.test(html))continue;
    if (entry.name === 'harrison-briefing.html') {
-    assert(html.includes('class="briefing-header"') && html.includes('href="index.html"'), 'Harrison must retain its course return link.');
-    assert(html.includes('course-fonts.css') && html.includes('harrison-briefing.css'), 'Harrison must load course fonts and its own styles.');
+    assert(html.includes('class="briefing-header"') && html.includes('href="review.html"'), 'Harrison must retain its course return link.');
+    assert(html.includes('editorial-base.css') && html.includes('course-choice.css') && html.includes('harrison-briefing.css'), 'Harrison must load course fonts and its own styles.');
     continue;
    }
    if (entry.name === 'rotunda.html') {
@@ -60,8 +60,12 @@ function checkHeaders(directory) {
     continue;
    }
    if (entry.name === 'reflecting-pool.html') {
-    assert(html.includes('class="pool-header"') && html.includes('href="index.html"'), 'Immersive pool must retain its course return link.');
+    assert(html.includes('class="pool-header"') && html.includes('href="review.html"'), 'Immersive pool must retain its course return link.');
     assert(html.includes('course-fonts.css'), 'Immersive pool must use course fonts.');
+    continue;
+   }
+   if (entry.name === 'iron-triangles.html') {
+    assert(html.includes('content="noindex"') && html.includes('iron-triangles.js'), 'Iron Triangles remains a standalone preview.');
     continue;
    }
    assert(/src=["'][^"']*course-header\.js/.test(html), filename+' must load the shared header');

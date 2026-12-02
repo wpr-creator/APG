@@ -1921,426 +1921,6 @@
   ],
   "2.4": [
     {
-      "prompt": "Which article establishes the federal judicial branch?",
-      "correct": "Article III",
-      "choices": [
-        "Article III",
-        "Article I",
-        "Article II"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Article IV"
-    },
-    {
-      "prompt": "Which document argues that an independent judiciary is the least dangerous branch?",
-      "correct": "Federalist No. 78",
-      "choices": [
-        "Federalist No. 78",
-        "Federalist No. 70",
-        "Federalist No. 10"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Federalist No. 51"
-    },
-    {
-      "prompt": "Who wrote Federalist No. 78?",
-      "correct": "Alexander Hamilton",
-      "choices": [
-        "Alexander Hamilton",
-        "James Madison",
-        "John Jay"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Thomas Jefferson"
-    },
-    {
-      "prompt": "Why did Hamilton describe the judiciary as the least dangerous branch?",
-      "correct": "It lacks control of money and military force",
-      "choices": [
-        "It lacks control of money and military force",
-        "It can veto bills before passage",
-        "It commands the armed forces"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "It controls federal spending"
-    },
-    {
-      "prompt": "What is the power to declare government actions unconstitutional called?",
-      "correct": "Judicial review",
-      "choices": [
-        "Judicial review",
-        "Judicial restraint",
-        "Executive privilege"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Executive order"
-    },
-    {
-      "prompt": "Which case established judicial review of federal laws?",
-      "correct": "Marbury v. Madison",
-      "choices": [
-        "Marbury v. Madison",
-        "Baker v. Carr",
-        "Shaw v. Reno"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "McCulloch v. Maryland"
-    },
-    {
-      "prompt": "What protects courts from pressure by other branches when deciding cases?",
-      "correct": "Judicial independence",
-      "choices": [
-        "Judicial independence",
-        "Senatorial courtesy",
-        "Executive privilege"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Partisan caucuses"
-    },
-    {
-      "prompt": "How long can an Article III judge serve under the Constitution?",
-      "correct": "During good behavior",
-      "choices": [
-        "During good behavior",
-        "One six-year term",
-        "Until a president leaves office"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "One eight-year term"
-    },
-    {
-      "prompt": "Can an Article III judge's compensation be reduced while in office?",
-      "correct": "No",
-      "choices": [
-        "No",
-        "Yes, after each election",
-        "Yes, by presidential order"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Yes, whenever a state governor requests it"
-    },
-    {
-      "prompt": "Who nominates federal judges?",
-      "correct": "President",
-      "choices": [
-        "President",
-        "Senate",
-        "Chief justice"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Federal Reserve chair"
-    },
-    {
-      "prompt": "Which chamber confirms federal judicial nominees?",
-      "correct": "Senate",
-      "choices": [
-        "Senate",
-        "House of Representatives",
-        "Both chambers together"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Electoral College"
-    },
-    {
-      "prompt": "Which branch may establish lower federal courts?",
-      "correct": "Congress",
-      "choices": [
-        "Congress",
-        "Supreme Court",
-        "President acting alone"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "State governors"
-    },
-    {
-      "prompt": "What is a previous decision used as a guide in a later case called?",
-      "correct": "Precedent",
-      "choices": [
-        "Precedent",
-        "Docket",
-        "Oral argument"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Executive order"
-    },
-    {
-      "prompt": "What principle means following earlier court decisions?",
-      "correct": "Stare decisis",
-      "choices": [
-        "Stare decisis",
-        "Judicial review",
-        "Judicial impeachment"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Senate confirmation"
-    },
-    {
-      "prompt": "What is the authority to hear a case first called?",
-      "correct": "Original jurisdiction",
-      "choices": [
-        "Original jurisdiction",
-        "Appellate jurisdiction",
-        "Advisory jurisdiction"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Legislative jurisdiction"
-    },
-    {
-      "prompt": "What is the authority to review a lower court decision called?",
-      "correct": "Appellate jurisdiction",
-      "choices": [
-        "Appellate jurisdiction",
-        "Original jurisdiction",
-        "Executive jurisdiction"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Treaty jurisdiction"
-    },
-    {
-      "prompt": "What are the federal trial courts called?",
-      "correct": "Federal district courts",
-      "choices": [
-        "Federal district courts",
-        "Circuit courts of appeals",
-        "State supreme courts"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Congressional committees"
-    },
-    {
-      "prompt": "Which federal courts ordinarily review district court rulings?",
-      "correct": "Circuit courts of appeals",
-      "choices": [
-        "Circuit courts of appeals",
-        "Federal district courts",
-        "State trial courts"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "State legislatures"
-    },
-    {
-      "prompt": "What describes the parallel state and federal court systems?",
-      "correct": "Dual court system",
-      "choices": [
-        "Dual court system",
-        "Bicameral legislature",
-        "Unitary government"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Electoral college system"
-    },
-    {
-      "prompt": "Which is the highest court in the federal judiciary?",
-      "correct": "Supreme Court",
-      "choices": [
-        "Supreme Court",
-        "Circuit court of appeals",
-        "Federal district court"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Court of Federal Claims"
-    },
-    {
-      "prompt": "Which order typically lets the Supreme Court obtain a case for review?",
-      "correct": "Writ of certiorari",
-      "choices": [
-        "Writ of certiorari",
-        "Writ of impeachment",
-        "Executive order"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Signing statement"
-    },
-    {
-      "prompt": "How many justices must agree to grant certiorari under the Rule of Four?",
-      "correct": "Four",
-      "choices": [
-        "Four",
-        "Five",
-        "Nine"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Seven"
-    },
-    {
-      "prompt": "What is a court's list of cases called?",
-      "correct": "Docket",
-      "choices": [
-        "Docket",
-        "Precedent",
-        "Jurisdiction"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Amicus brief"
-    },
-    {
-      "prompt": "What is the stage when lawyers speak and answer questions from the justices?",
-      "correct": "Oral argument",
-      "choices": [
-        "Oral argument",
-        "Confirmation",
-        "Judicial review"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Judicial nomination"
-    },
-    {
-      "prompt": "What is the written explanation of the Court's result supported by a majority called?",
-      "correct": "Majority opinion",
-      "choices": [
-        "Majority opinion",
-        "Dissenting opinion",
-        "Concurring opinion"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Clerk's calendar"
-    },
-    {
-      "prompt": "Which opinion agrees with the result but gives different reasoning?",
-      "correct": "Concurring opinion",
-      "choices": [
-        "Concurring opinion",
-        "Dissenting opinion",
-        "Majority opinion"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Veto message"
-    },
-    {
-      "prompt": "Which opinion disagrees with the Court's result?",
-      "correct": "Dissenting opinion",
-      "choices": [
-        "Dissenting opinion",
-        "Concurring opinion",
-        "Majority opinion"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Budget resolution"
-    },
-    {
-      "prompt": "What means a person meets the requirements to bring a lawsuit?",
-      "correct": "Standing",
-      "choices": [
-        "Standing",
-        "Original jurisdiction",
-        "Certiorari"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Markup"
-    },
-    {
-      "prompt": "What is a brief filed by a friend of the court called?",
-      "correct": "Amicus curiae brief",
-      "choices": [
-        "Amicus curiae brief",
-        "Majority opinion",
-        "Writ of certiorari"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Executive agreement"
-    },
-    {
-      "prompt": "Who usually represents the federal government before the Supreme Court?",
-      "correct": "Solicitor general",
-      "choices": [
-        "Solicitor general",
-        "Speaker of the House",
-        "Senate majority leader"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Chief justice of a state"
-    },
-    {
-      "prompt": "What is deference to elected branches when interpreting laws often called?",
-      "correct": "Judicial restraint",
-      "choices": [
-        "Judicial restraint",
-        "Judicial activism",
-        "Judicial review"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Senatorial courtesy"
-    },
-    {
-      "prompt": "What term describes a greater willingness to strike down government actions or overturn precedent?",
-      "correct": "Judicial activism",
-      "choices": [
-        "Judicial activism",
-        "Judicial restraint",
-        "Senatorial courtesy"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Executive privilege"
-    },
-    {
-      "prompt": "What are attempts to limit the Court's power or influence called?",
-      "correct": "Court curbing",
-      "choices": [
-        "Court curbing",
-        "Judicial review",
-        "Stare decisis"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Appropriations"
-    },
-    {
-      "prompt": "Who can try an impeached federal judge?",
-      "correct": "Senate",
-      "choices": [
-        "Senate",
-        "Supreme Court",
-        "House of Representatives"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Department of Justice"
-    },
-    {
-      "prompt": "What is it called when the Senate seeks home-state senators’ views on some judicial nominees?",
-      "correct": "Senatorial courtesy",
-      "choices": [
-        "Senatorial courtesy",
-        "Stare decisis",
-        "Judicial restraint"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Executive privilege"
-    },
-    {
-      "prompt": "Can the Supreme Court enforce its decisions with its own military force?",
-      "correct": "No",
-      "choices": [
-        "No",
-        "Yes, through federal district courts",
-        "Yes, through the chief justice"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Yes, through the Court's own army"
-    },
-    {
-      "prompt": "What can a later constitutional amendment do to the rule underlying a Court decision?",
-      "correct": "Change the constitutional rule",
-      "choices": [
-        "Change the constitutional rule",
-        "Remove the justices automatically",
-        "Eliminate federal courts"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "Change the wording of the Court's original opinion"
-    },
-    {
-      "prompt": "What can Congress change by law as a check on the Supreme Court’s structure?",
-      "correct": "The number of justices",
-      "choices": [
-        "The number of justices",
-        "The outcome of a case by simple resolution",
-        "The text of the Constitution without ratification"
-      ],
-      "lesson": "Lesson 2.4 · Quick Recall",
-      "harrisonDistractor": "The outcome of a pending case by executive order"
-    }
-  ],
-  "2.5": [
-    {
       "prompt": "What is the network of federal agencies and officials that carries out federal law called?",
       "correct": "Federal bureaucracy",
       "choices": [
@@ -2348,7 +1928,7 @@
         "Electoral College",
         "Federal judiciary"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Congressional caucus"
     },
     {
@@ -2359,7 +1939,7 @@
         "Ratification",
         "Apportionment"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Redistricting"
     },
     {
@@ -2370,7 +1950,7 @@
         "Original jurisdiction",
         "Executive privilege"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Senatorial courtesy"
     },
     {
@@ -2381,7 +1961,7 @@
         "Judicial review",
         "Senate confirmation"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Judicial nomination"
     },
     {
@@ -2392,7 +1972,7 @@
         "Logrolling",
         "Ratification"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Executive privilege"
     },
     {
@@ -2403,7 +1983,7 @@
         "Treaty",
         "Precedent"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Appropriation"
     },
     {
@@ -2414,7 +1994,7 @@
         "Agenda setting",
         "Judicial confirmation"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Veto override"
     },
     {
@@ -2425,7 +2005,7 @@
         "Bicameralism",
         "Rulemaking"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Treaty ratification"
     },
     {
@@ -2436,7 +2016,7 @@
         "Government corporation",
         "Congressional committee"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Federal district court"
     },
     {
@@ -2447,7 +2027,7 @@
         "House Rules Committee",
         "Circuit court"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Congressional caucus"
     },
     {
@@ -2458,7 +2038,7 @@
         "Independent regulatory agency",
         "Standing committee"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Federal district court"
     },
     {
@@ -2469,7 +2049,7 @@
         "Electors",
         "Lobbyists"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Judicial nominees"
     },
     {
@@ -2480,7 +2060,7 @@
         "Spoils system",
         "Patronage"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Legislative oversight"
     },
     {
@@ -2491,7 +2071,7 @@
         "Merit system",
         "Civil service testing"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Judicial review"
     },
     {
@@ -2502,7 +2082,7 @@
         "Adjudication",
         "Delegation"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Budget reconciliation"
     },
     {
@@ -2513,7 +2093,7 @@
         "War Powers Resolution",
         "Freedom of Information Act"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Northwest Ordinance"
     },
     {
@@ -2524,7 +2104,7 @@
         "Issue network",
         "Judicial circuit"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Electoral College"
     },
     {
@@ -2535,7 +2115,7 @@
         "Iron triangle",
         "Cabinet"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Conference committee"
     },
     {
@@ -2546,7 +2126,7 @@
         "Judicial restraint",
         "Compliance monitoring"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Bicameralism"
     },
     {
@@ -2557,7 +2137,7 @@
         "Red tape",
         "Patronage"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Judicial confirmation"
     },
     {
@@ -2568,7 +2148,7 @@
         "Civil service examiner",
         "Committee chair"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Senate whip"
     },
     {
@@ -2579,7 +2159,7 @@
         "Rulemaking",
         "Transparency"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Cloture"
     },
     {
@@ -2590,7 +2170,7 @@
         "Pendleton Act",
         "War Powers Resolution"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Twenty-Second Amendment"
     },
     {
@@ -2601,7 +2181,7 @@
         "Appropriations laws",
         "Civil service laws"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Veto override laws"
     },
     {
@@ -2612,7 +2192,7 @@
         "Bottom-up implementation",
         "Judicial review"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Reapportionment"
     },
     {
@@ -2623,7 +2203,7 @@
         "Top-down implementation",
         "Senate confirmation"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Electoral apportionment"
     },
     {
@@ -2634,7 +2214,7 @@
         "Adjudication",
         "Implementation"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Cloture"
     },
     {
@@ -2645,7 +2225,7 @@
         "Power of appointment",
         "Judicial review"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Treaty consent"
     },
     {
@@ -2656,7 +2236,7 @@
         "Supreme Court",
         "State governors"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "State legislatures"
     },
     {
@@ -2667,7 +2247,7 @@
         "Legislative branch",
         "Executive branch alone"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Electoral College"
     },
     {
@@ -2678,7 +2258,7 @@
         "A court opinion",
         "An executive order"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "A campaign speech"
     },
     {
@@ -2689,7 +2269,7 @@
         "Certiorari petitions",
         "Veto messages"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "Signing statements"
     },
     {
@@ -2700,8 +2280,428 @@
         "The power to amend the Constitution",
         "The power to ratify treaties"
       ],
-      "lesson": "Lesson 2.5 · Quick Recall",
+      "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "The power to confirm judges"
+    }
+  ],
+  "2.5": [
+    {
+      "prompt": "Which article establishes the federal judicial branch?",
+      "correct": "Article III",
+      "choices": [
+        "Article III",
+        "Article I",
+        "Article II"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Article IV"
+    },
+    {
+      "prompt": "Which document argues that an independent judiciary is the least dangerous branch?",
+      "correct": "Federalist No. 78",
+      "choices": [
+        "Federalist No. 78",
+        "Federalist No. 70",
+        "Federalist No. 10"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Federalist No. 51"
+    },
+    {
+      "prompt": "Who wrote Federalist No. 78?",
+      "correct": "Alexander Hamilton",
+      "choices": [
+        "Alexander Hamilton",
+        "James Madison",
+        "John Jay"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Thomas Jefferson"
+    },
+    {
+      "prompt": "Why did Hamilton describe the judiciary as the least dangerous branch?",
+      "correct": "It lacks control of money and military force",
+      "choices": [
+        "It lacks control of money and military force",
+        "It can veto bills before passage",
+        "It commands the armed forces"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "It controls federal spending"
+    },
+    {
+      "prompt": "What is the power to declare government actions unconstitutional called?",
+      "correct": "Judicial review",
+      "choices": [
+        "Judicial review",
+        "Judicial restraint",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Executive order"
+    },
+    {
+      "prompt": "Which case established judicial review of federal laws?",
+      "correct": "Marbury v. Madison",
+      "choices": [
+        "Marbury v. Madison",
+        "Baker v. Carr",
+        "Shaw v. Reno"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "McCulloch v. Maryland"
+    },
+    {
+      "prompt": "What protects courts from pressure by other branches when deciding cases?",
+      "correct": "Judicial independence",
+      "choices": [
+        "Judicial independence",
+        "Senatorial courtesy",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Partisan caucuses"
+    },
+    {
+      "prompt": "How long can an Article III judge serve under the Constitution?",
+      "correct": "During good behavior",
+      "choices": [
+        "During good behavior",
+        "One six-year term",
+        "Until a president leaves office"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "One eight-year term"
+    },
+    {
+      "prompt": "Can an Article III judge's compensation be reduced while in office?",
+      "correct": "No",
+      "choices": [
+        "No",
+        "Yes, after each election",
+        "Yes, by presidential order"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Yes, whenever a state governor requests it"
+    },
+    {
+      "prompt": "Who nominates federal judges?",
+      "correct": "President",
+      "choices": [
+        "President",
+        "Senate",
+        "Chief justice"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Federal Reserve chair"
+    },
+    {
+      "prompt": "Which chamber confirms federal judicial nominees?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers together"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Electoral College"
+    },
+    {
+      "prompt": "Which branch may establish lower federal courts?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "Supreme Court",
+        "President acting alone"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "State governors"
+    },
+    {
+      "prompt": "What is a previous decision used as a guide in a later case called?",
+      "correct": "Precedent",
+      "choices": [
+        "Precedent",
+        "Docket",
+        "Oral argument"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Executive order"
+    },
+    {
+      "prompt": "What principle means following earlier court decisions?",
+      "correct": "Stare decisis",
+      "choices": [
+        "Stare decisis",
+        "Judicial review",
+        "Judicial impeachment"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Senate confirmation"
+    },
+    {
+      "prompt": "What is the authority to hear a case first called?",
+      "correct": "Original jurisdiction",
+      "choices": [
+        "Original jurisdiction",
+        "Appellate jurisdiction",
+        "Advisory jurisdiction"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Legislative jurisdiction"
+    },
+    {
+      "prompt": "What is the authority to review a lower court decision called?",
+      "correct": "Appellate jurisdiction",
+      "choices": [
+        "Appellate jurisdiction",
+        "Original jurisdiction",
+        "Executive jurisdiction"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Treaty jurisdiction"
+    },
+    {
+      "prompt": "What are the federal trial courts called?",
+      "correct": "Federal district courts",
+      "choices": [
+        "Federal district courts",
+        "Circuit courts of appeals",
+        "State supreme courts"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Congressional committees"
+    },
+    {
+      "prompt": "Which federal courts ordinarily review district court rulings?",
+      "correct": "Circuit courts of appeals",
+      "choices": [
+        "Circuit courts of appeals",
+        "Federal district courts",
+        "State trial courts"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "State legislatures"
+    },
+    {
+      "prompt": "What describes the parallel state and federal court systems?",
+      "correct": "Dual court system",
+      "choices": [
+        "Dual court system",
+        "Bicameral legislature",
+        "Unitary government"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Electoral college system"
+    },
+    {
+      "prompt": "Which is the highest court in the federal judiciary?",
+      "correct": "Supreme Court",
+      "choices": [
+        "Supreme Court",
+        "Circuit court of appeals",
+        "Federal district court"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Court of Federal Claims"
+    },
+    {
+      "prompt": "Which order typically lets the Supreme Court obtain a case for review?",
+      "correct": "Writ of certiorari",
+      "choices": [
+        "Writ of certiorari",
+        "Writ of impeachment",
+        "Executive order"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Signing statement"
+    },
+    {
+      "prompt": "How many justices must agree to grant certiorari under the Rule of Four?",
+      "correct": "Four",
+      "choices": [
+        "Four",
+        "Five",
+        "Nine"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Seven"
+    },
+    {
+      "prompt": "What is a court's list of cases called?",
+      "correct": "Docket",
+      "choices": [
+        "Docket",
+        "Precedent",
+        "Jurisdiction"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Amicus brief"
+    },
+    {
+      "prompt": "What is the stage when lawyers speak and answer questions from the justices?",
+      "correct": "Oral argument",
+      "choices": [
+        "Oral argument",
+        "Confirmation",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Judicial nomination"
+    },
+    {
+      "prompt": "What is the written explanation of the Court's result supported by a majority called?",
+      "correct": "Majority opinion",
+      "choices": [
+        "Majority opinion",
+        "Dissenting opinion",
+        "Concurring opinion"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Clerk's calendar"
+    },
+    {
+      "prompt": "Which opinion agrees with the result but gives different reasoning?",
+      "correct": "Concurring opinion",
+      "choices": [
+        "Concurring opinion",
+        "Dissenting opinion",
+        "Majority opinion"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Veto message"
+    },
+    {
+      "prompt": "Which opinion disagrees with the Court's result?",
+      "correct": "Dissenting opinion",
+      "choices": [
+        "Dissenting opinion",
+        "Concurring opinion",
+        "Majority opinion"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Budget resolution"
+    },
+    {
+      "prompt": "What means a person meets the requirements to bring a lawsuit?",
+      "correct": "Standing",
+      "choices": [
+        "Standing",
+        "Original jurisdiction",
+        "Certiorari"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Markup"
+    },
+    {
+      "prompt": "What is a brief filed by a friend of the court called?",
+      "correct": "Amicus curiae brief",
+      "choices": [
+        "Amicus curiae brief",
+        "Majority opinion",
+        "Writ of certiorari"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Executive agreement"
+    },
+    {
+      "prompt": "Who usually represents the federal government before the Supreme Court?",
+      "correct": "Solicitor general",
+      "choices": [
+        "Solicitor general",
+        "Speaker of the House",
+        "Senate majority leader"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Chief justice of a state"
+    },
+    {
+      "prompt": "What is deference to elected branches when interpreting laws often called?",
+      "correct": "Judicial restraint",
+      "choices": [
+        "Judicial restraint",
+        "Judicial activism",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Senatorial courtesy"
+    },
+    {
+      "prompt": "What term describes a greater willingness to strike down government actions or overturn precedent?",
+      "correct": "Judicial activism",
+      "choices": [
+        "Judicial activism",
+        "Judicial restraint",
+        "Senatorial courtesy"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Executive privilege"
+    },
+    {
+      "prompt": "What are attempts to limit the Court's power or influence called?",
+      "correct": "Court curbing",
+      "choices": [
+        "Court curbing",
+        "Judicial review",
+        "Stare decisis"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Appropriations"
+    },
+    {
+      "prompt": "Who can try an impeached federal judge?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "Supreme Court",
+        "House of Representatives"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Department of Justice"
+    },
+    {
+      "prompt": "What is it called when the Senate seeks home-state senators’ views on some judicial nominees?",
+      "correct": "Senatorial courtesy",
+      "choices": [
+        "Senatorial courtesy",
+        "Stare decisis",
+        "Judicial restraint"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Executive privilege"
+    },
+    {
+      "prompt": "Can the Supreme Court enforce its decisions with its own military force?",
+      "correct": "No",
+      "choices": [
+        "No",
+        "Yes, through federal district courts",
+        "Yes, through the chief justice"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Yes, through the Court's own army"
+    },
+    {
+      "prompt": "What can a later constitutional amendment do to the rule underlying a Court decision?",
+      "correct": "Change the constitutional rule",
+      "choices": [
+        "Change the constitutional rule",
+        "Remove the justices automatically",
+        "Eliminate federal courts"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Change the wording of the Court's original opinion"
+    },
+    {
+      "prompt": "What can Congress change by law as a check on the Supreme Court’s structure?",
+      "correct": "The number of justices",
+      "choices": [
+        "The number of justices",
+        "The outcome of a case by simple resolution",
+        "The text of the Constitution without ratification"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "The outcome of a pending case by executive order"
     }
   ]
 }
