@@ -159,10 +159,7 @@
     const current = header.querySelector('.preview-current');
     const exit = nav?.querySelector('.preview-exit');
     if (!current || !exit) return;
-    const pageUnit = filename.match(/^(?:unit([0-5])(?:[.-])|lesson-([12])-)/);
-    const number = pageUnit?.[1] || pageUnit?.[2];
-    const unitId = number ? 'gov-' + number : settings.currentUnit;
-    const unit = window.COURSE_DATA?.units.find(item => item.id === unitId);
+    const unit = window.COURSE_DATA?.units.find(item => item.id === settings.currentUnit);
     if (!unit) { current.hidden = true; return; }
 
     function unitLink(label, destination) {
