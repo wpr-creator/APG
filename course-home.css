@@ -122,7 +122,7 @@
 .home-review-menu { position:relative; }
 .home-review-menu summary {
   display:flex; align-items:center; gap:.4em; min-height:44px; list-style:none; cursor:pointer;
-  font:500 12px/1.4 var(--type-label); letter-spacing:.035em; text-transform:uppercase;
+  font:500 10px/1.4 var(--type-label); letter-spacing:.035em; text-transform:uppercase; user-select:none;
 }
 .home-review-menu summary::-webkit-details-marker { display:none; }
 .home-review-menu summary::after {
@@ -131,14 +131,19 @@
 }
 .home-review-menu[open] summary::after { transform:translateY(.13em) rotate(225deg); }
 .home-review-options {
-  position:absolute; top:100%; right:0; min-width:11rem; z-index:2; padding:.35rem;
-  background:var(--paper); border:1px solid var(--line); box-shadow:0 8px 18px #18363019;
+  position:absolute; top:100%; left:0; min-width:max-content; z-index:2;
+  background:var(--paper); border:1px solid var(--line);
 }
 body .preview-header .home-review-options a {
-  display:flex; align-items:center; min-height:44px; padding:.4rem .65rem;
-  font:500 var(--type-size-control)/1.35 var(--type-reading)!important; text-transform:none;
+  display:flex; align-items:center; min-height:44px; padding:0 .75rem;
+  font:500 14px/1.5 var(--type-reading)!important; letter-spacing:0; text-transform:none;
+  border-radius:0;
 }
-.home-review-options a:hover,.home-review-options a:focus-visible { background:#e2e8d9; }
+.home-review-options a + a { border-top:1px solid var(--line); }
+.home-review-options a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:1100px) {
+  body .preview-header .home-review-options a { font-size:12px!important; }
+}
 @media(max-width:650px) {
   .home-review-menu summary { font-size:13px; }
   .home-review-options { position:static; min-width:0; box-shadow:none; }
