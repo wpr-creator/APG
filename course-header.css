@@ -154,30 +154,30 @@ body .preview-header .home-current-strip .preview-current:not([hidden]) {
   body .preview-header .home-current-strip .preview-current {order:0}
 }
 
-.course-review-menu { position:relative; }
-.course-review-menu summary {
+.course-nav-dropdown { position:relative; }
+.course-nav-dropdown summary {
   display:flex; align-items:center; gap:.4em; min-height:44px; list-style:none; cursor:pointer;
   font:500 10px/1.4 'IBM Plex Mono',monospace; letter-spacing:.035em; text-transform:uppercase; user-select:none;
 }
-.course-review-menu summary:focus-visible { outline:2px solid #226d61; outline-offset:3px; }
-.course-review-menu summary::-webkit-details-marker { display:none; }
-.course-review-menu summary::after {
+.course-nav-dropdown summary:focus-visible { outline:2px solid #226d61; outline-offset:3px; }
+.course-nav-dropdown summary::-webkit-details-marker { display:none; }
+.course-nav-dropdown summary::after {
   content:""; width:.38em; height:.38em; border:solid currentColor; border-width:0 1px 1px 0;
   transform:translateY(-.13em) rotate(45deg);
 }
-.course-review-menu[open] summary::after { transform:translateY(.13em) rotate(225deg); }
-.course-review-options {
+.course-nav-dropdown[open] summary::after { transform:translateY(.13em) rotate(225deg); }
+.course-nav-options {
   position:absolute; top:100%; left:0; min-width:max-content; z-index:2;
   background:var(--paper,#f3f0e8); border:1px solid var(--line,#cbc9bc);
 }
-body .preview-header .course-review-options a {
+body .preview-header .course-nav-options a {
   display:flex; align-items:center; min-height:44px; padding:0 .75rem;
   font:500 10px/1.4 'IBM Plex Mono',monospace!important; letter-spacing:.035em; text-transform:uppercase;
   border-radius:0;
 }
-.course-review-options a + a { border-top:1px solid var(--line,#cbc9bc); }
-.course-review-options a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+.course-nav-options a + a { border-top:1px solid var(--line,#cbc9bc); }
+.course-nav-options a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:650px) {
-  .course-review-menu summary { font-size:13px; }
-  .course-review-options { position:static; min-width:0; box-shadow:none; }
+  .course-nav-dropdown summary { font-size:13px; }
+  .course-nav-options { position:static; min-width:0; box-shadow:none; }
 }

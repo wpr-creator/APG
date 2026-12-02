@@ -19,21 +19,16 @@
   if (review && !nav.querySelector('a[href*="rotunda.html"]')) {
     const rotunda = document.createElement('a'); rotunda.href = new URL('rotunda.html',root).href; rotunda.textContent = 'ROTUNDA'; review.after(rotunda);
   }
-  if (review) {
+  function groupLinks(title, links, first = links[0]) {
     const disclosure = document.createElement('details');
-    disclosure.className = 'course-review-menu';
+    disclosure.className = 'course-nav-dropdown';
     const summary = document.createElement('summary');
-    summary.textContent = 'Review';
+    summary.textContent = title;
     const options = document.createElement('div');
-    options.className = 'course-review-options';
-    for (const [label, file] of [['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']]) {
-      const link = document.createElement('a');
-      link.textContent = label;
-      link.href = new URL(file, root).href;
-      options.append(link);
-    }
+    options.className = 'course-nav-options';
     disclosure.append(summary, options);
-    review.replaceWith(disclosure);
+    first.replaceWith(disclosure);
+    options.append(...links);
     document.addEventListener('click', event => {
       if (!disclosure.contains(event.target)) disclosure.open = false;
     });
@@ -43,6 +38,19 @@
         summary.focus();
       }
     });
+  }
+  const resources = [...(nav?.children ?? [])].filter(link =>
+    link.matches('a') && /^(units|library|glossary)$/i.test(link.textContent.trim())
+  );
+  if (resources.length) groupLinks('Resources', resources);
+  if (review) {
+    const choices = [['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']].map(([label, file]) => {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = new URL(file, root).href;
+      return link;
+    });
+    groupLinks('Review', choices, review);
   }
   if (nav) {
     nav.id ||= 'course-primary-navigation';
