@@ -34,7 +34,7 @@ let roster = [];
 let starting = false;
 const reviewLength = 20;
 const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
-let bank, practices, extended, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false;
+let bank, practices, extended, recall, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
@@ -101,13 +101,23 @@ function selectedPractice() {
   const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
   const selected = lessons.filter(lesson => document.querySelector(`[name=lesson][value="${lesson.id}"]`)?.checked);
   const single = linkedPractice
-    ? lessons.filter(lesson => lesson.practice === linkedPractice)
+    ? lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice)
     : !units.length && selected.length === 1 ? selected : [];
   const assigned = single.length === 1 ? single[0] : null;
   const extras = assigned ? extended[assigned.practice] : null;
-  $('#practice-mode').hidden = !extras?.length;
+  const recallQuestions = assigned ? recall[assigned.id] : null;
+  $('#practice-mode').hidden = !extras?.length && !recallQuestions?.length;
+  $('#recall-option').hidden = !recallQuestions?.length;
+  $('#extended-mode').closest('label').hidden = !extras?.length;
+  $('#core-mode').closest('label').hidden = !!assigned && !assigned.practice;
+  if (assigned?.practice) $('#core-count').textContent = `· ${practices[assigned.practice].length} questions`;
+  if (recallQuestions?.length) {
+    $('#recall-count').textContent = `· ${recallQuestions.length} questions · ungraded`;
+    if (!assigned.practice || $('#recall-mode').checked) return {
+      key: assigned.id + ':recall', questions: recallQuestions, lesson: null, mode: 'recall'
+    };
+  }
   if (extras?.length) {
-    $('#core-count').textContent = `· ${practices[assigned.practice].length} questions`;
     $('#extended-count').textContent = `· ${extras.length} questions · ungraded`;
     if ($('#extended-mode').checked) return {
       key: assigned.practice + ':extended', questions: extras, lesson: null, mode: 'extended'
@@ -117,7 +127,7 @@ function selectedPractice() {
     const key = assigned?.practice ?? linkedPractice;
     return {key, questions: practices[key], lesson: assigned?.id ?? null};
   }
-  const practiceIds = [...new Set(selected.filter(lesson => !units.includes(lesson.unit)).map(lesson => lesson.practice))];
+  const practiceIds = [...new Set(selected.filter(lesson => lesson.practice && !units.includes(lesson.unit)).map(lesson => lesson.practice))];
   return {
     key: [...units, ...selected.map(lesson => lesson.id)].join(','),
     limit: reviewLength,
@@ -152,14 +162,19 @@ async function updateAvailability() {
   const request = ++availabilityRequest;
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
-  const guest = $('#guest-practice').checked;
+  const quick = practice.mode === 'recall';
+  const guest = quick || $('#guest-practice').checked;
+  $('#guest-practice').closest('label').hidden = quick;
+  $('#student-fields').hidden = guest;
+  $('#period').required = !guest;
+  $('#student').required = !guest;
   const period = guest ? 'guest' : $('#period').value;
   const name = guest ? 'guest' : $('#student').value;
   const availability = $('#availability');
   const button = $('#begin');
   const status = $('#recording-status');
   status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
-  status.textContent = guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording === false
+  status.textContent = quick ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording === false
     ? 'Score saving is temporarily unavailable. You can practice and retry saving from the results screen.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? 'Choose your period to get started.'
@@ -184,6 +199,7 @@ async function updateAvailability() {
 }
 
 function persist() {
+  if (reviewingRecall) return;
   try {
     localStorage.setItem(sessionKey, JSON.stringify(session));
   } catch {
@@ -239,14 +255,16 @@ function renderQuestion() {
   $('#feedback').hidden = $('#next').hidden = response === undefined;
   $('#result').textContent = response === question.correct ? 'That’s right.' : `The answer is ${question.correct}.`;
   $('#explanation').textContent = question.why;
+  $('#explanation').hidden = !question.why;
   $('#reading').hidden = !question.href;
   if (question.href) $('#reading').href = question.href;
   $('#next').firstChild.nodeValue = session.position === session.order.length - 1 ? 'See results ' : 'Next question ';
   $('#question').focus();
 }
 
-function newAttempt() {
-  const order = shuffle(selection.questions.map((_, index) => index)).slice(0, selection.limit);
+function newAttempt(missed = null) {
+  reviewingRecall = Boolean(missed);
+  const order = shuffle(missed ?? selection.questions.map((_, index) => index)).slice(0, selection.limit);
   session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
   for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
   persist();
@@ -302,7 +320,8 @@ function finish() {
   $('#score-title').focus();
   $('#retry-score').hidden = true;
   $('#retake').disabled = false;
-  $('#score-status').textContent = !student ? 'Guest practice · score stays on this device.' : selection.lesson
+  $('#retry-missed').hidden = selection.mode !== 'recall' || correct === session.order.length;
+  $('#score-status').textContent = selection.mode === 'recall' ? 'Quick Recall is ungraded.' : !student ? 'Guest practice · score stays on this device.' : selection.lesson
     ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
     : 'Review score. This session is not sent to your teacher.';
   submitScore();
@@ -324,6 +343,14 @@ $('#settings').addEventListener('change', event => {
     $('#student').required = !guest;
   }
   if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
+    const selectedLesson = lessons.find(lesson => event.target.name === 'lesson' && lesson.id === event.target.value);
+    for (const input of document.querySelectorAll('[name=unit]:checked, [name=lesson]:checked')) {
+      if (input === event.target) continue;
+      if ((selectedLesson && !selectedLesson.practice) ||
+          (input.name === 'lesson' && lessons.some(lesson => lesson.id === input.value && !lesson.practice))) {
+        input.checked = false;
+      }
+    }
     const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
     for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
   }
@@ -335,12 +362,13 @@ $('#settings').addEventListener('submit', async event => {
   if (starting || !bank) return;
   const period = $('#period').value;
   const name = $('#student').value;
-  const guest = $('#guest-practice').checked;
+  selection = selectedPractice();
+  const guest = selection.mode === 'recall' || $('#guest-practice').checked;
   if (!guest && !roster.find(entry => entry.id === period)?.students.includes(name)) {
     $('#student').focus();
     return;
   }
-  selection = selectedPractice();
+  reviewingRecall = false;
   if (!selection.questions.length) return;
   starting = true;
   $('#begin').disabled = true;
@@ -372,7 +400,11 @@ $('#next').addEventListener('click', () => {
 });
 $('#change').addEventListener('click', chooseAgain);
 $('#summary-change').addEventListener('click', chooseAgain);
-$('#retake').addEventListener('click', newAttempt);
+$('#retake').addEventListener('click', () => newAttempt());
+$('#retry-missed').addEventListener('click', () => {
+  const missed = session.order.filter(id => session.answers[id] !== selection.questions[id].correct);
+  if (missed.length) newAttempt(missed);
+});
 $('#retry-score').addEventListener('click', submitScore);
 $('#review').addEventListener('click', () => {
   $('#review-list').replaceChildren();
@@ -383,7 +415,8 @@ $('#review').addEventListener('click', () => {
     const entry = document.createElement('p');
     const title = document.createElement('strong');
     title.textContent = question.correct;
-    entry.append(title, document.createElement('br'), document.createTextNode(question.why));
+    entry.append(title);
+    if (question.why) entry.append(document.createElement('br'), document.createTextNode(question.why));
     $('#review-list').append(entry);
   }
   $('#answer-review').hidden = false;
@@ -395,18 +428,31 @@ $('#close-review').addEventListener('click', () => {
 });
 
 async function loadQuestions() {
-  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-lessons.json'];
+  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
-  [bank, practices, extended, lessons] = await Promise.all(files.map(async file => {
+  [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
     const response = await fetch(file + '?v=core-extended', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
+  const recallOnly = [
+    {id: '2.4', unit: 2, title: 'The Least Dangerous?', practice: null},
+    {id: '2.5', unit: 2, title: 'The Fourth Branch', practice: null}
+  ];
+  lessons = [...lessons, ...recallOnly];
+  const directRecall = lessons.find(lesson => lesson.id === query.get('recall') && recall[lesson.id]?.length);
   linkedPractice = Object.hasOwn(practices, query.get('practice')) ? query.get('practice') : null;
+  if (directRecall) {
+    linkedPractice = directRecall.practice ?? directRecall.id;
+    $('#recall-mode').checked = true;
+  }
   if (linkedPractice) {
     $('#practice-options').hidden = true;
     $('#linked-practice').hidden = false;
-    const matching = lessons.filter(lesson => lesson.practice === linkedPractice);
+    const matching = lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice);
+    if (query.get('mode') === 'recall' && matching.length === 1 && recall[matching[0].id]?.length) {
+      $('#recall-mode').checked = true;
+    }
     $('#linked-practice').textContent = matching.length === 1
       ? `Lesson ${matching[0].id} · ${matching[0].title}`
       : 'Lessons 1.1–1.2 · Combined review';

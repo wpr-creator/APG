@@ -124,6 +124,36 @@ async function run() {
     await finish(async () => page.locator('#choices button').first().textContent());
     assert.match(await page.locator('#score-status').textContent(), /not sent/);
     assert.equal(submitted.length, 1);
+    const recallBanks = require('../pool-quick-recall.json');
+    for (const [lesson, questions] of Object.entries(recallBanks)) {
+      await page.goto(new URL('reflecting-pool.html?recall=' + lesson, base).href);
+      await page.locator('#begin').waitFor();
+      await page.waitForFunction(() => !document.querySelector('#begin').disabled);
+      assert(await page.locator('#student-fields').isHidden());
+      assert.match(await page.locator('#availability').textContent(), new RegExp(questions.length + ' questions'));
+    }
+    const recall = recallBanks['2.5'];
+    await page.locator('#begin').click();
+    await page.locator('#question').waitFor();
+    const recallFirst = await page.locator('#question').textContent();
+    const wrong = recall.find(q => q.prompt === recallFirst).choices.find(value => value !== recall.find(q => q.prompt === recallFirst).correct);
+    await page.getByRole('button', {name: wrong, exact: true}).click();
+    await page.reload();
+    await page.locator('#begin').click();
+    assert.equal(await page.locator('#question').textContent(), recallFirst);
+    await page.locator('#next').click();
+    const seen = new Set([recallFirst]);
+    await finish(prompt => {
+      seen.add(prompt);
+      return recall.find(question => question.prompt === prompt).correct;
+    });
+    assert.equal(seen.size, recall.length, 'All lesson concepts appear in a complete Quick Recall round');
+    assert.match(await page.locator('#score-status').textContent(), /ungraded/);
+    await page.locator('#retry-missed').click();
+    assert.equal(await page.locator('#question').textContent(), recallFirst);
+    assert.match(await page.locator('#progress').textContent(), /1 of 1/);
+    await finish(prompt => recall.find(question => question.prompt === prompt).correct);
+    assert.equal(submitted.length, 1, 'Quick Recall never posts a grade');
     assert.deepEqual(errors, []);
     console.log('Pool browser checks passed: sign-in, resume, results, pending best score, mix-and-match review, and responsive layouts.');
   } finally {

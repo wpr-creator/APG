@@ -1,0 +1,2462 @@
+{
+  "2.1": [
+    {
+      "prompt": "What is the term for government decisions and actions that address public problems?",
+      "correct": "Public policy",
+      "choices": [
+        "Public policy",
+        "Public opinion",
+        "Party affiliation"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is the name for a legislature with two chambers?",
+      "correct": "Bicameralism",
+      "choices": [
+        "Bicameralism",
+        "Federalism",
+        "Unicameralism"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber gives each state the same number of seats?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How many senators does each state elect?",
+      "correct": "Two",
+      "choices": [
+        "Two",
+        "One",
+        "Three"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How many voting seats are in the House?",
+      "correct": "435",
+      "choices": [
+        "435",
+        "100",
+        "535"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What determines how many House seats a state receives?",
+      "correct": "Its population",
+      "choices": [
+        "Its population",
+        "Its land area",
+        "Its number of counties"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What counts the population every ten years?",
+      "correct": "Census",
+      "choices": [
+        "Census",
+        "Primary election",
+        "Roll-call vote"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is a House member's geographic area called?",
+      "correct": "Congressional district",
+      "choices": [
+        "Congressional district",
+        "Federal circuit",
+        "Statewide constituency"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How long is a House term?",
+      "correct": "Two years",
+      "choices": [
+        "Two years",
+        "Four years",
+        "Six years"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How long is a Senate term?",
+      "correct": "Six years",
+      "choices": [
+        "Six years",
+        "Two years",
+        "Four years"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "About what share of the Senate comes up for election every two years?",
+      "correct": "One-third",
+      "choices": [
+        "One-third",
+        "One-half",
+        "All of it"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is the minimum age for a House member?",
+      "correct": "25",
+      "choices": [
+        "25",
+        "30",
+        "35"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is the minimum age for a senator?",
+      "correct": "30",
+      "choices": [
+        "30",
+        "25",
+        "35"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How many years of U.S. citizenship must a House member have?",
+      "correct": "Seven",
+      "choices": [
+        "Seven",
+        "Nine",
+        "Fourteen"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How many years of U.S. citizenship must a senator have?",
+      "correct": "Nine",
+      "choices": [
+        "Nine",
+        "Seven",
+        "Fourteen"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Where must a member of Congress live when elected?",
+      "correct": "In the state they represent",
+      "choices": [
+        "In the state they represent",
+        "In Washington, D.C.",
+        "In any state"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What did Madison connect to accountability in Federalist No. 57?",
+      "correct": "Frequent elections",
+      "choices": [
+        "Frequent elections",
+        "Lifetime appointments",
+        "Term limits"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What did Madison say longer Senate terms could help senators do in Federalist No. 62?",
+      "correct": "Think beyond short-term shifts in opinion",
+      "choices": [
+        "Think beyond short-term shifts in opinion",
+        "Avoid all elections",
+        "Represent districts instead of states"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which article lists the powers of Congress?",
+      "correct": "Article I",
+      "choices": [
+        "Article I",
+        "Article II",
+        "Article III"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What are powers specifically listed in the Constitution called?",
+      "correct": "Enumerated powers",
+      "choices": [
+        "Enumerated powers",
+        "Implied powers",
+        "Reserved powers"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which clause helps Congress carry out its listed powers?",
+      "correct": "Necessary and Proper Clause",
+      "choices": [
+        "Necessary and Proper Clause",
+        "Equal Protection Clause",
+        "Free Exercise Clause"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What are powers inferred from Congress's listed powers called?",
+      "correct": "Implied powers",
+      "choices": [
+        "Implied powers",
+        "Reserved powers",
+        "Exclusive state powers"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which of these is a listed power of Congress?",
+      "correct": "Regulate interstate commerce",
+      "choices": [
+        "Regulate interstate commerce",
+        "Grant a federal pardon",
+        "Nominate federal judges"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber starts bills for raising revenue?",
+      "correct": "House of Representatives",
+      "choices": [
+        "House of Representatives",
+        "Senate",
+        "Either chamber"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber formally impeaches federal officials?",
+      "correct": "House of Representatives",
+      "choices": [
+        "House of Representatives",
+        "Senate",
+        "Both chambers together"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber holds impeachment trials?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers together"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who is elected by the House to lead the chamber?",
+      "correct": "Speaker of the House",
+      "choices": [
+        "Speaker of the House",
+        "President pro tempore",
+        "Vice president"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is a party leader's main job in Congress?",
+      "correct": "Organize the party's priorities",
+      "choices": [
+        "Organize the party's priorities",
+        "Preside over impeachment trials",
+        "Appoint federal judges"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who counts votes and encourages members to support their party?",
+      "correct": "Whip",
+      "choices": [
+        "Whip",
+        "Clerk",
+        "President pro tempore"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of committee is permanent and works on a policy area?",
+      "correct": "Standing committee",
+      "choices": [
+        "Standing committee",
+        "Conference committee",
+        "Select committee"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is it called when committee members revise a bill's text?",
+      "correct": "Markup",
+      "choices": [
+        "Markup",
+        "Cloture",
+        "Confirmation"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who usually controls committee chair positions?",
+      "correct": "The majority party",
+      "choices": [
+        "The majority party",
+        "The minority party",
+        "The president"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which committee proposes terms for debate and amendments on many House bills?",
+      "correct": "House Rules Committee",
+      "choices": [
+        "House Rules Committee",
+        "Conference committee",
+        "Senate Judiciary Committee"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What can the House use to debate and amend bills with a lower attendance threshold?",
+      "correct": "Committee of the Whole",
+      "choices": [
+        "Committee of the Whole",
+        "Conference committee",
+        "Discharge petition"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What can a majority of House members sign to bring a bill out of committee?",
+      "correct": "Discharge petition",
+      "choices": [
+        "Discharge petition",
+        "Budget resolution",
+        "Unanimous consent agreement"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who can break a tie in the Senate?",
+      "correct": "Vice president",
+      "choices": [
+        "Vice president",
+        "Speaker of the House",
+        "House majority leader"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who can preside over the Senate when the vice president is absent?",
+      "correct": "President pro tempore",
+      "choices": [
+        "President pro tempore",
+        "Speaker of the House",
+        "Chief justice"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What lets the Senate proceed when no senator objects?",
+      "correct": "Unanimous consent",
+      "choices": [
+        "Unanimous consent",
+        "Cloture",
+        "Veto override"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What signals that a senator may object to a unanimous-consent request?",
+      "correct": "Hold",
+      "choices": [
+        "Hold",
+        "Markup",
+        "Earmark"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What uses extended debate or its threat to delay Senate action?",
+      "correct": "Filibuster",
+      "choices": [
+        "Filibuster",
+        "Cloture",
+        "Discharge petition"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What procedure limits further Senate debate?",
+      "correct": "Cloture",
+      "choices": [
+        "Cloture",
+        "Filibuster",
+        "Markup"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "How many senators normally must vote for cloture on most legislation?",
+      "correct": "60",
+      "choices": [
+        "60",
+        "51",
+        "67"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber confirms many presidential nominees?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers together"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What share of senators present must consent to a treaty?",
+      "correct": "Two-thirds",
+      "choices": [
+        "Two-thirds",
+        "One-half",
+        "Three-fourths"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which committee can reconcile differing House and Senate versions of a bill?",
+      "correct": "Conference committee",
+      "choices": [
+        "Conference committee",
+        "Standing committee",
+        "House Rules Committee"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What must both chambers approve before sending an ordinary bill to the president?",
+      "correct": "The same final text",
+      "choices": [
+        "The same final text",
+        "Separate versions",
+        "Only a committee report"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What vote is needed to override a presidential veto?",
+      "correct": "Two-thirds in each chamber",
+      "choices": [
+        "Two-thirds in each chamber",
+        "A simple majority in each chamber",
+        "Three-fourths of the states"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What sets federal budget targets without itself providing funding?",
+      "correct": "Budget resolution",
+      "choices": [
+        "Budget resolution",
+        "Appropriations law",
+        "Revenue bill"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of spending follows existing law for programs like Social Security?",
+      "correct": "Mandatory spending",
+      "choices": [
+        "Mandatory spending",
+        "Discretionary spending",
+        "Net interest"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of spending is set through annual appropriations?",
+      "correct": "Discretionary spending",
+      "choices": [
+        "Discretionary spending",
+        "Mandatory spending",
+        "Net interest"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is the term for laws that provide funding for federal programs or agencies?",
+      "correct": "Appropriations",
+      "choices": [
+        "Appropriations",
+        "Confirmations",
+        "Apportionment"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is net interest in the federal budget?",
+      "correct": "The cost of borrowing",
+      "choices": [
+        "The cost of borrowing",
+        "Taxes collected from the public",
+        "Money spent on infrastructure"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is spending directed toward a member's state or district often called?",
+      "correct": "Pork-barrel legislation",
+      "choices": [
+        "Pork-barrel legislation",
+        "Logrolling",
+        "Cloture"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is trading support for one another's proposals called?",
+      "correct": "Logrolling",
+      "choices": [
+        "Logrolling",
+        "Pork-barrel legislation",
+        "Oversight"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What is Congress doing when it checks how agencies carry out laws?",
+      "correct": "Oversight",
+      "choices": [
+        "Oversight",
+        "Ratification",
+        "Reapportionment"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What happens after a committee approves a House bill for floor consideration?",
+      "correct": "The full House still has to vote",
+      "choices": [
+        "The full House still has to vote",
+        "The bill becomes law",
+        "The president receives it immediately"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who can levy federal taxes?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "Supreme Court",
+        "President acting alone"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which power lets Congress take out loans on behalf of the United States?",
+      "correct": "Borrow money",
+      "choices": [
+        "Borrow money",
+        "Coin money",
+        "Regulate trade"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who has the power to coin money?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "State governors",
+        "Supreme Court"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Who can set federal naturalization rules?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "State legislatures",
+        "Federal district courts"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "What do standing committees use to gather testimony and information?",
+      "correct": "Hearings",
+      "choices": [
+        "Hearings",
+        "Cloture votes",
+        "Veto messages"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    },
+    {
+      "prompt": "Which part of Congress typically places tighter limits on amendments and floor debate?",
+      "correct": "House of Representatives",
+      "choices": [
+        "House of Representatives",
+        "Senate",
+        "Both use the same rules"
+      ],
+      "lesson": "Lesson 2.1 · Quick Recall"
+    }
+  ],
+  "2.2": [
+    {
+      "prompt": "What are the people a member of Congress represents called?",
+      "correct": "Constituents",
+      "choices": [
+        "Constituents",
+        "Electors",
+        "Delegates"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What principle means that people elect representatives to make decisions for them?",
+      "correct": "Republicanism",
+      "choices": [
+        "Republicanism",
+        "Judicial review",
+        "Federal supremacy"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which model follows constituents' preferences?",
+      "correct": "Delegate",
+      "choices": [
+        "Delegate",
+        "Trustee",
+        "Politico"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which model relies on a representative's independent judgment?",
+      "correct": "Trustee",
+      "choices": [
+        "Trustee",
+        "Delegate",
+        "Politico"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which model combines constituent preferences and independent judgment depending on the issue?",
+      "correct": "Politico",
+      "choices": [
+        "Politico",
+        "Delegate",
+        "Trustee"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Who does a House member represent?",
+      "correct": "People in one district",
+      "choices": [
+        "People in one district",
+        "People in the entire state",
+        "People in all states"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Who does a U.S. senator represent?",
+      "correct": "People across one state",
+      "choices": [
+        "People across one state",
+        "People in one congressional district",
+        "People in all states"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What population count occurs every ten years?",
+      "correct": "Census",
+      "choices": [
+        "Census",
+        "Primary election",
+        "Opinion poll"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What redistributes House seats among states after the census?",
+      "correct": "Reapportionment",
+      "choices": [
+        "Reapportionment",
+        "Redistricting",
+        "Gerrymandering"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What redraws district lines within a state?",
+      "correct": "Redistricting",
+      "choices": [
+        "Redistricting",
+        "Reapportionment",
+        "Cloture"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Who often controls redistricting within a state?",
+      "correct": "State legislature",
+      "choices": [
+        "State legislature",
+        "U.S. Senate",
+        "President"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is drawing district lines to favor a party or group called?",
+      "correct": "Gerrymandering",
+      "choices": [
+        "Gerrymandering",
+        "Reapportionment",
+        "Ratification"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is concentrating a group's voters into a few districts called?",
+      "correct": "Packing",
+      "choices": [
+        "Packing",
+        "Cracking",
+        "Reapportionment"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is spreading a group's voters across several districts called?",
+      "correct": "Cracking",
+      "choices": [
+        "Cracking",
+        "Packing",
+        "Reapportionment"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is a district where one party is strongly favored called?",
+      "correct": "Safe seat",
+      "choices": [
+        "Safe seat",
+        "Swing district",
+        "At-large election"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is the term for district populations that are unequal enough to distort representation?",
+      "correct": "Malapportionment",
+      "choices": [
+        "Malapportionment",
+        "Bicameralism",
+        "Reapportionment"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What would happen to average district size if the House gained seats while population stayed the same?",
+      "correct": "Districts would get smaller",
+      "choices": [
+        "Districts would get smaller",
+        "Districts would get larger",
+        "District sizes could never change"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which constitutional clause supported the claims in both Baker and Shaw?",
+      "correct": "Equal Protection Clause",
+      "choices": [
+        "Equal Protection Clause",
+        "Commerce Clause",
+        "Supremacy Clause"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which amendment contains the Equal Protection Clause used in these cases?",
+      "correct": "Fourteenth Amendment",
+      "choices": [
+        "Fourteenth Amendment",
+        "First Amendment",
+        "Tenth Amendment"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which case said federal courts could hear equal-protection challenges to districting?",
+      "correct": "Baker v. Carr",
+      "choices": [
+        "Baker v. Carr",
+        "Shaw v. Reno",
+        "McCulloch v. Maryland"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which state's outdated legislative districts were challenged in Baker v. Carr?",
+      "correct": "Tennessee",
+      "choices": [
+        "Tennessee",
+        "North Carolina",
+        "Maryland"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What did Baker v. Carr establish?",
+      "correct": "Federal courts could hear the challenge",
+      "choices": [
+        "Federal courts could hear the challenge",
+        "The Court immediately adopted one person, one vote",
+        "All legislative districts must look identical"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which case allowed a challenge to congressional lines allegedly driven by race?",
+      "correct": "Shaw v. Reno",
+      "choices": [
+        "Shaw v. Reno",
+        "Baker v. Carr",
+        "United States v. Lopez"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "Which state drew the congressional district challenged in Shaw v. Reno?",
+      "correct": "North Carolina",
+      "choices": [
+        "North Carolina",
+        "Tennessee",
+        "New York"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What review applies when race predominates in drawing district lines?",
+      "correct": "Strict scrutiny",
+      "choices": [
+        "Strict scrutiny",
+        "Rational basis review",
+        "Judicial restraint"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What must a state show under strict scrutiny?",
+      "correct": "A compelling interest and narrowly tailored lines",
+      "choices": [
+        "A compelling interest and narrowly tailored lines",
+        "An unusual shape and legislative approval",
+        "A majority vote and broad discretion"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is a district in which a racial or ethnic minority group makes up a majority called?",
+      "correct": "Majority-minority district",
+      "choices": [
+        "Majority-minority district",
+        "At-large district",
+        "Swing district"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What did both Baker and Shaw allow to happen?",
+      "correct": "Voters' equal-protection claims could proceed",
+      "choices": [
+        "Voters' equal-protection claims could proceed",
+        "Every challenged map was immediately invalidated",
+        "Congress took over all redistricting"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is a member seeking when running for another term?",
+      "correct": "Reelection",
+      "choices": [
+        "Reelection",
+        "Reapportionment",
+        "Confirmation"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is voting based on party affiliation called?",
+      "correct": "Partisan voting",
+      "choices": [
+        "Partisan voting",
+        "Redistricting",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is a widening ideological gap between parties called?",
+      "correct": "Polarization",
+      "choices": [
+        "Polarization",
+        "Bipartisanship",
+        "Reapportionment"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What did Madison call a group united by a shared interest in Federalist No. 10?",
+      "correct": "Faction",
+      "choices": [
+        "Faction",
+        "Constituency",
+        "Committee"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is it called when different parties control the presidency and at least one chamber of Congress?",
+      "correct": "Divided government",
+      "choices": [
+        "Divided government",
+        "Unified government",
+        "Bicameralism"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What do we call an outgoing president nearing the end of the term?",
+      "correct": "Lame duck",
+      "choices": [
+        "Lame duck",
+        "Party whip",
+        "Trustee"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    },
+    {
+      "prompt": "What is it called when a lack of agreement prevents Congress from acting?",
+      "correct": "Gridlock",
+      "choices": [
+        "Gridlock",
+        "Polarization",
+        "Gerrymandering"
+      ],
+      "lesson": "Lesson 2.2 · Quick Recall"
+    }
+  ],
+  "2.3": [
+    {
+      "prompt": "Which article vests executive power in the president?",
+      "correct": "Article II",
+      "choices": [
+        "Article II",
+        "Article I",
+        "Article III"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which branch carries out federal laws?",
+      "correct": "Executive branch",
+      "choices": [
+        "Executive branch",
+        "Legislative branch",
+        "Judicial branch"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Who defended an energetic executive in Federalist No. 70?",
+      "correct": "Alexander Hamilton",
+      "choices": [
+        "Alexander Hamilton",
+        "James Madison",
+        "Thomas Jefferson"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What did Hamilton call the ability to make decisions and carry them out effectively?",
+      "correct": "Executive energy",
+      "choices": [
+        "Executive energy",
+        "Judicial review",
+        "Legislative oversight"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which responsibility means responding when the country faces attack?",
+      "correct": "National defense",
+      "choices": [
+        "National defense",
+        "Protecting property",
+        "Enforcing laws"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which responsibility means making sure federal laws are carried out?",
+      "correct": "Enforcing laws",
+      "choices": [
+        "Enforcing laws",
+        "Securing liberty",
+        "National defense"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which responsibility means protecting people's possessions and property rights?",
+      "correct": "Protecting property",
+      "choices": [
+        "Protecting property",
+        "Securing liberty",
+        "National defense"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which responsibility means protecting people's freedom and rights?",
+      "correct": "Securing liberty",
+      "choices": [
+        "Securing liberty",
+        "Protecting property",
+        "Enforcing laws"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which ingredient of executive energy means having one president?",
+      "correct": "Unity",
+      "choices": [
+        "Unity",
+        "Duration",
+        "Adequate support"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which ingredient means having time in office to carry out plans?",
+      "correct": "Duration",
+      "choices": [
+        "Duration",
+        "Unity",
+        "Competent powers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which ingredient means having reliable financial support for the office?",
+      "correct": "Adequate support",
+      "choices": [
+        "Adequate support",
+        "Duration",
+        "Competent powers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which ingredient means having enough legal authority to do the job?",
+      "correct": "Competent powers",
+      "choices": [
+        "Competent powers",
+        "Unity",
+        "Adequate support"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which advantage of unity means choosing a course of action?",
+      "correct": "Decision",
+      "choices": [
+        "Decision",
+        "Activity",
+        "Dispatch"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which advantage of unity means putting a choice into action?",
+      "correct": "Activity",
+      "choices": [
+        "Activity",
+        "Decision",
+        "Secrecy"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which advantage of unity means keeping sensitive plans confidential?",
+      "correct": "Secrecy",
+      "choices": [
+        "Secrecy",
+        "Dispatch",
+        "Activity"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which advantage of unity means acting promptly when delay matters?",
+      "correct": "Dispatch",
+      "choices": [
+        "Dispatch",
+        "Duration",
+        "Decision"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What means being answerable for official actions?",
+      "correct": "Accountability",
+      "choices": [
+        "Accountability",
+        "Discretion",
+        "Tyranny"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which safeguard gives the public a recurring voice through elections?",
+      "correct": "Dependence on the people",
+      "choices": [
+        "Dependence on the people",
+        "Responsibility for official conduct",
+        "Adequate support"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which safeguard makes the president's actions identifiable and open to judgment?",
+      "correct": "Responsibility for official conduct",
+      "choices": [
+        "Responsibility for official conduct",
+        "Dependence on the people",
+        "Competent powers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is rule without effective limits that threatens rights?",
+      "correct": "Tyranny",
+      "choices": [
+        "Tyranny",
+        "Accountability",
+        "Popular sovereignty"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What principle says government authority comes from the people?",
+      "correct": "Popular sovereignty",
+      "choices": [
+        "Popular sovereignty",
+        "Executive privilege",
+        "Statutory authority"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What length of term did Hamilton defend in Federalist No. 71?",
+      "correct": "Four years",
+      "choices": [
+        "Four years",
+        "Two years",
+        "Six years"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What role involves leading the executive branch and administering federal law?",
+      "correct": "Chief executive",
+      "choices": [
+        "Chief executive",
+        "Chief diplomat",
+        "Head of state"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is the president's military leadership role called?",
+      "correct": "Commander in chief",
+      "choices": [
+        "Commander in chief",
+        "Legislative leader",
+        "Party leader"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What role involves leading relations with other countries?",
+      "correct": "Chief diplomat",
+      "choices": [
+        "Chief diplomat",
+        "Head of state",
+        "Legislative leader"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What role involves urging Congress to pass legislation?",
+      "correct": "Legislative leader",
+      "choices": [
+        "Legislative leader",
+        "Chief diplomat",
+        "Commander in chief"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What role involves promoting the president's party and its candidates?",
+      "correct": "Party leader",
+      "choices": [
+        "Party leader",
+        "Head of state",
+        "Chief executive"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What role involves representing the nation at ceremonies?",
+      "correct": "Head of state",
+      "choices": [
+        "Head of state",
+        "Party leader",
+        "Chief diplomat"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is the set of goals a president wants government to achieve?",
+      "correct": "Policy agenda",
+      "choices": [
+        "Policy agenda",
+        "Signing statement",
+        "Budget resolution"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Who can take on policy or diplomatic assignments for the president and help connect with Congress?",
+      "correct": "Vice president",
+      "choices": [
+        "Vice president",
+        "Speaker of the House",
+        "Chief justice"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What group includes the vice president and heads of executive departments?",
+      "correct": "Cabinet",
+      "choices": [
+        "Cabinet",
+        "White House staff",
+        "House Rules Committee"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What organization contains offices supporting presidential policy, budgets, and national security?",
+      "correct": "Executive Office of the President",
+      "choices": [
+        "Executive Office of the President",
+        "Congressional Budget Office",
+        "House Rules Committee"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What group of close advisers helps manage the president's schedule and message?",
+      "correct": "White House staff",
+      "choices": [
+        "White House staff",
+        "Senate leadership",
+        "Supreme Court"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What are the federal organizations and officials that carry out laws collectively called?",
+      "correct": "Federal bureaucracy",
+      "choices": [
+        "Federal bureaucracy",
+        "Electoral College",
+        "Federal judiciary"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What are constitutional powers such as vetoing bills called?",
+      "correct": "Formal powers",
+      "choices": [
+        "Formal powers",
+        "Informal powers",
+        "Reserved powers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What are tools such as bargaining with lawmakers called?",
+      "correct": "Informal powers",
+      "choices": [
+        "Informal powers",
+        "Formal powers",
+        "Reserved powers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of legal authority comes from a law Congress passed?",
+      "correct": "Statutory authority",
+      "choices": [
+        "Statutory authority",
+        "Public approval",
+        "Party leadership"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What happens when a president returns a bill to Congress with objections?",
+      "correct": "Regular veto",
+      "choices": [
+        "Regular veto",
+        "Pocket veto",
+        "Signing statement"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What vote overrides a regular veto?",
+      "correct": "Two-thirds in each chamber",
+      "choices": [
+        "Two-thirds in each chamber",
+        "Simple majority in each chamber",
+        "Two-thirds of the Senate only"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What would allow a president to strike individual parts of a bill?",
+      "correct": "Line-item veto",
+      "choices": [
+        "Line-item veto",
+        "Pocket veto",
+        "Signing statement"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What happens if a bill goes unsigned for ten days, excluding Sundays, and adjournment prevents its return?",
+      "correct": "Pocket veto",
+      "choices": [
+        "Pocket veto",
+        "Regular veto",
+        "Signing statement"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Can Congress override a pocket veto?",
+      "correct": "No, Congress must pass the bill again",
+      "choices": [
+        "No, Congress must pass the bill again",
+        "Yes, by two-thirds in each chamber",
+        "Yes, by Senate vote alone"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which international agreement requires consent from two-thirds of senators present?",
+      "correct": "Treaty",
+      "choices": [
+        "Treaty",
+        "Executive agreement",
+        "Executive order"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of international agreement does not use the Senate treaty vote?",
+      "correct": "Executive agreement",
+      "choices": [
+        "Executive agreement",
+        "Treaty",
+        "Signing statement"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Who has the constitutional power to declare war?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "President",
+        "Supreme Court"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What directs executive officials to act under existing legal authority?",
+      "correct": "Executive order",
+      "choices": [
+        "Executive order",
+        "Signing statement",
+        "Treaty"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What explains how the president interprets or plans to implement a bill they just signed?",
+      "correct": "Signing statement",
+      "choices": [
+        "Signing statement",
+        "Executive order",
+        "Regular veto"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What informal tools involve trying to win support directly from lawmakers?",
+      "correct": "Bargaining and persuasion",
+      "choices": [
+        "Bargaining and persuasion",
+        "Senate confirmation",
+        "Executive orders"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is using the presidency's public attention to rally support called?",
+      "correct": "Bully pulpit",
+      "choices": [
+        "Bully pulpit",
+        "Pocket veto",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber confirms many Cabinet, ambassador, and judicial nominees?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which group can the president usually choose without Senate confirmation?",
+      "correct": "White House staff",
+      "choices": [
+        "White House staff",
+        "Federal judges",
+        "Cabinet secretaries"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Why can appointing a federal judge extend presidential influence past a term?",
+      "correct": "Federal judges can serve for life",
+      "choices": [
+        "Federal judges can serve for life",
+        "Federal judges serve four-year terms",
+        "Federal judges set the president's term"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What describes different parties controlling the presidency and at least one chamber of Congress?",
+      "correct": "Divided government",
+      "choices": [
+        "Divided government",
+        "Unified government",
+        "Judicial independence"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is a growing ideological gap between the parties called?",
+      "correct": "Polarization",
+      "choices": [
+        "Polarization",
+        "Bipartisanship",
+        "Apportionment"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is a president nearing the end of a final term called?",
+      "correct": "Lame duck",
+      "choices": [
+        "Lame duck",
+        "Trustee",
+        "Party whip"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which branch controls appropriations for executive programs?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "Supreme Court",
+        "Executive Office of the President"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which branch can review an executive action challenged as unlawful?",
+      "correct": "Judicial branch",
+      "choices": [
+        "Judicial branch",
+        "Legislative branch",
+        "Executive branch"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which law sought to constrain troop commitments and require reporting to Congress?",
+      "correct": "War Powers Resolution",
+      "choices": [
+        "War Powers Resolution",
+        "Twenty-Second Amendment",
+        "Pendleton Act"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is a grant of permission from Congress through a law called?",
+      "correct": "Congressional authorization",
+      "choices": [
+        "Congressional authorization",
+        "Executive privilege",
+        "Public approval"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is authority passed to executive officials to make choices within a law called?",
+      "correct": "Delegated authority",
+      "choices": [
+        "Delegated authority",
+        "Reserved power",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which interpretation looks for power granted or reasonably implied by law?",
+      "correct": "Limited interpretation",
+      "choices": [
+        "Limited interpretation",
+        "Expansive interpretation",
+        "Judicial activism"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which interpretation claims broader presidential discretion unless the law forbids an action?",
+      "correct": "Expansive interpretation",
+      "choices": [
+        "Expansive interpretation",
+        "Limited interpretation",
+        "Congressional oversight"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Why did the Supreme Court block Truman's seizure of steel mills?",
+      "correct": "He lacked constitutional or congressional authority",
+      "choices": [
+        "He lacked constitutional or congressional authority",
+        "The Senate had already ratified the seizure",
+        "Congress had declared the mills federal property"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What term did Schlesinger use for presidential power growing beyond effective checks?",
+      "correct": "Imperial presidency",
+      "choices": [
+        "Imperial presidency",
+        "Executive energy",
+        "Popular sovereignty"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What amendment limits how often someone can be elected president?",
+      "correct": "Twenty-Second Amendment",
+      "choices": [
+        "Twenty-Second Amendment",
+        "Twelfth Amendment",
+        "Twenty-Fifth Amendment"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is the election limit for someone who served more than two years of another president's term?",
+      "correct": "One election",
+      "choices": [
+        "One election",
+        "Two elections",
+        "Three elections"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What is influencing which issues receive attention called?",
+      "correct": "Agenda setting",
+      "choices": [
+        "Agenda setting",
+        "Ratification",
+        "Delegation"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What address reports on the nation and lets the president recommend policies to Congress?",
+      "correct": "State of the Union",
+      "choices": [
+        "State of the Union",
+        "Signing statement",
+        "Oath of office"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which medium carried Franklin Roosevelt's fireside chats directly into homes?",
+      "correct": "Radio",
+      "choices": [
+        "Radio",
+        "Television",
+        "Social media"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which medium added live sound and images for a national audience?",
+      "correct": "Television",
+      "choices": [
+        "Television",
+        "Radio",
+        "Print newspaper"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which medium lets presidents publish immediately without an editor selecting the message first?",
+      "correct": "Social media",
+      "choices": [
+        "Social media",
+        "Print newspaper",
+        "Radio broadcast"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Which congressional spending category follows existing law and can limit room for new plans?",
+      "correct": "Mandatory spending",
+      "choices": [
+        "Mandatory spending",
+        "Discretionary spending",
+        "Net interest"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What check allows lawmakers to review how the executive branch carries out a law?",
+      "correct": "Congressional oversight",
+      "choices": [
+        "Congressional oversight",
+        "Senate cloture",
+        "Judicial appointment"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "Can the president spend money Congress has not provided by making an international agreement?",
+      "correct": "No",
+      "choices": [
+        "No",
+        "Yes, with only the Cabinet’s permission",
+        "Yes, every executive agreement provides funding"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What can happen to a bill the president leaves unsigned for ten days, excluding Sundays, when Congress can receive it back?",
+      "correct": "It becomes law",
+      "choices": [
+        "It becomes law",
+        "It is pocket vetoed",
+        "It must go to the Supreme Court"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What can Congress do to give the executive branch room to act while setting boundaries?",
+      "correct": "Delegate authority in a law",
+      "choices": [
+        "Delegate authority in a law",
+        "Give the president all of its powers",
+        "Ask courts to write new laws"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    },
+    {
+      "prompt": "What term describes channels such as radio, television, and newspapers that reach large audiences?",
+      "correct": "Mass media",
+      "choices": [
+        "Mass media",
+        "Executive privilege",
+        "Congressional oversight"
+      ],
+      "lesson": "Lesson 2.3 · Quick Recall"
+    }
+  ],
+  "2.4": [
+    {
+      "prompt": "Which article establishes the federal judicial branch?",
+      "correct": "Article III",
+      "choices": [
+        "Article III",
+        "Article I",
+        "Article II"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which document argues that an independent judiciary is the least dangerous branch?",
+      "correct": "Federalist No. 78",
+      "choices": [
+        "Federalist No. 78",
+        "Federalist No. 70",
+        "Federalist No. 10"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Who wrote Federalist No. 78?",
+      "correct": "Alexander Hamilton",
+      "choices": [
+        "Alexander Hamilton",
+        "James Madison",
+        "John Jay"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Why did Hamilton describe the judiciary as the least dangerous branch?",
+      "correct": "It lacks control of money and military force",
+      "choices": [
+        "It lacks control of money and military force",
+        "It can veto bills before passage",
+        "It commands the armed forces"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is the power to declare government actions unconstitutional called?",
+      "correct": "Judicial review",
+      "choices": [
+        "Judicial review",
+        "Judicial restraint",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which case established judicial review of federal laws?",
+      "correct": "Marbury v. Madison",
+      "choices": [
+        "Marbury v. Madison",
+        "Baker v. Carr",
+        "Shaw v. Reno"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What protects courts from pressure by other branches when deciding cases?",
+      "correct": "Judicial independence",
+      "choices": [
+        "Judicial independence",
+        "Senatorial courtesy",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "How long can an Article III judge serve under the Constitution?",
+      "correct": "During good behavior",
+      "choices": [
+        "During good behavior",
+        "One six-year term",
+        "Until a president leaves office"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Can an Article III judge's compensation be reduced while in office?",
+      "correct": "No",
+      "choices": [
+        "No",
+        "Yes, after each election",
+        "Yes, by presidential order"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Who nominates federal judges?",
+      "correct": "President",
+      "choices": [
+        "President",
+        "Senate",
+        "Chief justice"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which chamber confirms federal judicial nominees?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "House of Representatives",
+        "Both chambers together"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which branch may establish lower federal courts?",
+      "correct": "Congress",
+      "choices": [
+        "Congress",
+        "Supreme Court",
+        "President acting alone"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is a previous decision used as a guide in a later case called?",
+      "correct": "Precedent",
+      "choices": [
+        "Precedent",
+        "Docket",
+        "Oral argument"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What principle means following earlier court decisions?",
+      "correct": "Stare decisis",
+      "choices": [
+        "Stare decisis",
+        "Judicial review",
+        "Judicial impeachment"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is the authority to hear a case first called?",
+      "correct": "Original jurisdiction",
+      "choices": [
+        "Original jurisdiction",
+        "Appellate jurisdiction",
+        "Advisory jurisdiction"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is the authority to review a lower court decision called?",
+      "correct": "Appellate jurisdiction",
+      "choices": [
+        "Appellate jurisdiction",
+        "Original jurisdiction",
+        "Executive jurisdiction"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What are the federal trial courts called?",
+      "correct": "Federal district courts",
+      "choices": [
+        "Federal district courts",
+        "Circuit courts of appeals",
+        "State supreme courts"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which federal courts ordinarily review district court rulings?",
+      "correct": "Circuit courts of appeals",
+      "choices": [
+        "Circuit courts of appeals",
+        "Federal district courts",
+        "State trial courts"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What describes the parallel state and federal court systems?",
+      "correct": "Dual court system",
+      "choices": [
+        "Dual court system",
+        "Bicameral legislature",
+        "Unitary government"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which is the highest court in the federal judiciary?",
+      "correct": "Supreme Court",
+      "choices": [
+        "Supreme Court",
+        "Circuit court of appeals",
+        "Federal district court"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which order typically lets the Supreme Court obtain a case for review?",
+      "correct": "Writ of certiorari",
+      "choices": [
+        "Writ of certiorari",
+        "Writ of impeachment",
+        "Executive order"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "How many justices must agree to grant certiorari under the Rule of Four?",
+      "correct": "Four",
+      "choices": [
+        "Four",
+        "Five",
+        "Nine"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is a court's list of cases called?",
+      "correct": "Docket",
+      "choices": [
+        "Docket",
+        "Precedent",
+        "Jurisdiction"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is the stage when lawyers speak and answer questions from the justices?",
+      "correct": "Oral argument",
+      "choices": [
+        "Oral argument",
+        "Confirmation",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is the written explanation of the Court's result supported by a majority called?",
+      "correct": "Majority opinion",
+      "choices": [
+        "Majority opinion",
+        "Dissenting opinion",
+        "Concurring opinion"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which opinion agrees with the result but gives different reasoning?",
+      "correct": "Concurring opinion",
+      "choices": [
+        "Concurring opinion",
+        "Dissenting opinion",
+        "Majority opinion"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Which opinion disagrees with the Court's result?",
+      "correct": "Dissenting opinion",
+      "choices": [
+        "Dissenting opinion",
+        "Concurring opinion",
+        "Majority opinion"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What means a person meets the requirements to bring a lawsuit?",
+      "correct": "Standing",
+      "choices": [
+        "Standing",
+        "Original jurisdiction",
+        "Certiorari"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is a brief filed by a friend of the court called?",
+      "correct": "Amicus curiae brief",
+      "choices": [
+        "Amicus curiae brief",
+        "Majority opinion",
+        "Writ of certiorari"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Who usually represents the federal government before the Supreme Court?",
+      "correct": "Solicitor general",
+      "choices": [
+        "Solicitor general",
+        "Speaker of the House",
+        "Senate majority leader"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is deference to elected branches when interpreting laws often called?",
+      "correct": "Judicial restraint",
+      "choices": [
+        "Judicial restraint",
+        "Judicial activism",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What term describes a greater willingness to strike down government actions or overturn precedent?",
+      "correct": "Judicial activism",
+      "choices": [
+        "Judicial activism",
+        "Judicial restraint",
+        "Senatorial courtesy"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What are attempts to limit the Court's power or influence called?",
+      "correct": "Court curbing",
+      "choices": [
+        "Court curbing",
+        "Judicial review",
+        "Stare decisis"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Who can try an impeached federal judge?",
+      "correct": "Senate",
+      "choices": [
+        "Senate",
+        "Supreme Court",
+        "House of Representatives"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What is it called when the Senate seeks home-state senators’ views on some judicial nominees?",
+      "correct": "Senatorial courtesy",
+      "choices": [
+        "Senatorial courtesy",
+        "Stare decisis",
+        "Judicial restraint"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "Can the Supreme Court enforce its decisions with its own military force?",
+      "correct": "No",
+      "choices": [
+        "No",
+        "Yes, through federal district courts",
+        "Yes, through the chief justice"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What can a later constitutional amendment do to the rule underlying a Court decision?",
+      "correct": "Change the constitutional rule",
+      "choices": [
+        "Change the constitutional rule",
+        "Remove the justices automatically",
+        "Eliminate federal courts"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    },
+    {
+      "prompt": "What can Congress change by law as a check on the Supreme Court’s structure?",
+      "correct": "The number of justices",
+      "choices": [
+        "The number of justices",
+        "The outcome of a case by simple resolution",
+        "The text of the Constitution without ratification"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall"
+    }
+  ],
+  "2.5": [
+    {
+      "prompt": "What is the network of federal agencies and officials that carries out federal law called?",
+      "correct": "Federal bureaucracy",
+      "choices": [
+        "Federal bureaucracy",
+        "Electoral College",
+        "Federal judiciary"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is putting a law or policy into practice called?",
+      "correct": "Implementation",
+      "choices": [
+        "Implementation",
+        "Ratification",
+        "Apportionment"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What lets agencies make choices within limits set by law?",
+      "correct": "Bureaucratic discretion",
+      "choices": [
+        "Bureaucratic discretion",
+        "Original jurisdiction",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is Congress's grant of decision-making leeway to agencies called?",
+      "correct": "Delegated discretionary authority",
+      "choices": [
+        "Delegated discretionary authority",
+        "Judicial review",
+        "Senate confirmation"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is the process of writing agency rules called?",
+      "correct": "Rulemaking",
+      "choices": [
+        "Rulemaking",
+        "Logrolling",
+        "Ratification"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is a rule issued by an agency under legal authority called?",
+      "correct": "Regulation",
+      "choices": [
+        "Regulation",
+        "Treaty",
+        "Precedent"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is checking whether regulated organizations follow the rules called?",
+      "correct": "Compliance monitoring",
+      "choices": [
+        "Compliance monitoring",
+        "Agenda setting",
+        "Judicial confirmation"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is an agency's process for resolving individual disputes or violations called?",
+      "correct": "Bureaucratic adjudication",
+      "choices": [
+        "Bureaucratic adjudication",
+        "Bicameralism",
+        "Rulemaking"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is an agency that sets and enforces rules in an economic or social area called?",
+      "correct": "Independent regulatory agency",
+      "choices": [
+        "Independent regulatory agency",
+        "Government corporation",
+        "Congressional committee"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is a federal agency outside the Cabinet departments that administers a public function called?",
+      "correct": "Independent executive agency",
+      "choices": [
+        "Independent executive agency",
+        "House Rules Committee",
+        "Circuit court"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What type of organization is government-owned and provides a service in a businesslike way?",
+      "correct": "Government corporation",
+      "choices": [
+        "Government corporation",
+        "Independent regulatory agency",
+        "Standing committee"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What are career government employees called?",
+      "correct": "Civil servants",
+      "choices": [
+        "Civil servants",
+        "Electors",
+        "Lobbyists"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is hiring and promoting based on qualifications called?",
+      "correct": "Merit system",
+      "choices": [
+        "Merit system",
+        "Spoils system",
+        "Patronage"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What system gives government jobs to a winning party's supporters?",
+      "correct": "Spoils system",
+      "choices": [
+        "Spoils system",
+        "Merit system",
+        "Civil service testing"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is awarding government jobs or favors for political support called?",
+      "correct": "Patronage",
+      "choices": [
+        "Patronage",
+        "Adjudication",
+        "Delegation"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Which law began the federal shift toward a merit-based civil service?",
+      "correct": "Pendleton Act",
+      "choices": [
+        "Pendleton Act",
+        "War Powers Resolution",
+        "Freedom of Information Act"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is a durable relationship among an agency, a congressional committee, and an interest group?",
+      "correct": "Iron triangle",
+      "choices": [
+        "Iron triangle",
+        "Issue network",
+        "Judicial circuit"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is a looser collection of people and organizations working on a policy issue called?",
+      "correct": "Issue network",
+      "choices": [
+        "Issue network",
+        "Iron triangle",
+        "Cabinet"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is an agency becoming too responsive to the industry it regulates called?",
+      "correct": "Agency capture",
+      "choices": [
+        "Agency capture",
+        "Judicial restraint",
+        "Compliance monitoring"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is moving between public regulatory jobs and related private-sector jobs called?",
+      "correct": "Revolving door",
+      "choices": [
+        "Revolving door",
+        "Red tape",
+        "Patronage"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is a person who reports wrongdoing inside an organization called?",
+      "correct": "Whistleblower",
+      "choices": [
+        "Whistleblower",
+        "Civil service examiner",
+        "Committee chair"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is the term for burdensome administrative procedures?",
+      "correct": "Red tape",
+      "choices": [
+        "Red tape",
+        "Rulemaking",
+        "Transparency"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Which law lets the public request federal agency records, subject to exemptions?",
+      "correct": "Freedom of Information Act",
+      "choices": [
+        "Freedom of Information Act",
+        "Pendleton Act",
+        "War Powers Resolution"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What kind of laws require certain government meetings to be open to the public?",
+      "correct": "Sunshine laws",
+      "choices": [
+        "Sunshine laws",
+        "Appropriations laws",
+        "Civil service laws"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Which implementation approach emphasizes directions from central leaders?",
+      "correct": "Top-down implementation",
+      "choices": [
+        "Top-down implementation",
+        "Bottom-up implementation",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Which approach emphasizes how front-line workers adapt policy in practice?",
+      "correct": "Bottom-up implementation",
+      "choices": [
+        "Bottom-up implementation",
+        "Top-down implementation",
+        "Senate confirmation"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What is Congress doing when it holds hearings to review agency work?",
+      "correct": "Oversight",
+      "choices": [
+        "Oversight",
+        "Adjudication",
+        "Implementation"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What power lets Congress limit an agency by controlling its funding?",
+      "correct": "Power of the purse",
+      "choices": [
+        "Power of the purse",
+        "Power of appointment",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Who can nominate many federal agency leaders?",
+      "correct": "President",
+      "choices": [
+        "President",
+        "Supreme Court",
+        "State governors"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "Which branch can review a challenged agency rule for legality?",
+      "correct": "Judicial branch",
+      "choices": [
+        "Judicial branch",
+        "Legislative branch",
+        "Executive branch alone"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What can Congress pass to change the legal instructions an agency must follow?",
+      "correct": "A new law",
+      "choices": [
+        "A new law",
+        "A court opinion",
+        "An executive order"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What can lawmakers use to learn whether an agency is carrying out a law as intended?",
+      "correct": "Oversight hearings",
+      "choices": [
+        "Oversight hearings",
+        "Certiorari petitions",
+        "Veto messages"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    },
+    {
+      "prompt": "What do agencies often bring to a policy problem that elected officials rely on?",
+      "correct": "Specialized expertise",
+      "choices": [
+        "Specialized expertise",
+        "The power to amend the Constitution",
+        "The power to ratify treaties"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall"
+    }
+  ]
+}
