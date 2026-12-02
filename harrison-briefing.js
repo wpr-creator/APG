@@ -1,5 +1,6 @@
 const lesson = document.querySelector('#lesson');
 const question = document.querySelector('#question');
+const harrison = document.querySelector('.harrison');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
@@ -29,9 +30,8 @@ function showCard(focus = true) {
   const card = deck.pop();
   previous = card;
   question.textContent = card.prompt;
-  const placard = question.parentElement;
-  placard.classList.remove('turn');
-  requestAnimationFrame(() => requestAnimationFrame(() => placard.classList.add('turn')));
+  harrison.classList.remove('turn', 'correct-reaction', 'miss-reaction');
+  requestAnimationFrame(() => requestAnimationFrame(() => harrison.classList.add('turn')));
   feedback.textContent = '';
   delete feedback.dataset.correct;
   next.hidden = true;
@@ -46,8 +46,10 @@ function showCard(focus = true) {
       }
       const correct = choice === card.correct;
       if (!correct) button.classList.add('missed');
+      harrison.classList.remove('turn');
+      harrison.classList.add(correct ? 'correct-reaction' : 'miss-reaction');
       feedback.dataset.correct = String(correct);
-      feedback.textContent = correct ? card.correct + '.' : 'The answer is ' + card.correct + '.';
+      feedback.textContent = correct ? 'Correct. ' + card.correct + '.' : 'The answer is ' + card.correct + '.';
       next.hidden = false;
       next.focus();
     });

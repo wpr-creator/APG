@@ -11,18 +11,26 @@ main{max-width:64rem;margin:auto;padding:0 1rem 1.25rem}
 h1,h2{font-family:"Libre Baskerville",Georgia,serif;text-wrap:balance}
 h1{font-size:clamp(1.45rem,3.5vw,2.5rem);font-weight:500;margin:.45em 0;text-align:center;line-height:1.06}
 h1 span{display:block;font:600 clamp(.9rem,2vw,1.15rem)/1.3 system-ui,sans-serif;margin:.4em 0 .65em;color:#71422f}
-.scene{position:relative;max-width:100%;width:min(100%,86svh);margin:auto;overflow:hidden;border:1px solid #7c6c51}
-.scene img{display:block;width:100%;height:auto}
-.placard{position:absolute;inset:44% 13% 12% 31%;display:grid;place-items:center;padding:3% 6%;overflow:hidden}
-h2{color:#2c2820;font-size:clamp(1.15rem,3.25svh,2.05rem);line-height:1.24;margin:0;text-align:center}
-.placard::before{content:"";position:absolute;inset:7% 7.5% 8%;background:#fff0c9b0;border:1px solid #916b3938;box-shadow:0 2px 5px #4d3b2426}
-.placard h2{position:relative}
-.placard.turn::before,.placard.turn h2{animation:card-lift .48s cubic-bezier(.2,.65,.22,1) both}
-@keyframes card-lift{
-  from{opacity:0;transform:translateY(28%) rotate(-4deg) scale(.93)}
-  66%{opacity:1;transform:translateY(-4%) rotate(1.6deg) scale(1.015)}
-  to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+.scene{position:relative;width:min(100%,86svh);margin:auto;overflow:hidden;border:2px solid #251e17;border-radius:16px;background:#d1b48a url("assets/harrison-briefing/cartoon-room.jpg") center/cover}
+.harrison{position:relative;width:89%;margin:6% auto 0;transform-origin:17% 95%}
+.harrison img{display:block;width:100%;height:auto}
+.placard{position:absolute;inset:31% 5% 13% 35%;display:grid;place-items:center;padding:3% 5%;overflow:hidden}
+h2{color:#2c2820;font-size:clamp(1.05rem,3svh,1.95rem);line-height:1.24;margin:0;text-align:center}
+.harrison.turn{animation:harrison-present .68s both}
+.harrison.correct-reaction{animation:harrison-cheer .4s both}
+.harrison.miss-reaction{animation:harrison-tilt .36s both}
+@keyframes harrison-present{
+  0%{transform:translate(-5%,16%) rotate(-8deg) scale(1.045,.87)}
+  21%{transform:translate(-2%,8%) rotate(-4deg) scale(1.04,.94)}
+  56%{transform:translate(1%,-4%) rotate(2deg) scale(.98,1.045)}
+  82%{transform:translate(0,1.5%) rotate(-1deg) scale(1.01,.985)}
+  100%{transform:none}
 }
+@keyframes harrison-cheer{
+  37%{transform:translateY(-3%) rotate(2deg) scale(.99,1.035)}
+  73%{transform:translateY(1%) rotate(-.6deg) scale(1.015,.98)}
+}
+@keyframes harrison-tilt{45%{transform:rotate(-2.5deg) translateY(1.5%)}}
 .response{max-width:49rem;margin:.75rem auto 0}
 #choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 button{min-height:2.75rem;padding:.55rem .8rem;border:1px solid #817557;border-radius:3px;color:#28352b;background:#fff8e7;cursor:pointer;font-weight:600}
@@ -40,7 +48,7 @@ button:disabled{cursor:default}
 @media(max-width:600px){
   .scene{width:100%}
   .placard{position:relative;inset:auto;min-height:5rem;background:#fff3d5;padding:1rem}
-  .placard::before{display:none}
+  .harrison{width:100%;margin-top:0}
   #choices{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.placard.turn::before,.placard.turn h2,#feedback[data-correct]::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.scene .harrison,#feedback[data-correct]::before{animation:none}}
