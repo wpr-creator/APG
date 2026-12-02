@@ -11,7 +11,7 @@ const titles = {
   '2.4': 'The Least Dangerous?',
   '2.5': 'The Fourth Branch'
 };
-let bank, deck, previous;
+let practiceSets, deck, previous;
 
 function shuffle(values) {
   const result = [...values];
@@ -24,7 +24,7 @@ function shuffle(values) {
 
 function showCard(focus = true) {
   if (!deck.length) {
-    deck = shuffle(bank[lesson.value]);
+    deck = shuffle(practiceSets.get(lesson.value));
     if (deck.length > 1 && deck.at(-1) === previous) [deck[0], deck[deck.length - 1]] = [deck.at(-1), deck[0]];
   }
   const card = deck.pop();
@@ -61,7 +61,9 @@ function showCard(focus = true) {
 
 function changeLesson(focus) {
   const url = new URL(location.href);
-  url.searchParams.set('lesson', lesson.value);
+  url.searchParams.delete('lesson');
+  url.searchParams.delete('unit');
+  url.searchParams.set(lesson.value.includes('.') ? 'lesson' : 'unit', lesson.value);
   history.replaceState(null, '', url);
   deck = [];
   previous = null;
@@ -74,12 +76,26 @@ lesson.addEventListener('change', () => changeLesson(true));
 try {
   const response = await fetch('pool-quick-recall.json');
   if (!response.ok) throw Error('Questions unavailable');
-  bank = await response.json();
+  const bank = await response.json();
+  practiceSets = new Map();
+  const units = document.createElement('optgroup');
+  units.label = 'Whole unit';
+  const lessons = document.createElement('optgroup');
+  lessons.label = 'Individual lessons';
+  const unitCards = [];
   for (const [id, title] of Object.entries(titles)) {
-    if (bank[id]?.length) lesson.add(new Option(id + ' ' + title, id));
+    if (!bank[id]?.length) continue;
+    practiceSets.set(id, bank[id]);
+    unitCards.push(...bank[id]);
+    lessons.append(new Option(id + ' ' + title, id));
   }
-  const selected = new URLSearchParams(location.search).get('lesson');
-  lesson.value = bank[selected]?.length ? selected : '2.3';
+  if (!unitCards.length) throw Error('Questions unavailable');
+  practiceSets.set('2', [...new Map(unitCards.map(card => [card.prompt, card])).values()]);
+  units.append(new Option('Unit 2 · All lessons', '2'));
+  lesson.append(units, lessons);
+  const params = new URLSearchParams(location.search);
+  const selected = params.get('lesson') || params.get('unit');
+  lesson.value = practiceSets.has(selected) ? selected : '2';
   lesson.disabled = false;
   changeLesson(false);
 } catch {

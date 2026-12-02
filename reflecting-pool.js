@@ -106,7 +106,7 @@ function selectedPractice() {
     : !units.length && selected.length === 1 ? selected : [];
   const assigned = single.length === 1 ? single[0] : null;
   const extras = assigned ? extended[assigned.practice] : null;
-  const recallQuestions = assigned ? recall[assigned.id] : null;
+  const recallQuestions = assigned && (query.has('recall') || query.get('mode') === 'recall') ? recall[assigned.id] : null;
   $('#practice-mode').hidden = !extras?.length && !recallQuestions?.length;
   $('#recall-option').hidden = !recallQuestions?.length;
   $('#extended-mode').closest('label').hidden = !extras?.length;
@@ -440,7 +440,7 @@ async function loadQuestions() {
     {id: '2.4', unit: 2, title: 'The Least Dangerous?', practice: null},
     {id: '2.5', unit: 2, title: 'The Fourth Branch', practice: null}
   ];
-  lessons = [...lessons, ...recallOnly];
+  lessons = [...lessons, ...recallOnly.filter(lesson => lesson.id === query.get('recall'))];
   const directRecall = lessons.find(lesson => lesson.id === query.get('recall') && recall[lesson.id]?.length);
   linkedPractice = Object.hasOwn(practices, query.get('practice')) ? query.get('practice') : null;
   if (directRecall) {
