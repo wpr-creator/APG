@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice AP Government lesson recall at your own pace with President William Henry Harrison.">
+  <title>Recall with President Harrison · AP Government</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="course-fonts.css">
+  <link rel="stylesheet" href="harrison-briefing.css">
+  <script type="module" src="harrison-briefing.js"></script>
+</head>
+<body>
+  <header class="briefing-header">
+    <a href="index.html">AP Government</a>
+    <label for="lesson">Lesson</label>
+    <select id="lesson" disabled></select>
+  </header>
+  <main>
+    <h1>Not Here for a Long Time,<br>But Here for a Good Time <span>Recall with President Harrison</span></h1>
+    <div class="scene">
+      <img src="assets/harrison-briefing/white-house.jpg" width="1536" height="1024" alt="A hand-colored illustration of President William Henry Harrison holding a placard in a White House setting.">
+      <div class="placard"><h2 id="question" tabindex="-1">Loading questions…</h2></div>
+    </div>
+    <div class="response">
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <div class="response-footer">
+        <p id="feedback" role="status"></p>
+        <button id="next" type="button" hidden>Next question</button>
+      </div>
+    </div>
+    <noscript><p>Turn on JavaScript to use Quick Recall.</p></noscript>
+  </main>
+</body>
+</html>
