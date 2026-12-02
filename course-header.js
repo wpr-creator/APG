@@ -156,99 +156,31 @@
         link.appendChild(arrow);
       }
     });
-    let unit = window.COURSE_DATA?.units.find(item => item.id === settings.currentUnit);
-    let lesson = unit?.lessonTitles?.find(item => item[0] === settings.currentLesson);
-    const currentLesson = lesson;
-    const currentUnit = unit;
-    let contextDestination = null;
-    let contextLabel = 'CURRENT LESSON';
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('apg-return-lesson') || 'null');
-      if (saved?.destination === location.pathname && /^gov-[0-5]$/.test(saved.unit)) {
-        const sourceUnit = window.COURSE_DATA?.units.find(item => item.id === saved.unit);
-        const number = saved.unit === 'gov-1' && /^lesson-u1-10[1-5]-/.test(saved.lesson) ? '1.' + saved.lesson.match(/^lesson-u1-10([1-5])-/)[1] : saved.lesson === 'unit2-concept-practice' ? '2.1' : saved.lesson?.replace(/^lesson-/, '');
-        const sourceLesson = sourceUnit?.lessonTitles?.find(item => item[0] === number);
-        const sourceResource = sourceUnit?.resources?.find(item => 'lesson-' + item.id === saved.lesson);
-        if (sourceLesson || sourceResource) {
-          unit = sourceUnit; lesson = sourceLesson || [saved.lesson,sourceResource.lesson];
-          contextLabel = 'BACK TO LESSON';
-          contextDestination = sourceUnit.id === 'gov-1' && sourceLesson ? 'lesson-' + sourceLesson[0].replace('.', '-') + '.html' : sourceLesson?.[0] === '2.1' ? 'lesson-2-1.html' : sourceLesson?.[0] === '2.2' ? 'lesson-2-2.html' : sourceLesson?.[0] === '2.3' ? 'lesson-2-3.html' : sourceLesson?.[0] === '2.4' ? 'lesson-2-4.html' : 'index.html?lesson=' + encodeURIComponent(saved.lesson) + '#' + saved.unit;
-        }
-      }
-    } catch (_) {}
-    const current = document.querySelector('.preview-current');
-    if (!current) return;
+    const current = header.querySelector('.preview-current');
     const exit = nav?.querySelector('.preview-exit');
-    const pageUnit = filename.match(/^(?:unit([12])|lesson-([12])-\d)\.html$/);
-    if (pageUnit && exit) {
-      const number = pageUnit[1] || pageUnit[2];
-      const page = window.COURSE_DATA?.units.find(item => item.id === 'gov-' + number);
-      if (page) {
-        const overview = document.createElement('a');
-        overview.href = new URL('unit' + number + '.html', root).href;
-        overview.textContent = 'Unit ' + number + ' overview';
-        const links = [overview];
-        for (const [id, title] of page.lessonTitles) {
-          if (!page.lessonResources?.[id]?.length) continue;
-          const link = document.createElement('a');
-          link.href = new URL('lesson-' + id.replace('.', '-') + '.html', root).href;
-          link.textContent = id + ' · ' + title;
-          links.push(link);
-        }
-        for (const link of links) {
-          if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
-        }
-        const dropdown = groupLinks('Unit ' + number, links, current, 'Lesson');
-        dropdown.classList.add('home-lesson-menu');
-        exit.before(dropdown);
-        return;
-      }
+    if (!current || !exit) return;
+    const pageUnit = filename.match(/^(?:unit([0-5])(?:[.-])|lesson-([12])-)/);
+    const number = pageUnit?.[1] || pageUnit?.[2];
+    const unitId = number ? 'gov-' + number : settings.currentUnit;
+    const unit = window.COURSE_DATA?.units.find(item => item.id === unitId);
+    if (!unit) { current.hidden = true; return; }
+
+    function unitLink(label, destination) {
+      const link = document.createElement('a');
+      link.href = new URL(destination, root).href;
+      link.textContent = label;
+      if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+      return link;
     }
-    if (!lesson) { current.hidden = true; return; }
-    current.querySelector('small').textContent = contextLabel;
-    const destination = contextDestination || (unit.id === 'gov-1' ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : lesson[0] === '2.2' ? 'lesson-2-2.html' : lesson[0] === '2.1' ? 'lesson-2-1.html' : lesson[0] === '2.3' ? 'lesson-2-3.html' : lesson[0] === '2.4' ? 'lesson-2-4.html' : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + lesson[0]) + '#' + unit.id);
-    current.href = new URL(destination,root).href;
-    current.hidden = false;
-    const title = current.querySelector('span'); title.textContent = (lesson[0].startsWith('lesson-') ? lesson[1] : lesson[0] + ' · ' + lesson[1]);const arrow=document.createElement('span');arrow.textContent=contextLabel === 'BACK TO LESSON' ? '←' : '→';arrow.setAttribute('aria-hidden','true');title.appendChild(arrow);
-    if (filename === 'lesson-' + lesson[0].replace('.', '-') + '.html') current.setAttribute('aria-current','page');
-    if (currentLesson && exit) {
-      const number = currentLesson[0];
-      const currentPage = /^1\.[1-5]$|^2\.[1-4]$/.test(number)
-        ? 'lesson-' + number.replace('.', '-') + '.html'
-        : 'course-tools.html?lesson=' + encodeURIComponent('lesson-' + number) + '#' + currentUnit.id;
-      const lessonLink = document.createElement('a');
-      lessonLink.href = new URL(currentPage, root).href;
-      lessonLink.textContent = currentLesson[1];
-      if (lessonLink.pathname === location.pathname) lessonLink.setAttribute('aria-current', 'page');
-      const dropdown = groupLinks('Lesson ' + number, [lessonLink], current, 'Lesson');
-      dropdown.classList.add('home-lesson-menu');
-      exit.before(dropdown);
-      if (contextDestination && current.href !== lessonLink.href) {
-        const back = document.createElement('a');
-        back.href = current.href;
-        back.textContent = 'Back to ' + lesson[1];
-        lessonLink.after(back);
-      }
-      if (!window.APG_LESSON_SHORTCUTS) {
-        await new Promise(resolve => {
-          const script = document.createElement('script');
-          script.src = new URL('lesson-shortcuts.js?v=current-lesson', root).href;
-          script.onload = script.onerror = resolve;
-          document.head.append(script);
-        });
-      }
-      if (window.APG_LESSON_SHORTCUTS) {
-        const materials = await window.APG_LESSON_SHORTCUTS(settings);
-        const labels = {'Guided Notes':'Notes', 'Slides':'Slides', 'Concept Practice':'Practice', 'Recall':'Recall'};
-        for (const material of materials) {
-          const link = document.createElement('a');
-          link.href = material.url;
-          link.textContent = labels[material.label];
-          link.setAttribute('aria-label', material.label + ' for Lesson ' + material.lesson);
-          link.dataset.recentResource = material.label + ' · Lesson ' + material.lesson;
-          lessonLink.parentElement.append(link);
-        }
-      }
+
+    const unitNumber = unit.id.split('-').at(-1);
+    const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
+    for (const [id, title] of unit.lessonTitles ?? []) {
+      if (!unit.lessonResources?.[id]?.length) continue;
+      links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
     }
+    const dropdown = groupLinks(unit.number, links, current, 'Lesson');
+    dropdown.classList.add('home-lesson-menu');
+    exit.before(dropdown);
   } catch (_) { /* Static navigation remains available. */ }
 })();
