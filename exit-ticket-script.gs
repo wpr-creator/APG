@@ -328,7 +328,7 @@ function doGet(e) {
   const submissionId = String((e && e.parameter && e.parameter.submissionId) || '').trim();
   const type = String((e && e.parameter && e.parameter.type) || 'exit').trim();
   const callback = String((e && e.parameter && e.parameter.callback) || '').trim();
-  let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true } : { running: true };
+  let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true, poolLessons: Object.keys(POOL_PRACTICES) } : { running: true };
 
   if (type === 'rotunda-completion-health') payload.rotundaCompletion = true;
 
@@ -397,11 +397,7 @@ function recordRotundaCompletion_(body) {
 }
 
 // Keep one row per period, roster name, and individually assigned lesson.
-function recordPoolScore(body) {
-  const period = String(body.period || '').trim();
-  const name = String(body.name || '').trim().replace(/\s+/g, ' ');
-  const lesson = String(body.lesson || '').trim();
-  const practices = {
+const POOL_PRACTICES = {
     '1.1': 'unit1-founding-promise-concept-practice',
     '1.2': 'unit1-democracy-filtered-concept-practice',
     '1.3': 'unit1-history-concept-practice',
@@ -413,15 +409,21 @@ function recordPoolScore(body) {
     '2.4': 'unit2-bureaucracy-concept-practice',
     '2.5': 'unit2-judiciary-concept-practice'
   };
+
+function recordPoolScore(body) {
+  const period = String(body.period || '').trim();
+  const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+  const lesson = String(body.lesson || '').trim();
+
   if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || name.length > 100 ||
-      !Object.prototype.hasOwnProperty.call(practices, lesson) || !Array.isArray(body.answers)) {
+      !Object.prototype.hasOwnProperty.call(POOL_PRACTICES, lesson) || !Array.isArray(body.answers)) {
     throw new Error('Choose your class period and name.');
   }
   const ss = SpreadsheetApp.openByUrl(SHEET_URL);
   const canonical = resolveRosterName_(ss, period, name);
 
   const response = UrlFetchApp.fetch('https://wpr-creator.github.io/APG/pool-practices.json');
-  const questions = JSON.parse(response.getContentText())[practices[lesson]];
+  const questions = JSON.parse(response.getContentText())[POOL_PRACTICES[lesson]];
   if (!questions || questions.length !== body.answers.length ||
       questions.some(function(question, i) { return !question.choices.includes(body.answers[i]); })) {
     throw new Error('Your answers do not match the current practice set.');

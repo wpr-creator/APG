@@ -23,11 +23,14 @@ function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidde
 
 const query = new URLSearchParams(location.search);
 const endpoint = 'https://script.google.com/macros/s/AKfycbyPbD_iSjdjtKO48jc2QDsMysiGl4j_K0ZzKlJeWlRVGgZJ8LSINO6iFWwPjd6a9gfe6w/exec';
-async function recordingAvailable() {
+async function recordingHealth() {
   const response = await fetch(endpoint + '?type=pool-health', {
     cache: 'no-store', signal: AbortSignal.timeout(8000)
   });
-  return response.ok && Boolean((await response.json()).poolScores);
+  return response.ok ? await response.json() : null;
+}
+function canRecord(health, lesson) {
+  return Boolean(health?.poolScores) && (!['2.4', '2.5'].includes(lesson) || health.poolLessons?.includes(lesson));
 }
 let recording;
 let roster = [];
@@ -239,8 +242,8 @@ async function updateAvailability() {
   void renderProgress(guest ? '' : period, guest ? '' : name);
   const status = $('#recording-status');
   status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
-  status.textContent = quick ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording === false
-    ? 'Score saving is temporarily unavailable. You can practice and retry saving from the results screen.'
+  status.textContent = quick ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
+    ? 'Score saving for this lesson is unavailable. Your work stays in this browser until you can retry saving.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? 'Choose your period to get started.'
     : !name ? 'Choose your name.' : !count ? 'Choose at least one unit or lesson.' : `${count} questions`;
@@ -353,7 +356,7 @@ async function submitScore() {
       if (earlier?.points > points) pending = earlier;
       localStorage.setItem(pendingKey, JSON.stringify(pending));
     } catch { /* The current attempt can still be sent. */ }
-    if (!(await recordingAvailable())) throw Error('Teacher score recording is not connected yet.');
+    if (!canRecord(await recordingHealth(), selection.lesson)) throw Error('Score saving for this lesson is unavailable. Your work is saved in this browser.');
     const response = await fetch(endpoint, {
       method: 'POST',
       body: JSON.stringify({type: 'pool-score', ...student, lesson: selection.lesson,
@@ -500,7 +503,7 @@ async function loadQuestions() {
   const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=my-progress', {cache: 'no-cache'});
+    const response = await fetch(file + '?v=fourth-branch', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
@@ -530,9 +533,9 @@ async function loadQuestions() {
     renderOptions();
   }
   updateAvailability();
-  recordingAvailable().then(
+  recordingHealth().then(
     available => { recording = available; updateAvailability(); },
-    () => { recording = false; updateAvailability(); }
+    () => { recording = null; updateAvailability(); }
   );
 }
 

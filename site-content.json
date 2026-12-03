@@ -28,6 +28,7 @@
   "agendaTitle": "AGENDA",
   "agendaText": "COMING SOON.",
   "assignmentUnlocks": {
+    "u2-204-concept-practice": true,
     "classroom": true,
     "course-site": true,
     "ap-classroom": true,
