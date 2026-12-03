@@ -503,7 +503,7 @@ async function loadQuestions() {
   const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=fourth-branch', {cache: 'no-cache'});
+    const response = await fetch(file + '?v=judiciary-practice', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
