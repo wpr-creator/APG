@@ -9,17 +9,18 @@
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
   <link rel="stylesheet" href="course-choice.css?v=20261128">
   <link rel="stylesheet" href="harrison-briefing.css?v=sign-motion">
-  <script type="module" src="harrison-briefing.js?v=unit-one-recall"></script>
+  <script type="module" src="harrison-briefing.js?v=choose-first"></script>
 </head>
 <body>
   <header class="briefing-header">
     <a href="review.html">← Review hub</a>
     <label class="course-choice-label" for="lesson">Practice</label>
-    <select id="lesson" class="course-choice" disabled></select>
+    <select id="lesson" class="course-choice" disabled><option value="" selected disabled>Choose a unit or lesson</option></select>
   </header>
   <main>
     <h1>Not Here for a Long Time,<br><em>But Here for a Good Time</em> <span>Recall with President Harrison</span></h1>
-    <div class="scene">
+    <p id="recall-status" role="status" hidden></p>
+    <div class="scene" hidden>
       <div class="harrison">
         <svg class="harrison-art" viewBox="0 0 1536 1024" role="img" aria-labelledby="harrison-art-title">
           <title id="harrison-art-title">President William Henry Harrison holding a question card</title>
@@ -47,10 +48,10 @@
             </g>
           </g>
         </svg>
-        <div class="placard"><h2 id="question" tabindex="-1">Loading questions…</h2></div>
+        <div class="placard"><h2 id="question" tabindex="-1"></h2></div>
       </div>
     </div>
-    <div class="response">
+    <div class="response" hidden>
       <div id="choices" role="group" aria-labelledby="question"></div>
       <div class="response-footer">
         <p id="feedback" role="status"></p>

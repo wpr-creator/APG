@@ -72,19 +72,15 @@ function showCard(focus = true) {
   if (focus) question.focus({preventScroll:true});
 }
 
-function changeLesson(focus) {
-  const url = new URL(location.href);
-  url.searchParams.delete('lesson');
-  url.searchParams.delete('unit');
-  url.searchParams.set(lesson.value.includes('.') ? 'lesson' : 'unit', lesson.value);
-  history.replaceState(null, '', url);
+next.addEventListener('click', () => showCard());
+lesson.addEventListener('change', () => {
+  if (!practiceSets.has(lesson.value)) return;
+  document.querySelector('.scene').hidden = false;
+  document.querySelector('.response').hidden = false;
   deck = [];
   previous = null;
-  showCard(focus);
-}
-
-next.addEventListener('click', () => showCard());
-lesson.addEventListener('change', () => changeLesson(true));
+  showCard();
+});
 
 try {
   const responses = await Promise.all([
@@ -112,11 +108,10 @@ try {
     units.append(new Option('Unit ' + unit + ' · All lessons', String(unit)));
   }
   lesson.append(units, lessons);
-  const params = new URLSearchParams(location.search);
-  const selected = params.get('lesson') || params.get('unit');
-  lesson.value = practiceSets.has(selected) ? selected : practiceSets.has('2') ? '2' : units.firstElementChild.value;
+  lesson.value = '';
   lesson.disabled = false;
-  changeLesson(false);
 } catch {
-  question.textContent = 'Questions could not load. Refresh to try again.';
+  const status = document.querySelector('#recall-status');
+  status.textContent = 'Questions could not load. Refresh to try again.';
+  status.hidden = false;
 }
