@@ -122,6 +122,11 @@ body .preview-header .preview-nav:has(.home-lesson-menu) .preview-exit[data-tick
 }
 .home-lesson-menu .course-nav-options { left:auto; right:0; }
 
+/* The same navigation labels apply on editorial pages and older readers. */
+body .preview-header :is(.course-nav-dropdown summary, .course-search-button, .course-search-button span, .course-mobile-menu) {
+  font-family: var(--type-label, 'IBM Plex Mono', monospace) !important;
+}
+
 .course-nav-dropdown { position:relative; }
 .course-nav-dropdown summary {
   display:flex; align-items:center; gap:.4em; min-height:44px; list-style:none; cursor:pointer;
