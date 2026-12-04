@@ -56,7 +56,7 @@
     heading.id=el.id+'-title';heading.textContent=item.title;el.setAttribute('aria-labelledby',heading.id);el.appendChild(heading);
     const desc=document.createElement('p');desc.textContent=item.desc;el.appendChild(desc);
     const controls=document.createElement('div');controls.className='node-controls';
-    if(item.url){const link=document.createElement('a');const label=linkLabels[item.linkType]||'Official page';link.className='node-source';link.href=item.url;link.textContent=label+' ↗';link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' for '+item.title+' (opens in new tab)');controls.appendChild(link);}
+    if(item.url){const link=document.createElement('a');const label=linkLabels[item.linkType]||'Official page';link.className='node-source';link.href=item.url;link.textContent=label+' ↗';link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' for '+item.title);controls.appendChild(link);}
     const copy=document.createElement('button');copy.type='button';copy.className='node-copy';
     copy.setAttribute('aria-label','Copy link to '+item.title);copy.title='Copy link';
     copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 4 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>';

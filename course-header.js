@@ -125,10 +125,10 @@
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=20261127-class',root).href;
+  searchScript.src = new URL('course-search.js?v=clean-links',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=unit-menu',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=clean-links',root).href;
   document.head.appendChild(resourceScript);
   header.querySelectorAll('.preview-exit').forEach(link => {
     link.href = new URL('exit-ticket.html',root).href;

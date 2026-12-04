@@ -729,7 +729,7 @@
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `${label} at ${siteName} (opens in a new tab)`);
+        link.setAttribute("aria-label", `${label} at ${siteName}`);
         const image = document.createElement("img");
         image.className = `guide-action-logo ${siteName === "CalMatters" ? "calmatters-logo" : ""}`.trim();
         image.src = logo;

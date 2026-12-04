@@ -75,7 +75,7 @@
       const type = document.createElement('span'); type.className='search-type'; type.textContent=entry.type==='Resource' ? (/guided notes/i.test(entry.title)?'Guided Notes':/slides/i.test(entry.title)?'Slides':/concept practice/i.test(entry.title)?'Practice':'Material') : entry.type;
       const title=document.createElement('strong');highlight(title,entry.title,terms);
       const detail=document.createElement('span');detail.className='search-detail';highlight(detail,entry.detail,terms);
-      if(new URL(link.href).origin!==location.origin){link.target='_blank';link.rel='noopener';detail.append(document.createTextNode(' · opens a new tab'));}
+      if(new URL(link.href).origin!==location.origin){link.target='_blank';link.rel='noopener';}
       link.append(type,title,detail);results.append(link);
     }
   }

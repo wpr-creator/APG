@@ -35,22 +35,24 @@
   const selector='body[data-lesson] .material,body[data-lesson] .activity-links>a,body[data-lesson] .case-links>a';
   function decorate(link){
     let meta=link.querySelector('.resource-destination');
-    if(!meta){meta=document.createElement('span');meta.className='resource-destination';const action=link.querySelector('.material-action');if(action)action.before(meta);else link.append(meta);}
     const disabled=link.getAttribute('aria-disabled')==='true'||!link.hasAttribute('href');
-    let label='Not open yet';
-    if(!disabled){
-      const url=new URL(link.href,location.href),external=url.origin!==location.origin;
-      let format=external?url.hostname.replace(/^www\./,''):'On this site';
-      if(url.hostname==='docs.google.com')format=url.pathname.startsWith('/presentation/')?'Google Slides':url.pathname.startsWith('/forms/')?'Google Form':'Google Doc';
-      else if(url.hostname==='slides.com')format='Slideshow';
-      else if(/\.pdf$/i.test(url.pathname))format='PDF';
-      else if(!external && url.pathname.includes('/cases/'))format='Case guide';
-      else if(!external && url.pathname.includes('/docs/'))format='Document reader';
-      if(external){link.target='_blank';link.rel='noopener';}
-      else if(link.hasAttribute('target'))link.removeAttribute('target');
-      label=format+' · '+(external?'opens a new tab':'opens here');
+    if(disabled){
+      if(!meta){
+        meta=document.createElement('span');
+        meta.className='resource-destination';
+        meta.textContent='Not open yet';
+        const action=link.querySelector('.material-action');
+        if(action)action.before(meta);else link.append(meta);
+      }
+    }else{
+      meta?.remove();
+      if(new URL(link.href,location.href).origin!==location.origin){
+        link.target='_blank';
+        link.rel='noopener';
+      }else if(link.hasAttribute('target')){
+        link.removeAttribute('target');
+      }
     }
-    if(meta.textContent!==label)meta.textContent=label;
     link.classList.toggle('resource-unavailable',disabled);
   }
   main.querySelectorAll(selector).forEach(decorate);
