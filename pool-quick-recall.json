@@ -2996,6 +2996,39 @@
       ],
       "lesson": "Lesson 2.4 · Quick Recall",
       "harrisonDistractor": "The power to confirm judges"
+    },
+    {
+      "prompt": "Congress authorizes an agency to set inspection intervals. The agency chooses a six-month interval. Which concept describes the agency’s choice?",
+      "correct": "Discretion",
+      "choices": [
+        "Congressional oversight",
+        "Discretion",
+        "Appropriation"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall",
+      "harrisonDistractor": "Judicial review"
+    },
+    {
+      "prompt": "An agency reviews inspection logs to see whether operators followed an existing safety rule. What is the agency doing?",
+      "correct": "Monitoring compliance",
+      "choices": [
+        "Rulemaking",
+        "Adjudicating a dispute",
+        "Monitoring compliance"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall",
+      "harrisonDistractor": "Delegating authority"
+    },
+    {
+      "prompt": "Researchers, consumer advocates, trade groups, agency officials, and several congressional offices all weigh in on the same proposed rule. What arrangement does this illustrate?",
+      "correct": "An issue network",
+      "choices": [
+        "An issue network",
+        "An iron triangle",
+        "A civil service system"
+      ],
+      "lesson": "Lesson 2.4 · Quick Recall",
+      "harrisonDistractor": "A regulatory commission"
     }
   ],
   "2.5": [
@@ -3416,6 +3449,39 @@
       ],
       "lesson": "Lesson 2.5 · Quick Recall",
       "harrisonDistractor": "The outcome of a pending case by executive order"
+    },
+    {
+      "prompt": "A lower federal court hears a case governed by a Supreme Court ruling that is still in effect. What must the lower court do?",
+      "correct": "Follow the controlling precedent",
+      "choices": [
+        "Ask the Senate to review the ruling",
+        "Follow the controlling precedent",
+        "Hold a new confirmation hearing"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Wait for Congress to approve the ruling"
+    },
+    {
+      "prompt": "Which action can the Senate take to influence who joins the federal bench?",
+      "correct": "Reject a presidential nominee",
+      "choices": [
+        "Nominate a judge",
+        "Assign a judge to a pending case",
+        "Reject a presidential nominee"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "Reverse a judge’s ruling"
+    },
+    {
+      "prompt": "A federal court orders an agency to stop using an unlawful procedure. Who must change the procedure in day-to-day operations?",
+      "correct": "The agency responsible for administering it",
+      "choices": [
+        "The Senate Judiciary Committee",
+        "The court clerk",
+        "The agency responsible for administering it"
+      ],
+      "lesson": "Lesson 2.5 · Quick Recall",
+      "harrisonDistractor": "The litigants’ attorneys"
     }
   ]
 }

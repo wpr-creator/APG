@@ -88,7 +88,7 @@ try {
     .then(response => response.ok ? response.json() : null)
     .catch(() => null);
   const responses = await Promise.all([
-    fetch('pool-quick-recall.json?v=unit-one-recall'),
+    fetch('pool-quick-recall.json?v=unit-two-extension'),
     fetch('pool-lessons.json?v=unit-one-recall')
   ]);
   if (responses.some(response => !response.ok)) throw Error('Questions unavailable');
