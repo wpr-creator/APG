@@ -63,6 +63,13 @@ for (const [day,open,number,next] of [
  const actual = getSchoolDay(day);
  assert.deepEqual([actual.open,actual.number,actual.nextDate],[open,number,next],day);
 }
+for (const [day, edition] of [
+ ['2026-11-30', '1 · Variation A'],
+ ['2026-12-01', '1 · Variation B'],
+ ['2026-12-03', '2 · Variation A'],
+ ['2026-12-04', '2 · Variation B'],
+ ['2026-12-07', '3 · Variation A']
+]) assert.equal(E.editionTitle(day, calendar), 'Rotunda #' + edition);
 const rounds = E.courseDeck(bank,school,calendar.firstGame);
 assert.deepEqual(rounds.map(p=>p.difficulty),school.roundDifficulties);
 const variation = E.courseDeck(bank,school,'2026-12-01');

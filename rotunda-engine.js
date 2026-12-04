@@ -50,6 +50,12 @@ function gameNumber(day, calendar) {
   const schedule = numberedSchedule(day,calendar);
   return schedule.open ? schedule.number : null;
 }
+// Pair eligible play dates for display. The score service still keys climbs by date.
+function editionTitle(day, calendar, fallbackNumber) {
+  const playDay = day && calendar ? gameNumber(day, {...calendar, variations: {}}) : null;
+  if (!playDay) return fallbackNumber ? 'Rotunda #' + fallbackNumber : 'Rotunda';
+  return 'Rotunda #' + Math.ceil(playDay / 2) + ' · Variation ' + (playDay % 2 ? 'A' : 'B');
+}
 function schoolSchedule(date=new Date(),calendar) {
   const today=dateKey(date);
   if (calendar) return numberedSchedule(today,calendar);
@@ -82,5 +88,5 @@ function guestDeck(bank,curriculum,day){
 }
 function courseDeck(bank,curriculum,day){const c=effectiveCurriculum(curriculum,day);if(!c.roundDifficulties)return legacyCourseDeck(bank,c,day);const eligibleBank=courseBank(bank,c),override=c.dailyOverrides?.[day];if(override){const deck=override.map(id=>eligibleBank.find(p=>p.id===id));if(deck.length!==c.promptsPerDay||deck.some(p=>!p)||new Set(override).size!==override.length)throw Error('Invalid daily category set.');return deck;}const active=rotationBank(eligibleBank,c,day);const days=Math.floor((Date.parse(day+'T12:00:00Z')-Date.parse('2020-01-06T12:00:00Z'))/86400000),number=gameNumber(day,c.schoolCalendar),ordinal=number===null?Math.floor(days/7)*5+Math.min(days%7,5):number-1,chosen=[],families=new Set(),usedByPool={};for(let index=0;index<c.roundDifficulties.length;index++){const difficulty=c.roundDifficulties[index],kind=c.pyramidFrom&&day>=c.pyramidFrom?'regular':index===6?'letter':index===5?'advanced':'regular',key=difficulty+'|'+kind,pool=shuffle(active.filter(p=>p.difficulty===difficulty&&(kind==='letter'?p.kind==='letter-category':kind==='advanced'?p.kind!=='letter-category':true)),c.revision+(number===null?'':'|numbered')+'|'+key),slots=kind==='regular'?c.roundDifficulties.filter(n=>n===difficulty).length:1,start=(ordinal*slots+(usedByPool[key]||0))%pool.length;usedByPool[key]=(usedByPool[key]||0)+1;const ordered=Array.from({length:pool.length},(_,i)=>pool[(start+i)%pool.length]),units=new Set(chosen.map(p=>p.unit)),eligible=p=>p&&!chosen.some(q=>q.id===p.id),differentUnit=p=>index<5||units.size!==1||!c.units.some(u=>!units.has(u))||!units.has(p.unit);let pick=ordered.find(p=>eligible(p)&&!families.has(p.family)&&differentUnit(p))||ordered.find(p=>eligible(p)&&!families.has(p.family))||ordered.find(eligible);if(pick){chosen.push(pick);families.add(pick.family);}}return chosen;}
 function answerPoints(prompt,answerId,count,total){const answer=prompt?.answers.find(a=>a.id===answerId),base=answer?.basePoints,prior={20:.70,40:.45,60:.25,80:.13,100:.04},share=prior[base]===undefined?count/Math.max(1,total):(count+prior[base]*20)/(Math.max(1,total)+20);return share<=.1?100:share<=.2?80:share<=.35?60:share<=.5?40:20;}
-const api={normalize,match,ranks,rankFor,shuffle,dateKey,deck,schoolSchedule,gameNumber,courseBank,courseDeck,guestDeck,effectiveCurriculum,selectBank,answerPoints};root.RotundaEngine=api;if(typeof module!=='undefined')module.exports=api;
+const api={normalize,match,ranks,rankFor,shuffle,dateKey,deck,schoolSchedule,gameNumber,editionTitle,courseBank,courseDeck,guestDeck,effectiveCurriculum,selectBank,answerPoints};root.RotundaEngine=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
