@@ -75,6 +75,8 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
 .practice-unit details { margin: 0 0 4px 24px; }
 .practice-unit summary { font-size: 12px; color: var(--muted); cursor: pointer; }
 .lesson-choices { margin-top: 4px; }
+#practice-options { margin: .65rem 0 0; }
+#lesson-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
 #practice-mode label { display: block; padding: 5px 0; }
 #practice-mode input { accent-color: var(--teal); }
 #practice-mode span { color: var(--muted); }
@@ -144,8 +146,6 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
   .setup-actions { grid-column: 2; grid-row: 1; }
   .setup-actions p { margin: 0 0 5px; }
   #practice-options { margin: 0; }
-  #lesson-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-  .practice-unit details { margin-inline-start: 0; }
   .lesson-choices { max-height: 136px; overflow: auto; }
   #practice {
     display: grid;
@@ -167,14 +167,14 @@ legend { padding: 0 0 9px; color: var(--rust); text-transform: uppercase; }
   body[data-playing="true"] main { padding-top: clamp(118px, 25svh, 260px); }
 }
 @media (max-width: 360px) {
-  .student-fields { grid-template-columns: 1fr; }
+  .student-fields, #lesson-options { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
 
 /* Keep the entry panel compact while the memorial remains visible above it. */
-body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min(100%, 800px); padding:clamp(14px,2vw,22px); }
+body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min(100%, 760px); padding:clamp(14px,2vw,20px); }
 #setup h2 { margin:0 0 .65rem; }
 #settings .guest-option { font-size:.875rem; grid-column:1 / -1; }
 #settings #practice-mode { margin:.25rem 0 0; }
@@ -189,6 +189,6 @@ body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min
 .progress-complete { color:var(--teal); font-weight:650; }
 @media(min-width:801px) {
   #settings { grid-template-columns:minmax(0,1fr) minmax(160px,.45fr); align-items:end; gap:.45rem 1rem; }
-  #settings .student-fields { grid-template-columns:minmax(135px,.5fr) minmax(0,1fr); }
+  #settings .student-fields { grid-template-columns:minmax(118px,.5fr) minmax(0,1fr); }
   .setup-actions { grid-row:2; align-self:end; }
 }

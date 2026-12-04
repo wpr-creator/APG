@@ -88,7 +88,7 @@ function renderOptions() {
     if (entries.length) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
-      summary.textContent = 'Choose individual lessons';
+      summary.textContent = 'Individual lessons';
       const list = document.createElement('div');
       list.className = 'lesson-choices';
       for (const lesson of entries) {
