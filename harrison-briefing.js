@@ -73,16 +73,20 @@ function showCard(focus = true) {
 }
 
 next.addEventListener('click', () => showCard());
-lesson.addEventListener('change', () => {
+function startDeck(focus = true) {
   if (!practiceSets.has(lesson.value)) return;
   document.querySelector('.scene').hidden = false;
   document.querySelector('.response').hidden = false;
   deck = [];
   previous = null;
-  showCard();
-});
+  showCard(focus);
+}
+lesson.addEventListener('change', () => startDeck());
 
 try {
+  const settings = fetch('site-content.json', {cache:'no-store'})
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null);
   const responses = await Promise.all([
     fetch('pool-quick-recall.json?v=unit-one-recall'),
     fetch('pool-lessons.json?v=unit-one-recall')
@@ -108,8 +112,10 @@ try {
     units.append(new Option('Unit ' + unit + ' · All lessons', String(unit)));
   }
   lesson.append(units, lessons);
-  lesson.value = '';
+  const currentUnit = /^gov-(\d+)$/.exec((await settings)?.currentUnit)?.[1];
+  lesson.value = byUnit.has(Number(currentUnit)) ? currentUnit : '';
   lesson.disabled = false;
+  startDeck(false);
 } catch {
   const status = document.querySelector('#recall-status');
   status.textContent = 'Questions could not load. Refresh to try again.';
