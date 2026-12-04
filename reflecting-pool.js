@@ -37,7 +37,7 @@ let roster = [];
 let starting = false;
 const reviewLength = 20;
 const recallLength = 10;
-const unitTitles = ['Foundations', 'Branches', 'Rights', 'Beliefs', 'Participation'];
+const unitTitles = ['Foundations', 'Branches'];
 let bank, practices, extended, recall, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
 function populateStudents() {
@@ -503,7 +503,7 @@ async function loadQuestions() {
   const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=judiciary-practice', {cache: 'no-cache'});
+    const response = await fetch(file + '?v=unit-one-recall', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));

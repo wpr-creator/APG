@@ -4,13 +4,6 @@ const harrison = document.querySelector('.harrison');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
-const titles = {
-  '2.1': 'Two Houses, One Congress',
-  '2.2': 'Whose Congress?',
-  '2.3': 'The Energetic Executive',
-  '2.4': 'The Fourth Branch',
-  '2.5': 'The Least Dangerous?'
-};
 let practiceSets, deck, previous;
 
 const choiceMarks = [
@@ -94,28 +87,34 @@ next.addEventListener('click', () => showCard());
 lesson.addEventListener('change', () => changeLesson(true));
 
 try {
-  const response = await fetch('pool-quick-recall.json?v=lesson-order');
-  if (!response.ok) throw Error('Questions unavailable');
-  const bank = await response.json();
+  const responses = await Promise.all([
+    fetch('pool-quick-recall.json?v=unit-one-recall'),
+    fetch('pool-lessons.json?v=unit-one-recall')
+  ]);
+  if (responses.some(response => !response.ok)) throw Error('Questions unavailable');
+  const [bank, catalog] = await Promise.all(responses.map(response => response.json()));
   practiceSets = new Map();
   const units = document.createElement('optgroup');
   units.label = 'Whole unit';
   const lessons = document.createElement('optgroup');
   lessons.label = 'Individual lessons';
-  const unitCards = [];
-  for (const [id, title] of Object.entries(titles)) {
+  const byUnit = new Map();
+  for (const {id, unit, title} of catalog) {
     if (!bank[id]?.length) continue;
     practiceSets.set(id, bank[id]);
-    unitCards.push(...bank[id]);
+    if (!byUnit.has(unit)) byUnit.set(unit, []);
+    byUnit.get(unit).push(...bank[id]);
     lessons.append(new Option(id + ' ' + title, id));
   }
-  if (!unitCards.length) throw Error('Questions unavailable');
-  practiceSets.set('2', [...new Map(unitCards.map(card => [card.prompt, card])).values()]);
-  units.append(new Option('Unit 2 · All lessons', '2'));
+  if (!byUnit.size) throw Error('Questions unavailable');
+  for (const [unit, cards] of byUnit) {
+    practiceSets.set(String(unit), [...new Map(cards.map(card => [card.prompt, card])).values()]);
+    units.append(new Option('Unit ' + unit + ' · All lessons', String(unit)));
+  }
   lesson.append(units, lessons);
   const params = new URLSearchParams(location.search);
   const selected = params.get('lesson') || params.get('unit');
-  lesson.value = practiceSets.has(selected) ? selected : '2';
+  lesson.value = practiceSets.has(selected) ? selected : practiceSets.has('2') ? '2' : units.firstElementChild.value;
   lesson.disabled = false;
   changeLesson(false);
 } catch {

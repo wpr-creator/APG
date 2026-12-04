@@ -1,4 +1,718 @@
 {
+  "1.1": [
+    {
+      "prompt": "A government exists mainly to protect life and liberty. Which ideal explains the rights being protected?",
+      "correct": "Natural rights",
+      "choices": [
+        "Natural rights",
+        "Limited government",
+        "Republicanism"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Popular sovereignty"
+    },
+    {
+      "prompt": "A constitution begins by announcing that its authority comes from the people. Which ideal is most direct?",
+      "correct": "Popular sovereignty",
+      "choices": [
+        "Popular sovereignty",
+        "Limited government",
+        "Protection of natural rights"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Elite democracy"
+    },
+    {
+      "prompt": "The law places firm restrictions on what public officials may do. Which ideal is most direct?",
+      "correct": "Limited government",
+      "choices": [
+        "Limited government",
+        "Political equality under law",
+        "Republicanism"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Social contract"
+    },
+    {
+      "prompt": "Voters choose the officials who will exercise government power. Which ideal focuses on that authorization?",
+      "correct": "Consent of the governed",
+      "choices": [
+        "Consent of the governed",
+        "Popular sovereignty",
+        "Protection of inalienable rights"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Equality"
+    },
+    {
+      "prompt": "Citizens elect lawmakers to make policy instead of voting on every national law themselves. Which principle?",
+      "correct": "Republicanism",
+      "choices": [
+        "Republicanism",
+        "Direct democracy",
+        "Social contract"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Limited government"
+    },
+    {
+      "prompt": "Which description best fits a representative republic?",
+      "correct": "Voters elect policymakers.",
+      "choices": [
+        "Voters elect policymakers.",
+        "Citizens vote personally on every law.",
+        "A monarch selects government leaders."
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Experts govern without public elections."
+    },
+    {
+      "prompt": "Which feature is expected in a liberal democracy?",
+      "correct": "Free elections and civil liberties",
+      "choices": [
+        "Free elections and civil liberties",
+        "Guaranteed income equality",
+        "Rule by one permanent political party"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Unlimited power for elected majorities"
+    },
+    {
+      "prompt": "Which sequence best captures the logic behind the founding ideals?",
+      "correct": "Rights → government → consent → limits → representation",
+      "choices": [
+        "Rights → government → consent → limits → representation",
+        "Government → elites → rights → factions → voting",
+        "Representation → monarchy → consent → unlimited power"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Equality → courts → groups → government → rights"
+    },
+    {
+      "prompt": "Which statement correctly separates popular sovereignty from consent of the governed?",
+      "correct": "Sovereignty is the source; consent is authorization.",
+      "choices": [
+        "Sovereignty is the source; consent is authorization.",
+        "Sovereignty limits power; consent creates rights.",
+        "Sovereignty means courts; consent means federalism."
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Sovereignty protects speech; consent divides branches."
+    },
+    {
+      "prompt": "Which statement correctly separates natural rights from limited government?",
+      "correct": "Natural rights protect people; limits constrain officials.",
+      "choices": [
+        "Natural rights protect people; limits constrain officials.",
+        "Rights choose officials; limits create elections.",
+        "Rights divide branches; limits create equality."
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Rights come from law; limits come from factions."
+    },
+    {
+      "prompt": "Which statement correctly separates social contract from consent of the governed?",
+      "correct": "The contract is the agreement; consent authorizes it.",
+      "choices": [
+        "The contract is the agreement; consent authorizes it.",
+        "The contract means elections; consent means courts.",
+        "The contract divides power; consent protects property."
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "The contract creates factions; consent creates experts."
+    },
+    {
+      "prompt": "The Constitution forbids Congress from taking certain actions. Which proposal would violate one of those limits?",
+      "correct": "Congress sentences someone to prison by passing a law.",
+      "choices": [
+        "Congress sentences someone to prison by passing a law.",
+        "Congress declines to extend a temporary program.",
+        "Congress gives a federal agency a new assignment."
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Congress sets a nationwide rate for an income tax."
+    },
+    {
+      "prompt": "Who is the source of government power under popular sovereignty?",
+      "correct": "The people",
+      "choices": [
+        "The people",
+        "The courts",
+        "The states"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "The president"
+    },
+    {
+      "prompt": "What principle holds that public officials must obey the law?",
+      "correct": "Rule of law",
+      "choices": [
+        "Rule of law",
+        "Federalism",
+        "Judicial review"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Majority rule"
+    },
+    {
+      "prompt": "Which document says governments derive their just powers from the consent of the governed?",
+      "correct": "Declaration of Independence",
+      "choices": [
+        "Declaration of Independence",
+        "Articles of Confederation",
+        "Federalist No. 10"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "U.S. Constitution"
+    },
+    {
+      "prompt": "What term describes rights people possess by nature?",
+      "correct": "Natural rights",
+      "choices": [
+        "Natural rights",
+        "Reserved powers",
+        "Civil duties"
+      ],
+      "lesson": "Lesson 1.1 · Quick Recall",
+      "harrisonDistractor": "Enumerated powers"
+    }
+  ],
+  "1.2": [
+    {
+      "prompt": "Voters approve or reject a proposed state law themselves through a referendum. Which model is most direct?",
+      "correct": "Participatory democracy",
+      "choices": [
+        "Participatory democracy",
+        "Elite democracy",
+        "Pluralist democracy"
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Representative republic"
+    },
+    {
+      "prompt": "A city invites thousands of residents to speak, organize, and help shape a new public-safety plan. Which model?",
+      "correct": "Participatory democracy",
+      "choices": [
+        "Participatory democracy",
+        "Elite democracy",
+        "Pluralist democracy"
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Constitutionally limited government"
+    },
+    {
+      "prompt": "Business, labor, environmental, and consumer organizations compete to influence the same bill. Which model?",
+      "correct": "Pluralist democracy",
+      "choices": [
+        "Pluralist democracy",
+        "Participatory democracy",
+        "Elite democracy"
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Direct democracy"
+    },
+    {
+      "prompt": "What is the main difference between pluralist and elite theories?",
+      "correct": "Pluralism disperses influence; elite theory concentrates it.",
+      "choices": [
+        "Pluralism disperses influence; elite theory concentrates it.",
+        "Pluralism rejects elections; elite theory requires referendums.",
+        "Pluralism protects rights; elite theory creates natural rights."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Pluralism uses experts; elite theory uses only voters."
+    },
+    {
+      "prompt": "Which comparison of participatory and pluralist democracy is accurate?",
+      "correct": "Participation emphasizes citizens; pluralism emphasizes groups.",
+      "choices": [
+        "Participation emphasizes citizens; pluralism emphasizes groups.",
+        "Participation centers on experts; pluralism centers on judges.",
+        "Participation limits voting; pluralism eliminates lobbying."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Participation requires a republic; pluralism requires monarchy."
+    },
+    {
+      "prompt": "Which clue points most clearly to elite democracy rather than pluralist democracy?",
+      "correct": "A small group dominates.",
+      "choices": [
+        "A small group dominates.",
+        "Many organizations present competing plans.",
+        "Several coalitions negotiate a compromise."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Interest groups lobby members of Congress."
+    },
+    {
+      "prompt": "What is Brutus No. 1’s central worry about a very large republic?",
+      "correct": "Distant lawmakers may overlook local views.",
+      "choices": [
+        "Distant lawmakers may overlook local views.",
+        "Citizens will vote too frequently.",
+        "States will control too much foreign policy."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Factions will disappear completely."
+    },
+    {
+      "prompt": "What local knowledge would Brutus say a representative needs?",
+      "correct": "The interests and circumstances of constituents.",
+      "choices": [
+        "The interests and circumstances of constituents.",
+        "The Supreme Court’s plans for upcoming cases.",
+        "The diplomatic priorities of foreign governments."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "The private campaign strategy of every rival candidate."
+    },
+    {
+      "prompt": "Brutus’s warning most directly highlights tension between which two models?",
+      "correct": "Participatory and elite democracy",
+      "choices": [
+        "Participatory and elite democracy",
+        "Pluralist democracy and democratic elitism",
+        "Federal and unitary government"
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Natural rights and equality"
+    },
+    {
+      "prompt": "In Federalist No. 10, what is a faction?",
+      "correct": "A group with a common interest",
+      "choices": [
+        "A group with a common interest",
+        "A branch checking another branch",
+        "A court rejecting a precedent"
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "A state refusing a national law"
+    },
+    {
+      "prompt": "Why does Madison prefer a large republic for controlling factions?",
+      "correct": "It creates many interests that compete.",
+      "choices": [
+        "It creates many interests that compete.",
+        "It removes disagreement among citizens.",
+        "It allows citizens to vote on every law."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "It gives one group permanent control."
+    },
+    {
+      "prompt": "Why does Federalist No. 10 favor representation over pure democracy?",
+      "correct": "Elected officials can refine public views.",
+      "choices": [
+        "Elected officials can refine public views.",
+        "Representatives guarantee that factions disappear.",
+        "Representatives prevent citizens from voting in elections."
+      ],
+      "lesson": "Lesson 1.2 · Quick Recall",
+      "harrisonDistractor": "Representatives return power to a monarch."
+    }
+  ],
+  "1.3": [
+    {
+      "prompt": "After independence, why did the states first create a weak national government?",
+      "correct": "They feared another powerful ruler",
+      "choices": [
+        "They feared another powerful ruler",
+        "They favored national control",
+        "They wanted a president with broad emergency powers"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "They believed courts should collect national taxes"
+    },
+    {
+      "prompt": "Which choice best describes the main problem the framers were trying to solve in 1787?",
+      "correct": "Make government effective but limited",
+      "choices": [
+        "Make government effective but limited",
+        "Let state governments conduct foreign policy alone",
+        "Replace elected representatives with direct democracy"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Make constitutional change possible by a simple majority"
+    },
+    {
+      "prompt": "Why did many Anti-Federalists demand a bill of rights?",
+      "correct": "They feared threats to individual liberty",
+      "choices": [
+        "They feared threats to individual liberty",
+        "They wanted Congress to choose state governors",
+        "They opposed statehood"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "They wanted the president to write amendments"
+    },
+    {
+      "prompt": "Madison argues that a large republic can control the effects of factions. What is his reasoning?",
+      "correct": "Competing interests check one another",
+      "choices": [
+        "Competing interests check one another",
+        "A large republic prevents groups from forming",
+        "National leaders can outlaw unpopular opinions"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Most voters will agree"
+    },
+    {
+      "prompt": "Which statement best compares Federalist No. 10 and Brutus No. 1?",
+      "correct": "Madison favors scale; Brutus fears distance",
+      "choices": [
+        "Madison favors scale; Brutus fears distance",
+        "Madison favors direct democracy; Brutus favors monarchy",
+        "Madison wants weaker representation; Brutus wants no states"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Madison rejects factions; Brutus says factions never form"
+    },
+    {
+      "prompt": "Which constitutional feature would most concern Brutus?",
+      "correct": "Federal supremacy over conflicting state law",
+      "choices": [
+        "Federal supremacy over conflicting state law",
+        "Two-year terms for House members",
+        "The protection of jury trials"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "The reservation of undelegated powers to states"
+    },
+    {
+      "prompt": "Congress asks the states for money, but several states refuse. Which weakness of the Articles does this reveal?",
+      "correct": "Congress could not tax individuals directly",
+      "choices": [
+        "Congress could not tax individuals directly",
+        "Congress could remove state governors",
+        "Congress controlled too much interstate trade"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Congress had an overly powerful executive"
+    },
+    {
+      "prompt": "Two states place tariffs on each other’s goods and Congress cannot settle the dispute. What power is missing?",
+      "correct": "Regulating trade among states",
+      "choices": [
+        "Regulating trade among states",
+        "The power to appoint local mayors",
+        "The power to set voting ages"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "The power to approve state constitutions"
+    },
+    {
+      "prompt": "Which structure existed under the Articles of Confederation?",
+      "correct": "A one-house Congress with one vote per state",
+      "choices": [
+        "A one-house Congress with one vote per state",
+        "A two-house Congress based only on population",
+        "A separately elected national president"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "A national court system above state courts"
+    },
+    {
+      "prompt": "Why was changing the Articles nearly impossible?",
+      "correct": "Every state had to approve an amendment",
+      "choices": [
+        "Every state had to approve an amendment",
+        "The president could veto every proposal",
+        "The Supreme Court reviewed each change"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Voters had to approve changes unanimously"
+    },
+    {
+      "prompt": "If the Articles had given Congress a reliable tax of its own, what would Congress have depended on less?",
+      "correct": "Voluntary payments from the states",
+      "choices": [
+        "Voluntary payments from the states",
+        "State boundaries drawn after independence",
+        "Diplomatic recognition from foreign governments"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Votes by state delegations on amendments"
+    },
+    {
+      "prompt": "Which comparison is accurate?",
+      "correct": "A weak confederation became a stronger federation",
+      "choices": [
+        "A weak confederation became a stronger federation",
+        "Articles: strong president; Constitution: no executive",
+        "Articles: national courts; Constitution: state courts only"
+      ],
+      "lesson": "Lesson 1.3 · Quick Recall",
+      "harrisonDistractor": "Articles: federal taxes; Constitution: state requests only"
+    }
+  ],
+  "1.4": [
+    {
+      "prompt": "What does separation of powers do?",
+      "correct": "Assigns different powers to different branches",
+      "choices": [
+        "Assigns different powers to different branches",
+        "Gives every branch the same responsibilities",
+        "Places all national power in Congress"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Lets states control the national branches"
+    },
+    {
+      "prompt": "Why did the framers divide power among three branches?",
+      "correct": "To prevent concentrated power",
+      "choices": [
+        "To prevent concentrated power",
+        "To make every policy decision happen quickly",
+        "To eliminate disagreements inside government"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "To empower the president"
+    },
+    {
+      "prompt": "What makes an action a constitutional check rather than just a separate power?",
+      "correct": "One branch restrains another",
+      "choices": [
+        "One branch restrains another",
+        "A branch performs one of its normal duties",
+        "Citizens criticize a public official"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "A bill gets two readings"
+    },
+    {
+      "prompt": "The president vetoes a bill passed by Congress. What does this illustrate?",
+      "correct": "An executive check on Congress",
+      "choices": [
+        "An executive check on Congress",
+        "A judicial check on the executive branch",
+        "Federalism between two levels of government"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "A legislative check"
+    },
+    {
+      "prompt": "Congress passes a bill over a presidential veto with the required vote. What does this illustrate?",
+      "correct": "A congressional check on the president",
+      "choices": [
+        "A congressional check on the president",
+        "An executive check on the judicial branch",
+        "A state check on the national government"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "A judicial check on Congress"
+    },
+    {
+      "prompt": "Which action can the Senate use to check a presidential appointment?",
+      "correct": "Reject the nominee during confirmation",
+      "choices": [
+        "Reject the nominee during confirmation",
+        "Remove the nominee through a recall election",
+        "Declare the nomination unconstitutional"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Require the House to choose the nominee"
+    },
+    {
+      "prompt": "The president negotiates a treaty. What must happen before it can be ratified?",
+      "correct": "Two-thirds of the Senate must approve it",
+      "choices": [
+        "Two-thirds of the Senate must approve it",
+        "A majority of the House must approve it",
+        "The Supreme Court must sign it"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Three-fourths of the states must approve it"
+    },
+    {
+      "prompt": "Which congressional power can restrict a president’s plans by controlling government spending?",
+      "correct": "Power of the purse",
+      "choices": [
+        "Power of the purse",
+        "Judicial review",
+        "Executive privilege"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Senatorial courtesy"
+    },
+    {
+      "prompt": "Which process can actually remove a president from office?",
+      "correct": "The House impeaches and the Senate convicts",
+      "choices": [
+        "The House impeaches and the Senate convicts",
+        "Both chambers pass a recall resolution",
+        "The Supreme Court conducts an impeachment trial"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "The Senate impeaches and the House convicts"
+    },
+    {
+      "prompt": "Which statement about impeachment is accurate?",
+      "correct": "The House charges; it does not remove",
+      "choices": [
+        "The House charges; it does not remove",
+        "The Senate impeaches before the House investigates",
+        "The Court removes the president"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Citizens remove a president through a national recall"
+    },
+    {
+      "prompt": "A federal agency issues a rule that violates the Constitution. What can the Supreme Court do?",
+      "correct": "Declare the rule unconstitutional",
+      "choices": [
+        "Declare the rule unconstitutional",
+        "Rewrite the rule before it is issued",
+        "Remove the agency director through impeachment"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Cut the agency’s operating budget"
+    },
+    {
+      "prompt": "What is a judicial check on Congress?",
+      "correct": "Invalidate an unconstitutional law",
+      "choices": [
+        "Invalidate an unconstitutional law",
+        "Review every bill before Congress votes",
+        "Remove the Speaker of the House"
+      ],
+      "lesson": "Lesson 1.4 · Quick Recall",
+      "harrisonDistractor": "Refuse to fund a congressional program"
+    }
+  ],
+  "1.5": [
+    {
+      "prompt": "What does federalism divide?",
+      "correct": "Power between the national government and state governments",
+      "choices": [
+        "Power between the national government and state governments",
+        "Power among the legislative, executive, and judicial branches",
+        "Authority between voters and political parties"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "Responsibility between the House and Senate"
+    },
+    {
+      "prompt": "Congress creates rules for goods shipped from California to Arizona. Which power supports that action?",
+      "correct": "Regulating interstate commerce",
+      "choices": [
+        "Regulating interstate commerce",
+        "Running elections",
+        "The concurrent power to license teachers"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "The state power to regulate intrastate commerce"
+    },
+    {
+      "prompt": "Congress creates a federal agency to help carry out one of its listed powers. What kind of power is it using?",
+      "correct": "An implied power",
+      "choices": [
+        "An implied power",
+        "A reserved power protected from federal use",
+        "An exclusive power belonging to the states"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "A judicial power"
+    },
+    {
+      "prompt": "Which clause provides the constitutional basis for Congress’s implied powers?",
+      "correct": "The Necessary and Proper Clause",
+      "choices": [
+        "The Necessary and Proper Clause",
+        "The Full Faith and Credit Clause",
+        "The Privileges and Immunities Clause"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "The Establishment Clause"
+    },
+    {
+      "prompt": "A state sets licensing requirements for nurses working inside the state. Which category best fits this authority?",
+      "correct": "Reserved power",
+      "choices": [
+        "Reserved power",
+        "Enumerated power",
+        "Implied power"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "Exclusive national power"
+    },
+    {
+      "prompt": "What does the Tenth Amendment reserve to the states or the people?",
+      "correct": "Powers neither delegated nor prohibited",
+      "choices": [
+        "Powers neither delegated nor prohibited",
+        "Every power that Congress has not used recently",
+        "Only the powers specifically listed in the amendment"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "The authority to cancel any federal law"
+    },
+    {
+      "prompt": "Residents pay both state and federal income taxes. What does this illustrate?",
+      "correct": "Concurrent powers",
+      "choices": [
+        "Concurrent powers",
+        "Reserved powers",
+        "Exclusive powers"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "Judicial powers"
+    },
+    {
+      "prompt": "Why can concurrent powers increase cooperation between levels of government?",
+      "correct": "Both levels may act in the same policy area",
+      "choices": [
+        "Both levels may act in the same policy area",
+        "States may automatically override national laws",
+        "The national government must give every program to the states"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "Courts prevent the two levels from sharing responsibilities"
+    },
+    {
+      "prompt": "A valid federal law conflicts directly with a state law. Which rule applies?",
+      "correct": "The valid federal law takes precedence",
+      "choices": [
+        "The valid federal law takes precedence",
+        "The state law always takes precedence",
+        "Both laws become unenforceable"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "The governor chooses which law controls"
+    },
+    {
+      "prompt": "Why does federal supremacy not give Congress unlimited authority?",
+      "correct": "Only valid federal laws are supreme",
+      "choices": [
+        "Only valid federal laws are supreme",
+        "States may reject federal laws they consider unpopular",
+        "Governors must consent"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "The Supreme Court writes all federal statutes"
+    },
+    {
+      "prompt": "Why does Madison call the Constitution “a composition of both” federal and national features?",
+      "correct": "It represents states and people",
+      "choices": [
+        "It represents states and people",
+        "The Constitution divides power equally among all governments",
+        "Every national official is selected by state legislatures"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "States approve federal laws"
+    },
+    {
+      "prompt": "Why can public education policy look different from one state to another?",
+      "correct": "States make many education decisions",
+      "choices": [
+        "States make many education decisions",
+        "Separation of powers gives schools control over Congress",
+        "The Supremacy Clause prevents national education funding"
+      ],
+      "lesson": "Lesson 1.5 · Quick Recall",
+      "harrisonDistractor": "Judicial review requires every state to experiment"
+    }
+  ],
   "2.1": [
     {
       "prompt": "What is the term for government decisions and actions that address public problems?",
