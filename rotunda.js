@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1'
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch{storageOK=false;return null;}}
-function writeStorage(k,value){try{localStorage.setItem(k,JSON.stringify(value));}catch{storageOK=false;$('#storage-message').textContent='Saving is unavailable in this browser. You can still play.';}}
+function writeStorage(k,value){try{localStorage.setItem(k,JSON.stringify(value));}catch{storageOK=false;}}
 let roster = [];
 let climbStudent = null;
 const periodSelect = $('#period'), studentSelect = $('#student');
@@ -40,17 +40,25 @@ fetchCourseRoster().then(periods=>{
  $('#roster-status').textContent = 'The class roster could not load. Refresh to try again or play as a guest.';
  $('#roster-status').hidden = false;
 });
-const preferences=readStorage(settingsKey),motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let motionOverride=typeof preferences?.reduced==='boolean'?preferences.reduced:null;
-function applyMotion(){reduced=motionOverride??motionPreference.matches;$('#reduce-motion').checked=reduced;document.body.dataset.motion=reduced?'reduce':'full';scene?.setReduced(reduced);}
-applyMotion();motionPreference.addEventListener('change',applyMotion);
-function saveSettings(){writeStorage(settingsKey,{reduced:motionOverride,sound:$('#sound-toggle').getAttribute('aria-pressed')==='true'});}
-function sound(enabled){const on=audio.setEnabled(enabled);$('#sound-toggle').setAttribute('aria-pressed',String(on));$('#sound-toggle').setAttribute('aria-label',on?'Mute game sound':'Turn game sound on');saveSettings();}
-$('#sound-toggle').addEventListener('click',()=>sound($('#sound-toggle').getAttribute('aria-pressed')!=='true'));
-// Browsers unlock Web Audio on a trusted gesture. Remember an explicit mute.
-const soundWanted=preferences?.sound!==false;
-$('#sound-toggle').setAttribute('aria-pressed',String(soundWanted));$('#sound-toggle').setAttribute('aria-label',soundWanted?'Mute game sound':'Turn game sound on');
-if(soundWanted){const unlock=event=>{if(!event.target.closest?.('#sound-toggle')&&$('#sound-toggle').getAttribute('aria-pressed')==='true')audio.setEnabled(true);document.removeEventListener('pointerdown',unlock);document.removeEventListener('keydown',unlock);};document.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock);}
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+function applyMotion() {
+  reduced = motionPreference.matches;
+  document.body.dataset.motion = reduced ? 'reduce' : 'full';
+  scene?.setReduced(reduced);
+}
+applyMotion();
+motionPreference.addEventListener('change', applyMotion);
 
+// Unlock audio after a user gesture, honoring an existing mute preference.
+if (readStorage(settingsKey)?.sound !== false) {
+  const unlock = () => {
+    audio.setEnabled(true);
+    document.removeEventListener('pointerdown', unlock);
+    document.removeEventListener('keydown', unlock);
+  };
+  document.addEventListener('pointerdown', unlock);
+  document.addEventListener('keydown', unlock);
+}
 
 function schedule(){return curriculum?.schedule||E.schoolSchedule();}
 function displayDate(date) {
@@ -237,7 +245,7 @@ async function enableSchoolSignIn() {
         sessionStorage.setItem(proofKey, proof);
         signIn.hidden = true;
         teacher.hidden = false;
-        document.getElementById('settings-toggle').focus();
+        if (returning) $('#rules-toggle').focus();
         setTimeout(() => { teacher.hidden = true; signIn.hidden = false; }, remaining);
       }
     }
@@ -310,8 +318,6 @@ $('#guest-climb').addEventListener('click',()=>{
 });
 $('#start').addEventListener('click',begin);
 $('#leave').addEventListener('click',()=>{if(busy)return;persist();welcome();$('#start').focus({preventScroll:true});});$('#again').addEventListener('click',()=>{welcome();$('#start').focus({preventScroll:true});});
-function settings(open){$('#settings').hidden=!open;$('#settings-toggle').setAttribute('aria-expanded',String(open));if(open)$('#reduce-motion').focus();else $('#settings-toggle').focus();}
-$('#settings-toggle').addEventListener('click',()=>settings($('#settings').hidden));$('#settings-close').addEventListener('click',()=>settings(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#settings').hidden)settings(false);});$('#reduce-motion').addEventListener('change',()=>{motionOverride=$('#reduce-motion').checked;applyMotion();saveSettings();});
 // Public daily class board; first-name display, device-based score ownership.
 function boardScope(){return document.body.dataset.stage==='finish'&&state?.mode==='daily'?{date:state.date,player:state.nickname}:{date:schedule().activeDate||schedule().today,player:state?.nickname||''};}
 let boardPeriod='daily',boardRequest=0;
