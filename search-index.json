@@ -608,6 +608,12 @@
     "releaseControlled": true
   },
   {
+    "type": "Lesson",
+    "title": "2.4 · The Fourth Branch",
+    "url": "lesson-2-4.html",
+    "detail": "How do federal agencies turn laws into action, and who shapes or checks that work?"
+  },
+  {
     "type": "Case",
     "title": "Baker v. Carr (1962)",
     "url": "cases/baker-v-carr.html",
