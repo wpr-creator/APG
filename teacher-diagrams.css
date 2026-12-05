@@ -332,3 +332,17 @@
 }
 .td-sheet[data-figure="bill"] .td-plate-art>path:last-child{stroke-dasharray:6 5}
 .td-sheet[data-figure="bill"] .td-map-label:last-of-type{width:190px}
+
+/* Traces explain the relationships on the plate itself. */
+.teacher-diagram[open]{grid-template-rows:auto minmax(0,1fr) auto}
+.td-trace-footer{display:flex;align-items:center;gap:.65em;padding:.45em 1em;background:#fff;border-top:1px solid #777;font-size:clamp(15px,1.15vw,34px)}
+.td-trace-caption{flex:1;margin:0;color:#181818}
+.td-trace-footer button{min-height:44px;background:transparent;border:0;border-bottom:1px solid #777;color:#222}
+.td-trace-footer button:disabled{opacity:.4;cursor:default}
+.td-plate-art path[marker-end]{transition:opacity .18s,stroke-width .18s}
+.td-tracing .td-plate-art path[marker-end]{opacity:.25}
+.td-tracing .td-plate-art path.td-trace-active{opacity:1;stroke:#111;stroke-width:5}
+.td-tracing button[aria-pressed=true]{outline:3px solid #242424;outline-offset:4px}
+.td-venn-spot{fill:#777;opacity:0;transition:opacity .2s}
+[data-trace="0"] .td-venn-spot-national,[data-trace="1"] .td-venn-spot-shared,[data-trace="2"] .td-venn-spot-state{opacity:.48}
+@media(prefers-reduced-motion:reduce){.td-venn-spot,.td-plate-art path[marker-end]{transition:none}}

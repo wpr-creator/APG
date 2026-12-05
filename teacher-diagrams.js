@@ -72,19 +72,24 @@
     </defs>
     <path d="M462 25 95 334H829Z" fill="url(#td-iron-hatch)" opacity=".32"/>
     <g fill="none" stroke="#242424" stroke-width="3" marker-start="url(#td-iron-tip)" marker-end="url(#td-iron-tip)">
-      <path d="M383 81 136 292"/><path d="M541 81 788 292"/><path d="M224 334H700"/>
+      <path d="M383 81 136 292" marker-end="url(#td-iron-tip)"/><path d="M541 81 788 292" marker-end="url(#td-iron-tip)"/><path d="M224 334H700" marker-end="url(#td-iron-tip)"/>
     </g>
   </svg>`;
 
   const vennArtwork = `<svg class="td-plate-art" viewBox="0 0 924 420" aria-hidden="true">
     <defs>
       <clipPath id="td-venn-left"><circle cx="368" cy="202" r="185"/></clipPath>
+      <mask id="td-venn-only-left"><circle cx="368" cy="202" r="185" fill="#fff"/><circle cx="556" cy="202" r="185" fill="#000"/></mask>
+      <mask id="td-venn-only-right"><circle cx="556" cy="202" r="185" fill="#fff"/><circle cx="368" cy="202" r="185" fill="#000"/></mask>
       <pattern id="td-venn-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#5e5e5e" stroke-width="1"/></pattern>
       <pattern id="td-venn-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#676767"/></pattern>
     </defs>
     <circle cx="368" cy="202" r="185" fill="url(#td-venn-hatch)" opacity=".45"/>
     <circle cx="556" cy="202" r="185" fill="url(#td-venn-dots)" opacity=".55"/>
     <circle cx="556" cy="202" r="185" fill="#dedede" clip-path="url(#td-venn-left)"/>
+    <circle class="td-venn-spot td-venn-spot-national" cx="368" cy="202" r="185" mask="url(#td-venn-only-left)"/>
+    <circle class="td-venn-spot td-venn-spot-shared" cx="556" cy="202" r="185" clip-path="url(#td-venn-left)"/>
+    <circle class="td-venn-spot td-venn-spot-state" cx="556" cy="202" r="185" mask="url(#td-venn-only-right)"/>
     <circle cx="368" cy="202" r="185" fill="none" stroke="#222" stroke-width="2.5"/>
     <circle cx="556" cy="202" r="185" fill="none" stroke="#222" stroke-width="2.5"/>
   </svg>`;
@@ -147,6 +152,20 @@
         [590, 67, '3/4 of state legislatures'], [602, 379, '3/4 of state conventions']]
     }
   };
+  // Connector order follows the paths in each map. Each step can light up multiple routes.
+  const traceRoutes = {
+    iron: [[0, 1], [0, 2], [1, 2], [0], [0], [1], [1], [2], [2]],
+    checks: [[0, 2], [0, 1], [1, 2]],
+    executive: [[0, 1], [0], [1]],
+    network: [[0, 1], [0, 1, 2, 3], [2, 3]],
+    chambers: [[0], [0, 1], [1]],
+    leadership: [[0], [1], [0, 1]],
+    bill: [[0], [1], [2], [3, 6], [4], [5], []],
+    budget: [[0], [1], [2]],
+    amendment: [[0, 1], [2, 3], [2, 3]]
+  };
+  const processFigures = new Set(['bill', 'budget', 'amendment']);
+
   function open(trigger, key) {
     const [title, subtitle, sections, layout] = figures[key];
     const dialog = element('dialog', 'teacher-diagram');
@@ -178,7 +197,12 @@
     world.append(sheet, leader, detail);
     viewport.append(world);
     toolbar.append(heading, controls);
-    dialog.append(toolbar, viewport);
+    const traceFooter = element('div', 'td-trace-footer');
+    const traceCaption = element('p', 'td-trace-caption');
+    traceCaption.setAttribute('aria-live', 'polite');
+    traceFooter.append(traceCaption);
+    traceFooter.hidden = true;
+    dialog.append(toolbar, viewport, traceFooter);
     let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
     function positionWorld() {
       world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
@@ -321,6 +345,7 @@
       }
     }
     function overview() {
+      clearTrace();
       fit();
       viewport.focus();
     }
@@ -331,22 +356,58 @@
       node.addEventListener('click', action);
       return node;
     }
-    function showDetail(control, focus = false) {
-      selectedAnchor = control;
-      dismissed = false;
+    let traceIndex = -1;
+    function traceStep(index, animate = true) {
+      const targets = [...anchors.keys()];
+      if (index < 0 || index >= targets.length) return;
+      traceIndex = index;
+      const current = targets[index];
+      const { name, summary } = anchors.get(current);
+      dismissed = true;
+      selectedAnchor = undefined;
       clearTimeout(gestureTimer);
-      draw(true, true);
-      if (focus) detail.focus({ preventScroll: true });
+      draw(true);
+      targets.forEach((target, i) => target.setAttribute('aria-pressed', String(i === index)));
+      sheet.classList.add('td-tracing');
+      sheet.dataset.trace = index;
+      const paths = [...sheet.querySelectorAll(key === 'iron' ? '.td-plate-art g > path' : '.td-plate-art > path[marker-end]')];
+      paths.forEach((path, j) => {
+        const active = traceRoutes[key]?.[index]?.includes(j) ?? false;
+        path.classList.toggle('td-trace-active', active);
+        path.getAnimations?.().forEach(animation => animation.cancel());
+        if (active && animate && !motion.matches && path.animate) {
+          const length = path.getTotalLength();
+          path.animate([
+            { strokeDasharray: length + ' ' + length, strokeDashoffset: length },
+            { strokeDasharray: length + ' ' + length, strokeDashoffset: 0 }
+          ], { duration: 420, easing: 'ease-out' });
+        }
+      });
+      traceCaption.textContent = name + ' · ' + summary;
+      traceFooter.hidden = false;
+      if (processFigures.has(key)) {
+        tracePrevious.disabled = index === 0;
+        traceNext.textContent = index === targets.length - 1 ? 'Start over ↺' : 'Next →';
+      }
+    }
+    function clearTrace() {
+      traceIndex = -1;
+      delete sheet.dataset.trace;
+      sheet.classList.remove('td-tracing');
+      for (const target of anchors.keys()) target.setAttribute('aria-pressed', 'false');
+      traceFooter.hidden = true;
+      if (processFigures.has(key)) traceNext.textContent = 'Start steps';
     }
     function sectionButton([name, summary, explanation], className, showSummary = true) {
       const data = { name, summary, explanation };
       const card = button('', event => {
         if (suppressClick && event.detail !== 0) return;
-        showDetail(card, event.detail === 0);
+        traceStep([...anchors.keys()].indexOf(card));
       });
       anchors.set(card, data);
       card.className = className;
       card.removeAttribute('aria-label');
+      card.setAttribute('aria-pressed', 'false');
       card.append(element('strong', '', name));
       if (showSummary) card.append(element('span', '', summary));
       return card;
@@ -423,6 +484,14 @@
       fullscreen.setAttribute('aria-label', fullscreen.textContent);
     };
     const reset = button('Fit', overview);
+    const tracePrevious = button('← Previous', () => traceStep(traceIndex - 1), 'Previous step');
+    const traceNext = button('Start steps', () => traceStep((traceIndex + 1) % anchors.size));
+    traceNext.removeAttribute('aria-label');
+    if (processFigures.has(key)) {
+      traceFooter.append(tracePrevious);
+      controls.append(traceNext);
+    }
+    traceFooter.append(button('Clear', clearTrace, 'Clear visual highlight'));
     const zoomControls = element('div', 'td-zoom-controls');
     zoomControls.append(button('−', () => zoom(1 / 1.25), 'Zoom out'), readout, button('+', () => zoom(1.25), 'Zoom in'), reset);
     controls.append(zoomControls, fullscreen, button('Library', () => dialog.close(), 'Back to library'));
@@ -496,11 +565,11 @@
         draw();
       } else if (event.key === '+' || event.key === '=') zoom(1.25);
       else if (event.key === '-') zoom(1 / 1.25);
-      else if (event.key === '0') fit();
+      else if (event.key === '0') overview();
       else return;
       event.preventDefault();
     });
-    const observer = new ResizeObserver(() => fit());
+    const observer = new ResizeObserver(() => { if (traceIndex < 0) fit(); });
     dialog.addEventListener('close', () => {
       observer.disconnect();
       clearTimeout(gestureTimer);
