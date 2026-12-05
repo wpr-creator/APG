@@ -105,7 +105,22 @@
     return node;
   }
 
-  function open(trigger, [title, subtitle, sections, layout]) {
+  const plateImages = {
+    iron: 'iron-triangles/school-meal.jpg',
+    network: 'iron-triangles/ev-charging.jpg',
+    federalism: 'history-lesson/06-compromises.jpg',
+    checks: 'rotunda/capitol-rotunda-dome.jpg',
+    executive: 'presidents/george-washington.jpg',
+    chambers: 'rotunda/capitol-west-front.jpg',
+    leadership: 'rotunda/capitol-rotunda-interior.jpg',
+    bill: 'history-lesson/09-debate.jpg',
+    budget: 'rotunda/capitol-west-front.jpg',
+    amendment: 'history-lesson/10-rights.jpg'
+  };
+
+  function open(trigger, key) {
+    const [title, subtitle, sections, layout] = figures[key];
+    const lesson = window.teacherDiagramLessons[key];
     const dialog = element('dialog', 'teacher-diagram');
     dialog.setAttribute('aria-label', title + ' projector view');
     const toolbar = element('div', 'td-toolbar');
@@ -115,12 +130,32 @@
     viewport.tabIndex = 0;
     viewport.setAttribute('aria-label', 'Diagram. Drag or use arrow keys to move. Plus and minus zoom.');
     const sheet = element('div', 'td-sheet td-' + layout);
+    sheet.dataset.figure = key;
+    const art = plateImages[key];
+    if (art) sheet.style.setProperty('--plate-image', 'url("assets/' + art + '")');
     const cards = element('div', 'td-cards');
     const detail = element('article', 'td-detail');
     const detailTitle = element('h3', '');
     const detailText = element('p', '');
     detail.hidden = true;
-    detail.append(detailTitle, detailText);
+    const example = element('p', '');
+    const prompt = element('p', '');
+    const exampleBlock = element('section', 'td-teaching-example');
+    const questionBlock = element('section', 'td-teaching-question');
+    exampleBlock.append(element('h4', '', 'Worked example'), example);
+    questionBlock.append(element('h4', '', 'Ask the class'), prompt);
+    const source = element('a', 'td-teaching-source', 'Open the original course resource ↗');
+    source.href = lesson.source;
+    source.target = '_blank';
+    source.rel = 'noopener';
+    detail.append(detailTitle, detailText, exampleBlock, questionBlock, source);
+    const annotation = element('aside', 'td-zoom-note');
+    const annotationTitle = element('h3', '');
+    const annotationText = element('p', '');
+    annotation.hidden = true;
+    annotation.append(annotationTitle, annotationText);
+    const anchors = new Map();
+    let activeAnchor, zoomPoint;
     const intro = element('p', 'td-intro', subtitle);
     sheet.append(intro);
     if (layout === 'map') {
@@ -130,23 +165,47 @@
       sheet.append(map);
     }
     sheet.append(cards);
-    viewport.append(sheet, detail);
+    viewport.append(sheet, annotation, detail);
     toolbar.append(heading, controls);
     dialog.append(toolbar, viewport);
     let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
     function draw() {
       sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
       readout.textContent = Math.round(scale / fitted * 100) + '%';
+      updateAnnotation();
+    }
+    function updateAnnotation() {
+      if (!detail.hidden || scale / fitted < 1.48 || !anchors.size) {
+        annotation.hidden = true;
+        return;
+      }
+      const bounds = viewport.getBoundingClientRect();
+      const [cx, cy] = zoomPoint || [bounds.width / 2, bounds.height / 2];
+      let nearest, distance = Infinity;
+      for (const [control, data] of anchors) {
+        const rect = control.getBoundingClientRect();
+        if (rect.right < bounds.left || rect.left > bounds.right || rect.bottom < bounds.top || rect.top > bounds.bottom) continue;
+        const d = Math.hypot(rect.left + rect.width / 2 - bounds.left - cx, rect.top + rect.height / 2 - bounds.top - cy);
+        if (d < distance) { nearest = data; distance = d; }
+      }
+      activeAnchor = nearest;
+      annotation.hidden = !nearest;
+      if (nearest) {
+        annotationTitle.textContent = nearest.name;
+        annotationText.textContent = nearest.explanation;
+      }
     }
     function fit() {
       fitted = Math.min((viewport.clientWidth - 24) / sheet.offsetWidth, (viewport.clientHeight - 24) / sheet.offsetHeight);
       if (fitted <= 0) return;
+      zoomPoint = undefined;
       scale = fitted;
       x = (viewport.clientWidth - sheet.offsetWidth * scale) / 2;
       y = (viewport.clientHeight - sheet.offsetHeight * scale) / 2;
       draw();
     }
     function zoom(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+      zoomPoint = [cx, cy];
       const next = Math.max(fitted * .7, Math.min(fitted * 5, scale * factor));
       x = cx - (cx - x) * next / scale;
       y = cy - (cy - y) * next / scale;
@@ -166,17 +225,25 @@
       node.addEventListener('click', action);
       return node;
     }
-    function sectionButton([name, summary, explanation], className, showSummary = true) {
+    function showDetail({ name, summary, explanation, index }) {
+      detailTitle.textContent = name;
+      detailText.textContent = explanation;
+      detailSummary.textContent = summary;
+      [example.textContent, prompt.textContent] = lesson.sections[index];
+      sheet.classList.add('td-sheet-hidden');
+      annotation.hidden = true;
+      detail.hidden = false;
+      detail.scrollTop = 0;
+      detail.focus();
+    }
+    annotation.append(button('Open teaching notes', () => { if (activeAnchor) showDetail(activeAnchor); }));
+    function sectionButton([name, summary, explanation], index, className, showSummary = true) {
+      const data = { name, summary, explanation, index };
       const card = button('', event => {
         if (suppressClick && event.detail !== 0) return;
-        detailTitle.textContent = name;
-        detailText.textContent = explanation;
-        detailSummary.textContent = summary;
-        sheet.classList.add('td-sheet-hidden');
-        detail.hidden = false;
-        detail.scrollTop = 0;
-        detail.focus();
+        showDetail(data);
       });
+      anchors.set(card, data);
       card.className = className;
       card.removeAttribute('aria-label');
       card.append(element('strong', '', name));
@@ -188,21 +255,36 @@
     if (layout === 'iron' || layout === 'venn') {
       cards.insertAdjacentHTML('afterbegin', layout === 'iron' ? ironArtwork : vennArtwork);
       const actors = element('div', 'td-plate-actors');
-      sections.forEach(section => actors.append(sectionButton(section, 'td-plate-actor', layout === 'venn')));
+      sections.forEach((section, index) => actors.append(sectionButton(section, index, 'td-plate-actor', layout === 'venn')));
       cards.append(actors);
       if (layout === 'iron') {
         for (let index = 0; index < ironExchanges.length; index += 2) {
           const edge = element('div', 'td-plate-edge');
-          for (const exchange of ironExchanges.slice(index, index + 2)) {
-            const control = sectionButton(exchange, 'td-edge-label', false);
+          ironExchanges.slice(index, index + 2).forEach((exchange, offset) => {
+            const control = sectionButton(exchange, sections.length + index + offset, 'td-edge-label', false);
             control.setAttribute('aria-label', exchange[0] + ', ' + exchange[1]);
             edge.append(control);
-          }
+          });
           cards.append(edge);
         }
       }
+    } else if (key === 'counties' || key === 'seats') {
+      cards.classList.add('td-evidence');
+      const values = key === 'counties' ? [2340 / 39043 * 100, 100] : [40, 64];
+      sections.forEach((section, index) => {
+        const control = sectionButton(section, index, 'td-evidence-row');
+        if (index < 2) {
+          const chart = element('span', key === 'counties' ? 'td-metric-bar' : 'td-unit-grid');
+          chart.setAttribute('aria-hidden', 'true');
+          if (key === 'counties') chart.style.setProperty('--share', values[index] + '%');
+          else for (let cell = 0; cell < 100; cell++) chart.append(element('i', cell < values[index] ? 'td-unit-filled' : ''));
+          control.append(chart);
+        }
+        cards.append(control);
+      });
     } else {
-      sections.forEach(section => cards.append(sectionButton(section, 'td-card')));
+      if (art) cards.classList.add('td-illustrated');
+      sections.forEach((section, index) => cards.append(sectionButton(section, index, 'td-card')));
     }
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
@@ -228,7 +310,7 @@
       button('+', () => { if (detail.hidden) zoom(1.25); }, 'Zoom in'), fullscreen, button('Close', () => dialog.close()));
     viewport.addEventListener('pointerdown', event => {
       suppressClick = false;
-      if (!detail.hidden || event.button !== 0) return;
+      if (!detail.hidden || event.button !== 0 || annotation.contains(event.target)) return;
       drag = { id: event.pointerId, cx: event.clientX, cy: event.clientY, x, y };
     });
     viewport.addEventListener('pointermove', event => {
@@ -237,6 +319,7 @@
       if (!suppressClick && Math.hypot(dx, dy) < 5) return;
       suppressClick = true;
       viewport.setPointerCapture(event.pointerId);
+      zoomPoint = undefined;
       x = drag.x + dx;
       y = drag.y + dy;
       draw();
@@ -245,7 +328,7 @@
       viewport.addEventListener(type, () => { drag = undefined; });
     }
     viewport.addEventListener('wheel', event => {
-      if (!detail.hidden || event.ctrlKey || event.metaKey) return;
+      if (!detail.hidden || event.ctrlKey || event.metaKey || annotation.contains(event.target)) return;
       event.preventDefault();
       const bounds = viewport.getBoundingClientRect();
       zoom(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - bounds.left, event.clientY - bounds.top);
@@ -255,6 +338,7 @@
       const directions = { ArrowLeft: [48, 0], ArrowRight: [-48, 0], ArrowUp: [0, 48], ArrowDown: [0, -48] };
       if (directions[event.key]) {
         const [dx, dy] = directions[event.key];
+        zoomPoint = undefined;
         x += dx;
         y += dy;
         draw();
@@ -290,7 +374,7 @@
       trigger.append(element('span', 'td-mini td-mini-' + figure[3]), element('strong', '', figure[0]), element('span', 'td-index-arrow', '↗'));
       trigger.firstElementChild.setAttribute('aria-hidden', 'true');
       trigger.lastElementChild.setAttribute('aria-hidden', 'true');
-      trigger.addEventListener('click', () => open(trigger, figure));
+      trigger.addEventListener('click', () => open(trigger, key));
       group.append(trigger);
     }
   }
