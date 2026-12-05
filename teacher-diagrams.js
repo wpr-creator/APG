@@ -1,0 +1,228 @@
+(() => {
+  const figures = {
+    iron: ['Iron Triangle', 'Three groups exchange resources and influence in the same policy area.', [
+      ['Congressional committee', 'Writes laws and controls funding.', 'A committee can authorize programs, set budgets, and oversee the agency. The agency gives lawmakers technical expertise and reports on implementation.'],
+      ['Federal agency', 'Carries out policy and writes rules.', 'Agency officials implement laws and may consult groups with practical knowledge. Their decisions determine how a program works in practice.'],
+      ['Interest group', 'Provides expertise and political support.', 'An organized group can supply information and mobilize supporters. It seeks access to lawmakers and influence over decisions by the agency.']
+    ], 'triangle'],
+    network: ['Issue Network', 'Many participants come together around a policy problem.', [
+      ['Government', 'Legislators and agencies make policy.', 'Committee members, agency officials, and officials from different levels of government can participate.'],
+      ['Policy debate', 'Participants can disagree and change over time.', 'Unlike an iron triangle, an issue network has many participants and no fixed set of three partners.'],
+      ['Outside voices', 'Groups and researchers bring evidence and demands.', 'Advocates, businesses, researchers, and journalists may enter or leave as the issue changes.']
+    ], 'network'],
+    federalism: ['Division of Powers', 'Federalism divides authority between the national and state governments.', [
+      ['National government', 'Enumerated and implied powers', 'Congress can regulate interstate commerce, coin money, and establish post offices. The Necessary and Proper Clause allows Congress to choose means for carrying out its enumerated powers.'],
+      ['Shared powers', 'Concurrent powers', 'Both levels can collect taxes, borrow money, and operate courts. Under the Supremacy Clause, valid federal law takes precedence over conflicting state law.'],
+      ['State governments', 'Reserved powers', 'States administer elections, provide public education, and license professions. The Tenth Amendment reserves undelegated powers to the states or to the people, unless the Constitution prohibits states from exercising them.']
+    ], 'compare'],
+    checks: ['Checks and Balances', 'Each branch has ways to limit another branch’s exercise of power.', [
+      ['Congress', 'Override, confirm, fund, or remove.', 'Congress can override a veto with two-thirds of each chamber. The Senate considers judicial nominations. The House can impeach federal judges and the Senate can convict and remove them. Congress controls agency appropriations.'],
+      ['President', 'Veto bills and nominate judges.', 'A president can veto a bill passed by Congress and nominates federal judges with the advice and consent of the Senate.'],
+      ['Federal courts', 'Review laws and executive actions.', 'When a case is properly before them, federal courts can review whether statutes and executive actions comply with the Constitution.']
+    ], 'triangle'],
+    executive: ['The Executive Branch', 'The president leads the executive branch, which carries out federal law.', [
+      ['President', 'Directs the executive branch.', 'The president appoints many executive officials with Senate consent and can direct executive policy within constitutional and statutory limits.'],
+      ['Executive Office', 'Supports presidential decisions.', 'The Executive Office of the President includes organizations such as the Office of Management and Budget, which helps prepare the president’s budget.'],
+      ['Departments and agencies', 'Put laws and programs into practice.', 'Fifteen executive departments administer major policy areas. Examples include Treasury, Defense, and Education. Other federal agencies also carry out specialized work.']
+    ], 'tree'],
+    chambers: ['Congress: Structure and Powers', 'Congress is bicameral. Its two chambers represent people differently.', [
+      ['House', 'Seats are apportioned by population.', 'Members serve two-year terms. The House originates revenue bills and has the sole power of impeachment.'],
+      ['Shared powers', 'Both chambers make laws.', 'Both chambers ordinarily must pass the same bill before it goes to the president. Congress taxes, appropriates, and regulates interstate commerce.'],
+      ['Senate', 'Every state has two senators.', 'Senators serve six-year terms. The Senate tries impeachments and gives advice and consent on treaties and specified appointments.']
+    ], 'compare'],
+    leadership: ['Congressional Leadership and Committees', 'Party leaders organize the chambers. Committees do much of the legislative work.', [
+      ['House leadership', 'The Speaker presides over the House.', 'Party leaders organize their caucuses. Whips count votes and build support. The Rules Committee shapes how many bills reach the House floor.'],
+      ['Senate leadership', 'The majority leader coordinates the floor agenda.', 'The vice president is president of the Senate and can break ties. Party leaders and whips organize their parties’ work.'],
+      ['Committees', 'Specialize, investigate, and revise bills.', 'Standing committees handle continuing policy areas. Conference committees can resolve differences between House and Senate versions of a bill.']
+    ], 'compare'],
+    bill: ['How a Bill Becomes a Law', 'A bill must pass both chambers in identical form before it goes to the president.', [
+      ['Introduction and committee', 'A member introduces the bill.', 'The bill is referred to committee. The committee may hold hearings, revise the text, and vote to report it to the chamber.'],
+      ['House and Senate', 'Both chambers consider and vote.', 'The chambers must agree on the same text. They can resolve differences through amendments or a conference committee.'],
+      ['President', 'Sign or veto the bill.', 'The president can sign the bill into law or veto it. Congress can override a veto with two-thirds of each chamber.']
+    ], 'flow'],
+    budget: ['The Federal Budget Process', 'The president proposes a budget. Congress controls federal spending through law.', [
+      ['President proposes', 'The administration sends a budget request.', 'The Office of Management and Budget coordinates agency requests and helps assemble the president’s proposal.'],
+      ['Congress sets priorities', 'Budget and appropriations serve different purposes.', 'A budget resolution sets a congressional framework. Appropriations laws provide budget authority for discretionary programs.'],
+      ['Agencies implement', 'Agencies spend within legal limits.', 'Agencies carry out programs under appropriations and other spending laws. Congress oversees how funds are used.']
+    ], 'flow'],
+    counties: ['Tennessee Representation by County', 'Eligible voters per Tennessee House seat in the 1950 figures cited in Baker v. Carr.', [
+      ['Moore County', '2,340 eligible voters per seat', 'Moore County had 2,340 eligible voters and one seat in the Tennessee House.'],
+      ['Shelby County', 'About 39,043 eligible voters per seat', 'Shelby County had 312,345 eligible voters and eight seats. Divide the number of eligible voters by eight.'],
+      ['What the comparison shows', 'About 17 times as many voters per seat', 'Each Shelby County representative served about 17 times as many eligible voters as Moore County’s representative.']
+    ], 'compare'],
+    seats: ['Voters and Tennessee House Seats', 'The voters who sued compared a group of districts’ share of voters with their share of seats.', [
+      ['About 40% of eligible voters', 'Share of the voting population', 'This figure describes the eligible voting population in the districts the plaintiffs grouped together.'],
+      ['About 64% of House seats', '63 of 99 seats', 'The same districts could elect 63 members of the Tennessee House, according to the figures cited in the dissent.'],
+      ['What the comparison shows', 'Seat share exceeded voter share', 'This example illustrates malapportionment. The Court held that federal courts could hear the equal protection challenge.']
+    ], 'compare'],
+    district: ['North Carolina’s District 12 in 1992', 'The district followed a long, narrow route through several counties.', [
+      ['Read the map', 'District 12 follows the I-85 corridor.', 'The highlighted district ran from the Gastonia area toward Durham. Its boundaries widened in some areas and narrowed to thin connections in others.'],
+      ['What the shape shows', 'The district links communities over a long distance.', 'The map shows where the lines ran. The shape alone cannot establish the state’s reasons for drawing them.'],
+      ['The legal question', 'Did race predominate in drawing the lines?', 'Shaw v. Reno allowed an equal protection challenge to proceed. The Court considered what the district’s unusual shape could suggest about the way it was drawn.']
+    ], 'map'],
+    amendment: ['Amending the Constitution', 'Article V requires broad agreement to change the Constitution.', [
+      ['Propose', 'Two-thirds of both chambers can propose an amendment.', 'Alternatively, Congress calls a proposing convention on application of the legislatures of two-thirds of the states.'],
+      ['Ratify', 'Three-fourths of the states must approve.', 'Congress selects ratification by state legislatures or by state conventions.'],
+      ['Amend', 'Ratification makes the change part of the Constitution.', 'The president does not sign or veto a constitutional amendment.']
+    ], 'flow']
+  };
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function open(trigger, [title, subtitle, sections, layout]) {
+    const dialog = element('dialog', 'teacher-diagram');
+    dialog.setAttribute('aria-label', title + ' projector view');
+    const toolbar = element('div', 'td-toolbar');
+    const controls = element('div', 'td-controls');
+    const heading = element('h2', '', title);
+    const viewport = element('div', 'td-viewport');
+    viewport.tabIndex = 0;
+    viewport.setAttribute('aria-label', 'Diagram. Drag or use arrow keys to move. Plus and minus zoom.');
+    const sheet = element('div', 'td-sheet td-' + layout);
+    const cards = element('div', 'td-cards');
+    const detail = element('article', 'td-detail');
+    const detailTitle = element('h3', '');
+    const detailText = element('p', '');
+    detail.hidden = true;
+    detail.append(detailTitle, detailText);
+    const intro = element('p', 'td-intro', subtitle);
+    sheet.append(intro);
+    if (layout === 'map') {
+      const map = document.querySelector('.case-evidence img[src*="shaw-district-12"]');
+      if (map) sheet.append(map.cloneNode());
+    }
+    sheet.append(cards);
+    viewport.append(sheet, detail);
+    toolbar.append(heading, controls);
+    dialog.append(toolbar, viewport);
+    let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
+    function draw() {
+      sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+      readout.textContent = Math.round(scale / fitted * 100) + '%';
+    }
+    function fit() {
+      fitted = Math.min((viewport.clientWidth - 24) / sheet.offsetWidth, (viewport.clientHeight - 24) / sheet.offsetHeight);
+      if (fitted <= 0) return;
+      scale = fitted;
+      x = (viewport.clientWidth - sheet.offsetWidth * scale) / 2;
+      y = (viewport.clientHeight - sheet.offsetHeight * scale) / 2;
+      draw();
+    }
+    function zoom(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+      const next = Math.max(fitted * .7, Math.min(fitted * 5, scale * factor));
+      x = cx - (cx - x) * next / scale;
+      y = cy - (cy - y) * next / scale;
+      scale = next;
+      draw();
+    }
+    function overview() {
+      detail.hidden = true;
+      sheet.classList.remove('td-sheet-hidden');
+      fit();
+      viewport.focus();
+    }
+    function button(text, action, label = text) {
+      const node = element('button', '', text);
+      node.type = 'button';
+      node.setAttribute('aria-label', label);
+      node.addEventListener('click', action);
+      return node;
+    }
+    sections.forEach(([name, summary, explanation]) => {
+      const card = button('', event => {
+        if (suppressClick && event.detail !== 0) return;
+        detailTitle.textContent = name;
+        detailText.textContent = explanation;
+        sheet.classList.add('td-sheet-hidden');
+        detail.hidden = false;
+        detail.scrollTop = 0;
+        detail.focus();
+      });
+      card.className = 'td-card';
+      card.removeAttribute('aria-label');
+      card.append(element('strong', '', name), element('span', '', summary));
+      cards.append(card);
+    });
+    detail.tabIndex = -1;
+    const readout = element('output', 'td-readout', '100%');
+    const fullscreen = button('Full screen', async () => {
+      try {
+        if (document.fullscreenElement === dialog) await document.exitFullscreen();
+        else if (dialog.requestFullscreen) await dialog.requestFullscreen();
+      } catch {
+        fullscreen.hidden = true;
+      }
+    });
+    fullscreen.hidden = !document.fullscreenEnabled;
+    const fullscreenChanged = () => {
+      fullscreen.textContent = document.fullscreenElement === dialog ? 'Exit full screen' : 'Full screen';
+      fullscreen.setAttribute('aria-label', fullscreen.textContent);
+    };
+    controls.append(button('Overview', overview), button('−', () => { if (detail.hidden) zoom(1 / 1.25); }, 'Zoom out'), readout,
+      button('+', () => { if (detail.hidden) zoom(1.25); }, 'Zoom in'), fullscreen, button('Close', () => dialog.close()));
+    viewport.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!detail.hidden || event.button !== 0) return;
+      drag = { id: event.pointerId, cx: event.clientX, cy: event.clientY, x, y };
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.cx, dy = event.clientY - drag.cy;
+      if (!suppressClick && Math.hypot(dx, dy) < 5) return;
+      suppressClick = true;
+      viewport.setPointerCapture(event.pointerId);
+      x = drag.x + dx;
+      y = drag.y + dy;
+      draw();
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) {
+      viewport.addEventListener(type, () => { drag = undefined; });
+    }
+    viewport.addEventListener('wheel', event => {
+      if (!detail.hidden || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const bounds = viewport.getBoundingClientRect();
+      zoom(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - bounds.left, event.clientY - bounds.top);
+    }, { passive: false });
+    viewport.addEventListener('keydown', event => {
+      if (event.target !== viewport || !detail.hidden) return;
+      const directions = { ArrowLeft: [48, 0], ArrowRight: [-48, 0], ArrowUp: [0, 48], ArrowDown: [0, -48] };
+      if (directions[event.key]) {
+        const [dx, dy] = directions[event.key];
+        x += dx;
+        y += dy;
+        draw();
+      } else if (event.key === '+' || event.key === '=') zoom(1.25);
+      else if (event.key === '-') zoom(1 / 1.25);
+      else if (event.key === '0') fit();
+      else return;
+      event.preventDefault();
+    });
+    const observer = new ResizeObserver(() => { if (detail.hidden) fit(); });
+    dialog.addEventListener('close', () => {
+      observer.disconnect();
+      document.removeEventListener('fullscreenchange', fullscreenChanged);
+      if (document.fullscreenElement === dialog) document.exitFullscreen().catch(() => {});
+      dialog.remove();
+      trigger.focus();
+    }, { once: true });
+    document.addEventListener('fullscreenchange', fullscreenChanged);
+    document.body.append(dialog);
+    dialog.showModal();
+    fit();
+    observer.observe(viewport);
+    viewport.focus();
+  }
+
+  for (const trigger of document.querySelectorAll('[data-teacher-diagram]')) {
+    const figure = figures[trigger.dataset.teacherDiagram];
+    if (!figure) continue;
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => open(trigger, figure));
+  }
+})();

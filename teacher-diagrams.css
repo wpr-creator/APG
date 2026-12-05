@@ -1,0 +1,63 @@
+.teacher-diagram-launch,.teacher-diagram button{font:inherit;cursor:pointer}
+.teacher-diagram-launch{background:#f8f5ea;color:#183448;border:1px solid #8b7960;border-radius:.35rem;padding:.55rem .85rem;margin:.4rem .35rem .65rem 0}
+.teacher-diagram{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#f7f4ea;color:#162e3e;font:18px/1.35 system-ui,sans-serif}
+.teacher-diagram[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.teacher-diagram:fullscreen{width:100%;height:100%}
+.teacher-diagram::backdrop{background:#172530}
+.teacher-diagram [hidden]{display:none}
+.td-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem 1.1rem;border-bottom:1px solid #b7ad98;background:#fcfaf4}
+.td-toolbar h2{font:700 clamp(1.25rem,2.6vw,2.15rem)/1.12 Georgia,serif;margin:0;color:inherit}
+.td-controls{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.td-controls button{border:1px solid #9a8d76;border-radius:4px;color:#183448;background:#fffdf7;padding:.3rem .58rem}
+.td-readout{text-align:center;min-width:3.4em;font-variant-numeric:tabular-nums}
+.td-viewport{position:relative;overflow:hidden;cursor:grab;background:radial-gradient(ellipse at center,#fffdf6,#eee8da)}
+.td-viewport:active{cursor:grabbing}
+.td-viewport:has(.td-detail:not([hidden])){cursor:auto}
+.td-sheet{box-sizing:border-box;position:absolute;top:0;left:0;width:1000px;height:530px;padding:22px 38px;transform-origin:0 0;user-select:none;touch-action:none}
+.td-sheet-hidden{visibility:hidden}
+.td-intro{margin:0 0 20px;font:700 32px/1.18 Georgia,serif;text-align:center;color:#203a4a}
+.td-cards{height:410px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;align-items:center;position:relative;isolation:isolate}
+.td-card{position:relative;box-sizing:border-box;min-width:0;min-height:180px;padding:18px;border:2px solid #879ba1;border-top:6px solid #346272;border-radius:8px;background:#f8fcfa;color:#162e3e;text-align:left;box-shadow:0 5px 0 #15324512;touch-action:none}
+.td-card strong,.td-card span{display:block}
+.td-card strong{font:700 28px/1.04 Georgia,serif;margin-bottom:12px}
+.td-card span{font:500 21px/1.2 system-ui,sans-serif}
+.td-card:nth-child(2){background:#fcf4dc;border-color:#a47d42}
+.td-card:nth-child(3){background:#f6eeea;border-color:#975d4d}
+.td-card:hover{box-shadow:0 0 0 4px #34627240}
+.teacher-diagram :focus-visible{outline:3px solid #126999;outline-offset:2px}
+.td-flow .td-card:not(:last-child)::after{content:'→';position:absolute;left:100%;width:36px;top:42%;text-align:center;font:700 30px system-ui;color:#4f6267}
+.td-compare .td-card{min-height:225px}
+.td-triangle .td-cards,.td-tree .td-cards{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:18px 12px}
+.td-triangle .td-card,.td-tree .td-card{min-height:137px}
+.td-triangle .td-card:first-child,.td-tree .td-card:first-child{grid-column:3/5}
+.td-triangle .td-card:nth-child(2),.td-tree .td-card:nth-child(2){grid-column:1/3;grid-row:2}
+.td-triangle .td-card:nth-child(3),.td-tree .td-card:nth-child(3){grid-column:5/7;grid-row:2}
+.td-triangle .td-cards::before,.td-tree .td-cards::before{content:'';z-index:-1;position:absolute;inset:20% 12% 24%;background:#7c8f94;clip-path:polygon(50% 0,100% 100%,0 100%,50% 0,50% 3%,2% 98%,98% 98%,50% 3%)}
+.td-tree .td-cards::before{clip-path:polygon(49% 0,51% 0,51% 50%,100% 50%,100% 100%,99% 100%,99% 52%,1% 52%,1% 100%,0 100%,0 50%,49% 50%)}
+.td-detail{box-sizing:border-box;height:100%;overflow:auto;max-width:75rem;margin:auto;padding:clamp(1.25rem,5vw,5rem);font-size:clamp(1.4rem,3.1vmin,3rem);line-height:1.4}
+.td-detail h3{font:700 clamp(2rem,6vmin,4.5rem)/1.06 Georgia,serif;margin:0 0 .55em;color:#224c60}
+.td-detail p{margin:0;max-width:38ch}
+
+.td-network .td-cards{grid-template-columns:1fr 1.15fr 1fr}
+.td-network .td-card:nth-child(2){background:#dbecef;border-color:#46778c}
+.td-network .td-cards::before{content:'';position:absolute;inset:49% 16% auto;border-top:4px dashed #65888f;z-index:-1}
+
+/* Textbook plates use a thin frame and shapes that reflect each relationship. */
+.td-sheet{border:1px solid #b7ab9180;background:#fffdf480;border-radius:14px}
+.td-intro{font-weight:400;margin-inline:auto;max-width:39ch}
+.td-card{border:1px solid #8ba3a5;border-radius:26px;box-shadow:0 3px 0 #15324512;text-align:center}
+.td-card:focus-visible,.td-card:hover{box-shadow:0 0 0 4px #34627230}
+.td-triangle .td-card,.td-network .td-card,.td-tree .td-card{border-radius:45% / 38%;padding-inline:24px}
+.td-compare .td-card{border:none;border-radius:0;border-top:4px solid #4a7480;background:#e6efec55;box-shadow:none;text-align:left}
+.td-compare .td-card:nth-child(2){border-color:#ab8146;background:#f7e8c555}
+.td-compare .td-card:nth-child(3){border-color:#9d6753;background:#eeddd455}
+.td-compare .td-card:hover{box-shadow:0 0 0 2px #34627240}
+.td-flow .td-cards{counter-reset:diagram-step}
+.td-flow .td-card{counter-increment:diagram-step;padding-top:30px;border-radius:40px 40px 20px 20px}
+.td-flow .td-card::before{content:counter(diagram-step);display:grid;place-items:center;position:absolute;top:-17px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;background:#25576b;color:#fffdf3;font:700 19px Georgia,serif}
+.td-detail::before{content:'';display:block;width:3.5rem;border-top:4px solid #ad8144;margin-bottom:1em}
+.td-map img{display:block;width:100%;height:280px;object-fit:contain}
+.td-map .td-cards{height:135px}
+.td-map .td-card{min-height:0;padding:12px}
+.td-map .td-card strong{font-size:22px;margin-bottom:5px}
+.td-map .td-card span{font-size:17px}
