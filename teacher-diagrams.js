@@ -4,7 +4,7 @@
       ['Congressional committee', 'Writes laws and controls funding.', 'A committee can authorize programs, set budgets, and oversee the agency. The agency gives lawmakers technical expertise and reports on implementation.'],
       ['Federal agency', 'Carries out policy and writes rules.', 'Agency officials implement laws and may consult groups with practical knowledge. Their decisions determine how a program works in practice.'],
       ['Interest group', 'Provides expertise and political support.', 'An organized group can supply information and mobilize supporters. It seeks access to lawmakers and influence over decisions by the agency.']
-    ], 'triangle'],
+    ], 'iron'],
     network: ['Issue Network', 'Many participants come together around a policy problem.', [
       ['Government', 'Legislators and agencies make policy.', 'Committee members, agency officials, and officials from different levels of government can participate.'],
       ['Policy debate', 'Participants can disagree and change over time.', 'Unlike an iron triangle, an issue network has many participants and no fixed set of three partners.'],
@@ -14,7 +14,7 @@
       ['National government', 'Enumerated and implied powers', 'Congress can regulate interstate commerce, coin money, and establish post offices. The Necessary and Proper Clause allows Congress to choose means for carrying out its enumerated powers.'],
       ['Shared powers', 'Concurrent powers', 'Both levels can collect taxes, borrow money, and operate courts. Under the Supremacy Clause, valid federal law takes precedence over conflicting state law.'],
       ['State governments', 'Reserved powers', 'States administer elections, provide public education, and license professions. The Tenth Amendment reserves undelegated powers to the states or to the people, unless the Constitution prohibits states from exercising them.']
-    ], 'compare'],
+    ], 'venn'],
     checks: ['Checks and Balances', 'Each branch has ways to limit another branch’s exercise of power.', [
       ['Congress', 'Override, confirm, fund, or remove.', 'Congress can override a veto with two-thirds of each chamber. The Senate considers judicial nominations. The House can impeach federal judges and the Senate can convict and remove them. Congress controls agency appropriations.'],
       ['President', 'Veto bills and nominate judges.', 'A president can veto a bill passed by Congress and nominates federal judges with the advice and consent of the Senate.'],
@@ -66,6 +66,37 @@
       ['Amend', 'Ratification makes the change part of the Constitution.', 'The president does not sign or veto a constitutional amendment.']
     ], 'flow']
   };
+
+  const ironExchanges = [
+    ['Funding and authority', 'Congressional committee → Federal agency', 'The committee recommends funding and proposes laws that give the agency authority to carry out a program.'],
+    ['Reports and expertise', 'Federal agency → Congressional committee', 'The agency shares implementation data, reports, and expert advice. Congress can use that information to revise a program or conduct oversight.'],
+    ['Hearings and access', 'Congressional committee → Interest group', 'A committee can invite the group to testify or consider its policy proposals.'],
+    ['Lobbying and support', 'Interest group → Congressional committee', 'The group presses for policies it favors and may mobilize supporters.'],
+    ['Rules and enforcement', 'Federal agency → Interest group', 'The agency writes and enforces rules that affect the people or organizations represented by the group.'],
+    ['Data and comments', 'Interest group → Federal agency', 'The group provides technical or community information and may comment on proposed rules.']
+  ];
+
+  const ironArtwork = `<svg class="td-plate-art" viewBox="0 0 924 420" aria-hidden="true">
+    <defs>
+      <marker id="td-iron-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#53382b"/></marker>
+    </defs>
+    <path d="M462 25 95 334H829Z" fill="#d8bb7f" opacity=".68"/>
+    <path d="M462 25 95 334H552Z" fill="#627754" opacity=".51"/>
+    <path d="M462 25 365 334H829Z" fill="#a8492a" opacity=".53"/>
+    <path d="M462 25 259 334H660Z" fill="#f0d899" opacity=".36"/>
+    <g fill="none" stroke="#53382b" stroke-width="3" marker-start="url(#td-iron-tip)" marker-end="url(#td-iron-tip)">
+      <path d="M383 81 136 292"/><path d="M541 81 788 292"/><path d="M224 334H700"/>
+    </g>
+  </svg>`;
+
+  const vennArtwork = `<svg class="td-plate-art" viewBox="0 0 924 420" aria-hidden="true">
+    <defs><clipPath id="td-venn-left"><circle cx="368" cy="202" r="185"/></clipPath></defs>
+    <circle cx="368" cy="202" r="185" fill="#85916d" fill-opacity=".66" stroke="#506044" stroke-width="2"/>
+    <circle cx="556" cy="202" r="185" fill="#c57950" fill-opacity=".56" stroke="#87482d" stroke-width="2"/>
+    <circle cx="556" cy="202" r="185" fill="#c7a257" clip-path="url(#td-venn-left)"/>
+    <circle cx="368" cy="202" r="185" fill="none" stroke="#506044" stroke-width="2"/>
+    <circle cx="556" cy="202" r="185" fill="none" stroke="#87482d" stroke-width="2"/>
+  </svg>`;
 
   function element(tag, className, content) {
     const node = document.createElement(tag);
@@ -135,21 +166,44 @@
       node.addEventListener('click', action);
       return node;
     }
-    sections.forEach(([name, summary, explanation]) => {
+    function sectionButton([name, summary, explanation], className, showSummary = true) {
       const card = button('', event => {
         if (suppressClick && event.detail !== 0) return;
         detailTitle.textContent = name;
         detailText.textContent = explanation;
+        detailSummary.textContent = summary;
         sheet.classList.add('td-sheet-hidden');
         detail.hidden = false;
         detail.scrollTop = 0;
         detail.focus();
       });
-      card.className = 'td-card';
+      card.className = className;
       card.removeAttribute('aria-label');
-      card.append(element('strong', '', name), element('span', '', summary));
-      cards.append(card);
-    });
+      card.append(element('strong', '', name));
+      if (showSummary) card.append(element('span', '', summary));
+      return card;
+    }
+    const detailSummary = element('p', 'td-detail-summary');
+    detailText.before(detailSummary);
+    if (layout === 'iron' || layout === 'venn') {
+      cards.insertAdjacentHTML('afterbegin', layout === 'iron' ? ironArtwork : vennArtwork);
+      const actors = element('div', 'td-plate-actors');
+      sections.forEach(section => actors.append(sectionButton(section, 'td-plate-actor', layout === 'venn')));
+      cards.append(actors);
+      if (layout === 'iron') {
+        for (let index = 0; index < ironExchanges.length; index += 2) {
+          const edge = element('div', 'td-plate-edge');
+          for (const exchange of ironExchanges.slice(index, index + 2)) {
+            const control = sectionButton(exchange, 'td-edge-label', false);
+            control.setAttribute('aria-label', exchange[0] + ', ' + exchange[1]);
+            edge.append(control);
+          }
+          cards.append(edge);
+        }
+      }
+    } else {
+      sections.forEach(section => cards.append(sectionButton(section, 'td-card')));
+    }
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
     const fullscreenTarget = document.documentElement;
