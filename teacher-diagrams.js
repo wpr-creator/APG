@@ -63,24 +63,26 @@
 
   const ironArtwork = `<svg class="td-plate-art" viewBox="0 0 924 420" aria-hidden="true">
     <defs>
-      <marker id="td-iron-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#53382b"/></marker>
+      <pattern id="td-iron-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v9" stroke="#777" stroke-width="1"/></pattern>
+      <marker id="td-iron-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#242424"/></marker>
     </defs>
-    <path d="M462 25 95 334H829Z" fill="#d8bb7f" opacity=".68"/>
-    <path d="M462 25 95 334H552Z" fill="#627754" opacity=".51"/>
-    <path d="M462 25 365 334H829Z" fill="#a8492a" opacity=".53"/>
-    <path d="M462 25 259 334H660Z" fill="#f0d899" opacity=".36"/>
-    <g fill="none" stroke="#53382b" stroke-width="3" marker-start="url(#td-iron-tip)" marker-end="url(#td-iron-tip)">
+    <path d="M462 25 95 334H829Z" fill="url(#td-iron-hatch)" opacity=".32"/>
+    <g fill="none" stroke="#242424" stroke-width="3" marker-start="url(#td-iron-tip)" marker-end="url(#td-iron-tip)">
       <path d="M383 81 136 292"/><path d="M541 81 788 292"/><path d="M224 334H700"/>
     </g>
   </svg>`;
 
   const vennArtwork = `<svg class="td-plate-art" viewBox="0 0 924 420" aria-hidden="true">
-    <defs><clipPath id="td-venn-left"><circle cx="368" cy="202" r="185"/></clipPath></defs>
-    <circle cx="368" cy="202" r="185" fill="#85916d" fill-opacity=".66" stroke="#506044" stroke-width="2"/>
-    <circle cx="556" cy="202" r="185" fill="#c57950" fill-opacity=".56" stroke="#87482d" stroke-width="2"/>
-    <circle cx="556" cy="202" r="185" fill="#c7a257" clip-path="url(#td-venn-left)"/>
-    <circle cx="368" cy="202" r="185" fill="none" stroke="#506044" stroke-width="2"/>
-    <circle cx="556" cy="202" r="185" fill="none" stroke="#87482d" stroke-width="2"/>
+    <defs>
+      <clipPath id="td-venn-left"><circle cx="368" cy="202" r="185"/></clipPath>
+      <pattern id="td-venn-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#5e5e5e" stroke-width="1"/></pattern>
+      <pattern id="td-venn-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#676767"/></pattern>
+    </defs>
+    <circle cx="368" cy="202" r="185" fill="url(#td-venn-hatch)" opacity=".45"/>
+    <circle cx="556" cy="202" r="185" fill="url(#td-venn-dots)" opacity=".55"/>
+    <circle cx="556" cy="202" r="185" fill="#dedede" clip-path="url(#td-venn-left)"/>
+    <circle cx="368" cy="202" r="185" fill="none" stroke="#222" stroke-width="2.5"/>
+    <circle cx="556" cy="202" r="185" fill="none" stroke="#222" stroke-width="2.5"/>
   </svg>`;
 
   function element(tag, className, content) {
@@ -141,11 +143,6 @@
         [590, 67, '3/4 of state legislatures'], [602, 379, '3/4 of state conventions']]
     }
   };
-  const plateImages = {
-    iron: 'iron-triangles/school-meal.jpg',
-    federalism: 'history-lesson/06-compromises.jpg'
-  };
-
   function open(trigger, key) {
     const [title, subtitle, sections, layout] = figures[key];
     const lesson = window.teacherDiagramLessons[key];
@@ -159,8 +156,6 @@
     viewport.setAttribute('aria-label', 'Diagram. Drag or use arrow keys to move. Plus and minus zoom.');
     const sheet = element('div', 'td-sheet td-' + layout);
     sheet.dataset.figure = key;
-    const art = plateImages[key];
-    if (art) sheet.style.setProperty('--plate-image', 'url("assets/' + art + '")');
     const cards = element('div', 'td-cards');
     const detail = element('aside', 'td-detail td-anchored-note');
     detail.setAttribute('aria-label', 'Teaching details');
@@ -325,7 +320,7 @@
       artwork.setAttribute('class', 'td-plate-art');
       artwork.setAttribute('viewBox', '0 0 924 420');
       artwork.setAttribute('aria-hidden', 'true');
-      artwork.innerHTML = '<defs><marker id="td-map-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#704b37"/></marker></defs>';
+      artwork.innerHTML = '<defs><marker id="td-map-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#242424"/></marker></defs>';
       for (const direction of map.paths) {
         const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', direction);

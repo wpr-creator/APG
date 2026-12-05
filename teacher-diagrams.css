@@ -263,3 +263,38 @@
 @media(max-width:739px){
   .td-anchored-note{width:calc(100% - 28px);max-height:48%;font-size:15px}
 }
+
+/* Monochrome textbook edition: crisp rules, white stock, and legible halftone. */
+.td-library,.teacher-diagram{color:#161616;background:#fafafa;--ink:#161616;--olive:#222;--gold:#777;--rust:#444}
+.td-cover{
+  background:#fff;border-block:3px double #222;min-height:0;
+  padding:clamp(20px,3vw,38px) 0;margin-bottom:clamp(25px,4vw,55px)
+}
+.td-cover h1{font-size:clamp(40px,6.4vw,86px);line-height:.95;color:#151515}
+.td-cover p{color:#333;margin:0 0 13px}
+.td-catalog section h2,.td-index-entry,.td-index-arrow{color:#161616;border-color:#999}
+.td-index-entry:hover{background:#e9e9e9}
+.td-toolbar{background:#fff;border-color:#555}
+.td-toolbar h2,.td-controls button{color:#161616}
+.td-controls button,.td-detail-nav button{border-color:#555;background:#fff;color:#171717}
+.td-controls button:hover,.td-detail-nav button:hover{background:#eaeaea}
+.td-viewport{background:#eaeaea}
+.td-sheet{background:#fff;border:1px solid #787878}
+.td-intro{color:#111;border-bottom:1px solid #808080}
+.td-sheet[data-figure="iron"] .td-cards::before,.td-sheet[data-figure="federalism"] .td-cards::before{content:none}
+.td-concept-map .td-plate-art>path{stroke:#242424}
+.td-map-node,.td-map-node:nth-last-child(2),.td-map-node:last-child,.td-edge-label,.td-plate-actor{
+  background:#fff;color:#141414;border-color:#303030;box-shadow:none;border-radius:0
+}
+.td-map-node:nth-last-child(2){border-left-style:double;background:#f0f0f0}
+.td-map-node:last-child{border-left-style:solid;background:#e5e5e5}
+.td-map-label{background:#fff;color:#141414}
+.td-edge-label::before,.td-detail h3,.td-detail h4,.td-detail .td-detail-summary,.td-teaching-source{color:#181818}
+.td-venn .td-plate-actor{background:#fffe}
+.td-map-node:hover,.td-plate-actor:hover,.td-edge-label:hover,.td-venn .td-plate-actor:hover{background:#ededed;box-shadow:0 0 0 2px #333}
+.teacher-diagram :focus-visible,.td-index-entry:focus-visible,.td-note-anchor{outline-color:#222}
+.td-anchored-note{background:#fff;color:#141414;border-color:#333;box-shadow:0 5px 16px #0003}
+.td-anchored-note .td-note-close{color:#222}
+.td-detail section{border-color:#aaa}
+.td-mini-iron{background:repeating-linear-gradient(45deg,#151515 0 1px,#bbb 1px 4px)}
+.td-mini-venn{background:radial-gradient(circle at 34% 50%,#333 0 37%,transparent 39%),radial-gradient(circle at 66% 50%,#909090 0 37%,transparent 39%)}
