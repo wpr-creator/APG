@@ -150,17 +150,22 @@
     });
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
+    const fullscreenTarget = document.documentElement;
+    let ownsFullscreen = false;
     const fullscreen = button('Full screen', async () => {
       try {
-        if (document.fullscreenElement === dialog) await document.exitFullscreen();
-        else if (dialog.requestFullscreen) await dialog.requestFullscreen();
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else {
+          await fullscreenTarget.requestFullscreen();
+          ownsFullscreen = true;
+        }
       } catch {
         fullscreen.hidden = true;
       }
     });
     fullscreen.hidden = !document.fullscreenEnabled;
     const fullscreenChanged = () => {
-      fullscreen.textContent = document.fullscreenElement === dialog ? 'Exit full screen' : 'Full screen';
+      fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
       fullscreen.setAttribute('aria-label', fullscreen.textContent);
     };
     controls.append(button('Overview', overview), button('−', () => { if (detail.hidden) zoom(1 / 1.25); }, 'Zoom out'), readout,
@@ -207,11 +212,12 @@
     dialog.addEventListener('close', () => {
       observer.disconnect();
       document.removeEventListener('fullscreenchange', fullscreenChanged);
-      if (document.fullscreenElement === dialog) document.exitFullscreen().catch(() => {});
+      if (ownsFullscreen && document.fullscreenElement === fullscreenTarget) document.exitFullscreen().catch(() => {});
       dialog.remove();
       trigger.focus();
     }, { once: true });
     document.addEventListener('fullscreenchange', fullscreenChanged);
+    fullscreenChanged();
     document.body.append(dialog);
     dialog.showModal();
     fit();
