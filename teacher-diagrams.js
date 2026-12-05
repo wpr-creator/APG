@@ -93,8 +93,10 @@
     const intro = element('p', 'td-intro', subtitle);
     sheet.append(intro);
     if (layout === 'map') {
-      const map = document.querySelector('.case-evidence img[src*="shaw-district-12"]');
-      if (map) sheet.append(map.cloneNode());
+      const map = document.createElement('img');
+      map.src = 'assets/shaw-district-12-1992.svg?v=20261112-labels';
+      map.alt = 'North Carolina District 12, highlighted along the I-85 corridor from the Gastonia area toward Durham.';
+      sheet.append(map);
     }
     sheet.append(cards);
     viewport.append(sheet, detail);
@@ -225,10 +227,17 @@
     viewport.focus();
   }
 
-  for (const trigger of document.querySelectorAll('[data-teacher-diagram]')) {
-    const figure = figures[trigger.dataset.teacherDiagram];
-    if (!figure) continue;
-    trigger.hidden = false;
-    trigger.addEventListener('click', () => open(trigger, figure));
+  for (const group of document.querySelectorAll('[data-figures]')) {
+    for (const key of group.dataset.figures.split(/\s+/)) {
+      const figure = figures[key];
+      if (!figure) continue;
+      const trigger = element('button', 'td-index-entry');
+      trigger.type = 'button';
+      trigger.append(element('span', 'td-mini td-mini-' + figure[3]), element('strong', '', figure[0]), element('span', 'td-index-arrow', '↗'));
+      trigger.firstElementChild.setAttribute('aria-hidden', 'true');
+      trigger.lastElementChild.setAttribute('aria-hidden', 'true');
+      trigger.addEventListener('click', () => open(trigger, figure));
+      group.append(trigger);
+    }
   }
 })();
