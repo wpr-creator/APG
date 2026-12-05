@@ -78,30 +78,6 @@ window.teacherDiagramLessons = {
       ['After funding becomes law, agencies obligate and spend it subject to legal controls. Committees can examine whether the money went to the intended purpose and consider changes in the next cycle.', 'How can Congress check agency conduct after appropriating the money?']
     ]
   },
-  counties: {
-    source: 'cases/baker-v-carr.html#case-situation',
-    sections: [
-      ['The evidence uses eligible voters. Divide the county’s 2,340 eligible voters by its single House seat. Each bar uses the same measure so the counties can be compared.', 'Why do we compare voters per seat rather than just the number of voters in each county?'],
-      ['Shelby County had eight seats. Dividing 312,345 eligible voters by eight gives roughly 39,043 voters per seat, meaning each member represented many more eligible voters.', 'What would happen to voters per seat if Shelby gained seats while its voting population stayed fixed?'],
-      ['Divide 39,043 by 2,340 to get about 16.7. The comparison shows the size of the imbalance. Baker opened federal courts to the challenge, and later decisions addressed equal population standards.', 'What does the ratio tell you about representation? What legal issue did Baker resolve?']
-    ]
-  },
-  seats: {
-    source: 'cases/baker-v-carr.html#case-situation',
-    sections: [
-      ['Imagine 100 eligible voters. The highlighted 40 represent a group of districts considered together. The other 60 represent the rest of the state’s voting population.', 'What would a roughly proportionate seat share look like for this group?'],
-      ['The same group could elect 63 of 99 state House members, or about 64 of 100 for comparison. Keep the group fixed when comparing the two displays.', 'Why can the same districts account for 40% of voters but a majority of seats?'],
-      ['The difference between approximately 64% of seats and 40% of voters is 24 percentage points. The comparison illustrates the plaintiffs’ claim that old districts diluted representation in some areas.', 'What happened to the share of seats available to the remaining 60% of eligible voters?']
-    ]
-  },
-  district: {
-    source: 'cases/shaw-v-reno.html#case-situation',
-    sections: [
-      ['Follow the highlighted district from the Gastonia area toward Durham. Use Charlotte, Greensboro, and the I-85 corridor to orient yourself before interpreting the boundary.', 'What do you notice about how the district links some communities across a long distance?'],
-      ['An unusual boundary may reflect geography, party strategy, legal requirements, racial considerations, or a combination. Additional evidence is needed to decide what drove the design.', 'What evidence besides a map would help you explain why the boundaries were drawn this way?'],
-      ['North Carolina sought to increase Black voters’ opportunity to elect representatives of their choice. The Court allowed an equal protection claim to proceed. Where race predominates, the district must satisfy strict scrutiny.', 'Why can a state’s interest in voting rights and the constitutional limits on using race both matter in the same case?']
-    ]
-  },
   amendment: {
     source: 'changing-the-constitution.html',
     sections: [

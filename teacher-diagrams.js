@@ -45,21 +45,6 @@
       ['Congress sets priorities', 'Budget and appropriations serve different purposes.', 'A budget resolution sets a congressional framework. Appropriations laws provide budget authority for discretionary programs.'],
       ['Agencies implement', 'Agencies spend within legal limits.', 'Agencies carry out programs under appropriations and other spending laws. Congress oversees how funds are used.']
     ], 'flow'],
-    counties: ['Tennessee Representation by County', 'Eligible voters per Tennessee House seat in the 1950 figures cited in Baker v. Carr.', [
-      ['Moore County', '2,340 eligible voters per seat', 'Moore County had 2,340 eligible voters and one seat in the Tennessee House.'],
-      ['Shelby County', 'About 39,043 eligible voters per seat', 'Shelby County had 312,345 eligible voters and eight seats. Divide the number of eligible voters by eight.'],
-      ['What the comparison shows', 'About 17 times as many voters per seat', 'Each Shelby County representative served about 17 times as many eligible voters as Moore County’s representative.']
-    ], 'compare'],
-    seats: ['Voters and Tennessee House Seats', 'The voters who sued compared a group of districts’ share of voters with their share of seats.', [
-      ['About 40% of eligible voters', 'Share of the voting population', 'This figure describes the eligible voting population in the districts the plaintiffs grouped together.'],
-      ['About 64% of House seats', '63 of 99 seats', 'The same districts could elect 63 members of the Tennessee House, according to the figures cited in the dissent.'],
-      ['What the comparison shows', 'Seat share exceeded voter share', 'This example illustrates malapportionment. The Court held that federal courts could hear the equal protection challenge.']
-    ], 'compare'],
-    district: ['North Carolina’s District 12 in 1992', 'The district followed a long, narrow route through several counties.', [
-      ['Read the map', 'District 12 follows the I-85 corridor.', 'The highlighted district ran from the Gastonia area toward Durham. Its boundaries widened in some areas and narrowed to thin connections in others.'],
-      ['What the shape shows', 'The district links communities over a long distance.', 'The map shows where the lines ran. The shape alone cannot establish the state’s reasons for drawing them.'],
-      ['The legal question', 'Did race predominate in drawing the lines?', 'Shaw v. Reno allowed an equal protection challenge to proceed. The Court considered what the district’s unusual shape could suggest about the way it was drawn.']
-    ], 'map'],
     amendment: ['Amending the Constitution', 'Article V requires broad agreement to change the Constitution.', [
       ['Propose', 'Two-thirds of both chambers can propose an amendment.', 'Alternatively, Congress calls a proposing convention on application of the legislatures of two-thirds of the states.'],
       ['Ratify', 'Three-fourths of the states must approve.', 'Congress selects ratification by state legislatures or by state conventions.'],
@@ -110,11 +95,10 @@
     network: 'iron-triangles/ev-charging.jpg',
     federalism: 'history-lesson/06-compromises.jpg',
     checks: 'rotunda/capitol-rotunda-dome.jpg',
-    executive: 'presidents/george-washington.jpg',
+    executive: 'rotunda/capitol-west-front.jpg',
     chambers: 'rotunda/capitol-west-front.jpg',
     leadership: 'rotunda/capitol-rotunda-interior.jpg',
-    bill: 'history-lesson/09-debate.jpg',
-    budget: 'rotunda/capitol-west-front.jpg',
+    bill: 'rotunda/capitol-west-front.jpg',
     amendment: 'history-lesson/10-rights.jpg'
   };
 
@@ -155,21 +139,19 @@
     annotation.hidden = true;
     annotation.append(annotationTitle, annotationText);
     const anchors = new Map();
-    let activeAnchor, zoomPoint;
+    let activeAnchor, zoomPoint, detailAnchor;
     const intro = element('p', 'td-intro', subtitle);
     sheet.append(intro);
-    if (layout === 'map') {
-      const map = document.createElement('img');
-      map.src = 'assets/shaw-district-12-1992.svg?v=20261112-labels';
-      map.alt = 'North Carolina District 12, highlighted along the I-85 corridor from the Gastonia area toward Durham.';
-      sheet.append(map);
-    }
     sheet.append(cards);
     viewport.append(sheet, annotation, detail);
     toolbar.append(heading, controls);
     dialog.append(toolbar, viewport);
     let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
     function draw() {
+      // Keep at least a strip of the plate available for recovering from a drag.
+      const margin = Math.min(72, viewport.clientWidth / 4, viewport.clientHeight / 4);
+      x = Math.max(margin - sheet.offsetWidth * scale, Math.min(viewport.clientWidth - margin, x));
+      y = Math.max(margin - sheet.offsetHeight * scale, Math.min(viewport.clientHeight - margin, y));
       sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
       readout.textContent = Math.round(scale / fitted * 100) + '%';
       updateAnnotation();
@@ -213,10 +195,17 @@
       draw();
     }
     function overview() {
+      const returningFromDetail = !detail.hidden;
       detail.hidden = true;
       sheet.classList.remove('td-sheet-hidden');
-      fit();
-      viewport.focus();
+      syncControls();
+      if (returningFromDetail) {
+        updateAnnotation();
+        detailAnchor?.focus({ preventScroll: true });
+      } else {
+        fit();
+        viewport.focus();
+      }
     }
     function button(text, action, label = text) {
       const node = element('button', '', text);
@@ -226,6 +215,7 @@
       return node;
     }
     function showDetail({ name, summary, explanation, index }) {
+      detailAnchor = [...anchors.keys()][index];
       detailTitle.textContent = name;
       detailText.textContent = explanation;
       detailSummary.textContent = summary;
@@ -233,6 +223,9 @@
       sheet.classList.add('td-sheet-hidden');
       annotation.hidden = true;
       detail.hidden = false;
+      syncControls();
+      previousSection.disabled = index === 0;
+      nextSection.disabled = index === anchors.size - 1;
       detail.scrollTop = 0;
       detail.focus();
     }
@@ -268,24 +261,21 @@
           cards.append(edge);
         }
       }
-    } else if (key === 'counties' || key === 'seats') {
-      cards.classList.add('td-evidence');
-      const values = key === 'counties' ? [2340 / 39043 * 100, 100] : [40, 64];
-      sections.forEach((section, index) => {
-        const control = sectionButton(section, index, 'td-evidence-row');
-        if (index < 2) {
-          const chart = element('span', key === 'counties' ? 'td-metric-bar' : 'td-unit-grid');
-          chart.setAttribute('aria-hidden', 'true');
-          if (key === 'counties') chart.style.setProperty('--share', values[index] + '%');
-          else for (let cell = 0; cell < 100; cell++) chart.append(element('i', cell < values[index] ? 'td-unit-filled' : ''));
-          control.append(chart);
-        }
-        cards.append(control);
-      });
     } else {
-      if (art) cards.classList.add('td-illustrated');
+      if (art || key === 'budget') cards.classList.add('td-illustrated');
       sections.forEach((section, index) => cards.append(sectionButton(section, index, 'td-card')));
     }
+    function moveSection(offset) {
+      const entries = [...anchors.values()];
+      const index = [...anchors.keys()].indexOf(detailAnchor) + offset;
+      if (entries[index]) showDetail(entries[index]);
+    }
+    const previousSection = button('← Previous section', () => moveSection(-1));
+    const nextSection = button('Next section →', () => moveSection(1));
+    const detailNav = element('nav', 'td-detail-nav');
+    detailNav.setAttribute('aria-label', 'Teaching sections');
+    detailNav.append(previousSection, nextSection);
+    detail.append(detailNav);
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
     const fullscreenTarget = document.documentElement;
@@ -306,8 +296,16 @@
       fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
       fullscreen.setAttribute('aria-label', fullscreen.textContent);
     };
-    controls.append(button('Overview', overview), button('−', () => { if (detail.hidden) zoom(1 / 1.25); }, 'Zoom out'), readout,
-      button('+', () => { if (detail.hidden) zoom(1.25); }, 'Zoom in'), fullscreen, button('Close', () => dialog.close()));
+    const reset = button('Fit', overview);
+    const back = button('Back to diagram', overview);
+    const zoomControls = element('div', 'td-zoom-controls');
+    zoomControls.append(button('−', () => zoom(1 / 1.25), 'Zoom out'), readout, button('+', () => zoom(1.25), 'Zoom in'), reset);
+    function syncControls() {
+      zoomControls.hidden = !detail.hidden;
+      back.hidden = detail.hidden;
+    }
+    syncControls();
+    controls.append(zoomControls, back, fullscreen, button('Library', () => dialog.close(), 'Back to library'));
     viewport.addEventListener('pointerdown', event => {
       suppressClick = false;
       if (!detail.hidden || event.button !== 0 || annotation.contains(event.target)) return;
