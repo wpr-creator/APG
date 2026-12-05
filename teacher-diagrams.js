@@ -90,16 +90,60 @@
     return node;
   }
 
+  // Positions share the same 924 × 420 coordinates as the arrows and labels.
+  const conceptMaps = {
+    checks: {
+      nodes: [[170, 315], [462, 72], [754, 315]],
+      paths: ['M224 263L363 116', 'M560 116L700 263', 'M295 315H627'],
+      labels: [[218, 163, 'Veto / override'], [699, 158, 'Nomination / review'], [463, 272, 'Confirmation / judicial review']]
+    },
+    executive: {
+      nodes: [[462, 72], [230, 312], [694, 312]],
+      paths: ['M462 119V183H230V250', 'M462 119V183H694V250'],
+      labels: [[230, 210, 'Staff support'], [694, 210, 'Program administration']]
+    },
+    network: {
+      nodes: [[145, 205], [462, 205], [779, 205]],
+      paths: ['M267 186Q332 103 390 156', 'M389 247Q325 302 267 237', 'M657 186Q589 103 534 156', 'M535 247Q592 302 657 237'],
+      labels: [[244, 73, 'Agencies · lawmakers · states'], [682, 73, 'Advocates · experts · industry'],
+        [462, 360, 'Participants and alliances can change']]
+    },
+    chambers: {
+      nodes: [[230, 95], [462, 314], [694, 95]],
+      paths: ['M230 147V235H397V261', 'M694 147V235H527V261'],
+      labels: [[230, 192, 'Population-based seats'], [694, 192, 'Equal state representation'],
+        [462, 374, 'Same text passes both chambers']]
+    },
+    leadership: {
+      nodes: [[230, 94], [694, 94], [462, 314]],
+      paths: ['M230 145V246H393V264', 'M694 145V246H531V264'],
+      labels: [[230, 194, 'Speaker · party leaders · whips'], [694, 194, 'Floor leaders · whips'],
+        [462, 373, 'Hearings · revision · oversight']]
+    },
+    bill: {
+      nodes: [[145, 112], [462, 112], [779, 112]],
+      paths: ['M275 112H327', 'M592 112H644', 'M779 163V228H462V171'],
+      labels: [[145, 226, 'Introduce → refer → mark up'], [462, 262, 'Debate → reconcile → vote'],
+        [779, 192, 'Sign or veto'], [625, 308, 'Veto returns the bill to Congress'],
+        [625, 369, 'Override: two-thirds in each chamber']]
+    },
+    budget: {
+      nodes: [[145, 117], [462, 117], [779, 117]],
+      paths: ['M275 117H327', 'M592 117H644', 'M779 174V295H145V175'],
+      labels: [[145, 215, 'Budget request'], [462, 215, 'Resolution → appropriations'],
+        [779, 215, 'Spend under law'], [462, 319, 'Oversight informs the next budget']]
+    },
+    amendment: {
+      nodes: [[146, 205], [462, 205], [779, 205]],
+      paths: ['M276 191C312 53 345 53 383 155', 'M276 220C312 354 344 354 383 255',
+        'M541 155C580 53 610 53 648 191', 'M541 255C580 354 611 354 648 220'],
+      labels: [[333, 67, '2/3 of both houses'], [330, 348, 'Convention on 2/3 of states’ applications'],
+        [590, 67, '3/4 of state legislatures'], [602, 379, '3/4 of state conventions']]
+    }
+  };
   const plateImages = {
     iron: 'iron-triangles/school-meal.jpg',
-    network: 'iron-triangles/ev-charging.jpg',
-    federalism: 'history-lesson/06-compromises.jpg',
-    checks: 'rotunda/capitol-rotunda-dome.jpg',
-    executive: 'rotunda/capitol-west-front.jpg',
-    chambers: 'rotunda/capitol-west-front.jpg',
-    leadership: 'rotunda/capitol-rotunda-interior.jpg',
-    bill: 'rotunda/capitol-west-front.jpg',
-    amendment: 'history-lesson/10-rights.jpg'
+    federalism: 'history-lesson/06-compromises.jpg'
   };
 
   function open(trigger, key) {
@@ -262,8 +306,29 @@
         }
       }
     } else {
-      if (art || key === 'budget') cards.classList.add('td-illustrated');
-      sections.forEach((section, index) => cards.append(sectionButton(section, index, 'td-card')));
+      const map = conceptMaps[key];
+      cards.classList.add('td-concept-map');
+      const ns = 'http://www.w3.org/2000/svg';
+      const artwork = document.createElementNS(ns, 'svg');
+      artwork.setAttribute('class', 'td-plate-art');
+      artwork.setAttribute('viewBox', '0 0 924 420');
+      artwork.setAttribute('aria-hidden', 'true');
+      artwork.innerHTML = '<defs><marker id="td-map-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#704b37"/></marker></defs>';
+      for (const direction of map.paths) {
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', direction);
+        path.setAttribute('marker-end', 'url(#td-map-tip)');
+        if (key === 'checks') path.setAttribute('marker-start', 'url(#td-map-tip)');
+        artwork.append(path);
+      }
+      cards.append(artwork);
+      function place(node, left, top) {
+        node.style.left = left / 9.24 + '%';
+        node.style.top = top / 4.2 + '%';
+        cards.append(node);
+      }
+      map.labels.forEach(([left, top, label]) => place(element('span', 'td-map-label', label), left, top));
+      sections.forEach((section, index) => place(sectionButton(section, index, 'td-map-node', false), ...map.nodes[index]));
     }
     function moveSection(offset) {
       const entries = [...anchors.values()];
@@ -306,25 +371,57 @@
     }
     syncControls();
     controls.append(zoomControls, back, fullscreen, button('Library', () => dialog.close(), 'Back to library'));
+    const pointers = new Map();
+    function pinchOrigin() {
+      if (pointers.size !== 2) return;
+      const [a, b] = pointers.values();
+      const bounds = viewport.getBoundingClientRect();
+      return {
+        cx: (a.cx + b.cx) / 2 - bounds.left,
+        cy: (a.cy + b.cy) / 2 - bounds.top,
+        distance: Math.hypot(a.cx - b.cx, a.cy - b.cy)
+      };
+    }
     viewport.addEventListener('pointerdown', event => {
-      suppressClick = false;
-      if (!detail.hidden || event.button !== 0 || annotation.contains(event.target)) return;
+      if (!detail.hidden || event.button !== 0 || annotation.contains(event.target) || pointers.size >= 2) return;
+      if (!pointers.size) suppressClick = false;
+      pointers.set(event.pointerId, { cx: event.clientX, cy: event.clientY });
       drag = { id: event.pointerId, cx: event.clientX, cy: event.clientY, x, y };
+      if (pointers.size === 2) {
+        suppressClick = true;
+        for (const id of pointers.keys()) viewport.setPointerCapture(id);
+      }
     });
     viewport.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId)) return;
+      const prior = pinchOrigin();
+      pointers.set(event.pointerId, { cx: event.clientX, cy: event.clientY });
+      const next = pinchOrigin();
+      if (prior && next) {
+        x += next.cx - prior.cx;
+        y += next.cy - prior.cy;
+        zoom(Math.max(1, next.distance) / Math.max(1, prior.distance), next.cx, next.cy);
+        return;
+      }
       if (drag?.id !== event.pointerId) return;
       const dx = event.clientX - drag.cx, dy = event.clientY - drag.cy;
       if (!suppressClick && Math.hypot(dx, dy) < 5) return;
       suppressClick = true;
-      viewport.setPointerCapture(event.pointerId);
+      if (!viewport.hasPointerCapture(event.pointerId)) viewport.setPointerCapture(event.pointerId);
       zoomPoint = undefined;
       x = drag.x + dx;
       y = drag.y + dy;
       draw();
     });
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) {
-      viewport.addEventListener(type, () => { drag = undefined; });
+    function endPointer(event) {
+      if (!pointers.delete(event.pointerId)) return;
+      const [remaining] = pointers;
+      drag = remaining ? { id: remaining[0], ...remaining[1], x, y } : undefined;
     }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) viewport.addEventListener(type, endPointer);
+    viewport.addEventListener('pointerleave', event => {
+      if (!viewport.hasPointerCapture(event.pointerId)) endPointer(event);
+    });
     viewport.addEventListener('wheel', event => {
       if (!detail.hidden || event.ctrlKey || event.metaKey || annotation.contains(event.target)) return;
       event.preventDefault();

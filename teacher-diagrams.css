@@ -218,3 +218,28 @@
   background-image:var(--grain),linear-gradient(112deg,transparent 0 32%,#526342c9 32% 57%,transparent 57%),linear-gradient(16deg,transparent 0 23%,#aa572fc9 23% 47%,transparent 47%),repeating-linear-gradient(0deg,#7b73532d 0 1px,transparent 1px 17px);
   background-size:160px 160px,auto,auto,auto;clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 87%)
 }
+
+/* Connected concept maps and wide touch displays. */
+.td-sheet .td-concept-map{display:block;height:420px}
+.td-concept-map::before{content:none}
+.td-concept-map .td-plate-art>path{stroke:#704b37;stroke-width:2.75;fill:none}
+.td-map-node,.td-map-label{position:absolute;transform:translate(-50%,-50%);text-align:center}
+.td-map-node{box-sizing:border-box;width:258px;min-height:76px;padding:8px 12px;color:#253225;border:1px solid #667558;border-left:6px solid #667558;background:var(--grain),#e1e5cc}
+.teacher-diagram .td-map-node strong{font:700 29px/1.08 Newsreader,Georgia,serif}
+.td-map-node:nth-last-child(2){border-color:#9e743f;color:#412f20;background:var(--grain),#f0dfb3}
+.td-map-node:last-child{border-color:#9c5946;color:#432c23;background:var(--grain),#ecd0be}
+.td-map-node:hover,.td-map-node:focus-visible{box-shadow:0 0 0 4px #705a3f3c}
+.td-map-label{max-width:345px;padding:3px 7px;color:#543f2e;background:#f4ead2;font:600 18px/1.2 'Public Sans',sans-serif;pointer-events:none}
+.td-sheet[data-figure="amendment"] .td-map-node:nth-last-child(2){width:158px}
+.td-sheet[data-figure="amendment"] .td-map-label{white-space:nowrap;font-size:17px}
+.td-controls button{min-height:44px;min-width:44px}
+.td-detail-nav button,.td-zoom-note button{min-height:44px}
+@media(min-width:1600px){
+  .td-toolbar h2{font-size:clamp(32px,2.1vw,62px)}
+  .td-controls{gap:clamp(8px,1vw,24px);font-size:clamp(19px,1.35vw,44px)}
+  .td-controls button{min-height:clamp(48px,4.2vh,88px);padding-inline:.7em}
+  .td-zoom-controls{gap:.3em}
+  .td-detail{max-width:min(88vw,2000px);font-size:clamp(26px,2.7vmin,58px)}
+  .td-detail h3{font-size:clamp(44px,5vmin,108px)}
+  .td-zoom-note{width:min(28vw,900px);font-size:clamp(20px,1.3vw,45px);padding: .75em}
+}
