@@ -15,7 +15,7 @@
       ['Shared powers', 'Concurrent powers', 'Both levels can collect taxes, borrow money, and operate courts. Under the Supremacy Clause, valid federal law takes precedence over conflicting state law.'],
       ['State governments', 'Reserved powers', 'States administer elections, provide public education, and license professions. The Tenth Amendment reserves undelegated powers to the states or to the people, unless the Constitution prohibits states from exercising them.']
     ], 'venn'],
-    checks: ['Checks and Balances', 'Each branch has ways to limit another branch’s exercise of power.', [
+    checks: ['Checks and Balances', 'The branches have separate jobs, and each can limit how the others exercise power.', [
       ['Congress', 'Override, confirm, fund, or remove.', 'Congress can override a veto with two-thirds of each chamber. The Senate considers judicial nominations. The House can impeach federal judges and the Senate can convict and remove them. Congress controls agency appropriations.'],
       ['President', 'Veto bills and nominate judges.', 'A president can veto a bill passed by Congress and nominates federal judges with the advice and consent of the Senate.'],
       ['Federal courts', 'Review laws and executive actions.', 'When a case is properly before them, federal courts can review whether statutes and executive actions comply with the Constitution.']
@@ -95,7 +95,7 @@
     checks: {
       nodes: [[170, 315], [462, 72], [754, 315]],
       paths: ['M224 263L363 116', 'M560 116L700 263', 'M295 315H627'],
-      labels: [[218, 163, 'Veto / override'], [699, 158, 'Nomination / review'], [463, 272, 'Confirmation / judicial review']]
+      labels: [[218, 163, 'President vetoes · Congress can override'], [699, 158, 'President nominates · courts review executive actions'], [463, 272, 'Senate confirms · courts review laws']]
     },
     executive: {
       nodes: [[462, 72], [230, 312], [694, 312]],
@@ -162,7 +162,8 @@
     const art = plateImages[key];
     if (art) sheet.style.setProperty('--plate-image', 'url("assets/' + art + '")');
     const cards = element('div', 'td-cards');
-    const detail = element('article', 'td-detail');
+    const detail = element('aside', 'td-detail td-anchored-note');
+    detail.setAttribute('aria-label', 'Teaching details');
     const detailTitle = element('h3', '');
     const detailText = element('p', '');
     detail.hidden = true;
@@ -177,17 +178,12 @@
     source.target = '_blank';
     source.rel = 'noopener';
     detail.append(detailTitle, detailText, exampleBlock, questionBlock, source);
-    const annotation = element('aside', 'td-zoom-note');
-    const annotationTitle = element('h3', '');
-    const annotationText = element('p', '');
-    annotation.hidden = true;
-    annotation.append(annotationTitle, annotationText);
     const anchors = new Map();
-    let activeAnchor, zoomPoint, detailAnchor;
+    let zoomPoint, detailAnchor, selectedAnchor, dismissed = false;
     const intro = element('p', 'td-intro', subtitle);
     sheet.append(intro);
     sheet.append(cards);
-    viewport.append(sheet, annotation, detail);
+    viewport.append(sheet, detail);
     toolbar.append(heading, controls);
     dialog.append(toolbar, viewport);
     let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
@@ -201,29 +197,63 @@
       updateAnnotation();
     }
     function updateAnnotation() {
-      if (!detail.hidden || scale / fitted < 1.48 || !anchors.size) {
-        annotation.hidden = true;
-        return;
-      }
       const bounds = viewport.getBoundingClientRect();
       const [cx, cy] = zoomPoint || [bounds.width / 2, bounds.height / 2];
       let nearest, distance = Infinity;
-      for (const [control, data] of anchors) {
-        const rect = control.getBoundingClientRect();
-        if (rect.right < bounds.left || rect.left > bounds.right || rect.bottom < bounds.top || rect.top > bounds.bottom) continue;
-        const d = Math.hypot(rect.left + rect.width / 2 - bounds.left - cx, rect.top + rect.height / 2 - bounds.top - cy);
-        if (d < distance) { nearest = data; distance = d; }
+      if (selectedAnchor && !dismissed) nearest = selectedAnchor;
+      else if (!dismissed && scale / fitted >= 1.48) {
+        for (const control of anchors.keys()) {
+          const rect = control.getBoundingClientRect();
+          if (rect.right < bounds.left || rect.left > bounds.right || rect.bottom < bounds.top || rect.top > bounds.bottom) continue;
+          const dx = Math.max(rect.left - bounds.left - cx, cx - (rect.right - bounds.left), 0);
+          const dy = Math.max(rect.top - bounds.top - cy, cy - (rect.bottom - bounds.top), 0);
+          const d = Math.hypot(dx, dy);
+          if (d < distance) { nearest = control; distance = d; }
+        }
       }
-      activeAnchor = nearest;
-      annotation.hidden = !nearest;
-      if (nearest) {
-        annotationTitle.textContent = nearest.name;
-        annotationText.textContent = nearest.explanation;
+      if (!nearest) {
+        detail.hidden = true;
+        detailAnchor?.classList.remove('td-note-anchor');
+        detailAnchor = undefined;
+        return;
       }
+      if (detailAnchor !== nearest) {
+        detailAnchor?.classList.remove('td-note-anchor');
+        detailAnchor = nearest;
+        nearest.classList.add('td-note-anchor');
+        const { name, summary, explanation, index } = anchors.get(nearest);
+        detailTitle.textContent = name;
+        detailText.textContent = explanation;
+        detailSummary.textContent = summary;
+        [example.textContent, prompt.textContent] = lesson.sections[index];
+        previousSection.disabled = index === 0;
+        nextSection.disabled = index === anchors.size - 1;
+        detail.scrollTop = 0;
+      }
+      detail.hidden = false;
+      const region = nearest.getBoundingClientRect();
+      const centerX = (region.left + region.right) / 2 - bounds.left;
+      const centerY = (region.top + region.bottom) / 2 - bounds.top;
+      const gap = 14;
+      const width = detail.offsetWidth;
+      const height = detail.offsetHeight;
+      const right = region.right - bounds.left + gap;
+      const left = region.left - bounds.left - width - gap;
+      const horizontal = bounds.width >= 740;
+      const noteX = right + width <= bounds.width - gap ? right : left >= gap ? left :
+        centerX < bounds.width / 2 ? bounds.width - width - gap : gap;
+      const noteY = centerY - height / 2;
+      detail.style.left = (horizontal ? noteX : gap) + 'px';
+      detail.style.top = Math.max(gap, Math.min(bounds.height - height - gap, horizontal ? noteY : bounds.height - height - gap)) + 'px';
+    }
+    function clearSelection() {
+      selectedAnchor = undefined;
+      dismissed = false;
     }
     function fit() {
       fitted = Math.min((viewport.clientWidth - 24) / sheet.offsetWidth, (viewport.clientHeight - 24) / sheet.offsetHeight);
       if (fitted <= 0) return;
+      clearSelection();
       zoomPoint = undefined;
       scale = fitted;
       x = (viewport.clientWidth - sheet.offsetWidth * scale) / 2;
@@ -231,6 +261,7 @@
       draw();
     }
     function zoom(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+      clearSelection();
       zoomPoint = [cx, cy];
       const next = Math.max(fitted * .7, Math.min(fitted * 5, scale * factor));
       x = cx - (cx - x) * next / scale;
@@ -239,17 +270,8 @@
       draw();
     }
     function overview() {
-      const returningFromDetail = !detail.hidden;
-      detail.hidden = true;
-      sheet.classList.remove('td-sheet-hidden');
-      syncControls();
-      if (returningFromDetail) {
-        updateAnnotation();
-        detailAnchor?.focus({ preventScroll: true });
-      } else {
-        fit();
-        viewport.focus();
-      }
+      fit();
+      viewport.focus();
     }
     function button(text, action, label = text) {
       const node = element('button', '', text);
@@ -258,27 +280,17 @@
       node.addEventListener('click', action);
       return node;
     }
-    function showDetail({ name, summary, explanation, index }) {
-      detailAnchor = [...anchors.keys()][index];
-      detailTitle.textContent = name;
-      detailText.textContent = explanation;
-      detailSummary.textContent = summary;
-      [example.textContent, prompt.textContent] = lesson.sections[index];
-      sheet.classList.add('td-sheet-hidden');
-      annotation.hidden = true;
-      detail.hidden = false;
-      syncControls();
-      previousSection.disabled = index === 0;
-      nextSection.disabled = index === anchors.size - 1;
-      detail.scrollTop = 0;
-      detail.focus();
+    function showDetail(control, focus = false) {
+      selectedAnchor = control;
+      dismissed = false;
+      updateAnnotation();
+      if (focus) detail.focus({ preventScroll: true });
     }
-    annotation.append(button('Open teaching notes', () => { if (activeAnchor) showDetail(activeAnchor); }));
     function sectionButton([name, summary, explanation], index, className, showSummary = true) {
       const data = { name, summary, explanation, index };
       const card = button('', event => {
         if (suppressClick && event.detail !== 0) return;
-        showDetail(data);
+        showDetail(card, event.detail === 0);
       });
       anchors.set(card, data);
       card.className = className;
@@ -331,15 +343,31 @@
       sections.forEach((section, index) => place(sectionButton(section, index, 'td-map-node', false), ...map.nodes[index]));
     }
     function moveSection(offset) {
-      const entries = [...anchors.values()];
-      const index = [...anchors.keys()].indexOf(detailAnchor) + offset;
-      if (entries[index]) showDetail(entries[index]);
+      const controls = [...anchors.keys()];
+      const target = controls[controls.indexOf(detailAnchor) + offset];
+      if (!target) return;
+      const bounds = viewport.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      if (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom) {
+        x += (bounds.left + bounds.right - rect.left - rect.right) / 2;
+        y += (bounds.top + bounds.bottom - rect.top - rect.bottom) / 2;
+        draw();
+      }
+      showDetail(target);
     }
-    const previousSection = button('← Previous section', () => moveSection(-1));
-    const nextSection = button('Next section →', () => moveSection(1));
+    const previousSection = button('← Previous', () => moveSection(-1), 'Previous section');
+    const nextSection = button('Next →', () => moveSection(1), 'Next section');
     const detailNav = element('nav', 'td-detail-nav');
     detailNav.setAttribute('aria-label', 'Teaching sections');
     detailNav.append(previousSection, nextSection);
+    const dismiss = button('×', () => {
+      const target = detailAnchor;
+      dismissed = true;
+      updateAnnotation();
+      target?.focus({ preventScroll: true });
+    }, 'Close teaching details');
+    dismiss.className = 'td-note-close';
+    detail.prepend(dismiss);
     detail.append(detailNav);
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
@@ -362,15 +390,9 @@
       fullscreen.setAttribute('aria-label', fullscreen.textContent);
     };
     const reset = button('Fit', overview);
-    const back = button('Back to diagram', overview);
     const zoomControls = element('div', 'td-zoom-controls');
     zoomControls.append(button('−', () => zoom(1 / 1.25), 'Zoom out'), readout, button('+', () => zoom(1.25), 'Zoom in'), reset);
-    function syncControls() {
-      zoomControls.hidden = !detail.hidden;
-      back.hidden = detail.hidden;
-    }
-    syncControls();
-    controls.append(zoomControls, back, fullscreen, button('Library', () => dialog.close(), 'Back to library'));
+    controls.append(zoomControls, fullscreen, button('Library', () => dialog.close(), 'Back to library'));
     const pointers = new Map();
     function pinchOrigin() {
       if (pointers.size !== 2) return;
@@ -383,7 +405,7 @@
       };
     }
     viewport.addEventListener('pointerdown', event => {
-      if (!detail.hidden || event.button !== 0 || annotation.contains(event.target) || pointers.size >= 2) return;
+      if (event.button !== 0 || detail.contains(event.target) || pointers.size >= 2) return;
       if (!pointers.size) suppressClick = false;
       pointers.set(event.pointerId, { cx: event.clientX, cy: event.clientY });
       drag = { id: event.pointerId, cx: event.clientX, cy: event.clientY, x, y };
@@ -408,6 +430,7 @@
       if (!suppressClick && Math.hypot(dx, dy) < 5) return;
       suppressClick = true;
       if (!viewport.hasPointerCapture(event.pointerId)) viewport.setPointerCapture(event.pointerId);
+      clearSelection();
       zoomPoint = undefined;
       x = drag.x + dx;
       y = drag.y + dy;
@@ -423,16 +446,17 @@
       if (!viewport.hasPointerCapture(event.pointerId)) endPointer(event);
     });
     viewport.addEventListener('wheel', event => {
-      if (!detail.hidden || event.ctrlKey || event.metaKey || annotation.contains(event.target)) return;
+      if (event.ctrlKey || event.metaKey || detail.contains(event.target)) return;
       event.preventDefault();
       const bounds = viewport.getBoundingClientRect();
       zoom(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - bounds.left, event.clientY - bounds.top);
     }, { passive: false });
     viewport.addEventListener('keydown', event => {
-      if (event.target !== viewport || !detail.hidden) return;
+      if (event.target !== viewport) return;
       const directions = { ArrowLeft: [48, 0], ArrowRight: [-48, 0], ArrowUp: [0, 48], ArrowDown: [0, -48] };
       if (directions[event.key]) {
         const [dx, dy] = directions[event.key];
+        clearSelection();
         zoomPoint = undefined;
         x += dx;
         y += dy;
@@ -443,7 +467,7 @@
       else return;
       event.preventDefault();
     });
-    const observer = new ResizeObserver(() => { if (detail.hidden) fit(); });
+    const observer = new ResizeObserver(() => fit());
     dialog.addEventListener('close', () => {
       observer.disconnect();
       document.removeEventListener('fullscreenchange', fullscreenChanged);
