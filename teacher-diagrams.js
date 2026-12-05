@@ -36,9 +36,13 @@
       ['Committees', 'Specialize, investigate, and revise bills.', 'Standing committees handle continuing policy areas. Conference committees can resolve differences between House and Senate versions of a bill.']
     ], 'compare'],
     bill: ['How a Bill Becomes a Law', 'A bill must pass both chambers in identical form before it goes to the president.', [
-      ['Introduction and committee', 'A member introduces the bill.', 'The bill is referred to committee. The committee may hold hearings, revise the text, and vote to report it to the chamber.'],
-      ['House and Senate', 'Both chambers consider and vote.', 'The chambers must agree on the same text. They can resolve differences through amendments or a conference committee.'],
-      ['President', 'Sign or veto the bill.', 'The president can sign the bill into law or veto it. Congress can override a veto with two-thirds of each chamber.']
+      ['Introduction', 'A member introduces the bill.', 'A representative or senator introduces a bill in their chamber. Revenue bills must originate in the House.'],
+      ['Committee review', 'A committee may hold hearings and mark up the bill.', 'Committee members can hear testimony, amend the text during markup, and vote to report the bill to the full chamber. A bill may stop in committee.'],
+      ['First chamber', 'Members debate, amend, and vote.', 'If the bill passes, it goes to the other chamber. The House and Senate each apply their own rules for debate and amendments.'],
+      ['Other chamber', 'The second chamber considers the bill.', 'If it passes the identical text, Congress can send it to the president. If it passes a different version, the chambers must resolve their differences.'],
+      ['Resolve differences', 'The chambers agree on one version.', 'A conference committee can negotiate a compromise. The chambers can also exchange amendments to resolve differences.'],
+      ['Final approval', 'Both chambers approve identical text.', 'If a compromise changes the bill, both chambers must approve the resulting text before it can go to the president.'],
+      ['President', 'The president can sign or veto.', 'Congress can override a regular veto with two-thirds of each chamber. The ten-day rule, excluding Sundays, governs when an unsigned bill becomes law or a pocket veto occurs.']
     ], 'flow'],
     budget: ['The Federal Budget Process', 'The president proposes a budget. Congress controls federal spending through law.', [
       ['President proposes', 'The administration sends a budget request.', 'The Office of Management and Budget coordinates agency requests and helps assemble the president’s proposal.'],
@@ -97,12 +101,12 @@
     checks: {
       nodes: [[170, 315], [462, 72], [754, 315]],
       paths: ['M224 263L363 116', 'M560 116L700 263', 'M295 315H627'],
-      labels: [[218, 163, 'President vetoes · Congress can override'], [699, 158, 'President nominates · courts review executive actions'], [463, 272, 'Senate confirms · courts review laws']]
+      labels: [[462, 20, 'Article II · Executive'], [170, 383, 'Article I · Legislative'], [754, 383, 'Article III · Judicial'], [218, 163, 'President vetoes · Congress can override'], [699, 158, 'President nominates · courts review executive actions'], [463, 272, 'Senate confirms · courts review laws']]
     },
     executive: {
       nodes: [[462, 72], [230, 312], [694, 312]],
       paths: ['M462 119V183H230V250', 'M462 119V183H694V250'],
-      labels: [[230, 210, 'Staff support'], [694, 210, 'Program administration']]
+      labels: [[462, 20, 'Article II · Executive power'], [230, 210, 'Advice and coordination'], [694, 210, 'Administration and enforcement'], [230, 385, 'White House Office · OMB'], [694, 402, '15 departments plus other agencies']]
     },
     network: {
       nodes: [[145, 205], [462, 205], [779, 205]],
@@ -123,11 +127,11 @@
         [462, 373, 'Hearings · revision · oversight']]
     },
     bill: {
-      nodes: [[145, 112], [462, 112], [779, 112]],
-      paths: ['M275 112H327', 'M592 112H644', 'M779 163V228H462V171'],
-      labels: [[145, 226, 'Introduce → refer → mark up'], [462, 262, 'Debate → reconcile → vote'],
-        [779, 192, 'Sign or veto'], [625, 308, 'Veto returns the bill to Congress'],
-        [625, 369, 'Override: two-thirds in each chamber']]
+      nodes: [[115, 94], [346, 94], [577, 94], [808, 94], [808, 300], [577, 300], [346, 300]],
+      paths: ['M216 94H239', 'M447 94H470', 'M678 94H701',
+        'M808 138V250', 'M707 300H686', 'M476 300H455', 'M707 134V217H346V249'],
+      labels: [[802, 190, 'Different texts'], [495, 214, 'Identical text → presentment'],
+        [115, 300, 'Override a veto: 2/3 in each chamber']]
     },
     budget: {
       nodes: [[145, 117], [462, 117], [779, 117]],
@@ -179,9 +183,18 @@
     function positionWorld() {
       world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
     }
-    function draw(reveal = false) {
-      positionWorld();
-      updateAnnotation(reveal);
+    let gestureTimer, frame, camera;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function draw(reveal = false, animate = false) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = undefined;
+      const prior = animate && !motion.matches ? getComputedStyle(world).transform : '';
+      camera?.cancel();
+      camera = undefined;
+      if (reveal) {
+        positionWorld();
+        updateAnnotation(true);
+      }
       // Keep a strip of the diagram or its connected notes within reach.
       const margin = Math.min(72, viewport.clientWidth / 4, viewport.clientHeight / 4);
       const minX = detail.hidden ? 0 : Math.min(0, detail.offsetLeft);
@@ -192,6 +205,18 @@
       y = Math.max(margin - maxY * scale, Math.min(viewport.clientHeight - margin - minY * scale, y));
       positionWorld();
       readout.textContent = Math.round(scale / fitted * 100) + '%';
+      if (prior && prior !== 'none' && world.animate) {
+        camera = world.animate([{ transform: prior }, { transform: world.style.transform }], {
+          duration: 180, easing: 'cubic-bezier(.22,.61,.36,1)'
+        });
+      }
+    }
+    function drawGesture() {
+      if (!frame) frame = requestAnimationFrame(() => draw());
+    }
+    function settleGesture() {
+      clearTimeout(gestureTimer);
+      gestureTimer = setTimeout(() => draw(true, true), 125);
     }
     function updateAnnotation(reveal = false) {
       const bounds = viewport.getBoundingClientRect();
@@ -267,25 +292,33 @@
       dismissed = false;
     }
     function fit() {
+      clearTimeout(gestureTimer);
       fitted = Math.min((viewport.clientWidth - 24) / sheet.offsetWidth, (viewport.clientHeight - 24) / sheet.offsetHeight);
       if (fitted <= 0) return;
       clearSelection();
       detailAnchor?.classList.remove('td-note-anchor');
       detailAnchor = undefined;
+      detail.hidden = leader.hidden = true;
       zoomPoint = undefined;
       scale = fitted;
       x = (viewport.clientWidth - sheet.offsetWidth * scale) / 2;
       y = (viewport.clientHeight - sheet.offsetHeight * scale) / 2;
       draw();
     }
-    function zoom(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+    function zoom(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2, continuous = false) {
       clearSelection();
       zoomPoint = [cx, cy];
       const next = Math.max(fitted * .7, Math.min(fitted * 5, scale * factor));
       x = cx - (cx - x) * next / scale;
       y = cy - (cy - y) * next / scale;
       scale = next;
-      draw(true);
+      if (continuous) {
+        drawGesture();
+        settleGesture();
+      } else {
+        clearTimeout(gestureTimer);
+        draw(true, true);
+      }
     }
     function overview() {
       fit();
@@ -301,7 +334,8 @@
     function showDetail(control, focus = false) {
       selectedAnchor = control;
       dismissed = false;
-      draw(true);
+      clearTimeout(gestureTimer);
+      draw(true, true);
       if (focus) detail.focus({ preventScroll: true });
     }
     function sectionButton([name, summary, explanation], className, showSummary = true) {
@@ -363,7 +397,7 @@
     const dismiss = button('×', () => {
       const target = detailAnchor;
       dismissed = true;
-      draw();
+      draw(true);
       target?.focus({ preventScroll: true });
     }, 'Close teaching details');
     dismiss.className = 'td-note-close';
@@ -421,7 +455,7 @@
       if (prior && next) {
         x += next.cx - prior.cx;
         y += next.cy - prior.cy;
-        zoom(Math.max(1, next.distance) / Math.max(1, prior.distance), next.cx, next.cy);
+        zoom(Math.max(1, next.distance) / Math.max(1, prior.distance), next.cx, next.cy, true);
         return;
       }
       if (drag?.id !== event.pointerId) return;
@@ -432,7 +466,7 @@
       zoomPoint = undefined;
       x = drag.x + dx;
       y = drag.y + dy;
-      draw();
+      drawGesture();
     });
     function endPointer(event) {
       if (!pointers.delete(event.pointerId)) return;
@@ -447,7 +481,9 @@
       if (event.ctrlKey || event.metaKey || detail.contains(event.target)) return;
       event.preventDefault();
       const bounds = viewport.getBoundingClientRect();
-      zoom(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - bounds.left, event.clientY - bounds.top);
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds.height : 1;
+      const delta = Math.max(-90, Math.min(90, event.deltaY * unit));
+      zoom(Math.exp(-delta * .002), event.clientX - bounds.left, event.clientY - bounds.top, true);
     }, { passive: false });
     viewport.addEventListener('keydown', event => {
       if (event.target !== viewport) return;
@@ -467,6 +503,9 @@
     const observer = new ResizeObserver(() => fit());
     dialog.addEventListener('close', () => {
       observer.disconnect();
+      clearTimeout(gestureTimer);
+      if (frame) cancelAnimationFrame(frame);
+      camera?.cancel();
       document.removeEventListener('fullscreenchange', fullscreenChanged);
       if (ownsFullscreen && document.fullscreenElement === fullscreenTarget) document.exitFullscreen().catch(() => {});
       dialog.remove();
