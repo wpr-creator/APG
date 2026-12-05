@@ -298,3 +298,26 @@
 .td-detail section{border-color:#aaa}
 .td-mini-iron{background:repeating-linear-gradient(45deg,#151515 0 1px,#bbb 1px 4px)}
 .td-mini-venn{background:radial-gradient(circle at 34% 50%,#333 0 37%,transparent 39%),radial-gradient(circle at 66% 50%,#909090 0 37%,transparent 39%)}
+
+/* Notes are typeset on the same movable plane as the figure. */
+.td-world{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
+.td-world .td-sheet{transform:none;background:transparent}
+.td-viewport{background:#fff;touch-action:none}
+.td-note-leader{position:absolute;background:#666;pointer-events:none}
+.td-world .td-sheet{z-index:1}
+.td-inline-notes{
+  position:absolute;z-index:2;height:auto;margin:0;max-width:none;overflow:visible;
+  padding:12px 0 8px;background:transparent;border:0;border-top:2px solid #222;
+  color:#151515;font-size:16px;line-height:1.35
+}
+.td-inline-notes::before{display:none}
+.td-inline-notes h3{font-size:1.7em;padding-inline-end:1.35em}
+.td-inline-notes .td-note-close{
+  position:absolute;right:0;top:0;width:1.5em;height:1.5em;border:0;background:none;
+  font-size:1.4em;color:#242424
+}
+.td-inline-notes .td-detail-nav button{border:0;border-bottom:1px solid #555;border-radius:0;padding:.26em 0;background:none}
+.td-inline-notes .td-detail-nav button:disabled{opacity:.38}
+.td-inline-notes .td-region-labels{margin:.6em 0 0;padding:0;list-style:none}
+.td-inline-notes .td-region-labels li{position:relative;padding:.4em 0 .4em 1em;border-top:1px solid #bbb}
+.td-inline-notes .td-region-labels li::before{content:'';position:absolute;left:0;top:1em;width:.55em;border-top:1px solid #444}

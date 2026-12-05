@@ -145,7 +145,6 @@
   };
   function open(trigger, key) {
     const [title, subtitle, sections, layout] = figures[key];
-    const lesson = window.teacherDiagramLessons[key];
     const dialog = element('dialog', 'teacher-diagram');
     dialog.setAttribute('aria-label', title + ' projector view');
     const toolbar = element('div', 'td-toolbar');
@@ -157,46 +156,50 @@
     const sheet = element('div', 'td-sheet td-' + layout);
     sheet.dataset.figure = key;
     const cards = element('div', 'td-cards');
-    const detail = element('aside', 'td-detail td-anchored-note');
+    const detail = element('aside', 'td-detail td-inline-notes');
     detail.setAttribute('aria-label', 'Teaching details');
     const detailTitle = element('h3', '');
-    const detailText = element('p', '');
+    const detailText = element('ul', 'td-region-labels');
     detail.hidden = true;
-    const example = element('p', '');
-    const prompt = element('p', '');
-    const exampleBlock = element('section', 'td-teaching-example');
-    const questionBlock = element('section', 'td-teaching-question');
-    exampleBlock.append(element('h4', '', 'Worked example'), example);
-    questionBlock.append(element('h4', '', 'Ask the class'), prompt);
-    const source = element('a', 'td-teaching-source', 'Open the original course resource ↗');
-    source.href = lesson.source;
-    source.target = '_blank';
-    source.rel = 'noopener';
-    detail.append(detailTitle, detailText, exampleBlock, questionBlock, source);
+    detail.append(detailTitle, detailText);
     const anchors = new Map();
     let zoomPoint, detailAnchor, selectedAnchor, dismissed = false;
     const intro = element('p', 'td-intro', subtitle);
     sheet.append(intro);
     sheet.append(cards);
-    viewport.append(sheet, detail);
+    const world = element('div', 'td-world');
+    const leader = element('div', 'td-note-leader');
+    leader.hidden = true;
+    leader.setAttribute('aria-hidden', 'true');
+    world.append(sheet, leader, detail);
+    viewport.append(world);
     toolbar.append(heading, controls);
     dialog.append(toolbar, viewport);
     let x = 0, y = 0, scale = 1, fitted = 1, drag, suppressClick = false;
-    function draw() {
-      // Keep at least a strip of the plate available for recovering from a drag.
-      const margin = Math.min(72, viewport.clientWidth / 4, viewport.clientHeight / 4);
-      x = Math.max(margin - sheet.offsetWidth * scale, Math.min(viewport.clientWidth - margin, x));
-      y = Math.max(margin - sheet.offsetHeight * scale, Math.min(viewport.clientHeight - margin, y));
-      sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
-      readout.textContent = Math.round(scale / fitted * 100) + '%';
-      updateAnnotation();
+    function positionWorld() {
+      world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
     }
-    function updateAnnotation() {
+    function draw(reveal = false) {
+      positionWorld();
+      updateAnnotation(reveal);
+      // Keep a strip of the diagram or its connected notes within reach.
+      const margin = Math.min(72, viewport.clientWidth / 4, viewport.clientHeight / 4);
+      const minX = detail.hidden ? 0 : Math.min(0, detail.offsetLeft);
+      const minY = detail.hidden ? 0 : Math.min(0, detail.offsetTop);
+      const maxX = detail.hidden ? sheet.offsetWidth : Math.max(sheet.offsetWidth, detail.offsetLeft + detail.offsetWidth);
+      const maxY = detail.hidden ? sheet.offsetHeight : Math.max(sheet.offsetHeight, detail.offsetTop + detail.offsetHeight);
+      x = Math.max(margin - maxX * scale, Math.min(viewport.clientWidth - margin - minX * scale, x));
+      y = Math.max(margin - maxY * scale, Math.min(viewport.clientHeight - margin - minY * scale, y));
+      positionWorld();
+      readout.textContent = Math.round(scale / fitted * 100) + '%';
+    }
+    function updateAnnotation(reveal = false) {
       const bounds = viewport.getBoundingClientRect();
       const [cx, cy] = zoomPoint || [bounds.width / 2, bounds.height / 2];
-      let nearest, distance = Infinity;
-      if (selectedAnchor && !dismissed) nearest = selectedAnchor;
-      else if (!dismissed && scale / fitted >= 1.48) {
+      let nearest = !dismissed && (selectedAnchor || detailAnchor);
+      if (!dismissed && !selectedAnchor && scale / fitted < 1.24) nearest = undefined;
+      else if (reveal && !dismissed && !selectedAnchor) {
+        let distance = Infinity;
         for (const control of anchors.keys()) {
           const rect = control.getBoundingClientRect();
           if (rect.right < bounds.left || rect.left > bounds.right || rect.bottom < bounds.top || rect.top > bounds.bottom) continue;
@@ -207,39 +210,57 @@
         }
       }
       if (!nearest) {
-        detail.hidden = true;
+        detail.hidden = leader.hidden = true;
         detailAnchor?.classList.remove('td-note-anchor');
         detailAnchor = undefined;
         return;
       }
-      if (detailAnchor !== nearest) {
+      const changed = detailAnchor !== nearest;
+      if (changed) {
         detailAnchor?.classList.remove('td-note-anchor');
         detailAnchor = nearest;
         nearest.classList.add('td-note-anchor');
-        const { name, summary, explanation, index } = anchors.get(nearest);
+        const { name, summary, explanation } = anchors.get(nearest);
         detailTitle.textContent = name;
-        detailText.textContent = explanation;
+        const labels = explanation.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [explanation];
+        detailText.replaceChildren(...Array.from(labels, part => element('li', '', part.trim())));
         detailSummary.textContent = summary;
-        [example.textContent, prompt.textContent] = lesson.sections[index];
-        previousSection.disabled = index === 0;
-        nextSection.disabled = index === anchors.size - 1;
-        detail.scrollTop = 0;
       }
-      detail.hidden = false;
+      detail.hidden = leader.hidden = false;
       const region = nearest.getBoundingClientRect();
-      const centerX = (region.left + region.right) / 2 - bounds.left;
-      const centerY = (region.top + region.bottom) / 2 - bounds.top;
-      const gap = 14;
-      const width = detail.offsetWidth;
+      const canvas = world.getBoundingClientRect();
+      const ax = ((region.left + region.right) / 2 - canvas.left) / scale;
+      const ay = ((region.top + region.bottom) / 2 - canvas.top) / scale;
+      const vertical = bounds.width < 740;
+      const left = ax < sheet.offsetWidth / 2;
+      const gap = 26;
+      const outerEdge = left ? region.right - canvas.left : canvas.left + sheet.offsetWidth * scale - region.left;
+      const distanceToEdge = outerEdge / scale + gap;
+      const screenWidth = vertical ? bounds.width - 32 :
+        Math.min(bounds.width * .39, 880, Math.max(320, bounds.width - distanceToEdge * scale - 42));
+      const screenFont = Math.max(15, Math.min(screenWidth / 27, bounds.height / 39, 34));
+      const width = screenWidth / scale;
+      detail.style.width = width + 'px';
+      detail.style.fontSize = screenFont / scale + 'px';
       const height = detail.offsetHeight;
-      const right = region.right - bounds.left + gap;
-      const left = region.left - bounds.left - width - gap;
-      const horizontal = bounds.width >= 740;
-      const noteX = right + width <= bounds.width - gap ? right : left >= gap ? left :
-        centerX < bounds.width / 2 ? bounds.width - width - gap : gap;
-      const noteY = centerY - height / 2;
-      detail.style.left = (horizontal ? noteX : gap) + 'px';
-      detail.style.top = Math.max(gap, Math.min(bounds.height - height - gap, horizontal ? noteY : bounds.height - height - gap)) + 'px';
+      const noteX = vertical ? ax - width / 2 : left ? -width - gap : sheet.offsetWidth + gap;
+      const noteY = vertical ? sheet.offsetHeight + gap : ay - Math.min(40, height / 2);
+      detail.style.left = noteX + 'px';
+      detail.style.top = noteY + 'px';
+      // Run the leader behind the diagram so it never strikes through a label.
+      leader.style.left = (vertical ? ax : Math.min(ax, left ? noteX + width : noteX)) + 'px';
+      leader.style.top = ay + 'px';
+      leader.style.width = (vertical ? 1 : Math.abs(ax - (left ? noteX + width : noteX))) + 'px';
+      leader.style.height = (vertical ? noteY - ay : 1) + 'px';
+      if (reveal && changed) {
+        const padding = 16;
+        if (x + (noteX + width) * scale > bounds.width - padding) x = bounds.width - padding - (noteX + width) * scale;
+        if (x + noteX * scale < padding) x = padding - noteX * scale;
+        if (y + noteY * scale < padding) y = padding - noteY * scale;
+        if (y + (noteY + height) * scale > bounds.height - padding) {
+          y = Math.max(padding - noteY * scale, bounds.height - padding - (noteY + height) * scale);
+        }
+      }
     }
     function clearSelection() {
       selectedAnchor = undefined;
@@ -249,6 +270,8 @@
       fitted = Math.min((viewport.clientWidth - 24) / sheet.offsetWidth, (viewport.clientHeight - 24) / sheet.offsetHeight);
       if (fitted <= 0) return;
       clearSelection();
+      detailAnchor?.classList.remove('td-note-anchor');
+      detailAnchor = undefined;
       zoomPoint = undefined;
       scale = fitted;
       x = (viewport.clientWidth - sheet.offsetWidth * scale) / 2;
@@ -262,7 +285,7 @@
       x = cx - (cx - x) * next / scale;
       y = cy - (cy - y) * next / scale;
       scale = next;
-      draw();
+      draw(true);
     }
     function overview() {
       fit();
@@ -278,11 +301,11 @@
     function showDetail(control, focus = false) {
       selectedAnchor = control;
       dismissed = false;
-      updateAnnotation();
+      draw(true);
       if (focus) detail.focus({ preventScroll: true });
     }
-    function sectionButton([name, summary, explanation], index, className, showSummary = true) {
-      const data = { name, summary, explanation, index };
+    function sectionButton([name, summary, explanation], className, showSummary = true) {
+      const data = { name, summary, explanation };
       const card = button('', event => {
         if (suppressClick && event.detail !== 0) return;
         showDetail(card, event.detail === 0);
@@ -299,13 +322,13 @@
     if (layout === 'iron' || layout === 'venn') {
       cards.insertAdjacentHTML('afterbegin', layout === 'iron' ? ironArtwork : vennArtwork);
       const actors = element('div', 'td-plate-actors');
-      sections.forEach((section, index) => actors.append(sectionButton(section, index, 'td-plate-actor', layout === 'venn')));
+      sections.forEach(section => actors.append(sectionButton(section, 'td-plate-actor', layout === 'venn')));
       cards.append(actors);
       if (layout === 'iron') {
         for (let index = 0; index < ironExchanges.length; index += 2) {
           const edge = element('div', 'td-plate-edge');
-          ironExchanges.slice(index, index + 2).forEach((exchange, offset) => {
-            const control = sectionButton(exchange, sections.length + index + offset, 'td-edge-label', false);
+          ironExchanges.slice(index, index + 2).forEach(exchange => {
+            const control = sectionButton(exchange, 'td-edge-label', false);
             control.setAttribute('aria-label', exchange[0] + ', ' + exchange[1]);
             edge.append(control);
           });
@@ -335,35 +358,16 @@
         cards.append(node);
       }
       map.labels.forEach(([left, top, label]) => place(element('span', 'td-map-label', label), left, top));
-      sections.forEach((section, index) => place(sectionButton(section, index, 'td-map-node', false), ...map.nodes[index]));
+      sections.forEach((section, index) => place(sectionButton(section, 'td-map-node', false), ...map.nodes[index]));
     }
-    function moveSection(offset) {
-      const controls = [...anchors.keys()];
-      const target = controls[controls.indexOf(detailAnchor) + offset];
-      if (!target) return;
-      const bounds = viewport.getBoundingClientRect();
-      const rect = target.getBoundingClientRect();
-      if (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom) {
-        x += (bounds.left + bounds.right - rect.left - rect.right) / 2;
-        y += (bounds.top + bounds.bottom - rect.top - rect.bottom) / 2;
-        draw();
-      }
-      showDetail(target);
-    }
-    const previousSection = button('← Previous', () => moveSection(-1), 'Previous section');
-    const nextSection = button('Next →', () => moveSection(1), 'Next section');
-    const detailNav = element('nav', 'td-detail-nav');
-    detailNav.setAttribute('aria-label', 'Teaching sections');
-    detailNav.append(previousSection, nextSection);
     const dismiss = button('×', () => {
       const target = detailAnchor;
       dismissed = true;
-      updateAnnotation();
+      draw();
       target?.focus({ preventScroll: true });
     }, 'Close teaching details');
     dismiss.className = 'td-note-close';
     detail.prepend(dismiss);
-    detail.append(detailNav);
     detail.tabIndex = -1;
     const readout = element('output', 'td-readout', '100%');
     const fullscreenTarget = document.documentElement;
@@ -425,7 +429,6 @@
       if (!suppressClick && Math.hypot(dx, dy) < 5) return;
       suppressClick = true;
       if (!viewport.hasPointerCapture(event.pointerId)) viewport.setPointerCapture(event.pointerId);
-      clearSelection();
       zoomPoint = undefined;
       x = drag.x + dx;
       y = drag.y + dy;
@@ -451,7 +454,6 @@
       const directions = { ArrowLeft: [48, 0], ArrowRight: [-48, 0], ArrowUp: [0, 48], ArrowDown: [0, -48] };
       if (directions[event.key]) {
         const [dx, dy] = directions[event.key];
-        clearSelection();
         zoomPoint = undefined;
         x += dx;
         y += dy;
