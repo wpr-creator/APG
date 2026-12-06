@@ -36,6 +36,17 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {
   text-wrap: balance;
 }
 
+/* Material titles are display text even when the card is a navigation link. */
+.primary-materials .material-title {
+  font-family: var(--type-display) !important;
+}
+
+/* Keep the editorial card and resource labels in the shared label face. */
+.primary-materials :is(.material-top, .material-action),
+:is(.opening, .supporting) :is(.label, .resource-type) {
+  font-family: var(--type-label) !important;
+}
+
 h1 { font-size: var(--type-size-display); }
 h2 { font-size: var(--type-size-section); }
 h3 { font-size: clamp(1.18rem, 1.05rem + .48vw, 1.55rem); }
