@@ -507,68 +507,6 @@ function renderScenario(index, animate = false) {
   }
 }
 
-const viewport = byId('iron-viewport');
-const canvas = byId('iron-canvas');
-const zoomOut = byId('iron-minus');
-const zoomIn = byId('iron-plus');
-let scale = 1;
-let drag = null;
-
-function setZoom(value, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) {
-  const next = Math.max(.5, Math.min(2.5, value));
-  const ratio = next / scale;
-  const left = (viewport.scrollLeft + x) * ratio - x;
-  const top = (viewport.scrollTop + y) * ratio - y;
-  scale = next;
-  canvas.style.zoom = scale;
-  viewport.scrollTo(left, top);
-  byId('iron-scale').textContent = Math.round(scale * 100) + '%';
-  zoomOut.disabled = scale <= .5;
-  zoomIn.disabled = scale >= 2.5;
-}
-
-function fitDiagram() {
-  setZoom(1, 0, 0);
-  setZoom(Math.min(1, viewport.clientWidth / canvas.offsetWidth, viewport.clientHeight / canvas.offsetHeight), 0, 0);
-  viewport.scrollTo(0, 0);
-}
-
-new ResizeObserver(() => {
-  canvas.style.width = Math.max(920, viewport.clientWidth) + 'px';
-}).observe(viewport);
-zoomOut.addEventListener('click', () => setZoom(scale / 1.25));
-zoomIn.addEventListener('click', () => setZoom(scale * 1.25));
-byId('iron-fit').addEventListener('click', fitDiagram);
-viewport.addEventListener('wheel', event => {
-  if (!event.ctrlKey && !event.metaKey) return;
-  event.preventDefault();
-  const bounds = viewport.getBoundingClientRect();
-  setZoom(scale * Math.exp(-event.deltaY * .012), event.clientX - bounds.left, event.clientY - bounds.top);
-}, {passive:false});
-
-viewport.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || event.pointerType === 'touch' || event.target.closest('button, select, a')) return;
-  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:viewport.scrollLeft, top:viewport.scrollTop};
-  viewport.setPointerCapture(event.pointerId);
-  viewport.classList.add('dragging');
-});
-viewport.addEventListener('pointermove', event => {
-  if (event.pointerId !== drag?.id) return;
-  viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
-});
-viewport.addEventListener('lostpointercapture', () => {
-  drag = null;
-  viewport.classList.remove('dragging');
-});
-viewport.addEventListener('keydown', event => {
-  if (event.target !== viewport) return;
-  if (event.key === '+' || event.key === '=') setZoom(scale * 1.25);
-  else if (event.key === '-') setZoom(scale / 1.25);
-  else if (event.key === '0') fitDiagram();
-  else return;
-  event.preventDefault();
-});
-
 const triangleCases = document.createElement('optgroup');
 triangleCases.label = 'Iron triangles';
 const networkCases = document.createElement('optgroup');
@@ -582,17 +520,16 @@ for (const [index, scenario] of scenarios.entries()) {
 caseControl.append(triangleCases, networkCases);
 caseControl.addEventListener('change', () => {
   renderScenario(Number(caseControl.value), true);
-  fitDiagram();
 });
 byId('iron-play').addEventListener('click', () => {
   const [title, affected, explanation] = current.actions[Number(actionControl.value)];
   showResult(title, explanation, affected);
 });
 byId('iron-close').addEventListener('click', () => {
-  const selected = viewport.querySelector('button[aria-pressed="true"]');
+  const selected = byId('iron-figures').querySelector('button[aria-pressed="true"]');
   if (selected?.closest('#iron-network-actors')) selected.setAttribute('aria-pressed', 'false');
   showResult('', '', []);
-  (selected || viewport).focus({preventScroll:true});
+  (selected || caseControl).focus({preventScroll:true});
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !byId('iron-inspector').hidden) byId('iron-close').click();

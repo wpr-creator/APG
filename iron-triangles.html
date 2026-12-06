@@ -7,8 +7,8 @@
 <title>Iron Triangles &amp; Issue Networks · AP Government</title>
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-<link rel="stylesheet" href="iron-triangles.css?v=number-badges">
-<script type="module" src="iron-triangles.js?v=network-choices"></script>
+<link rel="stylesheet" href="iron-triangles.css?v=page-fit">
+<script type="module" src="iron-triangles.js?v=page-fit"></script>
 </head>
 <body>
 <main class="iron-page">
@@ -23,16 +23,9 @@
         <select id="iron-action" aria-label="Action to trace"></select>
         <button type="button" id="iron-play">Trace action</button>
       </div>
-      <div class="iron-zoom" role="group" aria-label="Diagram zoom">
-        <button type="button" id="iron-minus" aria-label="Zoom out">−</button>
-        <output id="iron-scale" aria-live="polite">100%</output>
-        <button type="button" id="iron-plus" aria-label="Zoom in">+</button>
-        <button type="button" id="iron-fit">Fit</button>
-      </div>
     </div>
     <div class="iron-map-shell">
-      <div id="iron-viewport" tabindex="0" aria-label="Case diagram. Drag or use arrow keys to move. Use plus or minus to zoom.">
-        <div id="iron-canvas">
+      <div id="iron-figures">
           <div class="iron-layout">
     <section class="iron-stage" aria-label="Interactive iron triangle">
       <div class="iron-map" id="iron-map">
@@ -68,9 +61,7 @@
       <ul id="iron-network-actors"></ul>
     </div>
           </section>
-        </div>
       </div>
-      <p class="iron-map-hint" aria-hidden="true">Drag to move · + / − to zoom</p>
       <aside id="iron-inspector" aria-label="Selected relationship" hidden>
         <button id="iron-close" type="button" aria-label="Close details">×</button>
         <div id="iron-result" aria-live="polite"></div>

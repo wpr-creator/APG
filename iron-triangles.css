@@ -5,21 +5,21 @@
 }
 .iron-opening {
   position: static;
-  margin: 0 0 12px;
+  margin: 0 0 clamp(18px, 3vw, 32px);
   padding: 0;
   border: 0;
   background: none;
 }
-.iron-opening h1 { margin: 0; font-size: clamp(31px, 3.6vw, 54px); line-height: 1; }
+.iron-opening h1 { margin: 0; font-size: clamp(32px, 5vw, 66px); line-height: 1; }
 .iron-opening h1 span { color: var(--teal); }
-.iron-workspace { border: 1px solid #a7b4a2; }
-.iron-toolbar, .iron-zoom, #example-actions {
+.iron-workspace { border: 1px solid #a7b4a2; background: #f9f8ef; }
+.iron-toolbar, #example-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
 }
-.iron-toolbar { padding: 8px 12px; background: var(--paper); border-bottom: 1px solid #a7b4a2; }
+.iron-toolbar { padding: 12px clamp(12px, 2vw, 24px); background: var(--paper); border-bottom: 1px solid #a7b4a2; }
 .iron-toolbar label { font-weight: 650; margin-right: 4px; }
 .iron-toolbar select, .iron-toolbar button, #iron-close {
   min-height: 40px;
@@ -35,24 +35,17 @@
 .iron-toolbar button:disabled { opacity: .5; cursor: default; }
 #iron-play { color: var(--paper); background: var(--ink); }
 #iron-play:hover:not(:disabled) { background: var(--teal); }
-.iron-zoom { margin-inline-start: auto; }
-.iron-zoom button, #iron-close { min-width: 40px; }
-.iron-zoom output { min-width: 48px; text-align: center; font: 500 13px 'IBM Plex Mono', monospace; }
-.iron-map-shell { position: relative; }
-#iron-viewport {
-  height: clamp(440px, calc(100svh - 148px), 850px);
-  overflow: auto;
-  cursor: grab;
-  overscroll-behavior: contain;
-  background: radial-gradient(circle at 1px 1px, #64837445 1px, transparent 1.2px) 0 0 / 23px 23px, #e8ede0;
+#iron-close { min-width: 44px; }
+.iron-map-shell { background: #f7f8f1; }
+#iron-figures {
+  padding: clamp(12px, 2.2vw, 28px) 0;
+  background: radial-gradient(ellipse at 50% 22%, #fafbf4, #e7ede0 90%);
 }
-#iron-viewport.dragging { cursor: grabbing; user-select: none; }
-#iron-canvas { min-width: 920px; margin-inline: auto; padding: 8px 0 24px; }
 .iron-layout[hidden], .iron-network-view[hidden], #example-actions[hidden],
 .iron-toolbar button[hidden], #iron-inspector[hidden], .iron-source[hidden],
 #iron-topic-image[hidden], #iron-network-image[hidden] { display: none; }
 .iron-stage, .iron-network-view { max-width: 1070px; margin-inline: auto; padding-inline: 24px; }
-.iron-map, .iron-network-map { position: relative; height: 630px; isolation: isolate; }
+.iron-map, .iron-network-map { position: relative; height: clamp(445px, 59vw, 615px); isolation: isolate; }
 .iron-map svg, .iron-network-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .iron-outline { fill: #d8e3d6; fill-opacity: .5; stroke: #7d9381; stroke-width: 2; }
 .iron-map svg path[data-line] { stroke: #38695d; stroke-width: 4; fill: none; marker-end: url(#iron-arrow); }
@@ -161,19 +154,11 @@
 }
 .network-actor-heading h3 { margin: 2px 0; font-size: 25px; line-height: 1.08; }
 .network-actor-heading strong { font-size: 14px; color: #52695e; }
-.iron-map-hint {
-  position: absolute; left: 12px; bottom: 11px;
-  margin: 0; padding: 5px 8px; background: var(--paper);
-  border: 1px solid #b5c2b0; color: #465e53;
-  font: 500 11px 'IBM Plex Mono', monospace;
-  pointer-events: none;
-}
 #iron-inspector {
-  position: absolute; right: 12px; bottom: 12px; z-index: 3;
-  width: min(410px, calc(100% - 24px));
-  padding: 13px 56px 13px 15px;
-  border: 1px solid #859b8c; border-top: 4px solid var(--teal);
-  background: var(--paper); box-shadow: 0 10px 28px #19372c24;
+  position: relative;
+  padding: 15px 64px 17px clamp(14px, 3vw, 40px);
+  border-top: 1px solid #a7b4a2;
+  background: #f9f8ef;
 }
 #iron-close { position: absolute; right: 8px; top: 8px; font-size: 20px; }
 #iron-result h3 { margin: 0 0 5px; font-size: 23px; }
@@ -194,7 +179,24 @@
 }
 @media (max-width: 760px) {
   .iron-exchanges ol { grid-template-columns: minmax(0, 1fr); }
-  .iron-map-hint { display: none; }
+  .iron-stage, .iron-network-view { padding-inline: 10px; }
+  .actor strong { font-size: clamp(12px, 2.7vw, 18px); overflow-wrap: anywhere; }
+  .actor { width: 29%; padding-inline: 1px; }
+  .actor-congress { width: 42%; }
+  .actor span:not(.actor-mark), .iron-topic > span { font-size: 9px; }
+  .actor-mark { width: min(100%, 110px); height: 49px; }
+  .actor-mark.actor-badge { width: 48px; height: 48px; font-size: 15px; }
+  .iron-topic { width: 25%; }
+  .iron-topic h2 { font-size: clamp(15px, 3.2vw, 25px); overflow-wrap: anywhere; }
+  #iron-topic-image { width: 100%; height: clamp(45px, 10vw, 74px); }
+  #arrow-labels button { inline-size: 33px; block-size: 33px; font-size: 16px; }
+  .arrow-3 { left: 67%; }
+  .iron-network-map { gap: 0 3%; }
+  .iron-network-hub { padding: 5px; font-size: clamp(15px, 3.3vw, 25px); overflow-wrap: anywhere; }
+  #iron-network-image { width: min(100%, 90px); height: 59px; }
+  .network-actor-heading { padding: 3px; gap: 3px; }
+  .network-actor-heading h3 { font-size: clamp(13px, 2.8vw, 21px); overflow-wrap: anywhere; }
+  .network-actor-heading strong, .network-actor-heading small { font-size: clamp(9px, 1.6vw, 12px); overflow-wrap: anywhere; }
 }
 
 .actor-mark.mark-on-dark { background: #183630; border-radius: 4px; padding: 8px; }
