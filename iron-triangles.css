@@ -41,19 +41,13 @@
   padding: clamp(12px, 2.2vw, 28px) 0;
   background: #f4f1e7 url('assets/iron-triangles/printed-paper.webp') center / 100% 100% no-repeat;
 }
-#iron-figures:has(.iron-layout:not([hidden])) {
-  background:
-    radial-gradient(ellipse at 49% 56%, #faf6e8b8 0%, #faf6e87a 38%, #faf6e829 72%),
-    url('assets/iron-triangles/capitol-mall-illustration.webp') 75% 40% / cover no-repeat,
-    #f4f1e7;
-}
 .iron-layout[hidden], .iron-network-view[hidden], #example-actions[hidden],
 .iron-toolbar button[hidden], #iron-inspector[hidden], .iron-source[hidden],
 #iron-topic-image[hidden], #iron-network-image[hidden] { display: none; }
 .iron-stage, .iron-network-view { max-width: 1070px; margin-inline: auto; padding-inline: 24px; }
 .iron-map, .iron-network-map { position: relative; height: clamp(445px, 59vw, 615px); isolation: isolate; }
 .iron-map svg, .iron-network-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.iron-map svg path[data-line] { filter: drop-shadow(0 0 2px #faf6e8); stroke: #226d61; stroke-width: 2.5; fill: none; marker-end: url(#iron-arrow); }
+.iron-map svg path[data-line] { stroke: #226d61; stroke-width: 2.5; fill: none; marker-end: url(#iron-arrow); }
 .iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #a9442e; }
 .iron-map svg path[data-line].active { stroke: #183630; stroke-width: 4; }
 
@@ -119,7 +113,6 @@
 }
 .iron-topic:has(img:not([hidden])) { top: 43%; }
 .iron-topic h2 { font-size: 31px; line-height: 1.04; margin: 6px 0 0; }
-#scenario-title { text-shadow: 0 0 6px #faf6e8, 0 0 12px #faf6e8; }
 #topic-caption:empty { display: none; }
 #iron-topic-image, #iron-network-image { display: block; margin: 0 auto 6px; object-fit: cover; }
 #iron-topic-image { width: 134px; height: 80px; border-radius: 4px; }
