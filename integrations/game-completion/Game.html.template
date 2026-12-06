@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base target="_top">
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #183630; background: #f3f0e8; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 32rem); margin: 7vh auto 2rem; }
+    h1 { margin: 0 0 1rem; font: 550 clamp(2rem, 5vw, 3.3rem)/1.03 Georgia, serif; }
+    label, select { display: block; }
+    label { margin: .85rem 0 .25rem; font-weight: 650; }
+    select, button { min-height: 44px; padding: .45rem .7rem; font: inherit; }
+    select { width: 100%; color: inherit; background: #fffdfa; border: 1px solid #9aab9a; }
+    button { margin-top: 1rem; color: #fffdfa; background: #183630; border: 1px solid #183630; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #a9442e; outline-offset: 3px; }
+    #game-view { padding: 8px; }
+    #game { display: block; box-sizing: border-box; width: 100%; height: calc(100dvh - 5rem); border: 1px solid #9aab9a; background: #fffdfa; }
+    #status { margin: .6rem auto; padding: 0 .5rem; text-align: center; }
+    #retry { display: block; margin: .5rem auto; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main id="entry">
+    <p>AP Government</p>
+    <h1 id="title">Game check-in</h1>
+    <form id="check-in">
+      <label for="period">Class period</label>
+      <select id="period" required disabled><option value="">Choose a period</option></select>
+      <label for="student">Name</label>
+      <select id="student" required disabled><option value="">Choose your name</option></select>
+      <button id="start" type="submit" disabled>Start game</button>
+    </form>
+  </main>
+  <section id="game-view" aria-label="Classroom game" hidden>
+    <iframe id="game" title="AP Government game" allowfullscreen></iframe>
+  </section>
+  <p id="status" role="status" aria-live="polite">Loading class roster…</p>
+  <button id="retry" type="button" hidden>Retry saving completion</button>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const period = byId('period'), student = byId('student'), start = byId('start');
+      const frame = byId('game'), retry = byId('retry'), status = byId('status');
+      let roster = [], attempt, gameOrigin, nonce, finished = false, saving = false, saved = false;
+      const report = message => { status.textContent = message; };
+      const onError = error => report(error?.message || 'Could not open the roster. Try reloading the class link.');
+
+      google.script.run.withFailureHandler(onError).withSuccessHandler(data => {
+        roster = data.periods;
+        byId('title').textContent = data.title;
+        if (!roster.length) {
+          report('Your account has no roster entry. Ask your teacher to check your class.');
+          return;
+        }
+        for (const row of roster) period.add(new Option(row.period, row.period));
+        period.disabled = false;
+        report('');
+      }).gameRoster();
+
+      period.addEventListener('change', () => {
+        student.replaceChildren(new Option('Choose your name', ''));
+        for (const entry of roster.find(row => row.period === period.value)?.students ?? []) {
+          student.add(new Option(entry.name, entry.key));
+        }
+        student.disabled = !period.value;
+        start.disabled = true;
+      });
+      student.addEventListener('change', () => { start.disabled = !student.value; });
+
+      byId('check-in').addEventListener('submit', event => {
+        event.preventDefault();
+        if (start.disabled) return;
+        const selectedPeriod = period.value;
+        period.disabled = student.disabled = start.disabled = true;
+        report('Opening the game…');
+        google.script.run.withFailureHandler(error => {
+          period.disabled = student.disabled = start.disabled = false;
+          onError(error);
+        }).withSuccessHandler(data => {
+          attempt = {period: selectedPeriod, ticket: data.ticket};
+          gameOrigin = new URL(data.gameUrl).origin;
+          nonce = crypto.randomUUID();
+          byId('entry').hidden = true;
+          byId('game-view').hidden = false;
+          frame.src = data.gameUrl;
+          report('Your completion saves automatically at the end.');
+        }).startGame(selectedPeriod, student.value);
+      });
+
+      frame.addEventListener('load', () => {
+        if (attempt) frame.contentWindow.postMessage({type: 'apg-game-start', nonce}, gameOrigin);
+      });
+
+      function saveCompletion() {
+        if (!attempt || !finished || saving || saved) return;
+        saving = true;
+        retry.hidden = true;
+        report('Saving completion…');
+        google.script.run.withFailureHandler(error => {
+          saving = false;
+          report(error?.message || 'Could not save completion. Try again.');
+          retry.hidden = false;
+        }).withSuccessHandler(data => {
+          saving = false;
+          saved = data.saved === true;
+          retry.hidden = saved;
+          report(saved ? 'Completion recorded.' : 'Could not save completion. Try again.');
+        }).recordGameCompletion(attempt.period, attempt.ticket);
+      }
+
+      window.addEventListener('message', event => {
+        if (!attempt || event.origin !== gameOrigin || event.source !== frame.contentWindow ||
+            event.data?.type !== 'apg-game-complete' || event.data.nonce !== nonce) return;
+        finished = true;
+        saveCompletion();
+      });
+      retry.addEventListener('click', saveCompletion);
+    })();
+  </script>
+</body>
+</html>
