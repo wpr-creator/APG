@@ -321,8 +321,12 @@ const byId = id => document.getElementById(id);
 const map = byId('iron-map');
 const actorControls = [0, 1, 2].map(role => byId('actor-' + role));
 const actionControl = byId('iron-action');
+const traceButton = byId('iron-play');
 const caseControl = byId('iron-case');
 const result = byId('iron-result');
+const inspector = byId('iron-inspector');
+const mapShell = inspector.parentElement;
+let selectedControl = null;
 const list = byId('exchange-list');
 const labelPanel = byId('arrow-labels');
 const paths = [...map.querySelectorAll('[data-line]')];
@@ -380,22 +384,57 @@ const arrowButtons = directions.map((_, i) => {
   const button = element('button', '');
   button.type = 'button';
   button.className = 'arrow-' + i;
+  button.setAttribute('aria-controls', inspector.id);
   button.addEventListener('click', () => {
     const [label, explanation] = current.exchanges[i];
-    showResult((i + 1) + '. ' + label, explanation, [i]);
+    showResult((i + 1) + '. ' + label, explanation, [i], button);
   });
   labelPanel.append(button);
   return button;
 });
 
-function showResult(title, explanation, active, source) {
-  byId('iron-inspector').hidden = !title;
+function positionResult() {
+  if (!selectedControl || inspector.hidden) return;
+  const shell = mapShell.getBoundingClientRect();
+  const control = selectedControl.getBoundingClientRect();
+  const panel = inspector.getBoundingClientRect();
+  const gap = 10;
+  const middleX = (control.left + control.right) / 2;
+  const middleY = (control.top + control.bottom) / 2;
+  const sides = [
+    {x: control.left - panel.width - gap, y: middleY - panel.height / 2},
+    {x: control.right + gap, y: middleY - panel.height / 2}
+  ];
+  if (middleX > shell.left + shell.width / 2) sides.reverse();
+  const top = Math.max(shell.top, document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0);
+  const bottom = Math.min(shell.bottom, window.innerHeight);
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+  const side = sides.find(({x}) => x >= shell.left + gap && x + panel.width <= shell.right - gap);
+  const x = side?.x ?? clamp(middleX - panel.width / 2, shell.left + gap, shell.right - panel.width - gap);
+  const above = control.top - panel.height - gap;
+  const below = control.bottom + gap;
+  const vertical = below + panel.height <= bottom || above < top ? below : above;
+  const y = side ? clamp(side.y, top + gap, bottom - panel.height - gap) : vertical;
+  inspector.style.left = (x - shell.left) + 'px';
+  inspector.style.top = (y - shell.top) + 'px';
+}
+
+function showResult(title, explanation, active, trigger = null, source = null) {
+  if (trigger && trigger === selectedControl && trigger !== traceButton) {
+    showResult('', '', []);
+    return;
+  }
+  selectedControl?.setAttribute('aria-expanded', 'false');
+  selectedControl = trigger;
+  selectedControl?.setAttribute('aria-expanded', 'true');
+  inspector.hidden = !title;
   result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
   if (source) {
     const link = element('a', source[0]);
     link.href = source[1];
     result.append(link);
   }
+  positionResult();
   for (const animation of motion) animation.cancel();
   motion = [];
   paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
@@ -412,7 +451,6 @@ function showResult(title, explanation, active, source) {
       ], {duration: 440, delay: delay + 905, easing: 'ease-out'}));
     }
   }
-  arrowButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(active.includes(i))));
 }
 
 const networkView = byId('iron-network-view');
@@ -436,12 +474,10 @@ function renderNetwork(show = false) {
     heading.type = 'button';
     heading.className = 'network-actor-heading';
     heading.addEventListener('click', () => {
-      for (const node of byId('iron-network-actors').querySelectorAll('button')) {
-        node.setAttribute('aria-pressed', String(node === heading));
-      }
-      showResult(name, detail, [], source);
+      showResult(name, detail, [], heading, source);
     });
-    heading.setAttribute('aria-pressed', 'false');
+    heading.setAttribute('aria-controls', inspector.id);
+    heading.setAttribute('aria-expanded', 'false');
     const words = element('div', '');
     words.append(element('small', role), element('h3', name));
     const actorIndex = current.actors?.indexOf(name) ?? -1;
@@ -499,6 +535,7 @@ function renderScenario(index, animate = false) {
     const caption = element('span', label);
     caption.className = 'iron-arrow-caption';
     arrowButtons[i].replaceChildren(number, caption);
+      arrowButtons[i].setAttribute('aria-expanded', 'false');
     arrowButtons[i].setAttribute('aria-label', numberedLabel + ' · ' + direction);
     const item = element('li', '');
     item.append(element('h3', numberedLabel), element('strong', direction), element('p', explanation));
@@ -525,17 +562,20 @@ caseControl.append(triangleCases, networkCases);
 caseControl.addEventListener('change', () => {
   renderScenario(Number(caseControl.value), true);
 });
-byId('iron-play').addEventListener('click', () => {
+traceButton.addEventListener('click', () => {
   const [title, affected, explanation] = current.actions[Number(actionControl.value)];
-  showResult(title, explanation, affected);
+  showResult(title, explanation, affected, traceButton);
 });
 byId('iron-close').addEventListener('click', () => {
-  const selected = byId('iron-figures').querySelector('button[aria-pressed="true"]');
-  if (selected?.closest('#iron-network-actors')) selected.setAttribute('aria-pressed', 'false');
+  const trigger = selectedControl;
   showResult('', '', []);
-  (selected || caseControl).focus({preventScroll:true});
+  trigger?.focus({preventScroll: true});
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('iron-inspector').hidden) byId('iron-close').click();
+  if (event.key === 'Escape' && !inspector.hidden) byId('iron-close').click();
 });
+traceButton.setAttribute('aria-controls', inspector.id);
+traceButton.setAttribute('aria-expanded', 'false');
+actionControl.addEventListener('change', () => showResult('', '', []));
+window.addEventListener('resize', positionResult);
 renderScenario(0);

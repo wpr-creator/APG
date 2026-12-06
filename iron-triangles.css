@@ -36,10 +36,10 @@
 #iron-play { color: var(--paper); background: var(--ink); }
 #iron-play:hover:not(:disabled) { background: var(--teal); }
 #iron-close { min-width: 44px; }
-.iron-map-shell { background: #f7f8f1; }
+.iron-map-shell { position: relative; background: #f4f1e7; }
 #iron-figures {
   padding: clamp(12px, 2.2vw, 28px) 0;
-  background: #f4f1e7;
+  background: #f4f1e7 url('assets/iron-triangles/printed-paper.webp') center / 100% 100% no-repeat;
 }
 .iron-layout[hidden], .iron-network-view[hidden], #example-actions[hidden],
 .iron-toolbar button[hidden], #iron-inspector[hidden], .iron-source[hidden],
@@ -47,7 +47,6 @@
 .iron-stage, .iron-network-view { max-width: 1070px; margin-inline: auto; padding-inline: 24px; }
 .iron-map, .iron-network-map { position: relative; height: clamp(445px, 59vw, 615px); isolation: isolate; }
 .iron-map svg, .iron-network-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.iron-outline { fill: #e5e9dd; fill-opacity: .6; stroke: none; }
 .iron-map svg path[data-line] { stroke: #226d61; stroke-width: 2.5; fill: none; marker-end: url(#iron-arrow); }
 .iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #a9442e; }
 .iron-map svg path[data-line].active { stroke: #183630; stroke-width: 4; }
@@ -62,7 +61,7 @@
   width: 25%;
   text-align: center;
   padding: 6px;
-  background: #f4f1e7;
+  background: radial-gradient(ellipse, #f7f3e8 30%, transparent 75%);
 }
 .actor-congress { top: 0; width: 34%; left: 50%; transform: translateX(-50%); }
 .actor-agency { top: 71%; left: 0; }
@@ -101,7 +100,7 @@
   white-space: nowrap;
   cursor: pointer;
 }
-#arrow-labels button:hover, #arrow-labels button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+#arrow-labels button:hover, #arrow-labels button[aria-expanded="true"] { color: var(--paper); background: var(--ink); }
 .arrow-0 { left: 28%; top: 44%; }
 .arrow-1 { left: 34%; top: 52%; }
 .arrow-2 { left: 73%; top: 44%; }
@@ -149,18 +148,24 @@
   font: inherit;
   cursor: pointer;
 }
-.network-actor-heading:hover, .network-actor-heading[aria-pressed="true"] {
+.network-actor-heading:hover, .network-actor-heading[aria-expanded="true"] {
   background: var(--paper); border-color: #96aa9b;
 }
 .network-actor-heading h3 { margin: 2px 0; font-size: 25px; line-height: 1.08; }
 .network-actor-heading strong { font-size: 14px; color: #52695e; }
 #iron-inspector {
-  position: relative;
-  padding: 15px 64px 17px clamp(14px, 3vw, 40px);
-  border-top: 1px solid #a7b4a2;
+  position: absolute;
+  z-index: 5;
+  width: min(330px, calc(100% - 20px));
+  padding: 14px 44px 15px 16px;
+  border: 1px solid #a7b4a2;
+  border-inline-start: 3px solid #226d61;
   background: #f9f8ef;
+  box-shadow: 0 7px 22px #18363025;
 }
-#iron-close { position: absolute; right: 8px; top: 8px; font-size: 20px; }
+#iron-close { position: absolute; right: 5px; top: 5px; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; font-size: 20px; }
+#iron-close:hover { background: #e3e9dc; }
+#iron-result a { display: inline-block; margin-top: 8px; }
 #iron-result h3 { margin: 0 0 5px; font-size: 23px; }
 #iron-result p, .iron-exchanges p { margin: 0; line-height: 1.5; }
 .iron-exchanges, .iron-source { max-width: 1150px; margin: 20px auto 0; }
@@ -210,7 +215,7 @@
 }
 #arrow-labels :is(.arrow-0,.arrow-1,.arrow-5) .iron-arrow-caption{right:calc(100% + 6px);text-align:right}
 #arrow-labels :is(.arrow-2,.arrow-3,.arrow-4) .iron-arrow-caption{left:calc(100% + 6px);text-align:left}
-#arrow-labels button[aria-pressed=true] .iron-arrow-caption{box-shadow:inset 0 -1px #226d61}
+#arrow-labels button[aria-expanded=true] .iron-arrow-caption{box-shadow:inset 0 -1px #226d61}
 @media(max-width:760px){
   #arrow-labels .iron-arrow-caption{display:none}
 }
