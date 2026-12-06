@@ -4,7 +4,7 @@
   for (const detail of venn.querySelectorAll('.power-type')) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'power-example';
+    button.className = detail.classList.contains('power-item') ? 'power-example power-example-item' : 'power-example';
     button.textContent = detail.querySelector('summary').textContent;
     button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {

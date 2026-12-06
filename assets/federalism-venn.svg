@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" preserveAspectRatio="none">
+  <g style="isolation:isolate">
+    <circle cx="330" cy="340" r="327" fill="#dbe5ee" stroke="#4d6582" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <circle cx="670" cy="340" r="327" fill="#f2dbd8" stroke="#a75b60" stroke-width="3" vector-effect="non-scaling-stroke" style="mix-blend-mode:multiply"/>
+  </g>
+</svg>
