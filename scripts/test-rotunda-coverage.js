@@ -55,7 +55,11 @@ const archive=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'..
 assert.deepEqual(E.selectBank(bank,archive,curriculum,'2026-11-18'),archive);
 for(let d=20;d<=30;d++){const deck=E.courseDeck(bank,curriculum,'2026-11-'+d);assert.equal(deck.length,7);assert.equal(deck.at(-1).difficulty,7);assert.ok(deck.at(-1).answers.length>=2);}
 const drawn=new Set();for(let n=0;n<260;n++){const date=new Date('2026-11-20T12:00:00Z');date.setUTCDate(date.getUTCDate()+n);if([0,6].includes(date.getUTCDay()))continue;for(const p of E.courseDeck(bank,curriculum,date.toISOString().slice(0,10)))drawn.add(p.id);}
-assert.deepEqual(bank.filter(p=>!drawn.has(p.id)).map(p=>p.id),[],'Family preferences must not starve any category.');
+// Historical prompts remain in the bank, including categories retired from new climbs.
+const retired = new Set(curriculum.rotationReview.retired);
+const active = E.courseBank(bank, curriculum).filter(prompt => !retired.has(prompt.id));
+assert.deepEqual(active.filter(prompt => !drawn.has(prompt.id)).map(prompt => prompt.id), [],
+  'Family preferences must not starve any active category.');
 console.log(`Rotunda coverage: ${examples.length} representative variants, ${excluded} outside-category names, ambiguous surnames, and existing attempts passed.`);
 
 const today=E.courseDeck(bank,curriculum,'2026-11-19');assert.deepEqual(today.map(p=>p.id),curriculum.dailyOverrides['2026-11-19']);assert.deepEqual(today.map(p=>p.answers.length),[45,8,3,7,3,32,14]);assert.ok(today.every(p=>p.answers.length>=2));console.log('The preserved November 19 climb still has its original seven broad prompts.');
