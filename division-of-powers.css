@@ -1,0 +1,145 @@
+.unit-1 {
+  margin: 0;
+  --venn-navy: #182d45;
+  --venn-red: #942d3d;
+  --venn-shared: #4d3b62;
+  --diagram-note-ink: #182d45;
+  --diagram-note-paper: #fffdfa;
+  --diagram-note-border: #8f9aab;
+  --diagram-note-font: 'Public Sans', Arial, sans-serif;
+  --diagram-note-heading: 'Newsreader', Georgia, serif;
+}
+.unit-1:has(.venn-national [aria-expanded="true"]) { --diagram-note-accent: var(--venn-navy); }
+.unit-1:has(.venn-shared [aria-expanded="true"]) { --diagram-note-accent: var(--venn-shared); }
+.unit-1:has(.venn-state [aria-expanded="true"]) { --diagram-note-accent: var(--venn-red); }
+
+.unit-1 .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.unit-1 .skip-link:focus {
+  position: absolute;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: #fffdfa;
+  color: var(--venn-navy);
+}
+.unit-1 .page {
+  width: min(1050px, 92%);
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 26px) 0 52px;
+}
+.page-head {
+  position: static;
+  padding: 0 0 16px;
+  border: 0;
+  background: transparent;
+}
+.page-head .eyebrow { margin: 0 0 7px; color: var(--venn-red); }
+.page-head h1 { margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1; color: var(--venn-navy); }
+.page-head p:last-child { max-width: 74ch; margin: 10px 0 0; }
+
+.venn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 14px;
+}
+.venn-circle { display: none; }
+.venn-region { min-width: 0; color: var(--venn-navy); }
+.venn-shared { color: var(--venn-shared); }
+.venn-state { color: var(--venn-red); }
+.venn-region h2 {
+  margin: 0 0 clamp(4px, 1.6vw, 16px);
+  color: inherit;
+  font: 650 clamp(15px, 3vw, 36px)/1.02 'Newsreader', Georgia, serif;
+  text-wrap: balance;
+}
+.power-type summary { margin-block: 8px; font-weight: 650; cursor: pointer; }
+.power-type p { margin-block: 0 8px; color: #18222f; }
+
+.venn.is-interactive {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 100 / 68;
+  padding: 0;
+  margin-bottom: clamp(14px, 3vw, 30px);
+}
+.is-interactive .venn-circle {
+  display: block;
+  position: absolute;
+  top: 1%;
+  width: 66%;
+  aspect-ratio: 1;
+  border: clamp(2px, .35vw, 4px) solid;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.venn-circle-national { left: 0; color: #4d6582; background: #dbe5ee; }
+.venn-circle-state { right: 0; color: #a75b60; background: #f2dbd8; }
+.is-interactive .venn-region {
+  position: absolute;
+  top: 50%;
+  left: var(--region-center);
+  display: grid;
+  justify-items: center;
+  width: var(--region-width, 27%);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.is-interactive .venn-region h2 { font-size: clamp(14px, 3.4cqw, 34px); }
+.venn-national { --region-center: 19.5%; }
+.venn-shared { --region-center: 50%; --region-width: 24%; }
+.venn-state { --region-center: 80.5%; }
+.power-example {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 3px 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 650 clamp(12px, 2cqw, 19px)/1.15 'Public Sans', Arial, sans-serif;
+  text-wrap: balance;
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.power-example:is(:hover, :focus-visible, [aria-expanded="true"]) { text-decoration-style: solid; }
+.power-example:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.conflict {
+  margin: 0;
+  padding: 18px 0 12px 15px;
+  border-inline-start: 3px solid var(--venn-red);
+  color: var(--venn-navy);
+}
+.conflict h2 { margin: 0 0 6px; font: 650 1.35rem/1.15 'Newsreader', Georgia, serif; }
+.conflict blockquote { margin: 0; font-weight: 650; }
+.conflict p { margin: 6px 0 0; }
+.related-source { display: inline-block; margin-top: 20px; }
+@media (max-width: 560px) {
+  .venn:not(.is-interactive) { grid-template-columns: 1fr; }
+  .power-example { min-height: 29px; }
+}
+@media print {
+  .venn-circle { print-color-adjust: exact; }
+  .power-example { text-decoration: none; }
+}
+@media (max-width: 350px) {
+  .unit-1 .page { width: 96%; }
+  .power-example { min-height: 27px; font-size: 11px; }
+}
+@media (min-width: 801px) {
+  .venn.is-interactive {
+    width: min(100%, max(680px, calc((100svh - 280px) / .68)));
+    margin-inline: auto;
+  }
+}

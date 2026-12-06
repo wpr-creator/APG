@@ -1,14 +1,19 @@
 (() => {
   if (!window.DiagramNote) return;
-  for (const label of document.querySelectorAll('.power-type[data-example]')) {
+  const venn = document.getElementById('powers-diagram');
+  for (const detail of venn.querySelectorAll('.power-type')) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'power-example';
-    button.textContent = label.textContent;
+    button.textContent = detail.querySelector('summary').textContent;
     button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {
-      window.DiagramNote.explain(button, button.textContent, [label.dataset.example]);
+      const heading = document.createElement('h3');
+      heading.textContent = button.textContent;
+      const paragraphs = [...detail.querySelectorAll('p')].map(paragraph => paragraph.cloneNode(true));
+      window.DiagramNote.show(button, [heading, ...paragraphs]);
     });
-    label.replaceChildren(button);
+    detail.replaceWith(button);
   }
+  venn.classList.add('is-interactive');
 })();
