@@ -194,11 +194,15 @@
         nodes.get(direction.to)?.classList.add('is-receiving');
       }
     }
+    window.DiagramNote?.position();
     for (const [key,link] of choices) {
       if (key === id) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
     }
   }
+  const scenarioPanel = $('powers-scenario');
+  const scenarioHome = scenarioPanel.parentElement;
   function select() {
+    window.DiagramNote?.dismiss();
     stop();
     const key = location.hash.slice(1);
     id = Object.hasOwn(scenarios,key) ? key : 'all-checks';
@@ -206,23 +210,29 @@
     render();
   }
   addEventListener('hashchange',select);
-  for (const link of [...edges.values(), ...choices.values()]) {
+  for (const link of [...edges.values(), ...nodes.values(), ...choices.values()]) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (link.getAttribute('href') !== location.hash) return;
+      const hash = link.getAttribute('href');
+      if (!window.DiagramNote) {
+        if (hash === location.hash) { event.preventDefault(); select(); }
+        return;
+      }
       event.preventDefault();
+      if (hash !== location.hash) history.pushState(null, '', hash);
       select();
-    });
-  }
-  for (const link of choices.values()) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      document.querySelector('.powers-workspace').scrollIntoView({block:'start'});
+      const anchor = link.querySelector('.edge-badge, rect') ?? link;
+      window.DiagramNote.show(link, [scenarioPanel], {
+        anchor,
+        focus: event.detail === 0,
+        restore: () => scenarioHome.append(scenarioPanel)
+      });
     });
   }
   $('all-checks').addEventListener('click', event => {
     event.preventDefault();
-    location.hash = 'all-checks';
+    if (location.hash !== '#all-checks') history.pushState(null, '', '#all-checks');
+    select();
     document.querySelector('.map-edge')?.focus({preventScroll:true});
   });
   $('previous').addEventListener('click',() => { stop(); position--; render(); });

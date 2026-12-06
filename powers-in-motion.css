@@ -40,9 +40,9 @@
 #scenario-step h3 {font-size:25px;margin:6px 0}
 #scenario-step p:not(.label) {line-height:1.55}
 .step-buttons,.powers-links {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
-.powers button {min-height:44px;padding:7px 10px;color:var(--ink);border:1px solid var(--line);background:transparent;font:inherit;cursor:pointer}
-.powers button:disabled {opacity:.5;cursor:default}
-#next {background:var(--ink);color:var(--paper)}
+.powers button, #powers-scenario .step-buttons button {min-height:44px;padding:7px 10px;color:var(--ink);border:1px solid var(--line);background:transparent;font:inherit;cursor:pointer}
+.powers button:disabled, #powers-scenario .step-buttons button:disabled {opacity:.5;cursor:default}
+#powers-scenario .step-buttons #next {background:var(--ink);color:var(--paper)}
 @media(max-width:760px){.powers-workspace{grid-template-columns:1fr}}
 
 #branch-map {
@@ -97,3 +97,11 @@
 #all-checks[hidden], #pair-legend[hidden] { display:none; }
 #pair-legend { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
 #pair-legend li { border-inline-start:4px solid var(--pair-color); padding-inline-start:10px; color:var(--pair-color); font-weight:650; }
+
+body:has(.powers) { --diagram-note-width: 375px; --diagram-note-paper: #f3f0e8; }
+#diagram-note #powers-scenario > h2 { margin: 3px 0 8px; font-size: 1.55rem; }
+#diagram-note #scenario-step { margin-top: 12px; }
+#diagram-note .step-buttons { margin-top: 12px; }
+#diagram-note #scenario-step { min-height: 0; padding: 12px; }
+#diagram-note #scenario-step h3 { font-size: 1.22rem; }
+#diagram-note #powers-scenario .step-buttons button { min-height: 38px; padding-inline: 8px; }

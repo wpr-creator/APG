@@ -68,3 +68,22 @@
 .is-projector .branch-text-view{font-size:clamp(20px,3.5cqi,32px);line-height:1.55}
 .is-projector #branch-text-list>details{padding-block:8px}
 @container(max-width:620px){.branch-text-view{font-size:16px}.branch-text-view summary{min-height:36px}.branch-text-view[open]~.branch-viewport,.branch-text-view[open]~.branch-minimap{display:none}}
+
+.branch-page { --diagram-note-paper: #f7f7ef; --diagram-note-heading: 'Public Sans', Arial, sans-serif; }
+.node-explain {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .16em;
+  cursor: pointer;
+}
+.node-explain:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.node-explain:focus-visible { outline: 2px solid var(--family); outline-offset: 3px; }

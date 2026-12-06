@@ -219,3 +219,19 @@
 @media(max-width:760px){
   #arrow-labels .iron-arrow-caption{display:none}
 }
+
+.iron-frame, .iron-frame-edge {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.iron-frame {
+  stroke: url(#iron-metal);
+  stroke-width: clamp(7px, 1vw, 14px);
+  opacity: .48;
+}
+.iron-frame-edge {
+  stroke: #efeee0;
+  stroke-width: 1px;
+  opacity: .45;
+}

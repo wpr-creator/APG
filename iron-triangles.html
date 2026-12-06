@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="iron-triangles.css?v=printed-figure">
+<link rel="stylesheet" href="iron-triangles.css?v=forged-outline">
 <script defer src="course-data.js?v=unit-menu"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
 <script type="module" src="iron-triangles.js?v=printed-figure"></script>
@@ -34,7 +34,16 @@
     <section class="iron-stage" aria-label="Interactive iron triangle">
       <div class="iron-map" id="iron-map">
         <svg viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true">
-          <defs><marker id="iron-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+          <defs><marker id="iron-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+            <linearGradient id="iron-metal" x2="1" y2="1">
+              <stop offset="0" stop-color="#777a70"/>
+              <stop offset=".42" stop-color="#4c514b"/>
+              <stop offset=".74" stop-color="#73776d"/>
+              <stop offset="1" stop-color="#454b44"/>
+            </linearGradient>
+          </defs>
+          <path class="iron-frame" d="M300 58 70 350H530Z"/>
+          <path class="iron-frame-edge" d="M300 58 70 350H530Z"/>
           <path data-line="0" d="M236 96L103 306"/><path data-line="1" d="M133 318L265 102"/>
           <path data-line="2" d="M367 96L504 306"/><path data-line="3" d="M473 318L336 102"/>
           <path data-line="4" d="M228 366H370"/><path data-line="5" d="M370 422H228"/>

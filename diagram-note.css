@@ -1,0 +1,33 @@
+.diagram-note {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(var(--diagram-note-width, 320px), calc(100vw - 20px));
+  max-height: min(78vh, calc(100vh - 24px));
+  overflow: auto;
+  padding: 14px 42px 15px 16px;
+  color: var(--diagram-note-ink, #183630);
+  background: var(--diagram-note-paper, #faf8ef);
+  border: 1px solid var(--diagram-note-border, #a7b4a2);
+  border-inline-start: 4px solid var(--diagram-note-accent, #226d61);
+  box-shadow: 0 7px 22px #18363025;
+  font: 400 .95rem/1.5 var(--diagram-note-font, 'Public Sans', Arial, sans-serif);
+}
+.diagram-note h3 { margin: 0 0 5px; font: 650 1.28rem/1.15 var(--diagram-note-heading, 'Newsreader', Georgia, serif); }
+.diagram-note p { margin: 0; }
+.diagram-note p + p { margin-top: 8px; }
+.diagram-note-close {
+  position: absolute;
+  inset: 4px 4px auto auto;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 22px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.diagram-note-close:hover { background: #18363012; }
+.diagram-note-close:focus-visible { outline: 2px solid currentColor; }
+@media print { .diagram-note { display: none; } }

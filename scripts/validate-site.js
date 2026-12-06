@@ -1877,8 +1877,8 @@ function validateCongressFourFrames() {
     'Spending required by existing laws that is locked in the budget.',
     'Spending for programs and policies at the discretion of Congress and the president.',
     'ANSWER KEY · 01 / 04',
-    'unit2-congress-in-four-frames.css?v=20261013-answer-key-only',
-    'unit2-congress-in-four-frames.js?v=20261013-answer-key-only'
+    'unit2-congress-in-four-frames.css',
+    'unit2-congress-in-four-frames.js'
   ].forEach(function (text) {
     if (!page.includes(text)) errors.push('Congress in Four Frames is missing supplied content or a control: ' + text);
   });

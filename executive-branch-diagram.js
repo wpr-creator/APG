@@ -53,7 +53,25 @@
     tag.textContent = item===root?'Article II':depth===1?(family==='eop'?'Presidential support':family==='departments'?'Executive departments':'Agencies & other institutions'):item.kind==='department'?'Executive department':item.kind==='program'?'Program, service, or site':item.kind==='grouping'?'Related organizations':kindLabels[item.kind]||'Agency, bureau, or office';
     el.appendChild(tag);
     const heading=document.createElement(item===root?'h2':depth<=2?'h3':'h4');
-    heading.id=el.id+'-title';heading.textContent=item.title;el.setAttribute('aria-labelledby',heading.id);el.appendChild(heading);
+    heading.id=el.id+'-title';
+    el.setAttribute('aria-labelledby',heading.id);
+    heading.textContent=item.title;
+    if (window.DiagramNote) {
+      const titleButton = document.createElement('button');
+      titleButton.type = 'button';
+      titleButton.className = 'node-explain';
+      titleButton.textContent = item.title;
+      titleButton.setAttribute('aria-expanded', 'false');
+      titleButton.tabIndex = item === root ? 0 : -1;
+      titleButton.addEventListener('click', () => {
+        const path = nodePath(item.id);
+        const details = [item.desc];
+        if (path.length > 1) details.push('Place in the executive branch: ' + path.join(' → ') + '.');
+        window.DiagramNote.explain(titleButton, item.title, details);
+      });
+      heading.replaceChildren(titleButton);
+    }
+    el.appendChild(heading);
     const desc=document.createElement('p');desc.textContent=item.desc;el.appendChild(desc);
     const controls=document.createElement('div');controls.className='node-controls';
     if(item.url){const link=document.createElement('a');const label=linkLabels[item.linkType]||'Official page';link.className='node-source';link.href=item.url;link.textContent=label+' ↗';link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' for '+item.title);controls.appendChild(link);}
@@ -162,6 +180,7 @@
   function setResultsOpen(open){resultPanel.hidden=!open;frame.classList.toggle('has-results',open);}
   function selectNode(id){selectedId=id;highlight();showPath(id);setNodeUrl(id);resultList.querySelectorAll('button').forEach(button=>{const active=button.dataset.node===id;if(active){button.setAttribute('aria-current','true');const b=button.getBoundingClientRect(),r=resultList.getBoundingClientRect();if(b.top<r.top)resultList.scrollTop+=b.top-r.top;else if(b.bottom>r.bottom)resultList.scrollTop+=b.bottom-r.bottom;}else button.removeAttribute('aria-current');});}
   function focusNode(id,readable=true){
+    window.DiagramNote?.dismiss();
     const el=elements.get(id);if(!el||el.hidden)return;selectNode(id);
     if(readable){scale=Math.max(.45,Math.min(1.1,(vp.clientWidth-60)/el.offsetWidth));resize();}
     // A direct move keeps distant results predictable, including while typing on iPad.
@@ -175,6 +194,8 @@
     const hits=new Set(found);
     elements.forEach((el,id)=>{
       el.classList.toggle('hit',hits.has(id));el.classList.toggle('selected',id===selectedId);el.classList.remove('dim');
+      const explain = el.querySelector('.node-explain');
+      if (explain) explain.tabIndex = id === (selectedId ?? root.id) ? 0 : -1;
       el.querySelectorAll('.node-controls a,.node-controls button').forEach(control=>control.tabIndex=id===selectedId?0:-1);
     });
   }

@@ -8,10 +8,12 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="editorial-base.css">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="powers-in-motion.css?v=number-badges">
+<link rel="stylesheet" href="powers-in-motion.css?v=nearby-notes">
 <script defer src="course-data.js?v=20261119-executive-branch-resource"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<script defer src="powers-in-motion.js?v=short-notes"></script>
+<link rel="stylesheet" href="diagram-note.css?v=1">
+<script defer src="diagram-note.js?v=1"></script>
+<script defer src="powers-in-motion.js?v=nearby-notes"></script>
 </head>
 <body data-resource-lessons="2.1 2.3">
 <a class="skip" href="#main">Skip to diagram</a>
@@ -28,6 +30,7 @@
 <section class="powers-panel" aria-label="Checks and balances diagram details">
 <a id="all-checks" href="#all-checks" hidden>← All checks</a>
 <ul id="pair-legend" aria-label="Branch pair colors"></ul>
+<div id="powers-scenario">
 <p id="scenario-direction" class="label"></p>
 <h2 id="scenario-title"></h2>
 <p id="scenario-summary" aria-live="polite" hidden></p>
@@ -40,6 +43,7 @@
 <button type="button" id="previous">Previous</button>
 <button type="button" id="play">Play sequence</button>
 <button type="button" id="next">Next step</button>
+</div>
 </div>
 
 </section>
