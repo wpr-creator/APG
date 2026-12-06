@@ -10,6 +10,7 @@
   border: 0;
   background: none;
 }
+.iron-return { display: inline-block; margin: 0 0 14px; color: var(--teal); font: 500 .8rem/1.3 "IBM Plex Mono", monospace; text-underline-offset: .2em; }
 .iron-opening h1 { margin: 0; font-size: clamp(32px, 5vw, 66px); line-height: 1; }
 .iron-opening h1 span { color: var(--teal); }
 .iron-workspace { border: 1px solid #a7b4a2; background: #f9f8ef; }
@@ -39,7 +40,7 @@
 .iron-map-shell { background: #f7f8f1; }
 #iron-figures {
   padding: clamp(12px, 2.2vw, 28px) 0;
-  background: radial-gradient(ellipse at 50% 22%, #fafbf4, #e7ede0 90%);
+  background: #f4f1e7;
 }
 .iron-layout[hidden], .iron-network-view[hidden], #example-actions[hidden],
 .iron-toolbar button[hidden], #iron-inspector[hidden], .iron-source[hidden],
@@ -47,10 +48,10 @@
 .iron-stage, .iron-network-view { max-width: 1070px; margin-inline: auto; padding-inline: 24px; }
 .iron-map, .iron-network-map { position: relative; height: clamp(445px, 59vw, 615px); isolation: isolate; }
 .iron-map svg, .iron-network-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.iron-outline { fill: #d8e3d6; fill-opacity: .5; stroke: #7d9381; stroke-width: 2; }
-.iron-map svg path[data-line] { stroke: #38695d; stroke-width: 4; fill: none; marker-end: url(#iron-arrow); }
-.iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #98492f; }
-.iron-map svg path[data-line].active { stroke: #a23e2b; stroke-width: 6; }
+.iron-outline { fill: #e5e9dd; fill-opacity: .6; stroke: none; }
+.iron-map svg path[data-line] { stroke: #226d61; stroke-width: 2.5; fill: none; marker-end: url(#iron-arrow); }
+.iron-map svg path[data-line]:is([data-line="1"], [data-line="3"], [data-line="5"]) { stroke: #a9442e; }
+.iron-map svg path[data-line].active { stroke: #183630; stroke-width: 4; }
 
 .iron-trace-layer { z-index: 3; pointer-events: none; overflow: visible; }
 .iron-trail { fill: #ffdc9d; stroke: #713928; stroke-width: 2; opacity: 0; }
@@ -62,7 +63,7 @@
   width: 25%;
   text-align: center;
   padding: 6px;
-  background: radial-gradient(ellipse, #e8ede0 48%, transparent 76%);
+  background: #f4f1e7;
 }
 .actor-congress { top: 0; width: 34%; left: 50%; transform: translateX(-50%); }
 .actor-agency { top: 71%; left: 0; }
@@ -73,7 +74,7 @@
   text-transform: uppercase;
   letter-spacing: .045em;
 }
-.actor strong { font: 650 22px/1.1 'Public Sans', sans-serif; }
+.actor strong { font: 650 24px/1.1 'Newsreader', Georgia, serif; }
 .actor-mark { display: block; width: clamp(114px, 14vw, 174px); height: 78px; object-fit: contain; }
 .actor .actor-mark { margin-bottom: 5px; }
 .actor-mark.actor-badge {
@@ -90,13 +91,13 @@
   position: absolute;
   z-index: 2;
   transform: translate(-50%, -50%);
-  border: 2px solid currentColor;
+  border: 1px solid currentColor;
   border-radius: 50%;
   inline-size: 38px;
   block-size: 38px;
   padding: 0;
   color: var(--ink);
-  background: #e8ede0;
+  background: #f4f1e7;
   font: 650 20px/1.15 'Public Sans', sans-serif;
   white-space: nowrap;
   cursor: pointer;
@@ -129,7 +130,7 @@
 .iron-network-hub {
   grid-area: 2 / 2; z-index: 1; justify-self: center;
   max-width: 245px; padding: 16px;
-  background: #e8ede0; text-align: center;
+  background: #f4f1e7; text-align: center;
   font: 650 34px/1.03 'Newsreader', Georgia, serif;
 }
 #iron-network-actors { display: contents; }
@@ -144,7 +145,7 @@
   width: 100%; padding: 8px;
   border: 1px solid transparent;
   border-radius: 4px;
-  background: radial-gradient(ellipse, #e8ede0 52%, transparent 79%);
+  background: #f4f1e7;
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -200,3 +201,17 @@
 }
 
 .actor-mark.mark-on-dark { background: #183630; border-radius: 4px; padding: 8px; }
+
+/* Exchange names read alongside the arrows. The numbers match the key below. */
+#arrow-labels .iron-arrow-number{font:600 15px/1 'IBM Plex Mono',monospace}
+#arrow-labels .iron-arrow-caption{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:max-content;max-width:clamp(105px,15vw,195px);padding:3px 6px;
+  background:#f4f1e7;color:#183630;white-space:normal;font:600 13px/1.2 'Public Sans',sans-serif;
+}
+#arrow-labels :is(.arrow-0,.arrow-1,.arrow-5) .iron-arrow-caption{right:calc(100% + 6px);text-align:right}
+#arrow-labels :is(.arrow-2,.arrow-3,.arrow-4) .iron-arrow-caption{left:calc(100% + 6px);text-align:left}
+#arrow-labels button[aria-pressed=true] .iron-arrow-caption{box-shadow:inset 0 -1px #226d61}
+@media(max-width:760px){
+  #arrow-labels .iron-arrow-caption{display:none}
+}

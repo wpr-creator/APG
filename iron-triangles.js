@@ -494,7 +494,11 @@ function renderScenario(index, animate = false) {
     const [from, to] = directions[i];
     const direction = current.actors[from] + ' → ' + current.actors[to];
     const numberedLabel = (i + 1) + '. ' + label;
-    arrowButtons[i].textContent = i + 1;
+    const number = element('span', i + 1);
+    number.className = 'iron-arrow-number';
+    const caption = element('span', label);
+    caption.className = 'iron-arrow-caption';
+    arrowButtons[i].replaceChildren(number, caption);
     arrowButtons[i].setAttribute('aria-label', numberedLabel + ' · ' + direction);
     const item = element('li', '');
     item.append(element('h3', numberedLabel), element('strong', direction), element('p', explanation));
