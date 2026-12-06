@@ -30,12 +30,14 @@
   color: var(--venn-navy);
 }
 .unit-1 .page {
-  width: min(1050px, 92%);
+  width: min(1320px, 92%);
   margin-inline: auto;
   padding: clamp(16px, 2vw, 26px) 0 52px;
 }
 .page-head {
   position: static;
+  width: min(100%, 1100px);
+  margin-inline: auto;
   padding: 0 0 16px;
   border: 0;
   background: transparent;
@@ -135,7 +137,7 @@
 }
 @media (min-width: 801px) {
   .venn.is-interactive {
-    width: min(100%, max(770px, calc((100svh - 265px) / .68)));
+    width: min(100%, max(840px, calc((100svh - 240px) / .68)));
     margin-inline: auto;
   }
 }
@@ -207,4 +209,28 @@
   .is-interactive .power-example { min-height: 21px; padding-block: 2px; font-size: 11px; }
   .is-interactive .power-list + .power-example { margin-top: 2px; }
   .is-interactive .venn-shared .power-list { column-gap: 2px; }
+}
+
+@media (min-width: 801px) {
+  .is-interactive .venn-region h2 {
+    margin-bottom: clamp(8px, 1cqw, 15px);
+    font-size: clamp(27px, 3.45cqw, 43px);
+  }
+  .is-interactive .power-list {
+    row-gap: clamp(3px, .55cqw, 8px);
+    margin-top: 3px;
+  }
+  .is-interactive .power-example {
+    min-height: clamp(32px, 3.5cqw, 46px);
+    font-size: clamp(16px, 1.95cqw, 25px);
+  }
+  .is-interactive .power-example-item {
+    font-size: clamp(16px, 1.9cqw, 25px);
+  }
+  .is-interactive .power-list + .power-example { margin-top: clamp(7px, .85cqw, 12px); }
+  .unit-1 #diagram-note {
+    --diagram-note-width: 390px;
+    font-size: clamp(17px, 1.3vw, 21px);
+  }
+  .unit-1 #diagram-note h3 { font-size: clamp(23px, 1.75vw, 29px); }
 }
