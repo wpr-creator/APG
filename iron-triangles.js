@@ -409,12 +409,22 @@ function positionResult() {
   const top = Math.max(shell.top, document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0);
   const bottom = Math.min(shell.bottom, window.innerHeight);
   const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-  const side = sides.find(({x}) => x >= shell.left + gap && x + panel.width <= shell.right - gap);
+  const occupied = [...mapShell.querySelectorAll('.actor, .iron-topic, .iron-arrow-caption, #arrow-labels button, .network-actor-heading, .iron-network-hub')]
+    .filter(node => !selectedControl.contains(node))
+    .map(node => node.getBoundingClientRect());
+  const sidePositions = sides.filter(({x}) => x >= shell.left + gap && x + panel.width <= shell.right - gap)
+    .flatMap(({x, y}) => [y, middleY - panel.height + gap, middleY - gap].map(candidate => ({
+      x, y: clamp(candidate, top + gap, bottom - panel.height - gap)
+    })));
+  // Keep the note close to the selected control while leaving other labels readable.
+  const overlap = ({x, y}) => occupied.reduce((area, rect) => area
+    + Math.max(0, Math.min(x + panel.width, rect.right) - Math.max(x, rect.left))
+    * Math.max(0, Math.min(y + panel.height, rect.bottom) - Math.max(y, rect.top)), 0);
+  const side = sidePositions.sort((a, b) => overlap(a) - overlap(b))[0];
   const x = side?.x ?? clamp(middleX - panel.width / 2, shell.left + gap, shell.right - panel.width - gap);
   const above = control.top - panel.height - gap;
   const below = control.bottom + gap;
-  const vertical = below + panel.height <= bottom || above < top ? below : above;
-  const y = side ? clamp(side.y, top + gap, bottom - panel.height - gap) : vertical;
+  const y = side?.y ?? (below + panel.height <= bottom || above < top ? below : above);
   inspector.style.left = (x - shell.left) + 'px';
   inspector.style.top = (y - shell.top) + 'px';
 }
