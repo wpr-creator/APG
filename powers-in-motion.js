@@ -9,7 +9,7 @@
   // Each path points from the institution acting to the one receiving the action.
   const scenarios = {
     veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:'Veto',labelPosition:.35,title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
-      ['Congress passes the bill','The House and Senate pass the same text and send it to the president.'],
+      ['Congress passes the bill','The House and Senate pass the same text and send it to the president.','send-bill'],
       ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
       ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
     ]},
@@ -19,35 +19,42 @@
       ['The threshold decides','If both chambers reach two-thirds of those voting, with a quorum present, the bill becomes law despite the veto. Otherwise, the override fails.','override']
     ]},
     nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:'Nominate|judges',labelPosition:.32,title:'A president nominates a judge',source:constitution+'article-2/',steps:[
-      ['A federal judgeship opens','The president selects a nominee for an Article III court.','nomination'],
-      ['The Senate considers the nomination','The Senate can give or withhold its consent. The House does not vote on judicial confirmation.','confirmation'],
+      ['A federal judgeship opens','The president selects a nominee for an Article III court and sends the nomination to the Senate.','send-nomination'],
+      ['The Senate considers the nomination','The Senate can give or withhold its consent. The House does not vote on judicial confirmation.','senate-consent'],
       ['The president can appoint','If the Senate consents, the president can appoint the judge. The judge may then decide cases independently.','nomination']
     ]},
     confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:'Confirm judges',labelPosition:.5,title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
-      ['The president sends a nomination','The president sends the nomination to the Senate for its consent.'],
-      ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','confirmation'],
+      ['The president sends a nomination','The president sends the nomination to the Senate for its consent.','send-nomination'],
+      ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','senate-consent'],
       ['Consent opens the way to appointment','Confirmation lets the president complete the appointment. It does not give the Senate control over how the judge rules.','nomination']
     ]},
     'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:'Review federal|laws',labelPosition:.5,title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
-      ['A dispute reaches a court','A party in a case argues that a federal statute conflicts with the Constitution.'],
+      ['A dispute reaches a court','A party in a case argues that a federal statute conflicts with the Constitution.','courts'],
       ['The court weighs the conflict','If the Constitution and the law conflict, the court applies the Constitution. This is judicial review.','review-law'],
-      ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.']
+      ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.','congress']
     ]},
     'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:'Review executive|actions',labelPosition:.50,title:'A court reviews executive action',source:constitution+'article-3/',steps:[
-      ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.'],
+      ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.','courts'],
       ['The court decides the legal issue','A court with jurisdiction may block unlawful action through an appropriate remedy. The details depend on the case.','review-action'],
-      ['The executive can respond','The administration may appeal or revise its action to address the ruling.']
+      ['The executive can respond','The administration may appeal or revise its action to address the ruling.','president']
     ]},
     impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:'Impeach and|remove judges',labelPosition:.5,title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
-      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','impeachment'],
-      ['The Senate holds a trial','Conviction requires two-thirds of senators present.','impeachment'],
+      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','congress'],
+      ['The Senate holds a trial','Conviction requires two-thirds of senators present.','congress'],
       ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.','impeachment']
     ]},
     funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Agency|funding',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
-      ['The executive proposes a program','The administration may ask Congress to fund a new program.'],
+      ['The executive proposes a program','The administration may ask Congress to fund a new program.','request-funding'],
       ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.','funding'],
-      ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.']
+      ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.','president']
     ]}
+  };
+
+  const storyRoutes = {
+    'send-bill': {from:'congress', to:'president', path:'M138 352 Q176 233 287 142'},
+    'send-nomination': {from:'president', to:'congress', path:'M254 139 Q102 181 100 352'},
+    'senate-consent': {from:'congress', to:'president', path:'M138 352 Q176 233 287 142'},
+    'request-funding': {from:'president', to:'congress', path:'M254 139 Q102 181 100 352'}
   };
 
   const groups = [
@@ -133,6 +140,12 @@
     edge.append(badge,label);
     edges.set(id,edge);
   }
+  const storyEdge = graphic('g', {class:'map-edge story-edge', 'aria-hidden':'true'});
+  const storyLine = graphic('path', {class:'edge-line', pathLength:1, 'marker-end':'url(#active-head)'});
+  const storyPulse = graphic('path', {class:'edge-pulse', pathLength:1});
+  storyEdge.append(storyLine, storyPulse);
+  storyEdge.style.display = 'none';
+  svg.append(storyEdge);
   for (const [id,branch] of Object.entries(branches)) {
     const node = graphic('a',{href:'#'+branch.default,class:'map-node','aria-label':branch.name+' · explore a check'});
     node.append(graphic('rect',{x:branch.x-97,y:branch.y-63,width:194,height:117,rx:4}));
@@ -144,11 +157,27 @@
     nodes.set(id,node);
   }
 
-  let id, position = 0, timer = null;
+  let id, position = 0, timer = null, paused = false, completed = false;
+  const play = $('play');
   function stop() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = null;
-    $('play').textContent = 'Play sequence';
+    paused = false;
+    play.textContent = completed ? 'Replay sequence' : 'Play sequence';
+  }
+
+  function advance() {
+    timer = setTimeout(() => {
+      if (position === scenarios[id].steps.length - 1) {
+        completed = true;
+        stop();
+        $('step-number').textContent = 'Sequence complete · ' + scenarios[id].steps.length + ' steps';
+        return;
+      }
+      position++;
+      render();
+      advance();
+    }, 5500);
   }
   let stepMotion;
   function render() {
@@ -160,11 +189,20 @@
     $('scenario-step').hidden = overview;
     const steps = overview ? [['','']] : scenarios[id].steps;
     const [heading,description,action] = steps[position];
-    const direction = action ? scenarios[action] : null;
+    const transfer = storyRoutes[action];
+    const direction = scenarios[action] ?? transfer;
+    const initiatingBranch = direction?.from ?? (branches[action] ? action : null);
+    storyEdge.classList.remove('is-acting');
+    storyEdge.style.display = transfer ? '' : 'none';
+    if (transfer) {
+      storyEdge.classList.add('is-active');
+      storyLine.setAttribute('d', transfer.path);
+      storyPulse.setAttribute('d', transfer.path);
+    }
     $('scenario-title').textContent = overview ? '' : (checkNumbers.indexOf(id) + 1) + '. ' + scenarios[id].label.replace('|',' ');
     $('scenario-summary').textContent = overview ? '' : groupByCheck.get(id).summary;
     $('scenario-summary').hidden = overview;
-    $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : '';
+    $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : initiatingBranch ? branches[initiatingBranch].name : '';
     $('step-number').textContent = overview ? '' : 'Step '+(position+1)+' of '+steps.length;
     $('play').parentElement.hidden = overview;
     $('step-title').textContent = heading;
@@ -179,7 +217,7 @@
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length-1;
     for (const [key,node] of nodes) {
-      node.classList.toggle('is-source',key === direction?.from);
+      node.classList.toggle('is-source',key === initiatingBranch);
       node.classList.toggle('is-target',key === direction?.to);
       node.classList.remove('is-receiving');
     }
@@ -194,6 +232,11 @@
         nodes.get(direction.to)?.classList.add('is-receiving');
       }
     }
+    if (transfer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      storyEdge.getBoundingClientRect();
+      storyEdge.classList.add('is-acting');
+      nodes.get(transfer.to)?.classList.add('is-receiving');
+    }
     window.DiagramNote?.position();
     for (const [key,link] of choices) {
       if (key === id) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
@@ -201,8 +244,11 @@
   }
   const scenarioPanel = $('powers-scenario');
   const scenarioHome = scenarioPanel.parentElement;
+  const workspace = scenarioHome.closest('.powers-workspace');
   function select() {
+    workspace.classList.remove('is-tracing');
     window.DiagramNote?.dismiss();
+    completed = false;
     stop();
     const key = location.hash.slice(1);
     id = Object.hasOwn(scenarios,key) ? key : 'all-checks';
@@ -235,18 +281,38 @@
     select();
     document.querySelector('.map-edge')?.focus({preventScroll:true});
   });
-  $('previous').addEventListener('click',() => { stop(); position--; render(); });
-  $('next').addEventListener('click',() => { stop(); position++; render(); });
-  $('play').addEventListener('click',() => {
-    if (timer) { stop(); return; }
-    position = 0;
-    render();
-    $('play').textContent = 'Pause sequence';
-    timer = setInterval(() => {
-      position++;
+  for (const [control, offset] of [[$('previous'), -1], [$('next'), 1]]) {
+    control.addEventListener('click', () => {
+      completed = false;
+      stop();
+      position += offset;
       render();
-      if (position === scenarios[id].steps.length-1) stop();
-    },5500);
+    });
+  }
+  play.addEventListener('click', () => {
+    if (timer !== null) {
+      stop();
+      paused = true;
+      play.textContent = 'Resume sequence';
+      return;
+    }
+    if (!paused) position = 0;
+    if (matchMedia('(min-width: 841px)').matches) {
+      // Use the existing side column during replay so the moving arrows stay visible.
+      window.DiagramNote?.dismiss();
+      workspace.classList.add('is-tracing');
+      const {top, bottom} = svg.getBoundingClientRect();
+      const headerBottom = document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0;
+      if (top < headerBottom || bottom > innerHeight) {
+        window.scrollBy({top: workspace.getBoundingClientRect().top - headerBottom - 10, behavior:'instant'});
+      }
+      play.focus({preventScroll:true});
+    }
+    paused = false;
+    completed = false;
+    render();
+    play.textContent = 'Pause sequence';
+    advance();
   });
   select();
 })();

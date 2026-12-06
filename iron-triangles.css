@@ -235,3 +235,10 @@
   stroke-width: 1px;
   opacity: .45;
 }
+
+.iron-workspace { scroll-margin-top: 96px; }
+.iron-workspace.is-tracing .iron-map { height: clamp(400px, calc(100svh - 230px), 615px); }
+.iron-map svg path[data-line].is-traced:not(.active) { stroke-width: 3.5; }
+.actor.is-sending strong { text-decoration: underline 2px #226d61; text-underline-offset: .22em; }
+.actor.is-receiving strong { text-decoration: underline 2px #a9442e; text-underline-offset: .22em; }
+#iron-result p + p, #iron-result p + h3 { margin-top: 5px; }

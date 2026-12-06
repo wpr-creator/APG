@@ -10,6 +10,11 @@ const scenarios = [
       ['Lobbying & support', 'Pushes for policies and rallies political support.'],
       ['Rules & enforcement', 'Writes and enforces rules that affect the group.'],
       ['Data & comments', 'Shares industry or community data and comments on proposed rules.']
+    ],
+    actions: [
+      ['Review an agency program', [0, 1, 2, 3], 'Congress can use evidence from the agency and the interest group to decide whether to change the program.'],
+      ['Write a new rule', [4, 5, 1, 2], 'The agency can use public comments to revise its approach and explain how the rule fits the authority Congress granted.'],
+      ['Push for a policy change', [3, 0, 4], 'An interest group can bring its concerns to lawmakers. Congress may change the agency’s authority, and the agency then works within the law.']
     ]
   },
   {
@@ -25,9 +30,9 @@ const scenarios = [
       ['Flight data', 'Airlines could send the FAA reports showing when a warning worked, went off by mistake, or failed to appear.']
     ],
     actions: [
-      ['Hold a safety hearing', [0, 1, 3], 'Lawmakers could compare FAA incident data with what carriers report and then propose changes to federal law. A hearing can expose gaps, but the hearing itself does not change a rule.'],
-      ['Propose an alert requirement', [4, 5], 'The FAA could propose requiring new cockpit alerts. Airlines could flag installation or training constraints. A phased rollout could ease implementation while delaying some benefits.'],
-      ['Ask for a longer phase-in', [5, 3, 0], 'A4A could ask the FAA and lawmakers for more time to equip aircraft. A longer phase-in may reduce disruptions but leaves some aircraft without the alerts for longer.']
+      ['Hold a safety hearing', [0, 1, 2, 3], 'Lawmakers could compare FAA incident data with what carriers report and then propose changes to federal law. A hearing can expose gaps, but the hearing itself does not change a rule.'],
+      ['Propose an alert requirement', [4, 5, 1, 2], 'The FAA could propose requiring new cockpit alerts. Airlines could flag installation or training constraints. A phased rollout could ease implementation while delaying some benefits.'],
+      ['Ask for a longer phase-in', [5, 1, 2, 3], 'A4A could ask the FAA and lawmakers for more time to equip aircraft. A longer phase-in may reduce disruptions but leaves some aircraft without the alerts for longer.']
     ],
     issueNetwork: [
       ["Congressional committee", "House Aviation Subcommittee", "Held a modernization hearing", "In March 2025, the subcommittee heard from airlines, controllers, and government auditors about the country’s air traffic control system. That put staffing and outdated equipment on the same hearing agenda.", 0, ["House hearing record", "https://transportation.house.gov/calendar/eventsingle.aspx?EventID=408260"]],
@@ -51,9 +56,9 @@ const scenarios = [
       ['Farm experience', 'Growers can give RMA harvest records and explain which paperwork would make a pilot impractical for smaller farms.']
     ],
     actions: [
-      ['Review coverage gaps', [0, 1, 3], 'The committee could compare participation data with testimony from growers. Expanding eligibility may help more farms manage risk and raise program costs.'],
-      ['Revise a pilot policy', [4, 5], 'RMA could use growers’ feedback to revise a pilot within existing authority. A program that fits more farms may also need stronger safeguards against inaccurate claims.'],
-      ['Propose simpler enrollment', [3, 5, 4], 'The alliance could ask lawmakers and RMA to simplify requirements. Easier enrollment can improve access, while fewer records may make eligibility harder to verify.']
+      ['Review coverage gaps', [0, 1, 2, 3], 'The committee could compare participation data with testimony from growers. Expanding eligibility may help more farms manage risk and raise program costs.'],
+      ['Revise a pilot policy', [4, 5, 1, 2], 'RMA could use growers’ feedback to revise a pilot within existing authority. A program that fits more farms may also need stronger safeguards against inaccurate claims.'],
+      ['Propose simpler enrollment', [3, 0, 4, 5], 'The alliance could ask lawmakers and RMA to simplify requirements. Easier enrollment can improve access, while fewer records may make eligibility harder to verify.']
     ],
     issueNetwork: [
       ["Congressional committee", "House Agriculture Committee", "Heard from growers", "In February 2025, the committee took testimony from farm groups, including a grower from Arroyo Grande, California. His testimony brought specialty crops into a hearing on the farm economy.", 0, ["House hearing record", "https://agriculture.house.gov/calendar/eventsingle.aspx?EventID=7839"]],
@@ -77,9 +82,9 @@ const scenarios = [
       ['Fees and input', 'Eligible companies pay application fees under federal law. PhRMA can also tell the FDA where applicants have trouble meeting review requirements.']
     ],
     actions: [
-      ['Review the fee program', [0, 1, 3], 'Members could compare FDA workload data with industry requests and revise the bill. More review resources could reduce delays, while lawmakers may ask for more public reporting about performance.'],
-      ['Update evidence guidance', [4, 5], 'The FDA could clarify the evidence it expects. Clear guidance can reduce rework, but some applicants may need time or resources to adjust.'],
-      ['Request review targets', [5, 3, 0], 'PhRMA could seek more predictable review timelines. Targets can help companies plan, while enough time is still needed to evaluate safety and effectiveness.']
+      ['Review the fee program', [0, 1, 2, 3], 'Members could compare FDA workload data with industry requests and revise the bill. More review resources could reduce delays, while lawmakers may ask for more public reporting about performance.'],
+      ['Update evidence guidance', [4, 5, 1, 2], 'The FDA could clarify the evidence it expects. Clear guidance can reduce rework, but some applicants may need time or resources to adjust.'],
+      ['Request review targets', [5, 1, 2, 3], 'PhRMA could seek more predictable review timelines. Targets can help companies plan, while enough time is still needed to evaluate safety and effectiveness.']
     ],
     issueNetwork: [
       ["Congressional subcommittee", "House Energy & Commerce Health Subcommittee", "Held a fee hearing", "In February 2022, lawmakers considered extending the FDA’s authority to collect fees from certain drug companies. The hearing gave FDA officials, companies, and doctors a place to explain what they wanted the bill to do.", 0, ["House hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=114371"]],
@@ -103,9 +108,9 @@ const scenarios = [
       ['Costs and comments', 'Manufacturers can send EPA estimates of how much pollution particular equipment would prevent and what installation would cost.']
     ],
     actions: [
-      ['Hold a standards hearing', [0, 1, 3], 'Lawmakers could hear about EPA’s scientific basis and concerns about compliance costs. Testimony can inform legislation while the agency remains bound by existing law.'],
-      ['Propose a rule', [4, 5], 'EPA could propose a rule and review comments about available technology. A staged approach could give facilities time to adjust while extending exposure to pollution.'],
-      ['Ask for more time', [3, 5, 0], 'NAM could seek more time to make equipment changes. Lawmakers and regulators would weigh those constraints against the health costs of delaying improvements.']
+      ['Hold a standards hearing', [0, 1, 2, 3], 'Lawmakers could hear about EPA’s scientific basis and concerns about compliance costs. Testimony can inform legislation while the agency remains bound by existing law.'],
+      ['Propose a rule', [4, 5, 1, 2], 'EPA could propose a rule and review comments about available technology. A staged approach could give facilities time to adjust while extending exposure to pollution.'],
+      ['Ask for more time', [3, 0, 4, 5], 'NAM could seek more time to make equipment changes. Lawmakers and regulators would weigh those constraints against the health costs of delaying improvements.']
     ],
     issueNetwork: [
       ["Congressional subcommittee", "House Energy & Commerce Environment Subcommittee", "Reviewed a draft bill", "In 2024, the subcommittee heard testimony on a draft bill changing how air quality standards would be reviewed and put into practice. The hearing gave lawmakers examples to consider before markup.", 0, ["House air quality hearing", "https://energycommerce.house.gov/events/environment-manufacturing-and-critical-materials-subcommittee-hearing-safeguarding-american-prosperity-and-people-s-livelihoods-legislation-to-modernize-air-quality-standards-1"]],
@@ -129,9 +134,9 @@ const scenarios = [
       ['Interference data', 'Carriers can submit measurements showing whether equipment on a nearby frequency would interfere with the proposed wireless service.']
     ],
     actions: [
-      ['Hold a spectrum hearing', [0, 1, 3], 'Lawmakers could compare the FCC’s technical plans with carriers’ demand for frequencies. Moving faster could expand service sooner and give existing users less time to adjust.'],
-      ['Set license conditions', [4, 5], 'The FCC could limit transmitter power to reduce interference. That could protect nearby users while requiring carriers to install more equipment.'],
-      ['Ask for more spectrum', [3, 0, 1], 'CTIA could press for additional auctions. The FCC could explain whether those frequencies are already needed for other services.']
+      ['Hold a spectrum hearing', [0, 1, 2, 3], 'Lawmakers could compare the FCC’s technical plans with carriers’ demand for frequencies. Moving faster could expand service sooner and give existing users less time to adjust.'],
+      ['Set license conditions', [4, 5, 1, 2], 'The FCC could limit transmitter power to reduce interference. That could protect nearby users while requiring carriers to install more equipment.'],
+      ['Ask for more spectrum', [3, 0, 1, 2], 'CTIA could press for additional auctions. The FCC could explain whether those frequencies are already needed for other services.']
     ],
     issueNetwork: [
       ["Congressional subcommittee", "House Communications and Technology Subcommittee", "Held a spectrum hearing", "In July 2019, the subcommittee held a hearing on how radio frequencies should be allocated. It heard from federal agencies and wireless companies, including smaller carriers.", 0, ["House spectrum hearing witness statements", "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797"]],
@@ -155,9 +160,9 @@ const scenarios = [
       ['Bank assessments', 'Insured banks contribute assessments to the fund. Their association can comment on a proposed rate and show how it might affect smaller banks.']
     ],
     actions: [
-      ['Review bank failures', [0, 1, 3], 'The committee could compare FDIC data with bankers’ accounts of deposit withdrawals. That could help lawmakers decide which accounts, if any, warrant broader coverage.'],
-      ['Revise assessment rates', [4, 5], 'The FDIC could propose changes to what banks pay. Higher assessments can strengthen the fund and raise costs for insured banks.'],
-      ['Ask for more coverage', [3, 0, 1], 'The association could ask for broader coverage for certain deposits. That could build depositor confidence and increase the fund’s exposure when banks fail.']
+      ['Review bank failures', [0, 1, 2, 3], 'The committee could compare FDIC data with bankers’ accounts of deposit withdrawals. That could help lawmakers decide which accounts, if any, warrant broader coverage.'],
+      ['Revise assessment rates', [4, 5, 1, 2], 'The FDIC could propose changes to what banks pay. Higher assessments can strengthen the fund and raise costs for insured banks.'],
+      ['Ask for more coverage', [3, 0, 1, 2], 'The association could ask for broader coverage for certain deposits. That could build depositor confidence and increase the fund’s exposure when banks fail.']
     ],
     issueNetwork: [
       ["Congressional committee", "House Financial Services Committee", "Compared coverage proposals", "At a November 2025 hearing, the committee considered changes to deposit insurance, including possible protection for more business deposits. It put costs and depositor confidence on the same agenda.", 0, ["Financial Services Committee hearing recap", "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=410910"]],
@@ -181,9 +186,9 @@ const scenarios = [
       ['Fleet data', 'A trucking company can submit dispatch records and explain how a proposed break rule would work on a long route.']
     ],
     actions: [
-      ['Question the hours rule', [0, 1, 3], 'Lawmakers could compare agency fatigue research with carrier schedules. The hearing could inform a legislative proposal or a request for the agency to revisit its rule.'],
-      ['Propose a rest rule', [4, 5], 'The agency could propose changing how drivers take rest breaks. More flexibility could help carriers handle delays, while poorly timed breaks could leave drivers more fatigued.'],
-      ['Ask for flexible breaks', [5, 3, 0], 'ATA could provide fleet data and ask regulators and lawmakers to consider different break schedules. Those proposals would still need to address safety risks.']
+      ['Question the hours rule', [0, 1, 2, 3], 'Lawmakers could compare agency fatigue research with carrier schedules. The hearing could inform a legislative proposal or a request for the agency to revisit its rule.'],
+      ['Propose a rest rule', [4, 5, 1, 2], 'The agency could propose changing how drivers take rest breaks. More flexibility could help carriers handle delays, while poorly timed breaks could leave drivers more fatigued.'],
+      ['Ask for flexible breaks', [5, 1, 2, 3], 'ATA could provide fleet data and ask regulators and lawmakers to consider different break schedules. Those proposals would still need to address safety risks.']
     ],
     issueNetwork: [
       ["Congressional subcommittee", "House Small Business Contracting and Workforce Subcommittee", "Heard from small trucking firms", "In November 2013, the subcommittee held a hearing on what new driving-hour rules meant for small businesses. It gave carriers and freight brokers a place to describe how the rules affected their work.", 0, ["House hearing on driving-hour rules", "https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593"]],
@@ -209,9 +214,9 @@ const scenarios = [
       ['Aircraft and updates', 'Lockheed Martin builds and delivers the aircraft and tells the program office how it plans to address problems found during production or testing.']
     ],
     actions: [
-      ['Hold a cost hearing', [0, 1, 3], 'The committee could compare the program office’s cost estimates with the contractor’s production plans. Lawmakers could then request more reporting or revise what the defense bill authorizes.'],
-      ['Review a delivery delay', [4, 5], 'The program office could ask the contractor to explain a delay and propose a revised schedule. Accepting a delay can give workers time to address problems, but the services would receive aircraft later.'],
-      ['Request a larger order', [3, 0, 1], 'The contractor could explain how larger orders might affect costs. Lawmakers and the program office would weigh those estimates against other defense needs.']
+      ['Hold a cost hearing', [0, 1, 2, 3], 'The committee could compare the program office’s cost estimates with the contractor’s production plans. Lawmakers could then request more reporting or revise what the defense bill authorizes.'],
+      ['Review a delivery delay', [4, 5, 1, 2], 'The program office could ask the contractor to explain a delay and propose a revised schedule. Accepting a delay can give workers time to address problems, but the services would receive aircraft later.'],
+      ['Request a larger order', [3, 0, 1, 2], 'The contractor could explain how larger orders might affect costs. Lawmakers and the program office would weigh those estimates against other defense needs.']
     ],
     source: ['Senate hearing on the F-35 Joint Strike Fighter program', 'https://www.armed-services.senate.gov/hearings/16-04-26-f-35-joint-strike-fighter-program-']
   },
@@ -242,8 +247,8 @@ const scenarios = [
       ['Rocket stages', 'Boeing delivers core stages to NASA and reports test results and production delays while the agency plans launches.']
     ],
     actions: [
-      ['Review the launch schedule', [0, 1, 3], 'Lawmakers can compare NASA’s schedule with what the contractor expects to deliver. They can request more reporting before deciding whether to change program direction.'],
-      ['Review a late delivery', [4, 5], 'NASA could ask for a revised delivery plan. Extra time could let the contractor finish testing while delaying when a launch can happen.']
+      ['Review the launch schedule', [0, 1, 2, 3], 'Lawmakers can compare NASA’s schedule with what the contractor expects to deliver. They can request more reporting before deciding whether to change program direction.'],
+      ['Review a late delivery', [4, 5, 1, 2], 'NASA could ask for a revised delivery plan. Extra time could let the contractor finish testing while delaying when a launch can happen.']
     ],
     source: ['NASA Artemis II press kit and contractor roles', 'https://www.nasa.gov/artemis-ii-press-kit/']
   },
@@ -261,8 +266,8 @@ const scenarios = [
       ['Kitchen feedback', 'Cafeteria staff can tell USDA which ingredients are available from suppliers and whether changing a menu would require equipment they do not have.']
     ],
     actions: [
-      ['Hold a school meals hearing', [0, 1, 3], 'Senators could compare USDA participation data with reports from cafeteria directors. A higher reimbursement could help schools cover food and staff costs while increasing federal spending.'],
-      ['Update meal standards', [4, 5], 'USDA can consider how schools would meet new standards. A gradual rollout gives kitchens time to adjust while taking longer to change what students are served.']
+      ['Hold a school meals hearing', [0, 1, 2, 3], 'Senators could compare USDA participation data with reports from cafeteria directors. A higher reimbursement could help schools cover food and staff costs while increasing federal spending.'],
+      ['Update meal standards', [4, 5, 1, 2], 'USDA can consider how schools would meet new standards. A gradual rollout gives kitchens time to adjust while taking longer to change what students are served.']
     ],
     source: ['School Nutrition Association testimony before Senate Agriculture', 'https://www.agriculture.senate.gov/imo/media/doc/Testimony_Bauscher.pdf']
   },
@@ -353,6 +358,39 @@ const trails = paths.map(path => {
 });
 let current = scenarios[0];
 let motion = [];
+let traceTimer = null;
+let traceAnchor = null;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const workspace = map.closest('.iron-workspace');
+const actorAt = index => actorControls[index].closest('.actor');
+
+function stopTrace() {
+  clearTimeout(traceTimer);
+  traceTimer = null;
+  traceAnchor = null;
+  traceButton.textContent = 'Trace action';
+  workspace.classList.remove('is-tracing');
+  paths.forEach(path => path.classList.remove('is-traced'));
+}
+
+function highlightExchange(index) {
+  for (const animation of motion) animation.cancel();
+  motion = [];
+  paths.forEach((path, i) => path.classList.toggle('active', i === index));
+  const direction = directions[index];
+  actorControls.forEach((_, role) => {
+    actorAt(role).classList.toggle('is-sending', direction?.[0] === role);
+    actorAt(role).classList.toggle('is-receiving', direction?.[1] === role);
+  });
+  if (!direction || reducedMotion.matches) return;
+  const {pulse, frames} = trails[index];
+  motion.push(pulse.animate(frames, {duration: 1250, easing: 'linear'}));
+  motion.push(actorAt(direction[1]).animate([
+    {filter: 'drop-shadow(0 0 0 transparent)'},
+    {filter: 'drop-shadow(0 0 13px #c38248)', offset: .32},
+    {filter: 'drop-shadow(0 0 0 transparent)'}
+  ], {duration: 500, delay: 1170, easing: 'ease-out'}));
+}
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -396,7 +434,7 @@ const arrowButtons = directions.map((_, i) => {
 function positionResult() {
   if (!selectedControl || inspector.hidden) return;
   const shell = mapShell.getBoundingClientRect();
-  const control = selectedControl.getBoundingClientRect();
+  const control = (traceAnchor ?? selectedControl).getBoundingClientRect();
   const panel = inspector.getBoundingClientRect();
   const gap = 10;
   const middleX = (control.left + control.right) / 2;
@@ -430,6 +468,7 @@ function positionResult() {
 }
 
 function showResult(title, explanation, active, trigger = null, source = null) {
+  stopTrace();
   if (trigger && trigger === selectedControl && trigger !== traceButton) {
     showResult('', '', []);
     return;
@@ -445,22 +484,7 @@ function showResult(title, explanation, active, trigger = null, source = null) {
     result.append(link);
   }
   positionResult();
-  for (const animation of motion) animation.cancel();
-  motion = [];
-  paths.forEach((path, i) => path.classList.toggle('active', active.includes(i)));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const [step, index] of active.entries()) {
-      const {pulse, frames} = trails[index];
-      const delay = step * 1020;
-      motion.push(pulse.animate(frames, {duration: 990, delay, easing: 'linear'}));
-      const recipient = actorControls[directions[index][1]].closest('.actor');
-      motion.push(recipient.animate([
-        {filter: 'drop-shadow(0 0 0 transparent)'},
-        {filter: 'drop-shadow(0 0 13px #c38248)', offset: .32},
-        {filter: 'drop-shadow(0 0 0 transparent)'}
-      ], {duration: 440, delay: delay + 905, easing: 'ease-out'}));
-    }
-  }
+  highlightExchange(active[0]);
 }
 
 const networkView = byId('iron-network-view');
@@ -533,7 +557,7 @@ function renderScenario(index, animate = false) {
     corner.classList.add('has-mark');
     corner.prepend(actorMark(current.actors[role], role, current.shortActors[role]));
   });
-  byId('example-actions').hidden = isBase;
+  byId('example-actions').hidden = !current.actions?.length;
   actionControl.replaceChildren(...(current.actions || []).map(([title], i) => new Option(title, i)));
   list.replaceChildren();
   current.exchanges.forEach(([label, explanation], i) => {
@@ -573,8 +597,45 @@ caseControl.addEventListener('change', () => {
   renderScenario(Number(caseControl.value), true);
 });
 traceButton.addEventListener('click', () => {
-  const [title, affected, explanation] = current.actions[Number(actionControl.value)];
-  showResult(title, explanation, affected, traceButton);
+  if (traceTimer !== null) {
+    showResult('', '', []);
+    return;
+  }
+  const [title, route, outcome] = current.actions[Number(actionControl.value)];
+  const [starter] = directions[route[0]];
+  showResult(title, 'Starts with ' + current.actors[starter] + '.', [], traceButton);
+  workspace.classList.add('is-tracing');
+  if (map.getBoundingClientRect().bottom > innerHeight) {
+    const headerBottom = document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0;
+    window.scrollBy({top: workspace.getBoundingClientRect().top - headerBottom - 10, behavior: 'instant'});
+  }
+  actorAt(starter).classList.add('is-sending');
+  traceButton.textContent = 'Stop trace';
+  positionResult();
+
+  function nextStep(step) {
+    if (step === route.length) {
+      traceTimer = null;
+      traceButton.textContent = 'Replay trace';
+      highlightExchange();
+      paths.forEach((path, index) => path.classList.toggle('is-traced', route.includes(index)));
+      result.replaceChildren(element('p', 'Trace complete · ' + route.length + ' exchanges'),
+        element('h3', title), element('p', outcome));
+      positionResult();
+      return;
+    }
+    const index = route[step];
+    const [from, to] = directions[index];
+    const [label, description] = current.exchanges[index];
+    traceAnchor = arrowButtons[index];
+    paths.forEach((path, i) => path.classList.toggle('is-traced', route.slice(0, step).includes(i)));
+    highlightExchange(index);
+    result.replaceChildren(element('p', 'Step ' + (step + 1) + ' of ' + route.length + ' · ' + title),
+      element('h3', label), element('p', current.actors[from] + ' → ' + current.actors[to]), element('p', description));
+    positionResult();
+    traceTimer = setTimeout(() => nextStep(step + 1), 5000);
+  }
+  traceTimer = setTimeout(() => nextStep(0), 2200);
 });
 byId('iron-close').addEventListener('click', () => {
   const trigger = selectedControl;

@@ -105,3 +105,8 @@ body:has(.powers) { --diagram-note-width: 375px; --diagram-note-paper: #f3f0e8; 
 #diagram-note #scenario-step { min-height: 0; padding: 12px; }
 #diagram-note #scenario-step h3 { font-size: 1.22rem; }
 #diagram-note #powers-scenario .step-buttons button { min-height: 38px; padding-inline: 8px; }
+.story-edge { pointer-events: none; }
+.story-edge .edge-line { stroke-dasharray: 9 5; }
+@media (min-width: 841px) {
+  .powers-workspace.is-tracing #branch-map { max-height: calc(100svh - 125px); }
+}
