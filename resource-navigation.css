@@ -48,3 +48,28 @@ body[data-lesson] .case-links a>.resource-destination{margin-left:0;font:400 11p
 body[data-lesson] .case-links a>.apg-arrow{margin-left:auto}
 body[data-library-reader] .case-page>.course-breadcrumb{width:100%;max-width:76ch;margin-inline:auto;font:400 17px/1.8 'Public Sans',Arial,sans-serif}
 body[data-library-reader] .case-page>.course-breadcrumb ol{font:400 12px/1.6 'Public Sans',Arial,sans-serif}
+
+.resource-lesson-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .75rem;
+  padding-inline: max(4.5%, calc((100% - 1310px) / 2));
+  background: #f3f0e8;
+  border-bottom: 1px solid #cbc9bc;
+  color: #226d61;
+  font: 500 .875rem/1.5 'Public Sans', Arial, sans-serif;
+}
+.resource-lesson-return a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.resource-lesson-return a:focus-visible {
+  outline: 2px solid #a9442e;
+  outline-offset: 2px;
+}
+@media print { .resource-lesson-return { display: none; } }

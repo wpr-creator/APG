@@ -1,5 +1,5 @@
 @import url('course-finish.css?v=20261113-complete');
-@import url('resource-navigation.css?v=20261113-resources');
+@import url('resource-navigation.css?v=resource-lessons');
 @import url('course-typography.css?v=20261113-readers');
 @import url('course-fonts.css?v=20261113-complete');
 /* Shared navigation for the design previews. */
@@ -157,4 +157,17 @@ body .preview-header .course-nav-options a {
 @media(max-width:650px) {
   .course-nav-dropdown summary { font-size:13px; }
   .course-nav-options { position:static; min-width:0; box-shadow:none; }
+}
+
+body:has(> .preview-header) .review-hub-fallback { display: none; }
+.pool-header .pool-controls, .briefing-header .course-choice-label { margin-inline-start: auto; }
+body.course-slide-deck {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.course-slide-deck > .reveal {
+  flex: 1;
+  height: auto;
+  min-height: 0;
 }

@@ -5,7 +5,6 @@
   const filename = location.pathname.split('/').pop() || 'index.html';
   if(/^unit[3-5]\.html$/.test(filename)||/^unit[12]-reference\.html$/.test(filename)||['agenda.html','extensions.html','presidential-library.html','presidential-yearbook.html'].includes(filename)) document.body.classList.add('course-reference-page');
   const main = document.querySelector('main,.doc-page');
-  if (!main) return;
   const lessonMatch = filename.match(/^lesson-([12])-(\d)\.html$/);
   const unitMatch = filename.match(/^unit([12])\.html$/);
   const reader = document.body.hasAttribute('data-library-reader');
@@ -18,6 +17,44 @@
       const hero=main.querySelector('.doc-hero,.page-hero,.document-hero,.reader-hero,.case-hero');if(hero)hero.after(contents);
     }
   }
+  async function addLessonReturns() {
+    let lessons = document.body.dataset.resourceLessons?.split(' ') ?? [];
+    if (filename === 'reflecting-pool.html' || filename === 'harrison-briefing.html') {
+      const params = new URLSearchParams(location.search);
+      const assigned = params.get('lesson') || params.get('practice');
+      if (!assigned) return;
+      try {
+        const response = await fetch(new URL('pool-lessons.json', root));
+        const catalog = await response.json();
+        lessons = catalog.filter(entry => entry.id === assigned || entry.practice === assigned)
+          .map(entry => entry.id);
+      } catch (_) { return; }
+    }
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const links = lessons.flatMap(lesson => {
+      if (!/^[012]\.[1-6]$/.test(lesson) || lesson === '2.5' || lesson === '2.6') return [];
+      const href = lesson.startsWith('0.')
+        ? new URL('index.html#gov-0', root)
+        : new URL('lesson-' + lesson.replace('.', '-') + '.html', root);
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = lesson.startsWith('0.') ? 'Unit 0 · First Bell' : 'Lesson ' + lesson;
+      return [link];
+    });
+    if (!links.length) return;
+    const match = links.find(link => referrer?.origin === link.origin && referrer.pathname === link.pathname);
+    const returns = document.createElement('nav');
+    returns.className = 'resource-lesson-return';
+    returns.setAttribute('aria-label', 'Back to lesson');
+    const arrow = document.createElement('span');
+    arrow.textContent = '←';
+    arrow.setAttribute('aria-hidden', 'true');
+    returns.append(arrow, ...(match ? [match] : links));
+    document.querySelector('.preview-header')?.after(returns);
+  }
+  addLessonReturns();
+  if (!main) return;
+
   if (lessonMatch || unitMatch || reader || filename === 'units.html') {
     const breadcrumb=document.createElement('nav');breadcrumb.className='course-breadcrumb';breadcrumb.setAttribute('aria-label','Breadcrumb');
     const list=document.createElement('ol');

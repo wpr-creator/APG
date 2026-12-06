@@ -4,7 +4,7 @@
   let header = document.querySelector('.preview-header');
   if (!header) {
     document.querySelectorAll('body > header, body > nav, body > .course-header').forEach(element => {
-      if (element.matches('nav, .site-header, .course-header, .course-shell, .page-header') || element.querySelector('.header-brand, .header-inner')) element.classList.add('course-header-replaced');
+      if (element.matches('nav, .site-header, .course-header, .course-shell, .page-header, .game-header') || element.querySelector('.header-brand, .header-inner')) element.classList.add('course-header-replaced');
     });
     header = document.createElement('header');
     header.className = 'preview-header';
@@ -128,7 +128,7 @@
   searchScript.src = new URL('course-search.js?v=clean-links',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=clean-links',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=resource-lessons',root).href;
   document.head.appendChild(resourceScript);
   header.querySelectorAll('.preview-exit').forEach(link => {
     link.href = new URL('exit-ticket.html',root).href;
