@@ -1,16 +1,17 @@
 // Optional APG game hook. Public play keeps working without a classroom wrapper.
+const guestPlay = typeof location !== 'undefined' && new URLSearchParams(location.search).get('guest') === '1';
 let classroom;
 let completed = false;
 
 function notifyCompletion() {
-  if (!completed || !classroom) return;
+  if (guestPlay || !completed || !classroom) return;
   window.parent.postMessage({
     type: 'apg-game-complete',
     nonce: classroom.nonce
   }, classroom.origin);
 }
 
-if (window.parent !== window) {
+if (!guestPlay && window.parent !== window) {
   window.addEventListener('message', event => {
     if (event.source !== window.parent ||
         !/^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/.test(event.origin) ||

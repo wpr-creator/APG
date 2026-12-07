@@ -49,6 +49,7 @@ function checkHeaders(directory) {
   else if(filename.endsWith('.html')) {
    const html=fs.readFileSync(filename,'utf8');
    const relativeGame=path.relative(root,filename).split(path.sep).join('/');
+   if(relativeGame==='bill-to-regulation.html'){assert(html.includes('href="lesson-2-4.html"'),'Game entrance must return to lesson');assert(html.includes('games/bill-to-regulation/board.css'),'Game entrance must use game styles');continue;}
    if(relativeGame==='games/bill-to-regulation/index.html'){assert(html.includes('href="../../lesson-2-4.html"'),'Board game must retain lesson return');assert(/href="board\.css(?:\?[^"]*)?"/.test(html),'Board game must retain immersive styles');continue;}
    if(relativeGame==='games/bill-to-regulation/bureaucratic-simulator.html'){assert(html.includes('href="index.html"'),'End office game must return to main case');assert(html.includes('href="desk.css"'),'Office game must retain desk styles');continue;}
    if (entry.name === 'teacher-diagrams.html') continue; // Shelved teacher tool.

@@ -37,3 +37,9 @@ Deploy as **Web app**, running as the school account that owns or can edit the s
 Try the deployed link with a student account covered by the roster. Finish the actual game and check the private tab. Reload and finish again, confirm the row count stays the same, and test that an account outside the school is denied. If school policy prevents the app from seeing a school account, the screen rejects access. See [Google's Apps Script deployment guide](https://developers.google.com/apps-script/guides/web) and [session identity reference](https://developers.google.com/apps-script/reference/base/session).
 
 The tracker is for completion credit. The game reports its finishing state from the browser, so this workflow does not verify answers or grades on the server.
+
+## Red Tape entry and guest play
+
+`bill-to-regulation.html` offers Class check-in and Play as a guest for ordinary public visits. Keep the deployed school's `GAME_URL` pointing to that stable URL: embedded visits bypass the chooser and open the game directly, so the existing classroom handshake continues. The lesson resource now points to the public chooser; the existing direct school assignment URL remains valid. No Apps Script redeployment or broader access is needed for this change.
+
+Guest play uses `games/bill-to-regulation/?guest=1`, a separate browser save, and no period/name selection. Explicit guest mode refuses classroom completion in both the game and shared bridge, including when a school nonce arrives. The guest route is practice, without class completion credit. Keep class and guest modes separate when changing the game’s final success hook.
