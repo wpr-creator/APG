@@ -1,7 +1,11 @@
 {
   "tool": "Built-in image_gen",
   "date": "2026-12-07",
-  "winScene": {"file":"win-desk.webp","source":"/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-2c8147ea-903f-4b18-bac8-c1830d953afc.png","prompt":"Use case: illustration-story. Asset type: winning scene background for a bureaucratic office desk game, landscape 3:2. First-person view of an adult government office worker relaxing in a desk chair after finishing a long case. Their two sensible brown office shoes and trouser legs are propped on the far right edge of a worn wooden desk, soles angled away from viewer, no face or hands. Warm afternoon light through tall Washington DC office windows, tasteful stone architecture outside, paperwork now neatly stacked, red rubber stamp, old desk phone and a coffee mug. A folded newspaper lies prominently on the left/center desk with a large completely BLANK warm cream rectangular front-page headline area facing the viewer, reserved for HTML headline overlay. NO legible text anywhere. Polished painterly 3D editorial illustration with rich believable material texture, quiet celebratory relief and dry office humor. Not dark horror, not childish cartoon, not photoreal snapshot, not vector. Clear composition, no logos, flags, slogans or graphics in blank headline area. Full rectangular image filled edge-to-edge, no border."},
+  "winScene": {
+    "file": "win-desk.webp",
+    "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-2c8147ea-903f-4b18-bac8-c1830d953afc.png",
+    "prompt": "Use case: illustration-story. Asset type: winning scene background for a bureaucratic office desk game, landscape 3:2. First-person view of an adult government office worker relaxing in a desk chair after finishing a long case. Their two sensible brown office shoes and trouser legs are propped on the far right edge of a worn wooden desk, soles angled away from viewer, no face or hands. Warm afternoon light through tall Washington DC office windows, tasteful stone architecture outside, paperwork now neatly stacked, red rubber stamp, old desk phone and a coffee mug. A folded newspaper lies prominently on the left/center desk with a large completely BLANK warm cream rectangular front-page headline area facing the viewer, reserved for HTML headline overlay. NO legible text anywhere. Polished painterly 3D editorial illustration with rich believable material texture, quiet celebratory relief and dry office humor. Not dark horror, not childish cartoon, not photoreal snapshot, not vector. Clear composition, no logos, flags, slogans or graphics in blank headline area. Full rectangular image filled edge-to-edge, no border."
+  },
   "assets": [
     {
       "file": "desk-handset.webp",
@@ -13,5 +17,25 @@
       "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-d3f906e5-1146-40fb-bdac-84bdf360efa5.png",
       "prompt": "Use case: stylized-concept. Asset type: transparent PNG game prop. Generate ONE open gray office laptop seen straight-on with slight elevated view so the keyboard and base are visible. Whole laptop isolated fully within frame, screen rectangular and nearly facing viewer, no hands or desk. Screen is solid very dark muted green, blank for HTML signal bars to overlay. Keyboard dark gray detailed keys without legible text. Warm slightly worn office game art, hand-painted 3D editorial realism, tactile brushed plastic, subtle scratches, believable proportions and soft dimensional highlights. Clearly illustrated, not a photograph, not childish cartoon, not flat vector. Truly transparent background, no baked floor shadow, no surrounding objects, logos, words or symbols. Crisp game component."
     }
-  ]
+  ],
+  "animatedWin": {
+    "tool": "Built-in image_gen",
+    "files": [
+      {
+        "file": "win-desk-clear.webp",
+        "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-b02e5560-6472-4e60-a639-b15deaece6e9.png",
+        "prompt": "Remove only the shoes and legs from the original win scene; reconstruct the desk and chair. Preserve the newspaper, office, camera and lighting."
+      },
+      {
+        "file": "win-shoes-oxfords.webp",
+        "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-770bf5dc-1b6e-41bf-a8e5-779c3b057bc7.png",
+        "prompt": "Extract only the original shoe and trouser legs onto a transparent full 3:2 canvas. Preserve original right/bottom positions for animation over the separate desk."
+      },
+      {
+        "file": "win-shoes-loafers.webp",
+        "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-19ad58b1-da97-42e2-9b9d-a832391b4ebc.png",
+        "prompt": "Replace the transparent shoe-and-leg cutout with a woman\u2019s oxblood leather loafers, dark socks and tailored charcoal trousers. Preserve exact 3:2 full-canvas positions, transparency, painterly texture and upper-left lighting. No background, text, body or head."
+      }
+    ]
+  }
 }
