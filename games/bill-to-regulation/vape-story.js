@@ -6,8 +6,8 @@ const scenes={
   "entrance": {
     "institution": "CASE 004 / VAPE PACKAGING & RECORDS ACT",
     "title": "Congress wants to reduce teen vaping.",
-    "why": "A bill would make vape companies use clear labels and explain their packaging choices. Follow what happens before a rule can be enforced.",
-    "changed": "Congress sets the job. FDA works out the details. Companies make changes. Inspectors check them.",
+    "why": "Congress is considering a bill to reduce teen vaping. The bill would require vape companies to clearly label their products. Follow the bill as it becomes a law, then follow the Food and Drug Administration (FDA) as it writes and carries out the rules.",
+    "changed": "Congress passes the law. FDA writes the detailed rules. Companies change their products to follow the rules. FDA inspectors check whether they did.",
     "routes": [
       {
         "id": "enter",
@@ -18,9 +18,9 @@ const scenes={
   },
   "problem": {
     "institution": "PUBLIC PROBLEM → CONGRESS",
-    "title": "What is in that package?",
-    "why": "A vape package looks like a candy wrapper. Its nickname hides the flavor, and the store page uses another name. Students send photos to Congress.",
-    "changed": "The problem: people cannot easily tell what the product is. Congress considers a law.",
+    "title": "This is a vape package, but it looks like candy.",
+    "why": "The box says “Candy Cloud” and shows candy pictures. It does not clearly say that it contains a nicotine vape. The company’s online store uses a different name for the same product.",
+    "changed": "Young people send Congress photos of these packages and store pages. Congress considers a law requiring clearer labels and company records that identify each product.",
     "routes": [
       {
         "id": "continue",
@@ -31,14 +31,14 @@ const scenes={
   },
   "congress": {
     "institution": "CONGRESS / A NEW LAW",
-    "title": "Congress passes the law. How much help does FDA get?",
-    "why": "The law tells FDA to require clear vape labels and company records, and decide whether to limit candy-style packaging. FDA chooses the details and deadline.",
-    "changed": "Roll for the team Congress funds. A smaller team may have to wait between studies and inspections.",
+    "title": "How many staff members will FDA have?",
+    "why": "Congress is ready to pass a law telling FDA to write rules for vape labels and packaging. Congress also provides money for FDA staff.",
+    "changed": "Roll the die to determine how many staff members FDA has available. These staff members will research the problem and inspect companies.",
     "routes": [
       {
         "id": "staffing",
-        "label": "Roll for FDA’s team",
-        "effect": "1–3: 6 staff blocks. 4–6: 9. The same law applies."
+        "label": "Determine FDA’s staffing",
+        "effect": "Roll 1, 2 or 3 for six FDA staff members. Roll 4, 5 or 6 for nine FDA staff members."
       }
     ]
   },
@@ -46,7 +46,7 @@ const scenes={
     "institution": "CONGRESS → FDA",
     "title": "The bill becomes law.",
     "why": "The House and Senate passed the bill. The President signed it. Now FDA has DELEGATED AUTHORITY: power Congress gave it to do this job.",
-    "changed": "Staffing roll: undefined. Larger team: 9 staff blocks. More work can happen at once.",
+    "changed": "FDA now has staff available to research the problem and inspect companies.",
     "routes": [
       {
         "id": "continue",
@@ -71,13 +71,13 @@ const scenes={
   "priority": {
     "institution": "PRESIDENT → FDA",
     "title": "The President wants this done sooner.",
-    "why": "Move one staff block to research now, or save it for later work.",
-    "changed": "You can move staff. You cannot skip required public comments.",
+    "why": "The President wants FDA to finish its research sooner. FDA can assign another staff member to research, but that leaves fewer people available for inspections.",
+    "changed": "The President can direct FDA’s work within the law. FDA must still allow public comments.",
     "routes": [
       {
         "id": "parallel",
         "label": "Move staff to research now",
-        "effect": "More research help now; fewer inspection slots later."
+        "effect": "Assign another staff member to research. Fewer staff members will be available for inspections."
       },
       {
         "id": "staged",
@@ -89,8 +89,8 @@ const scenes={
   "research": {
     "institution": "FDA RESEARCH / EVIDENCE",
     "title": "Which questions should FDA study first?",
-    "why": "One team checks packages and store pages. Another checks the packages again and studies how long changes would take.",
-    "changed": "Use the reports to draft a workable rule. Each study leaves some questions open.",
+    "why": "FDA researchers examine vape labels and online store pages. They also study how long companies would need to change their packages and records.",
+    "changed": "FDA uses the research to write its proposed rule. Researchers must also explain what their studies did not examine.",
     "routes": [
       {
         "id": "visibility",
@@ -99,16 +99,16 @@ const scenes={
       },
       {
         "id": "feasibility",
-        "label": "Check packages again and study the schedule",
-        "effect": "Learn about company work time; online questions remain."
+        "label": "Check package labels and study how long changes would take",
+        "effect": "Study how much time companies need to change labels and records. This study does not check online stores."
       }
     ]
   },
   "returns": {
     "institution": "FDA RESEARCH → DRAFT REQUIREMENTS",
-    "title": "The research is back.",
-    "why": "The team has findings to use in the draft rule. Keep the reports together while the copier takes its time.",
-    "changed": "Staff blocks left: 0. Next: decide what the draft rule will require. The research used staff blocks that are no longer available for inspections.",
+    "title": "The researchers have finished their reports.",
+    "why": "Copy the research reports so the FDA employees writing the proposed rule can read them. Keep each finding with the explanation of what the study did not examine.",
+    "changed": "Staff members available: 0. Next: decide what the draft rule will require. The research used staff members that are no longer available for inspections.",
     "routes": [
       {
         "id": "continue",
@@ -120,8 +120,8 @@ const scenes={
   "scope": {
     "institution": "FDA / WHAT THE DRAFT COVERS",
     "title": "Packages only—or store pages too?",
-    "why": "The package says Strawberry, but the store page calls the same vape Candy Cloud. Should the draft require them to match?",
-    "changed": "A broader rule changes more things. FDA needs evidence and time for companies to prepare.",
+    "why": "The package says “Strawberry,” but the online store calls the same product “Candy Cloud.” FDA considers requiring stores to use the same product information as the package.",
+    "changed": "If the rule includes online stores, stores will need to update their product pages as well as companies updating their packages.",
     "routes": [
       {
         "id": "dry",
@@ -137,14 +137,14 @@ const scenes={
   },
   "measure": {
     "institution": "FDA / RECORD-CHECK METHOD",
-    "title": "Must every file link be fixed right away?",
-    "why": "FDA will check 20 products. Require every package-to-file link to match, or allow one missing link with a dated plan to fix it.",
-    "changed": "Clear flavor and nicotine labels still matter. If FDA bans candy pictures, those pictures must come off every checked package.",
+    "title": "How will FDA check the company’s records?",
+    "why": "Each package has a code, such as V17. FDA checks whether that code matches the company’s record for the product.",
+    "changed": "FDA also checks whether the label clearly identifies a nicotine vape and names its flavor.",
     "routes": [
       {
         "id": "stop",
-        "label": "Fix every file link before passing",
-        "effect": "No missing links in the 20-product check."
+        "label": "Require every package code to match the company record",
+        "effect": "Every code in the 20-product check must identify a matching company record."
       },
       {
         "id": "impact",
@@ -199,9 +199,9 @@ const scenes={
   },
   "finding": {
     "institution": "PUBLIC COMMENT → FDA RESEARCH",
-    "title": "The flavor name passed. The candy picture stayed.",
-    "why": "A research team submits photos of 20 packages. Some clearly name the flavor but still look like candy. A name-only check missed the pictures.",
-    "changed": "FDA goes back to research to check this evidence.",
+    "title": "The label names the flavor, but the package still shows candy.",
+    "why": "Researchers submit photos of 20 packages. The labels say “Strawberry” and show the correct package code, but some packages still show candy pictures. Checking only the flavor name did not catch that problem.",
+    "changed": "FDA asks another research team to check the pictures before deciding whether to change the proposed rule.",
     "routes": [
       {
         "id": "continue",
@@ -212,9 +212,9 @@ const scenes={
   },
   "glare": {
     "institution": "FDA RESEARCH / REPLICATION",
-    "title": "The second team finds the same gap.",
-    "why": "The second check also finds candy pictures that the name check missed. FDA can add a rule against candy pictures or keep the narrower draft and explain why.",
-    "changed": "These findings come from 20 packages—not every product.",
+    "title": "A second study confirms that the candy pictures were missed.",
+    "why": "Another research team finds the same problem. FDA considers adding a rule against candy pictures. If FDA keeps its original rule instead, it must explain why.",
+    "changed": "The researchers checked 20 packages. Their findings do not describe every vaping product on the market.",
     "routes": [
       {
         "id": "add",
@@ -223,7 +223,7 @@ const scenes={
       },
       {
         "id": "retain",
-        "label": "Keep the name-and-label rule",
+        "label": "Keep the rule focused on clear nicotine and flavor labels",
         "effect": "Explain why it stays narrower. Keep studying the pictures."
       }
     ]
@@ -267,7 +267,7 @@ const scenes={
   "returned": {
     "institution": "FDA → REVISED PROPOSAL",
     "title": "Back to public comments.",
-    "why": "You added online store pages. That changes what stores and companies must do.",
+    "why": "FDA added a requirement for online store pages. Stores and companies would now have to make changes that the original proposal did not require.",
     "changed": "People need a chance to respond to the new part. The earlier comments stay in the file.",
     "routes": [
       {
@@ -376,17 +376,17 @@ const scenes={
   "funding": {
     "institution": "CONGRESS / POWER OF THE PURSE",
     "title": "Congress adds staff—with a spending limit.",
-    "why": "A later funding bill passes both chambers and is signed. This APPROPRIATION pays for two more inspection staff blocks.",
+    "why": "The House and Senate pass another funding bill, and the President signs it. This APPROPRIATION pays for two more FDA staff members to inspect companies.",
     "changed": "Use the money for inspections, not publicity. This is Congress’s POWER OF THE PURSE.",
     "routes": [
       {
         "id": "current",
-        "label": "Use both staff blocks now",
+        "label": "Use both staff members now",
         "effect": "More inspections this round."
       },
       {
         "id": "split",
-        "label": "Save one staff block for follow-up",
+        "label": "Save one staff member for follow-up",
         "effect": "Less help now; one block ready to check later corrections."
       }
     ]
@@ -407,7 +407,7 @@ const scenes={
   "implementation": {
     "institution": "FDA / IMPLEMENTATION",
     "title": "Time to put the rule to work.",
-    "why": "IMPLEMENTATION means turning the law into action. FDA sends instructions and assigns staff. Companies start making changes.",
+    "why": "IMPLEMENTATION means carrying out the law and the final rule. FDA gives companies instructions and assigns inspectors. Companies change their labels, store pages and records.",
     "changed": "The instructions explain the rule. They cannot add a secret new requirement.",
     "routes": [
       {
@@ -425,8 +425,8 @@ const scenes={
   "adaptation": {
     "institution": "FDA / INSPECTION SCHEDULE",
     "title": "FDA schedules inspections. Companies prepare.",
-    "why": "FDA assigns each inspection to this round or the next. Companies use the same time to fix their labels, store pages and records.",
-    "changed": "The company changes the package. FDA—not the company—schedules and performs the inspections.",
+    "why": "FDA assigns inspectors to check companies. Companies prepare their labels, store pages and records before the deadline.",
+    "changed": "FDA performs the inspections. Companies are responsible for making the required changes.",
     "routes": [
       {
         "id": "continue",
@@ -456,8 +456,8 @@ const scenes={
   "testReturn": {
     "institution": "FDA INSPECTOR / PRODUCT RECORDS",
     "title": "Does this company meet the rule?",
-    "why": "Compare the results with the checks you chose earlier.",
-    "changed": "Check the company’s supporting records before deciding.",
+    "why": "Compare the inspection results with the requirements in FDA’s final rule.",
+    "changed": "FDA must check the company’s records before deciding whether the company broke the rule.",
     "routes": [
       {
         "id": "continue",
@@ -469,8 +469,8 @@ const scenes={
   "records": {
     "institution": "FDA → COMPANY RECORDS",
     "title": "A report is missing.",
-    "why": "Ask the company to send it. Then finish checking the file.",
-    "changed": "A missing attachment alone does not prove the company failed the product check.",
+    "why": "The company did not send a required report. FDA asks the company to send it before the inspector finishes checking the evidence.",
+    "changed": "A missing report does not, by itself, prove that the company’s packages fail the rule.",
     "routes": [
       {
         "id": "continue",
@@ -508,8 +508,8 @@ const scenes={
   "compliant": {
     "institution": "FDA / COMPLIANCE FINDING",
     "title": "FDA’s check now passes.",
-    "why": "The checked packages and records meet the rule, including any allowed follow-up plan.",
-    "changed": "Keep the result. Other companies and open reports still need attention.",
+    "why": "The packages and records that FDA checked meet the final rule. FDA records the result instead of inventing a violation.",
+    "changed": "FDA keeps the inspection results and continues checking other companies.",
     "routes": [
       {
         "id": "continue",
@@ -522,7 +522,7 @@ const scenes={
     "institution": "NEW REPORT / LIMITS OF THE RULE",
     "title": "A new report raises a different problem.",
     "why": "The report concerns something this rule does not cover. FDA keeps it for research.",
-    "changed": "FDA cannot punish a company under a requirement that does not exist.",
+    "changed": "FDA cannot punish a company for breaking a requirement that the rule does not contain.",
     "routes": [
       {
         "id": "reopen",
@@ -641,16 +641,16 @@ const scenes={
   }
 };
 function describe(s){const c=s.case,k=s.choices,p=c.rule||c.plan;const v=JSON.parse(JSON.stringify(scenes[s.node]));if(!v)throw Error('Unknown case step.');
-if(s.node==='statute')v.changed='Staffing roll: '+k.staffRoll+'. '+(k.resources===6?'Small team: 6 staff blocks. Some research may wait.':'Larger team: 9 staff blocks. More work can happen at once.');
-if(s.node==='returns')v.changed='Research reports: '+Object.values(c.research).map(x=>x.title).join(', ')+'. Staff blocks left: '+c.capacity+'. '+(c.deferredResearch?'Some research waited for more staff.':'Staff used here cannot also do inspections.');
+if(s.node==='statute')v.changed='You rolled '+k.staffRoll+'. FDA has '+k.resources+' staff members available. '+(k.resources===6?'Some studies may have to wait until staff are available.':'FDA can assign more people to research and inspections at the same time.');
+if(s.node==='returns')v.changed='Research reports: '+Object.values(c.research).map(x=>x.title).join(', ')+'. FDA has '+c.capacity+' staff members still available for other work. '+(c.deferredResearch?'Some research waited for more staff.':'Staff used here cannot also do inspections.');
 if(s.node==='proposal')v.changed='Draft: '+policy(c.proposal||c.plan)+' People can still ask FDA to change it.';
 if(s.node==='timingReview')v.why='The company’s work schedule says the added checks need extra people to finish in 18 months. FDA examines that evidence.';
 if(s.node==='coverage'){v.routes=c.plan.conditions==='wet'?[route('keep','Keep online store pages in the rule','Use matching flavor names and package codes.')]:[route('keep','Keep the rule on packages only','Explain the online gap.'),route('expand','Add online store pages','Publish the added requirement and ask for comments.')];}
 if(s.node==='adoption')v.changed='Final rule: '+policy(c.plan)+' The rule takes effect after 30 days; companies must meet it by the '+c.plan.deadline+'-month deadline.';
-if(s.node==='hearing')v.why='The committee asks why FDA chose '+p.deadline+' months and how its '+(c.law?.resources||0)+' starting staff blocks were used.';
+if(s.node==='hearing')v.why='The committee asks why FDA gave companies '+p.deadline+' months to make changes and how FDA assigned its '+(c.law?.resources||0)+' staff members.';
 if(s.node==='adaptation')v.changed='Companies have '+p.deadline+' months to prepare. They change the packages; FDA schedules and performs the inspections.';
 if(s.node==='inspection')v.why=(c.company?.name||'A company')+' reported package changes. FDA can inspect that company or begin with a routine check elsewhere.';
-if(s.node==='newRisk'){v.why='The report concerns '+(c.risk?.kind||'a different marketing practice')+'. Keep it for research.';v.routes=p.conditions==='dry'&&!c.amendment&&!(c.penalty&&!c.penalty.paid)?[route('reopen','Study online store pages','Research, draft and comments would reopen.'),route('continue','Keep the report for research')]:[route('continue','Keep the report for research')];}
+if(s.node==='newRisk'){v.why=p.conditions==='dry'?'Someone reports misleading information on an online store page. The current rule only covers packages, so FDA keeps the report for new research.':'Someone reports a retailer using an influencer to promote vaping products. The current rule covers packages and store pages, not influencer promotions. FDA keeps this report for new research.';v.routes=p.conditions==='dry'&&!c.amendment&&!(c.penalty&&!c.penalty.paid)?[route('reopen','Study online store pages','Research, draft and comments would reopen.'),route('continue','Keep the report for research')]:[route('continue','Keep the report for research')];}
 if(s.node==='end'){const e=J.publicEffect(c);v.title=c.penalty?.paid?'Case closed. The company corrected the problem.':'Case closed. The checked company meets the rule.';v.why=e.public;v.changed=e.checked+(c.penalty?.paid?' The FINE payment is recorded too.':' No FINE was due.');}
 v.place='office';v.phase=c.phase;return v;}
 function summary(s){const c=s.case;return{law:c.law?.text||'Congress is considering the vape packaging and records bill.',requirement:c.rule?policy(c.rule)+' Effective 30 days after publication.':c.proposal?policy(c.proposal):c.phase>=3?policy(c.plan):'What the rule covers, how FDA checks it, and the deadline are still open.',status:c.rule?'ADOPTED REGULATION':c.proposal?'PROPOSED REGULATION':'POLICY QUESTIONS',rounds:c.round,authority:'Congress gave FDA DELEGATED AUTHORITY for this job. FDA must stay within the law.',results:c.cycles.map(x=>x.result),checks:c.checks.map(x=>x.kind),history:c.versions,notes:c.notes};}
@@ -659,7 +659,7 @@ case 'entrance':s.node='problem';break;case 'problem':s.node='congress';break;
 case 'congress':if(!Number.isInteger(input.staffRoll)||input.staffRoll<1||input.staffRoll>6)throw Error('Roll once for the staffing assignment.');k.staffRoll=input.staffRoll;k.resources=input.staffRoll<=3?6:9;send('prepareBill',{resources:k.resources,problemAttached:true});send('passBill');send('signLaw');s.node='statute';break;
 case 'statute':s.node='agency';break;
 case 'agency':for(const [id,tray]of Object.entries({duty:'duty',details:'delegated',procedure:'duty',school:'outside'}))send('route',{id,tray});send('lead',{id:'engineer'});send('accept');s.node=J.nextEvent(s.case)?'priority':'research';break;
-case 'priority':k.priority=action;send('answerCheck',{priority:action,links:['law'],note:action==='parallel'?'Move one staff block to research now. That leaves less help for inspections later. Public comments still happen.':'Keep staff for the later work. Research may wait, but public comments still happen.'});s.node='research';break;
+case 'priority':k.priority=action;send('answerCheck',{priority:action,links:['law'],note:action==='parallel'?'Move one staff member to research now. That leaves less help for inspections later. Public comments still happen.':'Keep staff for the later work. Research may wait, but public comments still happen.'});s.node='research';break;
 case 'research':k.research=action;for(const id of action==='visibility'?['day','night','wet']:['day','cost'])study(id);send('finishResearch');s.node='returns';break;
 case 'returns':s.node='scope';break;case 'scope':k.coverage=action;s.node='measure';break;case 'measure':k.measure=action;s.node='timing';break;
 case 'timing':k.deadline=Number(action);send('plan',{conditions:k.coverage,measure:k.measure,deadline:k.deadline,glare:!!s.case.plan.glare,note:'Propose '+policy({conditions:k.coverage,measure:k.measure,deadline:k.deadline,glare:false})+' using the research and its limits.',links:Object.keys(s.case.research).map(id=>'study:'+id)});send('publishProposal',{parts:['text','record','invitation']});s.node='proposal';break;
@@ -677,7 +677,7 @@ case 'summons':s.node='hearing';break;
 case 'hearing':{const e=J.nextEvent(s.case);send('answerCheck',{links:e.kind==='court'?e.gaps:['timing','law'],note:note()+' The committee asks questions. Congress must pass a law to change the funding.'});s.node=eventNode();break;}
 case 'petition':{s.judicialSeen=true;const q=s.case;if(action==='amend'){k.glare='add';q.plan.glare=true;q.rule.glare=true;q.rule.note+=' FDA adds the rule against candy pictures, a change the original proposal already covered.';q.finals.push(JSON.parse(JSON.stringify(q.rule)));q.versions.push({kind:'agency-amendment-after-record-return',...q.rule});}const record={kind:'court',closed:true,note:action==='amend'?'The court asked for clearer reasons. FDA used the repeated study to add the picture rule, an option already in the proposal. The court did not choose the rule.':'The court asked for clearer reasons. FDA kept the narrower rule, explained its limits and kept studying pictures. The court did not choose the rule.',links:['law','study:glare','responses']};q.checks.push(record);q.log.push(record.note);q.versions.push({kind:'judicial-record-supplement',note:record.note,policy:{...q.rule}});s.node='judicialReturn';s.returns++;break;}
 case 'judicialReturn':s.node=s.case.funding?'implementation':'funding';break;
-case 'funding':s.case.funding={enacted:true,purpose:'product-record inspections only',allocation:2,split:action,corrected:false};s.case.capacity+=action==='split'?1:2;s.case.followUpReserve=action==='split'?1:0;s.case.checks.push({kind:'appropriation',closed:true,note:'A later APPROPRIATION pays for two inspection staff blocks; '+action+' staffing plan selected.'});s.node='funds';break;
+case 'funding':s.case.funding={enacted:true,purpose:'product-record inspections only',allocation:2,split:action,corrected:false};s.case.capacity+=action==='split'?1:2;s.case.followUpReserve=action==='split'?1:0;s.case.checks.push({kind:'appropriation',closed:true,note:'A later APPROPRIATION pays for two inspection staff members; '+action+' staffing plan selected.'});s.node='funds';break;
 case 'funds':s.case.funding.corrected=true;s.case.checks.push({kind:'funds',closed:true,note:'FDA removed a publicity charge from the inspection budget. That checks spending, not whether a company followed the package rule.'});s.node='implementation';break;
 case 'implementation':k.monitor=action;send('implement',{monitor:action,delivered:['text','guidance','protocol','calendar']});s.node='adaptation';break;
 case 'adaptation':s.node='inspection';break;
@@ -688,7 +688,7 @@ case 'violation':send('assessPenalty');s.node='penaltyNotice';break;
 case 'penaltyNotice':send('notifyPenalty');s.node='companyResponse';break;
 case 'companyResponse':send('respondPenalty',{response:action});s.node=action==='review'?'penaltyReview':'correction';break;
 case 'penaltyReview':send('reviewPenalty');s.node='correction';break;
-case 'correction':if(s.case.followUpReserve){s.case.followUpUsed=s.case.followUpReserve;s.case.log.push('FDA used the saved staff block to check the company’s correction.');s.case.followUpReserve=0;}if(J.requiredTasks(s.case.rule).length>J.slots(s.case))send('crew',{id:'extra'});for(const id of J.requiredTasks(s.case.rule))if(!s.case.build.tasks.includes(id))send('fit',{id});send('returnCorrection');s.returns++;s.node='followUp';break;
+case 'correction':if(s.case.followUpReserve){s.case.followUpUsed=s.case.followUpReserve;s.case.log.push('FDA used the saved staff member to check the company’s correction.');s.case.followUpReserve=0;}if(J.requiredTasks(s.case.rule).length>J.slots(s.case))send('crew',{id:'extra'});for(const id of J.requiredTasks(s.case.rule))if(!s.case.build.tasks.includes(id))send('fit',{id});send('returnCorrection');s.returns++;s.node='followUp';break;
 case 'followUp':testAll();send('finding',{recordsAttached:true});s.node='compliant';break;
 case 'compliant':send('referRisk');s.node='newRisk';break;
 case 'newRisk':if(action==='reopen'){send('reopenRisk');s.returns++;s.node='reopenedResearch';}else{send('closeMonitoring');s.node='record';}break;

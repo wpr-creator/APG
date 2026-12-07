@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Three instructional package photographs used at the public problem, draft, comment finding, final rule, company preparation and inspection steps.",
+  "shared_prompt": "Scientific-educational square product photograph. One upright rectangular cardboard box containing a vaping product, seen slightly from the front-right on a plain light gray background with a soft shadow. Neutral classroom evidence photograph; realistic paperboard and ink. No people, device in use, real brands, strength or health claims, or advertising aesthetic. Box fills 80 percent of the square.",
+  "variants": [
+    {"file": "original-vape-package.png", "prompt": "Confusing original package. Front reads CANDY CLOUD. Large illustration of two wrapped sweets and a strawberry. Small bottom wording BERRY BLAST. Muted pink and dark gray on cream paperboard. No NICOTINE VAPE label and no batch code."},
+    {"file": "labelled-vape-package.png", "prompt": "Revised nicotine label while candy pictures remain. Front top reads NICOTINE VAPE in large plain black letters; lower wording STRAWBERRY; bottom line BATCH V17. Modest drawing of two wrapped sweets and a strawberry between text. Cream paperboard, black type and muted pink illustration."},
+    {"file": "no-candy-vape-package.png", "prompt": "Further revised package after candy-picture removal. Plain cream paperboard and black type with thin gray rules. Top NICOTINE VAPE; middle STRAWBERRY; bottom BATCH V17. No candy, strawberry or other pictures, and no decorative pattern."}
+  ]
+}
