@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "date": "2026-12-07",
+  "winScene": {"file":"win-desk.webp","source":"/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-2c8147ea-903f-4b18-bac8-c1830d953afc.png","prompt":"Use case: illustration-story. Asset type: winning scene background for a bureaucratic office desk game, landscape 3:2. First-person view of an adult government office worker relaxing in a desk chair after finishing a long case. Their two sensible brown office shoes and trouser legs are propped on the far right edge of a worn wooden desk, soles angled away from viewer, no face or hands. Warm afternoon light through tall Washington DC office windows, tasteful stone architecture outside, paperwork now neatly stacked, red rubber stamp, old desk phone and a coffee mug. A folded newspaper lies prominently on the left/center desk with a large completely BLANK warm cream rectangular front-page headline area facing the viewer, reserved for HTML headline overlay. NO legible text anywhere. Polished painterly 3D editorial illustration with rich believable material texture, quiet celebratory relief and dry office humor. Not dark horror, not childish cartoon, not photoreal snapshot, not vector. Clear composition, no logos, flags, slogans or graphics in blank headline area. Full rectangular image filled edge-to-edge, no border."},
+  "assets": [
+    {
+      "file": "desk-handset.webp",
+      "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-aafac94a-0998-410e-8d56-2310df4665bb.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG game prop for a warm, slightly worn bureaucratic office desk game. Generate ONE dark red-brown vintage corded telephone HANDSET ONLY, viewed from directly above, horizontal, earpiece at left and mouthpiece at right, natural chunky curved shape. Polished hand-painted 3D editorial realism, tactile bakelite plastic, fine scuffs, gentle highlights, dimension and believable proportions. Clearly illustrated, not photoreal photograph, not flat vector, not childish. Entire handset inside image with small safe margin, no cord, no base, no words, no extra objects. Truly transparent background, no baked backdrop or floor shadow; subtle self-shading on object only. Make a usable crisp draggable game component."
+    },
+    {
+      "file": "desk-laptop.webp",
+      "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-d3f906e5-1146-40fb-bdac-84bdf360efa5.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG game prop. Generate ONE open gray office laptop seen straight-on with slight elevated view so the keyboard and base are visible. Whole laptop isolated fully within frame, screen rectangular and nearly facing viewer, no hands or desk. Screen is solid very dark muted green, blank for HTML signal bars to overlay. Keyboard dark gray detailed keys without legible text. Warm slightly worn office game art, hand-painted 3D editorial realism, tactile brushed plastic, subtle scratches, believable proportions and soft dimensional highlights. Clearly illustrated, not a photograph, not childish cartoon, not flat vector. Truly transparent background, no baked floor shadow, no surrounding objects, logos, words or symbols. Crisp game component."
+    }
+  ]
+}
