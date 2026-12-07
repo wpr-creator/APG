@@ -64,3 +64,13 @@ main:before{filter:grayscale(1)}
 .board-key{justify-content:flex-start;gap:8px;margin:14px 0;font-size:10px}#rule{margin:0}#rule p{font-size:11px}
 @media(max-width:850px){.game-layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:20px 14px}#boardSection{position:sticky;top:12px;width:auto}#boardViewport{max-height:65vh;padding:3px 5px 14px}#stageCard{padding:23px 18px}#stageTitle{font-size:32px}}
 @media(max-width:600px){.game-layout{grid-template-columns:1fr}#boardSection{position:relative;top:auto}#boardViewport{max-height:240px;min-height:0;max-width:300px;margin:auto}.board-key,#rule{display:none}#stageCard{padding:24px 18px}#controlPanel{padding:0}}
+
+/* Read the task on a solid label, not on the machine artwork. */
+.office-machine>h3{background:#f5f0e3;color:#242820;border:1px solid #7b7b6b;box-shadow:1px 3px 0 #5555;padding:13px 15px;margin:14px 5px;line-height:1.18;text-shadow:none;font-size:25px}
+.machine-purpose{background:#f4f0e4;color:#272b23}.machine-serial{background:#283125;padding:3px 5px;color:#e3efcf}
+#authority,#stageStrip,#recordButton{display:none}header{position:relative;margin-bottom:0;padding-bottom:25px}header #processProgress{height:7px;bottom:0;background:#77776b}header #processProgress i{background:#c5d5a6}
+#boardViewport{max-height:calc(100vh - 200px)}.activity-box{padding:20px}.activity-box h3{font:25px/1.18 'Office Display',Impact,sans-serif;background:#f5f0e3;color:#242820;padding:12px;border:1px solid #969381}.activity-box textarea{width:100%;font:14px/1.6 'Office Mono',monospace;background:#fffcf3;padding:12px}
+#reviewJourney{margin:8px 0 22px;display:block}header nav [hidden]{display:none}
+@media(max-width:600px){#boardViewport{max-height:240px}}
+
+.midnight-clock{background:#20281f;border:9px ridge #999b89;padding:25px 10px;color:#dce5bd;text-align:center;box-shadow:inset 0 0 20px #000,3px 6px #6e6f5c}.midnight-clock span,.midnight-clock b{display:block;font:11px/1.6 'Office Mono',monospace}.midnight-clock output{display:block;font:clamp(32px,5vw,64px)/1.6 'Office Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}.midnight-clock.effective{background:#334a2e;color:#efffd7}.midnight-clock i{display:block;height:12px;width:12px;border-radius:50%;background:currentColor;margin:12px auto}.office-machine.clock .machine-counter{display:none}
