@@ -11,7 +11,7 @@ function conceptBellsPage_() {
   if (!conceptBellsIsTeacher_()) {
     return HtmlService.createHtmlOutput('<title>Teacher access required</title><p>This display is restricted to the AP Gov teacher.</p>');
   }
-  return HtmlService.createHtmlOutputFromFile('ConceptBells')
+  return HtmlService.createHtmlOutputFromFile('LibertyBells')
     .setTitle('Liberty Bells · Concept Practice')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
