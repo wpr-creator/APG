@@ -1,0 +1,11 @@
+const {test}=require('node:test'),A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+function setup(reduced=false){
+ const source=fs.readFileSync(__dirname+'/board-game.js','utf8'),nodes=new Map(),timers=new Map(),sounds=[],visits=[];let next=0;
+ const node=id=>{if(!nodes.has(id)){const classes=new Set();nodes.set(id,{classes,classList:{add:c=>{classes.add(c);if(c==='board-current')visits.push(id);},remove:c=>classes.delete(c)},setAttribute(){},removeAttribute(){},getBoundingClientRect:()=>({height:1520}),clientHeight:500,scrollTo(){}});}return nodes.get(id);};
+ const ctx=vm.createContext({$:node,document:{hidden:false,querySelectorAll:()=>[...nodes.values()].filter(n=>n.classes.has('board-current'))},matchMedia:()=>({matches:reduced}),point:n=>({x:110,y:255+n*145}),sound:(...args)=>sounds.push(args),setTimeout:fn=>{timers.set(++next,fn);return next;},clearTimeout:id=>timers.delete(id)});
+ vm.runInContext(source.slice(source.indexOf('let boardLightKey='),source.indexOf('function updateBoard()')),ctx);
+ return {go:(pos,event=null)=>vm.runInContext('lightBoard('+pos+','+JSON.stringify(event)+',170,1520)',ctx),flush:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn());},visits,sounds,nodes};
+}
+test('board lights pass through intervening spaces, including backwards returns, with one arrival sound',()=>{const h=setup();h.go(2);A.equal(h.sounds.length,0);h.go(5);h.flush();A.deepEqual(h.visits,['tile-2','tile-3','tile-4','tile-5']);A.equal(h.sounds.at(-1)[0],'receipt');h.go(2);h.flush();A.deepEqual(h.visits.slice(-3),['tile-4','tile-3','tile-2']);A.equal([...h.nodes.values()].filter(n=>n.classes.has('board-current')).length,1);});
+test('rerenders do not replay lights; a new destination cancels stale movement',()=>{const h=setup();h.go(1);h.go(8);h.go(3);h.flush();A.equal(h.visits.at(-1),'tile-3');const count=h.visits.length;h.go(3);h.flush();A.equal(h.visits.length,count);});
+test('reduced motion jumps to the destination; institution checks have their own light',()=>{const h=setup(true);h.go(1);h.go(20);h.flush();A.deepEqual(h.visits,['tile-1','tile-20']);h.go(20,{id:'court',x:450,y:255});A.equal(h.visits.at(-1),'event-court');});
