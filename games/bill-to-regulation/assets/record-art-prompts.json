@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "path": "assets/vehicle-lab.png",
+      "prompt": "Use case: stylized-concept. Asset type: game environment background. Primary request: a tactile late-1980s federal vehicle testing laboratory seen from the operator's desk, moody low light, slightly eerie mundane office realism. Landscape composition, empty worn wooden workbench foreground occupying bottom half, small stationary passenger car in a sealed test bay behind glass at upper center, metal shelves with ring binders at left, analog instrument rack right, fluorescent fixtures, no people, no text or lettering, no logos, no UI. Painted cinematic 3D game environment with material texture, muted steel blue and tobacco brown, believable perspective. Interactive papers and controls will be HTML overlays, so keep foreground clear. No scanlines baked in."
+    },
+    {
+      "path": "assets/document-camera.png",
+      "prompt": "Use case: product-mockup. Asset type: transparent game prop. A single worn late-1980s overhead document camera, heavy matte charcoal metal base, slim jointed arm, small camera head pointing down toward a blank cream paper on its rectangular illuminated platen. Three quarter front view, entire object visible, no surroundings, realistic tactile 3D game render, soft muted office lighting, slightly grimy utilitarian federal office equipment. No letters, text, logos, people, screens or UI. Transparent background, clean alpha edges. Composition centered with generous clear margin."
+    }
+  ]
+}

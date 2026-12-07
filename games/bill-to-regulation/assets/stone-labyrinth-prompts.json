@@ -1,0 +1,14 @@
+{
+  "mode": "built-in image_gen",
+  "activeAssets": [
+    {
+      "path": "assets/dc-colonnade.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: architectural environment plate for a mature first-person exploration game. Human-eye-height view deep into a full-scale Washington DC neoclassical colonnade labyrinth, massive real white limestone and marble columns, accurately weighty entablatures, realistic irregular stone grain, worn joints, subtle water staining and chipped edges, quiet stone courtyards with a distant federal dome. Natural midday daylight and soft blue sky, restrained off-white, cool gray and bronze. Space feels tangible, solemn and monumental, like an architectural photograph, not a toy or illustration. Branching corridors visible left and right, no desks or office equipment, no people, no playful props, no fantasy paper birds. Wide landscape frame. Absolutely no miniature/Sims/mobile-game look, plastic materials, gold decorative overload, candy colors, stylized 3D illustration, horror, text, logos, signs or UI."
+    },
+    {
+      "path": "assets/dc-stone-wall.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: architectural game wall material texture. Orthographic front-facing photograph filling the entire image with a full-scale Washington DC white limestone wall: pale off-white rectangular ashlar blocks with fine gray stone grain, very subtle weather staining, realistic mortar joints, and a broad shallow classical fluted pilaster centered vertically. Simple horizontal stone cornice near the top and plinth near the bottom, all flush architectural relief. Even diffuse daylight, physically realistic rough stone, no perspective, no cast directional shadows, no objects or background. Square composition suitable for repeating along a 3D stone corridor. No writing, symbols, logos, UI, cartoon, miniatures, toy style, glossy plastic, gold, saturated colors, dark or horror atmosphere."
+    }
+  ],
+  "direction": "Real full-scale textured pale DC stone and complex civic corridors. No miniature, toy, Sims/mobile look, bright fantasy props, main-game horror or slogans. Earlier generated whimsical art is not used by the active game."
+}

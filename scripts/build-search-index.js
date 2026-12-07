@@ -40,6 +40,7 @@ entries.push({type:'Page',title:'Powers in Motion',url:'powers-in-motion.html',
 entries.push({type:'Page',title:'2026 Midterm election results',url:'election-results-2026.html',
  detail:'School votes · San Diego · California · Governor · Congress · City · propositions'});
 entries.push({type:'Page',title:'Rotunda · daily class competition',url:'rotunda.html',detail:'Monday–Friday · Government and civics trivia · Presidents · Rights · AP concepts · Class leaderboard'});
+entries.push({type:'Page',title:'Bill to Regulation · bureaucracy board game',url:'bill-to-regulation.html',detail:'Lesson 2.4 · Vape labeling · FDA · Rulemaking · Public comments · Inspections · Enforcement · Law to Regulation'});
 const terms = new Map();
 for (const unit of context.window.APG_GLOSSARY_UNITS) for (const group of Object.values(unit.groups)) for (const [title,detail] of group) {
  if (!terms.has(title.toLowerCase())) terms.set(title.toLowerCase(),{type:'Term',title,detail,url:'course-tools.html?glossary='+encodeURIComponent(title)+'#words'});
