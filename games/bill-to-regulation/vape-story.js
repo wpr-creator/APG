@@ -693,7 +693,7 @@ case 'followUp':testAll();send('finding',{recordsAttached:true});s.node='complia
 case 'compliant':send('referRisk');s.node='newRisk';break;
 case 'newRisk':if(action==='reopen'){send('reopenRisk');s.returns++;s.node='reopenedResearch';}else{send('closeMonitoring');s.node='record';}break;
 case 'reopenedResearch':study('wet');send('finishResearch');s.node='scope';break;
-case 'record':if(!input.choice?.trim()||!input.returnReason?.trim())throw Error('Leave both explanations with the case file.');s.reflection={choice:input.choice.trim(),returnReason:input.returnReason.trim()};if(s.case.penalty&&!s.case.penalty.paid){s.node='collection';}else{send('finish',{law:s.reflection.choice,change:s.reflection.returnReason});s.node='end';}break;
+case 'record':if(!input.choice?.trim()||!input.returnReason?.trim())throw Error('Write an answer in both boxes before filing the case.');s.reflection={choice:input.choice.trim(),returnReason:input.returnReason.trim()};if(s.case.penalty&&!s.case.penalty.paid){s.node='collection';}else{send('finish',{law:s.reflection.choice,change:s.reflection.returnReason});s.node='end';}break;
 case 'collection':send('collectPenalty',{reference:input.reference,amount:input.amount});send('finish',{law:s.reflection.choice,change:s.reflection.returnReason});s.node='end';break;
 }s.trail.push({from,to:s.node,institution:describe(s).institution,changed:describe(s).changed});return{ok:true,s};}catch(e){return{ok:false,s:old,message:e.message};}}
 const api={initial,describe,advance,summary,policy};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VapeStory=api;

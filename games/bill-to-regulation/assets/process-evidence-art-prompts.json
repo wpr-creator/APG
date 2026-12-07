@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Concrete visual support for a signed law, public evidence and product-record inspections. Captions in the game supply the institutional meaning.",
+  "shared_prompt": "Scientific-educational wide landscape 3:2 evidence photograph for a classroom game about how a law becomes agency rules. Realistic tactile 1970s government-office materials; ivory paper, gray metal and subdued black, warm daylight and a clear background. No horror, cartoon, slogans, real agency logos/seals or people posing. Communicate the concrete process action rather than advertising.",
+  "variants": [
+    {"file": "law-to-agency.png", "prompt": "A signed cream document labelled LAW on a congressional wooden desk beside a plain rubber stamp and capped pen. Soft-focus white stone columns and US Capitol dome through a bright window. Document and stamp central; no seal, partisan symbols or other readable words."},
+    {"file": "public-comment-record.png", "prompt": "Three open manila folders feed into a thick paper stack labelled PUBLIC COMMENTS. Materials include a photo of candy-style vaping packaging, a research chart with no readable figures, a store product page and a company work schedule. Show that comments contain photos, research and practical concerns; no votes, ballots or tallies."},
+    {"file": "inspection-record-check.png", "prompt": "An adult inspector's hands compare a cream product box's back label BATCH V17 with the large V17 on a company product record. Magnifying glass and pencil nearby, soft-focus desk calendar. Focus on matching codes. No pass/fail stamp, fine, candy pictures, seal or product in use; no particular enforcement outcome."}
+  ]
+}

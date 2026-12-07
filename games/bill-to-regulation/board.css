@@ -48,3 +48,5 @@ main:before{filter:grayscale(1)}
 .office-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 .package-photo{display:block;width:100%;height:auto;object-fit:contain;border:1px solid #b3aa98;box-shadow:3px 4px 7px #0003;margin:8px 0 14px;background:#e6e3da}.policy-example>.package-example{max-width:255px}.package-pair{gap:14px}.package-example figcaption{min-height:42px}
+
+.stage-visual{margin:17px 0 21px;padding:6px;background:#e1dccb;border:1px solid #a9a18c;box-shadow:2px 4px 4px #0003}.stage-visual img{display:block;width:100%;height:auto;max-height:210px;object-fit:cover;filter:saturate(.55)}.stage-visual figcaption{padding:10px 7px 6px;font:11px/1.65 "Office Mono",monospace;color:#424839}
