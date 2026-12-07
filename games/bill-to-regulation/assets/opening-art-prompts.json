@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-07",
+  "tool": "Built-in image_gen",
+  "purpose": "Public-problem opening; statistic first, illustrated counter second; selected artwork and exact prompt history",
+  "assets": [
+    {
+      "role": "corner-store exhibit",
+      "finalIllustrationPrompt": "Use case: style-transfer. Edit the supplied corner-store nicotine-vape rack image for an educational board game. Keep square composition, recognizable retail counter, clear display rack, eight distinct believable slim folded-cardboard vape packages, the same readable pun names and NICOTINE VAPE labels. Change the medium from photorealistic to polished hand-painted editorial illustration: dimensional boxes with convincing seams, thickness, perspective and shadows, restrained ink outlines, matte gouache texture, simplified store background. Realistic object proportions and believable package design, but clearly an illustration, not a photograph, not childish cartoon, not flat vector. Keep candy-like fruit and sweet graphics on boxes and exact names: Puff Tarts; Sour Puff Worms; Puffin’ Peach; Vape Expectations; Vapor-Melon; Strawberry Shortpuff; Blue Razzle-Puff; Puff the Rainbow. Frame rack prominently and fill square without cutting off boxes. No people, no added captions or statistics.",
+      "file": "corner-store-vape-display.png",
+      "web": "corner-store-vape-display.webp",
+      "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-b0c2d6f8-8f39-4b3c-86d9-e5265dc4a082.png",
+      "prompt": "Edit this educational corner-store evidence photograph. Preserve the exact rack, camera, store setting, realistic textures, colorful candy-like packaging and small NICOTINE VAPE wording on every package. Replace ALL eight front package names with these fictional vaping puns, legible and spelled exactly. Upper row left to right: PUFF TARTS (pink berry candy); SOUR PUFF WORMS (blue sour gummy candy); PUFFIN' PEACH (yellow-orange peach candy); VAPE EXPECTATIONS (purple grape candy). Lower row left to right: VAPOR-MELON (green watermelon); STRAWBERRY SHORTPUFF (pink strawberry); BLUE RAZZLE-PUFF (blue raspberry ice pop); PUFF THE RAINBOW (rainbow candy). Use bold candy-style lettering that fits each box. Remove the old main names completely; retain matching fruit/candy illustrations and make the peach package actually show peaches instead of mangoes. No real commercial brands, no people, no minors, no use of the products, no extra slogans, no stats or advertising glamour. The scene should still make clear that these candy-looking boxes are flavored nicotine vapes on an ordinary store counter.",
+      "history": [
+        {
+          "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-2a6d8eb2-f0b7-4761-baea-e63654f5ad1d.png",
+          "prompt": "Edit this educational corner-store evidence photograph. Preserve the exact rack, camera, store setting, realistic textures, colorful candy-like packaging and small NICOTINE VAPE wording on every package. Replace ALL eight front package names with these fictional vaping puns, legible and spelled exactly. Upper row left to right: PUFF TARTS (pink berry candy); SOUR PUFF WORMS (blue sour gummy candy); PUFFIN' PEACH (yellow-orange peach candy); VAPE EXPECTATIONS (purple grape candy). Lower row left to right: VAPOR-MELON (green watermelon); STRAWBERRY SHORTPUFF (pink strawberry); BLUE RAZZLE-PUFF (blue raspberry ice pop); PUFF THE RAINBOW (rainbow candy). Use bold candy-style lettering that fits each box. Remove the old main names completely; retain matching fruit/candy illustrations and make the peach package actually show peaches instead of mangoes. No real commercial brands, no people, no minors, no use of the products, no extra slogans, no stats or advertising glamour. The scene should still make clear that these candy-looking boxes are flavored nicotine vapes on an ordinary store counter."
+        }
+      ]
+    },
+    {
+      "role": "single-statistic poster",
+      "file": "youth-vaping-2025-percent.png",
+      "web": "youth-vaping-2025-percent.webp",
+      "source": "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-656e13bf-7d0c-440f-80e3-44aaab24bf2e.png",
+      "prompt": "Re-layout this square data poster to fill the entire square with a balanced typographic composition. Keep the warm white letterpress paper, deep red and black typography. REMOVE the large empty bottom quarter: enlarge and redistribute the text so the content runs from near the top safe margin to near the bottom safe margin. Keep comfortable 6% margins and do not crop any words. Use ONLY these exact text blocks: 'YOUTH VAPING \u00b7 2025'; giant central '5.2%'; 'of U.S. middle and high school students'; 'reported vaping on at least one day'; 'in the past 30 days'; and a small readable bottom footnote 'Source: FDA, 2025 National Youth Tobacco Survey'. Reading the main blocks must make one complete accurate sentence. 5.2% stays the only statistic and dominates the top/middle, supporting text occupies the lower third with readable line spacing, source sits below it inside the square. Use width confidently, with balanced line breaks: no huge blank area, no tiny support wording, no chopped bottom line. No million figure, no extra prose or date, no icons, no chart, no government seal. Plain, official educational wording; polished high-contrast poster, not a government-issued form."
+    }
+  ],
+  "source": {
+    "publisher": "FDA",
+    "dataset": "2025 National Youth Tobacco Survey",
+    "url": "https://www.fda.gov/tobacco-products/youth-and-tobacco/results-annual-national-youth-tobacco-survey-nyts",
+    "verified": "2026-12-07",
+    "fact": "5.2% of U.S. middle and high school students reported current e-cigarette use, defined as one or more days in the past 30 days."
+  },
+  "history": {
+    "generation": [
+      {
+        "key": "corner-store",
+        "prompt": "Create a square, photorealistic editorial evidence photograph for a high-school government board game. A small neighborhood corner-store checkout counter under ordinary fluorescent lighting. A compact clear display rack on the counter holds several colorful fictional flavored NICOTINE VAPE packages that visually resemble candy packaging: fruit illustrations, candy shapes, bright pastel boxes. One prominent fictional package can read CANDY CLOUD and BERRY BLAST, matching a candy-like pink box, but do not use real commercial brands. The surrounding store is mundane and real: worn laminate countertop, a cash register at the edge, shelves softly blurred behind. No people, no minors, no smoking or vaping, no aspirational lifestyle or advertising glamour. Show the whole countertop rack clearly at a useful close distance; the contrast between candy-like packages and ordinary retail setting is the subject. Natural textures, realistic printed cardboard and transparent rack, crisp and easy to read at thumbnail size. Restrained neutral surroundings with color concentrated in the packages. No charts, no statistics, no slogans, no giant explanatory text, no government logos. This is the public problem exhibit, not a product advertisement.",
+        "transparent_background": false
+      },
+      {
+        "key": "youth-vaping-poster",
+        "prompt": "Create a square, exceptionally legible educational data poster that looks like a bold printed report card on warm white paper with subtle grain, black condensed block typography, restrained red ink accents, no decorative clutter. The design must make the main number instantly stand out, even when reduced to 320 pixels wide. Use ONLY this exact text, spelled correctly with clear hierarchy: top small heading 'YOUTH VAPING \u00b7 2025'; enormous central numeric line '1.44'; a second very large line 'MILLION'; below in readable medium lettering 'U.S. middle and high school students'; next line 'reported vaping in the past 30 days'; separate large badge '5.2%'; below badge 'of students in those grades'. These figures refer to FDA's 2025 National Youth Tobacco Survey. Do not add a seal, logo, source footnote, extra text, invented numbers, a graph or proportional icons. Main 1.44 must dominate the composition, MILLION clearly attached to it, 5.2% secondary, supporting words short and legible. Museum-quality clean letterpress poster rather than an app screen. Deep muted red rule lines or a small stamp-like accent, plenty of warm white space, no gradients behind text. No people or vaping products in this asset. Preserve the exact year 2025, number 1.44 and percentage 5.2%.",
+        "transparent_background": false
+      }
+    ],
+    "edits": [
+      {
+        "key": "corner-store-final",
+        "referenced_image_paths": [
+          "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-21f983e9-68b6-4ea8-942c-3864de299e31.png"
+        ],
+        "prompt": "Edit this educational corner-store evidence photograph. Preserve the exact rack, camera, store setting, realistic textures, colorful candy-like packaging and small NICOTINE VAPE wording on every package. Replace ALL eight front package names with these fictional vaping puns, legible and spelled exactly. Upper row left to right: PUFF TARTS (pink berry candy); SOUR PUFF WORMS (blue sour gummy candy); PUFFIN' PEACH (yellow-orange peach candy); VAPE EXPECTATIONS (purple grape candy). Lower row left to right: VAPOR-MELON (green watermelon); STRAWBERRY SHORTPUFF (pink strawberry); BLUE RAZZLE-PUFF (blue raspberry ice pop); PUFF THE RAINBOW (rainbow candy). Use bold candy-style lettering that fits each box. Remove the old main names completely; retain matching fruit/candy illustrations and make the peach package actually show peaches instead of mangoes. No real commercial brands, no people, no minors, no use of the products, no extra slogans, no stats or advertising glamour. The scene should still make clear that these candy-looking boxes are flavored nicotine vapes on an ordinary store counter.",
+        "transparent_background": false
+      },
+      {
+        "key": "youth-vaping-poster-final",
+        "referenced_image_paths": [
+          "/Users/weston.rogers/.codex/generated_images/01a2425e-68c8-7cd1-b244-bfb8ccfab336/exec-98545c9b-4bfa-47b5-92ce-22b7b8274395.png"
+        ],
+        "prompt": "Re-layout this square educational statistics poster to keep its bold black/red letterpress style on warm white paper, while making all text comfortably fit and removing the awkward phrase 'of students in those grades'. Use ONLY this exact text: 'YOUTH VAPING \u00b7 2025'; very large '1.44'; large 'MILLION'; 'U.S. middle and high school students'; 'reported vaping in the past 30 days'; a secondary large '5.2%'; and the final caption 'of U.S. middle and high school students'. The last caption must be complete and fully visible, split across two lines if helpful. Reduce the huge central numeral just enough to create comfortable vertical space. Keep every text block inside at least 8% safe margins on ALL four sides; leave clear blank paper BELOW the final caption, at least 6% of total image height. Nothing should touch or be cropped at the bottom. Main 1.44/MILLION remains unmistakably dominant and very readable at 320px thumbnail size; 5.2% secondary. Keep clear supporting text, no extra numbers, icons, graphs, logos, source footer or added prose. Exact numbers/year must remain 1.44 million, 5.2%, 2025.",
+        "transparent_background": false
+      }
+    ],
+    "percentOnly": "Edit this educational poster into a much simpler single-statistic design. REMOVE the 1.44 and MILLION entirely. Keep the square warm-white letterpress paper, black condensed type and muted red ink. Use ONLY this exact complete statement with clear hierarchy: heading 'YOUTH VAPING \u00b7 2025'; one huge red headline '5.2%'; below it, comfortably readable text 'of U.S. middle and high school students'; then 'reported vaping in the past 30 days'. Those words must form one clear complete sentence when read top to bottom: 5.2% of U.S. middle and high school students reported vaping in the past 30 days. No other statistic, no 'those grades', no 'admit', no yearly-use claim. Keep all text within at least 8% safe margins on every side and leave generous empty paper below the last line. The 5.2% should dominate, with supporting words large enough to read at a 320px thumbnail size. Do not add any icons, graphs, brands, seals, logos, source footer or extra prose. Make the statement exact, polished, official-looking educational typography without pretending to be an official government-issued document."
+  }
+}
