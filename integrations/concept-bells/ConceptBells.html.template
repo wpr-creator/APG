@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base target="_top">
+  <style>
+    :root{color-scheme:dark;--ink:#f5eddf;--muted:#bbc8d7;--gold:#f7ca75;--night:#111e31}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#29405a 0%,var(--night) 60%,#0c1523 100%);font:500 16px/1.4 system-ui,sans-serif}
+    main{width:min(1700px,100%);margin:auto;padding:clamp(16px,2.4vw,42px)}
+    header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid #c3975363;padding-bottom:15px}
+    h1{margin:0;color:#fff4dc;font:600 clamp(36px,4.2vw,68px)/1.03 Georgia,serif;letter-spacing:-.045em}
+    .course{margin:0 0 4px;color:var(--gold);font-size:clamp(10px,1.1vw,15px);letter-spacing:.14em;text-transform:uppercase}
+    .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    button{border:1px solid #8293a3;border-radius:3px;background:#132338;color:var(--ink);padding:8px 13px;min-height:40px;font:inherit;cursor:pointer}
+    button[aria-pressed=true]{background:var(--gold);color:#1b2431;border-color:var(--gold)}
+    button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .legend{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;margin:12px 0;color:var(--muted);flex-wrap:wrap}
+    .legend strong{color:var(--gold)}
+    .legend p{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.65vw,12px);padding:0;margin:0;list-style:none}
+    .seat{min-width:0;min-height:clamp(72px,11vh,125px);display:grid;align-content:center;justify-items:center;gap:5px;padding:7px 4px;background:#192b42;border:1px solid #8399ab46;border-radius:3px}
+    .seat.complete{border-color:#d4aa59b8;background:#233348}
+    .name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 clamp(13px,1.46vw,24px)/1.1 Georgia,serif}
+    .name.long{font-size:clamp(11px,1.19vw,20px)}
+    .bells{width:min(100%,154px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;text-align:center}
+    .bell{display:grid;justify-items:center;gap:2px;color:#76899e;font:600 clamp(8px,.7vw,11px)/1 system-ui,sans-serif}
+    .bell svg{width:clamp(11px,1.52vw,24px);height:auto;display:block;fill:currentColor}
+    .bell.lit{color:var(--gold)}
+    .bell.lit svg{filter:drop-shadow(0 0 4px #efa84375)}
+    .notice{padding:25px 0;color:var(--muted)}
+    [hidden]{display:none!important}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(max-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.controls{justify-content:flex-start}}
+    @media(max-height:780px) and (min-width:901px){main{padding-block:15px}.seat{min-height:78px}}
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="liberty-bell" viewBox="0 0 24 24">
+  <path d="M10 4V3a2 2 0 0 1 4 0v1c3.5.9 5.5 3.8 5.5 8v3.2l2 2.5v1.8h-19v-1.8l2-2.5V12c0-4.2 2-7.1 5.5-8Zm1 1.8-.7 4.3 2.1 2.1-1.2 4h1.15l1.4-4.4-2.15-2.15.67-3.85Z" fill-rule="evenodd"/>
+  <path d="M9.5 20.7h5a2.55 2.55 0 0 1-5 0Z"/>
+</symbol></svg>
+<main>
+  <header>
+    <div><p class="course">AP Government · Concept Practice</p><h1>Liberty Bells</h1></div>
+    <nav class="controls" aria-label="Classroom display controls">
+      <button type="button" data-period="1A" aria-pressed="true">1A</button>
+      <button type="button" data-period="2B" aria-pressed="false">2B</button>
+      <button type="button" id="fullscreen">Full screen</button>
+    </nav>
+  </header>
+  <div class="legend">
+    <p id="summary" role="status">Loading class…</p>
+    <p id="release"></p>
+  </div>
+  <ul class="grid" id="grid" aria-label="Student completion by lesson"></ul>
+  <p class="notice" id="notice" role="status" hidden></p>
+</main>
+<script>
+(() => {
+  const lessons = ['2.1','2.2','2.3','2.4','2.5'];
+  const buttons = [...document.querySelectorAll('[data-period]')];
+  const summary = document.getElementById('summary');
+  const release = document.getElementById('release');
+  const grid = document.getElementById('grid');
+  const notice = document.getElementById('notice');
+  const fullscreen = document.getElementById('fullscreen');
+  const ns = 'http://www.w3.org/2000/svg';
+  let period = '1A';
+  let request = 0;
+  let pending = false;
+
+  function bell(lesson, done, open) {
+    const span = document.createElement('span');
+    span.className = 'bell' + (done ? ' lit' : '');
+    span.title = 'Lesson ' + lesson + ' · ' + (done ? 'Complete' : open ? 'Waiting' : 'Not released');
+    span.setAttribute('role', 'img');
+    span.setAttribute('aria-label', span.title);
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#liberty-bell');
+    icon.append(use);
+    const label = document.createElement('span');
+    label.textContent = lesson;
+    label.setAttribute('aria-hidden', 'true');
+    span.append(icon, label);
+    return span;
+  }
+
+  function render(data) {
+    notice.hidden = true;
+    const limit = data.released ? 5 : 4;
+    const complete = data.students.filter(student => student.completed.slice(0, limit).every(Boolean)).length;
+    summary.textContent = period + ' · ' + complete + ' of ' + data.students.length + ' complete through 2.' + limit;
+    release.textContent = data.released ? 'Gold = complete' : 'Gold = complete · 2.5 not released';
+    if (!data.live) {
+      notice.textContent = 'Showing the saved tracker snapshot. The live feed is unavailable.';
+      notice.hidden = false;
+    }
+    grid.replaceChildren(...data.students.map(student => {
+      const seat = document.createElement('li');
+      seat.className = 'seat' + (student.completed.slice(0, limit).every(Boolean) ? ' complete' : '');
+      const name = document.createElement('span');
+      name.className = 'name' + (student.name.length > 13 ? ' long' : '');
+      name.textContent = student.name;
+      name.title = student.name;
+      const bells = document.createElement('div');
+      bells.className = 'bells';
+      lessons.forEach((lesson, i) => bells.append(bell(lesson, student.completed[i], i < 4 || data.released)));
+      seat.append(name, bells);
+      return seat;
+    }));
+  }
+
+  function refresh() {
+    const id = ++request;
+    pending = true;
+    google.script.run.withSuccessHandler(data => {
+      if (id !== request) return;
+      pending = false;
+      render(data);
+    }).withFailureHandler(error => {
+      if (id !== request) return;
+      pending = false;
+      notice.textContent = error?.message || 'Unable to refresh the board.';
+      notice.hidden = false;
+      summary.textContent = period + ' · Update unavailable';
+    }).getConceptBells(period);
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    if (period === button.dataset.period) return;
+    period = button.dataset.period;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    grid.replaceChildren();
+    release.textContent = '';
+    summary.textContent = 'Loading ' + period + '…';
+    refresh();
+  }));
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (_) {
+      notice.textContent = 'Use your browser’s full-screen command to fill the display.';
+      notice.hidden = false;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  });
+  setInterval(() => { if (!document.hidden && !pending) refresh(); }, 18000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !pending) refresh(); });
+  refresh();
+})();
+</script>
+</body>
+</html>
