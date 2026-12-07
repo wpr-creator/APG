@@ -58,5 +58,17 @@
     "web": "assets/youth-vaping-2025-percent.webp",
     "before": 1571638,
     "after": 155964
+  },
+  {
+    "source": "assets/labelled-vape-package.png",
+    "web": "assets/labelled-vape-package.webp",
+    "before": 2243055,
+    "after": 52756
+  },
+  {
+    "source": "assets/no-candy-vape-package.png",
+    "web": "assets/no-candy-vape-package.webp",
+    "before": 2021974,
+    "after": 26320
   }
 ]
