@@ -17,7 +17,7 @@ window.COURSE_DATA = {
         { id: "course-site", lesson: "0.1 — CLASS IS IN SESSION", title: "BOOKMARK COURSE WEBSITE", url: "#home" },
         { id: "ap-classroom", lesson: "0.1 — CLASS IS IN SESSION", title: "AP CLASSROOM CHECK-IN", note: "1A: VYJN37 · 2B: 9RN33E", url: "https://myap.collegeboard.org/" },
         { id: "u0-01-slides", lesson: "0.1 — CLASS IS IN SESSION", title: "0.1 LESSON SLIDES", note: "SLIDE REVIEW", category: "guided-notes", url: "slides/unit-0/lesson-01/" },
-        { id: "syllabus", lesson: "0.2 — READ THE FINE PRINT", title: "CLASS SYLLABUS", url: "https://docs.google.com/document/d/1JRS7wb7qTVWhNokfK924OkKO34TbEF1a99Q9Mzh9Iug/edit?usp=sharing" },
+        { id: "syllabus", lesson: "0.2 — READ THE FINE PRINT", title: "CLASS SYLLABUS", url: "https://docs.google.com/document/d/1TLjr73jxE59pkMaMyw--1rpBAGPd8lA7U6F3Xh9IqZY/edit" },
         { id: "self-guided-tour", lesson: "0.2 — READ THE FINE PRINT", title: "SELF-GUIDED TOUR", url: "https://docs.google.com/document/d/1tPuBKdMDAK3NZwmKKrHXx-ALRhSJ53r2d0G-RaPkDFc/edit?tab=t.0", category: "assignment" },
         { id: "civic-selfie", lesson: "0.2 — READ THE FINE PRINT", title: "CIVIC SELFIE", url: "civic-selfie.html", category: "assignment" },
         { id: "u0-02-slides", lesson: "0.2 — READ THE FINE PRINT", title: "0.2 LESSON SLIDES", note: "SLIDE REVIEW", category: "guided-notes", url: "slides/unit-0/lesson-02/" },
