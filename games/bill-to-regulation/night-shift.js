@@ -7,6 +7,7 @@
     eagle:'You caught an edge of the routing slip when you ducked. Paper cut.',
     liberty:'The light down the hall startled you. You dropped the open folder.',
     washington:'The terminal rebooted without warning. Verify that the dispatch draft is still in the outbox.',
+    glass:'A figure appeared behind the records-room glass. Log the room number for Facilities.',
     stamp:'You snatched your hand away from the stamp and bumped your wrist.'
   };
 

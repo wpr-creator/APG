@@ -602,7 +602,11 @@ function playOfficeEncounter(type){
     footsteps:['workday-steps','Rapid footsteps stop just outside.',.48],
     glass:['workday-glass','Something hits the records-room glass.',-.38],
     power:['workday-power','The ceiling lights cut out for a beat.',0],
-    fax:['fax-busy','The fax answers. No one sent a fax.',.55]
+    fax:['fax-busy','The fax answers. No one sent a fax.',.55],
+    drawer:['door','A filing drawer slams shut down the hall.',.6],
+    deadLine:['ring','The phone rings once. The line is dead.',-.67],
+    paperBurst:['printer','The printer spits out a stack of blank pages.',.65],
+    intercom:['radio','The ceiling speaker keys up. Nobody says a word.',.05]
   };
   if(cues[type]){
     const [sound,caption,pan]=cues[type];
@@ -610,6 +614,10 @@ function playOfficeEncounter(type){
     ambienceNote.textContent=caption;
     clearTimeout(ambienceNoteTimer);
     ambienceNoteTimer=setTimeout(()=>{ambienceNote.textContent='';},2100);
+    if(['drawer','deadLine','paperBurst','intercom','fax','footsteps'].includes(type)){
+      office.dataset.disturbance=type;
+      setTimeout(()=>{if(office.dataset.disturbance===type)delete office.dataset.disturbance;},940);
+    }
     if(type==='power'){
       office.classList.remove('weekday-drop');
       void office.offsetWidth;
@@ -661,8 +669,21 @@ function workInHand(){
     (!work.hidden&&!['rotation','lunch','shift-win','clock-out'].includes(work.dataset.mode));
 }
 function nightStep(action){
-  const result=NightWatch.advance(nightState,rotation().elapsed,action);
+  const elapsed=rotation().elapsed;
+  if(elapsed>=NightShift.length){
+    if(night.dataset.phase!=='clear'){
+      night.dataset.phase='clear';
+      const office=$('office');
+      office.dataset.watch='clear';
+      office.classList.remove('hall-approach','printer-fault','crt-fault','peak-risk');
+      $('threatTime').hidden=true;
+    }
+    $('nightAlert').textContent='SHIFT OVER';
+    return;
+  }
+  const result=NightWatch.advance(nightState,elapsed,action);
   nightState=result.state;
+  if(result.cue)rotation().watchState=nightState;
   const meter=$('threatTime');
   meter.hidden=nightState.phase!=='near';
   if(!meter.hidden)meter.value=Math.max(0,nightState.due-rotation().elapsed);
@@ -672,20 +693,25 @@ function nightStep(action){
   const message={signal:crt?'CRT SYNC FAULT':printer?'PRINTER SURGE':'MOTION IN THE HALL',
     near:crt?'CRT SIGNAL BREAKING':printer?'PRINTER OUT OF CONTROL':'SOMETHING AT THE DOOR',
     wrong:crt?'RESET THE CRT':printer?'STOP THE PRINTER':'CHECK THE HALL',
-    encounter:'SIGNAL LOST',cleared:'SIGNAL STABLE'}[result.cue];
+    encounter:'SIGNAL LOST',fault:'FAULT LOGGED',cleared:'SIGNAL STABLE'}[result.cue];
   const office=$('office');
   office.classList.toggle('printer-fault',printer&&nightState.phase!=='clear');
   office.classList.toggle('hall-approach',nightState.response==='check'&&nightState.phase!=='clear');
+  office.classList.toggle('peak-risk',nightState.phase==='near'&&NightWatch.peakRisk(nightState,elapsed));
   $('office').classList.toggle('crt-fault',crt&&nightState.phase!=='clear');
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
     if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':printer?'printer':'hall-score',1.25);
-    if(result.cue==='near'&&!nightMuted)window.OfficeAudio.playAccent(crt?'crt-glitch':printer?'workday-power':'workday-steps',1.08,.4);
+    if(result.cue==='near'&&!nightMuted){
+      window.OfficeAudio.playAccent(crt?'crt-glitch':printer?'workday-power':'workday-steps',1.08,.4);
+      if(NightWatch.peakRisk(nightState,elapsed))window.OfficeAudio.playAccent(nightState.round%3===0?'workday-eagle-call':'hall-score',1.15,.45);
+    }
     if(result.cue==='wrong')window.OfficeAudio.play('latch',.95);
     if(result.cue==='cleared'){shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;save();}
+    if(result.cue==='fault')playOfficeEncounter(result.encounter);
     if(result.cue==='encounter'){
-      if(result.encounter==='washington')playOfficeEncounter('washington');
+      if(['washington','glass'].includes(result.encounter))playOfficeEncounter(result.encounter);
       else showHaunt(result.encounter);
       const before=shiftDay();
       const after=NightShift.encounter(before,result.encounter);
@@ -695,7 +721,7 @@ function nightStep(action){
     }
   }
   if(result.cue==='ambient')playOfficeEncounter(result.encounter);
-  if(result.cue==='cleared'||result.cue==='encounter'){
+  if(['cleared','encounter','fault'].includes(result.cue)){
     clearTimeout(glimpseTimer);
     glimpseTimer=setTimeout(()=>{if(nightState.phase==='clear')$('nightAlert').textContent='HALL CLEAR';},3700);
   }
@@ -922,7 +948,7 @@ function beginNightShift(){
   nightStart();
   const r=rotation();
   r.watchSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
-  nightState=NightWatch.initial(r.elapsed,r.watchSeed);
+  nightState=r.watchState||NightWatch.initial(r.elapsed,r.watchSeed);
   night.hidden=false;
   shiftLogButton.hidden=false;
   showShiftClock();

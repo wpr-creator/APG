@@ -54,7 +54,7 @@ test('live shifts deal both warning signals and penalize the wrong response',()=
     const miss=watch.advance(warning,start.due+100,wrong);
     assert.equal(miss.cue,'wrong');
     assert.ok(miss.state.due<warning.due);
-    assert.equal(watch.advance(miss.state,miss.state.due,'tick').cue,'encounter');
+    assert.equal(watch.advance(miss.state,miss.state.due,'tick').cue,'fault');
     const clear=watch.advance(warning,start.due+100,warning.response);
     assert.equal(clear.cue,'cleared');
     assert.equal(clear.state.phase,'clear');
@@ -75,5 +75,21 @@ test('active desk work advances interruptions and sound-only events span a seede
     cues.add(surprise.encounter);
     assert.notEqual(watch.advance({...surprise.state,due:40000},surprise.state.ambientDue,'working').encounter,surprise.encounter);
   }
-  assert.deepEqual([...cues].sort(),['eagleCall','fax','footsteps','glass','pipe','power','washington']);
+  assert.deepEqual([...cues].sort(),['deadLine','drawer','fax','footsteps','intercom','paperBurst','pipe','power']);
+});
+
+
+test('supernatural scares require a tense late miss and a cooldown between peaks',()=>{
+  const missed={...watch.initial(0,21),phase:'near',response:'check',due:50000,pressure:12};
+  const early=watch.advance(missed,50000,'tick');
+  assert.equal(early.cue,'fault');
+  assert.equal(early.encounter,'drawer');
+  const peak=watch.advance({...missed,due:80000},80000,'working');
+  assert.equal(peak.cue,'encounter');
+  assert.equal(peak.state.pressure,0);
+  const repeat=watch.advance({...peak.state,phase:'near',response:'check',due:100000,pressure:12},100000,'tick');
+  assert.equal(repeat.cue,'fault');
+  const next=watch.advance({...peak.state,phase:'near',response:'check',due:150000,pressure:12},150000,'tick');
+  assert.equal(next.cue,'encounter');
+  assert.notEqual(next.encounter,peak.encounter);
 });

@@ -568,3 +568,49 @@
   #office.weekday-drop::before,
   #office.weekday-drop #workscene { animation:none; }
 }
+
+/* Ordinary disturbances stay local to their source. The close-up is reserved for a peak. */
+#office:not(.peak-risk) .approaching-figure {
+  background: #101917;
+  clip-path: polygon(46% 0,82% 0,56% 37%,64% 100%,0 100%,38% 45%);
+  filter: blur(2px);
+}
+#office[data-disturbance=drawer] .hall-light,
+#office[data-disturbance=footsteps] .hall-light {
+  animation: disturbed-hall .9s ease-out both;
+}
+#office[data-disturbance=deadLine] #phone,
+#office[data-disturbance=fax] #deskMail,
+#office[data-disturbance=paperBurst] #printer {
+  outline: 2px solid #ad7547;
+  animation: desk-rattle .42s ease-out both;
+}
+#office[data-disturbance=intercom] > header {
+  box-shadow: 0 .3rem 2rem #ba934766;
+}
+#office[data-disturbance=paperBurst] #printer::before {
+  content:"";
+  position:absolute;
+  inset:12% 16% 24%;
+  background:repeating-linear-gradient(0deg,#eadfc1 0 8px,#ad9f76 8px 10px);
+  box-shadow:0 2px 4px #2228;
+  pointer-events:none;
+  animation:paper-kick .9s ease-out both;
+}
+@keyframes disturbed-hall {
+  0% { box-shadow:inset -36px 0 #191e2ab0; }
+  35% { box-shadow:inset -4px 0 #191e2ab0; }
+  100% { box-shadow:inset 0 0 transparent; }
+}
+@keyframes desk-rattle {
+  25%,75% { translate:2px -2px; }
+  50% { translate:-2px 2px; }
+}
+@keyframes paper-kick {
+  from { transform:translateY(0) scale(.6);opacity:1; }
+  to { transform:translate(-22%,110%) rotate(-16deg) scale(1.3);opacity:0; }
+}
+@media (prefers-reduced-motion:reduce){
+  #office[data-disturbance] :is(.hall-light,#phone,#deskMail,#printer),
+  #office[data-disturbance=paperBurst] #printer::before {animation:none;}
+}

@@ -6,8 +6,15 @@
     return min+((mixed^(mixed>>>16))>>>0)%(max-min+1);
   }
 
+  const mundane=['fax','footsteps','pipe','power','drawer','deadLine','paperBurst','intercom'];
+  const supernatural=['sam','liberty','eagle','washington','glass'];
+
+  function peakRisk(state,now) {
+    return state.seed!==undefined&&now>=state.supernaturalAfter&&(state.pressure||0)+3>=9;
+  }
+
   function initial(now,seed) {
-    if(seed!==undefined)return {seed,phase:'clear',due:now+roll(seed,0,1,11000,15500),ambientDue:now+5200,ambientRound:0,round:0,activity:null};
+    if(seed!==undefined)return {seed,phase:'clear',due:now+roll(seed,0,1,11000,15500),ambientDue:now+5200,ambientRound:0,round:0,activity:null,pressure:0,supernaturalAfter:now+75000};
     return {phase: 'clear', due: now + 41000, ambientDue: now + 22000, ambientRound: 0, round: 0, activity: null};
   }
 
@@ -17,7 +24,7 @@
       if(now>=state.due&&state.phase==='near')return advance(state,now,'tick');
       if(action!==state.response)return {state:{...state,phase:'near',due:Math.min(state.due,now+1600)},cue:'wrong'};
       const due=now+roll(state.seed,state.round,2,12500,18500);
-      return {state:{...state,phase:'clear',due,round:state.round+1,lastResponse:state.response,response:null},cue:'cleared'};
+      return {state:{...state,phase:'clear',due,round:state.round+1,lastResponse:state.response,response:null,pressure:Math.max(0,(state.pressure||0)-(state.phase==='signal'?1:0))},cue:'cleared'};
     }
     if (action === 'check' && ['signal', 'near'].includes(state.phase)) {
       return {state: {...state, phase: 'clear', due: now + 62000, round: state.round + 1}, cue: 'cleared'};
@@ -29,12 +36,11 @@
     if(action!=='tick'&&!working)return {state};
     const until=state.due-(working&&state.seed!==undefined&&state.phase==='clear'?4200:0);
     if (state.phase === 'clear' && now >= state.ambientDue && now < until - (working?1400:2600)) {
-      const ambient=['eagleCall','glass','footsteps','washington','pipe','power','fax'];
-      const available=ambient.filter(event=>event!==state.lastAmbient);
+      const available=mundane.filter(event=>event!==state.lastAmbient);
       const event=state.seed===undefined?(state.ambientRound%2===0?'pipe':'washington'):
         available[roll(state.seed,state.ambientRound,3,0,available.length-1)];
       return {
-        state: {...state, ambientDue: now + (state.seed===undefined?78000+(state.ambientRound%3)*7000:roll(state.seed,state.ambientRound,7,working?6400:12500,working?10500:18500)),
+        state: {...state, ambientDue: now + (state.seed===undefined?78000+(state.ambientRound%3)*7000:roll(state.seed,state.ambientRound,7,working?4400:7700,working?8300:12300)),
           ambientRound: state.ambientRound + 1,lastAmbient:event},
         cue: 'ambient',
         encounter: event
@@ -47,7 +53,22 @@
       return {state: {...state, phase: 'signal', response, due: now + (state.seed===undefined?5200:4300)}, cue: 'signal'};
     }
     if (state.phase === 'signal') {
-      return {state: {...state, phase: 'near', due: now + (state.seed===undefined?6900:Math.max(2900,4300-state.round*120))}, cue: 'near'};
+      return {state: {...state, phase: 'near', pressure:(state.pressure||0)+1, due: now + (state.seed===undefined?6900:Math.max(2900,4300-state.round*120))}, cue: 'near'};
+    }
+    if(state.seed!==undefined){
+      const pressure=(state.pressure||0)+3;
+      const peak=peakRisk(state,now);
+      const pool=supernatural.filter(event=>event!==state.lastSupernatural);
+      const ordinary={reset:'power',stop:'paperBurst',check:'drawer'};
+      const encounter=peak?pool[roll(state.seed,state.round,5,0,pool.length-1)]:ordinary[state.response];
+      return {
+        state:{...state,phase:'clear',due:now+roll(state.seed,state.round,6,13000,20000),
+          round:state.round+1,lastResponse:state.response,response:null,activity:null,
+          pressure:peak?0:Math.min(14,pressure),supernaturalAfter:peak?now+65000:state.supernaturalAfter,
+          lastSupernatural:peak?encounter:state.lastSupernatural},
+        cue:peak?'encounter':'fault',
+        encounter
+      };
     }
     const routes = {phone: 'eagle', paper: 'stamp', monitor: 'sam', door: 'liberty'};
     const rotation = ['sam', 'liberty', 'eagle', 'stamp'];
@@ -63,7 +84,7 @@
     };
   }
 
-  const api = {initial, advance};
+  const api = {initial, advance, peakRisk};
   if (typeof module !== 'undefined') module.exports = api;
   else root.NightWatch = api;
 })(typeof window === 'undefined' ? globalThis : window);
