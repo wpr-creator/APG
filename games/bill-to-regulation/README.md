@@ -219,3 +219,6 @@ Red Tape's browser audit covered both research options, keyboard and pointer fee
 
 ### December 8 — playable desk interruptions
 The phone and printer now alternate as recurring interruptions during active work, with the ordinary ambient events between them. A switchboard call interrupts input until the player answers and routes the callback to the correct extension. A jam allows draft edits but holds outgoing actions until the feed is stopped, the jammed sheet is pulled and the printer is restarted. The active task remains in view and the interruption phase and draft are saved. Six synthesized audio effects separate the loud ring and grinding jam from receiver clicks, paper tearing, tray movement and fluorescent buzz. The existing mute control covers both sound channels.
+
+### December 8 — power, fax, and intercom
+The active-work interruption rotation now includes five playable disruptions with ambient moments between. A power dip darkens the terminal and blocks editing until a timed boot finishes. An unclaimed fax holds outgoing work while the player reads its cover sheet and files it in the stated tray. The intercom masks the email reference until the player acknowledges three words in order, with a replay if needed. Each returns to the working draft.

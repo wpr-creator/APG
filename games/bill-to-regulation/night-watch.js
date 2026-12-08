@@ -7,6 +7,7 @@
   }
 
   const mundane=['fax','footsteps','pipe','power','drawer','deadLine','paperBurst','intercom'];
+  const deskFaults=['deskPhone','deskPrinter','deskPower','deskFax','deskIntercom'];
   const supernatural=['sam','liberty','eagle','washington','glass'];
 
   function peakRisk(state,now) {
@@ -38,8 +39,8 @@
     if (state.phase === 'clear' && now >= state.ambientDue && now < until - (working?1400:2600)) {
       const available=mundane.filter(event=>event!==state.lastAmbient);
       const activeRound=(state.activeRound||0)+(working?1:0);
-      const interrupt=working&&activeRound%3===1&&state.seed!==undefined;
-      const event=interrupt?(activeRound%2?'deskPhone':'deskPrinter'):state.seed===undefined?(state.ambientRound%2===0?'pipe':'washington'):
+      const interrupt=working&&activeRound%2===1&&state.seed!==undefined;
+      const event=interrupt?deskFaults[Math.floor(activeRound/2)%deskFaults.length]:state.seed===undefined?(state.ambientRound%2===0?'pipe':'washington'):
         available[roll(state.seed,state.ambientRound,3,0,available.length-1)];
       return {
         state: {...state, ambientDue: now + (state.seed===undefined?78000+(state.ambientRound%3)*7000:roll(state.seed,state.ambientRound,7,working?4400:7700,working?8300:12300)),

@@ -98,10 +98,10 @@ test('supernatural scares require a tense late miss and a cooldown between peaks
 test('playable desk faults alternate and leave ordinary disturbances between them',()=>{
   let state={...watch.initial(0,45),due:200000};
   const sequence=[];
-  for(let i=0;i<8;i++){
+  for(let i=0;i<12;i++){
     const event=watch.advance(state,state.ambientDue,'working');
     sequence.push(event.encounter);
     state=event.state;
   }
-  assert.deepEqual(sequence.filter(kind=>kind?.startsWith('desk')),['deskPhone','deskPrinter','deskPhone']);
+  assert.deepEqual(sequence.filter(kind=>kind?.startsWith('desk')),['deskPhone','deskPrinter','deskPower','deskFax','deskIntercom','deskPhone']);
 });

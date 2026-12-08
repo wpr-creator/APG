@@ -694,20 +694,31 @@ function renderDeskFault(){
   }
   faultPanel.dataset.kind=fault.kind;
   const phone=fault.kind==='phone';
-  const heading=phone?'INCOMING CALL · LINE 2':'PAPER JAM · OUTGOING TRAY';
-  const descriptions={initial:'Stop the feed before pulling the paper.',clear:'Draw the crumpled sheet out of the rollers.',restart:'Put the printer back online to release your work.'};
-  const copy=phone?(fault.phase==='initial'?'The switchboard has your desk on hold. Pick up the receiver.':'“Please log a callback at extension '+fault.extension+'.”'):descriptions[fault.phase];
-  const art=phone?'desk-handset.webp':'office-machine-panel.webp';
+  const initial=fault.phase==='initial';
+  const views={
+    phone:['INCOMING CALL · LINE 2','desk-handset.webp',
+      initial?'The switchboard has your desk on hold. Pick up the receiver.':'“Please log a callback at extension '+fault.extension+'.”',
+      initial?[['answer','Pick up']]:DeskInterruptions.extensions.map(value=>['route','Log '+value,value])],
+    printer:['PAPER JAM · OUTGOING TRAY','office-machine-panel.webp',
+      {initial:'Stop the feed before pulling the paper.',clear:'Draw the crumpled sheet out of the rollers.',restart:'Put the printer back online to release your work.'}[fault.phase],
+      [[{initial:'stop',clear:'pull',restart:'resume'}[fault.phase],{initial:'Stop the feed',clear:'Pull the jammed sheet',restart:'Restart printer'}[fault.phase]]]],
+    power:['POWER DIP · TERMINAL OFFLINE','document-camera.png',
+      initial?'The terminal went dark. Your draft is on the local disk.':'The terminal is checking the local disk.',
+      initial?[['switch','Cycle the power']]:[['restore','Restore workstation']]],
+    fax:['UNCLAIMED FAX · ROUTING HOLD','office-machine-panel.webp',
+      initial?'An incoming fax has put a hold on the outgoing tray.':'Cover sheet destination: '+fault.tray+'.',
+      initial?[['read','Read the cover sheet']]:DeskInterruptions.faxTrays.map(value=>['file','File in '+value,value])],
+    intercom:['INTERCOM · READ-BACK REQUIRED','desk-handset.webp',
+      initial?'“'+fault.code?.join(' … ')+'.”':(fault.readBack||0)+' of 3 words acknowledged.',
+      initial?[['listen','Ready to read back']]:[...DeskInterruptions.intercomWords.map(word=>['readback',word,word]),['repeat','Replay announcement']]]
+  };
+  const [heading,art,copy,choices]=views[fault.kind];
   faultPanel.innerHTML='<img src="assets/'+art+'" alt=""><div class="fault-desk-copy"><h2>'+heading+
     '</h2><p>'+esc(copy)+'</p><div class="fault-controls"></div><p class="fault-feedback" role="status"></p></div>';
   const controls=faultPanel.querySelector('.fault-controls');
-  const choices=phone?(fault.phase==='initial'?[['answer','Pick up']]:
-    DeskInterruptions.extensions.map(value=>['route','Log '+value,value])):
-    [[{initial:'stop',clear:'pull',restart:'resume'}[fault.phase],
-      {initial:'Stop the feed',clear:'Pull the jammed sheet',restart:'Restart printer'}[fault.phase]]];
   for(const [action,label,value] of choices){
     controls.append(btn(label,()=>{
-      const r=rotation(),result=DeskInterruptions.act(r.deskFault,action,value);
+      const r=rotation(),result=DeskInterruptions.act(r.deskFault,action,value,r.elapsed);
       if(!result.ok){
         faultPanel.querySelector('.fault-feedback').textContent=result.message;
         window.OfficeAudio.playAccent('workday-switch-clack',1.15);
@@ -717,19 +728,33 @@ function renderDeskFault(){
       if(!r.deskFault)shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;
       save();
       if(action==='resume')window.OfficeAudio.play('workday-paper-tray',.64);
-      const sounds={answer:'workday-switch-clack',route:'receipt',stop:'workday-switch-clack',pull:'workday-paper-rip',resume:'printer'};
+      const sounds={answer:'workday-switch-clack',route:'receipt',stop:'workday-switch-clack',pull:'workday-paper-rip',resume:'printer',switch:'workday-power',restore:'disk',read:'paper',file:'stamp',listen:'radio',repeat:'radio',readback:'workday-switch-clack'};
       window.OfficeAudio.playAccent(sounds[action],action==='pull'?1.7:1.13,.36);
       renderDeskFault();
     }));
   }
-  if(phone)controls.querySelector('button').focus({preventScroll:true});
+  syncDeskBoot();
+  if(phone||fault.kind==='power'||eventFocusInside())controls.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+function eventFocusInside(){return document.activeElement===document.body&&!!restoredFocus;}
+function syncDeskBoot(){
+  const r=rotation(),fault=r.deskFault;
+  if(fault?.kind!=='power'||fault.phase!=='boot')return;
+  const button=faultPanel.querySelector('button');
+  const remaining=Math.ceil((fault.readyAt-r.elapsed)/1000);
+  button.disabled=remaining>0;
+  button.textContent=remaining>0?'Booting · '+remaining+'s':'Restore workstation';
 }
 function soundDeskFault(){
   const r=rotation(),fault=r.deskFault;
   if(!fault||r.elapsed<nextFaultSound||nightMuted||fault.phase!=='initial')return;
-  const phone=fault.kind==='phone';
-  window.OfficeAudio.playAccent(phone?'workday-switch-ring':'workday-printer-jam',1.75,phone?-.55:.55);
-  nextFaultSound=r.elapsed+(phone?2850:4700);
+  const sounds={
+    phone:['workday-switch-ring',2850,-.55],printer:['workday-printer-jam',4700,.55],
+    power:['workday-power',12000,.1],fax:['fax-busy',5100,.55],intercom:['radio',5400,-.32]
+  };
+  const [sound,repeat,pan]=sounds[fault.kind];
+  window.OfficeAudio.playAccent(sound,1.75,pan);
+  nextFaultSound=r.elapsed+repeat;
 }
 function holdForDeskFault(event){
   const fault=rotation().deskFault;
@@ -737,13 +762,19 @@ function holdForDeskFault(event){
   // The ringing call takes the line away. The jam holds outgoing actions,
   // but a draft can still be written while the printer is being cleared.
   const typing=event.target.matches('input,textarea,[contenteditable=true]');
-  if(fault.kind==='printer'&&typing&&event.type!=='submit'&&event.key!=='Enter')return;
+  const drafting=['printer','fax','intercom'].includes(fault.kind);
+  if(drafting&&typing&&event.type!=='submit'&&event.key!=='Enter')return;
+  const control=event.target.closest('button,a,[role=button]');
+  const outsideForm=!event.target.closest('#dispatchForm,.fax-work');
+  const label=control?.textContent||'';
+  if(fault.kind==='fax'&&outsideForm&&event.type!=='submit'&&!/send|file|transmit|dispatch|finish|approve/i.test(label))return;
+  if(fault.kind==='intercom'&&outsideForm&&event.type!=='submit'&&!control)return;
   if(event.type==='keydown'&&['Tab','Escape'].includes(event.key))return;
   if(event.type==='click'&&!event.target.closest('button,a,input,select,textarea,[tabindex]'))return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  faultPanel.querySelector('.fault-feedback').textContent=fault.kind==='phone'?'Clear the call to get back to your work.':'Outgoing work is held until the printer is online.';
-  faultPanel.querySelector('button').focus({preventScroll:true});
+  faultPanel.querySelector('.fault-feedback').textContent={phone:'Clear the call to get back to your work.',printer:'Outgoing work is held until the printer is online.',power:'Restore the workstation before editing.',fax:'File the incoming fax before sending more work.',intercom:'Finish the intercom read-back before submitting.'}[fault.kind];
+  faultPanel.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
 }
 for(const type of ['submit','click','keydown','drop','pointerdown','beforeinput']){
   document.addEventListener(type,holdForDeskFault,true);
@@ -767,7 +798,7 @@ function nightStep(action){
     $('nightAlert').textContent='SHIFT OVER';
     return;
   }
-  if(rotation().deskFault&&['tick','working'].includes(action)){soundDeskFault();return;}
+  if(rotation().deskFault&&['tick','working'].includes(action)){syncDeskBoot();soundDeskFault();return;}
   const result=NightWatch.advance(nightState,elapsed,action);
   nightState=result.state;
   if(result.cue)rotation().watchState=nightState;
@@ -808,8 +839,9 @@ function nightStep(action){
     }
   }
   if(result.cue==='ambient'){
-    if(result.encounter==='deskPhone')startDeskFault('phone');
-    else if(result.encounter==='deskPrinter')startDeskFault('printer');
+    const faultKinds={deskPhone:'phone',deskPrinter:'printer',deskPower:'power',deskFax:'fax',deskIntercom:'intercom'};
+    const kind=faultKinds[result.encounter];
+    if(kind)startDeskFault(kind);
     else if(!rotation().deskFault)playOfficeEncounter(result.encounter);
   }
   soundDeskFault();
