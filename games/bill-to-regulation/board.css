@@ -163,3 +163,40 @@ body[data-red-tape] #stageCard{background-color:#f4f0e6;background-image:linear-
 .win-scene{overflow:hidden}.win-scene>img.win-feet{position:absolute;inset:0;width:100%;height:100%!important;object-fit:contain!important;border:0;box-shadow:none;pointer-events:none;animation:feetUp 1.35s cubic-bezier(.2,.75,.25,1) .25s both}.newspaper-win{z-index:2;animation:headlineIn .65s ease-out .7s both}@keyframes feetUp{from{transform:translate(18%,95%) rotate(12deg)}to{transform:translate(0,0) rotate(0)}}@keyframes headlineIn{from{opacity:0}to{opacity:1}}
 
 .chaos-window{animation:none}.chaos-window-body{color:#282820}.chaos-workspace{isolation:isolate}
+
+.red-tape-scene, #stageVisual img.red-tape-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border: 1px solid #777263;
+  margin: 0 0 1rem;
+}
+.final-order {
+  background: #e9e2cf;
+  border-top: 4px solid #77725f;
+  padding: clamp(14px, 2vw, 24px);
+}
+.final-order h3 {
+  margin: 0 0 .5rem;
+  font: 1.3rem Anton, Impact, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.order-inbox { display: grid; gap: .4rem; margin-bottom: 1.25rem; }
+.final-order .order-inbox button {
+  width: 100%;
+  text-align: left;
+  color: #242620;
+  background: #faf4e6;
+  border-left: 7px solid #697364;
+  line-height: 1.4;
+}
+.final-order ol { padding-left: 1.65rem; }
+.final-order li { padding: .5rem 0; border-bottom: 1px solid #b5ac97; }
+.order-row { display: flex; justify-content: space-between; align-items: center; gap: .65rem; }
+.order-actions { display: flex; flex-shrink: 0; }
+.final-order li button { margin-left: .35rem; min-height: 32px; padding: .3rem .5rem; }
+#orderFeedback { margin-bottom: 0; }

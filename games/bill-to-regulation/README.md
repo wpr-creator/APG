@@ -148,3 +148,9 @@ A small puzzle-cues layer adds Flash-style action labels, visible receiver/knob/
 New launch-state gate: entry links/collector iframe open at START and objective instead of silently jumping into a saved later step. CLOCK IN starts a new game; a separate RESUME SAVED GAME uses existing progress deliberately. Active in-tab reloads preserve progress. Opening screen does not overwrite saved progress. Class and guest keys remain separate; final-only school reporting/duplicate protection untouched.
 
 Verified locally: 149 Node tests including 128 full randomized journeys, no extra active process task gate, fresh start versus explicit resume/active reload, and START→public problem→calculator before Congress. Browser guest tested START/objective→CLOCK IN→both vape/stat pictures→5.2→Congress; reload keeps Congress; new launch returns objective; explicit Resume returns Congress; funding/law→original 13-page sorting puzzle with cue, no extra card gate. No console errors. No student/class record writes, fresh full manual game or audio listening audit.
+
+## December 7 final case file
+
+The last task is a single six-step ordering challenge on the main law-to-inspection sequence. Students file the shuffled steps with click or keyboard controls, can revise or retry, and can reload without losing their arrangement. The game saves the successful order before reporting classroom completion. Existing completed saves still open at the original ending. Earlier office puzzles, including collating numbered papers, stay in place.
+
+Two static illustrations, the records-clerk archive and the scanner bench, were made with the built-in ImageGen tool for this game and published as lightweight WebP assets. Both use the existing muted office palette and leave instructions and controls as readable HTML.
