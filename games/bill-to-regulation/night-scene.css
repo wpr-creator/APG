@@ -754,3 +754,9 @@
 #dayChecklist li span{font-size:.95rem}
 #office:has(#dayChecklist:not([hidden])) #processMeter{top:5.8rem}
 #lunchSmallTalk{min-height:3em;font:500 1.05rem/1.5 system-ui,sans-serif}
+
+/* Checklist is a passive status strip, never a second task panel. */
+#dayChecklist{box-shadow:none;border-color:#667164;background:#18211de6}
+#dayChecklist li{white-space:nowrap}
+#office:has(#dayChecklist:not([hidden])) #processMeter{top:calc(3.3rem + var(--checklist-height,40px) + .25rem)}
+#backDesk{font-family:system-ui,sans-serif;letter-spacing:0;line-height:1.2}

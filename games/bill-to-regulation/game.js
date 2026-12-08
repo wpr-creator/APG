@@ -365,6 +365,16 @@ deskGuide.id='deskGuide';
 deskGuide.setAttribute('aria-label','Your assignment and next action');
 deskGuide.append(mission,hint);
 $('office').append(deskGuide);
+// Side work has an explicit route back; the agency model and drafts stay saved.
+const sceneWithAssignmentReturn=scene;
+scene=function(mode,title,html){
+  sceneWithAssignmentReturn(mode,title,html);
+  if(['mail','dispatch','fax','incident','shift-log'].includes(mode)){
+    const back=$('backDesk');
+    back.textContent='BACK TO MY ASSIGNMENT';
+    back.onclick=()=>{beep('paper');renderMini();guideShift();};
+  }
+};
 function syncAgencyMission(){
   const mode=work.hidden?'desk':work.dataset.mode;
   mission.hidden=!live||['rotation','lunch','shift-win','clock-out'].includes(mode);
@@ -993,16 +1003,20 @@ function guideShift(){
     target=faultPanel;
     const instruction=faultPanel.querySelector('.fault-desk-copy > p')?.textContent||'Wait for the workstation to restart.';
     message=instruction+' Your agency task is saved; return to it after this.';
+  }else if(!slip.hidden&&rotation().atDesk){
+    target=slip;message='Finish this desk-service job, or choose Put Back to return to your agency task.';
   }else if(inScene&&mode==='rotation'){
     target=document.querySelector('.agency-order');
     message='Choose a shift at Personnel.';
   }else if(!inScene){
-    if(visibleTool('nightMail')){target=$('nightMail');message='Reply to the work order to clear the handoff.';}
+    if(!$('call').hidden){target=$('speech').querySelector('button')||$('hangup');message='Use the action on this call, then return to your assignment.';}
+    else if(activePaper){target=$('paperArea');message='Use the action on the open document. Your agency assignment stays saved.';}
+    else if(visibleTool('nightMail')){target=$('nightMail');message='Reply to the work order to clear the handoff.';}
     else if(quiet()){message='The file is processing. You can check the hall while you wait.';}
     else if(visibleTool('doorNext')){target=$('doorNext');message='Carry the released file to the next desk.';}
     else if(visibleTool('delivery')){target=$('delivery');message='Open the delivery that just arrived.';}
     else if($('phone').classList.contains('ringing')){target=$('phone');message='Pick up the ringing phone.';}
-    else if(!activePaper&&$('call').hidden){target=$('inbox');message='Open the assignment in the inbox.';}
+    else if(!activePaper&&$('call').hidden){target=$('inbox');message='Open your agency assignment in the inbox.';}
   }else if(['weather','water','passport'].includes(mode)){
     const next={
       weather:['fileRadioAck','captureSweep','nextRadar','transmitWeather'],
@@ -1150,6 +1164,7 @@ function syncDayChecklist(){
   const labels={time:'Stay until 5',file:'Agency assignment',orders:'Work orders '+Math.min(day.orders.length,3)+'/3',fax:'Fax receipt',routine:'Desk service',reports:'Incident reports',lunch:'Lunch break'};
   const html='<b>BEFORE YOU CLOCK OUT</b><ul>'+Object.entries(labels).map(([key,label])=>'<li data-done="'+checks[key]+'"><span>'+(checks[key]?'✓':'□')+'</span> '+label+'</li>').join('')+'</ul>';
   if(dayChecklist.innerHTML!==html)dayChecklist.innerHTML=html;
+  $('office').style.setProperty('--checklist-height',dayChecklist.offsetHeight+'px');
 }
 document.addEventListener('keydown',event=>{if(live&&!work.hidden&&work.dataset.mode==='lunch'&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();}},true);
 document.addEventListener('click',event=>{
