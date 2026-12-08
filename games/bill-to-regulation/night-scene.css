@@ -814,3 +814,37 @@
 #office #workscene[data-mode=lunch] #lunchStatus{position:absolute;bottom:5%;left:4%;max-width:48%;margin:0;padding:.6rem .8rem;background:#20271be8;color:#f5eccb;font:500 1rem/1.4 system-ui,sans-serif;border-radius:6px}
 #office #deskInterruption{top:max(5rem,calc(var(--guide-bottom,175px) + .4rem))}
 #office #workscene[data-mode=lunch] .night-next{outline:0!important;box-shadow:none!important}
+/* Conversations live beside their source, rather than in a lower text strip. */
+#office #call {
+  left:19%;top:auto;bottom:34%;width:min(34rem,50vw);max-height:48vh;z-index:65;
+  padding:1rem 1.2rem;transform:none;overflow:visible;border:2px solid #ccb88b;border-radius:20px;
+  background:#f5edda;color:#253023;box-shadow:0 8px 24px #0006;
+  font:600 clamp(.95rem,1.3vw,1.15rem)/1.45 system-ui,sans-serif;
+}
+#office #call::after {content:'';position:absolute;left:-12px;bottom:22%;width:22px;height:22px;transform:rotate(45deg);background:#f5edda;border:solid #ccb88b;border-width:0 0 2px 2px}
+#office #call .call-line{font:750 .75rem/1.3 system-ui,sans-serif;color:#5a634e;border-bottom:1px solid #c9c0a8;padding-bottom:.5rem;margin-bottom:.6rem}
+#office #speech{max-height:28vh;overflow:auto}
+#office #speech p{margin:0 0 .6rem}
+#office #call button{background:#344835;color:#fff5db;border:1px solid #81916d;border-radius:6px;font:650 .82rem/1.3 system-ui,sans-serif;margin:.35rem .4rem 0 0;padding:.5rem .7rem}
+#office #deskInterruption:is([data-kind=phone],[data-kind=intercom]) .fault-desk-copy>p:first-of-type,
+#office :is(.work-note,.radio-log){position:relative;padding:.65rem .8rem;border:2px solid #ccb88b;border-radius:14px;background:#f5edda;color:#253023;transform:none;font:600 clamp(.85rem,1.1vw,1rem)/1.4 system-ui,sans-serif}
+#office #deskInterruption:is([data-kind=phone],[data-kind=intercom]) .fault-desk-copy>p:first-of-type::before,
+#office :is(.work-note,.radio-log)::before{content:'';position:absolute;left:-9px;top:1rem;width:14px;height:14px;background:#f5edda;border:solid #ccb88b;border-width:0 0 2px 2px;transform:rotate(45deg)}
+/* Clock-out is a full-screen reward, with the unfinished work honestly listed. */
+#office:has(#workscene[data-mode=shift-win]:not([hidden])) > :not(#play),
+#office:has(#workscene[data-mode=shift-win]:not([hidden])) #play > :not(#workscene){visibility:hidden}
+#office #workscene[data-mode=shift-win]{inset:0!important;z-index:80;border:0;outline:0;border-radius:0;box-shadow:none;background:linear-gradient(#111c16e8,#101b16f5),var(--office-scene) center/cover;overflow:auto}
+#office #workscene[data-mode=shift-win] .work-top{display:none}
+#office #workscene[data-mode=shift-win] #workbody{padding:clamp(1rem,4vh,3rem) clamp(1rem,6vw,6rem)}
+#office #workscene[data-mode=shift-win] .clock-out{max-width:65rem;margin:auto;background:none;padding:0;color:#f6edce}
+#office #workscene[data-mode=shift-win] h2{font:850 clamp(2.8rem,6vw,5.5rem)/1.03 system-ui,sans-serif;letter-spacing:-.04em;margin:.4rem 0 1rem;color:#fff2bf}
+#office #workscene[data-mode=shift-win] .day-reward{font:700 clamp(1.3rem,2.8vw,2.2rem)/1.25 system-ui,sans-serif;max-width:48rem;color:#e6c58d}
+#office #workscene[data-mode=shift-win] p{font-family:system-ui,sans-serif}
+.carryover-note{padding:.75rem 1rem;margin:1rem 0;border-left:4px solid #d4b476;background:#ffffff09;font-family:system-ui,sans-serif}
+.carryover-note h3{font-size:.8rem;letter-spacing:.08em;color:#e2c48e;margin:0 0 .5rem}
+.carryover-note ul{display:flex;gap:.4rem 1.5rem;flex-wrap:wrap;margin:0;padding-left:1.2rem;font-size:.95rem}
+#office #workscene[data-mode=shift-win] .personnel-score{margin:.7rem 0}
+#office #workscene[data-mode=shift-win] #repeatShift{font:750 1rem system-ui,sans-serif;padding:.85rem 1.2rem;border-radius:8px;color:#222c20;background:#ecd6a5;border:2px solid #b49a63}
+
+#office #workscene[data-mode=shift-win] .day-ending{font:750 clamp(1.4rem,3vw,2.5rem)/1.2 system-ui,sans-serif;color:#f2d8a2;margin:1.3rem 0}
+.end-course-return{display:inline-block;padding:.6rem .9rem;border:1px solid #a89b76;border-radius:6px;color:#eee0b8;font:650 .9rem system-ui,sans-serif;text-decoration:none}

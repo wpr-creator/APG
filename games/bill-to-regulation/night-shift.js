@@ -43,7 +43,7 @@
       reports:day.incidents.every(item=>item.filed),
       lunch:!day.lunchRequired||day.lunchDone===true
     };
-    return {checks,ready:Object.values(checks).every(Boolean)};
+    return {checks,ready:checks.time&&checks.lunch};
   }
 
   function advanceClock(now,delta,onLunch=false){return now+delta/(onLunch?3:1);}

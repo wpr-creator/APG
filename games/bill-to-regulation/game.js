@@ -131,14 +131,14 @@ act=function(type,p={},after){if(agency()==='safety'&&quiet()&&!['read','event',
 function rotationBoard(){scene('rotation','PERSONNEL / ROTATION ORDERS','<div class="rotation-board"><div class="rotation-heading"><span>EMPLOYEE 004</span><h2>REPORT FOR DUTY</h2></div><div class="agency-orders" id="agencyOrders"></div></div>');for(const [id,a]of Object.entries(Shifts.agencies)){const order=btn('',()=>chooseAgency(id),'agency-order agency-'+id);const item=rotation().cases[id];order.innerHTML='<span class="agency-code">'+a.symbol+'</span><small>'+a.office+'</small><h3>'+a.name+'</h3><b>'+a.job+'</b><span>'+a.tools+'</span><i>'+(id==='safety'?(s.stage===0?'ASSIGNMENT WAITING':s.stage===10&&s.debrief?.duty?'CASE FILED':'CASE IN PROGRESS'):item?.done?'SHIFT FILED':item?'DESK HELD':'ASSIGNMENT WAITING')+'</i>';$('agencyOrders').append(order);}}
 function chooseAgency(id){rotation().agency=id;rotation().miniCourier=false;if(typeof slip!=='undefined')slip.hidden=true;if(id!=='safety')mini();save();eventNow=null;$('courier').hidden=true;$('office').dataset.agency=id;renderRotationDesk();if(id==='weather'&&!mini().weather.arrived&&!quiet())beginQuiet('wx-initial','RADAR FEED / NEXT RETURN PENDING',16);}
 const coreDesk=renderRoom;
-function renderRotationDesk(){if(agency()==='safety'){const q=quiet(),currentStage=s.stage;if(q&&q.kind==='main-handoff'&&Number.isInteger(q.originStage))s.stage=q.originStage;coreDesk();s.stage=currentStage;$('monitorFocus').textContent='FSA SYSTEMS / CRT-04';document.querySelector('.sign').innerHTML='FEDERAL SAFETY AGENCY<br><small>POLICY OPERATIONS</small>';if(quiet())restoreQuiet();return;}const a=Shifts.agencies[agency()],m=mini();leaveWork();closePaper();hangup();$('office').dataset.agency=agency();$('office').dataset.room=agency()==='water'?1:agency()==='weather'?9:3;$('office').classList.remove('waiting');$('doorNext').hidden=true;$('microphone').hidden=true;$('computer').classList.remove('focused');document.querySelector('.sign').innerHTML=esc(a.name.toUpperCase())+'<br><small>'+esc(a.office)+'</small>';$('room').textContent=a.office;$('badge').textContent=a.symbol+' / DESK 004';$('inboxTitle').textContent=agency()==='water'?'PERMIT + CUSTODY FILE':agency()==='weather'?'SECTOR CHART':'APPLICATION '+m.passport.token;$('printLabel').textContent=m.done?'SHIFT RECEIPT':agency()==='water'?'LAB RETURN':agency()==='weather'?'RADIO ACK':'RECORDS RETURN';$('printer').classList.toggle('empty',!(m.done||(agency()==='water'&&m.water.result)||(agency()==='passport'&&m.passport.returned)||mini().radioAckReady));$('monitorFocus').textContent=a.symbol+' / OPERATIONS MONITOR';$('program').textContent=a.symbol+' / OPERATIONS';$('terminal').innerHTML='<div class="mini-office"><b>'+esc(a.office)+'</b><span>'+esc(m.done?'SHIFT FILED':a.job.toUpperCase())+'</span></div>';$('sticky').textContent=m.done?'Receipt in OUT. Personnel has the next assignment.':agency()==='water'?'Sample '+m.water.sampleId+' / chain of custody enclosed.':agency()==='weather'?'Monitor radar. Radio line 01.':'Identity + citizenship / keep originals separate.';$('phone').classList.toggle('ringing',agency()==='weather'&&m.weather.sweeps>=1&&!m.weather.spotter);if(quiet())restoreQuiet();}
+function renderRotationDesk(){if(agency()==='safety'){const q=quiet(),currentStage=s.stage;if(q&&q.kind==='main-handoff'&&Number.isInteger(q.originStage))s.stage=q.originStage;coreDesk();s.stage=currentStage;$('monitorFocus').textContent='FSA SYSTEMS / MONITOR 04';document.querySelector('.sign').innerHTML='FEDERAL SAFETY AGENCY<br><small>POLICY OPERATIONS</small>';if(quiet())restoreQuiet();return;}const a=Shifts.agencies[agency()],m=mini();leaveWork();closePaper();hangup();$('office').dataset.agency=agency();$('office').dataset.room=agency()==='water'?1:agency()==='weather'?9:3;$('office').classList.remove('waiting');$('doorNext').hidden=true;$('microphone').hidden=true;$('computer').classList.remove('focused');document.querySelector('.sign').innerHTML=esc(a.name.toUpperCase())+'<br><small>'+esc(a.office)+'</small>';$('room').textContent=a.office;$('badge').textContent=a.symbol+' / DESK 004';$('inboxTitle').textContent=agency()==='water'?'PERMIT + CUSTODY FILE':agency()==='weather'?'SECTOR CHART':'APPLICATION '+m.passport.token;$('printLabel').textContent=m.done?'SHIFT RECEIPT':agency()==='water'?'LAB RETURN':agency()==='weather'?'RADIO ACK':'RECORDS RETURN';$('printer').classList.toggle('empty',!(m.done||(agency()==='water'&&m.water.result)||(agency()==='passport'&&m.passport.returned)||mini().radioAckReady));$('monitorFocus').textContent=a.symbol+' / OPERATIONS MONITOR';$('program').textContent=a.symbol+' / OPERATIONS';$('terminal').innerHTML='<div class="mini-office"><b>'+esc(a.office)+'</b><span>'+esc(m.done?'SHIFT FILED':a.job.toUpperCase())+'</span></div>';$('sticky').textContent=m.done?'Receipt in OUT. Personnel has the next assignment.':agency()==='water'?'Sample '+m.water.sampleId+' / chain of custody enclosed.':agency()==='weather'?'Monitor radar. Radio line 01.':'Identity + citizenship / keep originals separate.';$('phone').classList.toggle('ringing',agency()==='weather'&&m.weather.sweeps>=1&&!m.weather.spotter);if(quiet())restoreQuiet();}
 function renderMini(){if(agency()==='safety'){mainAssignment();return;}if(quiet()){leaveWork();restoreQuiet();return;}if(mini().done){shiftReceipt();return;}if(agency()==='weather')weatherDesk();else if(agency()==='water')waterLab();else passportDesk();}
 function readyQuiet(id,q){const r=rotation();delete r.waits[id];$('office').classList.remove('waiting');save();if(q.kind==='main-handoff'){$('office').classList.remove('waiting');$('sticky').textContent='Dispatch receipt / file released.';$('program').textContent='REVIEW / RELEASED';$('terminal').innerHTML='<p>FILE RELEASED / DISPATCH RECEIPT</p>';$('printLabel').textContent='RECEIPT';$('printer').classList.remove('empty');$('doorNext').hidden=false;$('doorNext').textContent='TAKE FILE TO '+C.stages[s.stage][1].toUpperCase();receipt('DISPATCH RECEIPT / FILE RELEASED');beep('printer');return;}if(q.kind==='wx-initial'){const v=Shifts.apply(mini(),'arrive');r.cases[id]=v.s;}else if(q.kind==='wx-next')mini().wxNextReady=true;else if(q.kind==='wx-ack')mini().radioAckReady=true;else if(q.kind==='water-result'){const v=Shifts.apply(mini(),'result');r.cases[id]=v.s;}else if(q.kind==='passport-records'){const v=Shifts.apply(mini(),'return');r.cases[id]=v.s;}else if(q.kind==='passport-mail')mini().mailReady=true;save();renderRotationDesk();$('phone').classList.add('ringing');$('sticky').textContent=q.kind==='wx-initial'?'New radar return. Monitor is live.':q.kind==='wx-next'?'Fresh radar sweep ready.':q.kind==='wx-ack'?'Radio acknowledgment in the printer.':q.kind==='water-result'?'Lab return delivered.':q.kind==='passport-mail'?'Mailroom receipt is in OUT.':'Records envelope returned. Re-scan before signing.';beep(q.kind.includes('wx')?'ring':'printer');if(q.kind==='water-result'||q.kind==='passport-records'){rotation().miniCourier=true;$('deliveryLabel').textContent=q.kind==='water-result'?'LAB RETURN':'RECORDS ENVELOPE';$('courier').hidden=false;}}
 function weatherDesk(){const w=mini().weather;scene('weather','NWS / FORECAST OPERATIONS','<div class="weather-office"><div class="weather-rack"><span class="engraved">RADAR FEED / SECTOR GRID</span><div class="radar-map" id="radarMap"><div class="radar-sweep"></div><div class="radar-grid" id="radarCells"></div></div><div class="radar-controls"><button id="captureSweep" class="run-switch">CAPTURE RETURN '+(w.sweeps+1)+'</button><button id="nextRadar">REQUEST NEXT SWEEP</button></div><div class="radar-status">RETURNS '+w.sweeps+' / 2 · SPOTTER '+(w.spotter?'ON FILE':'LINE 01')+'</div></div><div class="radio-cabinet"><div class="radio-display">WX RADIO / EXERCISE CIRCUIT<br><span>'+(w.transmitted?'BULLETIN SENT':'STANDBY')+'</span></div><div class="sector-tape" id="sectorTape">'+(w.sweeps?'Observed track: '+w.sectors.map(sectorName).join(' → '):'No captured return.')+'</div><div class="radio-log">'+(w.spotter?'FIELD REPORT / severe storm observed along the same sector track.':'SPOTTER LINE / pick up the desk receiver.')+'</div><button id="weatherPhone" class="phone-key">PICK UP RADIO LINE</button><div class="bulletin-strip"><b>WARNING BOUNDARY</b><span>'+ (w.zones.map(sectorName).join(' · ')||'UNMARKED')+'</span></div><button id="transmitWeather" class="radio-key">TRANSMIT WARNING</button>'+(mini().radioAckReady?'<button id="fileRadioAck" class="receipt-button">FILE RADIO ACKNOWLEDGMENT</button>':'')+'</div></div>');for(let c=0;c<16;c++){const b=btn(sectorName(c),()=>miniAct('zone',{cell:c}),'radar-cell'+(w.sweeps&&w.sectors.includes(c)?' storm':'')+(w.zones.includes(c)?' bounded':''));b.setAttribute('aria-label','Sector '+sectorName(c));$('radarCells').append(b);}$('captureSweep').disabled=!w.arrived||w.sweeps>=2||(w.requested&&!mini().wxNextReady);$('captureSweep').onclick=()=>miniAct('sweep',{},()=>{mini().wxNextReady=false;save();weatherDesk();beep('printer');});$('nextRadar').disabled=w.sweeps!==1||w.requested;$('nextRadar').onclick=()=>miniAct('requestSweep',{},()=>beginQuiet('wx-next','RADAR FEED / WAITING FOR NEXT RETURN',12));$('weatherPhone').onclick=miniPhone;$('transmitWeather').disabled=w.transmitted;$('transmitWeather').onclick=()=>miniAct('transmit',{},()=>beginQuiet('wx-ack','RADIO NETWORK / ACKNOWLEDGMENT PENDING',11));if($('fileRadioAck'))$('fileRadioAck').onclick=()=>miniAct('ack',{},shiftReceipt);}
 function sectorName(c){return String.fromCharCode(65+Math.floor(c/4))+(c%4+1);}
 function waterLab(){const w=mini().water;scene('water','EPA / REGIONAL COMPLIANCE LAB','<div class="water-workbench"><div class="permit-board"><div class="permit-slip"><b>CASE PERMIT / E-04</b><span>LIMIT 10 CASE UNITS</span><small>PERMIT E-04 / RETAINED COPY</small></div><div class="sample-rack" id="sampleRack"></div><button class="custody-pocket" id="custodyPocket">CHAIN OF CUSTODY<br><small>'+(w.custody?'MATCHED / SEALED':'RECORD REQUIRED')+'</small></button></div><div class="analyzer"><span class="engraved">REFERENCE ANALYZER / LAB 02</span><div class="analyzer-display">'+(w.result?'RETURN '+w.readings.join(' / '):w.requested?'LAB QUEUE':'REFERENCE '+(w.calibrated?'CHECKED':'UNCHECKED'))+'</div><div class="analyzer-slots"><button id="controlSlot">CONTROL '+(w.control?'LOADED':'SLOT')+'</button><button id="sampleSlot">FIELD SAMPLE '+(w.sample?'LOADED':'SLOT')+'</button></div><button id="zeroAnalyzer" class="knob">ZERO</button><button id="runAnalyzer" class="run-switch">SEND TO ANALYSIS</button><div class="meter-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="lab-records"><button id="dischargeFile" class="record-folder">PERMIT / DISCHARGE RECORDS</button><div id="waterResults" class="lab-tape">'+(w.result?'Retained readings: '+w.readings.join(', ')+'. Existing case permit: 10. Review inspection and discharge records before preparing the response.':'No analysis return.')+'</div><button id="waterSupervisor" class="rubber-stamp">SEND RESPONSE FILE</button></div></div>');[['custody','CUSTODY RECORD',w.sampleId],['control','REFERENCE CONTROL','LAB STANDARD'],['sample','SEALED FIELD SAMPLE',w.sampleId]].forEach(([id,t,sub])=>{const b=pickup('water-'+id,t,sub);carry(b,'water:'+id);$('sampleRack').append(b);});pocket($('custodyPocket'),id=>{if(id==='water:custody')miniAct('custody',{id:w.sampleId});});for(const item of ['control','sample'])pocket($(item+'Slot'),id=>{if(id==='water:'+item)miniAct('load',{item});});$('zeroAnalyzer').onclick=()=>miniAct('calibrate');$('runAnalyzer').disabled=w.requested;$('runAnalyzer').onclick=()=>miniAct('analyze',{},()=>beginQuiet('water-result','LAB 02 / ANALYSIS QUEUED',22));$('dischargeFile').onclick=()=>{if(!w.result){receipt('Analysis return is still pending.');return;}scene('water-records','EPA / PERMIT AND DISCHARGE FILE','<div class="water-review"><div class="permit-slip"><b>CASE PERMIT E-04</b><span>LIMIT: 10 CASE UNITS</span><p>Sample '+w.sampleId+' · existing discharge requirement.</p></div><div class="permit-slip"><b>INSPECTION + DISCHARGE LOG</b><p>Facility and outfall identifiers match the retained sample. Two readings: '+w.readings.join(' / ')+'.</p><p>Keep the source record with the proposed corrective response. Supervisor review and follow-up remain necessary.</p></div><button id="attachWaterRecord" class="paperclip-tool">ATTACH RECORD</button></div>');$('attachWaterRecord').onclick=()=>miniAct('records');};$('waterSupervisor').onclick=()=>{if(!w.records){receipt('Supervisor: the permit and discharge record is still loose.');return;}dispatchDocument(w.outcome==='within-limit'?'MONITORING RECORD':'CORRECTIVE-RESPONSE FILE','Sample '+w.sampleId+(w.outcome==='within-limit'?' is within the existing case permit. Retain monitoring records; no violation is established.':' exceeds the existing case permit in retained readings. Inspection and discharge records attached.'),'COMPLIANCE SUPERVISOR',()=>miniAct('dispatch',{},shiftReceipt));};}
 function passportDesk(){const d=mini().passport;scene('passport','STATE / PASSPORT SERVICES','<div class="passport-workbench"><div class="application-jacket"><span class="engraved">APPLICATION '+d.token+'</span><div class="application-photo"><div class="portrait-head"></div></div><p>Applicant record: '+d.token+'</p><div id="passportDocs" class="passport-documents"></div></div><div class="document-scanner"><button class="scanner-window" id="documentScanner"><span>DOCUMENT SCANNER</span><small>IDENTITY / CITIZENSHIP</small></button><div class="scanner-ledger">IDENTITY '+(d.verified.identity?'VERIFIED':'PENDING')+'<br>CITIZENSHIP '+(d.verified.citizenship?'VERIFIED':'PENDING')+'</div><button id="recordsCall" class="phone-key">RECORDS LINE</button><div class="photo-jig"><div class="photo-frame"></div><div class="portrait-slide" id="portraitSlide" style="left:'+d.photoOffset+'%"><div class="portrait-head"></div></div></div><label class="engraved">PHOTO POSITION<input type="range" id="portraitPosition" min="0" max="100" value="'+d.photoOffset+'"></label><button id="fixPhoto">FIX IN FRAME</button></div><div class="passport-output"><div class="passport-book">UNITED STATES<br><b>PASSPORT</b><small>CASE '+d.token+'</small></div><button id="signPassport" class="rubber-stamp">SIGN ISSUE FILE</button><button id="originalsEnvelope" class="return-envelope">ORIGINAL DOCUMENTS<br><small>'+(d.originals?'SEALED SEPARATELY':'SEPARATE RETURN')+'</small></button><button id="passportMail" class="out-tray">MAILROOM</button>'+(mini().mailReady?'<button id="mailReceipt">COLLECT MAILROOM RECEIPT</button>':'')+'</div></div>');[['identity','PHOTO ID'],['citizenship','CITIZENSHIP EVIDENCE'],['originals','ORIGINAL DOCUMENTS']].forEach(([id,t])=>{const b=pickup('pass-'+id,t,id==='originals'?d.token:(d.docs[id]||'MISSING FROM FILE'));carry(b,'passport:'+id);$('passportDocs').append(b);});pocket($('documentScanner'),id=>{if(id.startsWith('passport:')&&id!=='passport:originals')miniAct('scan',{doc:id.slice(9)});});pocket($('originalsEnvelope'),id=>{if(id==='passport:originals')miniAct('originals');});$('recordsCall').onclick=miniPhone;$('portraitPosition').oninput=e=>{$('portraitSlide').style.left=e.target.value+'%';};$('fixPhoto').onclick=()=>miniAct('photo',{offset:viewValue('portraitPosition')});$('signPassport').onclick=()=>miniAct('stamp');if(d.stamped){$('signPassport').textContent='SIGNED';$('passport-output')?.classList.add('signed');}$('passportMail').onclick=()=>miniAct('pack',{},()=>beginQuiet('passport-mail','MAILROOM / COURIER RECEIPT PENDING',13));if($('mailReceipt'))$('mailReceipt').onclick=()=>miniAct('mail',{},shiftReceipt);}
-function miniPhone(){leaveWork();closePaper();$('phone').classList.add('picked');$('phone').classList.remove('ringing');$('call').hidden=false;beep('ring');$('caller').textContent=agency()==='weather'?'SPOTTER / LINE 01':agency()==='water'?'REGIONAL LAB':'RECORDS DESK';const n=$('speech');if(quiet()){n.innerHTML='<p>“'+esc(quiet().label)+'.”</p>';return;}if(agency()==='weather'){const w=mini().weather;n.innerHTML='<p>“Severe storm observed along '+w.sectors.map(sectorName).join(' through ')+'. Match this report with the radar returns.”</p>';n.append(btn('LOG RADIO REPORT',()=>miniAct('spotter',{},()=>{hangup();weatherDesk();})));}else if(agency()==='passport'){const d=mini().passport;n.innerHTML='<p>“Application '+d.token+'. We can retrieve the missing or mismatched supporting evidence. Keep the file here.”</p>';n.append(btn(d.returned?'RETURN TO SCANNER':'SEND RECORDS REQUEST',()=>{hangup();if(d.returned){passportDesk();return;}miniAct('request',{},()=>beginQuiet('passport-records','RECORDS DESK / SUPPORTING FILE PENDING',20));}));}else{n.innerHTML='<p>“Keep the custody record, control check and test return together. The permit file goes to the compliance supervisor.”</p>';n.append(btn('RETURN TO BENCH',()=>{hangup();waterLab();}));}}
+function miniPhone(){leaveWork();closePaper();$('phone').classList.add('picked');$('phone').classList.remove('ringing');$('call').hidden=false;beep('ring');$('caller').textContent=agency()==='weather'?'SPOTTER / LINE 01':agency()==='water'?'REGIONAL LAB':'RECORDS DESK';const n=$('speech');if(quiet()){n.innerHTML='<p>“'+esc(quiet().label)+'.”</p>';return;}if(agency()==='weather'){const w=mini().weather;n.innerHTML='<p>“Severe storm observed along '+w.sectors.map(sectorName).join(' through ')+'. Check this report against both radar images.”</p>';n.append(btn('LOG RADIO REPORT',()=>miniAct('spotter',{},()=>{hangup();weatherDesk();})));}else if(agency()==='passport'){const d=mini().passport;n.innerHTML='<p>“Application '+d.token+'. We can find the missing or incorrect document. Send us a request.”</p>';n.append(btn(d.returned?'RETURN TO SCANNER':'SEND RECORDS REQUEST',()=>{hangup();if(d.returned){passportDesk();return;}miniAct('request',{},()=>beginQuiet('passport-records','RECORDS DESK / SUPPORTING FILE PENDING',20));}));}else{n.innerHTML='<p>“Keep the sample’s label and both test results together. Send them to the supervisor.”</p>';n.append(btn('RETURN TO BENCH',()=>{hangup();waterLab();}));}}
 function shiftReceipt(){const m=mini(),a=Shifts.agencies[agency()];scene('receipt',a.symbol+' / SHIFT FILE','<div class="shift-receipt"><span>EMPLOYEE 004</span><h2>'+esc(a.job)+'</h2><div class="completed-stamp">SHIFT FILED</div>'+m.log.map(t=>'<p>'+esc(t)+'</p>').join('')+'<button id="nextRotation">REPORT TO PERSONNEL</button><button id="anotherCase">TAKE NEXT FILE</button></div>');$('nextRotation').onclick=rotationBoard;$('anotherCase').onclick=()=>{rotation().cases[agency()]=Shifts.initial(agency(),mini().variant+1);mini().wxNextReady=false;mini().radioAckReady=false;mini().mailReady=false;save();chooseAgency(agency());};}
 const mainAssignment=assignment,mainPhone=call,mainPrinter=takePrinter,mainDelivery=delivery,mainOpenDelivery=openDelivery;
 assignment=function(){if(quiet()){receipt(quiet().label);return;}if(agency()==='safety'&&s.stage!==visibleStage){receipt('Carry the released file to '+C.stages[s.stage][1]+'.');return;}if(agency()==='safety')mainAssignment();else renderMini();};focusComputer=assignment;
@@ -335,8 +335,8 @@ const night=document.createElement('aside');
 night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span><progress id="threatTime" max="4300" value="0" aria-label="Time to react" hidden></progress></div>'+
-  '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET CRT</button><button id="printerStop" type="button">STOP PRINTER</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><div id="liveHallView" aria-hidden="true" hidden><img src="assets/night-courier.webp" alt=""></div><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT. Printer surge → stop printer.</p>';
+  '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET MONITOR</button><button id="printerStop" type="button">STOP PRINTER</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><div id="liveHallView" aria-hidden="true" hidden><img src="assets/night-courier.webp" alt=""></div>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -606,7 +606,7 @@ miniAct=function(type,p={},after){
   return closeShift(type,p,after);
 };
 const selectShift=chooseAgency;
-chooseAgency=function(id){rotation().atDesk=true;selectShift(id);renderDeskFault();night.hidden=false;shiftLogButton.hidden=false;currentDispatch();syncDayChecklist();guideShift();save();};
+chooseAgency=function(id){rotation().atDesk=true;selectShift(id);renderDeskFault();routineProp();night.hidden=false;shiftLogButton.hidden=false;currentDispatch();syncDayChecklist();guideShift();save();};
 let lastMailKey='',nextPhoneRing=0;
 function syncReplyClock(ticket,now){
   const clock=$('replyClock');
@@ -833,7 +833,7 @@ function soundDeskFault(){
   nextFaultSound=r.elapsed+repeat;
 }
 function holdForDeskFault(event){
-  if(!rotation().atDesk)return;
+  if(!rotation().atDesk||rotation().elapsed>=NightShift.length)return;
   const fault=rotation().deskFault;
   if(!fault||!(event.target instanceof Element)||faultPanel.contains(event.target)||!event.target.closest('#workbody,#play'))return;
   // The ringing call takes the line away. The jam holds outgoing actions,
@@ -878,7 +878,7 @@ function recordOfficeScare(type){
 function nightStep(action){
   const elapsed=rotation().elapsed;
   if(elapsed>=NightShift.length){
-    if(rotation().deskFault){rotation().deskFault=null;renderDeskFault();save();}
+    if(rotation().deskFault){faultPanel.hidden=true;}
     if(night.dataset.phase!=='clear'){
       night.dataset.phase='clear';
       const office=$('office');
@@ -916,13 +916,11 @@ function nightStep(action){
   $('liveHallView').hidden=!hall;
   const responseButton={check:'hallCheck',reset:'terminalReset',stop:'printerStop'}[nightState.response];
   for(const id of ['hallCheck','terminalReset','printerStop'])$(id).classList.toggle('response-needed',id===responseButton&&nightState.phase!=='clear');
-  if(nightState.phase==='clear')$('nightHint').textContent='Hall motion → Check Hall. CRT fault → Reset CRT. Printer surge → Stop Printer.';
-  else $('nightHint').textContent=hall?'A courier is coming down the hall. Press Check Hall.':nightState.response==='reset'?'Press Reset CRT when the display loses sync.':'Press Stop Printer before it runs away.';
   const crt=nightState.response==='reset',printer=nightState.response==='stop';
-  const message={signal:crt?'CRT SYNC FAULT':printer?'PRINTER SURGE':'MOTION IN THE HALL',
-    near:crt?'CRT SIGNAL BREAKING':printer?'PRINTER OUT OF CONTROL':'SOMETHING AT THE DOOR',
-    wrong:crt?'RESET THE CRT':printer?'STOP THE PRINTER':'CHECK THE HALL',
-    encounter:'SIGNAL LOST',fault:'FAULT LOGGED',cleared:'SIGNAL STABLE'}[result.cue];
+  const message={signal:crt?'SCREEN FLICKERING':printer?'PRINTER RUNNING WILD':'SOMEONE IS IN THE HALL',
+    near:crt?'THE SCREEN IS BREAKING UP':printer?'STOP THAT PRINTER':'SOMETHING AT THE DOOR',
+    wrong:crt?'RESET THE MONITOR':printer?'STOP THE PRINTER':'CHECK THE HALL',
+    encounter:'WHAT WAS THAT?',fault:'SOMETHING BROKE',cleared:'BACK TO WORK'}[result.cue];
   const office=$('office');
   office.classList.toggle('printer-fault',printer&&nightState.phase!=='clear');
   office.classList.toggle('hall-approach',nightState.response==='check'&&nightState.phase!=='clear');
@@ -987,11 +985,13 @@ function guideShift(){
   const inScene=!work.hidden,mode=work.dataset.mode;
   let target='',message='';
   const urgent=rotation().atDesk&&['signal','near'].includes(nightState.phase);
-  const fault=rotation().atDesk&&rotation().deskFault;
+  const fault=rotation().atDesk&&rotation().elapsed<NightShift.length&&rotation().deskFault;
   $('office').dataset.taskPriority=urgent?'warning':fault?'interruption':'work';
-  if(urgent){
+  if(rotation().atDesk&&NightShift.progress(shiftDay(),rotation().elapsed).ready){
+    target=$('shiftLogButton');message='It’s 5:00. Clock out. Whatever is unfinished will still be here tomorrow.';
+  }else if(urgent){
     target=$({check:'hallCheck',reset:'terminalReset',stop:'printerStop'}[nightState.response]);
-    message={check:'Check Hall now. Your desk work is saved.',reset:'Reset CRT now. Your draft is saved.',stop:'Stop Printer now. Your file is saved.'}[nightState.response];
+    message={check:'Check Hall now. Your desk work is saved.',reset:'Reset monitor now. Your draft is saved.',stop:'Stop Printer now. Your file is saved.'}[nightState.response];
   }else if(fault){
     target=faultPanel;
     const instruction=faultPanel.querySelector('.fault-desk-copy > p')?.textContent||'Wait for the workstation to restart.';
@@ -1190,6 +1190,18 @@ function openShiftLog(){
     showShiftWin();
   };
 }
+function pendingWork(){
+  const r=rotation(),items=[];
+  if((agency()==='safety'||s.stage>0)&&!s.debrief?.duty)items.push('The unfinished vehicle-safety file');
+  for(const [id,file] of Object.entries(r.cases||{}))if(!file.done)items.push(Shifts.agencies[id].name+' file');
+  const orders=Object.values(r.nightDispatches||{}).filter(ticket=>!ticket.sent);
+  if(orders.length)items.push(orders.length+' open work order'+(orders.length===1?'':'s')+' — drafts saved');
+  if(r.routines?.task)items.push({stamp:'Mail to sort',ribbon:'A printer ribbon to replace',stack:'Loose papers to put back in order',switchboard:'Messages to pass on'}[r.routines.task]);
+  if(r.deskFault)items.push({phone:'A callback to log',printer:'A printer jam to clear',power:'A computer to restart',fax:'A fax that still needs filing',intercom:'An announcement to answer'}[r.deskFault.kind]);
+  const reports=shiftDay().incidents.filter(item=>!item.filed).length;
+  if(reports)items.push(reports+' incident report'+(reports===1?'':'s')+' to file');
+  return items.length?items:['No unfinished work. Tomorrow brings a fresh stack.'];
+}
 function showShiftWin(){
   const day=shiftDay();
   const delivered=[...new Set(day.files.map(key=>key.split(':')[0]))].filter(id=>agencyMissions[id]);
@@ -1197,13 +1209,13 @@ function showShiftWin(){
     const outcome=id==='water'?career().files.find(file=>day.files.includes(file.key)&&file.agency===id)?.outcome:null;
     return '<li><b>'+esc(Shifts.agencies[id].name)+'</b> '+esc(missionResult(id,outcome))+'</li>';
   }).join('');
-  const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length],['Faults cleared',day.interruptionsCleared||0]];
-  scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
-    '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
-    '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. That’s 260 days at work. Weekends off, subject to approval.</p>'+
+  const score=[['Assignments finished',day.files.length],['Work orders sent',day.orders.length],['Desk chores',day.routines],['Reports sent',day.incidents.filter(item=>item.filed).length],['Office problems fixed',day.interruptionsCleared||0]];
+  scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / CLOCKED OUT</p>'+
+    '<h2>You finished your day.</h2><p class="day-reward">Your reward: come back five days next week.</p><p>And the week after that. Same desk. Same phone. Whatever you didn’t finish will still be there.</p>'+
+    '<section class="carryover-note"><h3>WAITING ON YOUR DESK</h3><ul>'+pendingWork().map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></section>'+
     (publicResult?'<h3>WHAT WENT OUT TODAY</h3><ul class="public-results">'+publicResult+'</ul>':'')+
     '<dl class="personnel-score" aria-label="Personnel shift scorecard">'+score.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
-    '<button id="repeatShift" type="button">Clock in again</button></section>');
+    '<p class="day-ending">Tomorrow. Same time.</p><a class="end-course-return" href="index.html'+(new URLSearchParams(location.search).get('guest')==='1'?'?guest=1':'')+'">Back to Red Tape</a></section>');
   night.hidden=true;
   mission.hidden=true;
   hint.hidden=true;
@@ -1211,25 +1223,7 @@ function showShiftWin(){
   $('restart').hidden=true;
   $('backDesk').hidden=true;
   $('caseShelf').hidden=true;
-  $('repeatShift').focus();
-  $('repeatShift').onclick=()=>{
-    const archive=career();
-    s=C.initial();
-    const r=rotation();
-    r.career={serial:archive.serial,files:archive.files,mailRead:[]};
-    r.shiftDay=NightShift.initial();
-    visibleStage=0;
-    eventNow=null;
-    $('courier').hidden=true;
-    $('rotationButton').hidden=false;
-    $('restart').hidden=false;
-    faxView=null;
-    dispatchDimAt=null;
-    lastMailKey='';
-    nextPhoneRing=0;
-    save();
-    $('start').onclick();
-  };
+  work.querySelector('.end-course-return').focus();
 }
 const nightStart=$('start').onclick;
 function beginNightShift(){

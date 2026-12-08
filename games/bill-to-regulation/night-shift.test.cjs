@@ -2,13 +2,13 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const shift=require('./night-shift.js');
 
-test('there is no early ending or empty clock-out at the end of the shift',()=>{
+test('clock-out waits until five and lunch, even when some work remains unfinished',()=>{
   assert.equal(shift.progress(shift.initial(),shift.length).ready,false);
   const done={...shift.initial(),files:['water:1'],orders:[{channel:'email'},{channel:'fax'},{channel:'email'}],routines:1,lunchDone:true};
   assert.equal(shift.progress(done,shift.length-1).ready,false);
   assert.equal(shift.progress(done,shift.length).ready,true);
-  assert.equal(shift.progress({...done,routines:0},shift.length).ready,false);
-  assert.equal(shift.progress({...done,orders:[{channel:'email'},{channel:'email'},{channel:'email'}]},shift.length).ready,false);
+  assert.equal(shift.progress({...done,routines:0},shift.length).ready,true);
+  assert.equal(shift.progress({...done,orders:[{channel:'email'},{channel:'email'},{channel:'email'}]},shift.length).ready,true);
 });
 
 test('a scare can add a report and waiting never closes or resets the day',()=>{
