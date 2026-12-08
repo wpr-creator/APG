@@ -214,7 +214,7 @@ function openRoutine(){
   }
 }
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
-function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt=""><i class="torch-light"></i>';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);if(type==='eagle')$('office').classList.add('power-dip');scareSound(type);setTimeout(()=>{h.remove();$('office').classList.remove('power-dip');},type==='liberty'?1800:1250);}
+function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-door-close.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt=""><i class="torch-light"></i>';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);if(type==='eagle')$('office').classList.add('power-dip');scareSound(type);setTimeout(()=>{h.remove();$('office').classList.remove('power-dip');},type==='liberty'?1800:1250);}
 setInterval(()=>{if(!live||document.hidden||shiftDay().closed||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
@@ -226,14 +226,14 @@ const releaseWithAudio=readyQuiet;readyQuiet=function(...args){releaseWithAudio(
 function scareSound(type){
   if(nightMuted||!audio||!master)return;
   const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp'};
-  window.OfficeAudio.play(names[type],.64);
-  noise(.22,.18,type==='stamp'?240:1100);
+  window.OfficeAudio.play(names[type],1.15);
+  noise(.22,.27,type==='stamp'?240:1100);
   const tone=audio.createOscillator(),gain=audio.createGain(),time=audio.currentTime;
   tone.type=type==='sam'?'sawtooth':'triangle';
   tone.frequency.setValueAtTime(type==='eagle'?840:type==='liberty'?96:168,time);
   tone.frequency.exponentialRampToValueAtTime(type==='eagle'?230:70,time+.27);
   gain.gain.setValueAtTime(.001,time);
-  gain.gain.linearRampToValueAtTime(.09,time+.03);
+  gain.gain.linearRampToValueAtTime(.15,time+.025);
   gain.gain.exponentialRampToValueAtTime(.001,time+.35);
   tone.connect(gain).connect(master);
   tone.start(time);
@@ -296,9 +296,9 @@ document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)a
 const night=document.createElement('aside');
 night.id='nightConsole';
 night.hidden=true;
-night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span></div>'+
-  '<button id="hallCheck" type="button">CHECK HALL</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Check the hall when its light turns amber.</p>';
+night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span><progress id="threatTime" max="4300" value="0" aria-label="Time to react" hidden></progress></div>'+
+  '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET CRT</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -346,14 +346,24 @@ function openDispatch(handoff=false,continueHandoff){
   if(handoff&&!ticket.round)ticket.arrives=Math.min(ticket.arrives,rotation().elapsed);
   const {channel,sender,line,extension,incoming}=NightDispatch.workOrder(id,ticket);
   if(channel==='fax')return openNightFax(tickets,key,sender,extension,continueHandoff,incoming);
+  tickets[key]=NightDispatch.openReply(ticket,rotation().elapsed);
   scene('dispatch','INTERNAL MAIL / OUTBOX',
     '<section class="night-dispatch"><p class="dispatch-header">TO: '+esc(sender)+'</p>'+
     '<h2>Confirm the handoff</h2><p>The records system rejects changed wording. Type this line exactly and send it.</p>'+
-    '<blockquote id="dispatchOriginal">'+esc(line)+'</blockquote>'+
+    '<p class="transmit-clock"><span>OUTBOX WINDOW</span> <output id="replyClock" aria-live="off"></output><button type="button" id="reconnectReply" hidden>RECONNECT TERMINAL</button></p><blockquote id="dispatchOriginal">'+esc(line)+'</blockquote>'+
     '<form id="dispatchForm"><label for="dispatchReply">Reply</label><input id="dispatchReply" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="180">'+
     '<button type="submit">Send reply</button><p id="dispatchFeedback" role="status"></p></form></section>');
   const input=$('dispatchReply');
   input.value=ticket.draft||'';
+  $('reconnectReply').onclick=()=>{
+    tickets[key]=NightDispatch.reopenReply(tickets[key],rotation().elapsed);
+    $('dispatchFeedback').textContent='';
+    beep('latch');
+    save();
+    syncReplyClock(tickets[key],rotation().elapsed);
+    input.focus();
+  };
+  syncReplyClock(tickets[key],rotation().elapsed);
   input.oninput=()=>{tickets[key].draft=input.value;save();};
   input.addEventListener('paste',event=>{
     event.preventDefault();
@@ -367,7 +377,7 @@ function openDispatch(handoff=false,continueHandoff){
     if(!result.ok){
       $('dispatchFeedback').textContent=result.message;
       input.focus();
-      input.setSelectionRange(result.index,result.index+1);
+      if(!result.expired)input.setSelectionRange(result.index,result.index+1);
       return;
     }
     recordDayOrder(key,result.ticket,'email');
@@ -485,6 +495,18 @@ miniAct=function(type,p={},after){
 const selectShift=chooseAgency;
 chooseAgency=function(id){selectShift(id);currentDispatch();};
 let lastMailKey='',nextPhoneRing=0;
+function syncReplyClock(ticket,now){
+  const clock=$('replyClock');
+  if(!clock||ticket.replyBy===undefined)return;
+  const remaining=Math.max(0,Math.ceil((ticket.replyBy-now)/1000));
+  const expired=remaining===0;
+  if(clock.value!==(expired?'OFFLINE':remaining+'s'))clock.value=expired?'OFFLINE':remaining+'s';
+  clock.parentElement.dataset.urgent=String(remaining<=8);
+  $('reconnectReply').hidden=!expired;
+  $('dispatchForm').querySelector('button[type=submit]').disabled=expired;
+  if(expired&&!clock.dataset.expired){deskDip();beep('latch');clock.dataset.expired='true';}
+  if(!expired)delete clock.dataset.expired;
+}
 function deskNotifications(){
   const now=rotation().elapsed;
   const ringing=$('phone').classList.contains('ringing')&&$('call').hidden;
@@ -497,6 +519,7 @@ function deskNotifications(){
     dispatchDimAt=null;
   }
   const {ticket,id}=currentDispatch();
+  if(!work.hidden&&work.dataset.mode==='dispatch')syncReplyClock(ticket,now);
   const {channel}=NightDispatch.workOrder(id,ticket);
   const pending=NightDispatch.ready(ticket,now);
   $('nightMail').textContent=channel==='fax'?'OPEN FAX WORK ORDER':'OPEN WORK ORDER';
@@ -561,15 +584,23 @@ function playOfficeEncounter(type){
 function nightStep(action){
   const result=NightWatch.advance(nightState,rotation().elapsed,action);
   nightState=result.state;
+  const meter=$('threatTime');
+  meter.hidden=nightState.phase!=='near';
+  if(!meter.hidden)meter.value=Math.max(0,nightState.due-rotation().elapsed);
   night.dataset.phase=nightState.phase;
   $('office').dataset.watch=nightState.phase;
-  const message={signal:'MOTION IN THE HALL',near:'SOMETHING AT THE DOOR',encounter:'SIGNAL LOST',cleared:'HALL CHECKED'}[result.cue];
+  const crt=nightState.response==='reset';
+  const message={signal:crt?'CRT SYNC FAULT':'MOTION IN THE HALL',near:crt?'CRT SIGNAL BREAKING':'SOMETHING AT THE DOOR',
+    wrong:crt?'RESET THE CRT':'CHECK THE HALL',encounter:'SIGNAL LOST',cleared:'SIGNAL STABLE'}[result.cue];
+  $('office').classList.toggle('crt-fault',crt&&nightState.phase!=='clear');
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
-    if(result.cue==='signal')window.OfficeAudio.play('hall-score',.52);
+    if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':'hall-score',.85);
+    if(result.cue==='wrong')window.OfficeAudio.play('latch',.95);
     if(result.cue==='encounter'){
-      showHaunt(result.encounter);
+      if(result.encounter==='washington')playOfficeEncounter('washington');
+      else showHaunt(result.encounter);
       const before=shiftDay();
       const after=NightShift.encounter(before,result.encounter);
       rotation().shiftDay=after;
@@ -584,6 +615,9 @@ function nightStep(action){
   }
   return result.cue;
 }
+$('terminalReset').onclick=()=>{
+  if(nightStep('reset')==='cleared')window.OfficeAudio.play('disk',.75);
+};
 $('hallCheck').onclick=()=>{
   const cleared=nightStep('check')==='cleared';
   const camera=document.createElement('figure');
@@ -797,7 +831,9 @@ function showShiftWin(){
 const nightStart=$('start').onclick;
 function beginNightShift(){
   nightStart();
-  nightState=NightWatch.initial(rotation().elapsed);
+  const r=rotation();
+  r.watchSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
+  nightState=NightWatch.initial(r.elapsed,r.watchSeed);
   night.hidden=false;
   shiftLogButton.hidden=false;
   showShiftClock();

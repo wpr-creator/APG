@@ -199,3 +199,8 @@ The active notebook uses larger line icons and short clues in an evidence tray. 
 Fresh classroom and guest runs draw the clerical mechanics, quantities, targets and optional return work from the case seed. The file-sorting puzzle runs once. When another mechanic is available, the next desk avoids repeating the previous one. Optional setbacks revisit the work that actually needs correction and preserve earlier progress. Required legal steps, including another comment round for the expanded proposal, still happen in order.
 
 The smaller appropriation adds work at staffed desks and longer copier, processing, phone and public-comment queues. Later inspection funding remains earmarked for inspections. Games already in progress keep their original pacing and saved puzzle mechanics.
+
+### December 7 — playable forks and After Hours pressure
+New Red Tape cases ask the player to choose the research assignment and inspection coverage. Those decisions change the evidence gathered, the copier load and the actual inspection schedule. A seeded ranking chooses eligible setback desks without replacement. The smaller appropriation picks two setbacks; full funding picks one. Public comment and other required legal steps remain part of every case.
+
+In 260 Days at Work, watch for a hallway warning or CRT fault and use the corresponding control. Wrong responses shorten the warning window. Exact replies have an outbox timer; reconnecting preserves the draft. The new Uncle Sam close-up is original generated artwork optimized as WebP. The shift keeps its mute control and respects reduced motion.

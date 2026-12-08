@@ -363,3 +363,39 @@
 #office #intro .title-number { font-size: 1.28em; line-height: .77; }
 #office #intro .title-words { margin-top: .4em; font-size: .58em; line-height: .98; letter-spacing: -.06em; }
 #office #intro .title-stop { color: #db985a; }
+
+/* The console stays reachable while the player types on the CRT. */
+#office #nightConsole:not([data-phase=clear]) {
+  z-index: 32;
+  border-color: #ffad5e;
+  box-shadow: 0 0 24px #a14a36a8;
+}
+#office.crt-fault .night-led { background: #a4ffce; box-shadow: 0 0 14px #69efaa; }
+#office.crt-fault #workscene { box-shadow: inset 0 0 18px #9de8ad88; }
+.transmit-clock { font: 700 .82rem/1.4 monospace; letter-spacing: .1em; color: #c9efb8; }
+.transmit-clock output { color: #d7ffa3; padding: 0 .5rem; font-variant-numeric: tabular-nums; }
+.transmit-clock[data-urgent=true] output { color: #ffb17c; }
+#reconnectReply { margin: .3rem 0; }
+#office #hauntLayer .sam-haunt {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  background: #0d100d;
+  animation: lens-encounter 1.2s ease-out both;
+}
+#office #hauntLayer .sam-haunt img {
+  object-position: 60% 45%;
+  filter: contrast(1.16) saturate(.75);
+}
+#office #hauntLayer .eagle-haunt { animation-duration: .77s; }
+#office #hauntLayer .liberty-haunt { width: 13%; height: 55%; right: 4%; top: 20%; }
+@keyframes lens-encounter {
+  0% { opacity: 0; transform: scale(1.26) translateX(2%); }
+  11%,69% { opacity: 1; transform: scale(1.07); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #office #hauntLayer .haunt { animation: none; transform: none; }
+}
+#threatTime { width: 3.4rem; height: .45rem; margin-left: auto; accent-color: #ff9363; }

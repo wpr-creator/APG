@@ -61,3 +61,16 @@ test('an understaffed shift can get required outstanding orders in overtime',()=
   assert.equal(dispatch.advance(ticket,490000),ticket);
   assert.equal(dispatch.advance(ticket,490000,true).round,2);
 });
+
+test('expired outbox windows preserve the draft and require reconnecting',()=>{
+  const line='Route to records.';
+  let ticket=dispatch.openReply({draft:'Route to'},1000);
+  const check=(expected,given)=>({ok:expected===given});
+  const expired=dispatch.submit(ticket,line,line,check,ticket.replyBy);
+  assert.equal(expired.expired,true);
+  assert.equal(expired.ticket.draft,line);
+  ticket=dispatch.reopenReply(expired.ticket,40000);
+  assert.equal(ticket.draft,line);
+  assert.equal(ticket.replyBy,80000);
+  assert.equal(dispatch.submit(ticket,line,line,check,40500).ok,true);
+});

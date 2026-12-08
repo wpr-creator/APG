@@ -31,6 +31,16 @@
     return ticket;
   }
 
+  function openReply(ticket,now){
+    if(ticket.replyBy!==undefined)return ticket;
+    return {...ticket,replyBy:now+Math.min(60000,32000+(ticket.reopens||0)*8000)};
+  }
+
+  function reopenReply(ticket,now){
+    if(now<ticket.replyBy)return ticket;
+    return openReply({...ticket,replyBy:undefined,reopens:(ticket.reopens||0)+1},now);
+  }
+
   function workOrder(id,ticket){
     const round=ticket.round||0;
     if(round%2)return {channel:'fax',sender:assignments[id][0],extension:extensions[id],incoming:round%4===3};
@@ -51,12 +61,13 @@
 
   function submit(ticket, expected, reply, checker, now=0) {
     if (ticket.sent) return {ticket, ok: true};
+    if(ticket.replyBy!==undefined&&now>=ticket.replyBy)return {ok:false,expired:true,ticket:{...ticket,draft:reply},message:'Transmission window closed. Reconnect the terminal to send this draft.'};
     const verdict = checker(expected, reply);
     if (!verdict.ok) return {...verdict, ticket: {...ticket, draft: reply}};
     return {ok: true, ticket: finish(ticket, now)};
   }
 
-  const api = {assignments, ready, submit, advance, workOrder, fax};
+  const api = {assignments, ready, submit, advance, workOrder, fax, openReply, reopenReply};
   if (typeof module !== 'undefined') module.exports = api;
   else root.NightDispatch = api;
 })(typeof window === 'undefined' ? globalThis : window);

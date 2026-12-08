@@ -42,3 +42,23 @@ test('ambient sounds and the CRT visit alternate between warnings',()=>{
   assert.equal(ghost.encounter,'washington');
   assert.equal(ghost.state.due,cleared.state.due);
 });
+
+test('live shifts deal both warning signals and penalize the wrong response',()=>{
+  const signals=new Set(),delays=new Set();
+  for(let seed=1;seed<=32;seed++){
+    const start=watch.initial(0,seed);
+    const warning=watch.advance(start,start.due,'tick').state;
+    signals.add(warning.response);
+    delays.add(start.due);
+    const wrong=warning.response==='check'?'reset':'check';
+    const miss=watch.advance(warning,start.due+100,wrong);
+    assert.equal(miss.cue,'wrong');
+    assert.ok(miss.state.due<warning.due);
+    assert.equal(watch.advance(miss.state,miss.state.due,'tick').cue,'encounter');
+    const clear=watch.advance(warning,start.due+100,warning.response);
+    assert.equal(clear.cue,'cleared');
+    assert.equal(clear.state.phase,'clear');
+  }
+  assert.deepEqual([...signals].sort(),['check','reset']);
+  assert.ok(delays.size>8);
+});

@@ -1,9 +1,17 @@
 /* Interruptions repeat affected work; they do not erase the law or invent new powers. */
 (function(root){'use strict';
 function draw(s,key,min,max){let h=s.seed>>>0;for(const c of key)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;h=Math.imul(h^(h>>>16),2246822507)>>>0;return min+h%(max-min+1);}
+function takesDetour(s,node){
+  if(!s.variedRun)return draw(s,'interrupt:'+node,0,99)<65;
+  const nodes=['scope','implementation','inspection'];
+  const ranked=nodes.map(id=>({id,rank:draw(s,'detour:'+id,0,0xffff)}))
+    .sort((a,b)=>a.rank-b.rank);
+  const budget=s.story.choices.resources===6?2:1;
+  return ranked.slice(0,budget).some(stop=>stop.id===node);
+}
 function next(s,from){if(s.edition!==2||(s.puzzleVersion||2)<3||s.redTapeEvent||s.mode!=='gate')return null;const seen=s.redTapeSeen||[];
 if(from==='adoption'&&!seen.includes('midnight'))return{id:'midnight',pos:20,institution:'FDA: EFFECTIVE DATE',title:'The final rule takes effect at midnight.',why:'Thirty days have passed since FDA published the final rule. Its effective date begins at midnight. Until then, FDA must wait.',changed:'The effective date is when the rule takes legal effect. Companies still have their separate '+s.story.case.rule.deadline+'-month deadline to finish making changes. This clock does not move that deadline.',task:{kind:'clock',office:true,key:'effective-date-clock',title:'Not before midnight.',context:'The final rule has been published. Its effective date has not arrived yet.',total:1,durationMs:draw(s,'midnight-duration',90000,150000)}};
-if(seen.filter(id=>id!=='midnight').length>=2)return null;const node=s.story.node;if(!['scope','implementation','inspection'].includes(node)||seen.includes(node)||draw(s,'interrupt:'+node,0,99)>=65)return null;
+if(seen.filter(id=>id!=='midnight').length>=2)return null;const node=s.story.node;if(!['scope','implementation','inspection'].includes(node)||seen.includes(node)||!takesDetour(s,node))return null;
 const definitions={scope:{pos:5,institution:'PRESIDENT → FDA',title:'An executive order sends the staffing plan back.',why:'The President directs FDA to explain how its existing staff will handle the new work. The file goes back to the agency planning desk.',changed:'The President can direct work within the law. This order does not change Congress’s law or let FDA skip public comments. FDA saves its staffing explanation, then returns to the proposal.',kind:s.oneSorter?'type':'collate',total:s.oneSorter?draw(s,'staffing-copies',2,4):draw(s,'return-sheets',8,14)},implementation:{pos:8,institution:'COURT → FDA RESEARCH',title:'The court sends FDA back to its evidence.',why:'A company challenges FDA’s reasons for the final rule. The court asks FDA to explain how the research supports its requirement. Back to the research papers.',changed:'The court checks FDA’s legal power, the steps it followed and its reasons. The court does not pick its favorite packaging design. The rule stays in place during this request; FDA supplies its explanation.',kind:'type',total:draw(s,'court-copies',3,5)},inspection:{pos:23,institution:'FDA: INSPECTION PREPARATION',title:'The inspector received the old instructions.',why:'The inspection packet contains instructions from the proposal instead of the final rule. FDA sends the packet back before inspecting the company.',changed:'Inspectors must use the final requirement. Fixing FDA’s instructions is not proof that the company broke the rule. Send the corrected copies back to the inspector.',kind:'verify',total:draw(s,'instruction-copies',10,18)}};
 const d=definitions[node];
 if(s.variedRun){
