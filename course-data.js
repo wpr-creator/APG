@@ -97,8 +97,7 @@ window.COURSE_DATA = {
         ["2.2", "Whose Congress?"],
         ["2.3", "The Energetic Executive"],
         ["2.4", "The Fourth Branch"],
-        ["2.5", "The Least Dangerous?"],
-        ["2.6", "Power in Motion"]
+        ["2.5", "The Least Dangerous?"]
       ],
       lessonResources: {
         "2.1": [

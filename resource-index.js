@@ -37,7 +37,7 @@
 
   for (const unit of window.COURSE_DATA.units) {
     const number = Number(unit.id.split('-').at(-1));
-    const readings = ordered.filter(entry => entry.unit === number);
+    const readings = ordered.filter(entry => entry.unit === number || (isCases && entry.additionalUnits?.includes(number)));
     if (!readings.length) continue;
 
     const section = document.createElement('section');

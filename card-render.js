@@ -123,7 +123,7 @@ function renderDocsPage(opts) {
 function renderCasesPage(opts) {
   const { unit, heroId, gridId, eyebrow, pageTitle } = opts;
   const theme = UNIT_THEMES[unit];
-  const cases = REQUIRED_CASES.filter(c => c.unit === unit);
+  const cases = REQUIRED_CASES.filter(c => c.unit === unit || c.additionalUnits?.includes(unit));
 
   const heroEl = document.getElementById(heroId);
   if (heroEl) {

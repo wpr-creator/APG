@@ -856,8 +856,7 @@ function validateSharedCourseExperience() {
     ["2.2", "Whose Congress?"],
     ["2.3", "The Energetic Executive"],
     ["2.4", "The Fourth Branch"],
-    ["2.5", "The Least Dangerous?"],
-    ["2.6", "Power in Motion"]
+    ["2.5", "The Least Dangerous?"]
   ].forEach(function ([number, title]) {
     if (!courseData.includes(`["${number}", "${title}"]`)) errors.push('Unit 2 lesson title is missing or out of sync: ' + number + ' — ' + title);
   });
