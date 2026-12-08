@@ -154,3 +154,9 @@ Verified locally: 149 Node tests including 128 full randomized journeys, no extr
 The last task is a single six-step ordering challenge on the main law-to-inspection sequence. Students file the shuffled steps with click or keyboard controls, can revise or retry, and can reload without losing their arrangement. The game saves the successful order before reporting classroom completion. Existing completed saves still open at the original ending. Earlier office puzzles, including collating numbered papers, stay in place.
 
 Two static illustrations, the records-clerk archive and the scanner bench, were made with the built-in ImageGen tool for this game and published as lightweight WebP assets. Both use the existing muted office palette and leave instructions and controls as readable HTML.
+
+## December 7 desk variety and case notebook
+
+New shifts use distinct puzzle families at each desk. Quantities, puzzle targets, and access interruptions still vary by seed. The proposal desktop has an evidence upload, distracting tabs, and portal notices. The implementation desktop has a returned email, a busy fax, and a calendar appointment. The returned email must carry the signed final rule and the correct case number. A timed send allows work in the other windows. Existing in-progress shifts keep their old work and routes.
+
+The end sequence uses illustrated key-term notes, beginning with the youth-vaping problem. It includes a fine on runs with a documented penalty. The notebook can be reopened from the finish and on the next visit in the same browser. The newspaper reports the inspection outcome and a civil fine only if the company actually paid one. The completion signal remains after the correct order and before the final display.

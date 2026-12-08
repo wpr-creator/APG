@@ -200,3 +200,30 @@ body[data-red-tape] #stageCard{background-color:#f4f0e6;background-image:linear-
 .order-actions { display: flex; flex-shrink: 0; }
 .final-order li button { margin-left: .35rem; min-height: 32px; padding: .3rem .5rem; }
 #orderFeedback { margin-bottom: 0; }
+
+/* Case notes clipped onto a ruled page, with the same marks in the finished notebook. */
+.final-order {
+  background: repeating-linear-gradient(#f6efdc 0 26px, #e2d8bc 26px 27px);
+  border: 1px solid #9b907a;
+  border-left: 10px solid #6b312c;
+  box-shadow: 4px 5px 0 #a89c83;
+}
+.final-order .order-inbox button {
+  background: #fffaf0;
+  border: 1px solid #cec1a2;
+  border-left: 5px solid #778169;
+  padding: .55rem .8rem;
+}
+.notebook-entry { display: flex; align-items: center; gap: .65rem; }
+.notebook-entry b, .notebook-entry small { display: block; }
+.notebook-entry small { color: #443e32; font-size: .86rem; line-height: 1.35; }
+.notebook-icon {
+  flex: 0 0 2rem;
+  text-align: center;
+  filter: saturate(.25);
+  font-size: 1.25rem;
+}
+.notebook-reference { margin-top: 1.2rem; }
+.notebook-reference summary { cursor: pointer; font-weight: 700; }
+.mail-header { border-bottom: 2px groove #8f967f; padding: .4rem; background: #dce1d2; }
+.mail-header strong { display: block; color: #732c22; }
