@@ -651,3 +651,51 @@
   color:transparent;
   text-shadow:0 0 .43rem #c8d6b6;
 }
+
+#faxKeypad {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(2.6rem,1fr));
+  gap:.28rem;
+  width:min(100%,12rem);
+  margin:.55rem 0;
+}
+#faxKeypad button { min-height:2rem; padding:.3rem; }
+#nightFaxDigits { width:7rem; font:700 1.18rem monospace; letter-spacing:.3em; }
+#office #nightConsole .response-needed {
+  border-color:#fff0ae;
+  color:#242219;
+  background:#f6cb83;
+  font-weight:800;
+}
+#liveHallView:not([hidden]) {
+  grid-column:1 / -1;
+  position:relative;
+  height:clamp(74px,12vh,112px);
+  overflow:hidden;
+  border:1px solid #c7c5a0;
+  background:var(--office-scene) 94% 37% / 430% 175% no-repeat;
+}
+#liveHallView img {
+  position:absolute;
+  inset:auto 0 -9% 0;
+  height:82%;
+  margin:auto;
+  transform:scale(.6);
+  transform-origin:50% 85%;
+  filter:brightness(1.18) contrast(1.15);
+}
+[data-watch=near] #liveHallView img { animation:hall-monitor-approach 1.15s ease-out both; }
+#office .approaching-figure,
+#office:not(.peak-risk) .approaching-figure {
+  width:10%;
+  height:34%;
+  left:84%;
+  top:30%;
+  background:url('assets/night-courier.webp') center bottom / contain no-repeat;
+  clip-path:none;
+  filter:drop-shadow(0 3px 4px #17241aa0) brightness(1.04);
+}
+@keyframes hall-monitor-approach { from{transform:scale(.6)} to {transform:scale(1.13)} }
+@media(prefers-reduced-motion:reduce){
+  [data-watch=near] #liveHallView img {animation:none;transform:scale(1.04);}
+}

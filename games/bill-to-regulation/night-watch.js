@@ -33,8 +33,12 @@
     if (['phone', 'paper', 'monitor', 'door'].includes(action)) {
       return {state: {...state, activity: action}};
     }
-    const working=action==='working';
-    if(action!=='tick'&&!working)return {state};
+    const working=action==='working',holding=action==='holding';
+    if(action!=='tick'&&!working&&!holding)return {state};
+    if(holding&&state.phase==='clear')return {
+      state:{...state,phase:'signal',response:'check',due:now+5700},
+      cue:'signal'
+    };
     const until=state.due-(working&&state.seed!==undefined&&state.phase==='clear'?4200:0);
     if (state.phase === 'clear' && now >= state.ambientDue && now < until - (working?1400:2600)) {
       const available=mundane.filter(event=>event!==state.lastAmbient);

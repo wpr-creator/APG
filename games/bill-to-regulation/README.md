@@ -222,3 +222,6 @@ The phone and printer now alternate as recurring interruptions during active wor
 
 ### December 8 — power, fax, and intercom
 The active-work interruption rotation now includes five playable disruptions with ambient moments between. A power dip darkens the terminal and blocks editing until a timed boot finishes. An unclaimed fax holds outgoing work while the player reads its cover sheet and files it in the stated tray. The intercom masks the email reference until the player acknowledges three words in order, with a replay if needed. Each returns to the working draft.
+
+### December 8 — fax controls and overlapping warnings
+The fax keeps its keyboard input usable during desk faults and has a clickable keypad with leading-zero support. While sending is held, an inline status explains that dialing still works. A single hallway check can overlap a desk fault after a short grace period. The clothing and face in the hall preview make the courier identifiable while the work remains on screen. The appropriate console control lights up, and a brief recovery interval prevents a second desk fault from immediately interrupting the same fax retry.

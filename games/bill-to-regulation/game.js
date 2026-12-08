@@ -336,7 +336,7 @@ night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span><progress id="threatTime" max="4300" value="0" aria-label="Time to react" hidden></progress></div>'+
   '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET CRT</button><button id="printerStop" type="button">STOP PRINTER</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT. Printer surge → stop printer.</p>';
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><div id="liveHallView" aria-hidden="true" hidden><img src="assets/night-courier.webp" alt=""></div><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT. Printer surge → stop printer.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -445,11 +445,11 @@ function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
   const busy=phase==='busy'||phase==='sending';
   scene('fax',incoming?'INCOMING FAX / DESK 004':'OUTGOING FAX / DESK 004','<section class="night-dispatch fax-work">'+
     '<p class="dispatch-header">ROUTING SLIP / '+esc(sender)+'</p><h2>'+(incoming?'Collect the incoming records copy':'Send the records copy')+'</h2>'+
-    '<p>'+(incoming?'The routing copy belongs in this case file.':'Dial the extension on the routing slip. Keep the confirmation with this file.')+'</p>'+
+    '<p>'+(incoming?'The routing copy belongs in this case file.':'Enter all four digits shown on the routing slip. Use your keyboard or the keypad, then send the fax. File the receipt when it prints.')+'</p>'+
     '<blockquote>FAX EXT. <b>'+esc(extension)+'</b></blockquote>'+
     (phase==='receipt'?'<button id="fileNightFax" type="button">'+(incoming?'File incoming cover sheet':'File transmission receipt')+'</button>':
       incoming?'<p role="status">Receiving. Wait for the cover sheet to print.</p>':
-      '<form id="nightFaxForm"><label for="nightFaxDigits">Fax extension</label><input id="nightFaxDigits" inputmode="numeric" maxlength="4" autocomplete="off">'+
+      '<form id="nightFaxForm"><label for="nightFaxDigits">Fax extension</label><input id="nightFaxDigits" type="tel" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><div id="faxKeypad" aria-label="Fax keypad"></div><p id="faxHoldNote" role="status" hidden>You can dial now. Clear the desk alert before sending.</p>'+
       '<button type="submit" '+(busy?'disabled':'')+'>'+(phase==='retry'?'Redial':'Send fax')+'</button>'+
       '<p id="nightFaxStatus" role="status">'+(phase==='busy'?'Busy signal. Leave the form here while the line clears.':phase==='sending'?'Sending. You can work at the desk while the fax runs.':'')+'</p></form>')+
     '</section>');
@@ -472,8 +472,24 @@ function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
     openNightFax(tickets,key,sender,extension,continueHandoff,incoming);
   }
   if($('nightFaxForm')){
-    $('nightFaxDigits').value=ticket.draft||'';
-    $('nightFaxDigits').oninput=()=>{tickets[key].draft=$('nightFaxDigits').value;save();};
+    const digits=$('nightFaxDigits');
+    digits.value=ticket.draft||'';
+    digits.oninput=()=>{
+      digits.value=digits.value.replace(/[^0-9]/g,'').slice(0,4);
+      tickets[key].draft=digits.value;
+      save();
+    };
+    for(const digit of '1234567890'){
+      const key=btn(digit,()=>{digits.value+=digit;digits.oninput();});
+      key.type='button';
+      $('faxKeypad').append(key);
+    }
+    const erase=btn('⌫',()=>{digits.value=digits.value.slice(0,-1);digits.oninput();});
+    erase.type='button';
+    erase.setAttribute('aria-label','Erase last digit');
+    $('faxKeypad').append(erase);
+    $('faxHoldNote').hidden=!rotation().deskFault;
+    if(!busy)digits.focus({preventScroll:true});
     $('nightFaxForm').onsubmit=event=>{event.preventDefault();send('send',$('nightFaxDigits').value);};
   }else if($('fileNightFax'))$('fileNightFax').onclick=()=>send('file');
   return true;
@@ -673,7 +689,7 @@ $('office').append(faultPanel);
 let restoredFocus=null,nextFaultSound=0;
 function startDeskFault(kind){
   const r=rotation();
-  if(r.deskFault||r.elapsed>=NightShift.length||!workInHand())return;
+  if(r.deskFault||r.elapsed<(r.deskFaultReadyAt||0)||r.elapsed>=NightShift.length||!workInHand())return;
   restoredFocus=document.activeElement;
   r.deskFaultSerial=(r.deskFaultSerial||0)+1;
   r.deskFault=DeskInterruptions.start(kind,r.elapsed,r.deskFaultSerial);
@@ -685,6 +701,7 @@ function startDeskFault(kind){
 function renderDeskFault(){
   const fault=rotation().deskFault;
   faultPanel.hidden=!fault;
+  if($('faxHoldNote'))$('faxHoldNote').hidden=!fault;
   $('office').dataset.deskFault=fault?.kind||'';
   if(!fault){
     faultPanel.replaceChildren();
@@ -725,7 +742,10 @@ function renderDeskFault(){
         return;
       }
       r.deskFault=result.fault;
-      if(!r.deskFault)shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;
+      if(!r.deskFault){
+        r.deskFaultReadyAt=r.elapsed+12000;
+        shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;
+      }
       save();
       if(action==='resume')window.OfficeAudio.play('workday-paper-tray',.64);
       const sounds={answer:'workday-switch-clack',route:'receipt',stop:'workday-switch-clack',pull:'workday-paper-rip',resume:'printer',switch:'workday-power',restore:'disk',read:'paper',file:'stamp',listen:'radio',repeat:'radio',readback:'workday-switch-clack'};
@@ -762,6 +782,8 @@ function holdForDeskFault(event){
   // The ringing call takes the line away. The jam holds outgoing actions,
   // but a draft can still be written while the printer is being cleared.
   const typing=event.target.matches('input,textarea,[contenteditable=true]');
+  const faxDigits=event.target.closest('#nightFaxDigits,#faxKeypad');
+  if(faxDigits&&event.type!=='submit'&&event.key!=='Enter')return;
   const drafting=['printer','fax','intercom'].includes(fault.kind);
   if(drafting&&typing&&event.type!=='submit'&&event.key!=='Enter')return;
   const control=event.target.closest('button,a,[role=button]');
@@ -781,8 +803,10 @@ for(const type of ['submit','click','keydown','drop','pointerdown','beforeinput'
 }
 
 function workInHand(){
-  return !slip.hidden || !$('call').hidden || !!activePaper ||
-    (!work.hidden&&!['rotation','lunch','shift-win','clock-out'].includes(work.dataset.mode));
+  if(work.hidden)return !slip.hidden||!$('call').hidden||!!activePaper;
+  const mode=work.dataset.mode;
+  if(mode==='fax'&&['busy','sending','receiving'].includes(work.dataset.faxPhase))return false;
+  return !['rotation','lunch','shift-win','clock-out'].includes(mode);
 }
 function nightStep(action){
   const elapsed=rotation().elapsed;
@@ -794,19 +818,35 @@ function nightStep(action){
       office.dataset.watch='clear';
       office.classList.remove('hall-approach','printer-fault','crt-fault','peak-risk');
       $('threatTime').hidden=true;
+      $('liveHallView').hidden=true;
+      night.querySelector('.response-needed')?.classList.remove('response-needed');
     }
     $('nightAlert').textContent='SHIFT OVER';
     return;
   }
-  if(rotation().deskFault&&['tick','working'].includes(action)){syncDeskBoot();soundDeskFault();return;}
-  const result=NightWatch.advance(nightState,elapsed,action);
+  const fault=rotation().deskFault;
+  let watchAction=action;
+  if(fault&&['tick','working'].includes(action)){
+    syncDeskBoot();
+    soundDeskFault();
+    if(nightState.phase==='clear'&&(fault.overlapUsed||elapsed-fault.opened<4200))return;
+    watchAction='holding';
+    if(nightState.phase==='clear'){fault.overlapUsed=true;save();}
+  }
+  const result=NightWatch.advance(nightState,elapsed,watchAction);
   nightState=result.state;
   if(result.cue)rotation().watchState=nightState;
   const meter=$('threatTime');
-  meter.hidden=nightState.phase!=='near';
-  if(!meter.hidden)meter.value=Math.max(0,nightState.due-rotation().elapsed);
+  meter.hidden=nightState.phase==='clear';
+  if(!meter.hidden){meter.max=nightState.phase==='near'?4300:5700;meter.value=Math.max(0,nightState.due-elapsed);}
   night.dataset.phase=nightState.phase;
   $('office').dataset.watch=nightState.phase;
+  const hall=nightState.response==='check'&&nightState.phase!=='clear';
+  $('liveHallView').hidden=!hall;
+  const responseButton={check:'hallCheck',reset:'terminalReset',stop:'printerStop'}[nightState.response];
+  for(const id of ['hallCheck','terminalReset','printerStop'])$(id).classList.toggle('response-needed',id===responseButton&&nightState.phase!=='clear');
+  if(nightState.phase==='clear')$('nightHint').textContent='Hall motion → Check Hall. CRT fault → Reset CRT. Printer surge → Stop Printer.';
+  else $('nightHint').textContent=hall?'A courier is coming down the hall. Press Check Hall.':nightState.response==='reset'?'Press Reset CRT when the display loses sync.':'Press Stop Printer before it runs away.';
   const crt=nightState.response==='reset',printer=nightState.response==='stop';
   const message={signal:crt?'CRT SYNC FAULT':printer?'PRINTER SURGE':'MOTION IN THE HALL',
     near:crt?'CRT SIGNAL BREAKING':printer?'PRINTER OUT OF CONTROL':'SOMETHING AT THE DOOR',
@@ -867,7 +907,7 @@ $('hallCheck').onclick=()=>{
   $('office').append(camera);
   setTimeout(()=>camera.remove(),1600);
   window.OfficeAudio.play('scanner',.6);
-  $('dispatchReply')?.focus({preventScroll:true});
+  if(!rotation().deskFault)($('nightFaxDigits')||$('dispatchReply'))?.focus({preventScroll:true});
 };
 function visibleTool(id){const el=$(id);return el&&!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible';}
 function guideShift(){

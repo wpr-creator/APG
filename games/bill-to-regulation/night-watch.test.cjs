@@ -105,3 +105,14 @@ test('playable desk faults alternate and leave ordinary disturbances between the
   }
   assert.deepEqual(sequence.filter(kind=>kind?.startsWith('desk')),['deskPhone','deskPrinter','deskPower','deskFax','deskIntercom','deskPhone']);
 });
+
+test('a desk interruption can run alongside a hall warning and leaves time to respond',()=>{
+  const start=watch.initial(0,19);
+  const warning=watch.advance(start,5000,'holding');
+  assert.equal(warning.cue,'signal');
+  assert.equal(warning.state.response,'check');
+  assert.equal(warning.state.due,10700);
+  const near=watch.advance(warning.state,10700,'holding');
+  assert.equal(near.cue,'near');
+  assert.equal(watch.advance(near.state,10800,'check').cue,'cleared');
+});
