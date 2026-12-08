@@ -352,18 +352,13 @@ const scenes={
         "id": "explain",
         "label": "Explain FDA’s narrower choice",
         "effect": "Keep the rule and show its reasons."
-      },
-      {
-        "id": "amend",
-        "label": "FDA adds the picture rule",
-        "effect": "This change was already an option in the original proposal."
       }
     ]
   },
   "judicialReturn": {
     "institution": "FDA RESPONSE → IMPLEMENTATION",
     "title": "FDA answers the court.",
-    "why": "The explanation goes into the same file. Any FDA change stays linked to its evidence.",
+    "why": "The explanation and supporting evidence go into the same file as the rule.",
     "changed": "The current rule stays in place while FDA answers this order.",
     "routes": [
       {
@@ -675,7 +670,14 @@ case 'renewedReview':reviews();s.node='adoption';break;
 case 'adoption':send('issue',{note:note(),parts:['text','evidence','responses','dates'],links:['law','responses','timing','calendar',...Object.keys(s.case.research).map(id=>'study:'+id)]});s.node=eventNode();break;
 case 'summons':s.node='hearing';break;
 case 'hearing':{const e=J.nextEvent(s.case);send('answerCheck',{links:e.kind==='court'?e.gaps:['timing','law'],note:note()+' The committee asks questions. Congress must pass a law to change the funding.'});s.node=eventNode();break;}
-case 'petition':{s.judicialSeen=true;const q=s.case;if(action==='amend'){k.glare='add';q.plan.glare=true;q.rule.glare=true;q.rule.note+=' FDA adds the rule against candy pictures, a change the original proposal already covered.';q.finals.push(JSON.parse(JSON.stringify(q.rule)));q.versions.push({kind:'agency-amendment-after-record-return',...q.rule});}const record={kind:'court',closed:true,note:action==='amend'?'The court asked for clearer reasons. FDA used the repeated study to add the picture rule, an option already in the proposal. The court did not choose the rule.':'The court asked for clearer reasons. FDA kept the narrower rule, explained its limits and kept studying pictures. The court did not choose the rule.',links:['law','study:glare','responses']};q.checks.push(record);q.log.push(record.note);q.versions.push({kind:'judicial-record-supplement',note:record.note,policy:{...q.rule}});s.node='judicialReturn';s.returns++;break;}
+case 'petition':{
+  s.judicialSeen=true;
+  const record={kind:'court',closed:true,note:'FDA explained why it kept the narrower rule and continued studying candy pictures. The court reviewed FDA’s reasons. The published rule stayed in place.',links:['law','study:glare','responses']};
+  c.checks.push(record);
+  c.log.push(record.note);
+  c.versions.push({kind:'judicial-record-supplement',note:record.note,policy:{...c.rule}});
+  s.node='judicialReturn';s.returns++;break;
+}
 case 'judicialReturn':s.node=s.case.funding?'implementation':'funding';break;
 case 'funding':s.case.funding={enacted:true,purpose:'product-record inspections only',allocation:2,split:action,corrected:false};s.case.capacity+=action==='split'?1:2;s.case.followUpReserve=action==='split'?1:0;s.case.checks.push({kind:'appropriation',closed:true,note:'A later APPROPRIATION pays for two inspection staff members. '+(action==='split'?'FDA assigns one to inspections now and saves one for follow-up checks.':'FDA assigns both to inspections now.')});s.node='funds';break;
 case 'funds':s.case.funding.corrected=true;s.case.checks.push({kind:'funds',closed:true,note:'FDA removed a publicity charge from the inspection budget. That checks spending, not whether a company followed the package rule.'});s.node='implementation';break;

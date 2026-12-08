@@ -20,3 +20,14 @@ test('one temporarily missing record can pass only the limited check, with the c
 test('sample table distinguishes missing records, labels, store pages and pictures from full-record fine counts',()=>{for(const [condition,category,pattern] of [['day','records',/missing matching company records/],['night','labels',/unclear or missing nicotine/],['wet','store',/different flavors or codes/],['glare','pictures',/candy pictures/]]){const row=J.sampleFinding({condition,category,observed:3,sampleSize:20,limit:0,pass:false},{});A.match(row.found,pattern);A.match(row.found,/3 .* out of 20 checked/);A.equal(row.result,'CORRECTION NEEDED');}const old={condition:'night',observed:1,limit:1,pass:true};const saved=JSON.stringify(old);A.equal(J.sampleFinding(old,{}).category,'records');A.equal(JSON.stringify(old),saved);});
 test('baseline labels do not promise every record matches before the temporary exception is explained',()=>{const lines=J.requirements({conditions:'wet',glare:true,measure:'impact'});A.doesNotMatch(lines[0],/match|file/);A.match(lines[0],/NICOTINE VAPE/);A.match(lines.at(-1),/temporary exception/);A.match(lines.at(-1),/dated plan/);A.match(lines.at(-1),/company records only/);});
 test('major transitions remind the student what actually changed after public evidence',()=>{const P=require('./office-puzzles.js'),s=run({scope:'dry',coverage:'expand',glare:'add'},'adoption');const v=P.view({edition:2,seed:8,story:s});A.match(v.changed,/add matching information on online store pages/);A.match(v.changed,/remove candy pictures/);A.match(v.changed,/went back for public comments/);const correction=run({inspection:'reported'},'followUp'),follow=P.view({edition:2,seed:8,story:correction});A.match(follow.changed,/company corrected/i);A.match(follow.changed,/sample of the changed products/);});
+
+test('explaining the published rule to a court preserves its requirements and publication history',()=>{
+  const before=run({glare:'retain'},'petition');
+  A.equal(before.node,'petition');
+  A.deepEqual(L.describe(before).routes.map(route=>route.id),['explain']);
+  const result=L.advance(before,'explain');
+  A.equal(result.ok,true);
+  A.deepEqual(result.s.case.rule,before.case.rule);
+  A.equal(result.s.case.finals.length,before.case.finals.length);
+  A.equal(result.s.case.versions.at(-1).kind,'judicial-record-supplement');
+});

@@ -228,3 +228,6 @@ The fax keeps its keyboard input usable during desk faults and has a clickable k
 
 ### December 8 — keep the agency assignment visible
 The workday shows the selected agency’s public purpose while the player handles desk disruptions. Clock-out lists completed assignments and their actual case result, including the difference between a water permit exceedance and a sample within the permit limit. The existing completion requirements remain in force.
+
+### December 8 — Lesson 2.4 alignment
+Red Tape is a transfer case for The Fourth Branch (AP Topics 2.12–2.14). The lesson notes use a different teaching example for the same sequence. Publication screens distinguish the Federal Register from the public comment docket. The game separates delegated power from discretionary choices, the effective date from the compliance deadline, committee oversight from an enacted appropriation, and monitoring from enforcement. In the optional court branch, FDA supplies its reasons and keeps the published rule in force. The classroom case’s dates and penalty schedule are specific to the exercise.
