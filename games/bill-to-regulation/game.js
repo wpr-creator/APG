@@ -258,7 +258,8 @@ const releaseWithAudio=readyQuiet;readyQuiet=function(...args){releaseWithAudio(
 function scareSound(type){
   if(nightMuted||!audio||!master)return;
   const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp',washington:'crt-glitch'};
-  window.OfficeAudio.play(names[type],1.15);
+  window.OfficeAudio.playAccent(names[type],1.55,type==='eagle'?-.18:.19);
+  if(type==='eagle')window.OfficeAudio.playAccent('workday-eagle-call',1.25,-.25);
   const effects={sam:[168,70,1100],eagle:[890,230,1900],liberty:[119,54,460],stamp:[205,100,260],washington:[930,170,2050]};
   const [attack,tail,texture]=effects[type];
   noise(.23,.34,texture);
@@ -480,9 +481,11 @@ function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
 function openLunch(){
   const r=rotation(),lunch=r.lunch||(r.lunch={}),now=r.elapsed;
   if(now<180000||lunch.done)return;
+  lunch.openedAt??=now;
+  save();
   scene('lunch','BREAK ROOM / 12:00','<section class="lunchroom">'+
-    '<img src="assets/night-lunchroom.webp" width="800" height="450" alt="A coworker eats cooked fish and broccoli in the break room.">'+
-    '<div class="lunch-copy"><h2>Lunch break</h2><p>“I only put it in for two minutes,” your coworker says. The whole room smells like fish and broccoli.</p>'+
+    '<img src="assets/workday-lunch.webp" width="800" height="450" alt="A coworker with a bowl of salmon and broccoli, sitting beside the break-room microwave.">'+
+    '<div class="lunch-copy"><h2>Lunch break</h2><p>“Salmon and broccoli. Cooked it in the microwave. Two minutes, no lid.”</p><p id="lunchSmallTalk" hidden>“Hey, did you see the Super Bowl commercials?”</p>'+
     '<button id="lunchVent" type="button">Switch on the extractor fan</button>'+
     '<p id="lunchStatus" role="status"></p></div></section>');
   $('lunchVent').onclick=()=>{
@@ -510,6 +513,8 @@ function syncLunch(){
     window.OfficeAudio.play('latch',.7);
     save();
   }
+  const smallTalk=$('lunchSmallTalk');
+  if(smallTalk)smallTalk.hidden=r.elapsed-(lunch.openedAt??r.elapsed)<2500;
   const button=$('lunchVent'),status=$('lunchStatus');
   if(!button||!status||!r.lunch.ventUntil)return;
   const remaining=Math.ceil((r.lunch.ventUntil-r.elapsed)/1000);
@@ -591,14 +596,44 @@ ambienceNote.setAttribute('role','status');
 $('office').append(ambienceNote);
 let ambienceNoteTimer;
 function playOfficeEncounter(type){
+  const office=$('office');
+  const cues={
+    eagleCall:['workday-eagle-call','An eagle screams somewhere down the hall.',.63],
+    footsteps:['workday-steps','Rapid footsteps stop just outside.',.48],
+    glass:['workday-glass','Something hits the records-room glass.',-.38],
+    power:['workday-power','The ceiling lights cut out for a beat.',0],
+    fax:['fax-busy','The fax answers. No one sent a fax.',.55]
+  };
+  if(cues[type]){
+    const [sound,caption,pan]=cues[type];
+    if(!nightMuted)window.OfficeAudio.playAccent(sound,1.45,pan);
+    ambienceNote.textContent=caption;
+    clearTimeout(ambienceNoteTimer);
+    ambienceNoteTimer=setTimeout(()=>{ambienceNote.textContent='';},2100);
+    if(type==='power'){
+      office.classList.remove('weekday-drop');
+      void office.offsetWidth;
+      office.classList.add('weekday-drop');
+      setTimeout(()=>office.classList.remove('weekday-drop'),660);
+    }
+    if(type==='glass'){
+      const figure=document.createElement('div');
+      figure.className='records-glass';
+      figure.setAttribute('aria-hidden','true');
+      figure.innerHTML='<img src="assets/workday-records-glass.webp" alt="">';
+      hauntLayer.append(figure);
+      setTimeout(()=>figure.remove(),660);
+    }
+    return;
+  }
   if(type==='pipe'){
-    window.OfficeAudio.play('pipe-fall',1.45);
+    if(!nightMuted)window.OfficeAudio.playAccent('pipe-fall',1.4,.45);
     ambienceNote.textContent='Metal clatters in the records room.';
     clearTimeout(ambienceNoteTimer);
     ambienceNoteTimer=setTimeout(()=>{ambienceNote.textContent='';},2400);
     return;
   }
-  const office=$('office'),display=work.hidden?office.querySelector('.computer .monitor'):$('workbody');
+  const display=work.hidden?office.querySelector('.computer .monitor'):$('workbody');
   if(!display||!display.getClientRects().length)return;
   const area=display.getBoundingClientRect(),room=office.getBoundingClientRect();
   // The task view can scroll, so use only the visible part of its display.
@@ -617,6 +652,14 @@ function playOfficeEncounter(type){
   scareSound('washington');
   setTimeout(()=>ghost.remove(),810);
 }
+const hallwayFigure=document.createElement('span');
+hallwayFigure.className='approaching-figure';
+hallwayFigure.setAttribute('aria-hidden','true');
+$('office').append(hallwayFigure);
+function workInHand(){
+  return !slip.hidden || !$('call').hidden || !!activePaper ||
+    (!work.hidden&&!['rotation','lunch','shift-win','clock-out'].includes(work.dataset.mode));
+}
 function nightStep(action){
   const result=NightWatch.advance(nightState,rotation().elapsed,action);
   nightState=result.state;
@@ -630,12 +673,15 @@ function nightStep(action){
     near:crt?'CRT SIGNAL BREAKING':printer?'PRINTER OUT OF CONTROL':'SOMETHING AT THE DOOR',
     wrong:crt?'RESET THE CRT':printer?'STOP THE PRINTER':'CHECK THE HALL',
     encounter:'SIGNAL LOST',cleared:'SIGNAL STABLE'}[result.cue];
-  $('office').classList.toggle('printer-fault',printer&&nightState.phase!=='clear');
+  const office=$('office');
+  office.classList.toggle('printer-fault',printer&&nightState.phase!=='clear');
+  office.classList.toggle('hall-approach',nightState.response==='check'&&nightState.phase!=='clear');
   $('office').classList.toggle('crt-fault',crt&&nightState.phase!=='clear');
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
-    if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':printer?'printer':'hall-score',.95);
+    if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':printer?'printer':'hall-score',1.25);
+    if(result.cue==='near'&&!nightMuted)window.OfficeAudio.playAccent(crt?'crt-glitch':printer?'workday-power':'workday-steps',1.08,.4);
     if(result.cue==='wrong')window.OfficeAudio.play('latch',.95);
     if(result.cue==='cleared'){shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;save();}
     if(result.cue==='encounter'){
@@ -912,7 +958,7 @@ document.addEventListener('click',event=>{
 },true);
 setInterval(()=>{
   if(!live||document.hidden||shiftDay().closed)return;
-  if(work.hidden||work.dataset.mode!=='lunch')nightStep('tick');
+  if(work.hidden||work.dataset.mode!=='lunch')nightStep(workInHand()?'working':'tick');
   deskNotifications();
   syncIncident();
   if($('finishShift')){

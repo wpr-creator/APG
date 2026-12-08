@@ -62,3 +62,18 @@ test('live shifts deal both warning signals and penalize the wrong response',()=
   assert.deepEqual([...signals].sort(),['check','reset','stop']);
   assert.ok(delays.size>8);
 });
+
+test('active desk work advances interruptions and sound-only events span a seeded rotation',()=>{
+  const cues=new Set();
+  for(let seed=1;seed<=80;seed++){
+    const state=watch.initial(0,seed);
+    const when=state.due-4000;
+    assert.notEqual(watch.advance(state,when,'tick').cue,'signal');
+    assert.equal(watch.advance(state,when,'working').cue,'signal');
+    const surprise=watch.advance({...state,due:28000},state.ambientDue,'working');
+    assert.equal(surprise.cue,'ambient');
+    cues.add(surprise.encounter);
+    assert.notEqual(watch.advance({...surprise.state,due:40000},surprise.state.ambientDue,'working').encounter,surprise.encounter);
+  }
+  assert.deepEqual([...cues].sort(),['eagleCall','fax','footsteps','glass','pipe','power','washington']);
+});
