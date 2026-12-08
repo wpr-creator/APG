@@ -24,7 +24,10 @@ function updateStartAvailability() {
 function populateStudents() {
  const period = roster.find(entry => entry.id === periodSelect.value);
  studentSelect.replaceChildren(new Option(period?'Choose your name':'Choose a period first',''));
- for (const name of period?.students || []) studentSelect.add(new Option(name,name));
+ const names = [...(period?.students || [])].sort((a, b) =>
+  a.localeCompare(b, 'en', {sensitivity: 'base'})
+ );
+ for (const name of names) studentSelect.add(new Option(name,name));
  studentSelect.disabled = !period;
  updateStartAvailability();
 }
