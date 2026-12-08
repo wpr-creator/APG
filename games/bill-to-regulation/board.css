@@ -394,3 +394,19 @@ body:not(.red-tape-active) header button, body:not(.red-tape-active) .course-ret
 @media (prefers-reduced-motion:reduce) {
   #status.wrong-attempt svg {animation:none}
 }
+/* A stable desk: one active task, with other jobs waiting in the task list. */
+.chaos-workspace{height:600px;overflow:hidden;padding:14px}
+.chaos-window{position:relative;left:auto!important;top:auto!important;width:min(100%,520px);margin:0 auto;box-shadow:3px 5px 10px #1b241b44}
+.chaos-window-body{max-height:500px;overflow:auto;overflow-anchor:none}
+.chaos-titlebar{cursor:default}
+.chaos-taskbar button[aria-pressed=true]{background:#fff8df;outline:2px solid #81362d;outline-offset:-2px;font-weight:750}
+.chaos-toolbar{align-items:center;font-size:13px}
+.chaos-toolbar span{white-space:nowrap}
+.desktop-idle{padding:2rem;text-align:center}
+.compressor-slot{display:flex;flex-direction:column;gap:.5rem;background:linear-gradient(#b5b5a3,#7c8675);border:5px ridge #aab19b;border-radius:7px;color:#182419;min-height:110px;justify-content:center;text-align:center;font:600 14px/1.4 system-ui,sans-serif}
+.compressor-slot b{font-size:12px;letter-spacing:.06em}
+@media(max-width:700px){.chaos-workspace{height:610px;padding:8px}.chaos-window{width:100%;max-width:none}.chaos-window-body{max-height:515px}}
+.chaos-task-head{position:sticky;top:0;z-index:5;box-shadow:0 2px 4px #0003}
+.office-machine .machine-serial{display:none}
+.filed-page{min-height:130px;display:grid;place-items:center;border:1px dashed #989c8d;border-radius:3px;color:#626e55;background:#c5ccb622;font:650 .85rem system-ui,sans-serif}
+.copy-target{min-height:7.5em}

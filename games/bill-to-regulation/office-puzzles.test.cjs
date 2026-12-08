@@ -14,7 +14,7 @@ test('leaving the tab clears a partial click burst without erasing puzzle work',
 test('active student screens give complete instructions and a clear next action throughout varied runs',()=>{for(const seed of [1,2,3,6,14,29]){let s=B.initial(seed,2);for(let i=0;i<180&&s.story.node!=='end';i++){while(s.mode==='queue')s=go(s,'tick',{ms:250,visible:true,active:true});const v=P.view(s);for(const key of ['title','why','changed','nextLabel','institution'])A.ok(v[key]?.trim(),s.story.node+': '+key);const displayed=[v.title,v.why,v.changed,v.nextLabel,v.institution,v.receipt?.text].join(' ');A.doesNotMatch(displayed,/staff blocks|package-to-file|file link|substantive|disposition|allocation|within-noticed|replication|undefined|NaN|NEXT DESK/i,s.story.node);if(s.story.node==='inspection'&&!s.redTapeEvent)A.match(v.why,new RegExp(s.story.case.rule.deadline+' months'));s=solve(s);s=go(s,'resolve',{action:s.story.node==='congress'?'staffing':B.puzzleRoute(s).id,explanation:{staffRoll:seed%6+1,choice:'FDA chose a requirement.',returnReason:'New store pages needed comments.',reference:s.story.case.penalty?.reference,amount:s.story.case.penalty?.amount}});}A.equal(s.story.node,'end');}});
 test('machine counters describe the work actually completed',()=>{const labels={align:'sheets accepted',dial:'scans accepted',seal:'stamps matched',collate:'pages filed',compare:'copying errors fixed',blot:'paper scraps removed',pulse:'confirmations received'};for(const [kind,label]of Object.entries(labels))A.equal(P.countLabel({kind,count:2}),'2 '+label);});
 
- test('fresh players get substantially different workloads, with stable saves and longer repetition',()=>{const profiles=new Set(),kinds=new Set();for(let seed=1;seed<=80;seed++){let s=B.initial(seed,2);const profile=[];for(const node of ['agency','research','scope','measure','finding','coverage','implementation','inspection']){s.story.node=node;clerical(s);const a=B.progress(s);profile.push(a.kind+':'+a.total);kinds.add(a.kind);A.deepEqual(B.progress(JSON.parse(JSON.stringify(s))),a);if(a.kind==='collate')A.ok(a.total>=8);if(a.kind==='key')A.ok(a.total>=80);if(a.kind==='type')A.ok(a.total>=3);}profiles.add(profile.join('|'));}A.equal(profiles.size,80);A.ok(kinds.size>=9);});
+ test('fresh players get substantially different workloads, with stable saves and shorter repetition',()=>{const profiles=new Set(),kinds=new Set();for(let seed=1;seed<=80;seed++){let s=B.initial(seed,2);const profile=[];for(const node of ['agency','research','scope','measure','finding','coverage','implementation','inspection']){s.story.node=node;clerical(s);const a=B.progress(s);profile.push(a.kind+':'+a.total);kinds.add(a.kind);A.deepEqual(B.progress(JSON.parse(JSON.stringify(s))),a);if(a.kind==='collate')A.ok(a.total>=5&&a.total<=9);if(a.kind==='key')A.ok(a.total>=12&&a.total<=27);if(a.kind==='type')A.ok(a.total>=2&&a.total<=4);}profiles.add(profile.join('|'));}A.equal(profiles.size,80);A.ok(kinds.size>=9);});
  test('existing in-flight puzzle is unchanged until the next stage',()=>{let s=B.initial(17,2);delete s.puzzleVersion;while(s.story.node!=='agency'){s=solve(s);s=go(s,'resolve',{action:s.story.node==='congress'?'staffing':B.puzzleRoute(s).id,explanation:{staffRoll:2}});delete s.puzzleVersion;}const before=B.progress(s);s.work[before.key]={count:1};A.deepEqual(B.progress(JSON.parse(JSON.stringify(s))),B.progress(s));A.equal(B.progress(s).total,before.total);s=solve(s);s=go(s,'resolve',{action:B.puzzleRoute(s).id});A.equal(s.puzzleVersion,3);A.equal(s.work[before.key].count,before.total);});
 
 test('new shifts reach the ending with distinct proposal and implementation desktops',()=>{for(let seed=1;seed<=24;seed++){const s=play(seed,1);A.equal(s.story.node,'end');A.deepEqual(s.chaosHistory.map(key=>key.split(':')[1]),['scope','implementation']);A.equal(new Set(s.accessKinds||[]).size,(s.accessKinds||[]).length);}});
@@ -62,11 +62,22 @@ test('research and deployment forks affect playable downstream work',()=>{
   const narrow=go(research,'resolve',{action:'feasibility'});
   A.notDeepEqual(wide.story.case.research,narrow.story.case.research);
   const desk=s=>B.activity({...s,officeChaos:null,officeInterruption:null,redTapeEvent:null}).total;
-  A.equal(desk(wide),desk(narrow)+4);
+  A.equal(desk(wide),desk(narrow)+2);
   const implementation=states.implementation;
   A.equal(flow.automatic(implementation,B),false);
   const broad=go(implementation,'resolve',{action:'broad'});
   const targeted=go(implementation,'resolve',{action:'targeted'});
   A.equal(desk(broad),3);
   A.equal(desk(targeted),2);
+});
+
+test('copy notices explain the current step and use the saved company deadline',()=>{
+  const s={...B.initial(37,2),officeEdition:1};s.story.case.plan.deadline=18;s.story.node='scope';
+  const draft=P.descriptor(s);
+  A.equal(new Set(draft.lines).size,draft.lines.length);
+  A.ok(draft.lines.some(line=>line.includes('18 months')));
+  A.ok(draft.lines.some(line=>line.includes('not enforceable')));
+  s.story.node='funds';const spending=P.descriptor(s);
+  A.ok(spending.lines.every(line=>/money|spending|charge|funding|Congress/.test(line)));
+  A.notDeepEqual(spending.lines,draft.lines);
 });
