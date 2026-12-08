@@ -457,7 +457,7 @@ function openDispatch(handoff=false,continueHandoff){
     if(!result.ok){
       $('dispatchFeedback').textContent=result.message;
       input.focus();
-      if(!result.expired)input.setSelectionRange(result.index,result.index+1);
+      if(!result.expired)input.setSelectionRange(result.actualIndex??result.index,(result.actualIndex??result.index)+1);
       return;
     }
     recordDayOrder(key,result.ticket,'email');

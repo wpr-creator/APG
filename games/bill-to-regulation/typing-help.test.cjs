@@ -19,3 +19,9 @@ test('the live board model accepts a correct copy followed by a space',()=>{
  for(let seed=1;seed<100;seed++){s=B.initial(seed);s.story.node='agency';if(B.activity(s).kind==='type')break;}
  const a=B.progress(s),r=B.apply(s,'type',{text:a.lines[0]+'  '});assert.equal(r.ok,true);assert.equal(B.progress(r.s).count,a.count+1);
 });
+test('copy checks accept keyboard quote styles and spacing around periods while pointing at the real typed error',()=>{
+ assert.equal(Copy.check('FDA’s “final rule.” Next step.','FDA\'s "final rule."Next step.  ').ok,true);
+ const result=Copy.check('FDA writes the rule.','  FDA  writes the rXle.');
+ assert.equal(result.ok,false);assert.equal('  FDA  writes the rXle.'[result.actualIndex],'X');
+ assert.equal(Copy.check('FDA writes the rule.','FDA writes the rule').ok,false);
+});
