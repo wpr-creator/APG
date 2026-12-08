@@ -351,12 +351,30 @@ body:not(.red-tape-active) header button, body:not(.red-tape-active) .course-ret
 #status.wrong-attempt.visible {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:clamp(12px,2vw,22px);
   width:max-content;
+  max-width:min(44rem,94vw);
   box-sizing:border-box;
-  border-left:4px solid #962f28;
+  padding:19px clamp(18px,4vw,32px) 22px;
+  border:0;
+  background:
+    repeating-linear-gradient(0deg,#57483109 0 1px,transparent 1px 5px),
+    #f5edda;
+  box-shadow:none;
+  clip-path:polygon(0 3%,25% 0,54% 2%,79% 0,100% 3%,99% 95%,83% 98%,74% 96%,57% 100%,39% 97%,24% 100%,10% 96%,0 99%);
 }
-#status.wrong-attempt strong {color:#812923}
+#status .retry-stamp {
+  display:block;
+  color:#812923;
+  font:800 clamp(1.05rem,2vw,1.5rem)/1.15 "Courier New",monospace;
+  transform:rotate(-1.5deg);
+}
+#status .retry-hint {
+  margin:9px 0 0;
+  padding-top:7px;
+  border-top:1px dashed #a78c76;
+  color:#352d23;
+}
 #status.wrong-attempt svg {
   flex:0 0 36px;
   width:36px;

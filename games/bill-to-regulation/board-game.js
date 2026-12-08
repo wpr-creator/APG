@@ -33,7 +33,7 @@ function notice(message, wrong=false){
   const status=$('status');
   const hand='<svg aria-hidden="true" viewBox="0 0 48 48"><path d="M18 42v-5l-8-10a4 4 0 0 1 6-5l4 4V9a4 4 0 0 1 8 0v12l2-2a4 4 0 0 1 6 2 4 4 0 0 1 6 4v8l-5 6v3z"/><path d="M5 13l6 3M38 9l-5 5"/></svg>';
   status.innerHTML=wrong
-    ? hand+'<div><strong>Don’t rush. You have to get this right to help protect kids from vaping.</strong><br>'+teach(message)+'</div>'
+    ? hand+'<div><strong class="retry-stamp">Don’t rush. You have to get this right.</strong><p class="retry-hint">'+teach(message)+'</p></div>'
     : teach(message);
   status.classList.toggle('wrong-attempt',wrong);
   status.classList.add('visible');
