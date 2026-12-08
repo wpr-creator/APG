@@ -358,3 +358,8 @@
 @media (prefers-reduced-motion: reduce) {
   #office #intro, #office #intro.title-exit { animation: none; }
 }
+
+#office #intro .title-number, #office #intro .title-words { display: block; color: inherit; }
+#office #intro .title-number { font-size: 1.28em; line-height: .77; }
+#office #intro .title-words { margin-top: .4em; font-size: .58em; line-height: .98; letter-spacing: -.06em; }
+#office #intro .title-stop { color: #db985a; }

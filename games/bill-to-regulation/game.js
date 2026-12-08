@@ -765,7 +765,7 @@ function showShiftWin(){
   const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length]];
   scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
     '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
-    '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. Weekends off, subject to approval.</p>'+
+    '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. That’s 260 days at work. Weekends off, subject to approval.</p>'+
     '<dl class="personnel-score" aria-label="Personnel shift scorecard">'+score.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
     '<button id="repeatShift" type="button">Clock in again</button></section>');
   night.hidden=true;
