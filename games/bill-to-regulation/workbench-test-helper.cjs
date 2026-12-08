@@ -1,2 +1,0 @@
-/* Test-only input generator. Never included in the game. */
-module.exports=(s,a)=>{const saved=s.work[a.key]||{},i=a.items.find(i=>!(a.filed||[]).includes(i.id));if(a.typingText)return{text:a.typingText};if(a.device==='photo')return saved.marked?{action:'send'}:{action:'mark',x:.45,y:.55};if(a.device==='scanner')return saved.scanned===i.id?{action:'match',item:i.id,target:i.target}:{action:'scan',item:i.id};return a.number?{value:a.number.expected}:{item:i.id,target:i.target};};
