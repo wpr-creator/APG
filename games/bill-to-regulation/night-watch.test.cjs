@@ -59,6 +59,6 @@ test('live shifts deal both warning signals and penalize the wrong response',()=
     assert.equal(clear.cue,'cleared');
     assert.equal(clear.state.phase,'clear');
   }
-  assert.deepEqual([...signals].sort(),['check','reset']);
+  assert.deepEqual([...signals].sort(),['check','reset','stop']);
   assert.ok(delays.size>8);
 });

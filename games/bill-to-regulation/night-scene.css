@@ -399,3 +399,120 @@
   #office #hauntLayer .haunt { animation: none; transform: none; }
 }
 #threatTime { width: 3.4rem; height: .45rem; margin-left: auto; accent-color: #ff9363; }
+
+/* The same desk sits in daylight from clock-in through the end of the shift. */
+#office {
+  --office-scene: url('assets/workday-office.webp');
+  --station-light: #f4e7c4;
+}
+#office[data-daylight=midday]::before { filter: brightness(1.09) saturate(.88); }
+#office[data-daylight=afternoon]::before { filter: sepia(.11) brightness(.93); }
+#office > header { background: linear-gradient(#242923e8,#24292300); }
+#office #intro {
+  background: linear-gradient(90deg,#25251fec 0%,#25251fd9 43%,#302d2180 80%);
+}
+#office.printer-fault #printer { outline: 2px solid #ffac61; box-shadow: 0 0 26px #ea8233 !important; }
+
+#office #hauntLayer .eagle-haunt,
+#office #hauntLayer .liberty-haunt {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #161914;
+}
+#office #hauntLayer :is(.eagle-haunt,.liberty-haunt) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  filter: none;
+}
+#office #hauntLayer .eagle-haunt { animation: eagle-dive .76s cubic-bezier(.13,.56,.42,.98) both; }
+#office #hauntLayer .eagle-haunt img { animation: wings-at-lens .76s cubic-bezier(.23,.6,.21,1) both; }
+#office #hauntLayer .eagle-haunt i {
+  position: absolute;
+  left: calc(12% + 16% * var(--sheet));
+  top: calc(72% - 7% * var(--sheet));
+  background: #eee2bf;
+  width: clamp(34px,9vw,116px);
+  aspect-ratio: 1.45;
+  clip-path: polygon(3% 0,100% 10%,96% 100%,0 90%);
+  animation: loose-documents .67s ease-out both;
+  animation-delay: calc(21ms * var(--sheet));
+}
+#office #hauntLayer .liberty-haunt {
+  animation: elevator-doors .76s cubic-bezier(.35,0,.32,1) both;
+}
+#office #hauntLayer .liberty-haunt img { animation: elevator-approach .76s ease-in both; }
+#office .washington-glitch {
+  overflow: hidden;
+  background: #0c2219;
+  animation: crt-takeover .8s ease-out both;
+}
+.washington-glitch > img,
+.washington-glitch > i,
+.washington-glitch > b {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.washington-glitch > img { object-fit: cover; animation: crt-face .8s ease-out both; }
+.washington-glitch > i {
+  background: repeating-linear-gradient(#03090570 0 2px, transparent 2px 5px);
+}
+.washington-glitch > b {
+  background: #b9ebaa48;
+  clip-path: polygon(0 33%,100% 33%,100% 38%,0 38%,0 68%,100% 68%,100% 71%,0 71%);
+  animation: crt-tear .43s steps(3,end) both;
+}
+@keyframes eagle-dive {
+  0% { opacity: 0; clip-path: inset(0 0 38% 66%); }
+  12%,76% { opacity: 1; clip-path: inset(0); }
+  100% { opacity: 0; clip-path: inset(0 80% 0 0); }
+}
+@keyframes wings-at-lens {
+  0% { transform: scale(1.19) translate(21%,-8%) rotate(-4deg); }
+  38% { transform: scale(1.2) translate(0,-1%) rotate(1deg); }
+  100% { transform: scale(1.6) translate(-25%,4%) rotate(6deg); }
+}
+@keyframes loose-documents {
+  from { opacity: .9; transform: translate(52%,35%) rotate(15deg) scale(.3); }
+  to { opacity: 0; transform: translate(-270%,-195%) rotate(-70deg) scale(1.25); }
+}
+@keyframes elevator-doors {
+  0%,100% { clip-path: inset(0 43% 0 57%); opacity: 0; }
+  22% { clip-path: inset(0 22% 0 45%); opacity: 1; }
+  36%,76% { clip-path: inset(0 2% 0 12%); opacity: 1; }
+  95% { clip-path: inset(0 42% 0 54%); opacity: 1; }
+}
+@keyframes elevator-approach {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09); }
+  100% { transform: scale(1.26); }
+}
+@keyframes crt-takeover {
+  0% { opacity: 0; clip-path: inset(46% 0); }
+  13%,68% { opacity: 1; clip-path: inset(0); }
+  89% { opacity: .82; clip-path: inset(44% 0); }
+  100% { opacity: 0; clip-path: inset(50% 0); }
+}
+@keyframes crt-face {
+  0% { transform: translateX(-15%) scale(1.15); }
+  15% { transform: translateX(2%) scale(1.12); }
+  52% { transform: scale(1.18); }
+  100% { transform: translateY(12%) scale(1.3); }
+}
+@keyframes crt-tear {
+  from { transform: translateY(-33%); }
+  to { transform: translateY(33%); opacity: .15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #office #hauntLayer :is(.eagle-haunt,.liberty-haunt),
+  #office #hauntLayer :is(.eagle-haunt,.liberty-haunt) img,
+  #office .washington-glitch,
+  .washington-glitch > img,
+  .washington-glitch > b { animation: none; transform: none; }
+  #office #hauntLayer .eagle-haunt i { display:none; }
+}

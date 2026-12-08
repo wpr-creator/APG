@@ -154,6 +154,7 @@ function showShiftClock(){
   const remaining=480-minutes;
   const two=value=>String(value).padStart(2,'0');
   $('clock').textContent=two(9+Math.floor(minutes/60))+':'+two(minutes%60);
+  $('office').dataset.daylight=minutes<170?'morning':minutes<260?'midday':'afternoon';
   $('shiftRemaining').textContent=remaining?Math.floor(remaining/60)+'h '+two(remaining%60)+'m LEFT':'SHIFT OVER';
   $('shiftLogButton').textContent=remaining?'SHIFT LOG':'CLOCK OUT';
 }
@@ -214,7 +215,38 @@ function openRoutine(){
   }
 }
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
-function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-door-close.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt=""><i class="torch-light"></i>';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);if(type==='eagle')$('office').classList.add('power-dip');scareSound(type);setTimeout(()=>{h.remove();$('office').classList.remove('power-dip');},type==='liberty'?1800:1250);}
+const encounterArt={
+  sam:'night-door-close.webp',
+  eagle:'workday-eagle.webp',
+  liberty:'workday-liberty.webp',
+  stamp:'ink-stamp.svg'
+};
+let encounterTimer;
+function showHaunt(type){
+  if(!live||document.hidden||!encounterArt[type])return;
+  const office=$('office');
+  clearTimeout(encounterTimer);
+  hauntLayer.replaceChildren();
+  const shot=document.createElement('div');
+  shot.className='haunt '+type+'-haunt';
+  shot.setAttribute('aria-hidden','true');
+  const image=document.createElement('img');
+  image.src='assets/'+encounterArt[type];
+  image.alt='';
+  shot.append(image);
+  if(type==='stamp')shot.insertAdjacentHTML('afterbegin','<span>RETURN TO SENDER</span>');
+  if(type==='eagle'){
+    for(let i=0;i<5;i++){
+      const slip=document.createElement('i');
+      slip.style.setProperty('--sheet',i);
+      shot.append(slip);
+    }
+  }
+  hauntLayer.append(shot);
+  office.dataset.encounter=type;
+  scareSound(type);
+  encounterTimer=setTimeout(()=>{shot.remove();delete office.dataset.encounter;},type==='sam'?1050:760);
+}
 setInterval(()=>{if(!live||document.hidden||shiftDay().closed||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
@@ -225,13 +257,18 @@ const queueWithAudio=beginQuiet;beginQuiet=function(...args){queueWithAudio(...a
 const releaseWithAudio=readyQuiet;readyQuiet=function(...args){releaseWithAudio(...args);if(audio)window.OfficeAudio.setRoom(agency(),false);};
 function scareSound(type){
   if(nightMuted||!audio||!master)return;
-  const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp'};
+  const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp',washington:'crt-glitch'};
   window.OfficeAudio.play(names[type],1.15);
-  noise(.22,.27,type==='stamp'?240:1100);
+  const effects={sam:[168,70,1100],eagle:[890,230,1900],liberty:[119,54,460],stamp:[205,100,260],washington:[930,170,2050]};
+  const [attack,tail,texture]=effects[type];
+  noise(.23,.34,texture);
+  if(type==='liberty'||type==='eagle')setTimeout(()=>{
+    if(!nightMuted&&!document.hidden)window.OfficeAudio.play(type==='liberty'?'latch':'paper',.9);
+  },type==='liberty'?370:115);
   const tone=audio.createOscillator(),gain=audio.createGain(),time=audio.currentTime;
   tone.type=type==='sam'?'sawtooth':'triangle';
-  tone.frequency.setValueAtTime(type==='eagle'?840:type==='liberty'?96:168,time);
-  tone.frequency.exponentialRampToValueAtTime(type==='eagle'?230:70,time+.27);
+  tone.frequency.setValueAtTime(attack,time);
+  tone.frequency.exponentialRampToValueAtTime(tail,time+.27);
   gain.gain.setValueAtTime(.001,time);
   gain.gain.linearRampToValueAtTime(.15,time+.025);
   gain.gain.exponentialRampToValueAtTime(.001,time+.35);
@@ -292,13 +329,13 @@ new MutationObserver(updateProcessMeter).observe($('office'),{childList:true,sub
 $('start').onclick=()=>{ambience();live=true;$('intro').hidden=true;$('play').hidden=false;rotationBoard();eventDue=Date.now()+25000+Math.random()*18000;beep('ring');};$('phone').onclick=()=>{ambience();call();};$('hangup').onclick=()=>{beep('key');hangup();};$('inbox').onclick=()=>{ambience();assignment();};$('binder').onclick=()=>{ambience();binder();};$('printer').onclick=()=>{ambience();takePrinter();};$('monitorFocus').onclick=()=>{ambience();focusComputer();};$('leaveComputer').onclick=()=>{$('computer').classList.remove('focused');beep('key');};$('microphone').onclick=hearing;$('delivery').onclick=openDelivery;$('doorNext').onclick=()=>{$('office').classList.add('travel');renderRoom();beep('paper');setTimeout(()=>$('office').classList.remove('travel'),650);};$('command').onsubmit=e=>{e.preventDefault();const c=$('commandInput').value;$('commandInput').value='';command(c);};document.addEventListener('keydown',e=>{if(!live||shiftDay().closed)return;if(e.key==='Escape'){leaveWork();closePaper();hangup();$('computer').classList.remove('focused');}if(e.target.matches('input,textarea')&&e.key.length===1)beep('key');});document.addEventListener('click',()=>{if(live)beep('key');});$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('office').requestFullscreen();}catch{}};let resetArmed=false;$('restart').onclick=()=>{if(!resetArmed){resetArmed=true;$('restart').textContent='START OVER?';setTimeout(()=>{resetArmed=false;$('restart').textContent='NEW SHIFT';},5000);return;}resetArmed=false;$('restart').textContent='NEW SHIFT';s=C.initial();save();eventNow=null;$('courier').hidden=true;closePaper();hangup();$('computer').classList.remove('focused');$('intro').hidden=false;$('play').hidden=true;live=false;leaveWork();prop.hidden=true;slip.hidden=true;hauntLayer.replaceChildren();$('office').classList.remove('waiting');$('office').dataset.agency='safety';};
 document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend().catch(()=>{});else if(live)audio.resume().catch(()=>{});}});setInterval(()=>{if(!live||shiftDay().closed)return;if(document.hidden){if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.2);return;}if(audio&&master)master.gain.setTargetAtTime(.22,audio.currentTime,.2);if(!quiet()&&Date.now()>nextOffice){nextOffice=Date.now()+9000+Math.random()*10000;for(let k=0;k<4;k++)setTimeout(()=>noise(.035,.035,1800),k*110);}if(s.stage!==visibleStage)return;if(Date.now()>eventDue&&$('call').hidden&&!eventNow&&s.stage<10&&!document.activeElement.matches('input,textarea,select'))delivery();},1000);
 
-// After Hours is separate from the case records. A scare never clears a task or save.
+// The workday has its own saves. An encounter leaves the current task in place.
 const night=document.createElement('aside');
 night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span><progress id="threatTime" max="4300" value="0" aria-label="Time to react" hidden></progress></div>'+
-  '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET CRT</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT.</p>';
+  '<button id="hallCheck" type="button">CHECK HALL</button><button id="terminalReset" type="button">RESET CRT</button><button id="printerStop" type="button">STOP PRINTER</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Hall motion → check hall. CRT fault → reset CRT. Printer surge → stop printer.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -306,7 +343,7 @@ hint.hidden=true;
 $('office').append(hint);
 const briefing=document.createElement('p');
 briefing.className='night-briefing';
-briefing.textContent='File an agency assignment, keep up with the inbox, and clock out at five.';
+briefing.textContent='It’s nine on a weekday. Finish the agency assignment, answer your work orders, and clock out at five.';
 $('start').before(briefing);
 let nightState=NightWatch.initial(rotation().elapsed),nightMuted=false,glimpseTimer,activeTool=null;
 try{nightMuted=localStorage.getItem('apg-after-hours-muted')==='1';}catch{}
@@ -570,16 +607,15 @@ function playOfficeEncounter(type){
   const top=Math.max(area.top,viewport.top,header?.getBoundingClientRect().bottom||0),bottom=Math.min(area.bottom,viewport.bottom);
   const height=bottom-top;
   if(height<25)return;
+  office.querySelector('.washington-glitch')?.remove();
   const ghost=document.createElement('div');
   ghost.className='washington-glitch';
   ghost.style.cssText='left:'+(area.left-room.left)+'px;top:'+(top-room.top)+'px;width:'+area.width+'px;height:'+height+'px';
-  ghost.innerHTML='<div class="ghost-code" aria-hidden="true">'+
-    ['0101 47 21','FSA 004 01','17 89 01','0100 10 01','00 01 10','SIGNAL 04','01 00 89'].map(code=>'<i>'+code+'</i>').join('')+
-    '</div><div class="ghost-portrait"><img src="../../assets/presidents/george-washington.jpg" alt=""></div>';
+  ghost.innerHTML='<img src="assets/workday-washington.webp" alt=""><i></i><b></b>';
   ghost.setAttribute('aria-hidden','true');
   office.append(ghost);
-  window.OfficeAudio.play('crt-glitch',.85);
-  setTimeout(()=>ghost.remove(),1450);
+  scareSound('washington');
+  setTimeout(()=>ghost.remove(),810);
 }
 function nightStep(action){
   const result=NightWatch.advance(nightState,rotation().elapsed,action);
@@ -589,15 +625,19 @@ function nightStep(action){
   if(!meter.hidden)meter.value=Math.max(0,nightState.due-rotation().elapsed);
   night.dataset.phase=nightState.phase;
   $('office').dataset.watch=nightState.phase;
-  const crt=nightState.response==='reset';
-  const message={signal:crt?'CRT SYNC FAULT':'MOTION IN THE HALL',near:crt?'CRT SIGNAL BREAKING':'SOMETHING AT THE DOOR',
-    wrong:crt?'RESET THE CRT':'CHECK THE HALL',encounter:'SIGNAL LOST',cleared:'SIGNAL STABLE'}[result.cue];
+  const crt=nightState.response==='reset',printer=nightState.response==='stop';
+  const message={signal:crt?'CRT SYNC FAULT':printer?'PRINTER SURGE':'MOTION IN THE HALL',
+    near:crt?'CRT SIGNAL BREAKING':printer?'PRINTER OUT OF CONTROL':'SOMETHING AT THE DOOR',
+    wrong:crt?'RESET THE CRT':printer?'STOP THE PRINTER':'CHECK THE HALL',
+    encounter:'SIGNAL LOST',cleared:'SIGNAL STABLE'}[result.cue];
+  $('office').classList.toggle('printer-fault',printer&&nightState.phase!=='clear');
   $('office').classList.toggle('crt-fault',crt&&nightState.phase!=='clear');
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
-    if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':'hall-score',.85);
+    if(result.cue==='signal')window.OfficeAudio.play(crt?'crt-glitch':printer?'printer':'hall-score',.95);
     if(result.cue==='wrong')window.OfficeAudio.play('latch',.95);
+    if(result.cue==='cleared'){shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;save();}
     if(result.cue==='encounter'){
       if(result.encounter==='washington')playOfficeEncounter('washington');
       else showHaunt(result.encounter);
@@ -615,6 +655,9 @@ function nightStep(action){
   }
   return result.cue;
 }
+$('printerStop').onclick=()=>{
+  if(nightStep('stop')==='cleared')window.OfficeAudio.play('paper',.75);
+};
 $('terminalReset').onclick=()=>{
   if(nightStep('reset')==='cleared')window.OfficeAudio.play('disk',.75);
 };
@@ -796,7 +839,7 @@ function openShiftLog(){
 }
 function showShiftWin(){
   const day=shiftDay();
-  const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length]];
+  const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length],['Faults cleared',day.interruptionsCleared||0]];
   scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
     '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
     '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. That’s 260 days at work. Weekends off, subject to approval.</p>'+

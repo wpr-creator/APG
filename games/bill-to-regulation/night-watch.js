@@ -12,12 +12,12 @@
   }
 
   function advance(state, now, action) {
-    if(state.seed!==undefined&&['check','reset'].includes(action)){
+    if(state.seed!==undefined&&['check','reset','stop'].includes(action)){
       if(!['signal','near'].includes(state.phase))return {state};
       if(now>=state.due&&state.phase==='near')return advance(state,now,'tick');
       if(action!==state.response)return {state:{...state,phase:'near',due:Math.min(state.due,now+1600)},cue:'wrong'};
       const due=now+roll(state.seed,state.round,2,18000,36000);
-      return {state:{...state,phase:'clear',due,round:state.round+1,response:null},cue:'cleared'};
+      return {state:{...state,phase:'clear',due,round:state.round+1,lastResponse:state.response,response:null},cue:'cleared'};
     }
     if (action === 'check' && ['signal', 'near'].includes(state.phase)) {
       return {state: {...state, phase: 'clear', due: now + 62000, round: state.round + 1}, cue: 'cleared'};
@@ -37,7 +37,8 @@
     }
     if (now < state.due) return {state};
     if (state.phase === 'clear') {
-      const response=state.seed===undefined?'check':roll(state.seed,state.round,4,0,1)?'reset':'check';
+      const responses=['check','reset','stop'].filter(value=>value!==state.lastResponse);
+      const response=state.seed===undefined?'check':responses[roll(state.seed,state.round,4,0,responses.length-1)];
       return {state: {...state, phase: 'signal', response, due: now + (state.seed===undefined?5200:4300)}, cue: 'signal'};
     }
     if (state.phase === 'signal') {
@@ -45,13 +46,13 @@
     }
     const routes = {phone: 'eagle', paper: 'stamp', monitor: 'sam', door: 'liberty'};
     const rotation = ['sam', 'liberty', 'eagle', 'stamp'];
-    const preferred = state.response==='reset'&&state.seed!==undefined?'washington':routes[state.activity] || rotation[state.seed===undefined?state.round%rotation.length:roll(state.seed,state.round,5,0,rotation.length-1)];
+    const preferred = state.response==='reset'&&state.seed!==undefined?'washington':state.response==='stop'?'stamp':routes[state.activity] || rotation[state.seed===undefined?state.round%rotation.length:roll(state.seed,state.round,5,0,rotation.length-1)];
     const encounter = preferred === state.last
       ? rotation[(rotation.indexOf(preferred) + 1) % rotation.length]
       : preferred;
     return {
       state: {...state, phase: 'clear', due: now + (state.seed===undefined?68000+state.round%3*12000:roll(state.seed,state.round,6,21000,39000)),
-        round: state.round + 1, activity: null, last: encounter},
+        round: state.round + 1, activity: null, last: encounter,lastResponse:state.response,response:null},
       cue: 'encounter',
       encounter
     };
