@@ -46,7 +46,9 @@
     return {checks,ready:Object.values(checks).every(Boolean)};
   }
 
-  const api={length,initial,encounter,report,progress};
+  function advanceClock(now,delta,onLunch=false){return now+delta/(onLunch?3:1);}
+  function lunchSeconds(remaining){return Math.max(0,Math.ceil(remaining*60/1000));}
+  const api={length,initial,encounter,report,progress,advanceClock,lunchSeconds};
   if(typeof module!=='undefined')module.exports=api;
   else root.NightShift=api;
 })(typeof window==='undefined'?globalThis:window);

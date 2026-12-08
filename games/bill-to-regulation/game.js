@@ -162,7 +162,7 @@ setInterval(()=>{
   const now=Date.now(),delta=Math.min(1500,now-lastPulse);
   lastPulse=now;
   if(!live||!rotation().atDesk||document.hidden||shiftDay().closed)return;
-  rotation().elapsed+=delta;
+  rotation().elapsed=NightShift.advanceClock(rotation().elapsed,delta,!work.hidden&&work.dataset.mode==='lunch'&&!rotation().lunch?.done);
   showShiftClock();
   clockFlip=!clockFlip;
   noise(.035,quiet()?.28:.14,clockFlip?540:850);
@@ -548,8 +548,7 @@ const lunchChatter=[
 function openLunch(){
   const r=rotation(),lunch=r.lunch||(r.lunch={}),now=r.elapsed;
   if(now<180000||lunch.done)return;
-  lunch.openedAt??=now;
-  lunch.until??=now+60000;
+  if(lunch.version!==2){lunch.openedAt=now;lunch.until=now+30000;lunch.version=2;delete lunch.ventUntil;}
   nightState={...nightState,phase:'clear',response:null,due:lunch.until+6000};
   rotation().watchState=nightState;
   night.dataset.phase='clear';$('office').dataset.watch='clear';
@@ -560,24 +559,9 @@ function openLunch(){
   save();
   scene('lunch','BREAK ROOM / 12:00','<section class="lunchroom">'+
     '<img src="assets/workday-lunch.webp" width="800" height="450" alt="A coworker with a bowl of salmon and broccoli, sitting beside the break-room microwave.">'+
-    '<div class="lunch-copy"><h2>Lunch break</h2><p id="lunchSmallTalk" aria-live="polite"></p>'+
-    '<button id="lunchVent" type="button">Switch on the extractor fan</button>'+
-    '<p id="lunchStatus" role="status"></p></div></section>');
-  $('lunchVent').onclick=()=>{
-    if(!lunch.ventUntil){
-      lunch.ventUntil=r.elapsed+7500;
-      beep('latch');
-      save();
-      syncLunch();
-    }else if(r.elapsed>=lunch.ventUntil&&r.elapsed>=lunch.until){
-      lunch.done=true;
-      shiftDay().lunchDone=true;
-      lunchMumbleStop?.();lunchMumbleStop=null;
-      save();
-      leaveWork();
-      receipt('BREAK OVER / BACK TO YOUR DESK');
-    }
-  };
+    '<div class="lunch-copy"><h2>Lunch break</h2><div class="lunch-countdown"><span>BACK TO WORK IN</span><output id="lunchTimer" aria-live="off">30:00</output></div><p id="lunchSmallTalk" aria-live="polite"></p>'+
+    '</div></section>');
+
   syncLunch();
 }
 function syncLunch(){
@@ -594,22 +578,22 @@ function syncLunch(){
     if(!r.deskFault)openLunch();
     return;
   }
+  if(r.elapsed>=lunch.until){
+    lunch.done=true;shiftDay().lunchDone=true;
+    lunchMumbleStop?.();lunchMumbleStop=null;
+    save();leaveWork();renderMini();guideShift();return;
+  }
   $('backDesk').disabled=true;$('caseShelf').disabled=true;
   const smallTalk=$('lunchSmallTalk');
-  const talk=Math.min(lunchChatter.length-1,Math.floor((r.elapsed-lunch.openedAt)/10000));
+  const talk=Math.min(lunchChatter.length-1,Math.floor((r.elapsed-lunch.openedAt)/5000));
   const talkKey=lunch.openedAt+':'+talk;
   if(smallTalk&&lunchTalkKey!==talkKey){
     lunchTalkKey=talkKey;smallTalk.textContent='“'+lunchChatter[talk]+'”';
     lunchMumbleStop?.();lunchMumbleStop=window.OfficeAudio.mumble(lunchChatter[talk]);
   }
-  const button=$('lunchVent'),status=$('lunchStatus');
-  if(!button||!status||!r.lunch.ventUntil)return;
-  const remaining=Math.ceil((Math.max(r.lunch.ventUntil,r.lunch.until)-r.elapsed)/1000);
-  const wait=remaining>0;
-  button.disabled=wait;
-  button.textContent=wait?'Lunch break · '+remaining+'s':'Back to your desk';
-  const message=wait?'You’re on lunch. Your desk work is saved.':'The air clears. Your inbox can’t say the same.';
-  if(status.textContent!==message)status.textContent=message;
+  const clock=$('lunchTimer'),seconds=NightShift.lunchSeconds(lunch.until-r.elapsed);
+  if(clock)clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+
 }
 $('lunchBreak').onclick=openLunch;
 $('nightMail').onclick=()=>openDispatch();
@@ -849,6 +833,7 @@ function soundDeskFault(){
   nextFaultSound=r.elapsed+repeat;
 }
 function holdForDeskFault(event){
+  if(!rotation().atDesk)return;
   const fault=rotation().deskFault;
   if(!fault||!(event.target instanceof Element)||faultPanel.contains(event.target)||!event.target.closest('#workbody,#play'))return;
   // The ringing call takes the line away. The jam holds outgoing actions,
@@ -867,7 +852,9 @@ function holdForDeskFault(event){
   if(event.type==='click'&&!event.target.closest('button,a,input,select,textarea,[tabindex]'))return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  faultPanel.querySelector('.fault-feedback').textContent={phone:'Clear the call to get back to your work.',printer:'Outgoing work is held until the printer is online.',power:'Restore the workstation before editing.',fax:'File the incoming fax before sending more work.',intercom:'Finish the intercom read-back before submitting.'}[fault.kind];
+  const faultFeedback=faultPanel.querySelector('.fault-feedback');
+  if(!faultFeedback){renderDeskFault();return;}
+  faultFeedback.textContent={phone:'Clear the call to get back to your work.',printer:'Outgoing work is held until the printer is online.',power:'Restore the workstation before editing.',fax:'File the incoming fax before sending more work.',intercom:'Finish the intercom read-back before submitting.'}[fault.kind];
   faultPanel.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
 }
 for(const type of ['submit','click','keydown','drop','pointerdown','beforeinput']){
@@ -979,7 +966,7 @@ $('hallCheck').onclick=()=>{
   const cleared=nightStep('check')==='cleared';
   const camera=document.createElement('figure');
   camera.className='hall-camera';
-  camera.innerHTML='<div class="hall-feed" aria-hidden="true"></div><figcaption>HALL CAMERA / '+(cleared?'MOVEMENT CLEARED':'NO MOVEMENT')+'</figcaption>';
+  camera.innerHTML='<div class="hall-feed" aria-hidden="true">'+(cleared?'<img class="hall-courier" src="assets/night-courier.webp" alt="">':'')+'</div><figcaption>HALL CAMERA / '+(cleared?'COURIER CLEARED':'NO MOVEMENT')+'</figcaption>';
   if(cleared)camera.classList.add('hall-figure');
   $('office').querySelector('.hall-camera')?.remove();
   $('office').append(camera);
@@ -988,6 +975,12 @@ $('hallCheck').onclick=()=>{
   if(!rotation().deskFault)($('nightFaxDigits')||$('dispatchReply'))?.focus({preventScroll:true});
 };
 function visibleTool(id){const el=$(id);return el&&!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible';}
+function positionDeskBubble(){
+  const office=$('office');
+  deskGuide.dataset.tail='down';
+  office.style.setProperty('--guide-bottom',(deskGuide.hidden?112:deskGuide.offsetTop+deskGuide.offsetHeight+12)+'px');
+}
+
 function guideShift(){
   syncAgencyMission();
   if(!live)return;
@@ -1067,7 +1060,7 @@ function guideShift(){
       mail:['mailRows','Open the latest work order.'],
       dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.'],
       fax:['nightFaxDigits','Dial the extension, then keep the receipt.'],
-      lunch:['lunchVent','Take your lunch break. Switch on the fan, then wait until your break ends.'],
+      lunch:['lunchTimer','You’re on lunch. Work resumes when the break ends.'],
       incident:['fileIncident','File the signed incident report when it returns.']
     };
     const assemblyHints={
@@ -1090,6 +1083,7 @@ function guideShift(){
   }activeTool=target;}
   if(hint.textContent!==message)hint.textContent=message;
   hint.hidden=!message;
+  positionDeskBubble(target);
 }
 function shiftDay(){
   const r=rotation();
@@ -1169,7 +1163,7 @@ function syncDayChecklist(){
 document.addEventListener('keydown',event=>{if(live&&!work.hidden&&work.dataset.mode==='lunch'&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();}},true);
 document.addEventListener('click',event=>{
   if(!live||work.hidden||work.dataset.mode!=='lunch'||rotation().lunch?.done)return;
-  if(event.target.closest('#lunchVent,#nightAudio,#full,.main-case-link'))return;
+  if(event.target.closest('#nightAudio,#full,.main-case-link'))return;
   event.preventDefault();event.stopImmediatePropagation();
 },true);
 function openShiftLog(){

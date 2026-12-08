@@ -760,3 +760,57 @@
 #dayChecklist li{white-space:nowrap}
 #office:has(#dayChecklist:not([hidden])) #processMeter{top:calc(3.3rem + var(--checklist-height,40px) + .25rem)}
 #backDesk{font-family:system-ui,sans-serif;letter-spacing:0;line-height:1.2}
+
+/* Read the room: short guidance bubbles sit beside the active object. */
+#office #deskGuide {
+  bottom:auto;width:min(21rem,calc(100vw - 2rem));z-index:64;
+  border:2px solid #d4bc83;border-radius:15px;background:#f4edda;
+  padding:.7rem .9rem;box-shadow:0 5px 15px #0005;color:#242b23;
+}
+#office #deskGuide #agencyMission {color:#5b6356;font-size:.73rem;padding-bottom:.35rem;border-bottom:1px solid #cec6af;margin-bottom:.35rem}
+#office #deskGuide #nextDeskAction {color:#20291f;font:650 clamp(.85rem,1.15vw,1rem)/1.4 system-ui,sans-serif}
+#office #deskGuide #nextDeskAction::before{content:none}
+#deskGuide::after{content:'';position:absolute;width:17px;height:17px;background:#f4edda;border:solid #d4bc83;transform:rotate(45deg)}
+#deskGuide[data-tail=down]::after{bottom:-10px;left:48%;border-width:0 2px 2px 0}
+#deskGuide[data-tail=up]::after{top:-10px;left:48%;border-width:2px 0 0 2px}
+#deskGuide[data-tail=left]::after{left:-10px;top:45%;border-width:0 0 2px 2px}
+#deskGuide[data-tail=right]::after{right:-10px;top:45%;border-width:2px 2px 0 0}
+#office .hall-figure::after{content:none}
+#office .hall-feed{position:relative;overflow:hidden}
+#office .hall-camera .hall-courier{position:absolute;bottom:0;left:36%;width:auto;height:94%;aspect-ratio:auto;object-fit:contain;filter:brightness(1.25) contrast(1.05)}
+#office #lunchSmallTalk{position:absolute;top:8%;right:4%;max-width:43%;min-height:0;padding:.85rem 1rem;border:2px solid #cab78d;border-radius:18px;background:#f6efdc;color:#272b22;box-shadow:0 4px 15px #0006;font:600 clamp(.85rem,1.25vw,1.1rem)/1.4 system-ui,sans-serif}
+#lunchSmallTalk::after{content:'';position:absolute;bottom:-12px;left:25%;width:20px;height:20px;background:#f6efdc;border:solid #cab78d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* The action bubble has one reliable place, just below the day's checklist. */
+#office #deskGuide{left:5%;top:calc(3.3rem + var(--checklist-height,0px) + .55rem);width:73%;max-width:none;padding:.55rem .8rem}
+#office #deskGuide #agencyMission{font-size:.7rem;margin-bottom:.2rem;padding-bottom:.2rem}
+#office #deskGuide #nextDeskAction::before{content:'DO THIS NOW · ';color:#6d4b14;font-weight:850}
+#office #deskGuide::after{left:2rem}
+#office #workscene{top:max(113px,var(--guide-bottom,123px))}
+#office:has(#dayChecklist[hidden]) #deskGuide{top:3.5rem}
+#office #lunchSmallTalk{top:4%;right:3%;max-width:40%;font-size:clamp(.8rem,1.1vw,1rem)}
+.lunch-countdown{display:flex;align-items:center;gap:1rem;margin:.4rem 0 .8rem;color:#fff0ba}
+.lunch-countdown span{font:700 .75rem/1.25 system-ui,sans-serif;max-width:5rem}
+#lunchTimer{font:750 2.5rem/1 ui-monospace,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#office .lunchroom>img{height:clamp(180px,34vh,280px)}
+#office #lunchSmallTalk{left:3%;right:auto;top:4%;max-width:39%;padding:.6rem .75rem}
+#office #lunchSmallTalk::after{left:auto;right:-10px;top:55%;bottom:auto;border-width:2px 2px 0 0}
+#office .lunch-countdown{position:absolute;right:3%;top:4%;margin:0;display:block;padding:.6rem .75rem;background:#182119ed;border:1px solid #bdac78;border-radius:8px;text-align:center;box-shadow:0 3px 10px #0004}
+#office .lunch-countdown span{display:block;max-width:none;margin-bottom:.3rem}
+/* Lunch leaves the workstation entirely. Only the break room is on screen. */
+#office:has(#workscene[data-mode=lunch]:not([hidden])) > :not(#play),
+#office:has(#workscene[data-mode=lunch]:not([hidden])) #play > :not(#workscene){visibility:hidden}
+#office #workscene[data-mode=lunch]{inset:0!important;z-index:80;padding:0;border:0;outline:0;border-radius:0;box-shadow:none;overflow:hidden;background:#22251b}
+#office #workscene[data-mode=lunch] .work-top{display:none}
+#office #workscene[data-mode=lunch] #workbody{height:100%;padding:0}
+#office #workscene[data-mode=lunch] .lunchroom{height:100%;min-height:100%;background:none}
+#office #workscene[data-mode=lunch] .lunchroom>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#office #workscene[data-mode=lunch] .lunch-copy{position:absolute;inset:0;padding:0;background:none}
+#office #workscene[data-mode=lunch] .lunch-copy>h2{display:none}
+#office #workscene[data-mode=lunch] #lunchSmallTalk{top:10%;left:4%;max-width:34%;font-size:clamp(1rem,1.6vw,1.35rem);padding:1rem 1.2rem}
+#office #workscene[data-mode=lunch] .lunch-countdown{top:5%;right:4%;padding:.8rem 1.1rem}
+#office #workscene[data-mode=lunch] #lunchTimer{font-size:clamp(2.5rem,5vw,4rem)}
+#office #workscene[data-mode=lunch] #lunchVent{position:absolute;bottom:5%;right:4%;padding:.8rem 1.1rem;background:#eee3c5;color:#282c22;border:2px solid #ac9664;border-radius:6px;font:700 1rem system-ui,sans-serif}
+#office #workscene[data-mode=lunch] #lunchStatus{position:absolute;bottom:5%;left:4%;max-width:48%;margin:0;padding:.6rem .8rem;background:#20271be8;color:#f5eccb;font:500 1rem/1.4 system-ui,sans-serif;border-radius:6px}
+#office #deskInterruption{top:max(5rem,calc(var(--guide-bottom,175px) + .4rem))}
+#office #workscene[data-mode=lunch] .night-next{outline:0!important;box-shadow:none!important}
