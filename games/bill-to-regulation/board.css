@@ -451,3 +451,88 @@ main>header h1,body:not(.red-tape-active) main>header h1{color:#ef4c36;text-shad
 #stageCard #stageVisual .completion-certificate h2{font:400 clamp(58px,8vw,104px)/1 'Office Display',Impact,sans-serif;letter-spacing:.015em;margin:0 0 .55rem}
 body main>header h1{color:#e53226}
 @media(max-height:700px) and (min-width:700px){#stageCard #stageVisual .completion-certificate h2{font-size:70px}}
+.certificate-route{text-transform:uppercase}
+.completion-screen main>header{display:none}
+.completion-screen .game-layout{padding-top:8px}
+.completion-certificate{height:calc(100dvh - 112px);min-height:570px}
+.certificate-finish{display:flex;justify-content:center;align-items:center;gap:1.5rem;padding:.6rem .8rem;margin:0 auto;font:600 15px/1.35 system-ui,sans-serif;color:#f5f0e2}
+.certificate-finish p{margin:0;text-align:center}
+#finishCertificate{background:#a92d22;color:#fff7e6;border:2px outset #db7865;border-radius:4px;font:750 17px system-ui,sans-serif;letter-spacing:.07em;min-width:110px;padding:.65rem 1.3rem}
+.feet-up-screen main{padding:0}
+.feet-up-screen .game-layout{padding:0;min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.feet-up-screen #stageVisual{width:100%;max-width:calc(100dvh * 1.5);margin:auto}
+.feet-up-screen .win-scene{margin:0}
+.feet-up-screen #activity{display:none}
+@media(max-height:700px) and (min-width:700px){.completion-certificate{min-height:0;height:calc(100dvh - 100px)}.certificate-finish{padding:.4rem;font-size:13px}}
+@media(max-width:650px){.completion-certificate{height:auto;min-height:calc(100dvh - 140px)}.certificate-finish{gap:.7rem;font-size:13px}}
+/* The last check is just the notebook, with room to pick up and place cards. */
+.notebook-screen #boardSection{display:none!important}
+.notebook-screen .game-layout{display:block;max-width:1380px;padding:18px 28px 30px}
+.notebook-screen #controlPanel{width:100%;max-width:none;margin:0}
+.notebook-screen .notebook-columns{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.7rem}
+.notebook-screen .notebook-columns>section+section{padding-left:1.4rem;border-left:1px solid #b3ad9d}
+.notebook-screen #notebookLoose .order-inbox{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;padding:5px 8px 12px;max-height:52vh;overflow:auto}
+.notebook-screen .order-inbox button{min-height:104px;padding:.7rem;border:1px solid #a8aa9e;border-radius:5px;background:#faf6e9;box-shadow:1px 3px 4px #0002;text-align:left;transform:none}
+.notebook-screen .order-inbox .notebook-entry{flex-direction:row;align-items:center;gap:.65rem}
+.notebook-screen .notebook-icon{flex:0 0 42px;width:42px;height:42px}
+.notebook-screen .notebook-entry b{font:750 15px/1.25 system-ui,sans-serif;overflow-wrap:normal}
+.notebook-screen .notebook-entry small{font:500 12px/1.35 system-ui,sans-serif;margin-top:.3rem}
+.notebook-screen #notebookDrop ol{max-height:52vh;padding-left:1.65rem;padding-right:8px;overflow:auto;overflow-x:hidden}
+.notebook-screen #notebookDrop li{padding:.45rem .5rem;margin-bottom:.55rem;min-height:46px;border-radius:4px}
+.notebook-screen .notebook-columns .order-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem}
+.notebook-screen .filed-note{min-width:0;display:block}
+.notebook-screen .filed-note .notebook-entry{display:flex;gap:.5rem;align-items:center}
+.notebook-screen .filed-note .notebook-icon{width:32px;height:32px;flex-basis:32px}
+.notebook-screen .filed-note small{display:none}
+.notebook-screen .notebook-columns .order-actions{display:flex;gap:3px;margin:0;flex-wrap:nowrap}
+.notebook-screen .order-actions button{min-width:28px;min-height:30px;margin:0;padding:2px 6px;font:700 15px system-ui,sans-serif}
+.notebook-screen .empty-record-slot{display:grid;place-items:center;min-height:46px!important;border:2px dashed #a5aa9a;background:#eef0e645}
+.notebook-screen #checkSequence{display:block;margin:.8rem auto 0;min-width:220px;background:#6d312a;color:#fff4df;border:2px solid #a36a57;border-radius:5px;font:750 16px system-ui,sans-serif}
+@media(max-width:1000px){.notebook-screen #notebookLoose .order-inbox{grid-template-columns:1fr}.notebook-screen .game-layout{padding:12px 16px 24px}.notebook-screen #stageCard{padding:20px}}
+@media(max-width:560px){.notebook-screen .notebook-columns{grid-template-columns:1fr;gap:1rem}.notebook-screen .notebook-columns>section+section{padding-left:0;border-left:0;border-top:1px solid #aaa;padding-top:1rem}.notebook-screen #notebookLoose .order-inbox{grid-template-columns:repeat(2,minmax(0,1fr));max-height:40vh}.notebook-screen .order-inbox .notebook-entry{flex-direction:column;text-align:center}.notebook-screen .notebook-entry b{font-size:13px}.notebook-screen #notebookDrop ol{max-height:45vh}}
+/* The final record is a desk of real-looking in-trays, connected in reading order. */
+.notebook-screen .horizontal-notebook{display:block}
+.notebook-screen .horizontal-notebook>section+section{border:0;padding:0;margin-top:1.1rem}
+.notebook-screen #notebookLoose{position:sticky;top:0;z-index:5;background:#f1f0e9;padding:.5rem .4rem .7rem;border-bottom:1px solid #b8b5a7}
+.notebook-screen #notebookLoose .order-inbox{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none;overflow:visible;gap:.65rem;margin:0;padding:4px}
+.notebook-screen .horizontal-notebook .order-inbox button{min-height:100px;padding:.55rem}
+.notebook-screen .horizontal-notebook .order-inbox .notebook-entry{flex-direction:column;text-align:center;gap:.3rem}
+.notebook-screen .horizontal-notebook .order-inbox .notebook-icon{width:34px;height:34px;flex-basis:34px}
+.notebook-screen .horizontal-notebook .notebook-entry b{font-size:14px}
+.notebook-screen .horizontal-notebook .notebook-entry small{font-size:11px;margin-top:.15rem}
+.notebook-screen #notebookDrop ol.process-trays{display:grid;grid-template-columns:repeat(var(--tray-columns),minmax(0,1fr));gap:58px 38px;list-style:none;padding:10px 12px 26px;margin:.5rem 0 0;max-height:none;overflow:visible}
+.notebook-screen #notebookDrop li.process-tray{position:relative;display:block;min-height:152px!important;padding:24px 10px 36px;margin:0;border:5px ridge #a9afa3;border-bottom:0;border-radius:6px 6px 3px 3px;background:linear-gradient(#495148,#70796a 65%,#454e42);box-shadow:0 7px 0 #35402f,0 12px 12px #0004,inset 0 5px 12px #0006;color:#ecebdb}
+.notebook-screen .process-tray .tray-number{position:absolute;top:-13px;left:10px;display:grid;place-items:center;width:32px;height:26px;background:#f0ead5;color:#343d2d;border:1px solid #929782;box-shadow:1px 2px #0003;font:800 15px system-ui,sans-serif}
+.notebook-screen .process-tray .tray-empty-label{display:block;text-align:center;margin-top:28px;color:#dce0d1;font:650 11px/1.3 system-ui,sans-serif;letter-spacing:.04em}
+.notebook-screen .process-tray .tray-lip{position:absolute;left:-5px;right:-5px;bottom:-4px;display:block;height:22px;border:4px ridge #a9afa3;background:linear-gradient(#9aa38e,#5d6854);box-shadow:0 3px 0 #303b29}
+.notebook-screen .process-tray .order-row{display:block}
+.notebook-screen .process-tray .filed-note{display:block;min-height:72px;padding:6px;background:#fcf6e5;color:#2f352a;border:1px solid #bcb29a;box-shadow:2px 4px 5px #0004;transform:rotate(-1deg)}
+.notebook-screen .process-tray .filed-note .notebook-entry{gap:.35rem}
+.notebook-screen .process-tray .filed-note .notebook-icon{width:26px;height:26px;flex-basis:26px}
+.notebook-screen .process-tray .filed-note b{font-size:13px;line-height:1.2}
+.notebook-screen .process-tray .order-actions{position:absolute;right:7px;bottom:23px;display:flex;gap:3px;margin:0}
+.notebook-screen .process-tray .order-actions button{min-height:24px;min-width:25px;padding:0 4px;background:#e5e7db;border:1px solid #848d79;font-size:14px;color:#303a29}
+.notebook-screen .process-tray .tray-connection{position:absolute;display:grid;place-items:center;font:800 36px/1 system-ui,sans-serif;color:#ab3328;filter:drop-shadow(1px 2px 1px #ffffffaa);pointer-events:none}
+.notebook-screen .tray-connection.right{right:-39px;top:50%;transform:translateY(-50%);width:34px}
+.notebook-screen .tray-connection.left{left:-39px;top:50%;transform:translateY(-50%);width:34px}
+.notebook-screen .tray-connection.down{bottom:-55px;left:50%;transform:translateX(-50%);height:45px}
+.notebook-screen .process-tray.note-drop-target{outline:4px solid #ab3328;outline-offset:4px}
+@media(max-width:749px){.notebook-screen .game-layout{padding:8px 12px 22px}.notebook-screen #stageCard{padding:16px}.notebook-screen #notebookLoose .order-inbox{gap:.4rem}.notebook-screen .horizontal-notebook .order-inbox button{padding:.35rem;min-height:112px}.notebook-screen .horizontal-notebook .notebook-entry b{font-size:12px}.notebook-screen .horizontal-notebook .notebook-entry small{display:none}.notebook-screen #notebookDrop ol.process-trays{gap:54px 32px;padding-left:6px;padding-right:6px}}
+.notebook-screen .stage-kicker,.notebook-screen .notebook-guide,.notebook-screen #stageChange:empty{display:none!important}
+.notebook-screen #stageCard{padding:16px 20px}
+.notebook-screen #stageTitle{font:750 28px/1.2 system-ui,sans-serif;margin:0 0 .4rem;text-transform:none}
+.notebook-screen #stageWhy{font-size:15px;line-height:1.35;margin:0 0 .7rem}
+.notebook-screen .final-order{padding:10px 12px;margin:0}
+.notebook-screen #notebookLoose{padding:.25rem .2rem .5rem}
+.notebook-screen #notebookLoose h3,.notebook-screen #notebookDrop h3{font:750 18px/1.25 system-ui,sans-serif;margin:0 0 .4rem}
+.notebook-screen .horizontal-notebook .order-inbox button{min-height:84px;padding:.4rem}
+.notebook-screen .horizontal-notebook .order-inbox .notebook-icon{width:28px;height:28px;flex-basis:28px}
+.notebook-screen #notebookDrop ol.process-trays{gap:42px 38px;padding-top:7px;padding-bottom:16px}
+.notebook-screen #notebookDrop li.process-tray{min-height:130px!important;padding:17px 8px 31px}
+.notebook-screen .process-tray .filed-note{min-height:62px;padding:5px}
+.notebook-screen .tray-connection.down{bottom:-43px;height:34px}
+@media(max-width:749px){.notebook-screen #notebookDrop ol.process-trays{gap:42px 32px}.notebook-screen #stageCard{padding:14px}.notebook-screen .horizontal-notebook .order-inbox button{min-height:82px}.notebook-screen .horizontal-notebook .notebook-entry b{font-size:12px}}
+.notebook-screen .horizontal-notebook .order-inbox button{position:relative}
+.notebook-screen .order-inbox button.evidence-filed{background:#dfe3d6;border-style:dashed;box-shadow:none;opacity:.5}
+.notebook-screen .order-inbox button.evidence-filed small{visibility:hidden}
+.card-file-status{position:absolute;bottom:3px;left:0;right:0;font:800 9px system-ui,sans-serif;letter-spacing:.04em;text-align:center;color:#46563b}

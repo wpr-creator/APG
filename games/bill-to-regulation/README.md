@@ -272,3 +272,9 @@ The final notebook now earns a large completion certificate, suitable for a stud
 RED TAPE is visibly red throughout the game. Board routes are wide textured/shadowed red tape, with smaller side-route arrows rather than thin gray wiring. The legend now calls these side routes. Preview saved outside the public repository at Site/Development/red-tape-certificate-preview.jpg.
 
 183 tests plus site/search-index/diff checks pass. In an isolated guest fixture, an incorrect eight-card order withheld the certificate; correcting the actual notebook through UI produced it. Screenshot inspected and saved. No student/class writes; this was a final-screen preview, not another full campaign. Prior lighter main-game workload/focused desktop changes remain included.
+
+
+December 8 — horizontal final notebook and teacher check
+- Alphabetical evidence bank; full-width numbered office in-trays follow arrows across rows. Drag into any tray, swap papers, or select cards; returning a paper leaves its slot open. Map hidden during the final ordering task.
+- Correct sequence opens the large completion certificate. Show Mr. Rogers, then END opens the alternating feet-up newspaper reward. No reopen-notebook or put-feet-up control.
+- Verified wrong-order feedback, correction, certificate and END in an isolated guest checkpoint; native drag/swap also checked. 186 game tests, course-entry and search-index checks passed. No student records written.

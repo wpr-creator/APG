@@ -38,6 +38,18 @@
     return order;
   }
 
+  function alphabetical(state){return sequence(state).slice().sort((a,b)=>steps[a][1].localeCompare(steps[b][1]));}
+
+  function slots(state){const ids=sequence(state),saved=state.finalOrder||[];return ids.map((_,i)=>ids.includes(saved[i])?saved[i]:null);}
+  function place(state,id,index){
+    const order=slots(state);if(!sequence(state).includes(id))return order;
+    const old=order.indexOf(id),target=Number.isInteger(index)?index:(old>=0?old:order.indexOf(null));
+    if(target<0||target>=order.length||old===target)return order;
+    const displaced=order[target];order[target]=id;if(old>=0)order[old]=displaced;return order;
+  }
+  function remove(state,id){return slots(state).map(step=>step===id?null:step);}
+  function move(state,id,direction){const index=slots(state).indexOf(id);return index<0?slots(state):place(state,id,index+direction);}
+
   function correct(order, state) {
     const expected = sequence(state);
     return order.length === expected.length && expected.every((id, index) => order[index] === id);
@@ -47,7 +59,7 @@
     return state.story.node === 'end' && state.finalOrderRequired && !state.finalOrderPassed;
   }
 
-  const api = {steps, clues, sequence, shuffled, correct, pending};
+  const api = {steps, clues, sequence, shuffled, alphabetical, slots, place, remove, move, correct, pending};
   if (typeof module !== 'undefined') module.exports = api;
   else root.FinalOrder = api;
 })(typeof window === 'undefined' ? globalThis : window);

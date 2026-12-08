@@ -122,7 +122,7 @@ function syncMilestoneHold(){
     if(display.textContent!==seconds)display.textContent=seconds;
   }
 }
-function render(){window.ChaosUI?.remember();clearTimeout(ringTimer);$('stageCard').dataset.task='';const settled=window.TaskFlow.settle(s);if(settled.state!==s){s=settled.state;dirty=true;if(settled.milestone){s.lastMilestone=settled.milestone;s.milestoneHold=s.story.node==='end'?0:5000;}}if(!GUEST&&s.story.node==='end'&&!FinalOrder.pending(s)&&B.earned(s).length===10&&!completionReported){completionReported=true;import('../../game-completion.js').then(({recordClassroomCompletion})=>recordClassroomCompletion()).catch(()=>{completionReported=false;});}document.body.classList.toggle('notebook-screen',!!FinalOrder.pending(s));document.body.classList.toggle('completion-screen',s.story.node==='end'&&!FinalOrder.pending(s));
+function render(){window.ChaosUI?.remember();clearTimeout(ringTimer);$('stageCard').dataset.task='';const settled=window.TaskFlow.settle(s);if(settled.state!==s){s=settled.state;dirty=true;if(settled.milestone){s.lastMilestone=settled.milestone;s.milestoneHold=s.story.node==='end'?0:5000;}}if(!GUEST&&s.story.node==='end'&&!FinalOrder.pending(s)&&B.earned(s).length===10&&!completionReported){completionReported=true;import('../../game-completion.js').then(({recordClassroomCompletion})=>recordClassroomCompletion()).catch(()=>{completionReported=false;});}document.body.classList.toggle('notebook-screen',!!FinalOrder.pending(s));document.body.classList.toggle('completion-screen',s.story.node==='end'&&!FinalOrder.pending(s));document.body.classList.toggle('feet-up-screen',s.story.node==='end'&&!!s.certificateAcknowledged);
 document.body.classList.toggle('red-tape-active',!!s.redTapeEvent);
 const lastMilestone=s.lastMilestone, milestone=$('caseMilestone');
 milestone.hidden=!lastMilestone||['entrance','end'].includes(s.story.node);
@@ -151,142 +151,52 @@ function notebookEntry(id,short=false){
     '<small>'+esc(short?FinalOrder.clues[id]:note)+'</small></span></span>';
 }
 function renderFinalOrder(){
-  const selected=s.finalOrder||[];
-  const available=FinalOrder.shuffled(s,B.draw).filter(id=>!selected.includes(id));
-  $('stageInstitution').textContent='FINAL CASE FILE';
-  $('nextStop').textContent='FINAL CASE FILE';
-  $('stageNumber').textContent='';
-  $('stageTitle').textContent='Close the case notebook.';
-  $('stageWhy').textContent='Rebuild your case record. Use the board if you need a clue.';
-  $('stageChange').textContent='';
-  $('policyExample').replaceChildren();
-  $('observations').replaceChildren();
-  $('stageVisual').replaceChildren();
-  const file=$('activity');
-  file.classList.remove('note-dragging');
-  const label=id=>notebookEntry(id,true);
-  const total=FinalOrder.sequence(s).length;
-  const openSlots=Array.from({length:total-selected.length},(_,index)=>'<li class="empty-record-slot" aria-label="Empty slot '+(selected.length+index+1)+'"><span aria-hidden="true">+</span></li>').join('');
-  file.innerHTML='<section class="final-order">'+
-    '<p class="notebook-guide">Drag the cards into order, or select a card to file it.</p><div class="notebook-columns"><section id="notebookLoose"><h3 id="inTray">Evidence tray</h3><div class="order-inbox" aria-labelledby="inTray">'+
-    available.map(id=>'<button type="button" draggable="true" data-note-id="'+id+'" data-file-step="'+id+'">'+label(id)+'</button>').join('')+
-    (available.length?'':'<p>All notes filed.</p>')+'</div></section>'+
-    '<section id="notebookDrop" aria-labelledby="outTray"><h3 id="outTray">Your case record <span>'+selected.length+'/'+total+'</span></h3><ol aria-labelledby="outTray">'+selected.map((id,index)=>
-      '<li data-insert-step="'+id+'"><div class="order-row"><span class="filed-note" tabindex="0" draggable="true" data-note-id="'+id+'">'+label(id)+'</span><div class="order-actions">'+
-      '<button type="button" data-move-step="'+id+'" aria-label="Move step '+(index+1)+' up" '+(index?'':'disabled')+'>↑</button>'+
-      '<button type="button" data-down-step="'+id+'" aria-label="Move step '+(index+1)+' down" '+(index===selected.length-1?'disabled':'')+'>↓</button>'+
-      '<button type="button" data-return-step="'+id+'" aria-label="Return step '+(index+1)+' to the inbox">Return</button></div></div></li>'
-    ).join('')+openSlots+'</ol><p class="notebook-drop-end">'+(selected.length===total?'Drop here to move a card to the end':'Drop here to fill the next space')+'</p></section></div>'+
-    '<button type="button" id="checkSequence" '+(available.length?'disabled':'')+'>Check the order</button>'+
-    '<p id="orderFeedback" role="status"></p></section>';
-  const noteMime='application/x-red-tape-note';
-  let dragging=null;
-  function chime(name){
-    audio();
-    window.OfficeAudio.playWhenReady(name,.58);
-  }
-  function update(order,focus,returning=false){
-    if(order.length===selected.length&&order.every((id,index)=>id===selected[index]))return;
-    chime(returning?'note-lift':'note-file');
-    s.finalOrder=order;
-    save();
-    renderFinalOrder();
+  const slots=FinalOrder.slots(s),selected=slots.filter(id=>id!==null),total=slots.length;
+  const available=FinalOrder.alphabetical(s).filter(id=>!selected.includes(id));
+  const columns=innerWidth>=1100?4:innerWidth>=750?3:2;
+  $('stageInstitution').textContent='FINAL CASE FILE';$('nextStop').textContent='FINAL CASE FILE';$('stageNumber').textContent='';
+  $('stageTitle').textContent='Put the steps in order.';
+  $('stageWhy').textContent='Choose an evidence card or drag it into an office tray. Follow the arrows.';
+  $('stageChange').textContent='';$('policyExample').replaceChildren();$('observations').replaceChildren();$('stageVisual').replaceChildren();
+  const file=$('activity');file.classList.remove('note-dragging');
+  const tray=(id,index)=>{
+    const row=Math.floor(index/columns),column=row%2?columns-index%columns:index%columns+1;
+    const direction=index===total-1?'':index%columns===columns-1?'down':row%2?'left':'right';
+    return '<li class="process-tray '+(id===null?'empty-record-slot':'filled-record-slot')+'" data-record-slot="'+index+'" style="grid-column:'+column+';grid-row:'+(row+1)+'" aria-label="Step '+(index+1)+' tray"><span class="tray-number">'+(index+1)+'</span>'+
+      (id===null?'<span class="tray-empty-label">DROP A CARD HERE</span>':'<div class="order-row"><span class="filed-note" tabindex="0" draggable="true" data-note-id="'+id+'">'+notebookEntry(id,true)+'</span><div class="order-actions"><button type="button" data-move-step="'+id+'" aria-label="Move step '+(index+1)+' up" '+(index?'':'disabled')+'>←</button><button type="button" data-down-step="'+id+'" aria-label="Move step '+(index+1)+' down" '+(index===total-1?'disabled':'')+'>→</button><button type="button" data-return-step="'+id+'" aria-label="Return step '+(index+1)+' to the inbox" title="Return to the evidence tray">×</button></div></div>')+
+      '<span class="tray-lip" aria-hidden="true"></span>'+(direction?'<span class="tray-connection '+direction+'" aria-hidden="true">'+({right:'➜',left:'⬅',down:'⬇'}[direction])+'</span>':'')+'</li>';
+  };
+  file.innerHTML='<section class="final-order"><p class="notebook-guide">The evidence cards are alphabetical. Put them in the order things happened.</p><div class="notebook-columns horizontal-notebook"><section id="notebookLoose"><h3 id="inTray">Evidence tray</h3><div class="order-inbox" aria-labelledby="inTray">'+FinalOrder.alphabetical(s).map(id=>'<button type="button" draggable="'+(!selected.includes(id))+'" '+(selected.includes(id)?'disabled class="evidence-filed"':'data-note-id="'+id+'"')+' data-file-step="'+id+'">'+notebookEntry(id,true)+(selected.includes(id)?'<span class="card-file-status">IN TRAY '+(slots.indexOf(id)+1)+'</span>':'')+'</button>').join('')+'</div></section><section id="notebookDrop" aria-labelledby="outTray"><h3 id="outTray">Your case record <span>'+selected.length+'/'+total+'</span></h3><ol class="process-trays" style="--tray-columns:'+columns+'" aria-labelledby="outTray">'+slots.map(tray).join('')+'</ol></section></div><button type="button" id="checkSequence" '+(available.length?'disabled':'')+'>Check the order</button><p id="orderFeedback" role="status"></p></section>';
+  const noteMime='application/x-red-tape-note';let dragging=null;
+  function update(order,focus){
+    if(order.every((id,index)=>id===slots[index]))return;
+    audio();window.OfficeAudio.playWhenReady('note-file',.58);s.finalOrder=order;save();renderFinalOrder();
     ($('activity').querySelector(focus)||$('checkSequence')).focus({preventScroll:true});
   }
-  function fileNote(id,before){
-    if(id===before)return;
-    const order=selected.filter(step=>step!==id);
-    const position=before===null?-1:order.indexOf(before);
-    order.splice(position<0?order.length:position,0,id);
-    update(order,'[data-return-step="'+id+'"]');
-  }
   file.querySelectorAll('[data-note-id]').forEach(card=>{
-    card.ondragstart=event=>{
-      dragging=Number(card.dataset.noteId);
-      event.dataTransfer.setData(noteMime,String(dragging));
-      event.dataTransfer.effectAllowed='move';
-      file.classList.add('note-dragging');
-      card.classList.add('note-in-hand');
-      chime('note-lift');
-    };
-    card.ondragend=()=>{
-      dragging=null;
-      file.classList.remove('note-dragging');
-      card.classList.remove('note-in-hand');
-      file.querySelectorAll('.note-drop-target').forEach(node=>node.classList.remove('note-drop-target'));
-    };
+    card.ondragstart=event=>{dragging=Number(card.dataset.noteId);event.dataTransfer.setData(noteMime,String(dragging));event.dataTransfer.effectAllowed='move';file.classList.add('note-dragging');card.classList.add('note-in-hand');audio();window.OfficeAudio.playWhenReady('note-lift',.58);};
+    card.ondragend=()=>{dragging=null;file.classList.remove('note-dragging');card.classList.remove('note-in-hand');file.querySelectorAll('.note-drop-target').forEach(el=>el.classList.remove('note-drop-target'));};
   });
   for(const target of [$('notebookDrop'),$('notebookLoose')]){
-    target.ondragover=event=>{
-      if(dragging===null)return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect='move';
-      const marker=event.target.closest('[data-insert-step]')||target;
-      file.querySelectorAll('.note-drop-target').forEach(node=>node.classList.toggle('note-drop-target',node===marker));
-      marker.classList.add('note-drop-target');
-    };
-    target.ondragleave=event=>{
-      if(target.contains(event.relatedTarget))return;
-      target.classList.remove('note-drop-target');
-      target.querySelectorAll('.note-drop-target').forEach(node=>node.classList.remove('note-drop-target'));
-    };
-    target.ondrop=event=>{
-      if(dragging===null)return;
-      event.preventDefault();
-      const id=dragging;
-      if(target.id==='notebookLoose'){
-        update(selected.filter(step=>step!==id),'[data-file-step="'+id+'"]',true);
-      }else{
-        const insertion=event.target.closest('[data-insert-step]');
-        fileNote(id,insertion?Number(insertion.dataset.insertStep):null);
-      }
+    target.ondragover=event=>{if(dragging===null)return;event.preventDefault();event.dataTransfer.dropEffect='move';const marker=event.target.closest('[data-record-slot]')||target;file.querySelectorAll('.note-drop-target').forEach(el=>el.classList.toggle('note-drop-target',el===marker));marker.classList.add('note-drop-target');};
+    target.ondragleave=event=>{if(!target.contains(event.relatedTarget)){target.classList.remove('note-drop-target');target.querySelectorAll('.note-drop-target').forEach(el=>el.classList.remove('note-drop-target'));}};
+    target.ondrop=event=>{if(dragging===null)return;event.preventDefault();const id=dragging;
+      if(target.id==='notebookLoose')update(FinalOrder.remove(s,id),'[data-file-step="'+id+'"]');
+      else {const slot=event.target.closest('[data-record-slot]');update(FinalOrder.place(s,id,slot?Number(slot.dataset.recordSlot):undefined),'[data-note-id="'+id+'"]');}
     };
   }
-  file.querySelectorAll('[data-file-step]').forEach(button=>button.onclick=()=>{
-    fileNote(Number(button.dataset.fileStep),null);
-  });
-  function moveNote(id,direction){
-    const index=selected.indexOf(id),destination=index+direction;
-    if(index<0||destination<0||destination>=selected.length)return;
-    const order=[...selected];
-    [order[index],order[destination]]=[order[destination],order[index]];
-    update(order,'[data-note-id="'+id+'"]');
-  }
-  file.querySelectorAll('[data-move-step]').forEach(button=>{
-    button.onclick=()=>moveNote(Number(button.dataset.moveStep),-1);
-  });
-  file.querySelectorAll('[data-down-step]').forEach(button=>{
-    button.onclick=()=>moveNote(Number(button.dataset.downStep),1);
-  });
-  file.querySelectorAll('.filed-note').forEach(card=>{
-    card.onkeydown=event=>{
-      if(!['ArrowUp','ArrowDown'].includes(event.key))return;
-      event.preventDefault();
-      moveNote(Number(card.dataset.noteId),event.key==='ArrowUp'?-1:1);
-    };
-  });
-  file.querySelectorAll('[data-return-step]').forEach(button=>button.onclick=()=>{
-    const id=Number(button.dataset.returnStep);
-    update(selected.filter(step=>step!==id),'[data-file-step="'+id+'"]',true);
-  });
+  file.querySelectorAll('[data-file-step]').forEach(button=>button.onclick=()=>{const id=Number(button.dataset.fileStep);update(FinalOrder.place(s,id),'[data-note-id="'+id+'"]');});
+  for(const [selector,direction]of [['[data-move-step]',-1],['[data-down-step]',1]])file.querySelectorAll(selector).forEach(button=>button.onclick=()=>{const id=Number(button.dataset.moveStep??button.dataset.downStep);update(FinalOrder.move(s,id,direction),'[data-note-id="'+id+'"]');});
+  file.querySelectorAll('.filed-note').forEach(card=>card.onkeydown=event=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();const id=Number(card.dataset.noteId);update(FinalOrder.move(s,id,['ArrowUp','ArrowLeft'].includes(event.key)?-1:1),'[data-note-id="'+id+'"]');});
+  file.querySelectorAll('[data-return-step]').forEach(button=>button.onclick=()=>{const id=Number(button.dataset.returnStep);update(FinalOrder.remove(s,id),'[data-file-step="'+id+'"]');});
   $('checkSequence').onclick=()=>{
-    if(!FinalOrder.correct(selected,s)){
-      const first=FinalOrder.sequence(s).findIndex((id,index)=>selected[index]!==id);
-      const hint='Check step '+(first+1)+'. Return any steps you want to move, then try again.';
-      $('orderFeedback').textContent=hint;
-      wrongAttempt(hint);
-      return;
-    }
-    s.finalOrderPassed=true;
-    save();
-    sound('stamp',.48);
-    window.OfficeAudio.setAmbience(.17);
-    window.OfficeAudio.playWhenReady('case-closed',.86);
-    render();
-    $('stageCard').scrollIntoView({block:'start'});
-    $('stageTitle').focus({preventScroll:true});
+    if(!FinalOrder.correct(slots,s)){const first=FinalOrder.sequence(s).findIndex((id,index)=>slots[index]!==id),hint='Check step '+(first+1)+'. Move or return a card, then try again.';$('orderFeedback').textContent=hint;wrongAttempt(hint);return;}
+    s.finalOrderPassed=true;save();sound('stamp',.48);window.OfficeAudio.setAmbience(.17);window.OfficeAudio.playWhenReady('case-closed',.86);render();$('stageCard').scrollIntoView({block:'start'});
   };
 }
+
+let notebookResizeTimer;window.addEventListener('resize',()=>{if(!FinalOrder.pending(s))return;clearTimeout(notebookResizeTimer);notebookResizeTimer=setTimeout(()=>{if(FinalOrder.pending(s))renderFinalOrder();},160);});
+
 function renderWin(){
   if(!s.winShoeStyle){let turn=0;try{turn=Number(localStorage.getItem('red-tape-shoe-turn')||0);localStorage.setItem('red-tape-shoe-turn',String(turn+1));}catch{}s.winShoeStyle=turn%2?'loafers':'oxfords';dirty=true;}
   if(!s.certificateDate){s.certificateDate=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});dirty=true;}
@@ -296,7 +206,13 @@ function renderWin(){
   $('stageTitle').textContent='Case complete.';$('stageWhy').textContent='Your final notebook is in order.';$('stageChange').textContent='';$('policyExample').replaceChildren();
   $('stageVisual').innerHTML='<section class="completion-certificate" aria-label="Red Tape completion certificate"><i class="certificate-tape tape-left" aria-hidden="true"></i><i class="certificate-tape tape-right" aria-hidden="true"></i><div class="certificate-brand">RED TAPE</div><p class="certificate-kicker">CERTIFICATE OF COMPLETION</p><h2>CASE COMPLETE</h2><p class="certificate-achievement">You put the steps in order.</p><div class="certificate-route"><span>Law</span><b>→</b><span>Research</span><b>→</b><span>Draft</span><b>→</b><span>Public comments</span><b>→</b><span>Final <strong>REGULATION</strong></span><b>→</b><span><strong>IMPLEMENTATION</strong></span><b>→</b><span>Inspection</span></div><p class="certificate-notebook">FINAL NOTEBOOK COMPLETED</p><div class="certificate-seal" aria-label="Completed"><b>✓</b><span>COMPLETED</span></div><p class="certificate-result">'+esc(body)+'</p><footer><span>AP Government · Lesson 2.4'+(GUEST?' · Guest play':'')+'</span><span>Case '+esc(c.company?.reference||'FDA')+' · '+esc(s.certificateDate)+'</span></footer></section>';
   $('recordButton').hidden=false;
-  $('activity').innerHTML='<div class="certificate-extras">'+(s.finalOrderPassed?'<details class="final-order notebook-reference"><summary>Reopen your case notebook</summary><ol>'+FinalOrder.sequence(s).map(id=>'<li>'+notebookEntry(id)+'</li>').join('')+'</ol></details>':'')+'<details class="newspaper-reward"><summary>Put your feet up</summary><figure class="win-scene"><img src="assets/win-desk-clear.webp" width="1440" height="960" decoding="async" alt="A Washington office desk with the finished case and newspaper."><img class="win-feet" src="assets/win-shoes-'+s.winShoeStyle+'.webp" width="1440" height="960" decoding="async" alt="An office worker puts their feet up to relax."><figcaption class="newspaper-win"><span>The Daily Record</span><h3>'+esc(headline)+'</h3></figcaption></figure></details></div>';
+  $('activity').innerHTML='<div class="certificate-finish"><p>Show this screen to Mr. Rogers.<br>When he has seen it, press END.</p><button id="finishCertificate" type="button">END</button></div>';
+  $('finishCertificate').onclick=()=>{audio();s.certificateAcknowledged=true;save();render();$('stageVisual').scrollIntoView({block:'start',behavior:'instant'});sound('case-closed',.3);};
+  if(s.certificateAcknowledged){
+    $('stageVisual').innerHTML='<figure class="win-scene"><img src="assets/win-desk-clear.webp" width="1440" height="960" decoding="async" alt="The finished case and newspaper on a Washington office desk."><img class="win-feet" src="assets/win-shoes-'+s.winShoeStyle+'.webp" width="1440" height="960" decoding="async" alt="An office worker puts their feet up to relax."><figcaption class="newspaper-win"><span>The Daily Record</span><h3>'+esc(headline)+'</h3></figcaption></figure>';
+    $('activity').replaceChildren();
+  }
+
 }
 
 function renderLearningCard(){const card=s.pendingRecap||C.intro(s),recap=!!s.pendingRecap,objective=s.story.node==='entrance';$('stageInstitution').textContent=card.label;$('stageNumber').textContent='';$('stageTitle').innerHTML=teach(objective?'Get companies to change their vape packaging.':card.title);$('stageWhy').innerHTML=teach(objective?'You work at FDA. Your job is to get clearer vape packaging into stores. First, Congress has to pass a law. Then you need money, research, public comments and inspections.':recap?card.text:card.what);$('stageChange').innerHTML=teach(objective?'Keep the job moving through the red tape. At the end, check the company’s changes and explain how you got there.':recap?'Next: '+card.next:card.purpose);$('activity').replaceChildren();renderRecapVisual();$('stepHold')?.remove();const button=document.createElement('button');button.id=objective?'startJourney':recap?'continueRecap':'beginSection';button.textContent=objective?'CLOCK IN':recap?'CONTINUE':'BEGIN THIS SECTION';button.onclick=()=>{audio();if(objective){sessionActive=true;resumeSave=null;try{sessionStorage.setItem(KEY+':active','1');}catch{}}dispatch(objective?'resolve':recap?'finishRecap':'openSection',objective?{action:'enter'}:{});};$('choices').replaceChildren(button);if(objective&&resumeSave&&resumeSave.story.node!=='entrance'&&(resumeSave.story.node!=='end'||FinalOrder.pending(resumeSave))){const resume=document.createElement('button');resume.id='resumeSavedGame';resume.className='resume-saved-game';resume.textContent='RESUME SAVED GAME';resume.onclick=()=>{audio();s=resumeSave;resumeSave=null;sessionActive=true;if(s.edition!==2)s.nextEdition=2;else{s.readingVersion=1;s.cardsVersion=1;}if(s.mode==='travel'){s.pos=s.target;s.mode='gate';}try{sessionStorage.setItem(KEY+':active','1');}catch{}render();};$('choices').append(resume);}
