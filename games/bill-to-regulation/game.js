@@ -342,9 +342,35 @@ const hint=document.createElement('p');
 hint.id='nextDeskAction';
 hint.hidden=true;
 $('office').append(hint);
+const agencyMissions={
+  safety:{goal:'Put the braking-safety rule into effect so cars can stop sooner.',result:'The braking rule is in place. The inspection record shows whether this vehicle met it.'},
+  weather:{goal:'Get a storm warning to the communities in its path.',result:'The warning went out and the radio desk confirmed it. Communities in the warning area have time to take shelter.'},
+  water:{goal:'Check whether a discharge meets its permit so the agency can protect the river.',result:'The supervisor received a documented finding and can act on the evidence.'},
+  passport:{goal:'Verify and issue a passport so the applicant can travel.',result:'The verified passport went to the mailroom and the applicant’s original documents were returned.'}
+};
+function missionResult(id,outcome){
+  if(id==='water'){
+    if(outcome==='exceedance')return 'The supervisor received evidence of a permit exceedance for follow-up.';
+    if(outcome==='within-limit')return 'The sample was within the permit limit. The monitoring record was filed.';
+  }
+  return agencyMissions[id].result;
+}
+const mission=document.createElement('p');
+mission.id='agencyMission';
+mission.hidden=true;
+$('office').append(mission);
+function syncAgencyMission(){
+  const mode=work.hidden?'desk':work.dataset.mode;
+  mission.hidden=!live||['rotation','lunch','shift-win','clock-out'].includes(mode);
+  if(mission.hidden)return;
+  const id=agency(),filed=id==='safety'?!!s.debrief?.duty:!!mini().done;
+  const copy=(filed?'FILED · ':'TODAY’S ASSIGNMENT · ')+(filed?missionResult(id,id==='water'?mini().water.outcome:null):agencyMissions[id].goal);
+  if(mission.textContent!==copy)mission.textContent=copy;
+}
+
 const briefing=document.createElement('p');
 briefing.className='night-briefing';
-briefing.textContent='It’s nine on a weekday. Finish the agency assignment, answer your work orders, and clock out at five.';
+briefing.textContent='It’s nine on a weekday. Get one agency assignment out the door, keep up with the desk, and clock out at five.';
 $('start').before(briefing);
 let nightState=NightWatch.initial(rotation().elapsed),nightMuted=false,glimpseTimer,activeTool=null;
 try{nightMuted=localStorage.getItem('apg-after-hours-muted')==='1';}catch{}
@@ -911,6 +937,7 @@ $('hallCheck').onclick=()=>{
 };
 function visibleTool(id){const el=$(id);return el&&!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible';}
 function guideShift(){
+  syncAgencyMission();
   if(!live)return;
   const inScene=!work.hidden,mode=work.dataset.mode;
   let target='',message='';
@@ -1048,7 +1075,7 @@ document.querySelector('header>div').insertBefore(shiftLogButton,$('rotationButt
 const restartShift=$('restart').onclick;
 $('restart').onclick=()=>{
   restartShift();
-  if(!live){night.hidden=true;hint.hidden=true;shiftLogButton.hidden=true;}
+  if(!live){night.hidden=true;mission.hidden=true;hint.hidden=true;shiftLogButton.hidden=true;}
 };
 function openShiftLog(){
   const day=shiftDay();
@@ -1075,13 +1102,20 @@ function openShiftLog(){
 }
 function showShiftWin(){
   const day=shiftDay();
+  const delivered=[...new Set(day.files.map(key=>key.split(':')[0]))].filter(id=>agencyMissions[id]);
+  const publicResult=delivered.map(id=>{
+    const outcome=id==='water'?career().files.find(file=>day.files.includes(file.key)&&file.agency===id)?.outcome:null;
+    return '<li><b>'+esc(Shifts.agencies[id].name)+'</b> '+esc(missionResult(id,outcome))+'</li>';
+  }).join('');
   const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length],['Faults cleared',day.interruptionsCleared||0]];
   scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
     '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
     '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. That’s 260 days at work. Weekends off, subject to approval.</p>'+
+    (publicResult?'<h3>WHAT WENT OUT TODAY</h3><ul class="public-results">'+publicResult+'</ul>':'')+
     '<dl class="personnel-score" aria-label="Personnel shift scorecard">'+score.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
     '<button id="repeatShift" type="button">Clock in again</button></section>');
   night.hidden=true;
+  mission.hidden=true;
   hint.hidden=true;
   $('rotationButton').hidden=true;
   $('restart').hidden=true;

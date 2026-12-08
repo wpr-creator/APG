@@ -225,3 +225,6 @@ The active-work interruption rotation now includes five playable disruptions wit
 
 ### December 8 — fax controls and overlapping warnings
 The fax keeps its keyboard input usable during desk faults and has a clickable keypad with leading-zero support. While sending is held, an inline status explains that dialing still works. A single hallway check can overlap a desk fault after a short grace period. The clothing and face in the hall preview make the courier identifiable while the work remains on screen. The appropriate console control lights up, and a brief recovery interval prevents a second desk fault from immediately interrupting the same fax retry.
+
+### December 8 — keep the agency assignment visible
+The workday shows the selected agency’s public purpose while the player handles desk disruptions. Clock-out lists completed assignments and their actual case result, including the difference between a water permit exceedance and a sample within the permit limit. The existing completion requirements remain in force.

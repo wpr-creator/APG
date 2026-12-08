@@ -699,3 +699,23 @@
 @media(prefers-reduced-motion:reduce){
   [data-watch=near] #liveHallView img {animation:none;transform:scale(1.04);}
 }
+
+#agencyMission {
+  position:absolute;
+  z-index:15;
+  top:clamp(3.75rem,10.15vh,6.6rem);
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:min(78%,56rem);
+  margin:0;
+  padding:.34rem .7rem;
+  color:#fff0ca;
+  background:#252820f2;
+  border-bottom:2px solid #c5ad78;
+  pointer-events:none;
+  text-align:center;
+  font:700 clamp(.65rem,1.15vw,.88rem)/1.35 system-ui,sans-serif;
+}
+.public-results {padding-left:1.2rem;color:#e6d4ae}
+.public-results li{margin:.45rem 0}
