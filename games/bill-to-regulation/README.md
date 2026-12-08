@@ -284,3 +284,6 @@ Final notebook uses the available laptop viewport: compact header, full-width ev
 
 December 8 — forgiving copying and clearer password rules
 Copy checker ignores leading/trailing/repeated whitespace and spaces before punctuation, retaining spelling, case and punctuation checks. Error highlights use the same normalized text. Password rules define characters and digit sums, explicitly include FY26’s digits, and show live counts. 189 tests and site/search checks pass; guest browser checkpoint verified live count and password acceptance. No student writes or completion changes.
+
+December 8 — password finishes once
+All password requirements appear together. First submission satisfying that fixed list completes the task; no surprise rules or extra submissions. Older partial password saves also complete on one valid submission. Retains live character/digit counters and forgiving copy spaces. 189 tests plus site/search checks pass.
