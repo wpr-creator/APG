@@ -194,3 +194,8 @@ Red Tape’s feeder has a working corner rotation handle, visible slide and tilt
 Completed sections show a concrete result under Case Progress and a five-second active countdown before the next desk accepts input. The grey office and board reserve strong red for return work and the case-closed stamp. The final notebook shows a distinct icon, term and definition on each note, beside a scrollable board with reference controls. Students can drag notes to file, reorder or return them, or use the click and keyboard controls. Pickup and filing have distinct chimes. Clicks, errors, subdued clock ticks and a case-closed cue use original synthesized sounds. A passing notebook still sends the existing final-only classroom completion signal.
 
 The active notebook uses larger line icons and short clues in an evidence tray. Filing a card fills the next numbered space in the student's case record. The process board stays alongside the puzzle at laptop widths. Reopening a completed notebook still shows the full explanations.
+
+### December 7 — replay and funding
+Fresh classroom and guest runs draw the clerical mechanics, quantities, targets and optional return work from the case seed. The file-sorting puzzle runs once. When another mechanic is available, the next desk avoids repeating the previous one. Optional setbacks revisit the work that actually needs correction and preserve earlier progress. Required legal steps, including another comment round for the expanded proposal, still happen in order.
+
+The smaller appropriation adds work at staffed desks and longer copier, processing, phone and public-comment queues. Later inspection funding remains earmarked for inspections. Games already in progress keep their original pacing and saved puzzle mechanics.
