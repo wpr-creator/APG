@@ -281,3 +281,6 @@ December 8 — horizontal final notebook and teacher check
 
 December 8 — one-screen ordering task
 Final notebook uses the available laptop viewport: compact header, full-width evidence bank and two rows of four trays, reserved Check the order button and inline feedback. No toast covers the puzzle. Browser verified filled eight-card layout at 1024×600 and 1280×720 without page scrolling; smaller/mobile windows retain the scrolling fallback. No save, completion or campaign changes.
+
+December 8 — forgiving copying and clearer password rules
+Copy checker ignores leading/trailing/repeated whitespace and spaces before punctuation, retaining spelling, case and punctuation checks. Error highlights use the same normalized text. Password rules define characters and digit sums, explicitly include FY26’s digits, and show live counts. 189 tests and site/search checks pass; guest browser checkpoint verified live count and password acceptance. No student writes or completion changes.
