@@ -979,7 +979,7 @@ function guideShift(){
       else if(!passport.originals)candidate='originalsEnvelope';
       else if(!passport.packed)candidate='passportMail';
     }
-    if(candidate&&visibleTool(candidate)){target=$(candidate);message='Next: '+target.textContent.trim().replace(/\s+/g,' ') +'.';}
+    if(candidate&&visibleTool(candidate)){target=$(candidate);message='Next: '+target.innerText.trim().replace(/\s+/g,' ') +'.';}
     else if(mode==='water'&&!m.water.requested){target=work.querySelector('.sample-rack');message='Match the custody slip and load the control and sample.';}
   }
   if(inScene&&!target&&!message){
