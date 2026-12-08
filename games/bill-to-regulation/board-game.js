@@ -153,7 +153,7 @@ function notebookEntry(id,short=false){
 function renderFinalOrder(){
   const slots=FinalOrder.slots(s),selected=slots.filter(id=>id!==null),total=slots.length;
   const available=FinalOrder.alphabetical(s).filter(id=>!selected.includes(id));
-  const columns=innerWidth>=1100?4:innerWidth>=750?3:2;
+  const columns=innerWidth>=750?4:2;
   $('stageInstitution').textContent='FINAL CASE FILE';$('nextStop').textContent='FINAL CASE FILE';$('stageNumber').textContent='';
   $('stageTitle').textContent='Put the steps in order.';
   $('stageWhy').textContent='Choose an evidence card or drag it into an office tray. Follow the arrows.';

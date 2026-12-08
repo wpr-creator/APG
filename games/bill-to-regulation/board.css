@@ -536,3 +536,64 @@ body main>header h1{color:#e53226}
 .notebook-screen .order-inbox button.evidence-filed{background:#dfe3d6;border-style:dashed;box-shadow:none;opacity:.5}
 .notebook-screen .order-inbox button.evidence-filed small{visibility:hidden}
 .card-file-status{position:absolute;bottom:3px;left:0;right:0;font:800 9px system-ui,sans-serif;letter-spacing:.04em;text-align:center;color:#46563b}
+
+/* Keep the entire final task on the laptop desk, including its submit button. */
+@media(min-width:750px) and (min-height:560px){
+  .notebook-screen header{height:56px;min-height:0;padding:7px 20px;gap:12px}
+  .notebook-screen header h1{font-size:30px}
+  .notebook-screen header nav{align-items:center}
+  .notebook-screen #authority,.notebook-screen #stageStrip,.notebook-screen #caseMilestone,.notebook-screen #choices,.notebook-screen #secret{display:none!important}
+  .notebook-screen .game-layout{height:calc(100dvh - 56px);padding:8px 18px 10px;max-width:1380px}
+  .notebook-screen #controlPanel,.notebook-screen #stageCard{height:100%;min-height:0}
+  .notebook-screen #stageCard{display:flex;flex-direction:column;padding:10px 16px}
+  .notebook-screen #stageTitle{font-size:24px;margin:0 0 3px;flex:none}
+  .notebook-screen #stageWhy{font-size:14px;margin:0 0 6px;flex:none}
+  .notebook-screen #activity{flex:1;min-height:0;margin:0;padding:0;border:0}
+  .notebook-screen .final-order{height:100%;min-height:0;padding:6px 10px;display:grid;grid-template-rows:minmax(0,1fr) auto 22px;gap:5px}
+  .notebook-screen .horizontal-notebook{min-height:0;display:grid;grid-template-rows:minmax(0,.85fr) minmax(0,1.15fr);gap:9px}
+  .notebook-screen .horizontal-notebook>section{min-height:0;display:flex;flex-direction:column}
+  .notebook-screen .horizontal-notebook>section+section{margin:0}
+  .notebook-screen #notebookLoose{position:static;padding:0 0 6px}
+  .notebook-screen #notebookLoose h3,.notebook-screen #notebookDrop h3{font-size:15px;margin:0 0 5px;flex:none}
+  .notebook-screen #notebookLoose .order-inbox{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;padding:0}
+  .notebook-screen .horizontal-notebook .order-inbox button{min-height:0;padding:4px 6px}
+  .notebook-screen .horizontal-notebook .order-inbox .notebook-entry{flex-direction:row;text-align:left;gap:7px}
+  .notebook-screen .horizontal-notebook .notebook-entry small{display:none}
+  .notebook-screen .horizontal-notebook .notebook-entry b{font-size:13px;line-height:1.2}
+  .notebook-screen .card-file-status{font-size:10px;margin-top:2px}
+  .notebook-screen #notebookDrop ol.process-trays{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:26px 32px;padding:8px 4px 7px;margin:0}
+  .notebook-screen #notebookDrop li.process-tray{min-height:0!important;padding:10px 7px 30px}
+  .notebook-screen .process-tray .filed-note{min-height:0;height:100%;display:flex;align-items:center;padding:4px}
+  .notebook-screen .process-tray .tray-empty-label{margin:0;height:100%;display:grid;place-items:center;font-size:10px}
+  .notebook-screen .process-tray .tray-number{height:22px;width:27px;top:-12px;font-size:13px}
+  .notebook-screen .process-tray .order-row{height:100%}
+  .notebook-screen .process-tray .order-actions{bottom:17px}
+  .notebook-screen .process-tray .order-actions button{min-height:22px}
+  .notebook-screen .process-tray .tray-lip{height:17px}
+  .notebook-screen .tray-connection.right{right:-33px;width:28px}
+  .notebook-screen .tray-connection.left{left:-33px;width:28px}
+  .notebook-screen .tray-connection.down{bottom:-28px;height:24px;font-size:27px}
+  .notebook-screen #checkSequence{margin:2px auto 0;min-height:38px;padding:6px 20px}
+  .notebook-screen #orderFeedback{margin:0;min-height:22px;font:600 13px/22px system-ui,sans-serif;text-align:center}
+}
+@media(min-width:750px) and (min-height:560px){
+  .notebook-screen main{padding-top:0}
+  .notebook-screen header{margin:0 18px}
+  .notebook-screen .notebook-columns.horizontal-notebook{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:750px) and (min-height:560px){
+  .notebook-screen .notebook-columns.horizontal-notebook{grid-template-rows:minmax(0,.6fr) minmax(0,1.4fr)}
+  .notebook-screen .order-inbox button.evidence-filed .card-file-status{position:static;display:block;line-height:12px;margin:2px 0 0}
+  .notebook-screen #notebookDrop li.process-tray{padding-bottom:39px}
+  .notebook-screen .process-tray .order-actions{bottom:15px}
+  .notebook-screen #orderFeedback{position:static;transform:none;box-shadow:none;background:transparent;border:0;padding:0;max-width:none;width:auto}
+  .notebook-screen #orderFeedback:before,.notebook-screen #orderFeedback:after{display:none}
+}
+/* Ordering feedback already has a reserved line beside this task. */
+.notebook-screen #status{display:none!important}
+@media(min-width:750px) and (min-height:560px){
+  .notebook-screen .notebook-columns.horizontal-notebook{grid-template-rows:minmax(0,.7fr) minmax(0,1.3fr)}
+  .notebook-screen .order-inbox button.evidence-filed .card-file-status{display:none}
+  .notebook-screen .horizontal-notebook .order-inbox .notebook-entry b{font-size:12px}
+  .notebook-screen #notebookDrop li.process-tray{padding-top:6px;padding-bottom:35px}
+}

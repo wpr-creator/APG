@@ -278,3 +278,6 @@ December 8 — horizontal final notebook and teacher check
 - Alphabetical evidence bank; full-width numbered office in-trays follow arrows across rows. Drag into any tray, swap papers, or select cards; returning a paper leaves its slot open. Map hidden during the final ordering task.
 - Correct sequence opens the large completion certificate. Show Mr. Rogers, then END opens the alternating feet-up newspaper reward. No reopen-notebook or put-feet-up control.
 - Verified wrong-order feedback, correction, certificate and END in an isolated guest checkpoint; native drag/swap also checked. 186 game tests, course-entry and search-index checks passed. No student records written.
+
+December 8 — one-screen ordering task
+Final notebook uses the available laptop viewport: compact header, full-width evidence bank and two rows of four trays, reserved Check the order button and inline feedback. No toast covers the puzzle. Browser verified filled eight-card layout at 1024×600 and 1280×720 without page scrolling; smaller/mobile windows retain the scrolling fallback. No save, completion or campaign changes.
