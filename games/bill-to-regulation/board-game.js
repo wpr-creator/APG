@@ -29,7 +29,30 @@ setInterval(()=>{
   sound(tickUp?'office-tick':'office-tock',.22);
   tickUp=!tickUp;
 },1000);
-function notice(t){$('status').innerHTML=teach(t);$('status').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('status').classList.remove('visible'),3500);}
+function notice(message, wrong=false){
+  const status=$('status');
+  const hand='<svg aria-hidden="true" viewBox="0 0 48 48"><path d="M18 42v-5l-8-10a4 4 0 0 1 6-5l4 4V9a4 4 0 0 1 8 0v12l2-2a4 4 0 0 1 6 2 4 4 0 0 1 6 4v8l-5 6v3z"/><path d="M5 13l6 3M38 9l-5 5"/></svg>';
+  status.innerHTML=wrong
+    ? hand+'<div><strong>That won’t get the rules in place to protect kids from vaping.</strong><br>'+teach(message)+'</div>'
+    : teach(message);
+  status.classList.toggle('wrong-attempt',wrong);
+  status.classList.add('visible');
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>status.classList.remove('visible'),wrong?5000:3500);
+}
+
+let wrongShake;
+function wrongAttempt(message){
+  sound('office-error',.53);
+  notice(message,true);
+  wrongShake?.cancel();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    wrongShake=document.querySelector('main').animate(
+      [{translate:'0'},{translate:'-5px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],
+      {duration:300,easing:'ease-out'}
+    );
+  }
+}
 for(const action of ['copy','cut','paste']){
   document.addEventListener(action,event=>{
     event.preventDefault();
@@ -42,7 +65,7 @@ document.addEventListener('beforeinput',event=>{
     notice('Type your answer in the field.');
   }
 });
-function dispatch(type,p={},partial=false){if(s.milestoneHold>0)return false;const focusInTask=$('activity').contains(document.activeElement);const oldEarned=B.earned(s);const r=B.apply(s,type,p);if(!r.ok){sound('office-error',.53);notice(r.message);if(s.edition===2&&['puzzle','copy','type','verify','key'].includes(type)){const extra=B.apply(s,'impatient');if(extra.s!==s){const was=B.progress(s)?.key;s=extra.s;if(B.progress(s)?.key!==was)render();save();}}return false;}s=r.s;dirty=true;if(r.message)notice(r.message);if(type==='enterStatistic'){$('status').classList.remove('visible');clearTimeout(noticeTimer);}if(type==='resolve'){sound('stamp',.4);metricsSignature='';}if(partial)metrics();else render();if(['resolve','openSection','finishRecap'].includes(type))$('stageCard').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});if(['resolve','openSection','finishRecap'].includes(type))$('stageTitle').focus({preventScroll:true});if(type==='puzzle'&&focusInTask)focusTask();const gained=B.earned(s).find(id=>!oldEarned.includes(id));if(gained){const section=B.sections.find(x=>x.id===gained);notice(section.label+'.');$('status').style.borderLeft='6px solid '+section.ink;}save();return true;}
+function dispatch(type,p={},partial=false){if(s.milestoneHold>0)return false;const focusInTask=$('activity').contains(document.activeElement);const oldEarned=B.earned(s);const r=B.apply(s,type,p);if(!r.ok){wrongAttempt(r.message);if(s.edition===2&&['puzzle','copy','type','verify','key'].includes(type)){const extra=B.apply(s,'impatient');if(extra.s!==s){const was=B.progress(s)?.key;s=extra.s;if(B.progress(s)?.key!==was)render();save();}}return false;}s=r.s;dirty=true;if(r.message)notice(r.message);if(type==='enterStatistic'){$('status').classList.remove('visible');clearTimeout(noticeTimer);}if(type==='resolve'){sound('stamp',.4);metricsSignature='';}if(partial)metrics();else render();if(['resolve','openSection','finishRecap'].includes(type))$('stageCard').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});if(['resolve','openSection','finishRecap'].includes(type))$('stageTitle').focus({preventScroll:true});if(type==='puzzle'&&focusInTask)focusTask();const gained=B.earned(s).find(id=>!oldEarned.includes(id));if(gained){const section=B.sections.find(x=>x.id===gained);notice(section.label+'.');$('status').style.borderLeft='6px solid '+section.ink;}save();return true;}
 function baseBoard(){let svg='<defs><filter id="paperDepth" x="-15%" y="-15%" width="140%" height="150%"><feDropShadow dx="2" dy="4" stdDeviation="1.5" flood-color="#292a21" flood-opacity=".33"/></filter><pattern id="stone" width="290" height="280" patternUnits="userSpaceOnUse"><rect width="290" height="280" fill="#f2f2f2"/><image href="assets/dc-stone-wall.webp" width="290" height="290" opacity=".17"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#a6382e"/></marker></defs><rect x="12" y="12" width="536" height="1666" fill="url(#stone)" stroke="#858585" stroke-width="2"/><rect x="23" y="23" width="514" height="1644" fill="none" stroke="#a1a1a1"/><text x="280" y="45" text-anchor="middle" font-family="Office Mono" font-size="20" font-weight="600" fill="#424242">VAPE PACKAGING & RECORDS ACT</text><text x="280" y="65" text-anchor="middle" font-family="system-ui" font-size="10" letter-spacing="2" fill="#717171">LAW · REGULATION · IMPLEMENTATION · MONITORING</text>';
 let path='';for(let n=0;n<30;n++){const p=point(n);if(!n){path='M'+p.x+' '+p.y+' ';continue;}const a=point(n-1);if(a.y===p.y){const x=(a.x+p.x)/2;path+='H'+x+' V'+(p.y+17)+' H'+(x+(p.x>a.x?12:-12))+' V'+p.y+' H'+p.x+' ';}else{const side=p.x>280?530:30;path+='V'+(a.y+66)+' H'+side+' V'+(p.y-66)+' H'+p.x+' V'+p.y+' ';}}svg+='<path class="connector" d="'+path+'"/>';for(let n=0;n<30;n++){const p=point(n),words=labels[n].split(' '),line=labels[n].length>12&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[labels[n]];svg+='<g id="tile-'+n+'"><rect class="tile '+(major.has(n)?'tile-major':'')+'" x="'+(p.x-64)+'" y="'+(p.y-51)+'" width="128" height="102"/><text class="tile-number" x="'+(p.x-52)+'" y="'+(p.y-31)+'">'+(n+1)+'</text>'+line.map((l,i)=>'<text class="tile-label" style="font-size:'+(l.length>12?'14':'17')+'px" x="'+p.x+'" y="'+(p.y-3+i*20)+'">'+esc(l)+'</text>').join('')+'<text class="tile-emoji" aria-hidden="true" x="'+(p.x+42)+'" y="'+(p.y-28)+'">'+emoji[n]+'</text>'+(major.has(n)?'<text class="tile-sub" x="'+p.x+'" y="'+(p.y+34)+'"></text>':'')+'</g>';}
 for(const [id,from,to]of [['research',14,8],['notice',17,11],['correction',26,23]]){const a=point(from),b=point(to),side=id==='notice'?20:540,edge=id==='notice'?-64:64;const d=id==='correction'?'M '+(a.x+64)+' '+a.y+' H540 V'+(b.y-73)+' H'+b.x+' V'+(b.y-51):'M '+(a.x+edge)+' '+a.y+' H'+side+' V'+b.y+' H'+(b.x+edge);svg+='<path id="return-'+id+'" class="return-line" d="'+d+'" marker-end="url(#arrow)"/>';}
@@ -249,8 +272,9 @@ function renderFinalOrder(){
   $('checkSequence').onclick=()=>{
     if(!FinalOrder.correct(selected,s)){
       const first=FinalOrder.sequence(s).findIndex((id,index)=>selected[index]!==id);
-      sound('office-error',.53);
-      $('orderFeedback').textContent='Check step '+(first+1)+'. Return any steps you want to move, then try again.';
+      const hint='Check step '+(first+1)+'. Return any steps you want to move, then try again.';
+      $('orderFeedback').textContent=hint;
+      wrongAttempt(hint);
       return;
     }
     s.finalOrderPassed=true;
@@ -333,8 +357,9 @@ if(a.kind==='align'){
     audio();
     const where=Number(position.value),tilt=Number(angle.value);
     if(Math.abs(where-d.target)>4||Math.abs(tilt-d.angle)>3){
-      $('feederStatus').textContent='The feeder refused the page. Match the guide’s position and tilt, then try again.';
-      sound('office-error',.48);
+      const hint='The feeder refused the page. Match the guide’s position and tilt, then try again.';
+      $('feederStatus').textContent=hint;
+      wrongAttempt(hint);
       return;
     }
     if(dispatch('puzzle',{position:where,angle:tilt}))sound('scanner',.3);

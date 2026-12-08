@@ -347,3 +347,32 @@ body:not(.red-tape-active) header button, body:not(.red-tape-active) .course-ret
   .notebook-screen .notebook-columns { grid-template-columns: 1fr; }
   .notebook-screen #notebookLoose .order-inbox { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+#status.wrong-attempt.visible {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:max-content;
+  box-sizing:border-box;
+  border-left:4px solid #962f28;
+}
+#status.wrong-attempt strong {color:#812923}
+#status.wrong-attempt svg {
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  fill:none;
+  stroke:#962f28;
+  stroke-width:2.5;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  transform-origin:center bottom;
+  animation:retry-wag 420ms ease-in-out;
+}
+@keyframes retry-wag {
+  25%,75% {transform:rotate(-10deg)}
+  50% {transform:rotate(10deg)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #status.wrong-attempt svg {animation:none}
+}
