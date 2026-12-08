@@ -155,11 +155,11 @@ const M=window.OfficeMundane;
 function routineState(){const r=rotation();if(!r.routines)r.routines=M.initial(r.elapsed);return r.routines;}
 const prop=btn('',()=>openRoutine(),'routine-prop');prop.id='routineProp';prop.hidden=true;$('play').append(prop);
 const slip=document.createElement('section');slip.id='routineSlip';slip.hidden=true;$('play').append(slip);
-const hauntLayer=document.createElement('div');hauntLayer.id='hauntLayer';hauntLayer.setAttribute('aria-hidden','true');document.body.append(hauntLayer);
+const hauntLayer=document.createElement('div');hauntLayer.id='hauntLayer';hauntLayer.setAttribute('aria-hidden','true');$('office').append(hauntLayer);
 function routineProp(){const r=routineState();prop.hidden=!r.task;if(!r.task)return;const job=M.jobs[r.task];prop.innerHTML=(r.task==='stamp'?'<img src="assets/ink-stamp.svg" alt="">':r.task==='ribbon'?'<span class="ribbon-spools"><i></i><i></i></span>':r.task==='stack'?'<span class="paper-squares"><i></i><i></i><i></i></span>':'<span class="line-lights"><i></i><i></i><i></i></span>')+'<small>'+job.label+'</small>';}
 function openRoutine(){const r=routineState();if(!r.task)return;const job=M.jobs[r.task];slip.hidden=false;slip.innerHTML='<div class="routine-head"><span>'+job.label+'</span><button id="routinePutBack">PUT BACK</button></div><button id="routineTap" class="routine-action" aria-label="'+job.action+'"><span id="routineArt" class="routine-art '+r.task+'-art"></span><b>'+job.action+'</b></button><div class="routine-marks" id="routineMarks"></div>';$('routinePutBack').onclick=()=>slip.hidden=true;renderRoutineMarks();$('routineTap').onclick=()=>{const next=M.tap(routineState(),rotation().elapsed);rotation().routines=next.s;if(next.done){const msg={stamp:'Incoming mail date-stamped.',ribbon:'Printer ribbon wound.',stack:'Paper stack squared.',switchboard:'Switchboard lights cleared.'}[next.job];if(agency()==='safety')s.record.push(msg);else mini().log.push(msg);save();slip.hidden=true;routineProp();receipt(msg);beep('stamp');}else{save();beep(next.job==='stamp'?'stamp':'key');renderRoutineMarks();}};}
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
-function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt="">';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);scareSound(type);setTimeout(()=>h.remove(),type==='eagle'?2300:1800);}
+function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt="">';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);scareSound(type);setTimeout(()=>h.remove(),type==='sam'?1250:1100);}
 setInterval(()=>{if(!live||document.hidden||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
@@ -171,14 +171,14 @@ const releaseWithAudio=readyQuiet;readyQuiet=function(...args){releaseWithAudio(
 function scareSound(type){
   if(nightMuted||!audio||!master)return;
   const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp'};
-  window.OfficeAudio.play(names[type],.95);
-  noise(.32,.33,type==='stamp'?240:1100);
+  window.OfficeAudio.play(names[type],.64);
+  noise(.22,.18,type==='stamp'?240:1100);
   const tone=audio.createOscillator(),gain=audio.createGain(),time=audio.currentTime;
   tone.type=type==='sam'?'sawtooth':'triangle';
   tone.frequency.setValueAtTime(type==='eagle'?840:type==='liberty'?96:168,time);
   tone.frequency.exponentialRampToValueAtTime(type==='eagle'?230:70,time+.27);
   gain.gain.setValueAtTime(.001,time);
-  gain.gain.linearRampToValueAtTime(.15,time+.03);
+  gain.gain.linearRampToValueAtTime(.09,time+.03);
   gain.gain.exponentialRampToValueAtTime(.001,time+.35);
   tone.connect(gain).connect(master);
   tone.start(time);
@@ -251,7 +251,7 @@ hint.hidden=true;
 $('office').append(hint);
 const briefing=document.createElement('p');
 briefing.className='night-briefing';
-briefing.textContent='After-hours shift. Sudden sounds and scares. The next tool is marked in amber.';
+briefing.textContent='Check the marked tool to get started. You may hear sudden sounds on this shift.';
 $('start').before(briefing);
 let nightState=NightWatch.initial(rotation().elapsed),nightMuted=false,glimpseTimer,activeTool=null;
 try{nightMuted=localStorage.getItem('apg-after-hours-muted')==='1';}catch{}
@@ -273,7 +273,7 @@ function nightStep(action){
   const message={signal:'MOTION IN THE HALL',near:'SOMETHING AT THE DOOR',encounter:'SIGNAL LOST',cleared:'HALL CHECKED'}[result.cue];
   if(message){
     $('nightAlert').textContent=message;
-    if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.62);
+    if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
     if(result.cue==='encounter')showHaunt(result.encounter);
   }
   if(result.cue==='cleared'||result.cue==='encounter'){
@@ -286,7 +286,7 @@ $('hallCheck').onclick=()=>{
   const cleared=nightStep('check')==='cleared';
   const camera=document.createElement('figure');
   camera.className='hall-camera';
-  camera.innerHTML='<img src="assets/office-after-hours.png" alt=""><figcaption>HALL CAMERA / '+(cleared?'MOVEMENT CLEARED':'NO MOVEMENT')+'</figcaption>';
+  camera.innerHTML='<div class="hall-feed" aria-hidden="true"></div><figcaption>HALL CAMERA / '+(cleared?'MOVEMENT CLEARED':'NO MOVEMENT')+'</figcaption>';
   if(cleared)camera.classList.add('hall-figure');
   $('office').querySelector('.hall-camera')?.remove();
   $('office').append(camera);

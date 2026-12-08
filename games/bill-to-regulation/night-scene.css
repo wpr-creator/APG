@@ -1,0 +1,160 @@
+/* All interaction zones are percentages of the same camera plate. */
+#office {
+  --office-scene: url('assets/night-office-room.webp');
+  --station-light: #e2c28e;
+  --station-glow: #c6893e40;
+  --frame: #33312b;
+  --phone-x: 3.5%; --phone-y: 66%; --phone-w: 16.5%; --phone-h: 18%;
+  --inbox-x: 20%; --inbox-y: 74.5%; --inbox-w: 16%; --inbox-h: 13%;
+  --monitor-x: 34.4%; --monitor-y: 36.9%; --monitor-w: 23.8%; --monitor-h: 27.5%;
+  --printer-x: 62.8%; --printer-y: 57%; --printer-w: 19%; --printer-h: 23%;
+  --binder-x: 37.5%; --binder-y: 80%; --binder-w: 20%; --binder-h: 13%;
+  --hall-x: 79%; --hall-y: 17%; --hall-w: 16%; --hall-h: 52%;
+  border: 0;
+  border-radius: 0;
+  background: #101415;
+  overflow: hidden;
+}
+#office[data-agency] { filter: none; }
+#office[data-agency=weather] { --station-light: #b5d8ea; --station-glow: #609aba53; }
+#office[data-agency=water] { --station-light: #b8d6b7; --station-glow: #66a49454; }
+#office[data-agency=passport] { --station-light: #dcc4e6; --station-glow: #a482b94d; }
+#office::before {
+  inset: 0;
+  background: var(--office-scene) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: none;
+}
+#office .wall, #office .desktop { background: none!important; border: 0; box-shadow: none; transform: none; pointer-events: none; }
+#office .wall { inset: 0; z-index: 1; }
+#office .wall .door, #office .wall .light, #office .blinds, #office .sign,
+#office .mug, #office .pencil, #office .sticky { display: none; }
+#office .glass { border-radius: 0; background: none; box-shadow: inset 0 0 76px #0008; }
+#office .wallclock { inset: 17% auto auto 7%; color: var(--station-light); border: 1px solid #ffffff22; background: #151917cc; font-size: .7rem; }
+#office > header { background: linear-gradient(#111512e8,#11151200); }
+#office #processTrack { border-color: #e2c28e45; }
+#office #processFill { background: var(--station-light); }
+.hall-light { position: absolute; z-index: 1; inset: var(--hall-y) auto auto var(--hall-x); width: var(--hall-w); height: var(--hall-h);
+  background: radial-gradient(ellipse at 64% 44%,var(--station-glow),transparent 66%); pointer-events: none; }
+#office[data-watch=signal] .hall-light, #office[data-watch=near] .hall-light {
+  background: radial-gradient(ellipse at 64% 44%,#e9a65278,transparent 61%);
+}
+#office[data-watch=near] .glass { box-shadow: inset 0 0 78px #62412180; }
+#office #play > :is(.phone,.inbox,.printer,.binder,.desk-mail) {
+  right: auto; bottom: auto; margin: 0; padding: 0; transform: none; scale: none;
+  border: 0; border-radius: 0; box-shadow: none; background: none;
+  color: transparent; filter: none;
+}
+#office #play > :is(.phone,.inbox,.printer,.binder,.desk-mail):focus-visible {
+  outline: 3px solid #ffe3a7; outline-offset: 3px;
+}
+#office #phone { left: var(--phone-x); top: var(--phone-y); width: var(--phone-w); height: var(--phone-h); }
+#office #inbox { left: var(--inbox-x); top: var(--inbox-y); width: var(--inbox-w); height: var(--inbox-h); }
+#office #printer { left: var(--printer-x); top: var(--printer-y); width: var(--printer-w); height: var(--printer-h); }
+#office #binder { left: var(--binder-x); top: var(--binder-y); width: var(--binder-w); height: var(--binder-h); }
+#office #deskMail { left: 58%; top: 18%; width: 12%; height: 17%; }
+#office #play > :is(.phone,.inbox,.printer,.binder) > * { opacity: 0; }
+#office #play > :is(.phone,.inbox,.printer,.binder,.desk-mail)::after {
+  content: var(--tool-name); position: absolute; left: 50%; bottom: .25rem; transform: translateX(-50%);
+  color: #fae7ba; background: #111613e8; border: 1px solid #b8996670;
+  padding: .18rem .36rem; font-size: clamp(.55rem,1vw,.72rem); letter-spacing: .07em; white-space: nowrap;
+}
+#office #phone { --tool-name: 'PHONE'; }
+#office #inbox { --tool-name: 'INBOX'; }
+#office #printer { --tool-name: 'PRINT TRAY'; }
+#office #binder { --tool-name: 'CASE FILE'; }
+#office #deskMail { --tool-name: 'MAIL'; }
+#office #deskMail svg { width: 55%; height: 60%; color: var(--station-light); opacity: .54; }
+#office #deskMail small { display: none; }
+#office .computer {
+  left: var(--monitor-x); top: var(--monitor-y); width: var(--monitor-w); height: var(--monitor-h);
+  background: #0e171aa0; filter: none; border-radius: 6px;
+  color: var(--station-light); text-shadow: 0 0 .25rem var(--station-glow); overflow: hidden;
+}
+#office .computer .monitor-title {
+  color: var(--station-light); background: #101715de; font-size: clamp(.52rem,1vw,.68rem);
+  border-radius: 0; padding: .35rem .5rem;
+}
+#office .computer .monitor {
+  height: calc(100% - 25px); padding: .48rem .7rem; border: 0; border-radius: 0;
+  background: radial-gradient(ellipse,#21322bc9,#0b1214df); scrollbar-width: thin;
+}
+#office .computer #terminal { color: var(--station-light); }
+#office .monitor-neck, #office .keyboard { display: none; }
+#office .computer.focused { left: 10%; top: 17%; width: 66%; height: 68%; border: 8px ridge var(--frame); }
+#office .computer.focused .monitor { padding: 1rem; }
+#office #doorNext { left: var(--hall-x); right: 4%; top: auto; bottom: 28%; color: #f6e3b8; background: #22241fe8; border-color: #9b794a; }
+#office #courier { right: 6%; bottom: 22%; width: clamp(130px,16vw,220px); height: 48%; }
+#office #delivery { left: 9%; right: 6%; height: auto; padding: .6rem; font-size: clamp(.9rem,1.5vw,1.4rem); }
+#office #receipt { z-index: 37; }
+#office #workscene {
+  inset: max(113px,17%) 22% 13% 5%; padding: 0; border: 8px solid var(--frame);
+  outline: 1px solid #a3967163; border-radius: 12px;
+  background: #19201fe8; color: #e7ebd9;
+  box-shadow: 0 0 0 2px #101411, 9px 14px 28px #0008;
+}
+#office #workscene[data-mode=rotation] { right: 20%; bottom: 13%; }
+#office #workscene .work-top { padding: .6rem .7rem; min-height: 52px; background: #181e1c; border-color: var(--station-light); color: var(--station-light); }
+#office #workscene .work-top button { padding: .35rem .45rem; font-size: clamp(.56rem,1vw,.72rem); }
+#office #workbody > :is(.rotation-board,.record-bench) { background: #181f1eea; }
+#office #workbody > :is(.routing-table,.assembly-table,.revision-desk,.schedule-board,.legal-table,.field-bay,.weather-office,.water-workbench,.passport-workbench) {
+  background: radial-gradient(ellipse at 55% 0%,var(--station-glow),transparent 58%), #18201f;
+}
+#office #workbody > :is(.weather-office,.water-workbench,.passport-workbench) {
+  min-height: 0;
+  gap: 1rem;
+  padding: clamp(.85rem,2vw,1.4rem);
+}
+#office .water-workbench { grid-template-columns: minmax(0,.8fr) minmax(0,1.13fr) minmax(0,.9fr); }
+#office .water-workbench .physical-card { min-height: 90px; padding: .6rem; }
+#office .water-workbench .prop-illustration { height: 36px; }
+#office .water-workbench .permit-slip { padding: .75rem; }
+#office .water-workbench .sample-rack { gap: .45rem; }
+
+#office .rotation-board { padding: 1.1rem; }
+#office .rotation-heading { margin-bottom: .8rem; }
+#office .agency-orders { gap: .65rem; grid-template-columns: repeat(4,minmax(0,1fr)); }
+#office .agency-order {
+  min-height: 245px; padding: .75rem; gap: .55rem; transform: none; border: 1px solid #f3e6bb55;
+  color: #f1ecdd; background: #2e3430; box-shadow: inset 0 3px 0 var(--order-light,#d0af76), 4px 4px 0 #101514;
+}
+#office .agency-weather { --order-light: #93c2da; }
+#office .agency-water { --order-light: #99c5a6; }
+#office .agency-passport { --order-light: #c9b0d8; }
+#office .agency-order small, #office .agency-order i { color: var(--order-light,#d0af76); }
+#office .agency-order h3 { font-size: clamp(.85rem,1.3vw,1.15rem); min-height: 2.4em; }
+#office .agency-order small, #office .agency-order > span:not(.agency-code) { min-height: 0; }
+#office .agency-order .agency-code { color: var(--order-light,#d0af76); }
+#office .night-next { box-shadow: 0 0 0 4px #392c1840, 0 0 16px #d8953b56!important; outline-offset: 2px; }
+#office #nightConsole { right: 1.5%; bottom: 2%; width: min(17rem,32vw); background: #101613e8; }
+#office #nextDeskAction { bottom: 2%; max-width: 60vw; }
+#office .hall-camera { bottom: 8.2rem; width: clamp(10rem,21vw,16rem); }
+.hall-feed { height: clamp(100px,23vh,190px); background: var(--office-scene) 93% 37% / 430% 175% no-repeat; image-rendering: pixelated; filter: saturate(.55) brightness(.84); }
+#office #hauntLayer { position: absolute; inset: 0; border-radius: 0; }
+#office #hauntLayer .sam-haunt {
+  inset: 17% 3% 17% auto; width: 42%; background: #141612; border: 1px solid #bbb2904f;
+  border-radius: 8px; overflow: hidden; animation: hall-visitor 1.15s both;
+}
+@keyframes hall-visitor {
+  from { opacity: .35; transform: translateX(1.2rem) scale(.96); }
+  20%, 65% { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(.35rem) scale(1); }
+}
+@media (max-width: 1050px) {
+  #office #workscene { left: 3%; right: 16%; }
+  #office #workscene[data-mode=rotation] { right: 16%; }
+  #office .agency-orders { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #office .agency-order { min-height: 150px; }
+}
+@media (max-width: 700px) {
+  #office .water-workbench { grid-template-columns: 1fr; }
+  #office #workscene, #office #workscene[data-mode=rotation] { top: max(96px,16%); right: 9%; bottom: 22%; border-width: 5px; }
+  #office #nightConsole { width: 39vw; }
+  #office #nightHint { display: none; }
+  #office #nextDeskAction { max-width: 53vw; }
+  #office #hauntLayer .sam-haunt { width: 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #office #hauntLayer .sam-haunt { animation: none; transform: none; }
+  #office .computer, #office .hall-light { transition: none; }
+}
