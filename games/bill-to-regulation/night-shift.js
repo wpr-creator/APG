@@ -12,7 +12,7 @@
   };
 
   function initial(){
-    return {files:[],orders:[],routines:0,incidents:[],scares:0,closed:false};
+    return {files:[],orders:[],routines:0,incidents:[],scares:0,lunchRequired:true,lunchDone:false,closed:false};
   }
 
   function encounter(day,type){
@@ -40,7 +40,8 @@
       orders:day.orders.length>=3,
       fax:day.orders.some(order=>order.channel==='fax'),
       routine:day.routines>=1,
-      reports:day.incidents.every(item=>item.filed)
+      reports:day.incidents.every(item=>item.filed),
+      lunch:!day.lunchRequired||day.lunchDone===true
     };
     return {checks,ready:Object.values(checks).every(Boolean)};
   }

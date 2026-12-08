@@ -9,5 +9,27 @@ function play(name,level=1,destination=bus,pan=0){if(!ctx||ctx.state==='suspende
 function playWhenReady(name,level=1){if(!ctx)return Promise.resolve(false);return load(name).then(()=>play(name,level));}
 function playAccent(name,level=1,pan=0){return play(name,level,accent,pan);}
 function setAmbience(level){if(bed&&ctx)bed.gain.setTargetAtTime(Math.max(0,Math.min(1,level)),ctx.currentTime,.5);}
+// Nasal, muffled office small talk; captions carry the actual words.
+function mumble(text){
+  if(!ctx||ctx.state==='suspended')return ()=>{};
+  const voice=ctx.createOscillator(),envelope=ctx.createGain(),low=ctx.createBiquadFilter();
+  voice.type='sawtooth';voice.frequency.value=103;
+  low.type='lowpass';low.frequency.value=1450;
+  envelope.gain.value=0;voice.connect(low).connect(envelope).connect(bus);
+  const start=ctx.currentTime,duration=Math.min(8,Math.max(4,text.length*.065));
+  let t=0,index=0;
+  while(t<duration){
+    const code=text.charCodeAt(index++%text.length),beat=.13+(code%7)*.025;
+    voice.frequency.setValueAtTime(94+code%43,start+t);
+    low.frequency.setValueAtTime(450+(code%11)*95,start+t);
+    envelope.gain.setValueAtTime(.001,start+t);
+    envelope.gain.linearRampToValueAtTime(.12,start+t+.035);
+    envelope.gain.exponentialRampToValueAtTime(.001,start+t+beat);
+    t+=beat+.045+(index%7===0?.23:0);
+  }
+  voice.start();voice.stop(start+duration+.5);
+  const cleanup=()=>{voice.disconnect();low.disconnect();envelope.disconnect();};voice.onended=cleanup;
+  return ()=>{try{voice.stop();}catch{}cleanup();};
+}
 function setMuted(muted){if(output&&ctx)output.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.025);}
-window.OfficeAudio={start,setRoom,play,playAccent,playWhenReady,setAmbience,setMuted};})();
+window.OfficeAudio={start,setRoom,play,playAccent,playWhenReady,setAmbience,setMuted,mumble};})();

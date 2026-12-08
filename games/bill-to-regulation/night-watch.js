@@ -14,8 +14,21 @@
     return state.seed!==undefined&&now>=state.supernaturalAfter&&(state.pressure||0)+3>=9;
   }
 
+  // Office apparitions are part of the shift, even when every warning is handled.
+  // Keep their clock separate from faults, which can occupy the desk for a while.
+  function surprise(state,now) {
+    if(state.seed===undefined||now>=480000)return {state};
+    if(state.surpriseDue===undefined)return {state:{...state,surpriseDue:now+roll(state.seed,0,11,20000,35000)}};
+    if(now<state.surpriseDue||now-(state.lastScareAt??-60000)<55000)return {state};
+    const round=state.surpriseRound||0;
+    const pool=supernatural.filter(event=>event!==state.lastSupernatural);
+    const encounter=pool[roll(state.seed,round,12,0,pool.length-1)];
+    return {state:{...state,surpriseRound:round+1,lastScareAt:now,lastSupernatural:encounter,
+      surpriseDue:now+roll(state.seed,round,13,70000,95000),supernaturalAfter:now+65000},cue:'encounter',encounter};
+  }
+
   function initial(now,seed) {
-    if(seed!==undefined)return {seed,phase:'clear',due:now+roll(seed,0,1,11000,15500),ambientDue:now+5200,ambientRound:0,round:0,activity:null,pressure:0,supernaturalAfter:now+75000};
+    if(seed!==undefined)return {seed,phase:'clear',due:now+roll(seed,0,1,11000,15500),ambientDue:now+5200,ambientRound:0,round:0,activity:null,pressure:0,surpriseDue:now+roll(seed,0,11,45000,65000),surpriseRound:0,supernaturalAfter:now+75000};
     return {phase: 'clear', due: now + 41000, ambientDue: now + 22000, ambientRound: 0, round: 0, activity: null};
   }
 
@@ -72,7 +85,7 @@
         state:{...state,phase:'clear',due:now+roll(state.seed,state.round,6,13000,20000),
           round:state.round+1,lastResponse:state.response,response:null,activity:null,
           pressure:peak?0:Math.min(14,pressure),supernaturalAfter:peak?now+65000:state.supernaturalAfter,
-          lastSupernatural:peak?encounter:state.lastSupernatural},
+          lastScareAt:peak?now:state.lastScareAt,lastSupernatural:peak?encounter:state.lastSupernatural},
         cue:peak?'encounter':'fault',
         encounter
       };
@@ -91,7 +104,7 @@
     };
   }
 
-  const api = {initial, advance, peakRisk};
+  const api = {initial, advance, peakRisk, surprise};
   if (typeof module !== 'undefined') module.exports = api;
   else root.NightWatch = api;
 })(typeof window === 'undefined' ? globalThis : window);

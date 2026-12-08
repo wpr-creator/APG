@@ -119,7 +119,7 @@ takePrinter=function(){beep('paper');if(s.stage===1&&s.study)researchDesk();else
 hearing=function(){if(s.stage===7){if(s.funding)hearingRoom();else fundingBoard();}};
 riskPaper=riskRouting;spendingPaper=invoiceDesk;inspectReport=function(){if(s.inspected)inspectionAction();else fieldBay();};fundingPaper=fundingBoard;finalPacket=function(){packetTable(true);};proposalPacket=function(){packetTable(false);};sortPaper=intake;staffPaper=lab;courtPaper=legalDesk;debriefPaper=handoffDesk;
 const Shifts=window.AgencyShifts;
-function rotation(){const u=ui();if(!u.rotation)u.rotation={agency:'safety',cases:{},waits:{},elapsed:0};if(!u.rotation.waits)u.rotation.waits={};return u.rotation;}
+function rotation(){const u=ui();if(!u.rotation)u.rotation={agency:'safety',cases:{},waits:{},elapsed:0,atDesk:false};if(!u.rotation.waits)u.rotation.waits={};u.rotation.atDesk??=u.rotation.elapsed>0;return u.rotation;}
 function agency(){return rotation().agency||'safety';}
 function mini(){const r=rotation(),id=agency();if(!r.cases[id])r.cases[id]=Shifts.initial(id);return r.cases[id];}
 function quiet(){return rotation().waits[agency()]||null;}
@@ -161,7 +161,7 @@ function showShiftClock(){
 setInterval(()=>{
   const now=Date.now(),delta=Math.min(1500,now-lastPulse);
   lastPulse=now;
-  if(!live||document.hidden||shiftDay().closed)return;
+  if(!live||!rotation().atDesk||document.hidden||shiftDay().closed)return;
   rotation().elapsed+=delta;
   showShiftClock();
   clockFlip=!clockFlip;
@@ -247,7 +247,7 @@ function showHaunt(type){
   scareSound(type);
   encounterTimer=setTimeout(()=>{shot.remove();delete office.dataset.encounter;},type==='sam'?1050:760);
 }
-setInterval(()=>{if(!live||document.hidden||shiftDay().closed||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
+setInterval(()=>{if(!live||!rotation().atDesk||document.hidden||shiftDay().closed||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
 ambience=function(){try{const a=window.OfficeAudio.start();audio=a.context;master=a.bus;window.OfficeAudio.setRoom(agency(),!!quiet());}catch{}};
@@ -342,6 +342,7 @@ const hint=document.createElement('p');
 hint.id='nextDeskAction';
 hint.hidden=true;
 $('office').append(hint);
+
 const agencyMissions={
   safety:{goal:'Put the braking-safety rule into effect so cars can stop sooner.',result:'The braking rule is in place. The inspection record shows whether this vehicle met it.'},
   weather:{goal:'Get a storm warning to the communities in its path.',result:'The warning went out and the radio desk confirmed it. Communities in the warning area have time to take shelter.'},
@@ -359,6 +360,11 @@ const mission=document.createElement('p');
 mission.id='agencyMission';
 mission.hidden=true;
 $('office').append(mission);
+const deskGuide=document.createElement('aside');
+deskGuide.id='deskGuide';
+deskGuide.setAttribute('aria-label','Your assignment and next action');
+deskGuide.append(mission,hint);
+$('office').append(deskGuide);
 function syncAgencyMission(){
   const mode=work.hidden?'desk':work.dataset.mode;
   mission.hidden=!live||['rotation','lunch','shift-win','clock-out'].includes(mode);
@@ -520,14 +526,31 @@ function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
   }else if($('fileNightFax'))$('fileNightFax').onclick=()=>send('file');
   return true;
 }
+let lunchMumbleStop=null,lunchTalkKey='';
+const lunchChatter=[
+  'Salmon and broccoli. Cooked it in the microwave. Two minutes, no lid.',
+  'Did you see those Super Bowl commercials? I remember the dog. No idea what they were selling.',
+  'We’re going to Costco this weekend. We only need paper towels. Somehow that takes three hours.',
+  'Have you seen the construction on the way to work? Same cones. Different lane closed. Every morning.',
+  'I brought my own fork today. Yesterday I had to eat this with two coffee stirrers.',
+  'The printer on three has been saying Warming Up since Tuesday. Must be nice.'
+];
 function openLunch(){
   const r=rotation(),lunch=r.lunch||(r.lunch={}),now=r.elapsed;
   if(now<180000||lunch.done)return;
   lunch.openedAt??=now;
+  lunch.until??=now+60000;
+  nightState={...nightState,phase:'clear',response:null,due:lunch.until+6000};
+  rotation().watchState=nightState;
+  night.dataset.phase='clear';$('office').dataset.watch='clear';
+  $('office').classList.remove('hall-approach','printer-fault','crt-fault','peak-risk');
+  $('threatTime').hidden=true;$('liveHallView').hidden=true;
+  night.querySelectorAll('.response-needed').forEach(el=>el.classList.remove('response-needed'));
+  $('nightAlert').textContent='ON LUNCH';
   save();
   scene('lunch','BREAK ROOM / 12:00','<section class="lunchroom">'+
     '<img src="assets/workday-lunch.webp" width="800" height="450" alt="A coworker with a bowl of salmon and broccoli, sitting beside the break-room microwave.">'+
-    '<div class="lunch-copy"><h2>Lunch break</h2><p>“Salmon and broccoli. Cooked it in the microwave. Two minutes, no lid.”</p><p id="lunchSmallTalk" hidden>“Hey, did you see the Super Bowl commercials?”</p>'+
+    '<div class="lunch-copy"><h2>Lunch break</h2><p id="lunchSmallTalk" aria-live="polite"></p>'+
     '<button id="lunchVent" type="button">Switch on the extractor fan</button>'+
     '<p id="lunchStatus" role="status"></p></div></section>');
   $('lunchVent').onclick=()=>{
@@ -536,8 +559,10 @@ function openLunch(){
       beep('latch');
       save();
       syncLunch();
-    }else if(r.elapsed>=lunch.ventUntil){
+    }else if(r.elapsed>=lunch.ventUntil&&r.elapsed>=lunch.until){
       lunch.done=true;
+      shiftDay().lunchDone=true;
+      lunchMumbleStop?.();lunchMumbleStop=null;
       save();
       leaveWork();
       receipt('BREAK OVER / BACK TO YOUR DESK');
@@ -546,24 +571,34 @@ function openLunch(){
   syncLunch();
 }
 function syncLunch(){
-  const r=rotation(),lunch=r.lunch;
+  const r=rotation(),lunch=r.lunch||(r.lunch={});
   const available=r.elapsed>=180000&&!lunch?.done;
   $('lunchBreak').hidden=!available;
   if(!available)return;
   if(!lunch?.announced){
-    r.lunch={...lunch,announced:true};
+    lunch.announced=true;
     window.OfficeAudio.play('latch',.7);
     save();
   }
+  if(work.dataset.mode!=='lunch'||work.hidden){
+    if(!r.deskFault)openLunch();
+    return;
+  }
+  $('backDesk').disabled=true;$('caseShelf').disabled=true;
   const smallTalk=$('lunchSmallTalk');
-  if(smallTalk)smallTalk.hidden=r.elapsed-(lunch.openedAt??r.elapsed)<2500;
+  const talk=Math.min(lunchChatter.length-1,Math.floor((r.elapsed-lunch.openedAt)/10000));
+  const talkKey=lunch.openedAt+':'+talk;
+  if(smallTalk&&lunchTalkKey!==talkKey){
+    lunchTalkKey=talkKey;smallTalk.textContent='“'+lunchChatter[talk]+'”';
+    lunchMumbleStop?.();lunchMumbleStop=window.OfficeAudio.mumble(lunchChatter[talk]);
+  }
   const button=$('lunchVent'),status=$('lunchStatus');
   if(!button||!status||!r.lunch.ventUntil)return;
-  const remaining=Math.ceil((r.lunch.ventUntil-r.elapsed)/1000);
+  const remaining=Math.ceil((Math.max(r.lunch.ventUntil,r.lunch.until)-r.elapsed)/1000);
   const wait=remaining>0;
   button.disabled=wait;
-  button.textContent=wait?'Extractor running':'Back to your desk';
-  const message=wait?'Airing out the room… '+remaining+'s':'The air clears. Your inbox can’t say the same.';
+  button.textContent=wait?'Lunch break · '+remaining+'s':'Back to your desk';
+  const message=wait?'You’re on lunch. Your desk work is saved.':'The air clears. Your inbox can’t say the same.';
   if(status.textContent!==message)status.textContent=message;
 }
 $('lunchBreak').onclick=openLunch;
@@ -577,7 +612,7 @@ miniAct=function(type,p={},after){
   return closeShift(type,p,after);
 };
 const selectShift=chooseAgency;
-chooseAgency=function(id){selectShift(id);currentDispatch();};
+chooseAgency=function(id){rotation().atDesk=true;selectShift(id);night.hidden=false;shiftLogButton.hidden=false;currentDispatch();syncDayChecklist();guideShift();save();};
 let lastMailKey='',nextPhoneRing=0;
 function syncReplyClock(ticket,now){
   const clock=$('replyClock');
@@ -592,6 +627,7 @@ function syncReplyClock(ticket,now){
   if(!expired)delete clock.dataset.expired;
 }
 function deskNotifications(){
+  if(!work.hidden&&work.dataset.mode==='lunch'){syncLunch();return;}
   const now=rotation().elapsed;
   const ringing=$('phone').classList.contains('ringing')&&$('call').hidden;
   if(ringing&&now>=nextPhoneRing){
@@ -834,6 +870,14 @@ function workInHand(){
   if(mode==='fax'&&['busy','sending','receiving'].includes(work.dataset.faxPhase))return false;
   return !['rotation','lunch','shift-win','clock-out'].includes(mode);
 }
+function recordOfficeScare(type){
+  if(['washington','glass'].includes(type))playOfficeEncounter(type);
+  else showHaunt(type);
+  const before=shiftDay(),after=NightShift.encounter(before,type);
+  rotation().shiftDay=after;
+  save();
+  if(after.incidents.length>before.incidents.length)receipt('INCIDENT REPORT REQUIRED / DESK 004');
+}
 function nightStep(action){
   const elapsed=rotation().elapsed;
   if(elapsed>=NightShift.length){
@@ -850,6 +894,10 @@ function nightStep(action){
     $('nightAlert').textContent='SHIFT OVER';
     return;
   }
+  const surprise=NightWatch.surprise(nightState,elapsed);
+  nightState=surprise.state;
+  rotation().watchState=nightState;
+  if(surprise.cue==='encounter')recordOfficeScare(surprise.encounter);
   const fault=rotation().deskFault;
   let watchAction=action;
   if(fault&&['tick','working'].includes(action)){
@@ -895,13 +943,7 @@ function nightStep(action){
     if(result.cue==='cleared'){shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;save();}
     if(result.cue==='fault')playOfficeEncounter(result.encounter);
     if(result.cue==='encounter'){
-      if(['washington','glass'].includes(result.encounter))playOfficeEncounter(result.encounter);
-      else showHaunt(result.encounter);
-      const before=shiftDay();
-      const after=NightShift.encounter(before,result.encounter);
-      rotation().shiftDay=after;
-      save();
-      if(after.incidents.length>before.incidents.length)receipt('INCIDENT REPORT REQUIRED / DESK 004');
+      recordOfficeScare(result.encounter);
     }
   }
   if(result.cue==='ambient'){
@@ -941,7 +983,17 @@ function guideShift(){
   if(!live)return;
   const inScene=!work.hidden,mode=work.dataset.mode;
   let target='',message='';
-  if(inScene&&mode==='rotation'){
+  const urgent=['signal','near'].includes(nightState.phase);
+  const fault=rotation().deskFault;
+  $('office').dataset.taskPriority=urgent?'warning':fault?'interruption':'work';
+  if(urgent){
+    target=$({check:'hallCheck',reset:'terminalReset',stop:'printerStop'}[nightState.response]);
+    message={check:'Check Hall now. Your desk work is saved.',reset:'Reset CRT now. Your draft is saved.',stop:'Stop Printer now. Your file is saved.'}[nightState.response];
+  }else if(fault){
+    target=faultPanel;
+    const instruction=faultPanel.querySelector('.fault-desk-copy > p')?.textContent||'Wait for the workstation to restart.';
+    message=instruction+' Your agency task is saved; return to it after this.';
+  }else if(inScene&&mode==='rotation'){
     target=document.querySelector('.agency-order');
     message='Choose a shift at Personnel.';
   }else if(!inScene){
@@ -979,7 +1031,11 @@ function guideShift(){
       else if(!passport.originals)candidate='originalsEnvelope';
       else if(!passport.packed)candidate='passportMail';
     }
-    if(candidate&&visibleTool(candidate)){target=$(candidate);message='Next: '+target.innerText.trim().replace(/\s+/g,' ') +'.';}
+    if(candidate&&visibleTool(candidate)){
+      target=$(candidate);
+      const directions={captureSweep:'Capture the radar image.',nextRadar:'Request the next radar sweep.',weatherPhone:'Pick up the radio line for the spotter’s report.',transmitWeather:'Send the warning, then wait for the radio desk’s reply.',fileRadioAck:'File the radio desk’s confirmation.',recordsCall:'Call Records for the missing passport evidence.',documentScanner:'Scan the ID and citizenship document separately.',fixPhoto:'Center the passport photo and fix it in the frame.',signPassport:'Sign the verified passport file.',originalsEnvelope:'Put the original documents in their separate return envelope.',passportMail:'Send the passport and return envelope to the mailroom.',mailReceipt:'Collect the mailroom receipt.',zeroAnalyzer:'Check the analyzer with the control sample.',runAnalyzer:'Run the river sample.',waterSupervisor:'Send the findings to the compliance supervisor.',dischargeFile:'Open the returned sample results.'};
+      message=directions[candidate]||'Next: '+target.innerText.trim().replace(/\s+/g,' ')+'.';
+    }
     else if(mode==='water'&&!m.water.requested){target=work.querySelector('.sample-rack');message='Match the custody slip and load the control and sample.';}
   }
   if(inScene&&!target&&!message){
@@ -997,7 +1053,7 @@ function guideShift(){
       mail:['mailRows','Open the latest work order.'],
       dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.'],
       fax:['nightFaxDigits','Dial the extension, then keep the receipt.'],
-      lunch:['lunchVent','Give the break room a chance to air out.'],
+      lunch:['lunchVent','Take your lunch break. Switch on the fan, then wait until your break ends.'],
       incident:['fileIncident','File the signed incident report when it returns.']
     };
     const assemblyHints={
@@ -1011,12 +1067,19 @@ function guideShift(){
     const cue=mode==='assembly'&&assemblyTarget?[assemblyTarget,assemblyHints[assemblyTarget]]:workHints[mode];
     if(cue&&visibleTool(cue[0])){target=$(cue[0]);message=cue[1];}
   }
-  if(activeTool!==target){if(activeTool)activeTool.classList.remove('night-next');if(target)target.classList.add('night-next');activeTool=target;}
+  if(activeTool!==target){if(activeTool)activeTool.classList.remove('night-next');if(target){
+    target.classList.add('night-next');
+    if(target.closest('#workbody')){
+      const box=target.getBoundingClientRect(),view=work.getBoundingClientRect();
+      if(box.bottom>view.bottom||box.top<view.top)target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+  }activeTool=target;}
   if(hint.textContent!==message)hint.textContent=message;
   hint.hidden=!message;
 }
 function shiftDay(){
   const r=rotation();
+  if(r.shiftDay&&!r.shiftDay.closed){r.shiftDay.lunchRequired=true;r.shiftDay.lunchDone=!!r.lunch?.done;}
   if(!r.shiftDay){
     const day=NightShift.initial();
     if(s.debrief?.duty)day.files.push('safety');
@@ -1075,8 +1138,25 @@ document.querySelector('header>div').insertBefore(shiftLogButton,$('rotationButt
 const restartShift=$('restart').onclick;
 $('restart').onclick=()=>{
   restartShift();
-  if(!live){night.hidden=true;mission.hidden=true;hint.hidden=true;shiftLogButton.hidden=true;}
+  if(!live){night.hidden=true;mission.hidden=true;hint.hidden=true;shiftLogButton.hidden=true;dayChecklist.hidden=true;}
 };
+const dayChecklist=document.createElement('aside');
+dayChecklist.id='dayChecklist';dayChecklist.hidden=true;dayChecklist.setAttribute('aria-label','Before you clock out');
+$('office').append(dayChecklist);
+function syncDayChecklist(){
+  dayChecklist.hidden=!live||!rotation().atDesk||shiftDay().closed;
+  if(dayChecklist.hidden)return;
+  const day=shiftDay(),checks=NightShift.progress(day,rotation().elapsed).checks;
+  const labels={time:'Stay until 5',file:'Agency assignment',orders:'Work orders '+Math.min(day.orders.length,3)+'/3',fax:'Fax receipt',routine:'Desk service',reports:'Incident reports',lunch:'Lunch break'};
+  const html='<b>BEFORE YOU CLOCK OUT</b><ul>'+Object.entries(labels).map(([key,label])=>'<li data-done="'+checks[key]+'"><span>'+(checks[key]?'✓':'□')+'</span> '+label+'</li>').join('')+'</ul>';
+  if(dayChecklist.innerHTML!==html)dayChecklist.innerHTML=html;
+}
+document.addEventListener('keydown',event=>{if(live&&!work.hidden&&work.dataset.mode==='lunch'&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();}},true);
+document.addEventListener('click',event=>{
+  if(!live||work.hidden||work.dataset.mode!=='lunch'||rotation().lunch?.done)return;
+  if(event.target.closest('#lunchVent,#nightAudio,#full,.main-case-link'))return;
+  event.preventDefault();event.stopImmediatePropagation();
+},true);
 function openShiftLog(){
   const day=shiftDay();
   if(day.closed){showShiftWin();return;}
@@ -1087,7 +1167,8 @@ function openShiftLog(){
     [checks.orders,'Clear three work orders ('+Math.min(day.orders.length,3)+'/3).'],
     [checks.fax,'File at least one fax receipt.'],
     [checks.routine,'Finish one desk-services job.'],
-    [checks.reports,'File any open incident reports.']
+    [checks.reports,'File any open incident reports.'],
+    [checks.lunch,'Take your lunch break.']
   ];
   scene('shift-log','TIMEKEEPING / DESK 004','<section class="night-dispatch clock-out"><p class="dispatch-header">EMPLOYEE 004 / DAILY RECORD</p><h2>Clock-out checklist</h2><ol>'+
     items.map(([done,label])=>'<li data-done="'+done+'"><span aria-hidden="true">'+(done?'✓':'□')+'</span> '+esc(label)+'</li>').join('')+
@@ -1148,8 +1229,8 @@ function beginNightShift(){
   r.watchSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
   nightState=r.watchState||NightWatch.initial(r.elapsed,r.watchSeed);
   renderDeskFault();
-  night.hidden=false;
-  shiftLogButton.hidden=false;
+  night.hidden=!r.atDesk;
+  shiftLogButton.hidden=!r.atDesk;
   showShiftClock();
   if(shiftDay().closed){showShiftWin();return;}
   setNightAudio();
@@ -1182,10 +1263,11 @@ document.addEventListener('click',event=>{
   requestAnimationFrame(guideShift);
 },true);
 setInterval(()=>{
-  if(!live||document.hidden||shiftDay().closed)return;
+  if(!live||!rotation().atDesk||document.hidden||shiftDay().closed)return;
   if(work.hidden||work.dataset.mode!=='lunch')nightStep(workInHand()?'working':'tick');
   deskNotifications();
   syncIncident();
+  syncDayChecklist();
   if($('finishShift')){
     const {checks,ready}=NightShift.progress(shiftDay(),rotation().elapsed);
     $('finishShift').disabled=!ready;

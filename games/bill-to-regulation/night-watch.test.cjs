@@ -116,3 +116,32 @@ test('a desk interruption can run alongside a hall warning and leaves time to re
   assert.equal(near.cue,'near');
   assert.equal(watch.advance(near.state,10800,'check').cue,'cleared');
 });
+
+test('attentive players still get spaced apparitions throughout a full shift',()=>{
+  for(let seed=1;seed<=80;seed++){
+    let state=watch.initial(0,seed),events=[];
+    for(let now=0;now<480000;now+=250){
+      const surprise=watch.surprise(state,now);state=surprise.state;
+      if(surprise.cue)events.push({now,type:surprise.encounter});
+      const step=watch.advance(state,now,['signal','near'].includes(state.phase)?state.response:'working');state=step.state;
+    }
+    assert.ok(events.length>=4&&events.length<=7,`seed ${seed}: ${events.length}`);
+    assert.ok(events[0].now>=45000&&events[0].now<=65000);
+    for(let i=1;i<events.length;i++){assert.ok(events[i].now-events[i-1].now>=55000);assert.notEqual(events[i].type,events[i-1].type);}
+    assert.equal(watch.surprise(state,480000).cue,undefined);
+  }
+});
+
+test('faults cannot starve the apparition clock; saved older shifts migrate safely',()=>{
+  let state={...watch.initial(0,12),phase:'clear'};
+  state=watch.surprise(state,state.surpriseDue).state;
+  const due=state.surpriseDue;
+  const held=watch.surprise(state,due);
+  assert.equal(held.cue,'encounter');
+  const old={...watch.initial(0,15)};delete old.surpriseDue;
+  const migrated=watch.surprise(old,200000);
+  assert.equal(migrated.cue,undefined);
+  assert.ok(migrated.state.surpriseDue>200000);
+  const missed={...state,lastScareAt:due-1000};
+  assert.equal(watch.surprise(missed,due).cue,undefined);
+});
