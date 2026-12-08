@@ -296,7 +296,7 @@ night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span></div>'+
   '<button id="hallCheck" type="button">CHECK HALL</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><p id="nightHint">Check the hall when its light turns amber.</p>';
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Check the hall when its light turns amber.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -323,10 +323,12 @@ function currentDispatch(){
   const r=rotation(),id=agency(),key=id==='safety'?id:id+':'+mini().run;
   const tickets=r.nightDispatches||(r.nightDispatches={});
   if(!tickets[key]){
-    tickets[key]={arrives:r.elapsed+26000,draft:'',sent:false};
+    tickets[key]={arrives:r.elapsed+26000<480000?r.elapsed+26000:Number.MAX_SAFE_INTEGER,draft:'',sent:false};
     save();
   }
-  return {key,ticket:tickets[key],tickets,id};
+  const previous=tickets[key],ticket=NightDispatch.advance(previous,r.elapsed);
+  if(ticket!==previous){tickets[key]=ticket;save();}
+  return {key,ticket,tickets,id};
 }
 function deskDip(){
   const office=$('office');
@@ -336,9 +338,10 @@ function deskDip(){
 }
 function openDispatch(handoff=false,continueHandoff){
   const {key,ticket,tickets,id}=currentDispatch();
-  if(handoff)ticket.arrives=Math.min(ticket.arrives,rotation().elapsed);
-  if(!NightDispatch.ready(ticket,rotation().elapsed))return false;
-  const [sender,line]=NightDispatch.assignments[id];
+  if(!NightDispatch.ready(ticket,rotation().elapsed,handoff))return false;
+  if(handoff&&!ticket.round)ticket.arrives=Math.min(ticket.arrives,rotation().elapsed);
+  const {channel,sender,line,extension,incoming}=NightDispatch.workOrder(id,ticket);
+  if(channel==='fax')return openNightFax(tickets,key,sender,extension,continueHandoff,incoming);
   scene('dispatch','INTERNAL MAIL / OUTBOX',
     '<section class="night-dispatch"><p class="dispatch-header">TO: '+esc(sender)+'</p>'+
     '<h2>Confirm the handoff</h2><p>The records system rejects changed wording. Type this line exactly and send it.</p>'+
@@ -354,7 +357,7 @@ function openDispatch(handoff=false,continueHandoff){
   });
   $('dispatchForm').onsubmit=event=>{
     event.preventDefault();
-    const result=NightDispatch.submit(tickets[key],line,input.value,CopyCheck.check);
+    const result=NightDispatch.submit(tickets[key],line,input.value,CopyCheck.check,rotation().elapsed);
     tickets[key]=result.ticket;
     save();
     if(!result.ok){
@@ -375,6 +378,95 @@ function openDispatch(handoff=false,continueHandoff){
   input.focus();
   return true;
 }
+let faxView=null;
+function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
+  faxView={key,tickets,sender,extension,continueHandoff,incoming};
+  const ticket=tickets[key];
+  if(incoming&&!ticket.faxPhase){
+    ticket.faxPhase='receiving';
+    ticket.faxUntil=rotation().elapsed+4500;
+    save();
+    beep('printer');
+  }
+  const phase=ticket.faxPhase||'new';
+  const busy=phase==='busy'||phase==='sending';
+  scene('fax',incoming?'INCOMING FAX / DESK 004':'OUTGOING FAX / DESK 004','<section class="night-dispatch fax-work">'+
+    '<p class="dispatch-header">ROUTING SLIP / '+esc(sender)+'</p><h2>'+(incoming?'Collect the incoming records copy':'Send the records copy')+'</h2>'+
+    '<p>'+(incoming?'The routing copy belongs in this case file.':'Dial the extension on the routing slip. Keep the confirmation with this file.')+'</p>'+
+    '<blockquote>FAX EXT. <b>'+esc(extension)+'</b></blockquote>'+
+    (phase==='receipt'?'<button id="fileNightFax" type="button">'+(incoming?'File incoming cover sheet':'File transmission receipt')+'</button>':
+      incoming?'<p role="status">Receiving. Wait for the cover sheet to print.</p>':
+      '<form id="nightFaxForm"><label for="nightFaxDigits">Fax extension</label><input id="nightFaxDigits" inputmode="numeric" maxlength="4" autocomplete="off">'+
+      '<button type="submit" '+(busy?'disabled':'')+'>'+(phase==='retry'?'Redial':'Send fax')+'</button>'+
+      '<p id="nightFaxStatus" role="status">'+(phase==='busy'?'Busy signal. Leave the form here while the line clears.':phase==='sending'?'Sending. You can work at the desk while the fax runs.':'')+'</p></form>')+
+    '</section>');
+  work.dataset.faxPhase=phase;
+  function send(action,value=''){
+    const result=NightDispatch.fax(tickets[key],extension,action,value,rotation().elapsed);
+    tickets[key]=result.ticket;
+    save();
+    if(!result.ok){if(result.message)$('nightFaxStatus').textContent=result.message;return;}
+    if(action==='file'){
+      faxView=null;
+      leaveWork();
+      if(continueHandoff)continueHandoff();
+      receipt('FAX RECEIPT FILED');
+      return;
+    }
+    if(tickets[key].faxPhase==='busy')window.OfficeAudio.play('fax-busy',1.15);
+    else beep('printer');
+    openNightFax(tickets,key,sender,extension,continueHandoff,incoming);
+  }
+  if($('nightFaxForm')){
+    $('nightFaxDigits').value=ticket.draft||'';
+    $('nightFaxDigits').oninput=()=>{tickets[key].draft=$('nightFaxDigits').value;save();};
+    $('nightFaxForm').onsubmit=event=>{event.preventDefault();send('send',$('nightFaxDigits').value);};
+  }else if($('fileNightFax'))$('fileNightFax').onclick=()=>send('file');
+  return true;
+}
+function openLunch(){
+  const r=rotation(),lunch=r.lunch||(r.lunch={}),now=r.elapsed;
+  if(now<180000||lunch.done)return;
+  scene('lunch','BREAK ROOM / 12:00','<section class="lunchroom">'+
+    '<img src="assets/night-lunchroom.webp" width="800" height="450" alt="A coworker eats cooked fish and broccoli in the break room.">'+
+    '<div class="lunch-copy"><h2>Lunch break</h2><p>“I only put it in for two minutes,” your coworker says. The whole room smells like fish and broccoli.</p>'+
+    '<button id="lunchVent" type="button">Switch on the extractor fan</button>'+
+    '<p id="lunchStatus" role="status"></p></div></section>');
+  $('lunchVent').onclick=()=>{
+    if(!lunch.ventUntil){
+      lunch.ventUntil=r.elapsed+7500;
+      beep('latch');
+      save();
+      syncLunch();
+    }else if(r.elapsed>=lunch.ventUntil){
+      lunch.done=true;
+      save();
+      leaveWork();
+      receipt('BREAK OVER / BACK TO YOUR DESK');
+    }
+  };
+  syncLunch();
+}
+function syncLunch(){
+  const r=rotation(),lunch=r.lunch;
+  const available=r.elapsed>=180000&&!lunch?.done;
+  $('lunchBreak').hidden=!available;
+  if(!available)return;
+  if(!lunch?.announced){
+    r.lunch={...lunch,announced:true};
+    window.OfficeAudio.play('latch',.7);
+    save();
+  }
+  const button=$('lunchVent'),status=$('lunchStatus');
+  if(!button||!status||!r.lunch.ventUntil)return;
+  const remaining=Math.ceil((r.lunch.ventUntil-r.elapsed)/1000);
+  const wait=remaining>0;
+  button.disabled=wait;
+  button.textContent=wait?'Extractor running':'Back to your desk';
+  const message=wait?'Airing out the room… '+remaining+'s':'The air clears. Your inbox can’t say the same.';
+  if(status.textContent!==message)status.textContent=message;
+}
+$('lunchBreak').onclick=openLunch;
 $('nightMail').onclick=()=>openDispatch();
 const moveHandoff=$('doorNext').onclick;
 $('doorNext').onclick=()=>{if(!openDispatch(true,moveHandoff))moveHandoff();};
@@ -398,8 +490,19 @@ function deskNotifications(){
     if(!work.hidden&&work.dataset.mode==='dispatch')deskDip();
     dispatchDimAt=null;
   }
-  const {ticket}=currentDispatch();
+  const {ticket,id}=currentDispatch();
+  const {channel}=NightDispatch.workOrder(id,ticket);
   const pending=NightDispatch.ready(ticket,now);
+  $('nightMail').textContent=channel==='fax'?'OPEN FAX WORK ORDER':'OPEN WORK ORDER';
+  if(faxView&&!work.hidden&&work.dataset.mode==='fax'){
+    const visiblePhase=work.dataset.faxPhase;
+    const phase=faxView.tickets[faxView.key].faxPhase||'new';
+    if(visiblePhase!==phase){
+      const {tickets,key,sender,extension,continueHandoff,incoming}=faxView;
+      openNightFax(tickets,key,sender,extension,continueHandoff,incoming);
+    }
+  }
+  syncLunch();
   $('nightMail').hidden=!pending;
   const rangForDispatch=pending&&!ticket.announced;
   if(rangForDispatch){
@@ -538,7 +641,9 @@ function guideShift(){
       field:['inspectionSwitch','Run the test from the adopted rule.'],
       legal:['courtLinkPocket','Attach the records that support the agency’s explanation.'],
       mail:['mailRows','Open the latest work order.'],
-      dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.']
+      dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.'],
+      fax:['nightFaxDigits','Dial the extension, then keep the receipt.'],
+      lunch:['lunchVent','Give the break room a chance to air out.']
     };
     const assemblyHints={
       returnPocket:'Clip the test result into the case file.',
@@ -574,7 +679,7 @@ document.addEventListener('click',event=>{
 },true);
 setInterval(()=>{
   if(!live||document.hidden)return;
-  nightStep('tick');
+  if(work.hidden||work.dataset.mode!=='lunch')nightStep('tick');
   deskNotifications();
   guideShift();
 },400);

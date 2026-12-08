@@ -8,18 +8,55 @@
     passport: ['Records Desk', 'Passport Services: Return the original records in a separate envelope.']
   });
 
+  const extensions={safety:'0412',weather:'0931',water:'0714',passport:'0642'};
+  const followups={
+    safety:'Case FSA-004: Retain the dated test report and the signed transmittal.',
+    weather:'Weather Desk: Add the observation time to the retained bulletin.',
+    water:'Permit E-04: Keep the control reading with the field results.',
+    passport:'Passport Services: Log the mailroom receipt before closing the file.'
+  };
+
   function ready(ticket, now, handoff = false) {
-    return !ticket.sent && (handoff || now >= ticket.arrives);
+    return !ticket.sent && ((handoff && !ticket.round) || now >= ticket.arrives);
   }
 
-  function submit(ticket, expected, reply, checker) {
+  function advance(ticket, now){
+    if(ticket.sent&&ticket.nextArrival===undefined)return {...ticket,nextArrival:now+48000};
+    if(ticket.sent&&now>=ticket.nextArrival&&now<480000){
+      return {round:(ticket.round||0)+1,arrives:now,draft:'',sent:false};
+    }
+    if(ticket.faxUntil&&now>=ticket.faxUntil){
+      return {...ticket,faxUntil:null,faxPhase:ticket.faxPhase==='sending'||ticket.faxPhase==='receiving'?'receipt':'retry'};
+    }
+    return ticket;
+  }
+
+  function workOrder(id,ticket){
+    const round=ticket.round||0;
+    if(round%2)return {channel:'fax',sender:assignments[id][0],extension:extensions[id],incoming:round%4===3};
+    return {channel:'email',sender:assignments[id][0],line:round%4===0?assignments[id][1]:followups[id]};
+  }
+
+  function finish(ticket,now){
+    return {...ticket,draft:'',sent:true,nextArrival:now+46000};
+  }
+
+  function fax(ticket,extension,action,number,now){
+    if(action==='file'&&ticket.faxPhase==='receipt')return {ok:true,ticket:finish(ticket,now)};
+    if(ticket.faxUntil||ticket.faxPhase==='receipt')return {ok:false,ticket};
+    if(number!==extension)return {ok:false,ticket:{...ticket,draft:number},message:'Use the extension on the routing slip.'};
+    const first=!ticket.faxPhase;
+    return {ok:true,ticket:{...ticket,draft:number,faxPhase:first?'busy':'sending',faxUntil:now+(first?7000:4500)}};
+  }
+
+  function submit(ticket, expected, reply, checker, now=0) {
     if (ticket.sent) return {ticket, ok: true};
     const verdict = checker(expected, reply);
     if (!verdict.ok) return {...verdict, ticket: {...ticket, draft: reply}};
-    return {ok: true, ticket: {...ticket, draft: '', sent: true}};
+    return {ok: true, ticket: finish(ticket, now)};
   }
 
-  const api = {assignments, ready, submit};
+  const api = {assignments, ready, submit, advance, workOrder, fax};
   if (typeof module !== 'undefined') module.exports = api;
   else root.NightDispatch = api;
 })(typeof window === 'undefined' ? globalThis : window);

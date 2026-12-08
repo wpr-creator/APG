@@ -300,3 +300,14 @@
 @media (prefers-reduced-motion: reduce) {
   #office.dispatch-dip::before, #office.dispatch-dip .night-dispatch { animation: none; }
 }
+
+#office #lunchBreak { grid-column: 1 / -1; border-color: #a2a477; color: #dce0a3; }
+#office #lunchBreak[hidden] { display: none; }
+.lunchroom { position: relative; isolation: isolate; background: #191e16; min-height: 100%; }
+.lunchroom img { display: block; width: 100%; max-height: 35vh; object-fit: cover; object-position: center 84%; image-rendering: pixelated; }
+.lunch-copy { padding: .75rem 1.15rem 1rem; background: linear-gradient(115deg,#313a21,#1b231a); color: #eee8ce; }
+.lunch-copy h2 { margin: 0; color: #e8d4a2; }
+.lunch-copy p { margin: .45rem 0; }
+.lunch-copy button { padding: .45rem .65rem; }
+#lunchStatus { color: #d7de9b; }
+.fax-work button { min-height: 2.3rem; }

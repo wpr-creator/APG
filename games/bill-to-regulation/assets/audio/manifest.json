@@ -115,6 +115,12 @@
       "seconds": 0.58,
       "loop": false,
       "peak": 0.1898
+    },
+    {
+      "name": "fax-busy",
+      "seconds": 1.25,
+      "loop": false,
+      "peak": 0.3598
     }
   ]
 }

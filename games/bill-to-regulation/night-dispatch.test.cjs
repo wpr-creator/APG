@@ -25,3 +25,33 @@ test('exact replies clear the handoff and rejected replies retain the draft',()=
   assert.equal(accepted.ticket.draft,'');
   assert.equal(accepted.ticket.sent,true);
 });
+
+test('email and fax recur while the shift is running and wait states survive reopening',()=>{
+  const initial={arrives:26000,draft:'',sent:false};
+  const [,line]=dispatch.assignments.water;
+  let ticket=dispatch.submit(initial,line,line,check,30000).ticket;
+  assert.equal(dispatch.advance(ticket,75999),ticket);
+  ticket=dispatch.advance(ticket,76000);
+  const order=dispatch.workOrder('water',ticket);
+  assert.equal(order.channel,'fax');
+  assert.equal(dispatch.fax(ticket,order.extension,'send','1111',76000).ok,false);
+  ticket=dispatch.fax(ticket,order.extension,'send',order.extension,76000).ticket;
+  assert.equal(ticket.faxPhase,'busy');
+  assert.equal(dispatch.advance(ticket,82999).faxPhase,'busy');
+  ticket=dispatch.advance(ticket,83000);
+  ticket=dispatch.fax(ticket,order.extension,'send',order.extension,83000).ticket;
+  assert.equal(ticket.faxPhase,'sending');
+  ticket=dispatch.advance(ticket,87500);
+  assert.equal(ticket.faxPhase,'receipt');
+  ticket=dispatch.fax(ticket,order.extension,'file','',87500).ticket;
+  assert.equal(dispatch.workOrder('water',dispatch.advance(ticket,133500)).channel,'email');
+  assert.equal(dispatch.advance(ticket,480000),ticket);
+});
+
+test('the next fax cycle can be incoming and its cover sheet is fileable after the wait',()=>{
+  let ticket={round:3,arrives:0,sent:false,faxPhase:'receiving',faxUntil:4500};
+  assert.equal(dispatch.workOrder('safety',ticket).incoming,true);
+  ticket=dispatch.advance(ticket,4500);
+  assert.equal(ticket.faxPhase,'receipt');
+  assert.equal(dispatch.fax(ticket,'0412','file','',4500).ticket.sent,true);
+});
