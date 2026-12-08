@@ -46,7 +46,6 @@
     <nav class="controls" aria-label="Classroom display controls">
       <button type="button" data-period="1A" aria-pressed="true">1A</button>
       <button type="button" data-period="2B" aria-pressed="false">2B</button>
-      <button type="button" id="sound" aria-pressed="false">Enable bell sound</button>
       <button type="button" id="fullscreen">Full screen</button>
     </nav>
   </header>
@@ -66,45 +65,34 @@
   const grid = document.getElementById('grid');
   const notice = document.getElementById('notice');
   const fullscreen = document.getElementById('fullscreen');
-  const sound = document.getElementById('sound');
   const ns = 'http://www.w3.org/2000/svg';
   let period = '1A';
   let request = 0;
   let pending = false;
   let seen = null;
   let audio, bellOutput, nextStrike = 0;
-  let soundOn = false;
-
-  async function toggleSound() {
-    if (soundOn) {
-      soundOn = false;
-      bellOutput.gain.setValueAtTime(0, audio.currentTime);
-      await audio.close();
-      audio = null;
-    } else {
-      try {
-        if (!audio) {
-          const Audio = window.AudioContext || window.webkitAudioContext;
-          audio = new Audio();
-          bellOutput = audio.createGain();
-          bellOutput.gain.value = 0;
-          bellOutput.connect(audio.destination);
-        }
-        await audio.resume();
-        nextStrike = audio.currentTime;
-        bellOutput.gain.setValueAtTime(0.75, nextStrike);
-        soundOn = true;
-      } catch (_) {
-        sound.textContent = 'Bell sound unavailable';
-        return;
+  async function unlockAudio(event) {
+    if (!event.isTrusted) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    try {
+      if (!audio) {
+        audio = new Audio();
+        bellOutput = audio.createGain();
+        bellOutput.gain.value = 0.75;
+        bellOutput.connect(audio.destination);
       }
+      if (audio.state !== 'running') await audio.resume();
+    } catch (_) {
+      // A later interaction can retry if the browser still blocks audio.
     }
-    sound.setAttribute('aria-pressed', String(soundOn));
-    sound.textContent = soundOn ? 'Mute bell' : 'Enable bell sound';
   }
 
+  document.addEventListener('click', unlockAudio, true);
+  document.addEventListener('keydown', unlockAudio, true);
+
   function ring(count) {
-    if (!count || !soundOn || audio.state !== 'running' || document.hidden) return;
+    if (!count || audio?.state !== 'running' || document.hidden) return;
     nextStrike = Math.max(nextStrike, audio.currentTime + 0.025);
     for (let i = 0; i < count; i++, nextStrike += 0.72) {
       for (const [frequency, volume, decay] of [[230,.085,2.4],[460,.078,1.85],[553,.038,1.23],[920,.032,.81],[1178,.020,.44]]) {
@@ -138,11 +126,6 @@
     seen = current;
     ring(count);
   }
-
-  sound.addEventListener('click', async () => {
-    sound.disabled = true;
-    try { await toggleSound(); } finally { sound.disabled = false; }
-  });
 
   function bell(lesson, done, open) {
     const span = document.createElement('span');
