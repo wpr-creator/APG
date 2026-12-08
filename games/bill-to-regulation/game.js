@@ -612,7 +612,7 @@ miniAct=function(type,p={},after){
   return closeShift(type,p,after);
 };
 const selectShift=chooseAgency;
-chooseAgency=function(id){rotation().atDesk=true;selectShift(id);night.hidden=false;shiftLogButton.hidden=false;currentDispatch();syncDayChecklist();guideShift();save();};
+chooseAgency=function(id){rotation().atDesk=true;selectShift(id);renderDeskFault();night.hidden=false;shiftLogButton.hidden=false;currentDispatch();syncDayChecklist();guideShift();save();};
 let lastMailKey='',nextPhoneRing=0;
 function syncReplyClock(ticket,now){
   const clock=$('replyClock');
@@ -983,8 +983,8 @@ function guideShift(){
   if(!live)return;
   const inScene=!work.hidden,mode=work.dataset.mode;
   let target='',message='';
-  const urgent=['signal','near'].includes(nightState.phase);
-  const fault=rotation().deskFault;
+  const urgent=rotation().atDesk&&['signal','near'].includes(nightState.phase);
+  const fault=rotation().atDesk&&rotation().deskFault;
   $('office').dataset.taskPriority=urgent?'warning':fault?'interruption':'work';
   if(urgent){
     target=$({check:'hallCheck',reset:'terminalReset',stop:'printerStop'}[nightState.response]);
@@ -1224,11 +1224,12 @@ function showShiftWin(){
 }
 const nightStart=$('start').onclick;
 function beginNightShift(){
+  rotation().atDesk=false;
   nightStart();
   const r=rotation();
   r.watchSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
   nightState=r.watchState||NightWatch.initial(r.elapsed,r.watchSeed);
-  renderDeskFault();
+  faultPanel.hidden=true;
   night.hidden=!r.atDesk;
   shiftLogButton.hidden=!r.atDesk;
   showShiftClock();
