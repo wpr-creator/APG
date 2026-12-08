@@ -186,3 +186,9 @@ Clock-out requires the full simulated 9-to-5 shift, one completed agency file, t
 The Easter egg opens on a retro time-card title screen and fades into the office when the player clocks in. Original synthesized musical cues mark clock-in, hallway movement, and successful clock-out. Audio follows the existing mute preference and begins on user interaction. The ending includes a personnel scorecard with the actual numbers of files, work orders, desk jobs, and incident reports completed that shift.
 
 The Easter egg’s player-facing name is **260 Days at Work**. The number is the scheduled weekdays in 52 five-day workweeks before holidays or time off. Existing Easter egg URLs and saves still work.
+
+## December 7 feeder, case progress, and notebook polish
+
+Red Tape’s feeder has a working corner rotation handle, visible slide and tilt inputs, and full arrow-key operation. Enter feeds the sheet, and the position and angle are readable without guessing from the image. New games collate paper at a single desk. Workload quantities and interruptions remain seeded. Clipboard and dropped text are blocked on the main game page without affecting game drag-and-drop.
+
+Completed sections show a concrete result under Case Progress and a five-second active countdown before the next desk accepts input. The grey office and board reserve strong red for return work and the case-closed stamp. The final notebook shows a distinct icon, term and definition on each note, beside a scrollable board with reference controls. Students can drag notes to file, reorder or return them, or use the click and keyboard controls. Pickup and filing have distinct chimes. Clicks, errors, subdued clock ticks and a case-closed cue use original synthesized sounds. A passing notebook still sends the existing final-only classroom completion signal.

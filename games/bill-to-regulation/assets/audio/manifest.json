@@ -139,6 +139,48 @@
       "seconds": 2.75,
       "loop": false,
       "peak": 0.2809
+    },
+    {
+      "name": "click",
+      "seconds": 0.075,
+      "loop": false,
+      "peak": 0.2278
+    },
+    {
+      "name": "office-error",
+      "seconds": 0.27,
+      "loop": false,
+      "peak": 0.2034
+    },
+    {
+      "name": "office-tick",
+      "seconds": 0.19,
+      "loop": false,
+      "peak": 0.3276
+    },
+    {
+      "name": "case-closed",
+      "seconds": 3.2,
+      "loop": false,
+      "peak": 0.3041
+    },
+    {
+      "name": "note-lift",
+      "seconds": 0.17,
+      "loop": false,
+      "peak": 0.107
+    },
+    {
+      "name": "note-file",
+      "seconds": 0.36,
+      "loop": false,
+      "peak": 0.1253
+    },
+    {
+      "name": "office-tock",
+      "seconds": 0.18,
+      "loop": false,
+      "peak": 0.3299
     }
   ]
 }
