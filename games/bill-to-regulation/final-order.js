@@ -1,32 +1,21 @@
 (function (root) {
   'use strict';
 
-  // Keep the six original IDs so a notebook already in progress can be resumed.
+  // Stable representative IDs let old notebooks migrate without resetting the case.
   const steps = Object.freeze([
-    ['📜', 'Delegation', 'Congress passes a law giving FDA the job and setting its limits.'],
-    ['📝', 'Proposed rule', 'FDA researches the issue and publishes a draft requirement.'],
-    ['✉', 'Public comment', 'People and organizations submit evidence, objections, or suggestions.'],
-    ['🗞', 'Final rule', 'FDA considers the record, explains its decision, and publishes the final requirement.'],
-    ['⚙', 'Implementation', 'FDA plans how to carry out the rule and companies make the required changes.'],
-    ['🔍', 'Compliance and enforcement', 'FDA inspects products and follows up when it finds violations.'],
-    ['📊', 'Public problem', 'Survey data and store displays put youth vaping on the public agenda.'],
-    ['🧾', 'Civil fine', 'FDA issues a fine where authorized after documenting a violation and giving the company a chance to respond.']
+    ['📜', 'Pass the law', 'Congress passes the law and grants DELEGATED AUTHORITY. FDA uses DISCRETIONARY AUTHORITY within that law.'],
+    ['📝', 'Draft the rule', 'FDA researches the problem and publishes a PROPOSED RULE.'],
+    ['✉', 'Hear feedback and revise', 'PUBLIC COMMENTS bring evidence and problems. FDA considers them, revises or explains what it keeps. Comments are not votes.'],
+    ['⚙', 'Finalize and put into practice', 'FDA publishes the final REGULATION. IMPLEMENTATION prepares FDA and companies to follow it. The effective date and company compliance deadline have different jobs.'],
+    null,
+    ['🔍', 'Check and correct', 'COMPLIANCE MONITORING checks the requirements. ENFORCEMENT addresses actual violations and checks the fix. A FINE applies only when justified and authorized.']
   ]);
   const clues = Object.freeze([
-    'Congress assigns the job',
-    'FDA publishes a draft',
-    'People send evidence',
-    'FDA publishes requirements',
-    'Put the rule to work',
-    'Inspect and follow up',
-    'Youth vaping raises concern',
-    'A confirmed violation costs'
+    'Congress gives FDA its assignment', 'Research and publish a PROPOSED RULE',
+    'Consider PUBLIC COMMENTS and explain changes', 'Publish the REGULATION and carry it out', null,
+    'Check the rule and correct actual violations'
   ]);
-  function sequence(state) {
-    const order = [6, 0, 1, 2, 3, 4, 5];
-    if (state.story.case.penalty) order.push(7);
-    return order;
-  }
+  function sequence(){return [0,1,2,3,5];}
 
   function shuffled(state, draw) {
     const order = sequence(state);
@@ -40,7 +29,12 @@
 
   function alphabetical(state){return sequence(state).slice().sort((a,b)=>steps[a][1].localeCompare(steps[b][1]));}
 
-  function slots(state){const ids=sequence(state),saved=state.finalOrder||[];return ids.map((_,i)=>ids.includes(saved[i])?saved[i]:null);}
+  function slots(state){
+    const ids=sequence(state),saved=state.finalOrder||[];
+    if(state.finalOrderVersion===2)return ids.map((_,i)=>ids.includes(saved[i])&&saved.indexOf(saved[i])===i?saved[i]:null);
+    const mapped=[];for(const id of saved){const next=({0:0,1:1,2:2,3:3,4:3,5:5,7:5})[id];if(next!==undefined&&!mapped.includes(next))mapped.push(next);}
+    return ids.map((_,i)=>mapped[i]??null);
+  }
   function place(state,id,index){
     const order=slots(state);if(!sequence(state).includes(id))return order;
     const old=order.indexOf(id),target=Number.isInteger(index)?index:(old>=0?old:order.indexOf(null));

@@ -287,3 +287,7 @@ Copy checker ignores leading/trailing/repeated whitespace and spaces before punc
 
 December 8 — password finishes once
 All password requirements appear together. First submission satisfying that fixed list completes the task; no surprise rules or extra submissions. Older partial password saves also complete on one valid submission. Retains live character/digit counters and forgiving copy spaces. 189 tests plus site/search checks pass.
+
+December 8 — five lesson stages and explicit setback returns
+Final notebook follows Lesson 2.4’s five groups: Pass the law; Draft the rule; Hear feedback and revise; Finalize and put into practice; Check and correct. Publication/implementation are grouped; an actual fine stays within checking/correction, not a mandatory extra stage. Legacy notebook cards migrate in relative order, grouping duplicates without clearing the case; already-earned success remains valid. Certificate agrees with the five stages.
+Setbacks show why the file came back and where to return. After the correction, a named return button waits for the student rather than automatically advancing. Effective-date clock retains its existing behavior. Guest browser verified five-card certificate, one-screen layout, and correction → explicit return → saved draft work. 191 tests and course/search checks pass; no student writes.

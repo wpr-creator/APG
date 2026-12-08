@@ -597,3 +597,9 @@ body main>header h1{color:#e53226}
   .notebook-screen .horizontal-notebook .order-inbox .notebook-entry b{font-size:12px}
   .notebook-screen #notebookDrop li.process-tray{padding-top:6px;padding-bottom:35px}
 }
+/* Lesson 2.4 groups the record into five stages, retaining horizontal trays. */
+.notebook-screen #notebookLoose .order-inbox{grid-template-columns:repeat(3,minmax(0,1fr))}
+.return-explanation{padding:12px 16px;border-left:6px solid #a53528;background:#f4ead5;margin:8px 0 16px;font:15px/1.4 system-ui,sans-serif}
+.return-explanation h3{font-size:18px;margin:0 0 6px}.return-explanation p{margin:6px 0}
+.certificate-route{text-transform:uppercase;flex-wrap:wrap}
+@media(min-width:750px) and (min-height:560px){.notebook-screen #notebookLoose .order-inbox{grid-template-columns:repeat(3,minmax(0,1fr))}}
