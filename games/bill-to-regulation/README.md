@@ -295,3 +295,6 @@ Setbacks show why the file came back and where to return. After the correction, 
 December 8 — urgent bonus-game invitation and copying polish
 After END reveals the feet-up desk, a foreground URGENT notice offers 260 Days at Work with CLOCK IN or Stay at this desk. Opens once per completed case; after-hours button can reopen it. Guest mode remains guest; bonus game remains separate from lesson completion. Browser verified notice, dismissal, reopening and CLOCK IN reaching the job-selection title.
 Shared copy checker now accepts spacing around sentence punctuation and straight/curly keyboard quotes and dashes. Still rejects missing punctuation, spelling and capitalization changes. Returns raw typed-character positions so 260 Days selects the correct error even after extra spaces. Both games load the new checker. 192 game tests and site/search checks pass; no student-record writes.
+
+December 8 — immediate setback return (supersedes correction-first checkpoint)
+Random send-back notices explain why, then immediately enable the named RETURN TO button. No repeated typing/sorting/stamping or task cue appears. Previous assignment and its actual progress remain saved; substantive campaign work and effective-date clock remain. 192 tests pass, guest browser verified zero repeated work then return to draft assignment.
