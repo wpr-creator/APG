@@ -26,3 +26,65 @@ header{flex-wrap:wrap}#processMeter{flex:0 0 100%;width:100%;padding-top:5px;fon
 .glass{background:none;box-shadow:inset 0 0 45px #0005,inset 0 0 6px #b6e4a722}.monitor,.word-app,.docket-app,.mail-app,.radar-map,.analyzer-display,.radio-display{position:relative;isolation:isolate}.monitor:after,.word-app:after,.docket-app:after,.mail-app:after,.radar-map:after,.analyzer-display:after,.radio-display:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:15;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(0,0,0,.10) 4px 5px);border-radius:inherit}.sheet,.call,.lab-tape{background:#c5cfad}.stack{background:#b4c29e}.routing-table,.assembly-table,.revision-desk,.schedule-board,.legal-table{background:linear-gradient(130deg,#41543a,#2e402a)}.passport-workbench{background:linear-gradient(130deg,#435335,#303f29)}
 
 .main-case-link{color:inherit;text-decoration:none;border:1px solid currentColor;padding:7px 10px;font-size:11px;display:inline-block}
+
+/* The night desk uses a warm utility light against the green workstation. */
+#nightConsole {
+  position: absolute; z-index: 32; right: 1rem; bottom: 1rem;
+  display: grid; grid-template-columns: 1fr auto; gap: .4rem;
+  width: min(17rem, 42vw); padding: .65rem;
+  color: #e9d9ad; background: #141911;
+  border: 2px solid #7d7656; box-shadow: 0 7px 18px #000a;
+}
+#nightConsole[hidden], #nextDeskAction[hidden] { display: none; }
+.night-display, #nightHint { grid-column: 1 / -1; }
+.night-display { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
+.night-led { width: .55rem; height: .55rem; border-radius: 50%; background: #93b788; box-shadow: 0 0 .5rem #afdb96; }
+#nightConsole[data-phase=signal] .night-led, #nightConsole[data-phase=near] .night-led { background: #ffae59; box-shadow: 0 0 .75rem #f4842d; }
+#nightConsole[data-phase=near] .night-led { background: #e77054; }
+#nightConsole button { min-height: 2.25rem; background: #282b20; border: 1px solid #9e936b; color: inherit; font-size: .75rem; }
+#nightConsole button:focus-visible { outline: 2px solid #ffca79; outline-offset: 2px; }
+#nightHint { margin: 0; font-size: .7rem; }
+#nextDeskAction {
+  position: absolute; left: 1rem; bottom: 1rem; z-index: 30;
+  max-width: min(32rem, 50vw); margin: 0; padding: .5rem .7rem;
+  color: #ffe6b0; background: #171810; border-left: .25rem solid #dca05b;
+  font-size: .78rem; pointer-events: none;
+}
+.night-next { outline: 3px solid #ffc374 !important; outline-offset: 3px; box-shadow: 0 0 0 5px #251c0b, 0 0 25px #ed97416b !important; }
+.night-next:focus-visible { outline-color: #fff3d8 !important; }
+#intro .night-briefing { font-size: .8rem; color: #efc386; }
+#office[data-watch=near] .glass { box-shadow: inset 0 0 160px #340c08bd; }
+.hall-camera {
+  position: absolute; z-index: 36; bottom: 9rem; right: 1rem; width: min(24rem, 65vw);
+  margin: 0; border: 4px solid #7d7656; background: #111710; color: #f6d08c;
+  pointer-events: none;
+}
+.hall-camera img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1) brightness(.7); }
+.hall-camera figcaption { padding: .4rem; font-size: .75rem; }
+.hall-figure::after { content: ''; position: absolute; top: 19%; right: 27%; width: 16%; height: 66%; background: #050704; border-radius: 48% 49% 5% 8%; opacity: .76; }
+#hauntLayer .sam-haunt { inset: 0; background: #080805; animation: automaton-close 1.6s both; }
+#hauntLayer .sam-haunt img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 44%; }
+@keyframes automaton-close {
+  0% { opacity: .94; transform: scale(.91); }
+  12%, 65% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.09); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hauntLayer .haunt, #hauntLayer .haunt img, .night-next { animation: none !important; transform: none !important; }
+}
+#office .wallclock { top: 15%; }
+#office #phone .receiver {
+  background: url('assets/desk-handset.webp') center / 100% 100% no-repeat;
+  filter: saturate(.6) brightness(.77);
+  border: 0;
+  box-shadow: none;
+}
+#office #phone .receiver::before, #office #phone .receiver::after { display: none; }
+#courier .head, #courier .shoulders { display: none; }
+#courier::before {
+  content: ''; position: absolute; inset: -1rem -1.75rem 0;
+  background: url('assets/night-courier.webp') center bottom / contain no-repeat;
+  filter: brightness(.73) drop-shadow(0 .25rem .5rem #000a);
+  pointer-events: none;
+}
+#courier #delivery { background: #bbb291; color: #26291b; border-color: #76684c; }

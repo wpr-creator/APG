@@ -159,9 +159,8 @@ const hauntLayer=document.createElement('div');hauntLayer.id='hauntLayer';hauntL
 function routineProp(){const r=routineState();prop.hidden=!r.task;if(!r.task)return;const job=M.jobs[r.task];prop.innerHTML=(r.task==='stamp'?'<img src="assets/ink-stamp.svg" alt="">':r.task==='ribbon'?'<span class="ribbon-spools"><i></i><i></i></span>':r.task==='stack'?'<span class="paper-squares"><i></i><i></i><i></i></span>':'<span class="line-lights"><i></i><i></i><i></i></span>')+'<small>'+job.label+'</small>';}
 function openRoutine(){const r=routineState();if(!r.task)return;const job=M.jobs[r.task];slip.hidden=false;slip.innerHTML='<div class="routine-head"><span>'+job.label+'</span><button id="routinePutBack">PUT BACK</button></div><button id="routineTap" class="routine-action" aria-label="'+job.action+'"><span id="routineArt" class="routine-art '+r.task+'-art"></span><b>'+job.action+'</b></button><div class="routine-marks" id="routineMarks"></div>';$('routinePutBack').onclick=()=>slip.hidden=true;renderRoutineMarks();$('routineTap').onclick=()=>{const next=M.tap(routineState(),rotation().elapsed);rotation().routines=next.s;if(next.done){const msg={stamp:'Incoming mail date-stamped.',ribbon:'Printer ribbon wound.',stack:'Paper stack squared.',switchboard:'Switchboard lights cleared.'}[next.job];if(agency()==='safety')s.record.push(msg);else mini().log.push(msg);save();slip.hidden=true;routineProp();receipt(msg);beep('stamp');}else{save();beep(next.job==='stamp'?'stamp':'key');renderRoutineMarks();}};}
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
-function scareSound(type){if(!audio||!master)return;noise(.3,type==='sam'?.85:.40,type==='sam'?180:700);const o=audio.createOscillator(),g=audio.createGain();o.type=type==='eagle'?'sine':'triangle';o.frequency.setValueAtTime(type==='sam'?90:730,audio.currentTime);o.frequency.exponentialRampToValueAtTime(type==='sam'?240:190,audio.currentTime+.4);g.gain.setValueAtTime(.001,audio.currentTime);g.gain.linearRampToValueAtTime(type==='sam'?.25:.11,audio.currentTime+.025);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.55);o.connect(g);g.connect(master);o.start();o.stop(audio.currentTime+.6);}
-function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<div class="haunt-doorframe"></div><img src="assets/uncle-sam-robot.png" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt="">';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);scareSound(type);setTimeout(()=>h.remove(),type==='eagle'?2300:1800);}
-setInterval(()=>{if(!live||document.hidden||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),false);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();if(e.kind==='scare')showHaunt(e.type);}if(r.events.length)save();},1000);
+function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt="">';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);scareSound(type);setTimeout(()=>h.remove(),type==='eagle'?2300:1800);}
+setInterval(()=>{if(!live||document.hidden||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
 ambience=function(){try{const a=window.OfficeAudio.start();audio=a.context;master=a.bus;window.OfficeAudio.setRoom(agency(),!!quiet());}catch{}};
@@ -169,7 +168,23 @@ beep=function(kind='key'){if(!window.OfficeAudio.play(kind))legacyTone(kind);};
 const agencyWithAudio=chooseAgency;chooseAgency=function(id){agencyWithAudio(id);if(audio)window.OfficeAudio.setRoom(id,!!quiet());};
 const queueWithAudio=beginQuiet;beginQuiet=function(...args){queueWithAudio(...args);if(audio)window.OfficeAudio.setRoom(agency(),true);};
 const releaseWithAudio=readyQuiet;readyQuiet=function(...args){releaseWithAudio(...args);if(audio)window.OfficeAudio.setRoom(agency(),false);};
-scareSound=function(type){const name={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp'}[type];if(!window.OfficeAudio.play(name,1.5))legacyTone('stamp');};
+function scareSound(type){
+  if(nightMuted||!audio||!master)return;
+  const names={sam:'servo',eagle:'ghost-wing',liberty:'door',stamp:'stamp'};
+  window.OfficeAudio.play(names[type],.95);
+  noise(.32,.33,type==='stamp'?240:1100);
+  const tone=audio.createOscillator(),gain=audio.createGain(),time=audio.currentTime;
+  tone.type=type==='sam'?'sawtooth':'triangle';
+  tone.frequency.setValueAtTime(type==='eagle'?840:type==='liberty'?96:168,time);
+  tone.frequency.exponentialRampToValueAtTime(type==='eagle'?230:70,time+.27);
+  gain.gain.setValueAtTime(.001,time);
+  gain.gain.linearRampToValueAtTime(.15,time+.03);
+  gain.gain.exponentialRampToValueAtTime(.001,time+.35);
+  tone.connect(gain).connect(master);
+  tone.start(time);
+  tone.stop(time+.36);
+  tone.onended=()=>{tone.disconnect();gain.disconnect();};
+}
 const actionWithSound=act;act=function(type,p={},after){const ok=actionWithSound(type,p,after);if(ok&&['draft','revise','proposal','issue'].includes(type))beep('disk');return ok;};
 const miniWithSound=miniAct;miniAct=function(type,p={},after){const ok=miniWithSound(type,p,after);if(ok){const effect={scan:'scanner',photo:'latch',calibrate:'scanner',load:'latch',analyze:'printer',stamp:'stamp',dispatch:'paper',transmit:'radio',ack:'receipt',mail:'receipt',request:'radio'}[type];if(effect)beep(effect);if(type==='scan'&&$('documentScanner')){$('documentScanner').classList.add('scan-pass');}if(type==='calibrate'&&$('zeroAnalyzer'))$('zeroAnalyzer').classList.add('calibrated-knob');}return ok;};
 const pickupWithArt=pickup;pickup=function(id,title,sub=''){const b=pickupWithArt(id,title,sub);const icon=/badge|staff/.test(id)?'badge':/control/.test(id)?'control':/sample/.test(id)?'sample':/citizenship/.test(id)?'citizenship':/identity/.test(id)?'identity':/mail|originals/.test(id)?'mail':'file';b.insertAdjacentHTML('afterbegin','<svg class="prop-illustration" viewBox="0 0 120 80" aria-hidden="true"><use href="assets/office-props.svg#'+icon+'"></use></svg>');return b;};
@@ -221,4 +236,156 @@ function updateProcessMeter(){
 new MutationObserver(updateProcessMeter).observe($('office'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-agency','data-mode']});
 $('start').onclick=()=>{ambience();live=true;$('intro').hidden=true;$('play').hidden=false;rotationBoard();eventDue=Date.now()+25000+Math.random()*18000;beep('ring');};$('phone').onclick=()=>{ambience();call();};$('hangup').onclick=()=>{beep('key');hangup();};$('inbox').onclick=()=>{ambience();assignment();};$('binder').onclick=()=>{ambience();binder();};$('printer').onclick=()=>{ambience();takePrinter();};$('monitorFocus').onclick=()=>{ambience();focusComputer();};$('leaveComputer').onclick=()=>{$('computer').classList.remove('focused');beep('key');};$('microphone').onclick=hearing;$('delivery').onclick=openDelivery;$('doorNext').onclick=()=>{$('office').classList.add('travel');renderRoom();beep('paper');setTimeout(()=>$('office').classList.remove('travel'),650);};$('command').onsubmit=e=>{e.preventDefault();const c=$('commandInput').value;$('commandInput').value='';command(c);};document.addEventListener('keydown',e=>{if(!live)return;if(e.key==='Escape'){leaveWork();closePaper();hangup();$('computer').classList.remove('focused');}if(e.target.matches('input,textarea')&&e.key.length===1)beep('key');});document.addEventListener('click',()=>{if(live)beep('key');});$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('office').requestFullscreen();}catch{}};let resetArmed=false;$('restart').onclick=()=>{if(!resetArmed){resetArmed=true;$('restart').textContent='START OVER?';setTimeout(()=>{resetArmed=false;$('restart').textContent='NEW SHIFT';},5000);return;}resetArmed=false;$('restart').textContent='NEW SHIFT';s=C.initial();save();eventNow=null;$('courier').hidden=true;closePaper();hangup();$('computer').classList.remove('focused');$('intro').hidden=false;$('play').hidden=true;live=false;leaveWork();prop.hidden=true;slip.hidden=true;hauntLayer.replaceChildren();$('office').classList.remove('waiting');$('office').dataset.agency='safety';};
 document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend().catch(()=>{});else if(live)audio.resume().catch(()=>{});}});setInterval(()=>{if(!live)return;if(document.hidden){if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.2);return;}if(audio&&master)master.gain.setTargetAtTime(.22,audio.currentTime,.2);if(!quiet()&&Date.now()>nextOffice){nextOffice=Date.now()+9000+Math.random()*10000;for(let k=0;k<4;k++)setTimeout(()=>noise(.035,.035,1800),k*110);}if(s.stage!==visibleStage)return;if(Date.now()>eventDue&&$('call').hidden&&!eventNow&&s.stage<10&&!document.activeElement.matches('input,textarea,select'))delivery();},1000);
+
+// After Hours is separate from the case records. A scare never clears a task or save.
+const night=document.createElement('aside');
+night.id='nightConsole';
+night.hidden=true;
+night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span></div>'+
+  '<button id="hallCheck" type="button">CHECK HALL</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
+  '<p id="nightHint">Check the hall when its light turns amber.</p>';
+$('office').append(night);
+const hint=document.createElement('p');
+hint.id='nextDeskAction';
+hint.hidden=true;
+$('office').append(hint);
+const briefing=document.createElement('p');
+briefing.className='night-briefing';
+briefing.textContent='After-hours shift. Sudden sounds and scares. The next tool is marked in amber.';
+$('start').before(briefing);
+let nightState=NightWatch.initial(rotation().elapsed),nightMuted=false,glimpseTimer,activeTool=null;
+try{nightMuted=localStorage.getItem('apg-after-hours-muted')==='1';}catch{}
+function setNightAudio(){
+  $('nightAudio').textContent=nightMuted?'UNMUTE':'MUTE';
+  $('nightAudio').setAttribute('aria-pressed',nightMuted);
+  window.OfficeAudio.setMuted(nightMuted);
+}
+$('nightAudio').onclick=()=>{
+  nightMuted=!nightMuted;
+  try{localStorage.setItem('apg-after-hours-muted',nightMuted?'1':'0');}catch{}
+  setNightAudio();
+};
+function nightStep(action){
+  const result=NightWatch.advance(nightState,rotation().elapsed,action);
+  nightState=result.state;
+  night.dataset.phase=nightState.phase;
+  $('office').dataset.watch=nightState.phase;
+  const message={signal:'MOTION IN THE HALL',near:'SOMETHING AT THE DOOR',encounter:'SIGNAL LOST',cleared:'HALL CHECKED'}[result.cue];
+  if(message){
+    $('nightAlert').textContent=message;
+    if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.62);
+    if(result.cue==='encounter')showHaunt(result.encounter);
+  }
+  if(result.cue==='cleared'||result.cue==='encounter'){
+    clearTimeout(glimpseTimer);
+    glimpseTimer=setTimeout(()=>{if(nightState.phase==='clear')$('nightAlert').textContent='HALL CLEAR';},3700);
+  }
+  return result.cue;
+}
+$('hallCheck').onclick=()=>{
+  const cleared=nightStep('check')==='cleared';
+  const camera=document.createElement('figure');
+  camera.className='hall-camera';
+  camera.innerHTML='<img src="assets/office-after-hours.png" alt=""><figcaption>HALL CAMERA / '+(cleared?'MOVEMENT CLEARED':'NO MOVEMENT')+'</figcaption>';
+  if(cleared)camera.classList.add('hall-figure');
+  $('office').querySelector('.hall-camera')?.remove();
+  $('office').append(camera);
+  setTimeout(()=>camera.remove(),1600);
+  window.OfficeAudio.play('scanner',.6);
+};
+function visibleTool(id){const el=$(id);return el&&!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible';}
+function guideShift(){
+  if(!live)return;
+  const inScene=!work.hidden,mode=work.dataset.mode;
+  let target='',message='';
+  if(inScene&&mode==='rotation'){
+    target=document.querySelector('.agency-order');
+    message='Choose a shift at Personnel.';
+  }else if(!inScene){
+    if(quiet()){message='The file is processing. You can check the hall while you wait.';}
+    else if(visibleTool('doorNext')){target=$('doorNext');message='Carry the released file to the next desk.';}
+    else if(visibleTool('delivery')){target=$('delivery');message='Open the delivery that just arrived.';}
+    else if($('phone').classList.contains('ringing')){target=$('phone');message='Pick up the ringing phone.';}
+    else if(!activePaper&&$('call').hidden){target=$('inbox');message='Open the assignment in the inbox.';}
+  }else if(['weather','water','passport'].includes(mode)){
+    const next={
+      weather:['fileRadioAck','captureSweep','nextRadar','transmitWeather'],
+      water:['dischargeFile','waterSupervisor'],
+      passport:['mailReceipt','fixPhoto','signPassport','passportMail']
+    };
+    const m=mini();
+    let candidate=next[mode].find(visibleTool);
+    if(mode==='weather'){
+      const w=m.weather;
+      if(w.sweeps&&!w.spotter)candidate='weatherPhone';
+      else if(w.sweeps===2&&!w.zones.length){
+        target=work.querySelector('.radar-grid');message='Mark the warning area on the radar.';candidate=null;
+      }
+    }else if(mode==='water'){
+      const w=m.water;
+      if(!w.control||!w.sample||!w.custody)candidate=null;
+      else if(!w.calibrated)candidate='zeroAnalyzer';
+      else if(!w.requested)candidate='runAnalyzer';
+      else if(w.records)candidate='waterSupervisor';
+    }else{
+      const passport=m.passport;
+      if(!passport.verified.identity||!passport.verified.citizenship)candidate=passport.docs.identity&&passport.docs.citizenship?'documentScanner':'recordsCall';
+      else if(!passport.photo)candidate='fixPhoto';
+      else if(!passport.stamped)candidate='signPassport';
+      else if(!passport.originals)candidate='originalsEnvelope';
+      else if(!passport.packed)candidate='passportMail';
+    }
+    if(candidate&&visibleTool(candidate)){target=$(candidate);message='Next: '+target.textContent.trim().replace(/\s+/g,' ') +'.';}
+    else if(mode==='water'&&!m.water.requested){target=work.querySelector('.sample-rack');message='Match the custody slip and load the control and sample.';}
+  }
+  if(inScene&&!target&&!message){
+    const workHints={
+      routing:['trays','Read the assignment, then put each slip in the matching tray.'],
+      lab:['badgeRack','Assign a qualified lead and collect evidence from the test bay.'],
+      editor:['measureLever','Set the requirement using the evidence in the case file.'],
+      docket:['commentPreview','Open a comment and check what it adds to the record.'],
+      issue:['workbody','Review the evidence and write how the office will respond.'],
+      invoice:['invoiceRows','Flag the charge the contract does not cover.'],
+      schedule:['deferredPocket','Move assignments that cannot fit into the next shift tray.'],
+      hearing:['cameraFeed','Put the requested records on the document camera.'],
+      field:['inspectionSwitch','Run the test from the adopted rule.'],
+      legal:['courtLinkPocket','Attach the records that support the agency’s explanation.'],
+      mail:['mailRows','Open the latest work order.']
+    };
+    const assemblyHints={
+      returnPocket:'Clip the test result into the case file.',
+      packetPocket:'Attach the pieces needed for publication.',
+      revisionPocket:'Attach the evidence supporting the revision.',
+      actionStamp:'Authorize the document before sending it out.',
+      handoffDuty:'Leave the next employee a note about who did what.'
+    };
+    const assemblyTarget=Object.keys(assemblyHints).find(visibleTool);
+    const cue=mode==='assembly'&&assemblyTarget?[assemblyTarget,assemblyHints[assemblyTarget]]:workHints[mode];
+    if(cue&&visibleTool(cue[0])){target=$(cue[0]);message=cue[1];}
+  }
+  if(activeTool!==target){if(activeTool)activeTool.classList.remove('night-next');if(target)target.classList.add('night-next');activeTool=target;}
+  if(hint.textContent!==message)hint.textContent=message;
+  hint.hidden=!message;
+}
+const nightStart=$('start').onclick;
+$('start').onclick=()=>{
+  nightStart();
+  nightState=NightWatch.initial(rotation().elapsed);
+  night.hidden=false;
+  setNightAudio();
+  guideShift();
+};
+document.addEventListener('click',event=>{
+  if(!live)return;
+  const target=event.target.closest('button');
+  if(!target)return;
+  const activity={inbox:'paper',phone:'phone',monitorFocus:'monitor',doorNext:'door',printer:'paper'}[target.id];
+  if(activity)nightStep(activity);
+  requestAnimationFrame(guideShift);
+},true);
+setInterval(()=>{
+  if(!live||document.hidden)return;
+  nightStep('tick');
+  guideShift();
+},400);
 })();

@@ -160,3 +160,9 @@ Two static illustrations, the records-clerk archive and the scanner bench, were 
 New shifts use distinct puzzle families at each desk. Quantities, puzzle targets, and access interruptions still vary by seed. The proposal desktop has an evidence upload, distracting tabs, and portal notices. The implementation desktop has a returned email, a busy fax, and a calendar appointment. The returned email must carry the signed final rule and the correct case number. A timed send allows work in the other windows. Existing in-progress shifts keep their old work and routes.
 
 The end sequence uses illustrated key-term notes, beginning with the youth-vaping problem. It includes a fine on runs with a documented penalty. The notebook can be reopened from the finish and on the next visit in the same browser. The newspaper reports the inspection outcome and a civil fine only if the company actually paid one. The completion signal remains after the correct order and before the final display.
+
+## December 7 After Hours Easter egg
+
+The separate Bureaucratic Simulator now guides the next action with an amber outline and a brief desk instruction. The hall watch escalates from motion to a nearby visitor. Checking the hall during a warning clears it. Leaving it unchecked can reveal one of four encounters selected partly by the last desk tool used. Encounters do not affect assignments, timers or saved case decisions. The night system pauses in hidden tabs. The display honors reduced motion and remembers the player’s mute preference in that browser.
+
+Original automaton and mail-clerk art was produced with the built-in ImageGen tool for this release, and the existing handset illustration now appears on the desk. The sound effects layer existing office recordings with short synthesized tones and filtered noise.
