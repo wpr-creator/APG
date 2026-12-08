@@ -10,4 +10,4 @@ if (event?.parameter?.mode === 'concept-bells') return conceptBellsPage_();
 
 Create a separate web app deployment that executes as the owner and has access set to Only myself. Open its deployment URL with `?mode=concept-bells`. Preserve the existing Senate Floor deployment. The page and every data request check that the active school account matches the deployment owner. The default Senate Floor route and its settings remain separate. Choose 1A or 2B on the board. The display polls every 18 seconds when visible. Use the browser's full-screen command if the Apps Script frame does not allow the page button.
 
-Bell sound is on by default. Click anywhere on the board or use a keyboard control once after opening it so the browser can start audio. A live poll rings for newly completed practices in the displayed period. Opening the display, switching periods, and unchanged polls stay silent.
+Bell sound is on by default. Select a period or use Full screen after opening the board so the browser can start audio. A live poll rings for newly completed practices in the displayed period. Opening the display, switching periods, and unchanged polls stay silent.
