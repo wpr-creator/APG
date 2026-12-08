@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const watch=require('./night-watch.js');
 
 test('a hall check handles a warning or an approaching visitor without a jump',()=>{
-  const start=watch.initial(1000);
+  const initial=watch.initial(1000);
+  const start=watch.advance(initial,initial.ambientDue,'tick').state;
   assert.ok(start.due-1000>=40000);
   assert.equal(watch.advance(start,start.due-1,'tick').state,start);
   const alert=watch.advance(start,start.due,'tick');
@@ -28,4 +29,16 @@ test('unanswered warnings stage a context-specific encounter without immediately
   event=watch.advance(state,state.due,'tick');
   assert.notEqual(event.encounter,'eagle');
   assert.equal(event.state.phase,'clear');
+});
+
+test('ambient sounds and the CRT visit alternate between warnings',()=>{
+  const start=watch.initial(0);
+  const pipe=watch.advance(start,22000,'tick');
+  assert.equal(pipe.encounter,'pipe');
+  assert.equal(pipe.state.phase,'clear');
+  const warning=watch.advance(pipe.state,41000,'tick');
+  const cleared=watch.advance(warning.state,43000,'check');
+  const ghost=watch.advance(cleared.state,100000,'tick');
+  assert.equal(ghost.encounter,'washington');
+  assert.equal(ghost.state.due,cleared.state.due);
 });

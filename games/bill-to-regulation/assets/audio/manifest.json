@@ -103,6 +103,18 @@
       "seconds": 0.8,
       "loop": false,
       "peak": 0.2015
+    },
+    {
+      "name": "pipe-fall",
+      "seconds": 1.3,
+      "loop": false,
+      "peak": 0.3991
+    },
+    {
+      "name": "crt-glitch",
+      "seconds": 0.58,
+      "loop": false,
+      "peak": 0.1898
     }
   ]
 }

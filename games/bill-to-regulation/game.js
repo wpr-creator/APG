@@ -296,7 +296,7 @@ night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span></div>'+
   '<button id="hallCheck" type="button">CHECK HALL</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<p id="nightHint">Check the hall when its light turns amber.</p>';
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><p id="nightHint">Check the hall when its light turns amber.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -318,6 +318,74 @@ $('nightAudio').onclick=()=>{
   try{localStorage.setItem('apg-after-hours-muted',nightMuted?'1':'0');}catch{}
   setNightAudio();
 };
+let dispatchDimAt=null,dispatchDipTimer;
+function currentDispatch(){
+  const r=rotation(),id=agency(),key=id==='safety'?id:id+':'+mini().run;
+  const tickets=r.nightDispatches||(r.nightDispatches={});
+  if(!tickets[key]){
+    tickets[key]={arrives:r.elapsed+26000,draft:'',sent:false};
+    save();
+  }
+  return {key,ticket:tickets[key],tickets,id};
+}
+function deskDip(){
+  const office=$('office');
+  office.classList.add('dispatch-dip');
+  clearTimeout(dispatchDipTimer);
+  dispatchDipTimer=setTimeout(()=>office.classList.remove('dispatch-dip'),850);
+}
+function openDispatch(handoff=false,continueHandoff){
+  const {key,ticket,tickets,id}=currentDispatch();
+  if(handoff)ticket.arrives=Math.min(ticket.arrives,rotation().elapsed);
+  if(!NightDispatch.ready(ticket,rotation().elapsed))return false;
+  const [sender,line]=NightDispatch.assignments[id];
+  scene('dispatch','INTERNAL MAIL / OUTBOX',
+    '<section class="night-dispatch"><p class="dispatch-header">TO: '+esc(sender)+'</p>'+
+    '<h2>Confirm the handoff</h2><p>The records system rejects changed wording. Type this line exactly and send it.</p>'+
+    '<blockquote id="dispatchOriginal">'+esc(line)+'</blockquote>'+
+    '<form id="dispatchForm"><label for="dispatchReply">Reply</label><input id="dispatchReply" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="180">'+
+    '<button type="submit">Send reply</button><p id="dispatchFeedback" role="status"></p></form></section>');
+  const input=$('dispatchReply');
+  input.value=ticket.draft||'';
+  input.oninput=()=>{tickets[key].draft=input.value;save();};
+  input.addEventListener('paste',event=>{
+    event.preventDefault();
+    $('dispatchFeedback').textContent='The terminal’s clipboard is offline. Type the line from the work order.';
+  });
+  $('dispatchForm').onsubmit=event=>{
+    event.preventDefault();
+    const result=NightDispatch.submit(tickets[key],line,input.value,CopyCheck.check);
+    tickets[key]=result.ticket;
+    save();
+    if(!result.ok){
+      $('dispatchFeedback').textContent=result.message;
+      input.focus();
+      input.setSelectionRange(result.index,result.index+1);
+      return;
+    }
+    dispatchDimAt=null;
+    $('office').classList.remove('dispatch-dip');
+    beep('receipt');
+    if(continueHandoff){leaveWork();continueHandoff();}
+    else if(id==='safety')leaveWork();else renderMini();
+    receipt('REPLY DELIVERED / HANDOFF CLEARED');
+  };
+  dispatchDimAt=rotation().elapsed+6200;
+  save();
+  input.focus();
+  return true;
+}
+$('nightMail').onclick=()=>openDispatch();
+const moveHandoff=$('doorNext').onclick;
+$('doorNext').onclick=()=>{if(!openDispatch(true,moveHandoff))moveHandoff();};
+const closeShift=miniAct;
+miniAct=function(type,p={},after){
+  const final={weather:'ack',water:'dispatch',passport:'mail'}[agency()];
+  if(type===final&&openDispatch(true,()=>closeShift(type,p,after)))return false;
+  return closeShift(type,p,after);
+};
+const selectShift=chooseAgency;
+chooseAgency=function(id){selectShift(id);currentDispatch();};
 let lastMailKey='',nextPhoneRing=0;
 function deskNotifications(){
   const now=rotation().elapsed;
@@ -326,14 +394,60 @@ function deskNotifications(){
     window.OfficeAudio.play('ring',2.05);
     nextPhoneRing=now+3900;
   }else if(!ringing)nextPhoneRing=now;
+  if(dispatchDimAt!==null&&now>=dispatchDimAt){
+    if(!work.hidden&&work.dataset.mode==='dispatch')deskDip();
+    dispatchDimAt=null;
+  }
+  const {ticket}=currentDispatch();
+  const pending=NightDispatch.ready(ticket,now);
+  $('nightMail').hidden=!pending;
+  const rangForDispatch=pending&&!ticket.announced;
+  if(rangForDispatch){
+    ticket.announced=true;
+    save();
+    window.OfficeAudio.play('mail-ding',1.85);
+  }
   const newest=officeMessages()[0];
   if(!newest||newest.id===lastMailKey)return;
   const first=!lastMailKey;
   lastMailKey=newest.id;
-  if(first||career().mailRead.includes(newest.id))return;
+  if(first||rangForDispatch||career().mailRead.includes(newest.id))return;
   window.OfficeAudio.play('mail-ding',1.85);
   $('deskMail').classList.add('mail-arrived');
   setTimeout(()=>$('deskMail').classList.remove('mail-arrived'),1600);
+}
+const ambienceNote=document.createElement('p');
+ambienceNote.id='officeAmbience';
+ambienceNote.setAttribute('role','status');
+$('office').append(ambienceNote);
+let ambienceNoteTimer;
+function playOfficeEncounter(type){
+  if(type==='pipe'){
+    window.OfficeAudio.play('pipe-fall',1.45);
+    ambienceNote.textContent='Metal clatters in the records room.';
+    clearTimeout(ambienceNoteTimer);
+    ambienceNoteTimer=setTimeout(()=>{ambienceNote.textContent='';},2400);
+    return;
+  }
+  const office=$('office'),display=work.hidden?office.querySelector('.computer .monitor'):$('workbody');
+  if(!display||!display.getClientRects().length)return;
+  const area=display.getBoundingClientRect(),room=office.getBoundingClientRect();
+  // The task view can scroll, so use only the visible part of its display.
+  const viewport=(work.hidden?$('computer'):work).getBoundingClientRect();
+  const header=work.hidden?null:work.querySelector('.work-top');
+  const top=Math.max(area.top,viewport.top,header?.getBoundingClientRect().bottom||0),bottom=Math.min(area.bottom,viewport.bottom);
+  const height=bottom-top;
+  if(height<25)return;
+  const ghost=document.createElement('div');
+  ghost.className='washington-glitch';
+  ghost.style.cssText='left:'+(area.left-room.left)+'px;top:'+(top-room.top)+'px;width:'+area.width+'px;height:'+height+'px';
+  ghost.innerHTML='<div class="ghost-code" aria-hidden="true">'+
+    ['0101 47 21','FSA 004 01','17 89 01','0100 10 01','00 01 10','SIGNAL 04','01 00 89'].map(code=>'<i>'+code+'</i>').join('')+
+    '</div><div class="ghost-portrait"><img src="../../assets/presidents/george-washington.jpg" alt=""></div>';
+  ghost.setAttribute('aria-hidden','true');
+  office.append(ghost);
+  window.OfficeAudio.play('crt-glitch',.85);
+  setTimeout(()=>ghost.remove(),1450);
 }
 function nightStep(action){
   const result=NightWatch.advance(nightState,rotation().elapsed,action);
@@ -346,6 +460,7 @@ function nightStep(action){
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
     if(result.cue==='encounter')showHaunt(result.encounter);
   }
+  if(result.cue==='ambient')playOfficeEncounter(result.encounter);
   if(result.cue==='cleared'||result.cue==='encounter'){
     clearTimeout(glimpseTimer);
     glimpseTimer=setTimeout(()=>{if(nightState.phase==='clear')$('nightAlert').textContent='HALL CLEAR';},3700);
@@ -362,6 +477,7 @@ $('hallCheck').onclick=()=>{
   $('office').append(camera);
   setTimeout(()=>camera.remove(),1600);
   window.OfficeAudio.play('scanner',.6);
+  $('dispatchReply')?.focus({preventScroll:true});
 };
 function visibleTool(id){const el=$(id);return el&&!el.hidden&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible';}
 function guideShift(){
@@ -372,7 +488,8 @@ function guideShift(){
     target=document.querySelector('.agency-order');
     message='Choose a shift at Personnel.';
   }else if(!inScene){
-    if(quiet()){message='The file is processing. You can check the hall while you wait.';}
+    if(visibleTool('nightMail')){target=$('nightMail');message='Reply to the work order to clear the handoff.';}
+    else if(quiet()){message='The file is processing. You can check the hall while you wait.';}
     else if(visibleTool('doorNext')){target=$('doorNext');message='Carry the released file to the next desk.';}
     else if(visibleTool('delivery')){target=$('delivery');message='Open the delivery that just arrived.';}
     else if($('phone').classList.contains('ringing')){target=$('phone');message='Pick up the ringing phone.';}
@@ -420,7 +537,8 @@ function guideShift(){
       hearing:['cameraFeed','Put the requested records on the document camera.'],
       field:['inspectionSwitch','Run the test from the adopted rule.'],
       legal:['courtLinkPocket','Attach the records that support the agency’s explanation.'],
-      mail:['mailRows','Open the latest work order.']
+      mail:['mailRows','Open the latest work order.'],
+      dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.']
     };
     const assemblyHints={
       returnPocket:'Clip the test result into the case file.',

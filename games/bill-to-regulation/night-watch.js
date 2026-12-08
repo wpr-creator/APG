@@ -2,7 +2,7 @@
   'use strict';
 
   function initial(now) {
-    return {phase: 'clear', due: now + 41000, round: 0, activity: null};
+    return {phase: 'clear', due: now + 41000, ambientDue: now + 22000, ambientRound: 0, round: 0, activity: null};
   }
 
   function advance(state, now, action) {
@@ -12,7 +12,17 @@
     if (['phone', 'paper', 'monitor', 'door'].includes(action)) {
       return {state: {...state, activity: action}};
     }
-    if (action !== 'tick' || now < state.due) return {state};
+    if (action !== 'tick') return {state};
+    if (state.phase === 'clear' && now >= state.ambientDue && now < state.due - 4500) {
+      const event = state.ambientRound % 2 === 0 ? 'pipe' : 'washington';
+      return {
+        state: {...state, ambientDue: now + 78000 + (state.ambientRound % 3) * 7000,
+          ambientRound: state.ambientRound + 1},
+        cue: 'ambient',
+        encounter: event
+      };
+    }
+    if (now < state.due) return {state};
     if (state.phase === 'clear') {
       return {state: {...state, phase: 'signal', due: now + 5200}, cue: 'signal'};
     }
