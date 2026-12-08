@@ -20,9 +20,9 @@
     return !ticket.sent && ((handoff && !ticket.round) || now >= ticket.arrives);
   }
 
-  function advance(ticket, now){
+  function advance(ticket, now, allowOvertime=false){
     if(ticket.sent&&ticket.nextArrival===undefined)return {...ticket,nextArrival:now+48000};
-    if(ticket.sent&&now>=ticket.nextArrival&&now<480000){
+    if(ticket.sent&&now>=ticket.nextArrival&&(now<480000||allowOvertime)){
       return {round:(ticket.round||0)+1,arrives:now,draft:'',sent:false};
     }
     if(ticket.faxUntil&&now>=ticket.faxUntil){

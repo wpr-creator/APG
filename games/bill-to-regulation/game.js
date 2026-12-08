@@ -150,16 +150,17 @@ const rotationButton=btn('ASSIGNMENTS',()=>rotationBoard());rotationButton.id='r
 let lastPulse=Date.now(),clockFlip=false;
 function showShiftClock(){
   // One minute in the room advances one hour on the agency clock.
-  const minutes=Math.min(480,Math.floor(rotation().elapsed/1000));
+  const minutes=Math.min(NightShift.length/1000,Math.floor(rotation().elapsed/1000));
   const remaining=480-minutes;
   const two=value=>String(value).padStart(2,'0');
   $('clock').textContent=two(9+Math.floor(minutes/60))+':'+two(minutes%60);
   $('shiftRemaining').textContent=remaining?Math.floor(remaining/60)+'h '+two(remaining%60)+'m LEFT':'SHIFT OVER';
+  $('shiftLogButton').textContent=remaining?'SHIFT LOG':'CLOCK OUT';
 }
 setInterval(()=>{
   const now=Date.now(),delta=Math.min(1500,now-lastPulse);
   lastPulse=now;
-  if(!live||document.hidden)return;
+  if(!live||document.hidden||shiftDay().closed)return;
   rotation().elapsed+=delta;
   showShiftClock();
   clockFlip=!clockFlip;
@@ -202,6 +203,7 @@ function openRoutine(){
       if(next.done){
         const msg={stamp:'Incoming mail logged and filed.',ribbon:'Printer ribbon replaced and tested.',stack:'Requisition assembled and sent to purchasing.',switchboard:'Callback logged and routed.'}[next.job];
         if(agency()==='safety')s.record.push(msg);else mini().log.push(msg);
+        const progress=shiftDay();progress.routines++;
         save();slip.hidden=true;routineProp();receipt(msg);beep('stamp');
       }else{
         beep(next.job==='stamp'?'stamp':'key');
@@ -213,7 +215,7 @@ function openRoutine(){
 }
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
 function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt=""><i class="torch-light"></i>';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);if(type==='eagle')$('office').classList.add('power-dip');scareSound(type);setTimeout(()=>{h.remove();$('office').classList.remove('power-dip');},type==='liberty'?1800:1250);}
-setInterval(()=>{if(!live||document.hidden||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
+setInterval(()=>{if(!live||document.hidden||shiftDay().closed||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
 ambience=function(){try{const a=window.OfficeAudio.start();audio=a.context;master=a.bus;window.OfficeAudio.setRoom(agency(),!!quiet());}catch{}};
@@ -238,12 +240,12 @@ function scareSound(type){
   tone.stop(time+.36);
   tone.onended=()=>{tone.disconnect();gain.disconnect();};
 }
-const actionWithSound=act;act=function(type,p={},after){const ok=actionWithSound(type,p,after);if(ok&&['draft','revise','proposal','issue'].includes(type))beep('disk');return ok;};
+const actionWithSound=act;act=function(type,p={},after){const ok=actionWithSound(type,p,after);if(ok&&['draft','revise','proposal','issue'].includes(type))beep('disk');if(ok&&type==='debrief')recordDayFile('safety');return ok;};
 const miniWithSound=miniAct;miniAct=function(type,p={},after){const ok=miniWithSound(type,p,after);if(ok){const effect={scan:'scanner',photo:'latch',calibrate:'scanner',load:'latch',analyze:'printer',stamp:'stamp',dispatch:'paper',transmit:'radio',ack:'receipt',mail:'receipt',request:'radio'}[type];if(effect)beep(effect);if(type==='scan'&&$('documentScanner')){$('documentScanner').classList.add('scan-pass');}if(type==='calibrate'&&$('zeroAnalyzer'))$('zeroAnalyzer').classList.add('calibrated-knob');}return ok;};
 const pickupWithArt=pickup;pickup=function(id,title,sub=''){const b=pickupWithArt(id,title,sub);const icon=/badge|staff/.test(id)?'badge':/control/.test(id)?'control':/sample/.test(id)?'sample':/citizenship/.test(id)?'citizenship':/identity/.test(id)?'identity':/mail|originals/.test(id)?'mail':'file';b.insertAdjacentHTML('afterbegin','<svg class="prop-illustration" viewBox="0 0 120 80" aria-hidden="true"><use href="assets/office-props.svg#'+icon+'"></use></svg>');return b;};
 function career(){const r=rotation();if(!r.career)r.career={serial:0,files:[],mailRead:[]};return r.career;}
 const miniWithFile=mini;mini=function(){const m=miniWithFile();if(!m.run){m.run=++career().serial;save();}return m;};
-function retainShift(){const m=mini(),key=agency()+':'+m.run;if(!m.done||career().files.some(x=>x.key===key))return;career().files.push({key,agency:agency(),variant:m.variant,log:m.log.slice(),outcome:agency()==='water'?m.water.outcome:'filed'});save();}
+function retainShift(){const m=mini(),key=agency()+':'+m.run;if(!m.done||career().files.some(x=>x.key===key))return;career().files.push({key,agency:agency(),variant:m.variant,log:m.log.slice(),outcome:agency()==='water'?m.water.outcome:'filed'});recordDayFile(key);save();}
 const receiptWithFile=shiftReceipt;shiftReceipt=function(){retainShift();receiptWithFile();const d=work.querySelector('.shift-receipt');if(d){const n=document.createElement('p');n.className='retained-note';n.textContent='RECORDS / File retained. '+career().files.length+' shift files on the shelf.';d.insertBefore(n,d.querySelector('button'));}};
 const boardWithRecords=rotationBoard;rotationBoard=function(){boardWithRecords();const node=work.querySelector('.rotation-heading');if(node){const badge=document.createElement('span');badge.className='personnel-record';badge.textContent=career().files.length+' FILES RETAINED';node.append(badge);}const shelf=btn('OPEN COMPLETED FILE SHELF',fileShelf,'file-shelf-button');work.querySelector('.rotation-board').append(shelf);};
 function fileShelf(){scene('records','PERSONNEL / RETAINED FILES','<div class="file-shelf" id="retainedFiles"><h2>COMPLETED SHIFT FILES</h2></div>');if(!career().files.length){$('retainedFiles').insertAdjacentHTML('beforeend','<p>No completed files on this shelf yet.</p>');return;}for(const f of career().files){const a=Shifts.agencies[f.agency];$('retainedFiles').append(btn(a.symbol+' / FILE '+f.key.split(':')[1]+' / FILED',()=>{scene('receipt',a.symbol+' / RETAINED RECORD','<div class="shift-receipt"><h2>'+esc(a.job)+'</h2>'+f.log.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>');},'retained-folder'));}}
@@ -287,8 +289,8 @@ function updateProcessMeter(){
  processMeter.hidden=hidden;$('processLabel').textContent=label+' · '+done+' / '+total;$('processFill').style.width=pct+'%';$('processTrack').setAttribute('aria-valuenow',pct);$('processTrack').setAttribute('aria-valuetext',done+' of '+total+' steps complete');
 }
 new MutationObserver(updateProcessMeter).observe($('office'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-agency','data-mode']});
-$('start').onclick=()=>{ambience();live=true;$('intro').hidden=true;$('play').hidden=false;rotationBoard();eventDue=Date.now()+25000+Math.random()*18000;beep('ring');};$('phone').onclick=()=>{ambience();call();};$('hangup').onclick=()=>{beep('key');hangup();};$('inbox').onclick=()=>{ambience();assignment();};$('binder').onclick=()=>{ambience();binder();};$('printer').onclick=()=>{ambience();takePrinter();};$('monitorFocus').onclick=()=>{ambience();focusComputer();};$('leaveComputer').onclick=()=>{$('computer').classList.remove('focused');beep('key');};$('microphone').onclick=hearing;$('delivery').onclick=openDelivery;$('doorNext').onclick=()=>{$('office').classList.add('travel');renderRoom();beep('paper');setTimeout(()=>$('office').classList.remove('travel'),650);};$('command').onsubmit=e=>{e.preventDefault();const c=$('commandInput').value;$('commandInput').value='';command(c);};document.addEventListener('keydown',e=>{if(!live)return;if(e.key==='Escape'){leaveWork();closePaper();hangup();$('computer').classList.remove('focused');}if(e.target.matches('input,textarea')&&e.key.length===1)beep('key');});document.addEventListener('click',()=>{if(live)beep('key');});$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('office').requestFullscreen();}catch{}};let resetArmed=false;$('restart').onclick=()=>{if(!resetArmed){resetArmed=true;$('restart').textContent='START OVER?';setTimeout(()=>{resetArmed=false;$('restart').textContent='NEW SHIFT';},5000);return;}resetArmed=false;$('restart').textContent='NEW SHIFT';s=C.initial();save();eventNow=null;$('courier').hidden=true;closePaper();hangup();$('computer').classList.remove('focused');$('intro').hidden=false;$('play').hidden=true;live=false;leaveWork();prop.hidden=true;slip.hidden=true;hauntLayer.replaceChildren();$('office').classList.remove('waiting');$('office').dataset.agency='safety';};
-document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend().catch(()=>{});else if(live)audio.resume().catch(()=>{});}});setInterval(()=>{if(!live)return;if(document.hidden){if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.2);return;}if(audio&&master)master.gain.setTargetAtTime(.22,audio.currentTime,.2);if(!quiet()&&Date.now()>nextOffice){nextOffice=Date.now()+9000+Math.random()*10000;for(let k=0;k<4;k++)setTimeout(()=>noise(.035,.035,1800),k*110);}if(s.stage!==visibleStage)return;if(Date.now()>eventDue&&$('call').hidden&&!eventNow&&s.stage<10&&!document.activeElement.matches('input,textarea,select'))delivery();},1000);
+$('start').onclick=()=>{ambience();live=true;$('intro').hidden=true;$('play').hidden=false;rotationBoard();eventDue=Date.now()+25000+Math.random()*18000;beep('ring');};$('phone').onclick=()=>{ambience();call();};$('hangup').onclick=()=>{beep('key');hangup();};$('inbox').onclick=()=>{ambience();assignment();};$('binder').onclick=()=>{ambience();binder();};$('printer').onclick=()=>{ambience();takePrinter();};$('monitorFocus').onclick=()=>{ambience();focusComputer();};$('leaveComputer').onclick=()=>{$('computer').classList.remove('focused');beep('key');};$('microphone').onclick=hearing;$('delivery').onclick=openDelivery;$('doorNext').onclick=()=>{$('office').classList.add('travel');renderRoom();beep('paper');setTimeout(()=>$('office').classList.remove('travel'),650);};$('command').onsubmit=e=>{e.preventDefault();const c=$('commandInput').value;$('commandInput').value='';command(c);};document.addEventListener('keydown',e=>{if(!live||shiftDay().closed)return;if(e.key==='Escape'){leaveWork();closePaper();hangup();$('computer').classList.remove('focused');}if(e.target.matches('input,textarea')&&e.key.length===1)beep('key');});document.addEventListener('click',()=>{if(live)beep('key');});$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('office').requestFullscreen();}catch{}};let resetArmed=false;$('restart').onclick=()=>{if(!resetArmed){resetArmed=true;$('restart').textContent='START OVER?';setTimeout(()=>{resetArmed=false;$('restart').textContent='NEW SHIFT';},5000);return;}resetArmed=false;$('restart').textContent='NEW SHIFT';s=C.initial();save();eventNow=null;$('courier').hidden=true;closePaper();hangup();$('computer').classList.remove('focused');$('intro').hidden=false;$('play').hidden=true;live=false;leaveWork();prop.hidden=true;slip.hidden=true;hauntLayer.replaceChildren();$('office').classList.remove('waiting');$('office').dataset.agency='safety';};
+document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend().catch(()=>{});else if(live)audio.resume().catch(()=>{});}});setInterval(()=>{if(!live||shiftDay().closed)return;if(document.hidden){if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.2);return;}if(audio&&master)master.gain.setTargetAtTime(.22,audio.currentTime,.2);if(!quiet()&&Date.now()>nextOffice){nextOffice=Date.now()+9000+Math.random()*10000;for(let k=0;k<4;k++)setTimeout(()=>noise(.035,.035,1800),k*110);}if(s.stage!==visibleStage)return;if(Date.now()>eventDue&&$('call').hidden&&!eventNow&&s.stage<10&&!document.activeElement.matches('input,textarea,select'))delivery();},1000);
 
 // After Hours is separate from the case records. A scare never clears a task or save.
 const night=document.createElement('aside');
@@ -296,7 +298,7 @@ night.id='nightConsole';
 night.hidden=true;
 night.innerHTML='<div class="night-display"><span class="night-led" aria-hidden="true"></span><span id="nightAlert" role="status">HALL CLEAR</span></div>'+
   '<button id="hallCheck" type="button">CHECK HALL</button><button id="nightAudio" type="button" aria-pressed="false">MUTE</button>'+
-  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Check the hall when its light turns amber.</p>';
+  '<button id="nightMail" type="button" hidden>OPEN WORK ORDER</button><button id="incidentLog" type="button" hidden>INCIDENT REPORT</button><button id="lunchBreak" type="button" hidden>BREAK ROOM</button><p id="nightHint">Check the hall when its light turns amber.</p>';
 $('office').append(night);
 const hint=document.createElement('p');
 hint.id='nextDeskAction';
@@ -304,7 +306,7 @@ hint.hidden=true;
 $('office').append(hint);
 const briefing=document.createElement('p');
 briefing.className='night-briefing';
-briefing.textContent='Check the marked tool to get started. You may hear sudden sounds on this shift.';
+briefing.textContent='File an agency assignment, keep up with the inbox, and clock out at five.';
 $('start').before(briefing);
 let nightState=NightWatch.initial(rotation().elapsed),nightMuted=false,glimpseTimer,activeTool=null;
 try{nightMuted=localStorage.getItem('apg-after-hours-muted')==='1';}catch{}
@@ -322,11 +324,13 @@ let dispatchDimAt=null,dispatchDipTimer;
 function currentDispatch(){
   const r=rotation(),id=agency(),key=id==='safety'?id:id+':'+mini().run;
   const tickets=r.nightDispatches||(r.nightDispatches={});
+  const dayChecks=NightShift.progress(shiftDay(),r.elapsed).checks;
+  const allowOvertime=!dayChecks.orders||!dayChecks.fax;
   if(!tickets[key]){
-    tickets[key]={arrives:r.elapsed+26000<480000?r.elapsed+26000:Number.MAX_SAFE_INTEGER,draft:'',sent:false};
+    tickets[key]={arrives:r.elapsed+26000<NightShift.length||allowOvertime?r.elapsed+26000:Number.MAX_SAFE_INTEGER,draft:'',sent:false};
     save();
   }
-  const previous=tickets[key],ticket=NightDispatch.advance(previous,r.elapsed);
+  const previous=tickets[key],ticket=NightDispatch.advance(previous,r.elapsed,allowOvertime);
   if(ticket!==previous){tickets[key]=ticket;save();}
   return {key,ticket,tickets,id};
 }
@@ -366,6 +370,7 @@ function openDispatch(handoff=false,continueHandoff){
       input.setSelectionRange(result.index,result.index+1);
       return;
     }
+    recordDayOrder(key,result.ticket,'email');
     dispatchDimAt=null;
     $('office').classList.remove('dispatch-dip');
     beep('receipt');
@@ -407,6 +412,7 @@ function openNightFax(tickets,key,sender,extension,continueHandoff,incoming){
     save();
     if(!result.ok){if(result.message)$('nightFaxStatus').textContent=result.message;return;}
     if(action==='file'){
+      recordDayOrder(key,result.ticket,'fax');
       faxView=null;
       leaveWork();
       if(continueHandoff)continueHandoff();
@@ -561,7 +567,14 @@ function nightStep(action){
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
-    if(result.cue==='encounter')showHaunt(result.encounter);
+    if(result.cue==='encounter'){
+      showHaunt(result.encounter);
+      const before=shiftDay();
+      const after=NightShift.encounter(before,result.encounter);
+      rotation().shiftDay=after;
+      save();
+      if(after.incidents.length>before.incidents.length)receipt('INCIDENT REPORT REQUIRED / DESK 004');
+    }
   }
   if(result.cue==='ambient')playOfficeEncounter(result.encounter);
   if(result.cue==='cleared'||result.cue==='encounter'){
@@ -643,7 +656,8 @@ function guideShift(){
       mail:['mailRows','Open the latest work order.'],
       dispatch:['dispatchReply','Type the reply exactly. The hall check stays available.'],
       fax:['nightFaxDigits','Dial the extension, then keep the receipt.'],
-      lunch:['lunchVent','Give the break room a chance to air out.']
+      lunch:['lunchVent','Give the break room a chance to air out.'],
+      incident:['fileIncident','File the signed incident report when it returns.']
     };
     const assemblyHints={
       returnPocket:'Clip the test result into the case file.',
@@ -660,12 +674,129 @@ function guideShift(){
   if(hint.textContent!==message)hint.textContent=message;
   hint.hidden=!message;
 }
+function shiftDay(){
+  const r=rotation();
+  if(!r.shiftDay){
+    const day=NightShift.initial();
+    if(s.debrief?.duty)day.files.push('safety');
+    day.files.push(...(r.career?.files||[]).map(file=>file.key));
+    day.routines=r.routines?.completed?.length||0;
+    for(const [key,ticket] of Object.entries(r.nightDispatches||{})){
+      const count=(ticket.round||0)+(ticket.sent?1:0);
+      for(let round=0;round<count;round++)day.orders.push({id:key+':'+round,channel:round%2?'fax':'email'});
+    }
+    r.shiftDay=day;
+    save();
+  }
+  return r.shiftDay;
+}
+function recordDayFile(key){
+  const day=shiftDay();
+  if(!day.files.includes(key)){day.files.push(key);save();}
+}
+function recordDayOrder(key,ticket,channel){
+  const day=shiftDay(),id=key+':'+(ticket.round||0);
+  if(!day.orders.some(order=>order.id===id)){day.orders.push({id,channel});save();}
+}
+function openIncident(){
+  const day=shiftDay(),item=day.incidents.find(entry=>!entry.filed);
+  if(!item)return;
+  scene('incident','OFFICE SERVICES / INCIDENT FORM','<section class="night-dispatch"><p class="dispatch-header">WORKPLACE INCIDENT / DESK 004</p>'+
+    '<h2>Record what happened</h2><p>'+esc(item.note)+'</p><p>Return the incident form to Office Services before you clock out.</p>'+
+    '<button id="fileIncident" type="button"></button><p id="incidentStatus" role="status"></p></section>');
+  $('fileIncident').onclick=()=>{
+    rotation().shiftDay=NightShift.report(shiftDay(),item.id,rotation().elapsed);
+    save();
+    if(shiftDay().incidents.find(entry=>entry.id===item.id).filed){
+      beep('receipt');
+      leaveWork();
+      receipt('INCIDENT REPORT FILED');
+    }else syncIncident();
+  };
+  syncIncident();
+}
+function syncIncident(){
+  const item=shiftDay().incidents.find(entry=>!entry.filed);
+  $('incidentLog').hidden=!item;
+  if(!item||!$('fileIncident'))return;
+  const remaining=Math.ceil(((item.since??-5000)+5000-rotation().elapsed)/1000);
+  const busy=item.since!==undefined&&remaining>0;
+  $('fileIncident').disabled=busy;
+  $('fileIncident').textContent=item.since===undefined?'Send for review':busy?'Under review':'File signed report';
+  const message=busy?'Waiting for Office Services… '+remaining+'s':'';
+  if($('incidentStatus').textContent!==message)$('incidentStatus').textContent=message;
+}
+$('incidentLog').onclick=openIncident;
+const shiftLogButton=btn('SHIFT LOG',()=>openShiftLog());
+shiftLogButton.id='shiftLogButton';
+shiftLogButton.hidden=true;
+document.querySelector('header>div').insertBefore(shiftLogButton,$('rotationButton'));
+const restartShift=$('restart').onclick;
+$('restart').onclick=()=>{
+  restartShift();
+  if(!live){night.hidden=true;hint.hidden=true;shiftLogButton.hidden=true;}
+};
+function openShiftLog(){
+  const day=shiftDay();
+  if(day.closed){showShiftWin();return;}
+  const {checks,ready}=NightShift.progress(day,rotation().elapsed);
+  const items=[
+    [checks.time,'Stay on duty through 5:00 p.m.'],
+    [checks.file,'File one complete agency assignment.'],
+    [checks.orders,'Clear three work orders ('+Math.min(day.orders.length,3)+'/3).'],
+    [checks.fax,'File at least one fax receipt.'],
+    [checks.routine,'Finish one desk-services job.'],
+    [checks.reports,'File any open incident reports.']
+  ];
+  scene('shift-log','TIMEKEEPING / DESK 004','<section class="night-dispatch clock-out"><p class="dispatch-header">EMPLOYEE 004 / DAILY RECORD</p><h2>Clock-out checklist</h2><ol>'+
+    items.map(([done,label])=>'<li data-done="'+done+'"><span aria-hidden="true">'+(done?'✓':'□')+'</span> '+esc(label)+'</li>').join('')+
+    '</ol><button type="button" id="finishShift" '+(ready?'':'disabled')+'>Clock out</button></section>');
+  $('finishShift').onclick=()=>{
+    if(!NightShift.progress(shiftDay(),rotation().elapsed).ready)return;
+    shiftDay().closed=true;
+    save();
+    showShiftWin();
+  };
+}
+function showShiftWin(){
+  scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
+    '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
+    '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. Weekends off, subject to approval.</p>'+
+    '<button id="repeatShift" type="button">Clock in again</button></section>');
+  night.hidden=true;
+  hint.hidden=true;
+  $('rotationButton').hidden=true;
+  $('restart').hidden=true;
+  $('backDesk').hidden=true;
+  $('caseShelf').hidden=true;
+  $('repeatShift').focus();
+  $('repeatShift').onclick=()=>{
+    const archive=career();
+    s=C.initial();
+    const r=rotation();
+    r.career={serial:archive.serial,files:archive.files,mailRead:[]};
+    r.shiftDay=NightShift.initial();
+    visibleStage=0;
+    eventNow=null;
+    $('courier').hidden=true;
+    $('rotationButton').hidden=false;
+    $('restart').hidden=false;
+    faxView=null;
+    dispatchDimAt=null;
+    lastMailKey='';
+    nextPhoneRing=0;
+    save();
+    $('start').onclick();
+  };
+}
 const nightStart=$('start').onclick;
 $('start').onclick=()=>{
   nightStart();
   nightState=NightWatch.initial(rotation().elapsed);
   night.hidden=false;
+  shiftLogButton.hidden=false;
   showShiftClock();
+  if(shiftDay().closed){showShiftWin();return;}
   setNightAudio();
   guideShift();
 };
@@ -678,9 +809,20 @@ document.addEventListener('click',event=>{
   requestAnimationFrame(guideShift);
 },true);
 setInterval(()=>{
-  if(!live||document.hidden)return;
+  if(!live||document.hidden||shiftDay().closed)return;
   if(work.hidden||work.dataset.mode!=='lunch')nightStep('tick');
   deskNotifications();
+  syncIncident();
+  if($('finishShift')){
+    const {checks,ready}=NightShift.progress(shiftDay(),rotation().elapsed);
+    $('finishShift').disabled=!ready;
+    work.querySelectorAll('.clock-out li').forEach((row,index)=>{
+      const done=Object.values(checks)[index];
+      if(row.dataset.done===String(done))return;
+      row.dataset.done=String(done);
+      row.firstElementChild.textContent=done?'✓':'□';
+    });
+  }
   guideShift();
 },400);
 })();

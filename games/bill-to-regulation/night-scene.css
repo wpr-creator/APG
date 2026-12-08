@@ -311,3 +311,12 @@
 .lunch-copy button { padding: .45rem .65rem; }
 #lunchStatus { color: #d7de9b; }
 .fax-work button { min-height: 2.3rem; }
+
+#office #incidentLog { grid-column: 1 / -1; border-color: #ce8e6e; color: #f3b79b; }
+#office #incidentLog[hidden], #office #shiftLogButton[hidden] { display: none; }
+.clock-out ol { list-style: none; padding: 0; }
+.clock-out li { padding: .45rem 0; border-bottom: 1px solid #8c94764d; }
+.clock-out li > span { display: inline-block; min-width: 1.4rem; color: #edb57d; }
+.clock-out li[data-done=true] > span { color: #a2d3a6; }
+#office #workscene[data-mode=shift-win] .clock-out { padding-top: clamp(1rem,5vh,3rem); }
+#office #workscene[data-mode=shift-win] .mail-app-button { display: none; }

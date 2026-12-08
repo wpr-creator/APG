@@ -55,3 +55,9 @@ test('the next fax cycle can be incoming and its cover sheet is fileable after t
   assert.equal(ticket.faxPhase,'receipt');
   assert.equal(dispatch.fax(ticket,'0412','file','',4500).ticket.sent,true);
 });
+
+test('an understaffed shift can get required outstanding orders in overtime',()=>{
+  const ticket={round:1,sent:true,nextArrival:470000};
+  assert.equal(dispatch.advance(ticket,490000),ticket);
+  assert.equal(dispatch.advance(ticket,490000,true).round,2);
+});
