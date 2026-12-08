@@ -158,3 +158,82 @@
   #office #hauntLayer .sam-haunt { animation: none; transform: none; }
   #office .computer, #office .hall-light { transition: none; }
 }
+
+/* The visitors occupy the doorway or hall rather than covering the work. */
+#office #hauntLayer .sam-haunt {
+  inset: 24% 3.4% auto auto;
+  width: 8%;
+  height: 41%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  mask-image: linear-gradient(90deg,#000 0 65%,transparent 95%);
+  animation: doorway-glimpse 1.2s ease both;
+}
+#office #hauntLayer .sam-haunt img {
+  object-position: 58% 35%;
+  filter: brightness(.37) saturate(.28) contrast(1.1);
+}
+#office #hauntLayer .eagle-haunt {
+  inset: 23% auto auto 53%;
+  width: 37%;
+  height: 33%;
+  animation: eagle-crossing 1.15s ease-in both;
+}
+#office #hauntLayer .eagle-haunt img {
+  width: 100%; height: 100%; object-fit: contain;
+  animation: none; filter: saturate(.42) brightness(.8);
+}
+#office.power-dip::before { animation: single-power-dip .8s ease both; }
+#office #hauntLayer .liberty-haunt {
+  inset: 35% 9% auto auto;
+  width: 4.25%;
+  height: 29%;
+  animation: torch-visitor 1.75s both;
+}
+#office #hauntLayer .liberty-haunt img {
+  width: 100%; height: 100%; object-fit: fill;
+  animation: none; filter: brightness(.48) saturate(.65);
+}
+.torch-light {
+  position: absolute; top: 2%; left: 10%; width: 14%; aspect-ratio: 2 / 3;
+  background: #ffcb60; border-radius: 95% 26% 74% 30%;
+  box-shadow: 0 0 9px 3px #f78832, 0 0 24px 6px #c54e256a;
+  transform: rotate(-21deg);
+}
+@keyframes doorway-glimpse {
+  0%,100% { opacity: 0; transform: translateX(.8rem); }
+  28%,70% { opacity: .78; transform: translateX(0); }
+}
+@keyframes eagle-crossing {
+  0% { opacity: 0; transform: translate(52%,-8%) scale(.13) rotate(-5deg); }
+  16% { opacity: .85; }
+  84% { opacity: 1; transform: translate(-39%,3%) scale(1.48) rotate(5deg); }
+  100% { opacity: 0; transform: translate(-53%,14%) scale(1.68); }
+}
+@keyframes single-power-dip {
+  0%,100% { filter: brightness(1); }
+  24%,46% { filter: brightness(.36); }
+}
+@keyframes torch-visitor {
+  0%,100% { opacity: 0; }
+  24%,75% { opacity: .95; }
+}
+#office #deskMail.mail-arrived { filter: drop-shadow(0 0 8px #efad64); }
+#office #routineSlip { max-height: min(73vh,490px); overflow: auto; }
+.routine-job-note { margin: .7rem 1rem .4rem; }
+#office #routineSlip .routine-art { max-height: 7rem; transform: scale(.8); }
+.routine-options { display: grid; gap: .4rem; padding: .5rem 1rem; }
+.routine-options button { text-align: left; min-height: 2rem; padding: .35rem .6rem; }
+@media (prefers-reduced-motion: reduce) {
+  #office.power-dip::before, #office #hauntLayer .haunt, #office #hauntLayer .haunt img {
+    animation: none; transform: none;
+  }
+}
+#office .wallclock {
+  top: 15.5%;
+  min-width: 7.5rem;
+  font-variant-numeric: tabular-nums;
+}
+#office .wallclock #clock { display: block; font-size: 1.1rem; line-height: 1.2; }
+#office #shiftRemaining { display: block; margin-top: .4rem; color: #ebd5a9; font-size: .6rem; letter-spacing: .1em; }

@@ -148,7 +148,29 @@ delivery=function(){if(agency()!=='safety'||quiet())return;mainDelivery();};
 openDelivery=function(){if(rotation().miniCourier){rotation().miniCourier=false;$('courier').hidden=true;renderMini();return;}mainOpenDelivery();};
 const rotationButton=btn('ASSIGNMENTS',()=>rotationBoard());rotationButton.id='rotationButton';document.querySelector('header>div').prepend(rotationButton);
 let lastPulse=Date.now(),clockFlip=false;
-setInterval(()=>{const now=Date.now(),delta=Math.min(1500,now-lastPulse);lastPulse=now;if(!live||document.hidden)return;rotation().elapsed+=delta;const total=Math.floor(rotation().elapsed/1000),hh=9+Math.floor(total/3600),mm=Math.floor(total/60)%60,ss=total%60;$('clock').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');clockFlip=!clockFlip;noise(.026,quiet() ? 0.20 : 0.10,clockFlip?650:1000);const q=quiet();if(q){q.left-=delta;if(q.left<=0){const id=agency();readyQuiet(id,q);}}if(total%4===0)save();},1000);
+function showShiftClock(){
+  // One minute in the room advances one hour on the agency clock.
+  const minutes=Math.min(480,Math.floor(rotation().elapsed/1000));
+  const remaining=480-minutes;
+  const two=value=>String(value).padStart(2,'0');
+  $('clock').textContent=two(9+Math.floor(minutes/60))+':'+two(minutes%60);
+  $('shiftRemaining').textContent=remaining?Math.floor(remaining/60)+'h '+two(remaining%60)+'m LEFT':'SHIFT OVER';
+}
+setInterval(()=>{
+  const now=Date.now(),delta=Math.min(1500,now-lastPulse);
+  lastPulse=now;
+  if(!live||document.hidden)return;
+  rotation().elapsed+=delta;
+  showShiftClock();
+  clockFlip=!clockFlip;
+  noise(.035,quiet()?.28:.14,clockFlip?540:850);
+  const q=quiet();
+  if(q){
+    q.left-=delta;
+    if(q.left<=0){const id=agency();readyQuiet(id,q);}
+  }
+  if(Math.floor(rotation().elapsed/1000)%4===0)save();
+},1000);
 
 const mainCaseBinder=binder;binder=function(tab='index'){if(agency()==='safety'){mainCaseBinder(tab);return;}const a=Shifts.agencies[agency()],m=mini();scene('receipt',a.symbol+' / RECORD SHELF','<div class="shift-receipt"><h2>'+esc(a.job)+'</h2>'+m.log.map(x=>'<p>'+esc(x)+'</p>').join('')+'<button id="returnMiniDesk">RETURN TO DESK</button></div>');$('returnMiniDesk').onclick=()=>{leaveWork();renderRotationDesk();};};
 const M=window.OfficeMundane;
@@ -157,9 +179,40 @@ const prop=btn('',()=>openRoutine(),'routine-prop');prop.id='routineProp';prop.h
 const slip=document.createElement('section');slip.id='routineSlip';slip.hidden=true;$('play').append(slip);
 const hauntLayer=document.createElement('div');hauntLayer.id='hauntLayer';hauntLayer.setAttribute('aria-hidden','true');$('office').append(hauntLayer);
 function routineProp(){const r=routineState();prop.hidden=!r.task;if(!r.task)return;const job=M.jobs[r.task];prop.innerHTML=(r.task==='stamp'?'<img src="assets/ink-stamp.svg" alt="">':r.task==='ribbon'?'<span class="ribbon-spools"><i></i><i></i></span>':r.task==='stack'?'<span class="paper-squares"><i></i><i></i><i></i></span>':'<span class="line-lights"><i></i><i></i><i></i></span>')+'<small>'+job.label+'</small>';}
-function openRoutine(){const r=routineState();if(!r.task)return;const job=M.jobs[r.task];slip.hidden=false;slip.innerHTML='<div class="routine-head"><span>'+job.label+'</span><button id="routinePutBack">PUT BACK</button></div><button id="routineTap" class="routine-action" aria-label="'+job.action+'"><span id="routineArt" class="routine-art '+r.task+'-art"></span><b>'+job.action+'</b></button><div class="routine-marks" id="routineMarks"></div>';$('routinePutBack').onclick=()=>slip.hidden=true;renderRoutineMarks();$('routineTap').onclick=()=>{const next=M.tap(routineState(),rotation().elapsed);rotation().routines=next.s;if(next.done){const msg={stamp:'Incoming mail date-stamped.',ribbon:'Printer ribbon wound.',stack:'Paper stack squared.',switchboard:'Switchboard lights cleared.'}[next.job];if(agency()==='safety')s.record.push(msg);else mini().log.push(msg);save();slip.hidden=true;routineProp();receipt(msg);beep('stamp');}else{save();beep(next.job==='stamp'?'stamp':'key');renderRoutineMarks();}};}
+function openRoutine(){
+  const r=routineState();
+  if(!r.task)return;
+  const job=M.jobs[r.task],checklist=M.checklists[r.task],index=Math.min(r.taps,checklist.steps.length-1);
+  const choices=checklist.steps[index];
+  const offset=(r.completed.length+index+1)%choices.length;
+  slip.hidden=false;
+  slip.innerHTML='<div class="routine-head"><span>'+job.label+'</span><button id="routinePutBack">PUT BACK</button></div>'+
+    '<p class="routine-job-note">'+esc(checklist.note)+'</p><span id="routineArt" class="routine-art '+r.task+'-art" aria-hidden="true"></span>'+
+    '<div class="routine-options" aria-label="Choose the next office action"></div><div class="routine-marks" id="routineMarks"></div>';
+  $('routinePutBack').onclick=()=>{slip.hidden=true;prop.focus();};
+  renderRoutineMarks();
+  $('routineMarks').textContent='STEP '+(index+1)+' OF '+checklist.steps.length;
+  for(let i=0;i<choices.length;i++){
+    const choice=(i+offset)%choices.length;
+    slip.querySelector('.routine-options').append(btn(choices[choice],()=>{
+      const next=M.tap(routineState(),rotation().elapsed,choice);
+      if(next.wrong){$('routineMarks').textContent='That will not clear this work order. Check the remaining step.';return;}
+      rotation().routines=next.s;
+      save();
+      if(next.done){
+        const msg={stamp:'Incoming mail logged and filed.',ribbon:'Printer ribbon replaced and tested.',stack:'Requisition assembled and sent to purchasing.',switchboard:'Callback logged and routed.'}[next.job];
+        if(agency()==='safety')s.record.push(msg);else mini().log.push(msg);
+        save();slip.hidden=true;routineProp();receipt(msg);beep('stamp');
+      }else{
+        beep(next.job==='stamp'?'stamp':'key');
+        openRoutine();
+        slip.querySelector('.routine-options button')?.focus();
+      }
+    }));
+  }
+}
 function renderRoutineMarks(){const r=routineState(),art=$('routineArt');if(!art)return;const count=r.taps;if(r.task==='stamp')art.innerHTML='<img src="assets/ink-stamp.svg" alt=""><span class="mail-stack">'+Array.from({length:3},(_,i)=>'<i style="transform:rotate('+(i*5-4)+'deg)">'+(i<count?'RECEIVED':'IN')+'</i>').join('')+'</span>';if(r.task==='ribbon')art.innerHTML='<span class="big-spools" style="transform:rotate('+(count*65)+'deg)"><i></i><i></i></span>';if(r.task==='stack')art.innerHTML='<span class="big-papers">'+Array.from({length:4},(_,i)=>'<i style="translate:'+((3-count)*(i-1)*5)+'px '+((3-count)*(i-1)*3)+'px;rotate:'+((3-count)*(i-1)*4)+'deg"></i>').join('')+'</span>';if(r.task==='switchboard')art.innerHTML='<span class="big-lines">'+Array.from({length:3},(_,i)=>'<i class="'+(i>=count?'lit':'')+'"></i>').join('')+'</span>';$('routineMarks').textContent='DESK 004 / OFFICE SERVICES';}
-function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt="">';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);scareSound(type);setTimeout(()=>h.remove(),type==='sam'?1250:1100);}
+function showHaunt(type){if(!live||document.hidden)return;hauntLayer.replaceChildren();const h=document.createElement('div');h.className='haunt '+type+'-haunt';if(type==='sam')h.innerHTML='<img src="assets/night-automaton.webp" alt="">';if(type==='eagle')h.innerHTML='<img src="assets/ghost-golden-eagle.svg" alt="">';if(type==='liberty')h.innerHTML='<img src="assets/liberty-shadow.svg" alt=""><i class="torch-light"></i>';if(type==='stamp')h.innerHTML='<span>RETURN TO SENDER</span><img src="assets/ink-stamp.svg" alt="">';hauntLayer.append(h);if(type==='eagle')$('office').classList.add('power-dip');scareSound(type);setTimeout(()=>{h.remove();$('office').classList.remove('power-dip');},type==='liberty'?1800:1250);}
 setInterval(()=>{if(!live||document.hidden||(!work.hidden&&work.dataset.mode==='rotation'))return;const r=M.tick(routineState(),rotation().elapsed,Math.random(),true);rotation().routines=r.s;for(const e of r.events){if(e.kind==='task')routineProp();}if(r.events.length)save();},1000);
 
 const legacyTone=beep;
@@ -265,6 +318,23 @@ $('nightAudio').onclick=()=>{
   try{localStorage.setItem('apg-after-hours-muted',nightMuted?'1':'0');}catch{}
   setNightAudio();
 };
+let lastMailKey='',nextPhoneRing=0;
+function deskNotifications(){
+  const now=rotation().elapsed;
+  const ringing=$('phone').classList.contains('ringing')&&$('call').hidden;
+  if(ringing&&now>=nextPhoneRing){
+    window.OfficeAudio.play('ring',2.05);
+    nextPhoneRing=now+3900;
+  }else if(!ringing)nextPhoneRing=now;
+  const newest=officeMessages()[0];
+  if(!newest||newest.id===lastMailKey)return;
+  const first=!lastMailKey;
+  lastMailKey=newest.id;
+  if(first||career().mailRead.includes(newest.id))return;
+  window.OfficeAudio.play('mail-ding',1.85);
+  $('deskMail').classList.add('mail-arrived');
+  setTimeout(()=>$('deskMail').classList.remove('mail-arrived'),1600);
+}
 function nightStep(action){
   const result=NightWatch.advance(nightState,rotation().elapsed,action);
   nightState=result.state;
@@ -372,6 +442,7 @@ $('start').onclick=()=>{
   nightStart();
   nightState=NightWatch.initial(rotation().elapsed);
   night.hidden=false;
+  showShiftClock();
   setNightAudio();
   guideShift();
 };
@@ -386,6 +457,7 @@ document.addEventListener('click',event=>{
 setInterval(()=>{
   if(!live||document.hidden)return;
   nightStep('tick');
+  deskNotifications();
   guideShift();
 },400);
 })();
