@@ -157,7 +157,10 @@
       notice.textContent = 'Showing the saved tracker snapshot. The live feed is unavailable.';
       notice.hidden = false;
     }
-    grid.replaceChildren(...data.students.map(student => {
+    const sortedStudents = [...data.students].sort((a, b) =>
+      a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+    );
+    grid.replaceChildren(...sortedStudents.map(student => {
       const seat = document.createElement('li');
       seat.className = 'seat' + (student.completed.slice(0, limit).every(Boolean) ? ' complete' : '');
       const name = document.createElement('span');
