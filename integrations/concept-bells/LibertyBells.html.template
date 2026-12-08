@@ -46,6 +46,7 @@
     <nav class="controls" aria-label="Classroom display controls">
       <button type="button" data-period="1A" aria-pressed="true">1A</button>
       <button type="button" data-period="2B" aria-pressed="false">2B</button>
+      <button type="button" id="sound" aria-pressed="false">Enable bell sound</button>
       <button type="button" id="fullscreen">Full screen</button>
     </nav>
   </header>
@@ -65,10 +66,83 @@
   const grid = document.getElementById('grid');
   const notice = document.getElementById('notice');
   const fullscreen = document.getElementById('fullscreen');
+  const sound = document.getElementById('sound');
   const ns = 'http://www.w3.org/2000/svg';
   let period = '1A';
   let request = 0;
   let pending = false;
+  let seen = null;
+  let audio, bellOutput, nextStrike = 0;
+  let soundOn = false;
+
+  async function toggleSound() {
+    if (soundOn) {
+      soundOn = false;
+      bellOutput.gain.setValueAtTime(0, audio.currentTime);
+      await audio.close();
+      audio = null;
+    } else {
+      try {
+        if (!audio) {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          audio = new Audio();
+          bellOutput = audio.createGain();
+          bellOutput.gain.value = 0;
+          bellOutput.connect(audio.destination);
+        }
+        await audio.resume();
+        nextStrike = audio.currentTime;
+        bellOutput.gain.setValueAtTime(0.75, nextStrike);
+        soundOn = true;
+      } catch (_) {
+        sound.textContent = 'Bell sound unavailable';
+        return;
+      }
+    }
+    sound.setAttribute('aria-pressed', String(soundOn));
+    sound.textContent = soundOn ? 'Mute bell' : 'Enable bell sound';
+  }
+
+  function ring(count) {
+    if (!count || !soundOn || audio.state !== 'running' || document.hidden) return;
+    nextStrike = Math.max(nextStrike, audio.currentTime + 0.025);
+    for (let i = 0; i < count; i++, nextStrike += 0.72) {
+      for (const [frequency, volume, decay] of [[230,.085,2.4],[460,.078,1.85],[553,.038,1.23],[920,.032,.81],[1178,.020,.44]]) {
+        const partial = audio.createOscillator();
+        const envelope = audio.createGain();
+        partial.frequency.value = frequency;
+        envelope.gain.setValueAtTime(.0001, nextStrike);
+        envelope.gain.linearRampToValueAtTime(volume, nextStrike + .009);
+        envelope.gain.exponentialRampToValueAtTime(.0001, nextStrike + decay);
+        partial.connect(envelope).connect(bellOutput);
+        partial.start(nextStrike);
+        partial.stop(nextStrike + decay + .02);
+        partial.onended = () => { partial.disconnect(); envelope.disconnect(); };
+      }
+    }
+  }
+
+  function detectCompletions(data) {
+    if (!data.live) return;
+    const counts = new Map();
+    const current = new Map(data.students.map(student => {
+      const ordinal = (counts.get(student.name) || 0) + 1;
+      counts.set(student.name, ordinal);
+      return [JSON.stringify([student.name, ordinal]), student.completed];
+    }));
+    let count = 0;
+    if (seen) for (const [key, completed] of current) {
+      const previous = seen.get(key);
+      if (previous) count += completed.filter((done, i) => done && !previous[i]).length;
+    }
+    seen = current;
+    ring(count);
+  }
+
+  sound.addEventListener('click', async () => {
+    sound.disabled = true;
+    try { await toggleSound(); } finally { sound.disabled = false; }
+  });
 
   function bell(lesson, done, open) {
     const span = document.createElement('span');
@@ -90,6 +164,7 @@
   }
 
   function render(data) {
+    detectCompletions(data);
     notice.hidden = true;
     const limit = data.released ? 5 : 4;
     const complete = data.students.filter(student => student.completed.slice(0, limit).every(Boolean)).length;
@@ -133,6 +208,7 @@
   buttons.forEach(button => button.addEventListener('click', () => {
     if (period === button.dataset.period) return;
     period = button.dataset.period;
+    seen = null;
     buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     grid.replaceChildren();
     release.textContent = '';
