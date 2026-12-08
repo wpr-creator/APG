@@ -614,3 +614,29 @@
   #office[data-disturbance] :is(.hall-light,#phone,#deskMail,#printer),
   #office[data-disturbance=paperBurst] #printer::before {animation:none;}
 }
+
+#deskInterruption {
+  position:absolute;
+  z-index:62;
+  right:clamp(.65rem,2vw,2rem);
+  top:clamp(4.8rem,13vh,8rem);
+  display:grid;
+  grid-template-columns:clamp(70px,10vw,125px) minmax(0,1fr);
+  width:min(35rem,calc(100% - 1.4rem));
+  border:2px solid #e2ab60;
+  border-left:7px solid #b67537;
+  background:#221e15;
+  color:#fff0cf;
+  box-shadow:0 14px 30px #0009;
+}
+#deskInterruption[hidden]{display:none}
+#deskInterruption img{width:100%;height:100%;min-height:98px;object-fit:cover;image-rendering:pixelated}
+#deskInterruption[data-kind=phone] img{object-fit:contain;padding:.45rem;background:#393326;box-sizing:border-box}
+.fault-desk-copy{padding:.7rem .9rem}
+.fault-desk-copy h2{font:800 clamp(.85rem,1.7vw,1.25rem)/1.1 monospace;color:#ffc579;margin:0 0 .4rem}
+.fault-desk-copy p{margin:.35rem 0}
+.fault-controls{display:flex;gap:.35rem;flex-wrap:wrap}
+.fault-controls button{padding:.42rem .65rem;border:1px solid #e4b47e;background:#f0d298;color:#32271c;font-weight:bold}
+.fault-feedback:empty{display:none}
+#office[data-desk-fault=phone] #workbody{filter:saturate(.5) brightness(.7)}
+#office[data-desk-fault=printer] #printer{outline:2px solid #ffb465;box-shadow:0 0 23px #e59248!important}

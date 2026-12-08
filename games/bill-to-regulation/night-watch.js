@@ -37,11 +37,13 @@
     const until=state.due-(working&&state.seed!==undefined&&state.phase==='clear'?4200:0);
     if (state.phase === 'clear' && now >= state.ambientDue && now < until - (working?1400:2600)) {
       const available=mundane.filter(event=>event!==state.lastAmbient);
-      const event=state.seed===undefined?(state.ambientRound%2===0?'pipe':'washington'):
+      const activeRound=(state.activeRound||0)+(working?1:0);
+      const interrupt=working&&activeRound%3===1&&state.seed!==undefined;
+      const event=interrupt?(activeRound%2?'deskPhone':'deskPrinter'):state.seed===undefined?(state.ambientRound%2===0?'pipe':'washington'):
         available[roll(state.seed,state.ambientRound,3,0,available.length-1)];
       return {
         state: {...state, ambientDue: now + (state.seed===undefined?78000+(state.ambientRound%3)*7000:roll(state.seed,state.ambientRound,7,working?4400:7700,working?8300:12300)),
-          ambientRound: state.ambientRound + 1,lastAmbient:event},
+          ambientRound: state.ambientRound + 1,lastAmbient:event,activeRound},
         cue: 'ambient',
         encounter: event
       };

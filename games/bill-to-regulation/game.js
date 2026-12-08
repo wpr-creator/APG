@@ -619,6 +619,7 @@ function playOfficeEncounter(type){
       setTimeout(()=>{if(office.dataset.disturbance===type)delete office.dataset.disturbance;},940);
     }
     if(type==='power'){
+      window.OfficeAudio.play('workday-fluorescent',.48);
       office.classList.remove('weekday-drop');
       void office.offsetWidth;
       office.classList.add('weekday-drop');
@@ -664,6 +665,90 @@ const hallwayFigure=document.createElement('span');
 hallwayFigure.className='approaching-figure';
 hallwayFigure.setAttribute('aria-hidden','true');
 $('office').append(hallwayFigure);
+const faultPanel=document.createElement('aside');
+faultPanel.id='deskInterruption';
+faultPanel.hidden=true;
+faultPanel.setAttribute('aria-label','Office interruption');
+$('office').append(faultPanel);
+let restoredFocus=null,nextFaultSound=0;
+function startDeskFault(kind){
+  const r=rotation();
+  if(r.deskFault||r.elapsed>=NightShift.length||!workInHand())return;
+  restoredFocus=document.activeElement;
+  r.deskFaultSerial=(r.deskFaultSerial||0)+1;
+  r.deskFault=DeskInterruptions.start(kind,r.elapsed,r.deskFaultSerial);
+  nextFaultSound=0;
+  save();
+  renderDeskFault();
+  soundDeskFault();
+}
+function renderDeskFault(){
+  const fault=rotation().deskFault;
+  faultPanel.hidden=!fault;
+  $('office').dataset.deskFault=fault?.kind||'';
+  if(!fault){
+    faultPanel.replaceChildren();
+    if(restoredFocus?.isConnected)restoredFocus.focus({preventScroll:true});
+    restoredFocus=null;
+    return;
+  }
+  faultPanel.dataset.kind=fault.kind;
+  const phone=fault.kind==='phone';
+  const heading=phone?'INCOMING CALL · LINE 2':'PAPER JAM · OUTGOING TRAY';
+  const descriptions={initial:'Stop the feed before pulling the paper.',clear:'Draw the crumpled sheet out of the rollers.',restart:'Put the printer back online to release your work.'};
+  const copy=phone?(fault.phase==='initial'?'The switchboard has your desk on hold. Pick up the receiver.':'“Please log a callback at extension '+fault.extension+'.”'):descriptions[fault.phase];
+  const art=phone?'desk-handset.webp':'office-machine-panel.webp';
+  faultPanel.innerHTML='<img src="assets/'+art+'" alt=""><div class="fault-desk-copy"><h2>'+heading+
+    '</h2><p>'+esc(copy)+'</p><div class="fault-controls"></div><p class="fault-feedback" role="status"></p></div>';
+  const controls=faultPanel.querySelector('.fault-controls');
+  const choices=phone?(fault.phase==='initial'?[['answer','Pick up']]:
+    DeskInterruptions.extensions.map(value=>['route','Log '+value,value])):
+    [[{initial:'stop',clear:'pull',restart:'resume'}[fault.phase],
+      {initial:'Stop the feed',clear:'Pull the jammed sheet',restart:'Restart printer'}[fault.phase]]];
+  for(const [action,label,value] of choices){
+    controls.append(btn(label,()=>{
+      const r=rotation(),result=DeskInterruptions.act(r.deskFault,action,value);
+      if(!result.ok){
+        faultPanel.querySelector('.fault-feedback').textContent=result.message;
+        window.OfficeAudio.playAccent('workday-switch-clack',1.15);
+        return;
+      }
+      r.deskFault=result.fault;
+      if(!r.deskFault)shiftDay().interruptionsCleared=(shiftDay().interruptionsCleared||0)+1;
+      save();
+      if(action==='resume')window.OfficeAudio.play('workday-paper-tray',.64);
+      const sounds={answer:'workday-switch-clack',route:'receipt',stop:'workday-switch-clack',pull:'workday-paper-rip',resume:'printer'};
+      window.OfficeAudio.playAccent(sounds[action],action==='pull'?1.7:1.13,.36);
+      renderDeskFault();
+    }));
+  }
+  if(phone)controls.querySelector('button').focus({preventScroll:true});
+}
+function soundDeskFault(){
+  const r=rotation(),fault=r.deskFault;
+  if(!fault||r.elapsed<nextFaultSound||nightMuted||fault.phase!=='initial')return;
+  const phone=fault.kind==='phone';
+  window.OfficeAudio.playAccent(phone?'workday-switch-ring':'workday-printer-jam',1.75,phone?-.55:.55);
+  nextFaultSound=r.elapsed+(phone?2850:4700);
+}
+function holdForDeskFault(event){
+  const fault=rotation().deskFault;
+  if(!fault||!(event.target instanceof Element)||faultPanel.contains(event.target)||!event.target.closest('#workbody,#play'))return;
+  // The ringing call takes the line away. The jam holds outgoing actions,
+  // but a draft can still be written while the printer is being cleared.
+  const typing=event.target.matches('input,textarea,[contenteditable=true]');
+  if(fault.kind==='printer'&&typing&&event.type!=='submit'&&event.key!=='Enter')return;
+  if(event.type==='keydown'&&['Tab','Escape'].includes(event.key))return;
+  if(event.type==='click'&&!event.target.closest('button,a,input,select,textarea,[tabindex]'))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  faultPanel.querySelector('.fault-feedback').textContent=fault.kind==='phone'?'Clear the call to get back to your work.':'Outgoing work is held until the printer is online.';
+  faultPanel.querySelector('button').focus({preventScroll:true});
+}
+for(const type of ['submit','click','keydown','drop','pointerdown','beforeinput']){
+  document.addEventListener(type,holdForDeskFault,true);
+}
+
 function workInHand(){
   return !slip.hidden || !$('call').hidden || !!activePaper ||
     (!work.hidden&&!['rotation','lunch','shift-win','clock-out'].includes(work.dataset.mode));
@@ -671,6 +756,7 @@ function workInHand(){
 function nightStep(action){
   const elapsed=rotation().elapsed;
   if(elapsed>=NightShift.length){
+    if(rotation().deskFault){rotation().deskFault=null;renderDeskFault();save();}
     if(night.dataset.phase!=='clear'){
       night.dataset.phase='clear';
       const office=$('office');
@@ -681,6 +767,7 @@ function nightStep(action){
     $('nightAlert').textContent='SHIFT OVER';
     return;
   }
+  if(rotation().deskFault&&['tick','working'].includes(action)){soundDeskFault();return;}
   const result=NightWatch.advance(nightState,elapsed,action);
   nightState=result.state;
   if(result.cue)rotation().watchState=nightState;
@@ -720,7 +807,12 @@ function nightStep(action){
       if(after.incidents.length>before.incidents.length)receipt('INCIDENT REPORT REQUIRED / DESK 004');
     }
   }
-  if(result.cue==='ambient')playOfficeEncounter(result.encounter);
+  if(result.cue==='ambient'){
+    if(result.encounter==='deskPhone')startDeskFault('phone');
+    else if(result.encounter==='deskPrinter')startDeskFault('printer');
+    else if(!rotation().deskFault)playOfficeEncounter(result.encounter);
+  }
+  soundDeskFault();
   if(['cleared','encounter','fault'].includes(result.cue)){
     clearTimeout(glimpseTimer);
     glimpseTimer=setTimeout(()=>{if(nightState.phase==='clear')$('nightAlert').textContent='HALL CLEAR';},3700);
@@ -949,6 +1041,7 @@ function beginNightShift(){
   const r=rotation();
   r.watchSeed??=crypto.getRandomValues(new Uint32Array(1))[0];
   nightState=r.watchState||NightWatch.initial(r.elapsed,r.watchSeed);
+  renderDeskFault();
   night.hidden=false;
   shiftLogButton.hidden=false;
   showShiftClock();

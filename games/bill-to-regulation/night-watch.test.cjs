@@ -70,7 +70,7 @@ test('active desk work advances interruptions and sound-only events span a seede
     const when=state.due-4000;
     assert.notEqual(watch.advance(state,when,'tick').cue,'signal');
     assert.equal(watch.advance(state,when,'working').cue,'signal');
-    const surprise=watch.advance({...state,due:28000},state.ambientDue,'working');
+    const surprise=watch.advance({...state,due:28000,activeRound:1},state.ambientDue,'working');
     assert.equal(surprise.cue,'ambient');
     cues.add(surprise.encounter);
     assert.notEqual(watch.advance({...surprise.state,due:40000},surprise.state.ambientDue,'working').encounter,surprise.encounter);
@@ -92,4 +92,16 @@ test('supernatural scares require a tense late miss and a cooldown between peaks
   const next=watch.advance({...peak.state,phase:'near',response:'check',due:150000,pressure:12},150000,'tick');
   assert.equal(next.cue,'encounter');
   assert.notEqual(next.encounter,peak.encounter);
+});
+
+
+test('playable desk faults alternate and leave ordinary disturbances between them',()=>{
+  let state={...watch.initial(0,45),due:200000};
+  const sequence=[];
+  for(let i=0;i<8;i++){
+    const event=watch.advance(state,state.ambientDue,'working');
+    sequence.push(event.encounter);
+    state=event.state;
+  }
+  assert.deepEqual(sequence.filter(kind=>kind?.startsWith('desk')),['deskPhone','deskPrinter','deskPhone']);
 });
