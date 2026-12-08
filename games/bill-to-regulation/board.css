@@ -410,3 +410,44 @@ body:not(.red-tape-active) header button, body:not(.red-tape-active) .course-ret
 .office-machine .machine-serial{display:none}
 .filed-page{min-height:130px;display:grid;place-items:center;border:1px dashed #989c8d;border-radius:3px;color:#626e55;background:#c5ccb622;font:650 .85rem system-ui,sans-serif}
 .copy-target{min-height:7.5em}
+/* The name and the route are red tape, even between interruptions. */
+main>header h1,body:not(.red-tape-active) main>header h1{color:#ef4c36;text-shadow:1px 2px #38140f,0 0 1px #ffb3a5}
+#board .connector{stroke:url(#redTapeTexture);stroke-width:18;stroke-linejoin:miter;stroke-linecap:square;filter:url(#tapeShadow);fill:none}
+#board .return-line,#board .event-line{stroke:#ab3025;stroke-width:13;stroke-dasharray:none;stroke-linecap:square;stroke-linejoin:miter;filter:url(#tapeShadow);opacity:.35}
+#board .return-line.active,.red-tape-active #board .event-line{stroke:#dc3728;stroke-width:16;opacity:1}
+.board-key span::before{border-color:#b62b20!important;border-top-style:solid!important;border-top-width:7px!important;box-shadow:0 2px 2px #0003}
+/* A finished notebook earns the whole screen, ready to show the teacher. */
+.completion-screen main{padding-top:0}
+.completion-screen main>header{padding:7px 18px;min-height:42px;border:0;background:transparent!important}
+.completion-screen main>header>div,.completion-screen #processProgress{display:none}
+.completion-screen main>header nav{width:100%;justify-content:flex-end}
+.completion-screen main>header button,.completion-screen main>header .course-return{min-height:28px;padding:4px 8px;font-size:10px}
+.completion-screen #boardSection,.completion-screen #authority,.completion-screen #stageStrip,.completion-screen #caseMilestone,.completion-screen .stage-kicker,.completion-screen #stageTitle,.completion-screen #stageWhy,.completion-screen #stageChange,.completion-screen #nextStop{display:none!important}
+.completion-screen .game-layout{display:block;max-width:1500px;padding:5px 20px 18px}
+.completion-screen #controlPanel{width:100%;max-width:none;margin:0}
+.completion-screen #stageCard{border:0;padding:0;background:transparent;box-shadow:none;margin:0}
+.completion-screen #stageVisual{display:block!important;margin:0}
+.completion-certificate{position:relative;isolation:isolate;overflow:hidden;min-height:590px;height:calc(100dvh - 72px);max-height:900px;padding:clamp(20px,3vh,38px) clamp(25px,5vw,75px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#fffcf2ee,#f1ead9ee),url('assets/dc-stone-wall.webp') center/550px;border:2px solid #a69671;box-shadow:0 7px 23px #0005;color:#292920}
+.completion-certificate::before{content:'';position:absolute;inset:10px;border:1px solid #b8a77d;pointer-events:none}
+.certificate-brand{font:400 clamp(32px,5vw,62px)/1 'Office Display',Impact,sans-serif;color:#b02920;letter-spacing:.02em;margin:0 0 .5rem}
+.certificate-kicker{font:750 .76rem/1.3 system-ui,sans-serif;letter-spacing:.22em;margin:.3rem 0 .55rem;color:#6f624b}
+.completion-certificate h2{font:400 clamp(50px,8vw,104px)/1 'Office Display',Impact,sans-serif;color:#292b25;margin:0 0 .55rem;letter-spacing:.015em}
+.certificate-achievement{font:550 clamp(17px,2.2vw,26px)/1.3 system-ui,sans-serif;margin:0 0 1rem}
+.certificate-route{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem .8rem;font:500 clamp(12px,1.3vw,17px)/1.4 system-ui,sans-serif;margin:0 0 .7rem}
+.certificate-route>b{color:#b02920}
+.certificate-notebook{font:750 .78rem system-ui,sans-serif;letter-spacing:.1em;margin:.45rem 0 .75rem}
+.certificate-seal{width:90px;height:90px;display:grid;align-content:center;justify-items:center;border:5px double #947333;border-radius:50%;background:radial-gradient(#eee0ac,#d6bd75);box-shadow:2px 3px 4px #0002;color:#4d4323;transform:rotate(-8deg);margin:.2rem 0 .7rem}
+.certificate-seal b{font:800 34px/1 system-ui,sans-serif}
+.certificate-seal span{font:800 8px/2 system-ui,sans-serif;letter-spacing:.1em}
+.certificate-result{max-width:760px;font:500 clamp(12px,1.2vw,16px)/1.45 system-ui,sans-serif;margin:0 0 1.2rem;color:#5b594d}
+.completion-certificate footer{align-self:stretch;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid #b8a77d;padding-top:.7rem;font:600 clamp(11px,1vw,14px)/1.4 system-ui,sans-serif;color:#5a5547}
+.certificate-tape{position:absolute;top:18px;width:160px;height:30px;background:repeating-linear-gradient(88deg,#b82b23f2 0 12px,#b02a22f2 13px 14px);box-shadow:1px 3px 5px #0003;border-top:1px solid #e17b65;border-bottom:1px solid #8c241b;z-index:2}
+.tape-left{left:-34px;transform:rotate(-35deg)}.tape-right{right:-34px;transform:rotate(35deg)}
+.certificate-extras{display:flex;align-items:flex-start;justify-content:center;gap:1rem;flex-wrap:wrap;margin:.7rem 0}
+.certificate-extras details{max-width:800px;background:#f5f0e2;border:1px solid #aaa18a;padding:.5rem .8rem;font:550 .85rem system-ui,sans-serif}
+.certificate-extras summary{cursor:pointer}
+@media(max-height:700px) and (min-width:700px){.completion-certificate{min-height:0;padding:18px 50px}.certificate-brand{font-size:36px}.completion-certificate h2{font-size:70px}.certificate-seal{width:64px;height:64px;margin:.2rem 0}.certificate-seal b{font-size:25px}.certificate-result{margin-bottom:.6rem}}
+@media(max-width:650px){.completion-certificate{height:auto;min-height:calc(100dvh - 90px);padding:35px 25px}.completion-certificate h2{font-size:56px}.certificate-route>b{display:none}.completion-certificate footer{justify-content:center}.completion-screen .game-layout{padding:5px 10px 20px}}
+#stageCard #stageVisual .completion-certificate h2{font:400 clamp(58px,8vw,104px)/1 'Office Display',Impact,sans-serif;letter-spacing:.015em;margin:0 0 .55rem}
+body main>header h1{color:#e53226}
+@media(max-height:700px) and (min-width:700px){#stageCard #stageVisual .completion-certificate h2{font-size:70px}}
