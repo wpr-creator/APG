@@ -121,6 +121,24 @@
       "seconds": 1.25,
       "loop": false,
       "peak": 0.3598
+    },
+    {
+      "name": "clock-in-score",
+      "seconds": 3.4,
+      "loop": false,
+      "peak": 0.2685
+    },
+    {
+      "name": "hall-score",
+      "seconds": 1.65,
+      "loop": false,
+      "peak": 0.2292
+    },
+    {
+      "name": "clock-out-score",
+      "seconds": 2.75,
+      "loop": false,
+      "peak": 0.2809
     }
   ]
 }

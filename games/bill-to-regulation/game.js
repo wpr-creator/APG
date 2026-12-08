@@ -567,6 +567,7 @@ function nightStep(action){
   if(message){
     $('nightAlert').textContent=message;
     if(result.cue==='signal'||result.cue==='near')window.OfficeAudio.play(result.cue==='signal'?'radio':'latch',.38);
+    if(result.cue==='signal')window.OfficeAudio.play('hall-score',.52);
     if(result.cue==='encounter'){
       showHaunt(result.encounter);
       const before=shiftDay();
@@ -755,13 +756,17 @@ function openShiftLog(){
     if(!NightShift.progress(shiftDay(),rotation().elapsed).ready)return;
     shiftDay().closed=true;
     save();
+    window.OfficeAudio.playWhenReady('clock-out-score',.83);
     showShiftWin();
   };
 }
 function showShiftWin(){
+  const day=shiftDay();
+  const score=[['Agency files',day.files.length],['Work orders',day.orders.length],['Desk jobs',day.routines],['Incidents filed',day.incidents.filter(item=>item.filed).length]];
   scene('shift-win','PERSONNEL / SHIFT COMPLETE','<section class="night-dispatch clock-out"><p class="dispatch-header">5:00 P.M. / SHIFT FILED</p>'+
     '<h2>Your reward: do it again.</h2><p>Same desk. Same phone. Same forms.</p>'+
     '<p>Eight hours a day. Five days a week. Forty hours a week. Keep it up for 52 weeks. Weekends off, subject to approval.</p>'+
+    '<dl class="personnel-score" aria-label="Personnel shift scorecard">'+score.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
     '<button id="repeatShift" type="button">Clock in again</button></section>');
   night.hidden=true;
   hint.hidden=true;
@@ -790,7 +795,7 @@ function showShiftWin(){
   };
 }
 const nightStart=$('start').onclick;
-$('start').onclick=()=>{
+function beginNightShift(){
   nightStart();
   nightState=NightWatch.initial(rotation().elapsed);
   night.hidden=false;
@@ -799,6 +804,24 @@ $('start').onclick=()=>{
   if(shiftDay().closed){showShiftWin();return;}
   setNightAudio();
   guideShift();
+}
+let starting=false;
+$('start').onclick=()=>{
+  if(starting)return;
+  if($('intro').hidden){beginNightShift();return;}
+  ambience();
+  setNightAudio();
+  if(!shiftDay().closed)window.OfficeAudio.playWhenReady('clock-in-score',.92);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){beginNightShift();return;}
+  starting=true;
+  $('start').disabled=true;
+  $('intro').classList.add('title-exit');
+  setTimeout(()=>{
+    beginNightShift();
+    $('intro').classList.remove('title-exit');
+    $('start').disabled=false;
+    starting=false;
+  },700);
 };
 document.addEventListener('click',event=>{
   if(!live)return;
