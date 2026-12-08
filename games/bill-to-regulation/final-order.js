@@ -12,6 +12,16 @@
     ['📊', 'Public problem', 'Survey data and store displays put youth vaping on the public agenda.'],
     ['🧾', 'Civil fine', 'FDA issues a fine where authorized after documenting a violation and giving the company a chance to respond.']
   ]);
+  const clues = Object.freeze([
+    'Congress assigns the job',
+    'FDA publishes a draft',
+    'People send evidence',
+    'FDA publishes requirements',
+    'Put the rule to work',
+    'Inspect and follow up',
+    'Youth vaping raises concern',
+    'A confirmed violation costs'
+  ]);
   function sequence(state) {
     const order = [6, 0, 1, 2, 3, 4, 5];
     if (state.story.case.penalty) order.push(7);
@@ -37,7 +47,7 @@
     return state.story.node === 'end' && state.finalOrderRequired && !state.finalOrderPassed;
   }
 
-  const api = {steps, sequence, shuffled, correct, pending};
+  const api = {steps, clues, sequence, shuffled, correct, pending};
   if (typeof module !== 'undefined') module.exports = api;
   else root.FinalOrder = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -112,20 +112,20 @@ if(C.isCard(s)||s.story.node==='entrance'){$('queue').hidden=true;renderLearning
 window.PuzzleCues?.render(B.progress(s));if(s.mode==='queue')$('activity').innerHTML='<div class="waiting-card">'+esc(s.queue.label)+'. Wait for the publication or copying desk to finish processing these documents.</div>';
 $('newBoard').hidden=s.story.node!=='end'||FinalOrder.pending(s);$('secret').hidden=$('newBoard').hidden;$('egg').hidden=true;if(FinalOrder.pending(s))renderFinalOrder();else if(s.story.node==='end')renderWin();updateBoard();metricsSignature='';metrics();if(s.resumeComments&&s.mode==='gate'&&B.progress(s)?.kind==='scroll'){s.resumeComments=false;openDocket();}}
 const notebookIcons=[
-  '<path d="M6 3h12v14H9l-3 4V3zM9 7h6M9 11h6"/>',
-  '<path d="M5 4h11l3 3v13H5zM8 9h4m-4 4h3m3 3 5-5"/>',
-  '<path d="M3 5h18v12H9l-4 3v-3H3zM7 9h10M7 13h7"/>',
+  '<path d="M4 9h16L12 4 4 9Zm1 10h14M7 11v6m5-6v6m5-6v6"/>',
+  '<path d="M5 4h10v4m-10-4v16h13v-6M8 8h4m-4 4h3m-3 4h2m3 1 1-4 6-6 2 2-6 6-3 2Z"/>',
+  '<path d="M3 5h15v10h-8l-4 3v-3H3zM8 8h6m-6 3h4m9-2v9h-3v3l-4-3h-3"/>',
   '<path d="M6 3h12v18H6zM9 7h6M9 11h6m-5 5 1 1 3-3"/>',
-  '<path d="M5 20V9h5v11m3 0V4h6v16M3 20h18M7 6V3m-2 2h4"/>',
+  '<path d="M4 18h16v2H4zm3-2v-5h10v5M6 8h12l-2-4H8z"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/>',
   '<circle cx="10" cy="10" r="5"/><path d="m14 14 6 6m-12-10 1 1 2-2"/>',
   '<path d="M4 19h16M6 16v-5m6 5V7m6 9V3"/>',
-  '<path d="M6 3h12v18l-2-1-2 1-2-1-2 1-2-1-2 1zM9 8h6m-6 4h6m-6 4h4"/>'
+  '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM15 8h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9m3-8v10"/>'
 ];
-function notebookEntry(id,includeNote=false){
+function notebookEntry(id,short=false){
   const [,term,note]=FinalOrder.steps[id];
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+notebookIcons[id]+'</svg>';
   return '<span class="notebook-entry"><span class="notebook-icon" aria-hidden="true">'+icon+'</span><span><b>'+esc(term)+'</b>'+
-    (includeNote?'<small>'+esc(note)+'</small>':'')+'</span></span>';
+    '<small>'+esc(short?FinalOrder.clues[id]:note)+'</small></span></span>';
 }
 function renderFinalOrder(){
   const selected=s.finalOrder||[];
@@ -134,24 +134,26 @@ function renderFinalOrder(){
   $('nextStop').textContent='FINAL CASE FILE';
   $('stageNumber').textContent='';
   $('stageTitle').textContent='Close the case notebook.';
-  $('stageWhy').textContent='File the illustrated notes in order. Use the board to review the case, then start with the public problem and end with the inspection or fine.';
+  $('stageWhy').textContent='Rebuild your case record. Use the board if you need a clue.';
   $('stageChange').textContent='';
   $('policyExample').replaceChildren();
   $('observations').replaceChildren();
-  $('stageVisual').innerHTML='<img class="red-tape-scene" src="assets/final-archive.webp" alt="" width="1200" height="400">';
+  $('stageVisual').replaceChildren();
   const file=$('activity');
   file.classList.remove('note-dragging');
   const label=id=>notebookEntry(id,true);
+  const total=FinalOrder.sequence(s).length;
+  const openSlots=Array.from({length:total-selected.length},(_,index)=>'<li class="empty-record-slot" aria-label="Empty slot '+(selected.length+index+1)+'"><span aria-hidden="true">+</span></li>').join('');
   file.innerHTML='<section class="final-order">'+
-    '<p class="notebook-guide">Drag notes into the notebook or select a note to file it.</p><div class="notebook-columns"><section id="notebookLoose"><h3 id="inTray">Loose notes</h3><div class="order-inbox" aria-labelledby="inTray">'+
+    '<p class="notebook-guide">Drag the cards into order, or select a card to file it.</p><div class="notebook-columns"><section id="notebookLoose"><h3 id="inTray">Evidence tray</h3><div class="order-inbox" aria-labelledby="inTray">'+
     available.map(id=>'<button type="button" draggable="true" data-note-id="'+id+'" data-file-step="'+id+'">'+label(id)+'</button>').join('')+
     (available.length?'':'<p>All notes filed.</p>')+'</div></section>'+
-    '<section id="notebookDrop" aria-labelledby="outTray"><h3 id="outTray">Case notebook</h3><ol aria-labelledby="outTray">'+selected.map((id,index)=>
+    '<section id="notebookDrop" aria-labelledby="outTray"><h3 id="outTray">Your case record <span>'+selected.length+'/'+total+'</span></h3><ol aria-labelledby="outTray">'+selected.map((id,index)=>
       '<li data-insert-step="'+id+'"><div class="order-row"><span class="filed-note" tabindex="0" draggable="true" data-note-id="'+id+'">'+label(id)+'</span><div class="order-actions">'+
       '<button type="button" data-move-step="'+id+'" aria-label="Move step '+(index+1)+' up" '+(index?'':'disabled')+'>↑</button>'+
       '<button type="button" data-down-step="'+id+'" aria-label="Move step '+(index+1)+' down" '+(index===selected.length-1?'disabled':'')+'>↓</button>'+
       '<button type="button" data-return-step="'+id+'" aria-label="Return step '+(index+1)+' to the inbox">Return</button></div></div></li>'
-    ).join('')+'</ol><p class="notebook-drop-end">'+(selected.length?'Drop here to file last':'Drop your first note here')+'</p></section></div>'+
+    ).join('')+openSlots+'</ol><p class="notebook-drop-end">'+(selected.length===total?'Drop here to move a card to the end':'Drop here to fill the next space')+'</p></section></div>'+
     '<button type="button" id="checkSequence" '+(available.length?'disabled':'')+'>Check the order</button>'+
     '<p id="orderFeedback" role="status"></p></section>';
   const noteMime='application/x-red-tape-note';
@@ -262,7 +264,7 @@ function renderFinalOrder(){
   };
 }
 function renderWin(){if(!s.winShoeStyle){let turn=0;try{turn=Number(localStorage.getItem('red-tape-shoe-turn')||0);localStorage.setItem('red-tape-shoe-turn',String(turn+1));}catch{}s.winShoeStyle=turn%2?'loafers':'oxfords';dirty=true;}const c=s.story.case,corrected=!!c.penalty;const headline=corrected?'Vape maker corrects labels after FDA inspection':'Vape labels pass the first inspection under the new rule';const body=corrected?'After a failed inspection, the company corrected the problems. FDA verified the fix.'+(c.penalty.paid?' The company paid a '+money(c.penalty.amount)+' civil fine.':''):'The packages FDA checked meet the final rule. FDA recorded a passing sample and will keep monitoring.';$('stageTitle').textContent='You got it done. Feet up.';$('stageWhy').textContent='The rule made it through. Your explanations and the case result are saved.';$('stageChange').textContent='';$('policyExample').replaceChildren();$('stageVisual').innerHTML='<figure class="win-scene"><img src="assets/win-desk-clear.webp" width="1440" height="960" decoding="async" alt="A warm Washington office desk with the case finished and a newspaper waiting."><img class="win-feet" src="assets/win-shoes-'+s.winShoeStyle+'.webp" width="1440" height="960" decoding="async" alt="An office worker puts their feet up to relax."><figcaption class="newspaper-win"><span>The Daily Record</span><h3>'+esc(headline)+'</h3></figcaption></figure><p class="win-result">'+esc(body)+'</p>';$('recordButton').hidden=false;
-if(s.finalOrderPassed)$('activity').innerHTML='<div class="case-closed-stamp">CASE CLOSED</div><div class="case-win-recap"><b>What made it through</b><p>Congress gave FDA the assignment. You followed the evidence through a draft, comments and a final rule, then checked what changed in stores.</p></div><details class="final-order notebook-reference"><summary>Reopen your case notebook</summary><ol>'+FinalOrder.sequence(s).map(id=>'<li>'+notebookEntry(id,true)+'</li>').join('')+'</ol></details>';
+if(s.finalOrderPassed)$('activity').innerHTML='<div class="case-closed-stamp">CASE CLOSED</div><div class="case-win-recap"><b>What made it through</b><p>Congress gave FDA the assignment. You followed the evidence through a draft, comments and a final rule, then checked what changed in stores.</p></div><details class="final-order notebook-reference"><summary>Reopen your case notebook</summary><ol>'+FinalOrder.sequence(s).map(id=>'<li>'+notebookEntry(id)+'</li>').join('')+'</ol></details>';
 }
 function renderLearningCard(){const card=s.pendingRecap||C.intro(s),recap=!!s.pendingRecap,objective=s.story.node==='entrance';$('stageInstitution').textContent=card.label;$('stageNumber').textContent='';$('stageTitle').innerHTML=teach(objective?'Get companies to change their vape packaging.':card.title);$('stageWhy').innerHTML=teach(objective?'You work at FDA. Your job is to get clearer vape packaging into stores. First, Congress has to pass a law. Then you need money, research, public comments and inspections.':recap?card.text:card.what);$('stageChange').innerHTML=teach(objective?'Keep the job moving through the red tape. At the end, check the company’s changes and explain how you got there.':recap?'Next: '+card.next:card.purpose);$('activity').replaceChildren();renderRecapVisual();$('stepHold')?.remove();const button=document.createElement('button');button.id=objective?'startJourney':recap?'continueRecap':'beginSection';button.textContent=objective?'CLOCK IN':recap?'CONTINUE':'BEGIN THIS SECTION';button.onclick=()=>{audio();if(objective){sessionActive=true;resumeSave=null;try{sessionStorage.setItem(KEY+':active','1');}catch{}}dispatch(objective?'resolve':recap?'finishRecap':'openSection',objective?{action:'enter'}:{});};$('choices').replaceChildren(button);if(objective&&resumeSave&&resumeSave.story.node!=='entrance'&&(resumeSave.story.node!=='end'||FinalOrder.pending(resumeSave))){const resume=document.createElement('button');resume.id='resumeSavedGame';resume.className='resume-saved-game';resume.textContent='RESUME SAVED GAME';resume.onclick=()=>{audio();s=resumeSave;resumeSave=null;sessionActive=true;if(s.edition!==2)s.nextEdition=2;else{s.readingVersion=1;s.cardsVersion=1;}if(s.mode==='travel'){s.pos=s.target;s.mode='gate';}try{sessionStorage.setItem(KEY+':active','1');}catch{}render();};$('choices').append(resume);}
 if(objective&&resumeSave?.finalOrderPassed){
@@ -270,7 +272,7 @@ if(objective&&resumeSave?.finalOrderPassed){
   review.type='button';
   review.textContent='OPEN LAST CASE NOTEBOOK';
   review.onclick=()=>{
-    $('recordContent').innerHTML='<section class="final-order"><h2>Last case notebook</h2><ol>'+FinalOrder.sequence(resumeSave).map(id=>'<li>'+notebookEntry(id,true)+'</li>').join('')+'</ol></section>';
+    $('recordContent').innerHTML='<section class="final-order"><h2>Last case notebook</h2><ol>'+FinalOrder.sequence(resumeSave).map(id=>'<li>'+notebookEntry(id)+'</li>').join('')+'</ol></section>';
     $('record').showModal();
   };
   $('choices').append(review);
