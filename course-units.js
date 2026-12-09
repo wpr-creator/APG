@@ -20,14 +20,16 @@
         const link = document.createElement('a');
         link.dataset.unit = unit.id;
         link.className = 'unit-card' + (current ? ' current' : '');
-        link.href = unit.id === 'gov-1' ? 'unit1.html' : unit.id === 'gov-2' ? 'unit2.html' : 'index.html#' + unit.id;
+        const activeLesson = current && unit.id === 'gov-2' &&
+          unit.lessonResources?.[settings.currentLesson]?.length ? settings.currentLesson : null;
+        link.href = activeLesson ? 'lesson-' + activeLesson.replace('.', '-') + '.html' : unit.id === 'gov-1' ? 'unit1.html' : unit.id === 'gov-2' ? 'unit2.html' : 'index.html#' + unit.id;
         const top = document.createElement('div'); top.className = 'unit-card-top';
         const label = document.createElement('span'); label.className = 'unit-number'; label.textContent = 'UNIT ' + number;
         const state = document.createElement('span'); state.className = 'unit-status'; state.textContent = current ? 'CURRENT UNIT' : 'OPEN';
         top.append(label,state);
         const title = document.createElement('h3'); title.textContent = unit.title;
         const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
-        const action = document.createElement('span'); action.textContent = 'OPEN UNIT';
+        const action = document.createElement('span'); action.textContent = activeLesson ? 'OPEN LESSON ' + activeLesson : 'OPEN UNIT';
         const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden','true');
         bottom.append(action,arrow); link.append(top,artwork,title,bottom); open.appendChild(link);
       } else if (unit.id === 'gov-0') {
