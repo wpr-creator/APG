@@ -128,7 +128,7 @@
   searchScript.src = new URL('course-search.js?v=clean-links',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=synthesis-label',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=unit-overview',root).href;
   document.head.appendChild(resourceScript);
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';

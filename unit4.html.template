@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="course-arrows.css?v=20261103">
   <link rel="stylesheet" href="course-motion.css?v=unit-paper">
   <script src="course-data.js?v=unit-synthesis" defer></script>
-  <script src="course-header.js?v=synthesis-label" defer></script>
+  <script src="course-header.js?v=unit-overview" defer></script>
   <script src="course-arrows.js?v=20261103" defer></script>
 </head>
 <body data-unit="gov-4" data-unit-overview>

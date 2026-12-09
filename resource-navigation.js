@@ -6,7 +6,6 @@
   if((/^unit[3-5]\.html$/.test(filename)&&!document.body.hasAttribute('data-unit-overview'))||/^unit[12]-reference\.html$/.test(filename)||['agenda.html','extensions.html','presidential-library.html','presidential-yearbook.html'].includes(filename)) document.body.classList.add('course-reference-page');
   const main = document.querySelector('main,.doc-page');
   const lessonMatch = filename.match(/^lesson-([12])-(\d)\.html$/);
-  const unitMatch = filename.match(/^unit([1-5])\.html$/);
   const reader = document.body.hasAttribute('data-library-reader');
   if(reader){const source=document.createElement('p');source.className='reader-print-source';source.textContent='Mr. Rogers · AP Government & Politics · '+new URL(location.pathname,location.origin).href;main.append(source);}
 
@@ -55,16 +54,16 @@
   addLessonReturns();
   if (!main) return;
 
-  if (lessonMatch || unitMatch || reader || filename === 'units.html') {
+  if (lessonMatch || reader || filename === 'units.html') {
     const breadcrumb=document.createElement('nav');breadcrumb.className='course-breadcrumb';breadcrumb.setAttribute('aria-label','Breadcrumb');
     const list=document.createElement('ol');
     const add=(label,path)=>{const li=document.createElement('li');if(path){const a=document.createElement('a');a.href=new URL(path,root).href;a.textContent=label;li.append(a);}else{const span=document.createElement('span');span.textContent=label;span.setAttribute('aria-current','page');li.append(span);}list.append(li);};
     add('Course','index.html');
-    if (lessonMatch || unitMatch) {
+    if (lessonMatch) {
       add('Units', 'units.html');
-      const unit = (lessonMatch || unitMatch)[1];
-      add('Unit ' + unit, lessonMatch ? 'unit' + unit + '.html' + (unit === '2' ? '?overview=1' : '') : null);
-      if (lessonMatch) add(lessonMatch[2] === '6' ? 'Synthesis' : 'Lesson ' + unit + '.' + lessonMatch[2]);
+      const unit = lessonMatch[1];
+      add('Unit ' + unit, 'unit' + unit + '.html' + (unit === '2' ? '?overview=1' : ''));
+      add(lessonMatch[2] === '6' ? 'Synthesis' : 'Lesson ' + unit + '.' + lessonMatch[2]);
     }
     else if(reader){add('Library','course-tools.html#foundations');const title=main.querySelector('h1');add(title?.textContent.trim()||'Reading');}
     else add('Units');
