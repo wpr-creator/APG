@@ -403,7 +403,7 @@
     "type": "Lesson",
     "title": "1.6 · Unit Synthesis",
     "url": "lesson-1-6.html",
-    "detail": "How did the Constitution shape democracy—and what did it leave unresolved?"
+    "detail": ""
   },
   {
     "type": "Resource",
@@ -707,16 +707,6 @@
     "url": "unit2-frq-self-score.html",
     "detail": "Interaction Among the Branches",
     "resourceId": "u2-206-frq-rubric",
-    "unitId": "gov-2",
-    "lesson": "2.6",
-    "releaseControlled": false
-  },
-  {
-    "type": "Resource",
-    "title": "2.6 · COURSE NOTES",
-    "url": "https://docs.google.com/document/d/1uqXo8W6GvjejQ2QBITAH1WXzceaioz2cN-qsbxwl81Q/edit",
-    "detail": "Interaction Among the Branches",
-    "resourceId": "u2-206-guided-notes",
     "unitId": "gov-2",
     "lesson": "2.6",
     "releaseControlled": false
