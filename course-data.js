@@ -97,7 +97,8 @@ window.COURSE_DATA = {
         ["2.2", "Whose Congress?"],
         ["2.3", "The Energetic Executive"],
         ["2.4", "The Fourth Branch"],
-        ["2.5", "The Least Dangerous?"]
+        ["2.5", "The Least Dangerous?"],
+        ["2.6", "Interactions Among Branches of Government"]
       ],
       lessonResources: {
         "2.1": [
@@ -130,6 +131,11 @@ window.COURSE_DATA = {
           { id: "u2-204-lesson-slides", title: "2.4 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-24-the-fourth-branch" },
           { id: "u2-204-recall", title: "RECALL PRACTICE", url: "harrison-briefing.html?lesson=2.4" },
           { id: "u2-204-iron-triangles", title: "IRON TRIANGLES & ISSUE NETWORKS", url: "iron-triangles.html" }
+        ],
+        "2.6": [
+          { id: "u2-206-guided-notes", title: "2.6 COURSE NOTES", note: "GOOGLE DOC", group: "Guided Notes & Handouts", url: "https://docs.google.com/document/d/1uqXo8W6GvjejQ2QBITAH1WXzceaioz2cN-qsbxwl81Q/edit" },
+          { id: "u2-206-lesson-slides", title: "2.6 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-26-interactions-among-branches-of-government" },
+          { id: "u2-206-powers-in-motion", title: "POWERS IN MOTION", note: "INTERACTIVE DIAGRAM", group: "Resources", url: "powers-in-motion.html" }
         ]
       },
       lessons: [
