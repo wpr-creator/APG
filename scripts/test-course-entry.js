@@ -33,7 +33,7 @@ assert(lesson.includes('How do districts and political pressures shape represent
 for (const filename of ['index.html','units.html','unit1.html','unit2.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-2-1.html','lesson-2-2.html']) {
  const html=fs.readFileSync(path.join(root,filename),'utf8');
  assert(!/design-preview|DESIGN PREVIEW/.test(html), filename+' must use canonical navigation');
- assert(html.includes('class="preview-exit"'), filename+' must retain the exit ticket shortcut');
+ assert(!html.includes('href="exit-ticket.html"'), filename+' must defer Exit Ticket links to the shared header');
 }
 console.log('Canonical course entry tests passed: bookmarks, lesson routing, exact EQ, and navigation.');
 

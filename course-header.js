@@ -8,7 +8,7 @@
     });
     header = document.createElement('header');
     header.className = 'preview-header';
-    header.innerHTML = `<div class="preview-header-inner"><a class="preview-brand" href="${new URL('index.html',root)}"><img src="${new URL('assets/capitol-mark.svg',root)}" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a><a class="preview-current" hidden><small>CURRENT LESSON</small><span></span></a><nav class="preview-nav" aria-label="Course navigation"><a href="${new URL('units.html',root)}">UNITS</a><a href="${new URL('index.html#foundations',root)}">LIBRARY</a><a href="${new URL('index.html#words',root)}">GLOSSARY</a><a href="${new URL('review.html',root)}">REVIEW</a><a href="${new URL('rotunda.html',root)}">ROTUNDA</a><a class="preview-exit" href="${new URL('exit-ticket.html',root)}">EXIT TICKET <span aria-hidden="true">↗</span></a></nav></div>`;
+    header.innerHTML = `<div class="preview-header-inner"><a class="preview-brand" href="${new URL('index.html',root)}"><img src="${new URL('assets/capitol-mark.svg',root)}" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a><a class="preview-current" hidden><small>CURRENT LESSON</small><span></span></a><nav class="preview-nav" aria-label="Course navigation"><a href="${new URL('units.html',root)}">UNITS</a><a href="${new URL('index.html#foundations',root)}">LIBRARY</a><a href="${new URL('index.html#words',root)}">GLOSSARY</a><a href="${new URL('review.html',root)}">REVIEW</a><a href="${new URL('rotunda.html',root)}">ROTUNDA</a></nav></div>`;
     document.body.prepend(header);
     const skip = document.querySelector('.skip-link, .skip');
     if (skip) document.body.prepend(skip);
@@ -130,11 +130,6 @@
   const resourceScript = document.createElement('script');
   resourceScript.src = new URL('resource-navigation.js?v=resource-lessons',root).href;
   document.head.appendChild(resourceScript);
-  header.querySelectorAll('.preview-exit').forEach(link => {
-    link.href = new URL('exit-ticket.html',root).href;
-    link.dataset.ticketState = 'unknown';
-    link.textContent = 'EXIT TICKET';
-  });
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.preview-nav a').forEach(link => {
@@ -146,19 +141,21 @@
     if (!response.ok) return;
     const settings = await response.json();
     const ticketOpen = typeof settings.exitQuestion === 'string' && settings.exitQuestion.trim().length > 0;
-    header.querySelectorAll('.preview-exit').forEach(link => {
-      link.dataset.ticketState = ticketOpen ? 'open' : 'closed';
-      link.textContent = ticketOpen ? 'EXIT TICKET' : 'EXIT TICKET CLOSED';
-      link.setAttribute('aria-label', ticketOpen ? 'Exit ticket: open' : 'Exit ticket: closed');
-      if (ticketOpen) {
-        const arrow = document.createElement('span');
-        arrow.textContent = '→'; arrow.setAttribute('aria-hidden','true');
-        link.appendChild(arrow);
-      }
-    });
+    let exit = null;
+    if (ticketOpen && nav) {
+      exit = document.createElement('a');
+      exit.className = 'preview-exit';
+      exit.href = new URL('exit-ticket.html',root).href;
+      exit.dataset.ticketState = 'open';
+      exit.textContent = 'EXIT TICKET';
+      const arrow = document.createElement('span');
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden','true');
+      exit.appendChild(arrow);
+      nav.appendChild(exit);
+    }
     const current = header.querySelector('.preview-current');
-    const exit = nav?.querySelector('.preview-exit');
-    if (!current || !exit) return;
+    if (!current || !nav) return;
     const unit = window.COURSE_DATA?.units.find(item => item.id === settings.currentUnit);
     if (!unit) { current.hidden = true; return; }
 
@@ -178,6 +175,6 @@
     }
     const dropdown = groupLinks(unit.number, links, current, 'Lesson');
     dropdown.classList.add('home-lesson-menu');
-    exit.before(dropdown);
+    nav.insertBefore(dropdown, exit);
   } catch (_) { /* Static navigation remains available. */ }
 })();

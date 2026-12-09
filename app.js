@@ -2167,6 +2167,12 @@
     form.hidden = !question;
     form.closest(".exit-card").classList.toggle("is-empty", !question);
     document.getElementById("home-exit-ticket").hidden = !question;
+    const shortcut = document.querySelector('[data-view-link="exit-ticket"]');
+    if (shortcut) {
+      shortcut.hidden = !question;
+      if (question) shortcut.href = "#exit-ticket";
+      else shortcut.removeAttribute("href");
+    }
     status.textContent = question ? "Choose your class period and name. Your response will be sent to Mr. Rogers." : "";
     if (!question || !exitRoster.length) return;
     const selected = periodSelect.value;

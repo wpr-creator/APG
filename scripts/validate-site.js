@@ -298,7 +298,7 @@ function validateSharedCourseExperience() {
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=20261007-case-summary-audit',
     'election-2026-data.js?v=20261015-plain-propositions',
-    'app.js?v=20261128-choice',
+    'app.js?v=conditional-ticket',
     'data-view-link="home"',
     'data-view-link="units"',
     'data-view-link="foundations"',
