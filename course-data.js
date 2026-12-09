@@ -134,7 +134,7 @@ window.COURSE_DATA = {
         ],
         "2.6": [
           { id: "u2-206-guided-notes", title: "2.6 COURSE NOTES", note: "GOOGLE DOC", group: "Guided Notes & Handouts", url: "https://docs.google.com/document/d/1uqXo8W6GvjejQ2QBITAH1WXzceaioz2cN-qsbxwl81Q/edit" },
-          { id: "u2-206-lesson-slides", title: "2.6 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-26-interactions-among-branches-of-government" },
+          { id: "u2-206-lesson-slides", title: "2.6 LESSON SLIDES", group: "Lesson Slides", url: "https://slides.com/westonrogers/apg-26-interaction-among-the-branches" },
           { id: "u2-206-powers-in-motion", title: "POWERS IN MOTION", note: "INTERACTIVE DIAGRAM", group: "Resources", url: "powers-in-motion.html" }
         ]
       },
