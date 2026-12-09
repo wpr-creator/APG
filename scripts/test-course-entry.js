@@ -101,10 +101,14 @@ for(const resource of unit1.resources.filter(item=>item.lesson==='CONCEPT PRACTI
 }
 assert(unit1Page.includes('data-unit-synthesis href="lesson-1-6.html"'));
 const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
-for(const href of ['powers-in-motion.html','iron-triangles.html']) {
+for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
  assert(synthesis2.includes('href="'+href+'"'));
- assert(!fs.readFileSync(path.join(root,'unit2.html'),'utf8').includes('href="'+href+'"'));
 }
+const unit2Page=fs.readFileSync(path.join(root,'unit2.html'),'utf8');
+assert(!unit2Page.includes('href="powers-in-motion.html"'));
+assert(!unit2Page.includes('href="iron-triangles.html"'));
+assert(!synthesis2.includes('href="iron-triangles.html"'));
+assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href="iron-triangles.html"'));
 assert(fs.readFileSync(path.join(root,'lesson-2-6.html'),'utf8').includes('url=unit2.html'));
 const archive=fs.readFileSync(path.join(root,'unit1-reference.html'),'utf8');
 for(const anchor of ['concepts','documents','amendments','examguide','frq'])assert(archive.includes('id="'+anchor+'"'));
