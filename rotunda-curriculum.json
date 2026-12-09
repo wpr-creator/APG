@@ -1,7 +1,7 @@
 {
   "id": "government-categories-20261119",
-  "label": "Unit 1 \u00b7 Unit 2 through Lesson 2.3",
-  "apTopicLimit": "2.7",
+  "label": "Unit 1 \u00b7 Unit 2 through Lesson 2.4",
+  "apTopicLimit": "2.14",
   "lessons": [
     "1.1",
     "1.2",
@@ -10,7 +10,8 @@
     "1.5",
     "2.1",
     "2.2",
-    "2.3"
+    "2.3",
+    "2.4"
   ],
   "units": [
     1,
@@ -19,7 +20,7 @@
   "weekdaysOnly": true,
   "promptsPerDay": 7,
   "secondsPerPrompt": 25,
-  "bankSize": 148,
+  "bankSize": 157,
   "revision": "government-categories-20261120-pyramid",
   "effectiveFrom": "2026-11-19",
   "previous": {
@@ -56,6 +57,15 @@
   ],
   "minimumAnswerGroups": 2,
   "dailyOverrides": {
+    "2026-12-10": [
+      "trivia-states-letter-k",
+      "trivia-states-admitted-after-1900",
+      "trivia-notes-founding-texts-three",
+      "trivia-presidential-formal",
+      "trivia-bureau-rulemaking",
+      "trivia-notes-congress-military-powers",
+      "trivia-notes-federalist-39-federal"
+    ],
     "2026-12-01": [
       "trivia-levels-of-government",
       "trivia-presidents-first-william",

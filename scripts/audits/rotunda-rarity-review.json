@@ -3998,6 +3998,89 @@
       ]
     },
     {
+      "id": "trivia-states-letter-k",
+      "prompt": "Name a U.S. state that starts with K.",
+      "rationale": "Kansas is likely to come to mind first as the shorter name. Kentucky gives students a higher-paying alternative.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Kansas",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Kentucky",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-states-letter-s",
+      "prompt": "Name a U.S. state that starts with S.",
+      "rationale": "South Carolina is a founding state familiar from history classes. South Dakota is the higher-paying alternative.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "South Carolina",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "South Dakota",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-states-letter-v",
+      "prompt": "Name a U.S. state that starts with V.",
+      "rationale": "Virginia is prominent in early U.S. history, while Vermont is less prominent in the course.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Virginia",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Vermont",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-states-admitted-after-1900",
+      "prompt": "Name a U.S. state that joined the Union after 1900.",
+      "rationale": "Hawaii and Alaska are the familiar newest states. Oklahoma rewards knowing one of the less obvious twentieth-century admissions.",
+      "answers": [
+        {
+          "id": "hawaii",
+          "label": "Hawaii",
+          "basePoints": 20
+        },
+        {
+          "id": "alaska",
+          "label": "Alaska",
+          "basePoints": 20
+        },
+        {
+          "id": "arizona",
+          "label": "Arizona",
+          "basePoints": 40
+        },
+        {
+          "id": "new-mexico",
+          "label": "New Mexico",
+          "basePoints": 60
+        },
+        {
+          "id": "oklahoma",
+          "label": "Oklahoma",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
       "id": "trivia-notes-founding-principles",
       "prompt": "Name a constitutional principle that shapes how government power is granted or limited.",
       "rationale": "These five core founding principles are all central course vocabulary; equal rewards avoid arbitrary list-order scoring.",
@@ -6245,6 +6328,161 @@
           "id": "tax",
           "label": "Maryland taxed the national bank",
           "basePoints": 60
+        }
+      ]
+    },
+    {
+      "id": "trivia-bureau-agencies",
+      "prompt": "Name a federal agency that administers or enforces a law.",
+      "rationale": "The FDA anchors the lesson and the EPA is widely familiar. Specialized enforcement agencies reward recall beyond those examples.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Food and Drug Administration",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Environmental Protection Agency",
+          "basePoints": 20
+        },
+        {
+          "id": "2",
+          "label": "Internal Revenue Service",
+          "basePoints": 40
+        },
+        {
+          "id": "3",
+          "label": "Federal Aviation Administration",
+          "basePoints": 60
+        },
+        {
+          "id": "4",
+          "label": "Federal Communications Commission",
+          "basePoints": 80
+        },
+        {
+          "id": "5",
+          "label": "Occupational Safety and Health Administration",
+          "basePoints": 100
+        },
+        {
+          "id": "6",
+          "label": "Securities and Exchange Commission",
+          "basePoints": 100
+        },
+        {
+          "id": "7",
+          "label": "Federal Trade Commission",
+          "basePoints": 80
+        }
+      ]
+    },
+    {
+      "id": "trivia-bureau-agency-actions",
+      "prompt": "Name one way a federal agency puts a law into action.",
+      "rationale": "Writing rules is the familiar lesson example. Benefits and licensing reward recognizing other day-to-day work.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Make rules",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Inspect for compliance",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Enforce requirements",
+          "basePoints": 60
+        },
+        {
+          "id": "3",
+          "label": "Administer benefits",
+          "basePoints": 80
+        },
+        {
+          "id": "4",
+          "label": "Issue permits or licenses",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-bureau-rulemaking",
+      "prompt": "Name something an agency does during ordinary notice-and-comment rulemaking.",
+      "rationale": "The proposal and comment period are the most visible parts of rulemaking. Considering comments and publishing the final rule reward closer recall.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Publish a proposed rule",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Invite public comments",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Review and address comments",
+          "basePoints": 80
+        },
+        {
+          "id": "3",
+          "label": "Publish the final rule",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-bureau-congress-oversight",
+      "prompt": "Name one way Congress can oversee or check a federal agency.",
+      "rationale": "Hearings and funding are familiar oversight tools. Changing statutory authority and seeking records require more specific recall.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Hold oversight hearings",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Control appropriations",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Change the law that grants authority",
+          "basePoints": 80
+        },
+        {
+          "id": "3",
+          "label": "Investigate the agency",
+          "basePoints": 100
+        }
+      ]
+    },
+    {
+      "id": "trivia-bureau-iron-triangle",
+      "prompt": "Name one of the three groups in an iron triangle.",
+      "rationale": "Congress is likely to come to mind first. Interest groups are the third participant students may overlook.",
+      "answers": [
+        {
+          "id": "0",
+          "label": "Congressional committees",
+          "basePoints": 20
+        },
+        {
+          "id": "1",
+          "label": "Bureaucratic agencies",
+          "basePoints": 40
+        },
+        {
+          "id": "2",
+          "label": "Interest groups",
+          "basePoints": 100
         }
       ]
     }

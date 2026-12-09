@@ -6185,5 +6185,406 @@
       }
     ],
     "availableFrom": "2026-12-03"
+  },
+  {
+    "id": "trivia-bureau-agencies",
+    "unit": 2,
+    "lesson": "2.4",
+    "apTopics": [
+      "2.12"
+    ],
+    "prompt": "Name a federal agency that administers or enforces a law.",
+    "hint": "An agency acronym is fine.",
+    "href": "lesson-2-4.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Food and Drug Administration",
+        "aliases": [
+          "FDA"
+        ],
+        "basePoints": 20,
+        "explanation": "The FDA regulates products such as food, drugs, and tobacco."
+      },
+      {
+        "id": "1",
+        "label": "Environmental Protection Agency",
+        "aliases": [
+          "EPA"
+        ],
+        "basePoints": 20,
+        "explanation": "The EPA administers and enforces federal environmental laws."
+      },
+      {
+        "id": "2",
+        "label": "Internal Revenue Service",
+        "aliases": [
+          "IRS"
+        ],
+        "basePoints": 40,
+        "explanation": "The IRS administers federal tax law."
+      },
+      {
+        "id": "3",
+        "label": "Federal Aviation Administration",
+        "aliases": [
+          "FAA"
+        ],
+        "basePoints": 60,
+        "explanation": "The FAA regulates the safety of civil aviation."
+      },
+      {
+        "id": "4",
+        "label": "Federal Communications Commission",
+        "aliases": [
+          "FCC"
+        ],
+        "basePoints": 80,
+        "explanation": "The FCC regulates interstate and international communications."
+      },
+      {
+        "id": "5",
+        "label": "Occupational Safety and Health Administration",
+        "aliases": [
+          "OSHA"
+        ],
+        "basePoints": 100,
+        "explanation": "OSHA sets and enforces workplace safety standards."
+      },
+      {
+        "id": "6",
+        "label": "Securities and Exchange Commission",
+        "aliases": [
+          "SEC"
+        ],
+        "basePoints": 100,
+        "explanation": "The SEC enforces federal securities laws."
+      },
+      {
+        "id": "7",
+        "label": "Federal Trade Commission",
+        "aliases": [
+          "FTC"
+        ],
+        "basePoints": 80,
+        "explanation": "The FTC enforces consumer protection and competition laws."
+      }
+    ],
+    "difficulty": 3,
+    "family": "bureaucracy-bureau-agencies",
+    "kind": "notes-category",
+    "theme": "course",
+    "source": {
+      "document": "lesson-2-4.html",
+      "section": "Lesson 2.4: The Fourth Branch"
+    },
+    "availableFrom": "2026-12-10"
+  },
+  {
+    "id": "trivia-bureau-agency-actions",
+    "unit": 2,
+    "lesson": "2.4",
+    "apTopics": [
+      "2.12"
+    ],
+    "prompt": "Name one way a federal agency puts a law into action.",
+    "hint": "Think of something the agency does after Congress passes a law.",
+    "href": "lesson-2-4.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Make rules",
+        "aliases": [
+          "rulemaking",
+          "write regulations",
+          "regulation",
+          "make regulations",
+          "issue regulations",
+          "write rules"
+        ],
+        "basePoints": 20,
+        "explanation": "Agencies can issue rules within the authority Congress delegates."
+      },
+      {
+        "id": "1",
+        "label": "Inspect for compliance",
+        "aliases": [
+          "inspections",
+          "inspect",
+          "monitor compliance",
+          "compliance checks",
+          "check compliance"
+        ],
+        "basePoints": 40,
+        "explanation": "Inspectors can check whether regulated organizations meet the requirements."
+      },
+      {
+        "id": "2",
+        "label": "Enforce requirements",
+        "aliases": [
+          "enforcement",
+          "enforce",
+          "enforce rules",
+          "enforce regulations",
+          "fines",
+          "fine violators",
+          "issue fines",
+          "penalties"
+        ],
+        "basePoints": 60,
+        "explanation": "Agencies can take enforcement action when authorized by law."
+      },
+      {
+        "id": "3",
+        "label": "Administer benefits",
+        "aliases": [
+          "benefits",
+          "deliver benefits",
+          "run programs",
+          "administer programs",
+          "process applications"
+        ],
+        "basePoints": 80,
+        "explanation": "Agencies can administer programs and determine eligibility under the law."
+      },
+      {
+        "id": "4",
+        "label": "Issue permits or licenses",
+        "aliases": [
+          "permits",
+          "licenses",
+          "licensing",
+          "issue permits",
+          "issue licenses"
+        ],
+        "basePoints": 100,
+        "explanation": "Some agencies issue permits or licenses under statutory standards."
+      }
+    ],
+    "difficulty": 4,
+    "family": "bureaucracy-bureau-agency-actions",
+    "kind": "notes-category",
+    "theme": "course",
+    "source": {
+      "document": "lesson-2-4.html",
+      "section": "Lesson 2.4: The Fourth Branch"
+    },
+    "availableFrom": "2026-12-10"
+  },
+  {
+    "id": "trivia-bureau-rulemaking",
+    "unit": 2,
+    "lesson": "2.4",
+    "apTopics": [
+      "2.13"
+    ],
+    "prompt": "Name something an agency does during ordinary notice-and-comment rulemaking.",
+    "hint": "Think about what happens before a new rule takes effect.",
+    "href": "lesson-2-4.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Publish a proposed rule",
+        "aliases": [
+          "proposal",
+          "propose a rule",
+          "publish the proposal",
+          "notice of proposed rulemaking",
+          "NPRM",
+          "propose regulation"
+        ],
+        "basePoints": 20,
+        "explanation": "The proposed rule gives the public notice and explains what the agency is considering."
+      },
+      {
+        "id": "1",
+        "label": "Invite public comments",
+        "aliases": [
+          "comments",
+          "public comment",
+          "public comments",
+          "collect comments",
+          "take public comments",
+          "open a comment period",
+          "public feedback"
+        ],
+        "basePoints": 40,
+        "explanation": "The agency invites the public to respond to the proposal."
+      },
+      {
+        "id": "2",
+        "label": "Review and address comments",
+        "aliases": [
+          "review comments",
+          "consider comments",
+          "respond to comments",
+          "read public comments",
+          "review feedback"
+        ],
+        "basePoints": 80,
+        "explanation": "The agency considers relevant comments and addresses significant issues in the final rule."
+      },
+      {
+        "id": "3",
+        "label": "Publish the final rule",
+        "aliases": [
+          "final rule",
+          "publish final rule",
+          "issue final rule",
+          "publish the regulation"
+        ],
+        "basePoints": 100,
+        "explanation": "After considering comments, the agency can issue a final rule."
+      }
+    ],
+    "difficulty": 5,
+    "family": "bureaucracy-bureau-rulemaking",
+    "kind": "notes-category",
+    "theme": "course",
+    "source": {
+      "document": "lesson-2-4.html",
+      "section": "Lesson 2.4: The Fourth Branch"
+    },
+    "availableFrom": "2026-12-10"
+  },
+  {
+    "id": "trivia-bureau-congress-oversight",
+    "unit": 2,
+    "lesson": "2.4",
+    "apTopics": [
+      "2.14"
+    ],
+    "prompt": "Name one way Congress can oversee or check a federal agency.",
+    "hint": "Use a tool available to Congress.",
+    "href": "lesson-2-4.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Hold oversight hearings",
+        "aliases": [
+          "hearings",
+          "hearing",
+          "oversight hearing",
+          "hold hearings",
+          "question officials",
+          "call officials to testify"
+        ],
+        "basePoints": 20,
+        "explanation": "Committees can question officials on how the agency carries out its duties."
+      },
+      {
+        "id": "1",
+        "label": "Control appropriations",
+        "aliases": [
+          "appropriations",
+          "funding",
+          "budget",
+          "power of the purse",
+          "cut funding",
+          "control funding"
+        ],
+        "basePoints": 40,
+        "explanation": "Congress can fund an agency or place conditions on its spending."
+      },
+      {
+        "id": "2",
+        "label": "Change the law that grants authority",
+        "aliases": [
+          "legislation",
+          "amend the law",
+          "change the law",
+          "rewrite the law",
+          "amend its statute",
+          "change agency authority"
+        ],
+        "basePoints": 80,
+        "explanation": "Congress can revise the statute that defines an agency’s powers."
+      },
+      {
+        "id": "3",
+        "label": "Investigate the agency",
+        "aliases": [
+          "investigate",
+          "investigations",
+          "congressional investigation",
+          "request records",
+          "subpoena records",
+          "subpoena"
+        ],
+        "basePoints": 100,
+        "explanation": "Committees can investigate and seek agency records or testimony."
+      }
+    ],
+    "difficulty": 6,
+    "family": "bureaucracy-bureau-congress-oversight",
+    "kind": "notes-category",
+    "theme": "course",
+    "source": {
+      "document": "lesson-2-4.html",
+      "section": "Lesson 2.4: The Fourth Branch"
+    },
+    "availableFrom": "2026-12-10"
+  },
+  {
+    "id": "trivia-bureau-iron-triangle",
+    "unit": 2,
+    "lesson": "2.4",
+    "apTopics": [
+      "2.12"
+    ],
+    "prompt": "Name one of the three groups in an iron triangle.",
+    "hint": "Name a type of participant in this policy relationship.",
+    "href": "lesson-2-4.html",
+    "answers": [
+      {
+        "id": "0",
+        "label": "Congressional committees",
+        "aliases": [
+          "congress",
+          "committee",
+          "committees",
+          "congressional committee",
+          "congressional subcommittee"
+        ],
+        "basePoints": 20,
+        "explanation": "Committees can shape legislation, funding, and oversight."
+      },
+      {
+        "id": "1",
+        "label": "Bureaucratic agencies",
+        "aliases": [
+          "agency",
+          "agencies",
+          "bureaucracy",
+          "federal agency",
+          "federal agencies",
+          "bureaucratic agency"
+        ],
+        "basePoints": 40,
+        "explanation": "An agency administers policy and provides technical expertise."
+      },
+      {
+        "id": "2",
+        "label": "Interest groups",
+        "aliases": [
+          "lobbyists",
+          "interest group",
+          "special interests",
+          "special interest groups",
+          "lobbying groups"
+        ],
+        "basePoints": 100,
+        "explanation": "Interest groups provide information and advocate for policies that benefit their members."
+      }
+    ],
+    "difficulty": 7,
+    "family": "bureaucracy-bureau-iron-triangle",
+    "kind": "notes-category",
+    "theme": "course",
+    "source": {
+      "document": "lesson-2-4.html",
+      "section": "Lesson 2.4: The Fourth Branch"
+    },
+    "availableFrom": "2026-12-10"
   }
 ]

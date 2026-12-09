@@ -1,6 +1,15 @@
 {
   "description": "Independent student-style phrases, including valid everyday wording, ambiguity, spelling slips, and near-but-wrong government claims.",
   "accepted": [
+    ["states-letter-k", "KY", "Kentucky"],
+    ["states-letter-s", "S.D.", "South Dakota"],
+    ["states-letter-v", "State of Vermont", "Vermont"],
+    ["states-admitted-after-1900", "N.M.", "New Mexico"],
+    ["bureau-agencies", "F.D.A.", "Food and Drug Administration"],
+    ["bureau-agency-actions", "issue fines", "Enforce requirements"],
+    ["bureau-rulemaking", "public feedback", "Invite public comments"],
+    ["bureau-congress-oversight", "cut funding", "Control appropriations"],
+    ["bureau-iron-triangle", "lobbyists", "Interest groups"],
     ["numbered-congress-chambers", "US House", "House of Representatives"],
     ["numbered-national-elected-offices", "VP", "Vice president"],
     ["numbered-congress-qualification-age", "25 years old", "Minimum age"],
