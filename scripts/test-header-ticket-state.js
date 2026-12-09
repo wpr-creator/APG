@@ -10,7 +10,8 @@ async function run(settings, ok = true) {
     querySelector() { return null; },
     querySelectorAll() { return []; },
     before() {},
-    appendChild(link) { links.push(link); }
+    appendChild(link) { links.push(link); },
+    insertBefore(node, reference) { links.splice(reference ? links.indexOf(reference) : links.length, 0, node); }
   };
   const header = {setAttribute(){}, addEventListener(){}, querySelector(selector) { return selector === '.preview-nav' ? nav : null; }};
   const document = {
@@ -19,12 +20,16 @@ async function run(settings, ok = true) {
     head:{appendChild(){}},
     querySelector(selector) { return selector === '.preview-header' ? header : null; },
     querySelectorAll() { return []; },
+    addEventListener() {},
     createElement() {
-      return {dataset:{},children:[],setAttribute(){},addEventListener(){},appendChild(node){this.children.push(node);}};
-    }
+      return {dataset:{},children:[],classList:{add(){}},setAttribute(){},addEventListener(){},append(...nodes){this.children.push(...nodes);},appendChild(node){this.append(node);}};
+    },
+    createElementNS() { return this.createElement(); }
   };
-  await vm.runInNewContext(code,{document,URL,matchMedia:()=>({}),location:{pathname:'/APG/index.html'},fetch:async()=>({ok,json:async()=>settings}),window:{},sessionStorage:{getItem:()=>null}});
-  return links.filter(link => link.className === 'preview-exit');
+  const context = {document,URL,matchMedia:()=>({}),location:{pathname:'/APG/index.html'},fetch:async()=>({ok,json:async()=>settings}),window:{},sessionStorage:{getItem:()=>null}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../course-data.js'),'utf8'),context);
+  await vm.runInNewContext(code,context);
+  return links;
 }
 
 (async () => {
@@ -37,5 +42,13 @@ async function run(settings, ok = true) {
   assert.equal(open.dataset.ticketState,'open');
   assert.equal(open.textContent,'EXIT TICKET');
   assert.equal(open.children.length,1);
+  const nav = await run({currentUnit:'gov-2',unitUnlocks:{'gov-1':true,'gov-3':false},exitQuestion:'Explain your choice.'});
+  assert.deepEqual(nav.slice(0,2).map(menu=>menu.children[0].children.at(-1)), ['Unit 1','Unit 2']);
+  for (const [index, menu] of nav.slice(0,2).entries()) {
+    const options = menu.children[1].children;
+    assert.equal(options[0].textContent,'Unit '+(index+1)+' overview');
+    assert.equal(options.at(-1).textContent,'Synthesis');
+  }
+  assert.equal(nav.at(-1).className,'preview-exit');
   console.log('Exit Ticket links appear only for an open question. Closed, draft-only, and failed settings stay hidden.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

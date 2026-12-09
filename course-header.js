@@ -40,7 +40,7 @@
     const options = document.createElement('div');
     options.className = 'course-nav-options';
     disclosure.append(summary, options);
-    first.replaceWith(disclosure);
+    first?.replaceWith(disclosure);
     options.append(...links);
     document.addEventListener('click', event => {
       if (!disclosure.contains(event.target)) disclosure.open = false;
@@ -154,12 +154,13 @@
       exit.appendChild(arrow);
       nav.appendChild(exit);
     }
-    const current = header.querySelector('.preview-current');
-    if (!current || !nav) return;
-    const pageUnit = filename.match(/^(?:unit([12])|lesson-([12])-\d)\.html$/);
-    const unitId = pageUnit ? 'gov-' + (pageUnit[1] || pageUnit[2]) : settings.currentUnit;
-    const unit = window.COURSE_DATA?.units.find(item => item.id === unitId);
-    if (!unit) { current.hidden = true; return; }
+    if (!nav) return;
+    const units = window.COURSE_DATA?.units || [];
+    const openUnits = ['gov-1', 'gov-2'].flatMap(id => {
+      const unit = units.find(item => item.id === id);
+      return unit && (id === settings.currentUnit || settings.unitUnlocks?.[id]) ? [unit] : [];
+    });
+    if (!openUnits.length) return;
 
     function unitLink(label, destination) {
       const link = document.createElement('a');
@@ -169,16 +170,19 @@
       return link;
     }
 
-    const unitNumber = unit.id.split('-').at(-1);
-    const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
-    const synthesisId = ['gov-1', 'gov-2'].includes(unit.id) ? unitNumber + '.6' : null;
-    for (const [id, title] of unit.lessonTitles ?? []) {
-      if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
-      links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
+    for (const unit of openUnits) {
+      const unitNumber = unit.id.split('-').at(-1);
+      const synthesisId = unitNumber + '.6';
+      const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
+      for (const [id, title] of unit.lessonTitles ?? []) {
+        if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
+        links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
+      }
+      links.push(unitLink('Synthesis', 'lesson-' + unitNumber + '-6.html'));
+      const dropdown = groupLinks(unit.number, links, null, 'Lesson');
+      dropdown.classList.add('home-lesson-menu');
+      nav.insertBefore(dropdown, exit);
     }
-    if (synthesisId) links.push(unitLink('Synthesis', 'lesson-' + synthesisId.replace('.', '-') + '.html'));
-    const dropdown = groupLinks(unit.number, links, current, 'Lesson');
-    dropdown.classList.add('home-lesson-menu');
-    nav.insertBefore(dropdown, exit);
+    header.querySelector('.preview-current')?.remove();
   } catch (_) { /* Static navigation remains available. */ }
 })();

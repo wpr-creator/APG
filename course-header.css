@@ -118,7 +118,7 @@ body .preview-header .preview-exit .apg-arrow { width:18px!important; height:18p
 body .preview-header .preview-nav:has(.home-lesson-menu) .preview-exit[data-ticket-state="closed"] { display:none; }
 .home-lesson-menu summary { white-space:nowrap; }
 @media(min-width:651px) {
-  .home-lesson-menu { border-inline-start:1px solid var(--line,#cbc9bc); padding-inline-start:16px; }
+  .home-lesson-menu:not(.home-lesson-menu + .home-lesson-menu) { border-inline-start:1px solid var(--line,#cbc9bc); padding-inline-start:16px; }
 }
 .home-lesson-menu .course-nav-options { left:auto; right:0; }
 
