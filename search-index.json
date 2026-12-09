@@ -666,6 +666,62 @@
     "releaseControlled": false
   },
   {
+    "type": "Lesson",
+    "title": "2.6 · Interaction Among the Branches",
+    "url": "lesson-2-6.html",
+    "detail": "How do the branches shape and check one another when they disagree over public policy?"
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · UNIT STUDY MAP",
+    "url": "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk",
+    "detail": "Interaction Among the Branches · PDF",
+    "resourceId": "u2-206-study-map",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · LESSON SLIDES",
+    "url": "https://slides.com/westonrogers/apg-26-interaction-among-the-branches/",
+    "detail": "Interaction Among the Branches",
+    "resourceId": "u2-206-lesson-slides",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · POWERS IN MOTION",
+    "url": "powers-in-motion.html",
+    "detail": "Interaction Among the Branches",
+    "resourceId": "u2-206-powers-in-motion",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · UNIT 2 FRQ RUBRIC",
+    "url": "unit2-frq-self-score.html",
+    "detail": "Interaction Among the Branches",
+    "resourceId": "u2-206-frq-rubric",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · COURSE NOTES",
+    "url": "https://docs.google.com/document/d/1uqXo8W6GvjejQ2QBITAH1WXzceaioz2cN-qsbxwl81Q/edit",
+    "detail": "Interaction Among the Branches",
+    "resourceId": "u2-206-guided-notes",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
     "type": "Case",
     "title": "Baker v. Carr (1962)",
     "url": "cases/baker-v-carr.html",

@@ -97,7 +97,8 @@ window.COURSE_DATA = {
         ["2.2", "Whose Congress?"],
         ["2.3", "The Energetic Executive"],
         ["2.4", "The Fourth Branch"],
-        ["2.5", "The Least Dangerous?"]
+        ["2.5", "The Least Dangerous?"],
+        ["2.6", "Interaction Among the Branches"]
       ],
       lessonResources: {
         "2.1": [
@@ -135,6 +136,13 @@ window.COURSE_DATA = {
           { id: "u2-205-guided-notes", title: "2.5 GUIDED NOTES", url: "https://docs.google.com/document/d/1RogksLLsDfpT--_DxZq4XDAjsCQ3esuD4ZwVDp30fHo/edit" },
           { id: "u2-205-lesson-slides", title: "2.5 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-25-the-least-dangerous" },
           { id: "u2-205-federalist-78", title: "FEDERALIST NO. 78", url: "docs/federalist-78.html" }
+        ],
+        "2.6": [
+          { id: "u2-206-study-map", title: "UNIT STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk" },
+          { id: "u2-206-lesson-slides", title: "2.6 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-26-interaction-among-the-branches/" },
+          { id: "u2-206-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
+          { id: "u2-206-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
+          { id: "u2-206-guided-notes", title: "2.6 COURSE NOTES", url: "https://docs.google.com/document/d/1uqXo8W6GvjejQ2QBITAH1WXzceaioz2cN-qsbxwl81Q/edit" }
         ]
       },
       lessons: [
