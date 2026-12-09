@@ -614,6 +614,22 @@
     "detail": "How do federal agencies turn laws into action, and who shapes or checks that work?"
   },
   {
+    "type": "Lesson",
+    "title": "2.5 · The Least Dangerous?",
+    "url": "lesson-2-5.html",
+    "detail": "How do courts shape policy, and what limits their power?"
+  },
+  {
+    "type": "Resource",
+    "title": "2.5 · FEDERALIST NO. 78",
+    "url": "docs/federalist-78.html",
+    "detail": "The Least Dangerous?",
+    "resourceId": "u2-205-federalist-78",
+    "unitId": "gov-2",
+    "lesson": "2.5",
+    "releaseControlled": false
+  },
+  {
     "type": "Case",
     "title": "Baker v. Carr (1962)",
     "url": "cases/baker-v-carr.html",

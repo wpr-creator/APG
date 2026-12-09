@@ -130,6 +130,11 @@ window.COURSE_DATA = {
           { id: "u2-204-lesson-slides", title: "2.4 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-24-the-fourth-branch" },
           { id: "u2-204-recall", title: "RECALL PRACTICE", url: "harrison-briefing.html?lesson=2.4" },
           { id: "u2-204-iron-triangles", title: "IRON TRIANGLES & ISSUE NETWORKS", url: "iron-triangles.html" }
+        ],
+        "2.5": [
+          { id: "u2-205-guided-notes", title: "2.5 GUIDED NOTES", url: "https://docs.google.com/document/d/1RogksLLsDfpT--_DxZq4XDAjsCQ3esuD4ZwVDp30fHo/edit" },
+          { id: "u2-205-lesson-slides", title: "2.5 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-25-the-least-dangerous" },
+          { id: "u2-205-federalist-78", title: "FEDERALIST NO. 78", url: "docs/federalist-78.html" }
         ]
       },
       lessons: [
