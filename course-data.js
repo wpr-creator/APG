@@ -98,7 +98,7 @@ window.COURSE_DATA = {
         ["2.3", "The Energetic Executive"],
         ["2.4", "The Fourth Branch"],
         ["2.5", "The Least Dangerous?"],
-        ["2.6", "Interaction Among the Branches"]
+        ["2.6", "Among the Branches"]
       ],
       lessonResources: {
         "2.1": [
