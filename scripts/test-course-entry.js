@@ -106,6 +106,7 @@ for (const [index, resource] of unit1.resources.filter(item => item.lesson === '
 }
 assert(!unit1Page.includes('class="unit-practice"'));
 assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
+assert(unit1Page.includes('<h3>Foundations...</h3><p>Unit Synthesis</p>'));
 assert(!synthesis1.includes('Unit Study Map'));
 const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
 for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
@@ -120,6 +121,7 @@ assert(!synthesis2.includes('u2-206-guided-notes'));
 assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href="iron-triangles.html"'));
 assert.equal(fs.readFileSync(path.join(root,'lesson-2-6.html'),'utf8'),synthesis2);
 assert(unit2Page.includes('href="lesson-2-6.html"'));
+assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit Synthesis</p>'));
 assert(!unit2Page.includes('<template id="lesson-2-6-card">'));
 assert.match(synthesis2, /class="material notes"[^>]+href="https:\/\/drive\.google\.com\/file\/d\/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4\/view\?usp=drivesdk"[^>]*>.*?Unit Study Map/);
 const archive=fs.readFileSync(path.join(root,'unit1-reference.html'),'utf8');
@@ -146,7 +148,7 @@ for (const number of [3,4,5]) {
  assert(published.includes('content="noindex"') && published.includes('url=units.html'));
  assert.equal((draft.match(/class="lesson-row"/g) || []).length,6);
  assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,5);
- assert.match(draft,/data-unit-synthesis[^>]*>.*Syn\..*Unit Synthesis/);
+ assert.match(draft,/data-unit-synthesis[^>]*>.*Syn\..*<h3>[^<]+<\/h3><p>Unit Synthesis<\/p>/);
  assert(!draft.includes('href="lesson-'));
  assert.equal(settings.unitUnlocks['gov-'+number],false);
  assert(!fs.existsSync(path.join(root,'lesson-'+number+'-6.html')));
