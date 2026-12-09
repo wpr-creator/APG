@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 · American Political Ideologies and Beliefs · AP Government</title>
+  <link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml">
+  <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
+  <link rel="stylesheet" href="course-unit.css?v=synthesis">
+  <link rel="stylesheet" href="course-header.css?v=nav-icons">
+  <link rel="stylesheet" href="course-arrows.css?v=20261103">
+  <link rel="stylesheet" href="course-motion.css?v=unit-paper">
+  <script src="course-data.js?v=unit-synthesis" defer></script>
+  <script src="course-header.js?v=synthesis-label" defer></script>
+  <script src="course-arrows.js?v=20261103" defer></script>
+</head>
+<body data-unit="gov-4" data-unit-overview>
+<a class="skip" href="#main">Skip to lessons</a>
+<main id="main">
+  <header class="unit-opening">
+    <img class="unit-opening-art" src="assets/unit-art/unit-4.svg" width="180" height="140" alt="">
+    <p class="label">AP GOVERNMENT / UNIT 4</p>
+    <h1>American Political<br><em>Ideologies and Beliefs</em></h1>
+  </header>
+  <div class="unit-workspace unit-workspace-single">
+    <section class="lesson-index" aria-labelledby="lessons-title">
+      <div class="index-heading"><h2 id="lessons-title">Lessons</h2></div>
+    <div class="lesson-row"><span class="lesson-no">4.1</span><div><h3>American Political Culture</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">4.2</span><div><h3>Political Socialization</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">4.3</span><div><h3>Public Opinion and Polling</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">4.4</span><div><h3>Ideology</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">4.5</span><div><h3>Economic Policy</h3></div></div>
+      <div class="lesson-row" data-unit-synthesis><span class="lesson-no" aria-hidden="true">Syn.</span><div><h3>Unit Synthesis</h3></div></div>
+    </section>
+  </div>
+</main>
+<footer><a href="units.html">← ALL UNITS</a><p>MR. ROGERS · THE O’FARRELL HIGH SCHOOL</p><span>AP GOVERNMENT &amp; POLITICS</span></footer>
+</body>
+</html>

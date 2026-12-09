@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 Synthesis · AP Government</title>
+  <link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml">
+  <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
+  <link rel="stylesheet" href="course-unit.css?v=synthesis">
+  <link rel="stylesheet" href="course-header.css?v=nav-icons">
+  <link rel="stylesheet" href="course-arrows.css?v=20261103">
+  <link rel="stylesheet" href="course-motion.css?v=unit-paper">
+  <script src="course-data.js?v=unit-synthesis" defer></script>
+  <script src="course-header.js?v=synthesis-label" defer></script>
+  <script src="course-arrows.js?v=20261103" defer></script>
+</head>
+<body data-lesson="4.6">
+<a class="skip" href="#main">Skip to synthesis</a>
+<main id="main">
+  <section class="opening" aria-labelledby="title">
+    <div class="opening-copy">
+      <p class="label">UNIT 4 · AMERICAN POLITICAL IDEOLOGIES AND BELIEFS</p>
+      <h1 id="title">Unit <em>Synthesis</em></h1>
+    </div>
+  </section>
+  <nav class="lesson-neighbors" aria-label="Unit 4 navigation"><a href="unit4.html">← Unit 4 overview</a></nav>
+</main>
+</body>
+</html>

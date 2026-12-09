@@ -3,10 +3,10 @@
   'use strict';
   const root = new URL('./',document.currentScript.src);
   const filename = location.pathname.split('/').pop() || 'index.html';
-  if(/^unit[3-5]\.html$/.test(filename)||/^unit[12]-reference\.html$/.test(filename)||['agenda.html','extensions.html','presidential-library.html','presidential-yearbook.html'].includes(filename)) document.body.classList.add('course-reference-page');
+  if((/^unit[3-5]\.html$/.test(filename)&&!document.body.hasAttribute('data-unit-overview'))||/^unit[12]-reference\.html$/.test(filename)||['agenda.html','extensions.html','presidential-library.html','presidential-yearbook.html'].includes(filename)) document.body.classList.add('course-reference-page');
   const main = document.querySelector('main,.doc-page');
   const lessonMatch = filename.match(/^lesson-([12])-(\d)\.html$/);
-  const unitMatch = filename.match(/^unit([12])\.html$/);
+  const unitMatch = filename.match(/^unit([1-5])\.html$/);
   const reader = document.body.hasAttribute('data-library-reader');
   if(reader){const source=document.createElement('p');source.className='reader-print-source';source.textContent='Mr. Rogers · AP Government & Politics · '+new URL(location.pathname,location.origin).href;main.append(source);}
 

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3: Civil Liberties and Civil Rights — Mr. Rogers AP Gov</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles-base.css?v=20261102-shared-layout">
+  <link rel="stylesheet" href="styles-pages.css?v=20261102-shared-layout">
+  <link rel="stylesheet" href="styles-skills.css?v=20260926-editorial-typography">
+  <style>
+    /* ── HERO BANNER (stark, black & white, no image) ── */
+    .unit3-hero {
+      background: #0a0a0a;
+      padding: 40px 2rem 32px;
+    }
+    .unit3-hero-content {
+      max-width: 720px;
+    }
+    .unit3-hero-eyebrow {
+      font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #b3b3b3; margin-bottom: 10px;
+    }
+    .unit3-hero-title {
+      font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+      letter-spacing: 0.01em;
+      font-size: clamp(32px, 5.2vw, 54px); line-height: 1.05; color: white; margin-bottom: 14px;
+    }
+    .unit3-hero-sub {
+      font-family: 'Source Sans 3', sans-serif; font-size: 15px; line-height: 1.6;
+      color: rgba(255,255,255,0.75); max-width: 580px; margin-bottom: 20px;
+    }
+    .unit3-hero-sub em { color: white; font-style: normal; font-weight: 600; }
+    .unit3-hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .unit3-hero-tag {
+      padding: 4px 12px; border-radius: 99px; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.1); color: white;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* ── UNIT PAGE REDESIGN ── */
+
+    /* Jump nav bar */
+    .unit-jumpbar {
+      position: sticky; top: 0; z-index: 90;
+      background: white; border-bottom: 2px solid #d4d4d4;
+      padding: 0 1.5rem;
+      display: flex; gap: 0; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .unit-jumpbar::-webkit-scrollbar { display: none; }
+    .unit-jump-link {
+      padding: 12px 18px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gray-400); text-decoration: none; white-space: nowrap;
+      border-bottom: 3px solid transparent; transition: all 0.15s;
+    }
+    .unit-jump-link:hover { color: #0a0a0a; }
+    .unit-jump-link.active { color: #0a0a0a; border-bottom-color: #0a0a0a; }
+
+    /* Two-column layout with sticky sidebar */
+    .unit-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: start;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 1.5rem 60px;
+    }
+    .unit-sidebar {
+      position: sticky; top: 48px;
+    }
+    .unit-sidebar-section {
+      background: white; border-radius: 12px;
+      border: 1px solid #d4d4d4;
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .unit-sidebar-head {
+      background: #0a0a0a; padding: 10px 14px;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.6);
+    }
+    .unit-sidebar-link {
+      display: block; padding: 9px 14px;
+      font-size: 12px; font-weight: 600; color: var(--gray-600);
+      text-decoration: none; border-left: 3px solid transparent;
+      border-bottom: 1px solid #d4d4d4; transition: all 0.12s;
+    }
+    .unit-sidebar-link:last-child { border-bottom: none; }
+    .unit-sidebar-link:hover { color: #0a0a0a; background: #f5f5f5; }
+    .unit-sidebar-link.active {
+      color: #0a0a0a; border-left-color: #0a0a0a;
+      background: #fff5f5;
+    }
+    .unit-sidebar-link .sidebar-year {
+      display: block; font-size: 10px; font-weight: 500;
+      color: var(--gray-400); margin-top: 1px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Content main area */
+    .unit-main { min-width: 0; }
+
+    /* Section wrapper */
+    .unit-section {
+      margin-bottom: 40px; scroll-margin-top: 52px;
+    }
+    .unit-section-header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .unit-section-title {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #0a0a0a;
+    }
+    .unit-section-rule {
+      flex: 1; height: 2px; background: #d4d4d4;
+    }
+    .unit-section-count {
+      font-size: 10px; font-weight: 700; color: var(--gray-400);
+    }
+
+    /* ── CONCEPT CARDS ── new design */
+    .concepts-list { display: flex; flex-direction: column; gap: 10px; }
+    .concept-row {
+      background: white; border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      overflow: hidden;
+    }
+    .concept-row-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .concept-row-header:hover { background: #f5f5f5; }
+    .concept-row-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #0a0a0a; color: white;
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .concept-row-title {
+      font-size: 14px; font-weight: 800; color: #0a0a0a; flex: 1;
+    }
+    .concept-row-toggle {
+      font-size: 18px; color: var(--gray-300); transition: transform 0.2s;
+    }
+    .concept-row.open .concept-row-toggle { transform: rotate(180deg); }
+    .concept-row-body {
+      display: none; padding: 0 16px 16px 56px;
+      font-size: 14px; line-height: 1.8; color: var(--gray-700);
+    }
+    .concept-row.open .concept-row-body { display: block; }
+
+    /* ── CASE CARDS ── new design: compact list not grid */
+    .cases-list { display: flex; flex-direction: column; gap: 8px; }
+    .case-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 0;
+      background: white; border-radius: 10px;
+      border: 1px solid #d4d4d4;
+      overflow: hidden; text-decoration: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .case-row:hover {
+      border-color: #0a0a0a;
+      box-shadow: 0 2px 12px rgba(26,46,90,0.1);
+    }
+    .case-row-year {
+      background: #0a0a0a; padding: 16px 12px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; font-weight: 500; color: #0a0a0a;
+      text-align: center; flex-shrink: 0;
+    }
+    .case-row-amend {
+      font-size: 8px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-top: 4px; text-align: center; line-height: 1.3;
+    }
+    .case-row-body { padding: 14px 16px; min-width: 0; }
+    .case-row-name {
+      font-size: 14px; font-weight: 800; color: #0a0a0a;
+      margin-bottom: 4px;
+    }
+    .case-row-question {
+      font-size: 12px; color: var(--gray-500); line-height: 1.5;
+      font-style: italic;
+    }
+    .case-row-ruling {
+      font-size: 12px; color: var(--gray-700); line-height: 1.6;
+      margin-top: 6px;
+    }
+    .case-row-arrow {
+      padding: 0 16px; display: flex; align-items: center;
+      font-size: 18px; color: var(--gray-300);
+      border-left: 1px solid #d4d4d4;
+    }
+    .case-row:hover .case-row-arrow { color: #0a0a0a; }
+
+    /* ── DOCUMENTS ── bento-style side by side */
+    .docs-bento {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .doc-bento-card {
+      background: white; border-radius: 12px;
+      border: 1px solid #d4d4d4; overflow: hidden;
+      text-decoration: none; display: flex; flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .doc-bento-card:hover {
+      border-color: #0a0a0a;
+      box-shadow: 0 4px 16px rgba(26,46,90,0.1);
+    }
+    .doc-bento-top {
+      background: #0a0a0a;
+      padding: 20px 20px 16px;
+    }
+    .doc-bento-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+    .doc-bento-title {
+      font-size: 16px; color: white;
+      line-height: 1.2; margin-bottom: 4px;
+    }
+    .doc-bento-meta {
+      font-size: 10px; color: rgba(255,255,255,0.45);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .doc-bento-body {
+      padding: 14px 16px; flex: 1;
+      font-size: 12px; line-height: 1.7; color: var(--gray-600);
+    }
+    .doc-bento-footer {
+      padding: 10px 16px; border-top: 1px solid #d4d4d4;
+      font-size: 11px; font-weight: 700; color: #0a0a0a;
+    }
+
+    /* ── AMENDMENTS ── two-column pill grid */
+    .amends-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .amend-pill {
+      background: white; border-radius: 10px;
+      border: 1px solid #d4d4d4; padding: 12px 14px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .amend-pill-num {
+      background: #0a0a0a; color: white;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 4px;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .amend-pill-title {
+      font-size: 12px; font-weight: 800; color: #0a0a0a;
+      margin-bottom: 3px; text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .amend-pill-text {
+      font-size: 11px; line-height: 1.6; color: var(--gray-600);
+    }
+
+    /* ── AP EXAM GUIDE ── distinct dark section */
+    .exam-guide {
+      background: #0a0a0a; border-radius: 14px;
+      overflow: hidden;
+    }
+    .exam-guide-tabs {
+      display: flex; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .exam-guide-tab {
+      padding: 12px 20px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); cursor: pointer;
+      border-bottom: 3px solid transparent; transition: all 0.15s;
+    }
+    .exam-guide-tab.active { color: #0a0a0a; border-bottom-color: #0a0a0a; }
+    .exam-guide-panel { display: none; padding: 20px 24px; }
+    .exam-guide-panel.active { display: block; }
+    .exam-guide-panel li {
+      font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.78);
+      padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .exam-guide-panel li:last-child { border-bottom: none; }
+    .exam-guide-bigpicture {
+      font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.78);
+    }
+
+    /* ── FRQ CARDS ── horizontal with type badge */
+    .frq-list { display: flex; flex-direction: column; gap: 8px; }
+    .frq-row {
+      background: white; border-radius: 10px;
+      border: 1px solid #d4d4d4; padding: 14px 16px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .frq-row-type {
+      flex-shrink: 0; padding: 6px 10px; border-radius: 6px;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-align: center;
+      min-width: 56px;
+    }
+    .frq-row-type.ca { background: #e0e0e0; color: #0a0a0a; }
+    .frq-row-type.sc { background: #6b6b6b; color: white; }
+    .frq-row-type.ae { background: #0a0a0a; color: white; }
+    .frq-row-body { flex: 1; }
+    .frq-row-title { font-size: 14px; font-weight: 800; color: #0a0a0a; margin-bottom: 4px; }
+    .frq-row-preview { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+    .frq-row-link {
+      display: block; margin-top: 8px;
+      font-size: 11px; font-weight: 700; color: #0a0a0a;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .unit-layout { grid-template-columns: 1fr; }
+      .unit-sidebar { position: static; }
+      .docs-bento { grid-template-columns: 1fr; }
+      .amends-grid { grid-template-columns: 1fr; }
+      .case-row { grid-template-columns: 64px 1fr auto; }
+    }
+  </style>
+  <link rel="stylesheet" href="styles-gov-theme.css?v=20261102-shared-layout">
+<link rel="stylesheet" href="course-shell.css?v=20260926-editorial-typography">
+<script src="course-shell.js?v=20261102-universal" defer></script>
+<link rel="stylesheet" href="styles-design-system.css?v=20261113-complete">
+<script src="course-data.js?v=20261102-unit1" defer></script><link rel="stylesheet" href="course-header.css?v=nav-icons"><script src="course-header.js?v=current-unit-menu" defer></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="course-arrows.css?v=20261103"><script src="course-arrows.js?v=20261103" defer></script><link rel="stylesheet" href="course-motion.css?v=unit-paper">
+</head>
+<body class="unit-3">
+
+  <div class="stars-stripe"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-seal"><i class="ti ti-building-community" aria-hidden="true"></i></div>
+        <div class="header-text">
+          <h1>Mr. Rogers — AP Government &amp; Politics</h1>
+          <p>The O’Farrell High School · Advanced Placement · College Board</p>
+        </div>
+      </div>
+      <div class="header-right"><span class="header-year">2026–27</span></div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner" id="app-nav"></div>
+  </nav>
+  <script src="data-required.js"></script>
+  <script src="nav-render.js?v=20260913-exit-page"></script>
+  <script>renderNav({ mountId: "app-nav", currentFile: "unit3.html" });</script>
+
+  <!-- HERO BANNER -->
+  <div class="unit3-hero">
+    <div class="unit3-hero-content">
+      <div class="unit3-hero-eyebrow">AP Government &amp; Politics · 13–18% of Exam</div>
+      <h1 class="unit3-hero-title">Civil Liberties and Civil Rights</h1>
+      <p class="unit3-hero-sub">This unit examines civil liberties, civil rights, selective incorporation, and the role of the 14th Amendment.</p>
+      <div class="unit3-hero-tags">
+        <span class="unit3-hero-tag">Unit 3</span>
+        <span class="unit3-hero-tag">1st Amendment</span>
+        <span class="unit3-hero-tag">14th Amendment</span>
+        <span class="unit3-hero-tag">4th · 5th · 6th</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUMP BAR -->
+  <div class="unit-jumpbar">
+    <a class="unit-jump-link" href="#concepts">Concepts</a>
+    <a class="unit-jump-link" href="#cases">Cases</a>
+    <a class="unit-jump-link" href="#documents">Documents</a>
+    <a class="unit-jump-link" href="#amendments">Amendments</a>
+    <a class="unit-jump-link" href="#examguide">AP Exam Guide</a>
+    <a class="unit-jump-link" href="#frq">FRQ Practice</a>
+  </div>
+
+  <div class="unit-layout">
+
+    <!-- SIDEBAR -->
+    <div class="unit-sidebar">
+
+      <div class="unit-sidebar-section">
+        <div class="unit-sidebar-head">SCOTUS Cases</div>
+        <a class="unit-sidebar-link" href="/APG/cases/schenck-v-us.html">Schenck v. U.S.<span class="sidebar-year">1919 · 1st Amend.</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/engel-v-vitale.html">Engel v. Vitale<span class="sidebar-year">1962 · Est. Clause</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/gideon-v-wainwright.html">Gideon v. Wainwright<span class="sidebar-year">1963 · 6th Amend.</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/tinker-v-des-moines.html">Tinker v. Des Moines<span class="sidebar-year">1969 · 1st Amend.</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/nyt-v-us.html">NYT v. United States<span class="sidebar-year">1971 · 1st Amend.</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/wisconsin-v-yoder.html">Wisconsin v. Yoder<span class="sidebar-year">1972 · Free Exercise</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/brown-v-board.html">Brown v. Board<span class="sidebar-year">1954 · Eq. Protection</span></a>
+        <a class="unit-sidebar-link" href="/APG/cases/mcdonald-v-chicago.html">McDonald v. Chicago<span class="sidebar-year">2010 · 2nd Amend.</span></a>
+      </div>
+
+      <div class="unit-sidebar-section">
+        <div class="unit-sidebar-head">Documents</div>
+        <a class="unit-sidebar-link" href="/APG/docs/emancipation-proclamation.html">Emancipation Proclamation<span class="sidebar-year">Lincoln · 1863</span></a>
+        <a class="unit-sidebar-link" href="/APG/docs/letter-birmingham-jail.html">Letter from Birmingham Jail<span class="sidebar-year">King · 1963</span></a>
+      </div>
+
+      <div class="unit-sidebar-section">
+        <div class="unit-sidebar-head">Key Amendments</div>
+        <a class="unit-sidebar-link" href="#amendments">1st · 2nd · 4th · 5th · 6th · 8th · 13th · 14th</a>
+      </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="unit-main" data-paper-drift>
+
+      <!-- ── KEY CONCEPTS ── -->
+      <div id="concepts" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">Key Concepts</div>
+          <div class="unit-section-rule"></div>
+          <div class="unit-section-count">6 concepts</div>
+        </div>
+        <div class="concepts-list">
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">1</div>
+              <div class="concept-row-title">Civil Liberties vs. Civil Rights</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">Civil liberties are protections <strong>FROM</strong> government — freedom of speech, freedom from unreasonable searches. Civil rights are protections <strong>AGAINST discrimination</strong> — the right to be treated equally regardless of race, gender, or religion. Students consistently confuse these. Civil liberties = what the government cannot do to you. Civil rights = the right to be treated the same as everyone else.</div>
+          </div>
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">2</div>
+              <div class="concept-row-title">Selective Incorporation</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">The Bill of Rights originally only applied to the federal government — states could do whatever they wanted. The 14th Amendment (1868) changed this by making states follow due process and equal protection. Through selective incorporation, the Supreme Court has applied most of the Bill of Rights to the states one case at a time. Mapp v. Ohio, Gideon v. Wainwright, and Miranda v. Arizona are all examples of this process at work.</div>
+          </div>
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">3</div>
+              <div class="concept-row-title">The First Amendment</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">Congress cannot establish an official religion (Establishment Clause), cannot prevent you from practicing your religion (Free Exercise Clause), cannot restrict speech or press, and cannot stop peaceful assembly or petitioning. But none of these are absolute. The Court has carved out categories of unprotected speech (true threats, incitement, obscenity) and created tests — like the "clear and present danger" test from Schenck — to decide when restrictions are constitutional.</div>
+          </div>
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">4</div>
+              <div class="concept-row-title">Rights of the Accused</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">The 4th, 5th, 6th, and 8th Amendments protect people accused of crimes. The 4th requires warrants and prohibits unreasonable searches (Mapp v. Ohio applied this to states). The 5th protects against self-incrimination (Miranda). The 6th guarantees the right to counsel (Gideon). These rights reflect the Founders' deep distrust of government power — especially the power to imprison and punish citizens.</div>
+          </div>
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">5</div>
+              <div class="concept-row-title">Equal Protection</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">The 14th Amendment's Equal Protection Clause says no state can deny any person equal protection of the laws. Courts use different levels of scrutiny: strict scrutiny (race, national origin) requires a compelling government interest; intermediate scrutiny (gender) requires an important interest; rational basis requires just a legitimate reason. Brown v. Board demolished the "separate but equal" doctrine that had allowed racial segregation for 58 years after Plessy v. Ferguson.</div>
+          </div>
+
+          <div class="concept-row" onclick="this.classList.toggle('open')">
+            <div class="concept-row-header">
+              <div class="concept-row-num">6</div>
+              <div class="concept-row-title">Privacy Rights</div>
+              <div class="concept-row-toggle">⌄</div>
+            </div>
+            <div class="concept-row-body">Privacy is never mentioned in the Constitution — but the Court has found it implied in the "penumbras and emanations" of the Bill of Rights and in the 14th Amendment's liberty clause. Roe v. Wade (1973) built on this foundation to find a right to abortion. Though Roe was overturned in Dobbs v. Jackson (2022), the underlying privacy doctrine remains important for understanding how the Court interprets unenumerated rights — rights not explicitly listed in the Constitution.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── REQUIRED CASES ── -->
+      <div id="cases" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">Required SCOTUS Cases</div>
+          <div class="unit-section-rule"></div>
+          <div class="unit-section-count">8 cases</div>
+        </div>
+        <div class="cases-list">
+
+          <a class="case-row" href="/APG/cases/schenck-v-us.html">
+            <div class="case-row-year">1919<div class="case-row-amend">1st Amend.</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Schenck v. United States</div>
+              <div class="case-row-question">Can government restrict speech creating a "clear and present danger"?</div>
+              <div class="case-row-ruling">Yes — Holmes established the clear and present danger test. Anti-draft leaflets during WWI were not protected.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/engel-v-vitale.html">
+            <div class="case-row-year">1962<div class="case-row-amend">Est. Clause</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Engel v. Vitale</div>
+              <div class="case-row-question">Does state-sponsored prayer in public schools violate the Establishment Clause?</div>
+              <div class="case-row-ruling">Yes — even a voluntary, non-denominational prayer written by the state crosses the constitutional line.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/gideon-v-wainwright.html">
+            <div class="case-row-year">1963<div class="case-row-amend">6th Amend.</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Gideon v. Wainwright</div>
+              <div class="case-row-question">Must states provide a lawyer to felony defendants who can't afford one?</div>
+              <div class="case-row-ruling">Yes — Gideon's handwritten appeal won a unanimous ruling. The right to counsel is fundamental to a fair trial.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/tinker-v-des-moines.html">
+            <div class="case-row-year">1969<div class="case-row-amend">1st Amend.</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Tinker v. Des Moines</div>
+              <div class="case-row-question">Do students shed their constitutional rights at the schoolhouse gate?</div>
+              <div class="case-row-ruling">No — schools can only restrict student speech causing "substantial disruption." Silent armbands don't meet that standard.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/nyt-v-us.html">
+            <div class="case-row-year">1971<div class="case-row-amend">1st Amend.</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">New York Times v. United States</div>
+              <div class="case-row-question">Can government stop a newspaper from publishing the Pentagon Papers?</div>
+              <div class="case-row-ruling">No — prior restraint is the most serious First Amendment violation. The government couldn't meet the extraordinarily heavy burden required.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/wisconsin-v-yoder.html">
+            <div class="case-row-year">1972<div class="case-row-amend">Free Exercise</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Wisconsin v. Yoder</div>
+              <div class="case-row-question">Can the state compel Amish families to keep children in school past 8th grade?</div>
+              <div class="case-row-ruling">No — Wisconsin's compulsory education law violated the Free Exercise Clause. The state's interest didn't outweigh centuries-old religious practice.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/brown-v-board.html">
+            <div class="case-row-year">1954<div class="case-row-amend">Eq. Protection</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">Brown v. Board of Education</div>
+              <div class="case-row-question">Does racial segregation in public schools violate the Equal Protection Clause?</div>
+              <div class="case-row-ruling">Yes — "Separate but equal is inherently unequal." Unanimous. Overturned Plessy v. Ferguson (1896). Most important civil rights ruling in American history.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+          <a class="case-row" href="/APG/cases/mcdonald-v-chicago.html">
+            <div class="case-row-year">2010<div class="case-row-amend">2nd &amp; 14th</div></div>
+            <div class="case-row-body">
+              <div class="case-row-name">McDonald v. City of Chicago</div>
+              <div class="case-row-question">Does the 2nd Amendment apply to state and local governments?</div>
+              <div class="case-row-ruling">Yes — the most recent major selective incorporation case. The 2nd Amendment right to keep and bear arms applies to all levels of government.</div>
+            </div>
+            <div class="case-row-arrow">→</div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── REQUIRED DOCUMENTS ── -->
+      <div id="documents" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">Required Foundational Documents</div>
+          <div class="unit-section-rule"></div>
+          <div class="unit-section-count">2 documents</div>
+        </div>
+        <div class="docs-bento">
+
+          <a class="doc-bento-card" href="/APG/docs/emancipation-proclamation.html">
+            <div class="doc-bento-top">
+              <span class="doc-bento-icon">📜</span>
+              <div class="doc-bento-title">Emancipation Proclamation</div>
+              <div class="doc-bento-meta">Abraham Lincoln · January 1, 1863</div>
+            </div>
+            <div class="doc-bento-body">Issued under Lincoln's commander-in-chief authority, it declared enslaved people in Confederate states free — but not in Union border states. A deliberate political choice that reframed the Civil War and set the stage for the 13th Amendment. Know what it did AND what it didn't do.</div>
+            <div class="doc-bento-footer">Read Full Document with Annotations →</div>
+          </a>
+
+          <a class="doc-bento-card" href="/APG/docs/gettysburg-address.html">
+            <div class="doc-bento-top">
+              <span class="doc-bento-icon">🎖️</span>
+              <div class="doc-bento-title">The Gettysburg Address</div>
+              <div class="doc-bento-meta">Abraham Lincoln · November 19, 1863</div>
+            </div>
+            <div class="doc-bento-body">Two minutes, 272 words, delivered at the dedication of a Civil War cemetery. Lincoln reframes the war as a test of whether a nation "conceived in liberty" and dedicated to the proposition that all men are created equal can endure — quietly redefining the Declaration of Independence, not the Constitution, as the nation's founding promise of equality.</div>
+            <div class="doc-bento-footer">Read Full Document with Annotations →</div>
+          </a>
+
+          <a class="doc-bento-card" href="/APG/docs/letter-birmingham-jail.html">
+            <div class="doc-bento-top">
+              <span class="doc-bento-icon">✉️</span>
+              <div class="doc-bento-title">Letter from Birmingham Jail</div>
+              <div class="doc-bento-meta">Dr. Martin Luther King Jr. · April 16, 1963</div>
+            </div>
+            <div class="doc-bento-body">Written from a jail cell in response to white clergy who called his protests "unwise and untimely." One of the most precisely argued defenses of civil disobedience ever written. Read it as argument — King distinguishes just from unjust laws and responds to every counterargument against the movement.</div>
+            <div class="doc-bento-footer">Read Full Document with Annotations →</div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── KEY AMENDMENTS ── -->
+      <div id="amendments" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">Key Amendments</div>
+          <div class="unit-section-rule"></div>
+          <div class="unit-section-count">8 amendments</div>
+        </div>
+        <div class="amends-grid">
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">1st</div>
+            <div>
+              <div class="amend-pill-title">Religion, Speech, Press, Assembly</div>
+              <div class="amend-pill-text">The most litigated amendment. Establishment Clause (no state religion), Free Exercise Clause, free speech, free press, peaceful assembly. None are absolute — the Court decides limits.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">2nd</div>
+            <div>
+              <div class="amend-pill-title">Right to Bear Arms</div>
+              <div class="amend-pill-text">Individual right per Heller (2008). Applied to states via McDonald (2010). One of the most politically contested rights in current law.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">4th</div>
+            <div>
+              <div class="amend-pill-title">Search and Seizure</div>
+              <div class="amend-pill-text">Unreasonable searches prohibited; warrants require probable cause. The exclusionary rule (Mapp v. Ohio) means illegal evidence can't be used in court.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">5th</div>
+            <div>
+              <div class="amend-pill-title">Self-Incrimination &amp; Due Process</div>
+              <div class="amend-pill-text">Can't be forced to testify against yourself (Miranda), can't be tried twice for the same crime, can't be deprived of life/liberty/property without due process.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">6th</div>
+            <div>
+              <div class="amend-pill-title">Right to Counsel &amp; Fair Trial</div>
+              <div class="amend-pill-text">Speedy trial, impartial jury, right to confront witnesses, right to an attorney. Gideon (1963) applied the right to counsel to the states.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">8th</div>
+            <div>
+              <div class="amend-pill-title">Cruel and Unusual Punishment</div>
+              <div class="amend-pill-text">Excessive bail, fines, and cruel/unusual punishment prohibited. Applies to death penalty debates, juvenile sentencing, and prison conditions.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill">
+            <div class="amend-pill-num">13th</div>
+            <div>
+              <div class="amend-pill-title">Abolition of Slavery</div>
+              <div class="amend-pill-text">Slavery abolished except as criminal punishment. Made permanent what the Emancipation Proclamation only partially achieved. Ratified 1865.</div>
+            </div>
+          </div>
+
+          <div class="amend-pill" style="border-color:#0a0a0a;border-width:2px;">
+            <div class="amend-pill-num" style="background:#0a0a0a;">14th</div>
+            <div>
+              <div class="amend-pill-title" style="color:#0a0a0a;">Citizenship, Due Process, Equal Protection ★</div>
+              <div class="amend-pill-text">The engine of Unit 3. Every selective incorporation case runs through its Due Process Clause. Brown v. Board used its Equal Protection Clause. Know this amendment cold.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── AP EXAM GUIDE ── -->
+      <div id="examguide" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">AP Exam Guide</div>
+          <div class="unit-section-rule"></div>
+        </div>
+        <div class="exam-guide">
+          <div class="exam-guide-tabs">
+            <div class="exam-guide-tab active" onclick="examTab(this,'tested')">WHAT GETS TESTED</div>
+            <div class="exam-guide-tab" onclick="examTab(this,'mistakes')">COMMON MISTAKES</div>
+            <div class="exam-guide-tab" onclick="examTab(this,'bigpicture')">THE BIG PICTURE</div>
+          </div>
+          <div class="exam-guide-panel active" id="ep-tested">
+            <ul style="padding-left:18px;margin:0;">
+              <li>Selective incorporation — how and why it works</li>
+              <li>The 14th Amendment's two key clauses (Due Process + Equal Protection)</li>
+              <li>The "substantial disruption" test from Tinker</li>
+              <li>Prior restraint and why it's almost never allowed</li>
+              <li>The difference between Establishment and Free Exercise clauses</li>
+              <li>Why Brown overturned Plessy — and what "inherently" means</li>
+              <li>Miranda warnings — what triggers them and what they require</li>
+            </ul>
+          </div>
+          <div class="exam-guide-panel" id="ep-mistakes">
+            <ul style="padding-left:18px;margin:0;">
+              <li>Confusing civil <em>liberties</em> (FROM government) with civil <em>rights</em> (FROM discrimination)</li>
+              <li>Thinking the Bill of Rights automatically applies to states — it doesn't without incorporation</li>
+              <li>Saying Roe v. Wade is "still the law" — overturned in 2022 by Dobbs</li>
+              <li>Confusing Miranda (right to remain silent) with Gideon (right to a lawyer)</li>
+              <li>Forgetting Schenck's "clear and present danger" test was <em>limiting</em> speech, not protecting it</li>
+            </ul>
+          </div>
+          <div class="exam-guide-panel" id="ep-bigpicture">
+            <div class="exam-guide-bigpicture">Unit 3 is about the ongoing negotiation between individual freedom and government authority. Every case involves a conflict: the government wants to do something (censor the press, search a house, maintain segregated schools) and an individual claims a constitutional right prevents it. The Court's answer almost always depends on which level of scrutiny applies and whether the government has a sufficiently important interest to justify the restriction. <strong style="color:#0a0a0a;">Learn the framework, not just the outcomes.</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FRQ PRACTICE ── -->
+      <div id="frq" class="unit-section">
+        <div class="unit-section-header">
+          <div class="unit-section-title">Unit 3 FRQ Practice</div>
+          <div class="unit-section-rule"></div>
+          <div class="unit-section-count">3 prompts</div>
+        </div>
+        <div class="frq-list">
+
+          <div class="frq-row">
+            <div class="frq-row-type ca">Concept App<br>3 pts</div>
+            <div class="frq-row-body">
+              <div class="frq-row-title">Student Speech Online</div>
+              <div class="frq-row-preview">A student posts a video mocking the principal from home on a weekend and is suspended. She argues this violates her First Amendment rights since the speech occurred off campus. Using Tinker v. Des Moines and the concept of substantial disruption, analyze whether the school's actions were constitutional...</div>
+              <a class="frq-row-link" href="/APG/#frqpractice&frq=u3-student-speech-online">Practice with Timer →</a>
+            </div>
+          </div>
+
+          <div class="frq-row">
+            <div class="frq-row-type sc">SCOTUS Comp<br>4 pts</div>
+            <div class="frq-row-body">
+              <div class="frq-row-title">Selective Incorporation &amp; Right to Counsel</div>
+              <div class="frq-row-preview">In Gideon v. Wainwright (1963), the Court unanimously held that the 6th Amendment right to counsel must be provided by states. In Betts v. Brady (1942), the Court held the right to counsel was not a fundamental right required of states in non-capital cases. Explain the constitutional reasoning in each case...</div>
+              <a class="frq-row-link" href="/APG/#frqpractice&frq=u3-gideon-betts">Practice with Timer →</a>
+            </div>
+          </div>
+
+          <div class="frq-row">
+            <div class="frq-row-type ae">Arg. Essay<br>6 pts</div>
+            <div class="frq-row-body">
+              <div class="frq-row-title">Civil Disobedience and Constitutional Rights</div>
+              <div class="frq-row-preview">Does civil disobedience strengthen or undermine constitutional democracy? Use at least one piece of evidence from the Letter from Birmingham Jail, the First Amendment, or Brown v. Board of Education. Use at least one additional piece of evidence. Respond to an opposing perspective...</div>
+              <a class="frq-row-link" href="/APG/#frqpractice&frq=u3-civil-disobedience">Practice with Timer →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /unit-main -->
+  </div><!-- /unit-layout -->
+
+  <footer>
+    <p>Mr. Rogers · AP Government & Politics · The O’Farrell High School · 2026–27</p>
+  </footer>
+
+  <script>
+    // Exam guide tab switching
+    function examTab(el, panel) {
+      document.querySelectorAll('.exam-guide-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.exam-guide-panel').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('ep-' + panel).classList.add('active');
+    }
+
+    // Jump bar active state on scroll
+    const sections = ['concepts','cases','documents','amendments','examguide','frq'];
+    const jumpLinks = document.querySelectorAll('.unit-jump-link');
+    window.addEventListener('scroll', () => {
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 80) current = id;
+      });
+      jumpLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // Sidebar case links active on scroll
+    // (optional - highlights current section in sidebar)
+  </script>
+
+</body>
+</html>

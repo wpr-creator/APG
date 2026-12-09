@@ -130,3 +130,18 @@ for(const [number,source] of Object.entries(essentialQuestions)){
 console.log('All lesson pages show source-verified essential questions beneath their titles.');
 
 assert(!fs.readFileSync(path.join(root,'app.js'),'utf8').includes('guide-ballot-cta'),'Move the ballot rather than duplicating it in the guide.');
+
+
+for (const number of [3,4,5]) {
+ const route = 'unit'+number+'.html';
+ const published = fs.readFileSync(path.join(root,route),'utf8');
+ const draft = fs.readFileSync(path.join(root,route+'.template'),'utf8');
+ assert(published.includes('content="noindex"') && published.includes('url=units.html'));
+ assert.equal((draft.match(/class="lesson-row"/g) || []).length,6);
+ assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,5);
+ assert.match(draft,/data-unit-synthesis[^>]*>.*Syn\..*Unit Synthesis/);
+ assert(!draft.includes('href="lesson-'));
+ assert.equal(settings.unitUnlocks['gov-'+number],false);
+ assert(!fs.existsSync(path.join(root,'lesson-'+number+'-6.html')));
+ assert(fs.existsSync(path.join(root,'lesson-'+number+'-6.html.template')));
+}
