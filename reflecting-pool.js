@@ -183,11 +183,11 @@ async function renderProgress(period, name) {
       if (attempt?.saved) localStorage.setItem(receipt, '1');
       const status = localStorage.getItem(receipt) === '1' ? 'Completed' :
         attempt?.position === questions.length ? 'Save pending' :
-        attempt ? 'Resume' : 'Not started';
+        attempt ? 'Resume here' : 'No local receipt';
       return [lesson, status];
     }));
     if (request !== progressRequest) return;
-    $('#progress-tally').textContent = rows.filter(([, status]) => status === 'Completed').length + ' of 5 complete';
+    $('#progress-tally').textContent = rows.filter(([, status]) => status === 'Completed').length + ' saved here';
     $('#progress-lessons').replaceChildren(...rows.map(([lesson, status]) => {
       const item = document.createElement('li');
       const title = document.createElement(status === 'Not open yet' ? 'span' : 'a');
