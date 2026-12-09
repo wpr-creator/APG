@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Synthesis · AP Government</title>
+  <title>Political Participation · Unit 5 Synthesis</title>
   <link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
   <link rel="stylesheet" href="course-unit.css?v=synthesis">
@@ -19,8 +19,8 @@
 <main id="main">
   <section class="opening" aria-labelledby="title">
     <div class="opening-copy">
-      <p class="label">UNIT 5 · POLITICAL PARTICIPATION</p>
-      <h1 id="title">Unit <em>Synthesis</em></h1>
+      <p class="label">UNIT 5 · UNIT SYNTHESIS</p>
+      <h1 id="title">Political Participation</h1>
     </div>
   </section>
   <nav class="lesson-neighbors" aria-label="Unit 5 navigation"><a href="unit5.html">← Unit 5 overview</a></nav>

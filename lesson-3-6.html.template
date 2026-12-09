@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 3 Synthesis · AP Government</title>
+  <title>Civil Liberties and Civil Rights · Unit 3 Synthesis</title>
   <link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
   <link rel="stylesheet" href="course-unit.css?v=synthesis">
@@ -19,8 +19,8 @@
 <main id="main">
   <section class="opening" aria-labelledby="title">
     <div class="opening-copy">
-      <p class="label">UNIT 3 · CIVIL LIBERTIES AND CIVIL RIGHTS</p>
-      <h1 id="title">Unit <em>Synthesis</em></h1>
+      <p class="label">UNIT 3 · UNIT SYNTHESIS</p>
+      <h1 id="title">Civil Liberties and Civil Rights</h1>
     </div>
   </section>
   <nav class="lesson-neighbors" aria-label="Unit 3 navigation"><a href="unit3.html">← Unit 3 overview</a></nav>
