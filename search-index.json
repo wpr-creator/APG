@@ -401,6 +401,42 @@
   },
   {
     "type": "Lesson",
+    "title": "1.6 · Unit Synthesis",
+    "url": "lesson-1-6.html",
+    "detail": "How did the Constitution shape democracy—and what did it leave unresolved?"
+  },
+  {
+    "type": "Resource",
+    "title": "1.6 · CONSTITUTIONAL AMENDMENTS",
+    "url": "unit1-practice-frqs.html",
+    "detail": "Unit Synthesis · CONCEPT APPLICATION · WRITE & SELF-SCORE",
+    "resourceId": "u1-practice-frqs",
+    "unitId": "gov-1",
+    "lesson": "1.6",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.6 · THE FEDERAL ROLE IN EDUCATION",
+    "url": "unit1-education-frq.html",
+    "detail": "Unit Synthesis · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-education-frq",
+    "unitId": "gov-1",
+    "lesson": "1.6",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "1.6 · FEDERALISM'S DESIGN",
+    "url": "unit1-federalism-frq.html",
+    "detail": "Unit Synthesis · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-federalism-frq",
+    "unitId": "gov-1",
+    "lesson": "1.6",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
     "title": "2.1 · Two houses, one Congress",
     "url": "lesson-2-1.html",
     "detail": "How does the structure of Congress shape the way national policy is made?"

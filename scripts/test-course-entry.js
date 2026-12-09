@@ -94,7 +94,18 @@ for(const [number] of unit1.lessonTitles){
  assert(!html.includes('Your lesson materials, ready for class.'),'Remove lesson filler text.');
 }
 const unit1Page=fs.readFileSync(path.join(root,'unit1.html'),'utf8');
-for(const resource of unit1.resources.filter(item=>item.lesson==='CONCEPT PRACTICE'))assert(unit1Page.includes(resource.id));
+const synthesis1=fs.readFileSync(path.join(root,'lesson-1-6.html'),'utf8');
+for(const resource of unit1.resources.filter(item=>item.lesson==='CONCEPT PRACTICE')) {
+ const destination=resource.url.includes('frq') ? synthesis1 : unit1Page;
+ assert(destination.includes(resource.id),resource.id+' must remain discoverable');
+}
+assert(unit1Page.includes('data-unit-synthesis href="lesson-1-6.html"'));
+const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
+for(const href of ['powers-in-motion.html','iron-triangles.html']) {
+ assert(synthesis2.includes('href="'+href+'"'));
+ assert(!fs.readFileSync(path.join(root,'unit2.html'),'utf8').includes('href="'+href+'"'));
+}
+assert(fs.readFileSync(path.join(root,'lesson-2-6.html'),'utf8').includes('url=unit2.html'));
 const archive=fs.readFileSync(path.join(root,'unit1-reference.html'),'utf8');
 for(const anchor of ['concepts','documents','amendments','examguide','frq'])assert(archive.includes('id="'+anchor+'"'));
 console.log('Unit 1 migration tests passed: all lesson resources, practice sets, archived references, and legacy lesson routes preserved.');
