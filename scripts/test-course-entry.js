@@ -99,7 +99,7 @@ for(const resource of unit1.resources.filter(item=>item.lesson==='CONCEPT PRACTI
  const destination=resource.url.includes('frq') ? synthesis1 : unit1Page;
  assert(destination.includes(resource.id),resource.id+' must remain discoverable');
 }
-assert(unit1Page.includes('data-unit-synthesis href="lesson-1-6.html"'));
+assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
 assert(!synthesis1.includes('Unit Study Map'));
 const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
 for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
