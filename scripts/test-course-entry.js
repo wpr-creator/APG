@@ -95,10 +95,16 @@ for(const [number] of unit1.lessonTitles){
 }
 const unit1Page=fs.readFileSync(path.join(root,'unit1.html'),'utf8');
 const synthesis1=fs.readFileSync(path.join(root,'lesson-1-6.html'),'utf8');
-for(const resource of unit1.resources.filter(item=>item.lesson==='CONCEPT PRACTICE')) {
- const destination=resource.url.includes('frq') ? synthesis1 : unit1Page;
- assert(destination.includes(resource.id),resource.id+' must remain discoverable');
+for (const resource of unit1.resources.filter(item => item.lesson === 'CONCEPT PRACTICE')) {
+ assert(!unit1Page.includes(resource.id), resource.id + ' belongs outside the unit overview');
+ if (resource.url.includes('frq')) assert(synthesis1.includes(resource.id));
 }
+for (const [index, resource] of unit1.resources.filter(item => item.lesson === 'CONCEPT PRACTICE' && !item.url.includes('frq')).entries()) {
+ const lesson = fs.readFileSync(path.join(root, 'lesson-1-' + (index + 1) + '.html'), 'utf8');
+ assert(lesson.includes('data-resource-id="' + resource.id + '"'));
+ assert(lesson.includes('href="' + resource.url + '"'));
+}
+assert(!unit1Page.includes('class="unit-practice"'));
 assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
 assert(!synthesis1.includes('Unit Study Map'));
 const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
@@ -106,6 +112,7 @@ for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
  assert(synthesis2.includes('href="'+href+'"'));
 }
 const unit2Page=fs.readFileSync(path.join(root,'unit2.html'),'utf8');
+assert(!unit2Page.includes('class="unit-resources"'));
 assert(!unit2Page.includes('href="powers-in-motion.html"'));
 assert(!unit2Page.includes('href="iron-triangles.html"'));
 assert(!synthesis2.includes('href="iron-triangles.html"'));
