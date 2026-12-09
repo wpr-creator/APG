@@ -128,7 +128,7 @@
   searchScript.src = new URL('course-search.js?v=clean-links',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=resource-lessons',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=synthesis-label',root).href;
   document.head.appendChild(resourceScript);
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
@@ -156,7 +156,9 @@
     }
     const current = header.querySelector('.preview-current');
     if (!current || !nav) return;
-    const unit = window.COURSE_DATA?.units.find(item => item.id === settings.currentUnit);
+    const pageUnit = filename.match(/^(?:unit([12])|lesson-([12])-\d)\.html$/);
+    const unitId = pageUnit ? 'gov-' + (pageUnit[1] || pageUnit[2]) : settings.currentUnit;
+    const unit = window.COURSE_DATA?.units.find(item => item.id === unitId);
     if (!unit) { current.hidden = true; return; }
 
     function unitLink(label, destination) {
@@ -169,10 +171,12 @@
 
     const unitNumber = unit.id.split('-').at(-1);
     const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
+    const synthesisId = ['gov-1', 'gov-2'].includes(unit.id) ? unitNumber + '.6' : null;
     for (const [id, title] of unit.lessonTitles ?? []) {
-      if (!unit.lessonResources?.[id]?.length) continue;
+      if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
       links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
     }
+    if (synthesisId) links.push(unitLink('Synthesis', 'lesson-' + synthesisId.replace('.', '-') + '.html'));
     const dropdown = groupLinks(unit.number, links, current, 'Lesson');
     dropdown.classList.add('home-lesson-menu');
     nav.insertBefore(dropdown, exit);
