@@ -10,6 +10,7 @@ const decode = text => text.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replac
 const entries = [];
 for (const file of fs.readdirSync(root).filter(name => /^lesson-[12]-\d\.html$/.test(name))) {
  const html = fs.readFileSync(path.join(root,file),'utf8');
+ if (/http-equiv=["']refresh/i.test(html)) continue;
  const title = decode(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || file);
  const number = file.match(/lesson-(\d)-(\d)/).slice(1).join('.');
  entries.push({type:'Lesson',title:number+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});
