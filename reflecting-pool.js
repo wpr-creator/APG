@@ -22,6 +22,8 @@ $('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
 
 const query = new URLSearchParams(location.search);
+const synthesisPractice = 'unit2-synthesis-concept-practice';
+const isSynthesis = query.get('practice') === synthesisPractice;
 const endpoint = 'https://script.google.com/macros/s/AKfycbyPbD_iSjdjtKO48jc2QDsMysiGl4j_K0ZzKlJeWlRVGgZJ8LSINO6iFWwPjd6a9gfe6w/exec';
 async function recordingHealth() {
   const response = await fetch(endpoint + '?type=pool-health', {
@@ -38,7 +40,7 @@ let starting = false;
 const reviewLength = 20;
 const recallLength = 10;
 const unitTitles = ['Foundations', 'Branches'];
-let bank, practices, extended, recall, lessons, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
+let bank, practices, extended, recall, lessons, synthesisQuestions, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
@@ -102,6 +104,18 @@ function renderOptions() {
 }
 
 function selectedPractice() {
+  if (isSynthesis) {
+    const groups = lessons.filter(lesson => lesson.unit === 2).map(lesson => practices[lesson.practice]);
+    const questions = [...groups.flat(), ...synthesisQuestions];
+    let offset = 0;
+    const lessonRanges = groups.map(group => {
+      const indices = group.map((_, index) => offset + index);
+      offset += group.length;
+      return indices;
+    });
+    return {key: synthesisPractice, questions, lesson: null, mode: 'unit-review',
+      limit: 3 * groups.length + synthesisQuestions.length, lessonRanges, synthesisStart: offset};
+  }
   const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
   const selected = lessons.filter(lesson => document.querySelector(`[name=lesson][value="${lesson.id}"]`)?.checked);
   const single = linkedPractice
@@ -230,8 +244,8 @@ async function updateAvailability() {
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
   const quick = practice.mode === 'recall';
-  const guest = quick || $('#guest-practice').checked;
-  $('#guest-practice').closest('label').hidden = quick;
+  const guest = quick || isSynthesis || $('#guest-practice').checked;
+  $('#guest-practice').closest('label').hidden = quick || isSynthesis;
   $('#student-fields').hidden = guest;
   $('#period').required = !guest;
   $('#student').required = !guest;
@@ -242,7 +256,7 @@ async function updateAvailability() {
   void renderProgress(guest ? '' : period, guest ? '' : name);
   const status = $('#recording-status');
   status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
-  status.textContent = quick ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
+  status.textContent = quick || isSynthesis ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
     ? 'Score saving for this lesson is unavailable. Your work stays in this browser until you can retry saving.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? 'Choose your period to get started.'
@@ -332,7 +346,11 @@ function renderQuestion() {
 
 function newAttempt(missed = null) {
   reviewingRecall = Boolean(missed);
-  const order = shuffle(missed ?? selection.questions.map((_, index) => index)).slice(0, selection.limit);
+  const indices = selection.questions.map((_, index) => index);
+  const sample = selection.mode === 'unit-review'
+    ? [...selection.lessonRanges.flatMap(group => shuffle(group).slice(0, 3)), ...indices.slice(selection.synthesisStart)]
+    : indices;
+  const order = shuffle(missed ?? sample).slice(0, selection.limit);
   session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
   for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
   persist();
@@ -393,7 +411,7 @@ function finish() {
   $('#retry-score').hidden = true;
   $('#retake').disabled = false;
   $('#retry-missed').hidden = selection.mode !== 'recall' || correct === session.order.length;
-  $('#score-status').textContent = selection.mode === 'recall' ? 'Quick Recall is ungraded.' : !student ? 'Guest practice · score stays on this device.' : selection.lesson
+  $('#score-status').textContent = isSynthesis ? 'Ungraded. Your score stays on this device.' : selection.mode === 'recall' ? 'Quick Recall is ungraded.' : !student ? 'Guest practice · score stays on this device.' : selection.lesson
     ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
     : 'Review score. This session is not sent to your teacher.';
   submitScore();
@@ -435,7 +453,7 @@ $('#settings').addEventListener('submit', async event => {
   const period = $('#period').value;
   const name = $('#student').value;
   selection = selectedPractice();
-  const guest = selection.mode === 'recall' || $('#guest-practice').checked;
+  const guest = isSynthesis || selection.mode === 'recall' || $('#guest-practice').checked;
   if (!guest && !roster.find(entry => entry.id === period)?.students.includes(name)) {
     $('#student').focus();
     return;
@@ -501,9 +519,10 @@ $('#close-review').addEventListener('click', () => {
 
 async function loadQuestions() {
   const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
+  if (isSynthesis) files.push('pool-synthesis.json');
   $('#core-mode').checked = true;
-  [bank, practices, extended, recall, lessons] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=unit-two-extension', {cache: 'no-cache'});
+  [bank, practices, extended, recall, lessons, synthesisQuestions] = await Promise.all(files.map(async file => {
+    const response = await fetch(file + '?v=unit2-synthesis', {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));
@@ -519,7 +538,11 @@ async function loadQuestions() {
     linkedPractice = directRecall.practice ?? directRecall.id;
     $('#recall-mode').checked = true;
   }
-  if (linkedPractice) {
+  if (isSynthesis) {
+    $('#practice-options').hidden = true;
+    $('#linked-practice').hidden = false;
+    $('#linked-practice').textContent = 'Unit 2 Concept Practice · Ungraded';
+  } else if (linkedPractice) {
     $('#practice-options').hidden = true;
     $('#linked-practice').hidden = false;
     const matching = lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice);
@@ -533,13 +556,13 @@ async function loadQuestions() {
     renderOptions();
   }
   updateAvailability();
-  recordingHealth().then(
+  if (!isSynthesis) recordingHealth().then(
     available => { recording = available; updateAvailability(); },
     () => { recording = null; updateAvailability(); }
   );
 }
 
-loadRoster().catch(() => {
+if (!isSynthesis) loadRoster().catch(() => {
   $('#period').replaceChildren(new Option('Unavailable', ''));
   $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
   $('#roster-status').hidden = false;

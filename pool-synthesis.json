@@ -1,0 +1,67 @@
+[
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A president vetoes a bill. Which action would allow Congress to enact it anyway?",
+    "correct": "Override the veto with two-thirds in each chamber.",
+    "choices": [
+      "Override the veto with two-thirds in each chamber.",
+      "Pass the bill again by a simple majority.",
+      "Ask the Supreme Court to sign the bill.",
+      "Have the Senate confirm the bill."
+    ],
+    "why": "The Constitution allows Congress to override a presidential veto with a two-thirds vote in each chamber."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "An agency issues a regulation that exceeds the authority Congress gave it. How can a federal court check the agency in a proper case?",
+    "correct": "Set aside the regulation for exceeding statutory authority.",
+    "choices": [
+      "Set aside the regulation for exceeding statutory authority.",
+      "Amend the statute to expand the agency’s authority.",
+      "Reduce the agency’s budget for the next fiscal year.",
+      "Replace the administrator with a judge."
+    ],
+    "why": "A federal court can review agency action and set aside a rule that exceeds the agency’s statutory authority."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "The president nominates a federal judge. Which institution can block the appointment by withholding consent?",
+    "correct": "The Senate",
+    "choices": [
+      "The Senate",
+      "The House of Representatives",
+      "The Supreme Court",
+      "The Cabinet"
+    ],
+    "why": "The Senate has the constitutional role of providing advice and consent on federal judicial nominations."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A court rules that a statutory provision violates the Constitution. Which response is available to Congress if it wants to pursue the same policy goal?",
+    "correct": "Pass a revised law that addresses the constitutional problem.",
+    "choices": [
+      "Pass a revised law that addresses the constitutional problem.",
+      "Order the court to reverse its judgment.",
+      "Override the judgment by a two-thirds vote.",
+      "Instruct the president to treat the judgment as a veto."
+    ],
+    "why": "Congress can revise a law to pursue its policy within constitutional limits. A court judgment is not a presidential veto."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Congress wants an agency to spend less on a program next year. Which direct tool can Congress use?",
+    "correct": "Limit funding in an appropriations law.",
+    "choices": [
+      "Limit funding in an appropriations law.",
+      "Issue a presidential executive order.",
+      "Rewrite the agency’s rule by court order.",
+      "Have a committee cancel the program by press release."
+    ],
+    "why": "Congress can shape agency operations by changing how much money it appropriates and attaching lawful spending conditions."
+  }
+]

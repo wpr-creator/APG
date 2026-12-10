@@ -46,8 +46,6 @@ assert.equal(new Set(split.map(question => question.prompt)).size, split.length)
 const shortcuts = JSON.parse(fs.readFileSync('lesson-shortcuts.json', 'utf8'));
 for (const lesson of lessons) {
   const page = 'lesson-' + lesson.id.replace('.', '-') + '.html';
-  // The judiciary lesson can publish its readings and slides before adding a practice shortcut.
-  if (lesson.id === '2.5' && !shortcuts[lesson.id]?.some(item => item.label === 'Concept Practice')) continue;
   const source = fs.readFileSync(page, 'utf8');
   const href = shortcuts[lesson.id].find(item => item.label === 'Concept Practice').url;
   assert(source.includes('href="' + href + '"'), lesson.id + ' card and shortcut must agree');
@@ -55,3 +53,8 @@ for (const lesson of lessons) {
   else assert(fs.readFileSync(href, 'utf8').includes('reflecting-pool.html?practice=' + lesson.practice));
 }
 console.log('Published practice shortcuts link to distinct banks; the two split sets preserve all 42 original questions.');
+
+const synthesis = JSON.parse(fs.readFileSync('pool-synthesis.json', 'utf8'));
+assert.equal(synthesis.length, 5);
+assert(synthesis.every(q => q.unit === 2 && q.choices.length === 4 && q.choices.includes(q.correct)));
+assert(fs.readFileSync('lesson-2-6.html','utf8').includes('href="reflecting-pool.html?practice=unit2-synthesis-concept-practice"'));

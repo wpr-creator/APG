@@ -666,6 +666,16 @@
     "releaseControlled": false
   },
   {
+    "type": "Resource",
+    "title": "2.5 · Concept Practice",
+    "url": "reflecting-pool.html?practice=unit2-judiciary-concept-practice",
+    "detail": "The Least Dangerous?",
+    "resourceId": "u2-205-concept-practice",
+    "unitId": "gov-2",
+    "lesson": "2.5",
+    "releaseControlled": true
+  },
+  {
     "type": "Lesson",
     "title": "2.6 · Among the Branches",
     "url": "lesson-2-6.html",
@@ -707,6 +717,16 @@
     "url": "unit2-frq-self-score.html",
     "detail": "Among the Branches",
     "resourceId": "u2-206-frq-rubric",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · Unit 2 Concept Practice",
+    "url": "reflecting-pool.html?practice=unit2-synthesis-concept-practice",
+    "detail": "Among the Branches · UNGRADED",
+    "resourceId": "u2-206-concept-practice",
     "unitId": "gov-2",
     "lesson": "2.6",
     "releaseControlled": false

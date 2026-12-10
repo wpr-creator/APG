@@ -156,5 +156,12 @@
       "id": "u2-204-recall",
       "url": "harrison-briefing.html?lesson=2.4"
     }
+  ],
+  "2.5": [
+    {
+      "label": "Concept Practice",
+      "id": "u2-205-concept-practice",
+      "url": "reflecting-pool.html?practice=unit2-judiciary-concept-practice"
+    }
   ]
 }
