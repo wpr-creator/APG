@@ -239,7 +239,7 @@ const dealDuration = 850;
 function marshalTime(index) {
   const normal = Math.max(4700, 8300 - index * 365) + Math.random() * 900;
   const reactionTime = Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
-  return reactionTime + 1250;
+  return reactionTime + 6250;
 }
 
 function openRound() {
@@ -400,7 +400,9 @@ function resolveRound(winner, message, wrongSlap = false) {
       }, 350);
     }, 330);
   }
-  const readingTime = Math.max(3600, Math.min(8000, explanation.split(/\s+/).length * 240));
+  const explanationTime = explanation.split(/\s+/).length * 265;
+  const readingTime = Math.max(5000, Math.min(9500, explanationTime))
+    + (winner === 'marshal' ? 2500 : 0);
   feedbackUntil = performance.now() + readingTime;
   nextDeal = setTimeout(advanceCase, readingTime);
 }
