@@ -21,7 +21,7 @@ export function createCourtroom(container, selectCard, onContextLost) {
     red: new THREE.MeshStandardMaterial({color: 0x883d30, roughness: 1}),
     felt: new THREE.MeshStandardMaterial({color: 0x365747, roughness: 1}),
     sleeve: new THREE.MeshStandardMaterial({color: 0x3d564f, roughness: .95, flatShading: true}),
-    hand: new THREE.MeshStandardMaterial({color: 0xce9671, roughness: .95, flatShading: true})
+    hand: new THREE.MeshStandardMaterial({color: 0x41466d, roughness: .95, flatShading: true})
   };
   function box(parent, material, size, position) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), materials[material]);

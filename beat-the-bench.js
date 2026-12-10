@@ -380,7 +380,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-anime.js?v=cel-race')
+import('./beat-the-bench-anime.js?v=ink-gloves')
   .then(({createIllustratedCourt}) => createIllustratedCourt($('court-scene')))
   .then(illustrated => {
     courtroom = illustrated;
@@ -389,7 +389,7 @@ import('./beat-the-bench-anime.js?v=cel-race')
   .catch(() => loadThreeDimensionalCourt());
 
 function loadThreeDimensionalCourt() {
-  return import('./beat-the-bench-scene.js?v=table-terms')
+  return import('./beat-the-bench-scene.js?v=ink-gloves')
   .then(({createCourtroom}) => {
     courtroom = createCourtroom($('court-scene'), grabCard, () => {
       courtroom = null;

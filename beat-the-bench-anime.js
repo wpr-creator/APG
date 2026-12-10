@@ -1,5 +1,5 @@
 const atlasUrl = 'assets/beat-the-bench/courtroom-anime.webp';
-const handsUrl = 'assets/beat-the-bench/player-hands.webp';
+const handsUrl = 'assets/beat-the-bench/player-hands.webp?v=ink-gloves';
 
 export async function createIllustratedCourt(container) {
   const atlas = new Image();
