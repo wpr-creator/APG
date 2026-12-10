@@ -2,16 +2,7 @@
 export function createBenchAudio() {
   let context;
   let noise;
-  let activeVoice;
-  const voices = new Map();
-  const voiceNames = ['think', 'ready', 'strike', 'recoil', 'confound', 'laugh'];
   const isAudible = () => context?.state === 'running' && !document.hidden;
-
-  function stopVoice() {
-    if (!activeVoice) return;
-    activeVoice.stop();
-    activeVoice = null;
-  }
 
   function arm() {
     try {
@@ -21,22 +12,11 @@ export function createBenchAudio() {
         noise = context.createBuffer(1, Math.ceil(context.sampleRate * .18), context.sampleRate);
         const samples = noise.getChannelData(0);
         for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
-        for (const cue of voiceNames) {
-          fetch('assets/beat-the-bench/voice/' + cue + '.wav')
-            .then(response => {
-              if (!response.ok) throw new Error('Voice clip unavailable');
-              return response.arrayBuffer();
-            })
-            .then(bytes => context.decodeAudioData(bytes))
-            .then(buffer => voices.set(cue, buffer))
-            .catch(() => { /* Other cues remain available. */ });
-        }
       }
       if (context.state === 'suspended') context.resume().catch(() => {});
     } catch { /* The visual race works without audio. */ }
   }
 
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
 
   function knock(at, gain, from, to, duration) {
     const note = context.createOscillator();
@@ -69,8 +49,6 @@ export function createBenchAudio() {
     if (!isAudible()) return;
     const at = context.currentTime;
     if (cue === 'deal') {
-      stopVoice();
-
       paper(at, .22, 2800, .12);
       paper(at + .065, .12, 1400, .09);
     } else if (cue === 'reveal') {
@@ -95,19 +73,5 @@ export function createBenchAudio() {
     }
   }
 
-  function voice(cue) {
-    const clip = voices.get(cue);
-    if (!isAudible() || !clip) return;
-    stopVoice();
-    const source = context.createBufferSource();
-    const gain = context.createGain();
-    source.buffer = clip;
-    gain.gain.value = .62;
-    source.connect(gain).connect(context.destination);
-    activeVoice = source;
-    source.addEventListener('ended', () => { if (activeVoice === source) activeVoice = null; });
-    source.start();
-  }
-
-  return {arm, play, voice};
+  return {arm, play};
 }

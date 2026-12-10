@@ -1,5 +1,5 @@
 import {createIllustratedCourt} from './beat-the-bench-anime.js?v=court-motion';
-import {createBenchAudio} from './beat-the-bench-audio.js?v=court-docket';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=slap-score';
 
 const terms = {
   precedent: 'Precedent',
@@ -77,7 +77,7 @@ const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its ca
 let deck, round, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
-let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer, voiceStage;
+let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer;
 const pile = $('play-pile');
 const courtroom = createIllustratedCourt($('court-scene'));
 
@@ -212,7 +212,6 @@ function revealRound() {
   began = performance.now();
   deadline = began + marshalTime(round);
   nextPulse = began + 340;
-  voiceStage = 0;
   frame = requestAnimationFrame(tick);
 }
 
@@ -234,14 +233,6 @@ function tick(now) {
   const progress = Math.max(0, (now - began) / (deadline - began));
   $('reach').style.transform = 'scaleX(' + progress + ')';
   document.body.classList.toggle('bench-urgent', progress > .68);
-  if (!voiceStage && progress >= .32 && progress < .74) {
-    audio.voice('think');
-    voiceStage = 1;
-  }
-  if (voiceStage < 2 && progress >= .74) {
-    audio.voice('ready');
-    voiceStage = 2;
-  }
   if (now >= nextPulse) {
     audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
     nextPulse = now + 670 - 310 * progress;
@@ -276,7 +267,6 @@ function resolveRound(winner, message, wrongSlap = false) {
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
   audio.play(wrongSlap ? 'miss' : winner === 'marshal' ? 'marshal-slap' : 'slap');
-  audio.voice(winner === 'marshal' ? 'strike' : (round % 2 ? 'confound' : 'recoil'));
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -317,7 +307,6 @@ function resolveRound(winner, message, wrongSlap = false) {
       reactionTimer = setTimeout(() => {
         if (phase !== 'ruling' || document.hidden) return;
         courtroom.pose(0, 'marshal-win');
-        audio.voice('laugh');
       }, 350);
     }, 330);
   }
