@@ -137,7 +137,7 @@ window.COURSE_DATA = {
           { id: "u2-205-lesson-slides", title: "2.5 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-25-the-least-dangerous" },
           { id: "u2-205-marbury", title: "MARBURY v. MADISON", url: "cases/marbury-v-madison.html" },
           { id: "u2-205-federalist-78", title: "FEDERALIST NO. 78", url: "docs/federalist-78.html" },
-          { id: "u2-205-beat-the-bench", title: "BEAT THE BENCH", note: "UNGRADED CARD GAME", url: "beat-the-bench.html" },
+          { id: "u2-205-beat-the-bench", title: "BEAT THE BENCH", note: "LESSON REVIEW", url: "beat-the-bench.html" },
           { id: "u2-205-concept-practice", title: "2.5 Concept Practice", url: "reflecting-pool.html?practice=unit2-judiciary-concept-practice", category: "concept-practice" }
         ],
         "2.6": [
