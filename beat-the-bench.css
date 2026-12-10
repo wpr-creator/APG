@@ -150,3 +150,69 @@ footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7
   .table-cards-ready .masthead-note { display: none; }
   .table-cards-ready .judge { top: 44%; left: .65rem; transform: none; }
 }
+
+/* Illustration cells share one fixed camera. The interactive cards sit on the desk. */
+.anime-court { --panel-ink: #211826; --rim: #f4ac64; }
+.anime-artwork {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100svh * var(--atlas-ratio)));
+  aspect-ratio: var(--atlas-ratio);
+  transform: translate(-50%, -50%);
+  background-size: 200% 200%;
+  background-position: left top;
+  background-repeat: no-repeat;
+}
+.anime-artwork[data-pose="windup"] { background-position: right top; }
+.anime-artwork[data-pose="strike"] { background-position: left bottom; }
+.anime-artwork[data-pose="recoil"] { background-position: right bottom; }
+.anime-court .court-portrait, .anime-court .judge { visibility: hidden; }
+.anime-court .court::after { background: linear-gradient(180deg,#170d1d78,transparent 29%,transparent 72%,#170d1da6); }
+.anime-court .masthead h1 { text-shadow: 2px 3px 0 var(--panel-ink), 0 5px 12px #231324; }
+.anime-court .docket {
+  background: #fff4db;
+  border: 3px solid var(--panel-ink);
+  box-shadow: 6px 6px 0 #211826b0;
+}
+.anime-court .folio, .anime-court .call { color: #922d32; }
+.anime-court .race i { background: #ad412d; }
+.anime-court.bench-urgent .docket { border-color: #9f3123; box-shadow: 5px 5px 0 #271321, -3px 0 0 #f2a35a; }
+.anime-court .hand { bottom: 4.5svh; width: min(78vw, 900px); gap: clamp(.3rem,1.2vw,1.15rem); padding: 0; background: none; border: 0; box-shadow: none; }
+.anime-court .term {
+  background: #fff2d9;
+  border: 3px solid var(--panel-ink);
+  border-radius: .35rem;
+  box-shadow: 4px 6px 0 #241927;
+  min-height: clamp(92px,15svh,146px);
+  transform: rotate(-3deg);
+}
+.anime-court .term:nth-child(2) { transform: rotate(-1deg) translateY(3px); }
+.anime-court .term:nth-child(3) { transform: rotate(1deg) translateY(3px); }
+.anime-court .term:nth-child(4) { transform: rotate(3deg); }
+.anime-court .term:hover:not([aria-disabled="true"]) { transform: translateY(-7px); border-color: #a64b31; }
+.anime-court .term[data-result="correct"] { background: #ffe1a8; border-color: #973825; }
+.anime-court .term[data-result="miss"] { background: #ffd2ca; border-color: #983038; }
+.anime-court .term.dragged-card { transform: translate(-50%, -55%) rotate(-7deg); }
+.anime-court .play-pile { top: 74%; border: 3px solid #211826; box-shadow: 4px 4px 0 #130d16; background: #741d32; }
+.anime-court .play-pile.receiving, .anime-court .play-pile[data-state="player"] { background: #ffe1a8; color: #371a1c; }
+.anime-court .play-pile[data-state="marshal"] { background: #923033; }
+.anime-hands { position: fixed; z-index: 4; inset: 0; pointer-events: none; }
+.anime-court .court { z-index: auto; }
+.anime-court .anime-artwork, .anime-court .court::after { z-index: -1; }
+.anime-arm { position: absolute; bottom: -17svh; left: 50%; width: min(100vw, 1220px); height: 47svh; background-size: 100% 100%; background-repeat: no-repeat; transform: translateX(-50%); }
+.anime-arm-left { clip-path: inset(0 50% 0 0); }
+.anime-arm-right { clip-path: inset(0 0 0 50%); }
+.anime-hands[data-side="left"] .anime-arm-left,
+.anime-hands[data-side="right"] .anime-arm-right { transform: translate(calc(-50% + var(--reach-x)), var(--reach-y)); }
+.anime-court .court { pointer-events: none; }
+@media(max-width:760px) {
+  .anime-court .docket { top: auto; bottom: 28svh; max-height: 32svh; }
+  .anime-court .hand { width: calc(100vw - 1.45rem); bottom: 3svh; gap: .35rem; }
+  .anime-court .term { min-height: 74px; }
+  .anime-court .play-pile { top: 37%; }
+  .anime-arm { width: 118vw; height: 31svh; bottom: -12svh; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .anime-court .term:hover:not([aria-disabled="true"]) { transform: none; }
+}

@@ -380,7 +380,16 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-scene.js?v=table-terms')
+import('./beat-the-bench-anime.js?v=cel-race')
+  .then(({createIllustratedCourt}) => createIllustratedCourt($('court-scene')))
+  .then(illustrated => {
+    courtroom = illustrated;
+    syncTable();
+  })
+  .catch(() => loadThreeDimensionalCourt());
+
+function loadThreeDimensionalCourt() {
+  return import('./beat-the-bench-scene.js?v=table-terms')
   .then(({createCourtroom}) => {
     courtroom = createCourtroom($('court-scene'), grabCard, () => {
       courtroom = null;
@@ -390,3 +399,4 @@ import('./beat-the-bench-scene.js?v=table-terms')
     syncTable();
   })
   .catch(() => { /* The engraving is the visual fallback. */ });
+}
