@@ -221,3 +221,29 @@ footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7
 .anime-artwork[data-pose="recover"] { background-position: left bottom; }
 .anime-artwork[data-pose="frustrated"] { background-position: right bottom; }
 .anime-artwork[data-pose="laugh"] { background-size: cover; background-position: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anime-artwork[data-pose="idle"] { animation: marshall-idle 5s step-end infinite; }
+  @keyframes marshall-idle {
+    0%   { background-position: 0 0; }
+    25%  { background-position: 100% 0; }
+    46%  { background-position: 0 100%; }
+    78%  { background-position: 100% 0; }
+    90%  { background-position: 100% 100%; }
+    94%  { background-position: 0 0; }
+  }
+  .anime-court .court::after {
+    background: radial-gradient(ellipse at 50% 46%, transparent 30%, #1008168f 100%),
+      linear-gradient(180deg,#170d1d70,transparent 32%,transparent 72%,#170d1d8c);
+    animation: court-light 6s ease-in-out infinite alternate;
+  }
+  .anime-court.bench-urgent .court::after { animation-duration: 1.8s; }
+  @keyframes court-light { from { opacity: .62; } to { opacity: .88; } }
+  .anime-artwork:is([data-pose="ponder"],[data-pose="resolve"],[data-pose="windup"],[data-pose="laugh"],[data-pose="frustrated"]) {
+    animation: panel-push 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes panel-push {
+    from { transform: translate(-50%,-50%) scale(1); }
+    to { transform: translate(-50%,-50%) scale(1.015); }
+  }
+}

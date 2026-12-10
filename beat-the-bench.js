@@ -403,7 +403,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-anime.js?v=marshall-reacts')
+import('./beat-the-bench-anime.js?v=marshall-idle')
   .then(({createIllustratedCourt}) => createIllustratedCourt($('court-scene')))
   .then(illustrated => {
     courtroom = illustrated;

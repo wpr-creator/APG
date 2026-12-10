@@ -1,4 +1,5 @@
 const atlasUrl = 'assets/beat-the-bench/courtroom-anime.webp';
+const idleUrl = 'assets/beat-the-bench/marshall-idle.webp';
 const reactionUrl = 'assets/beat-the-bench/marshall-reactions.webp';
 const laughUrl = 'assets/beat-the-bench/marshall-laugh.webp';
 const handsUrl = 'assets/beat-the-bench/player-hands.webp?v=ink-gloves';
@@ -8,10 +9,13 @@ export async function createIllustratedCourt(container) {
   atlas.src = atlasUrl;
   await atlas.decode();
   const loaded = new Set([atlasUrl]);
-  for (const url of [reactionUrl, laughUrl]) {
+  for (const url of [idleUrl, reactionUrl, laughUrl]) {
     const image = new Image();
     image.src = url;
-    image.decode().then(() => loaded.add(url)).catch(() => {});
+    image.decode().then(() => {
+      loaded.add(url);
+      if (url === idleUrl && artwork.dataset.pose === 'think' && !motion.matches) showPose('idle');
+    }).catch(() => {});
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const artwork = document.createElement('div');
@@ -28,7 +32,7 @@ export async function createIllustratedCourt(container) {
     hands.append(arm);
   }
   const sheets = {
-    ponder: reactionUrl, resolve: reactionUrl, recover: reactionUrl, frustrated: reactionUrl, laugh: laughUrl
+    idle: idleUrl, ponder: reactionUrl, resolve: reactionUrl, recover: reactionUrl, frustrated: reactionUrl, laugh: laughUrl
   };
   function showPose(requested, fallback = 'think') {
     const pose = loaded.has(sheets[requested] || atlasUrl) ? requested : fallback;
@@ -57,7 +61,7 @@ export async function createIllustratedCourt(container) {
       else if (progress > .66) showPose('windup');
       else if (progress > .48) showPose('resolve');
       else if (progress > .23) showPose('ponder');
-      else showPose('think');
+      else showPose('idle');
       hands.dataset.side = playerReach > .04 ? playerCard < 2 ? 'left' : 'right' : '';
       const offset = playerCard === 1 ? 1 : playerCard === 2 ? -1 : 0;
       hands.style.setProperty('--reach-y', playerReach * -18 + 'svh');
