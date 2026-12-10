@@ -108,7 +108,7 @@ let deck, round, unlimited, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
 let results = [];
-let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer;
+let dragged, playedCard, nextDeal, feedbackUntil, nextPulse, reactionTimer;
 const pile = $('play-pile');
 const courtroom = createIllustratedCourt($('court-scene'));
 
@@ -239,7 +239,7 @@ const dealDuration = 850;
 function marshalTime(index) {
   const normal = Math.max(4700, 8300 - index * 365) + Math.random() * 900;
   const reactionTime = Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
-  return reactionTime + 6250;
+  return reactionTime + 11250;
 }
 
 function openRound() {
@@ -247,6 +247,7 @@ function openRound() {
   clearTimeout(nextDeal);
   clearTimeout(reactionTimer);
   clearDrag();
+  playedCard?.remove();
   pile.dataset.state = 'dealing';
   document.body.classList.remove('bench-urgent');
   audio.play('deal');
@@ -322,19 +323,44 @@ function slap(button) {
     return;
   }
   if (button.dataset.term === deck[round % deck.length][2]) {
-    resolveRound('player', 'You beat Marshall to the card.');
+    resolveRound('player', 'You beat Marshall to the card.', button);
     return;
   }
   button.dataset.result = 'miss';
   const gloat = wrongSlapLines[Math.floor(Math.random() * wrongSlapLines.length)];
-  resolveRound('marshal', 'Wrong card. Marshall takes the point. ' + gloat, true);
+  resolveRound('marshal', 'Wrong card. Marshall takes the point. ' + gloat, button);
 }
 
 function winningCard() {
   return buttons.findIndex(button => button.dataset.term === deck[round % deck.length][2]);
 }
 
-function resolveRound(winner, message, wrongSlap = false) {
+function animatePlayedCard(card) {
+  const from = card.getBoundingClientRect();
+  const to = pile.getBoundingClientRect();
+  const sprite = document.createElement('div');
+  sprite.className = 'term played-card';
+  sprite.dataset.suit = card.dataset.suit;
+  sprite.setAttribute('aria-hidden', 'true');
+  sprite.append(...Array.from(card.children, child => child.cloneNode(true)));
+  Object.assign(sprite.style, {
+    left: from.left + 'px', top: from.top + 'px',
+    width: from.width + 'px', height: from.height + 'px'
+  });
+  playedCard = sprite;
+  document.body.append(sprite);
+  const x = to.left + (to.width - from.width) / 2 - from.left;
+  const y = to.top + (to.height - from.height) / 2 - from.top;
+  const flight = sprite.animate([
+    {transform: 'translate(0, 0) rotate(0) scale(1)', opacity: 1},
+    {transform: 'translate(' + x * .72 + 'px, ' + (y * .72 - 24) + 'px) rotate(-9deg) scale(.84)', opacity: 1, offset: .67},
+    {transform: 'translate(' + x + 'px, ' + y + 'px) rotate(-5deg) scale(.60)', opacity: 0}
+  ], {duration: 270, easing: 'ease-out'});
+  flight.finished.then(() => sprite.remove(), () => sprite.remove());
+}
+
+function resolveRound(winner, message, selectedCard) {
+  const wrongSlap = winner === 'marshal' && Boolean(selectedCard);
   phase = 'ruling';
   clearDrag();
   pile.dataset.state = winner;
@@ -371,6 +397,7 @@ function resolveRound(winner, message, wrongSlap = false) {
     if (button.dataset.term === correct) button.dataset.result = 'correct';
   }
   const card = winningCard();
+  animatePlayedCard(selectedCard ?? buttons[card]);
   if (winner === 'player') {
     // Your hand contacts the card first while Marshall follows through and misses it.
     const now = performance.now();
@@ -431,6 +458,7 @@ function showVerdict() {
   clearTimeout(nextDeal);
   clearTimeout(reactionTimer);
   clearDrag();
+  playedCard?.remove();
   document.body.classList.remove('bench-urgent');
   pile.dataset.state = '';
   hand.hidden = true;
