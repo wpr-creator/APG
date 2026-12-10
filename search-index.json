@@ -657,6 +657,16 @@
   },
   {
     "type": "Resource",
+    "title": "2.5 · MARBURY v. MADISON",
+    "url": "cases/marbury-v-madison.html",
+    "detail": "The Least Dangerous?",
+    "resourceId": "u2-205-marbury",
+    "unitId": "gov-2",
+    "lesson": "2.5",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
     "title": "2.5 · FEDERALIST NO. 78",
     "url": "docs/federalist-78.html",
     "detail": "The Least Dangerous?",

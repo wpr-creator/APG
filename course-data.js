@@ -135,6 +135,7 @@ window.COURSE_DATA = {
         "2.5": [
           { id: "u2-205-guided-notes", title: "2.5 GUIDED NOTES", url: "https://docs.google.com/document/d/1RogksLLsDfpT--_DxZq4XDAjsCQ3esuD4ZwVDp30fHo/edit" },
           { id: "u2-205-lesson-slides", title: "2.5 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-25-the-least-dangerous" },
+          { id: "u2-205-marbury", title: "MARBURY v. MADISON", url: "cases/marbury-v-madison.html" },
           { id: "u2-205-federalist-78", title: "FEDERALIST NO. 78", url: "docs/federalist-78.html" },
           { id: "u2-205-concept-practice", title: "2.5 Concept Practice", url: "reflecting-pool.html?practice=unit2-judiciary-concept-practice", category: "concept-practice" }
         ],
