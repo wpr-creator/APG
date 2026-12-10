@@ -1,3 +1,4 @@
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=illustrated-court';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=court-docket';
 
 const terms = {
@@ -75,10 +76,11 @@ const coreTerms = ['precedent', 'stare', 'activism', 'restraint'];
 const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its case.”', '“Overruled.”'];
 
 let deck, round, phase = 'intro', began, deadline, dealUntil;
-let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
+let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
 let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer, voiceStage;
 const pile = $('play-pile');
+const courtroom = createIllustratedCourt($('court-scene'));
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -111,14 +113,9 @@ function cardHand(keys) {
     hand.append(button);
     return button;
   });
-  syncTable();
 }
 
-function syncTable() {
-  courtroom?.setHand(buttons.map(button => terms[button.dataset.term]));
-}
-
-function grabCard(event, index, cardWidth) {
+function grabCard(event, index) {
   if (phase !== 'active' || dragged || event.button !== 0) return;
   event.preventDefault();
   const card = buttons[index];
@@ -129,7 +126,7 @@ function grabCard(event, index, cardWidth) {
   ghost.tabIndex = -1;
   ghost.setAttribute('aria-hidden', 'true');
   ghost.classList.add('dragged-card');
-  ghost.style.width = Math.max(105, cardWidth || rect.width) + 'px';
+  ghost.style.width = Math.max(105, rect.width) + 'px';
   document.body.append(ghost);
   card.classList.add('card-held');
   dragged = {id: event.pointerId, card, ghost, x: event.clientX, y: event.clientY, moved: false};
@@ -212,7 +209,7 @@ function revealRound() {
   for (const button of buttons) button.removeAttribute('aria-disabled');
   $('case-title').tabIndex = -1;
   $('case-title').focus({preventScroll: true});
-  courtroom?.pose(0);
+  courtroom.pose(0);
   began = performance.now();
   deadline = began + marshalTime(round);
   nextPulse = began + 340;
@@ -225,7 +222,7 @@ function tick(now) {
   if (phase === 'deal') {
     if (now >= dealUntil) revealRound();
     else {
-      if (!reduceMotion.matches) courtroom?.pose(0, undefined, 1, 0, -1, 1 - (dealUntil - now) / dealDuration, now);
+      if (!reduceMotion.matches) courtroom.pose(0);
       frame = requestAnimationFrame(tick);
     }
     return;
@@ -250,7 +247,7 @@ function tick(now) {
     audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
     nextPulse = now + 670 - 310 * progress;
   }
-  if (!reduceMotion.matches) courtroom?.pose(progress, undefined, winningCard(), 0, -1, 1, now);
+  if (!reduceMotion.matches) courtroom.pose(progress);
   frame = requestAnimationFrame(tick);
 }
 
@@ -296,7 +293,7 @@ function resolveRound(winner, message, wrongSlap = false) {
     if (button.dataset.term === correct) button.dataset.result = 'correct';
   }
   const card = winningCard();
-  if (winner === 'player' && courtroom && !reduceMotion.matches) {
+  if (winner === 'player' && !reduceMotion.matches) {
     // Your hand contacts the card first while Marshall follows through and misses it.
     const now = performance.now();
     const progress = Math.min(.98, (now - began) / (deadline - began));
@@ -307,20 +304,20 @@ function resolveRound(winner, message, wrongSlap = false) {
         ? progress + (peak - progress) * (fraction / .45)
         : peak * (1 - (fraction - .45) / .55);
       const playerReach = fraction < .38 ? fraction / .38 : 1 - .85 * ((fraction - .38) / .62);
-      courtroom.pose(motion, winner, card, playerReach, card, 1, time);
+      courtroom.pose(motion, winner, playerReach, card);
       if (fraction < 1) strikeFrame = requestAnimationFrame(react);
     };
     strikeFrame = requestAnimationFrame(react);
   } else {
-    courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card, winner === 'player' ? 1 : 0, card);
+    courtroom.pose(winner === 'marshal' ? 1 : 0, winner);
   }
   if (winner === 'marshal') {
     reactionTimer = setTimeout(() => {
       if (phase !== 'ruling' || document.hidden) return;
-      courtroom?.pose(0, 'marshal-recover', card);
+      courtroom.pose(0, 'marshal-recover');
       reactionTimer = setTimeout(() => {
         if (phase !== 'ruling' || document.hidden) return;
-        courtroom?.pose(0, 'marshal-win', card);
+        courtroom.pose(0, 'marshal-win');
         audio.voice('laugh');
       }, 350);
     }, 330);
@@ -341,7 +338,7 @@ function advanceCase() {
   phase = 'verdict';
   pile.dataset.state = '';
   hand.hidden = true;
-  courtroom?.setHand([]);
+  courtroom.pose(0);
   $('folio').textContent = 'FINAL VERDICT';
   $('case-title').textContent = playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
   $('clue').textContent = 'You ' + playerPoints + ' · Marshall ' + marshalPoints;
@@ -407,24 +404,3 @@ document.addEventListener('visibilitychange', () => {
     frame = requestAnimationFrame(tick);
   }
 });
-
-import('./beat-the-bench-anime.js?v=marshall-idle')
-  .then(({createIllustratedCourt}) => createIllustratedCourt($('court-scene')))
-  .then(illustrated => {
-    courtroom = illustrated;
-    syncTable();
-  })
-  .catch(() => loadThreeDimensionalCourt());
-
-function loadThreeDimensionalCourt() {
-  return import('./beat-the-bench-scene.js?v=ink-gloves')
-  .then(({createCourtroom}) => {
-    courtroom = createCourtroom($('court-scene'), grabCard, () => {
-      courtroom = null;
-      document.body.classList.remove('table-cards-ready');
-    });
-    document.body.classList.add('table-cards-ready');
-    syncTable();
-  })
-  .catch(() => { /* The engraving is the visual fallback. */ });
-}

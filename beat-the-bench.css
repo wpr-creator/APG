@@ -16,20 +16,12 @@ button { cursor: pointer; touch-action: manipulation; }
 .skip-link:focus { z-index: 100; transform: none; }
 .bench { width: min(94%, 1220px); margin: 0 auto; }
 .masthead { padding: clamp(1.1rem,3vw,2.1rem) 0 .7rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
-.back, .folio, .score, .race, .judge { font: 500 .79rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .04em; }
 .back { color: var(--red); text-underline-offset: .25em; }
 .masthead h1 { margin: .35rem 0 0; font: 600 clamp(3.2rem,7vw,7rem)/.88 "Newsreader", Georgia, serif; letter-spacing: -.055em; }
 .masthead h1 em { color: var(--red); }
 .masthead-note { margin: 0 0 .35rem; text-align: right; }
 .masthead-note span { color: var(--red); }
-.table { min-height: 380px; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); border: 1px solid #654b37; background: #352a25; box-shadow: 0 9px 22px #3f281a25; }
-.court { position: relative; overflow: hidden; min-height: 310px; display: grid; place-items: center; background: repeating-linear-gradient(90deg,#4a332b 0 20%,#795841 20% 22%,#382820 22% 25%); }
-.court-portrait { width: auto; height: clamp(174px,24vw,260px); border: .45rem solid #c8a674; box-shadow: 0 4px 18px #1e120a90; }
 #court-scene { position: absolute; inset: 0; }
-#court-scene canvas { display: block; width: 100%; height: 100%; }
-.court:has(canvas) .court-portrait { visibility: hidden; }
-.judge { position: absolute; top: .65rem; left: .65rem; color: #fff2d6; padding: .35rem .75rem; border: 1px solid #c39b64; background: #35261e; text-align: center; white-space: nowrap; }
-.judge strong { font: 600 1.12rem "Newsreader", Georgia, serif; }
 .docket { background: var(--paper); padding: clamp(1rem,2.8vw,2rem); display: flex; flex-direction: column; }
 .score { display: flex; justify-content: space-between; border-bottom: 1px solid #a08b6b; padding-bottom: .55rem; text-transform: uppercase; }
 .score b { margin-left: .5rem; font-size: 1rem; }
@@ -53,9 +45,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .term[data-result="miss"] { background: #efd3c5; border-color: var(--red); }
 .term[aria-disabled="true"] { cursor: default; }
 @media(max-width: 760px) {
-  .table { grid-template-columns: 1fr; }
-  .court { min-height: 180px; }
-  .court-portrait { height: 150px; }
   .masthead { align-items: start; flex-direction: column; }
   .masthead-note { text-align: left; }
   .hand { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -84,11 +73,8 @@ body { background: #382a24; }
 .masthead h1 { font-size: clamp(2.65rem,5vw,4.45rem); text-shadow: 0 2px 6px #1e140e; }
 .masthead h1 em, .back, .masthead-note span { color: #ffdb99; }
 .masthead-note { margin: .35rem 0 0; font-size: .82rem; text-align: left; text-shadow: 0 1px 3px #211610; }
-.table { display: block; min-height: 0; border: 0; background: none; box-shadow: none; }
 .court { position: fixed; inset: 0; z-index: -1; min-height: 0; }
 .court::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,#140e1a88 0%,transparent 24%,transparent 73%,#140e1a80); }
-#court-scene canvas { touch-action: none; }
-.judge { top: auto; bottom: 32%; left: 50%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
 .docket { position: absolute; z-index: 2; top: 1rem; right: 1rem; width: min(32vw, 405px); min-width: 265px; padding: 1rem 1.12rem; box-shadow: 0 8px 23px #170f0e70; border: 1px solid #b89156; }
 .slip h2 { font-size: clamp(1.45rem,2.05vw,2.15rem); }
 .slip h2:focus { outline: none; }
@@ -117,35 +103,9 @@ body { background: #382a24; }
   .term kbd { top: .18rem; left: .35rem; font-size: .67rem; }
   .term .opposite-corner { inset: auto .35rem .18rem auto; }
   .play-pile { top: 42%; }
-  .judge { top: 17%; bottom: auto; }
 }
 
-/* The DOM cards remain available to keyboard and assistive technology. */
-.table-cards-ready .hand:not([hidden]) {
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  white-space: nowrap;
-}
-.table-cards-ready .hand:focus-within:not([hidden]) {
-  width: min(86%, 850px);
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  padding: .55rem;
-  white-space: normal;
-}
-.bench-urgent .race i { background: #a32429; box-shadow: 0 0 .4rem #a3242980; }
-.bench-urgent .docket { border-color: #9d272b; }
-@media(max-width:760px) {
-  .table-cards-ready .docket { top: 6.5rem; bottom: auto; max-height: 29svh; }
-  .table-cards-ready .masthead-note { display: none; }
-  .table-cards-ready .judge { top: 44%; left: .65rem; transform: none; }
-}
+.bench-urgent .race i { box-shadow: 0 0 .4rem #a3242980; }
 
 /* Illustration cells share one fixed camera. The interactive cards sit on the desk. */
 .anime-court { --panel-ink: #211826; --rim: #f4ac64; }
@@ -153,18 +113,18 @@ body { background: #382a24; }
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100vw, calc(100svh * var(--atlas-ratio)));
-  aspect-ratio: var(--atlas-ratio);
+  width: max(100vw, calc(100svh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
   transform: translate(-50%, -50%);
+  background-image: url("assets/beat-the-bench/courtroom-anime.webp");
   background-size: 200% 200%;
   background-position: left top;
   background-repeat: no-repeat;
 }
-.anime-artwork[data-pose="windup"] { background-position: right top; }
-.anime-artwork[data-pose="strike"] { background-position: left bottom; }
-.anime-artwork[data-pose="recoil"] { background-position: right bottom; }
-.anime-court .court-portrait, .anime-court .judge { visibility: hidden; }
-.anime-court .court::after { background: linear-gradient(180deg,#170d1d78,transparent 29%,transparent 72%,#170d1da6); }
+.anime-artwork[data-panel="windup"] { background-position: right top; }
+.anime-artwork[data-panel="strike"] { background-position: left bottom; }
+.anime-artwork[data-panel="recoil"] { background-position: right bottom; }
+
 .anime-court .masthead h1 { text-shadow: 2px 3px 0 var(--panel-ink), 0 5px 12px #231324; }
 .anime-court .docket {
   background: #fff4db;
@@ -195,8 +155,10 @@ body { background: #382a24; }
 .anime-court .play-pile[data-state="marshal"] { background: #923033; }
 .anime-hands { position: fixed; z-index: 4; inset: 0; pointer-events: none; }
 .anime-court .court { z-index: auto; }
-.anime-court .anime-artwork, .anime-court .court::after { z-index: -1; }
-.anime-arm { position: absolute; bottom: -17svh; left: 50%; width: min(100vw, 1220px); height: 47svh; background-size: 100% 100%; background-repeat: no-repeat; transform: translateX(-50%); }
+/* Keep the art behind the table while the hands can reach over the cards. */
+.anime-camera { position: absolute; inset: 0; overflow: hidden; z-index: -2; }
+.court::after { z-index: -1; }
+.anime-arm { position: absolute; bottom: -17svh; left: 50%; width: min(100vw, 1220px); height: 47svh; background-image: url("assets/beat-the-bench/player-hands.webp?v=ink-gloves"); background-size: 100% 100%; background-repeat: no-repeat; transform: translateX(-50%); }
 .anime-arm-left { clip-path: inset(0 50% 0 0); }
 .anime-arm-right { clip-path: inset(0 0 0 50%); }
 .anime-hands[data-side="left"] .anime-arm-left,
@@ -212,34 +174,60 @@ body { background: #382a24; }
 @media(prefers-reduced-motion: reduce) {
   .anime-court .term:hover:not([aria-disabled="true"]) { transform: none; }
 }
-.anime-artwork[data-pose="ponder"] { background-position: left top; }
-.anime-artwork[data-pose="resolve"] { background-position: right top; }
-.anime-artwork[data-pose="recover"] { background-position: left bottom; }
-.anime-artwork[data-pose="frustrated"] { background-position: right bottom; }
-.anime-artwork[data-pose="laugh"] { background-size: cover; background-position: center; }
+.anime-artwork[data-panel="ponder"] { background-position: left top; }
+.anime-artwork[data-panel="resolve"] { background-position: right top; }
+.anime-artwork[data-panel="recover"] { background-position: left bottom; }
+.anime-artwork[data-panel="frustrated"] { background-position: right bottom; }
+.anime-artwork[data-panel="laugh"] { background-size: cover; background-position: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .anime-artwork[data-pose="idle"] { animation: marshall-idle 5s step-end infinite; }
-  @keyframes marshall-idle {
-    0%   { background-position: 0 0; }
-    25%  { background-position: 100% 0; }
-    46%  { background-position: 0 100%; }
-    78%  { background-position: 100% 0; }
-    90%  { background-position: 100% 100%; }
-    94%  { background-position: 0 0; }
+  .anime-artwork { animation: court-breathe 4.8s ease-in-out infinite alternate; }
+  @keyframes court-breathe {
+    from { transform: translate(-50%, -50%) scale(1.025); }
+    to { transform: translate(-50%, -50.4%) scale(1.045); }
   }
+  .anime-camera { scale: var(--camera-scale, 1); transition: scale 230ms ease-out; }
   .anime-court .court::after {
-    background: radial-gradient(ellipse at 50% 46%, transparent 30%, #1008168f 100%),
-      linear-gradient(180deg,#170d1d70,transparent 32%,transparent 72%,#170d1d8c);
-    animation: court-light 6s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse at 50% 46%, transparent 32%, #100816a0 100%);
+    opacity: .65;
+    transition: opacity 420ms ease-in-out;
   }
-  .anime-court.bench-urgent .court::after { animation-duration: 1.8s; }
-  @keyframes court-light { from { opacity: .62; } to { opacity: .88; } }
-  .anime-artwork:is([data-pose="ponder"],[data-pose="resolve"],[data-pose="windup"],[data-pose="laugh"],[data-pose="frustrated"]) {
-    animation: panel-push 2.8s ease-in-out infinite alternate;
+  .anime-court.bench-urgent .court::after { opacity: .95; }
+  .anime-court .term {
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
   }
-  @keyframes panel-push {
-    from { transform: translate(-50%,-50%) scale(1); }
-    to { transform: translate(-50%,-50%) scale(1.015); }
+  .bench:has(.play-pile[data-state="dealing"]) .hand .term {
+    animation: deal-card 360ms cubic-bezier(.15,.75,.23,1) both;
+  }
+  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(2) { animation-delay: 48ms; }
+  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(3) { animation-delay: 96ms; }
+  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(4) { animation-delay: 144ms; }
+  @keyframes deal-card {
+    from { opacity: 0; translate: 0 -2.8rem; scale: .84; rotate: -12deg; }
+    to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+  }
+  .bench:has(.play-pile[data-state="ready"]) .slip { animation: turn-slip 230ms ease-out; }
+  @keyframes turn-slip {
+    from { opacity: .7; translate: 0 .35rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .play-pile:is([data-state="player"], [data-state="marshal"])::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid #ffd790;
+    border-radius: inherit;
+    animation: desk-impact 340ms ease-out both;
+    pointer-events: none;
+  }
+  @keyframes desk-impact {
+    from { opacity: .85; scale: .96; }
+    to { opacity: 0; scale: 1.37; }
+  }
+  .hand .term[data-result="miss"] { animation: wrong-slap 255ms ease-out; }
+  @keyframes wrong-slap {
+    25% { translate: -.25rem 0; rotate: -3deg; }
+    55% { translate: .2rem 0; rotate: 2deg; }
+    80% { translate: -.08rem 0; }
   }
 }
