@@ -55,7 +55,32 @@ const clues = [
   ['For the United States', 'Which federal official supervises the government’s Supreme Court litigation and often argues for the United States?', 'solicitor', 'The solicitor general represents the federal government before the Supreme Court.'],
   ['No orders from the president', 'Judges can decide cases without taking directions from elected officials. Which principle does that illustrate?', 'independence', 'Judicial independence allows judges to decide cases without direct political control.'],
   ['During good behavior', 'Article III judges can remain in office during good behavior without running for reelection. What protection does this describe?', 'tenure', 'Life tenure during good behavior helps protect federal judges from political pressure.'],
-  ['Neither sword nor purse', 'Hamilton describes the judiciary as having judgment and argues for judges serving during good behavior. Which reading is this?', 'federalist', 'In Federalist No. 78, Hamilton defends an independent federal judiciary.']
+  ['Neither sword nor purse', 'Hamilton describes the judiciary as having judgment and argues for judges serving during good behavior. Which reading is this?', 'federalist', 'In Federalist No. 78, Hamilton defends an independent federal judiciary.'],
+  ['The rule from yesterday', 'Fill the gap: The earlier ruling becomes a _____ that later judges can use to decide similar disputes.', 'precedent', 'A precedent is an earlier judicial decision used as a guide in later cases.'],
+  ['Why stick with it?', 'Two similar cases receive the same treatment because the court sticks to its earlier rule. Name the practice.', 'stare', 'Stare decisis promotes consistency by treating earlier judicial decisions as a guide.'],
+  ['A sweeping decision', 'Which judicial approach fits a court that reads a constitutional guarantee broadly and uses it to reshape an established state policy?', 'activism', 'This is an example of activism because the court adopts an expansive interpretation and changes policy.'],
+  ['Leave the policy choice', 'A judge says elected lawmakers should decide among constitutional policy options. Which approach does that reasoning reflect?', 'restraint', 'Judicial restraint emphasizes deference to elected branches when the Constitution leaves them room to act.'],
+  ['The Constitution controls', 'Congress passes a statute. A court holds that it conflicts with the Constitution and declines to enforce it. Name the power used.', 'review', 'Judicial review lets courts determine whether government action complies with the Constitution.'],
+  ['Two states in court', 'The Supreme Court is the first court to hear a border dispute between two states. What kind of jurisdiction is it exercising?', 'original', 'Original jurisdiction means hearing the case in the first instance. The Court has original jurisdiction in disputes between states.'],
+  ['Review without a new trial', 'A panel uses the existing record to decide whether the trial judge applied the law correctly. What kind of jurisdiction is this?', 'appellate', 'Appellate jurisdiction allows a court to review a lower court’s decision.'],
+  ['Where the trial starts', 'Federal prosecutors bring a criminal case and ask a jury to decide what happened. Which federal court normally conducts that trial?', 'district', 'Federal district courts conduct federal trials and oversee the presentation of evidence.'],
+  ['Three judges on appeal', 'Three judges hear an ordinary appeal from a U.S. district court. Which level of the federal judiciary are they sitting on?', 'circuit', 'Federal courts of appeals, also called circuit courts, commonly hear cases in three-judge panels.'],
+  ['The order after the vote', 'The justices agree to review a lower court case. Match the term for the order that calls up its record.', 'cert', 'The Supreme Court uses a writ of certiorari to call up the record for review.'],
+  ['Three is one short', 'Only three justices vote to hear a petition. Which custom explains why that is too few?', 'four', 'The Rule of Four requires at least four votes to grant review.'],
+  ['A case comes off the list', 'The court disposes of a pending case. Which list of cases is the clerk updating?', 'docket', 'The docket records the court’s pending cases and their progress.'],
+  ['“Counsel, suppose…”', 'A justice poses a hypothetical while the lawyers are at the lectern. Match the part of the case you are watching.', 'oral', 'At oral argument, attorneys answer questions and explain their legal positions to the justices.'],
+  ['Which reasoning controls?', 'A later judge needs the reasoning that most justices signed in the earlier case. Which opinion should the judge read first?', 'majority', 'A majority opinion gives the reasoning of a majority and can supply a binding precedent.'],
+  ['Join the judgment only', 'A justice votes with the winners but writes, “I reach that result on a different ground.” Identify the separate opinion.', 'concurrence', 'A concurrence agrees with the result and gives additional or different reasoning.'],
+  ['“I would affirm”', 'The Court reverses the lower court. A justice writes separately that the lower court should have been upheld. Which opinion is that?', 'dissent', 'A dissent disagrees with the judgment and explains why the justice would decide differently.'],
+  ['A personal stake', 'A person challenges a law in federal court but points to no personal injury. Which requirement is missing?', 'standing', 'Standing generally requires a concrete injury connected to the defendant’s conduct that a court can remedy.'],
+  ['Advice from an outsider', 'A professional association offers legal analysis in writing even though neither side in the case represents it. Name the filing.', 'amicus', 'An amicus brief gives an outside party a way to provide information or arguments to the court.'],
+  ['Who argues for the government?', 'The United States is a party at the Supreme Court. Which official typically directs its presentation to the justices?', 'solicitor', 'The solicitor general oversees the federal government’s Supreme Court litigation.'],
+  ['A ruling under pressure', 'Members of Congress criticize a pending case. Judges decide it without taking instructions from Congress. Which principle is at work?', 'independence', 'Judicial independence protects judges’ ability to decide cases without political direction.'],
+  ['No term expires', 'A federal judge issues an unpopular ruling and still holds office during good behavior. What protection is illustrated?', 'tenure', 'Article III judges hold office during good behavior, which allows them to serve for life.'],
+  ['Hamilton’s defense', 'Which reading argues that the judiciary is the least dangerous branch because it relies on judgment and lacks command of the purse or sword?', 'federalist', 'Federalist No. 78 argues that the judiciary depends on judgment and defends judicial independence.'],
+  ['An earlier case with new facts', 'The judge asks whether the rule from a past decision applies to a dispute over a different city’s ordinance. What is the past decision serving as?', 'precedent', 'The earlier decision is a precedent. A court considers whether its reasoning applies to the new facts.'],
+  ['A change in membership', 'New justices would have voted differently in an older case, but follow its rule to keep the law stable. What principle explains that choice?', 'stare', 'Stare decisis encourages courts to follow established precedents even when judges might have chosen another rule.'],
+  ['Why the commission was withheld', 'Marbury asked the Supreme Court to hear his claim first. Which term names the kind of authority he needed the Court to have?', 'original', 'Marbury sought to start in the Supreme Court. It held that it lacked original jurisdiction to issue the requested order.']
 ];
 
 const termGroups = [
@@ -69,12 +94,15 @@ const termGroups = [
 const $ = id => document.getElementById(id);
 const hand = $('hand');
 const audio = createBenchAudio();
+const modes = $('match-modes');
 const advance = $('advance');
+const continuous = $('continuous');
+const finish = $('finish');
+const matchLength = 10;
 const suits = ['♠', '♥', '♣', '♦'];
-const coreTerms = ['precedent', 'stare', 'activism', 'restraint'];
 const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its case.”', '“Overruled.”'];
 
-let deck, round, phase = 'intro', began, deadline, dealUntil;
+let deck, round, unlimited, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
 let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer;
@@ -165,7 +193,7 @@ document.addEventListener('pointerup', event => {
 
 const dealDuration = 850;
 function marshalTime(index) {
-  const normal = 8300 - index * 365 + Math.random() * 900;
+  const normal = Math.max(4700, 8300 - index * 365) + Math.random() * 900;
   return Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
 }
 
@@ -179,15 +207,14 @@ function openRound() {
   audio.play('deal');
   phase = 'deal';
   hiddenAt = null;
-  $('folio').textContent = 'CASE ' + (round + 1) + ' / ' + deck.length;
+  $('folio').textContent = unlimited ? 'CASE ' + (round + 1) : 'CASE ' + (round + 1) + ' / ' + matchLength;
   $('case-title').textContent = 'Case incoming…';
   $('clue').textContent = 'Wait for the case slip to flip.';
   $('ruling').hidden = true;
   $('call').textContent = '';
-  advance.hidden = true;
   $('race').hidden = true;
   $('reach').style.transform = 'scaleX(0)';
-  const answer = deck[round][2];
+  const answer = deck[round % deck.length][2];
   const alternatives = termGroups.find(group => group.includes(answer)).filter(key => key !== answer);
   cardHand(shuffle([answer, ...shuffle(alternatives).slice(0, 3)]));
   hand.hidden = false;
@@ -200,7 +227,7 @@ function revealRound() {
   phase = 'active';
   pile.dataset.state = 'ready';
   audio.play('reveal');
-  const [title, clue] = deck[round];
+  const [title, clue] = deck[round % deck.length];
   $('case-title').textContent = title;
   $('clue').textContent = clue;
   $('call').textContent = 'Slap a card!';
@@ -248,7 +275,7 @@ function slap(button) {
     resolveRound('marshal', 'Marshall slapped first.');
     return;
   }
-  if (button.dataset.term === deck[round][2]) {
+  if (button.dataset.term === deck[round % deck.length][2]) {
     resolveRound('player', 'You beat Marshall to the card.');
     return;
   }
@@ -258,7 +285,7 @@ function slap(button) {
 }
 
 function winningCard() {
-  return buttons.findIndex(button => button.dataset.term === deck[round][2]);
+  return buttons.findIndex(button => button.dataset.term === deck[round % deck.length][2]);
 }
 
 function resolveRound(winner, message, wrongSlap = false) {
@@ -274,7 +301,7 @@ function resolveRound(winner, message, wrongSlap = false) {
   $('player-score').textContent = playerPoints;
   $('marshal-score').textContent = marshalPoints;
   $('call').textContent = message;
-  const [, , correct, explanation] = deck[round];
+  const [, , correct, explanation] = deck[round % deck.length];
   $('ruling').textContent = terms[correct] + ' · ' + explanation;
   $('ruling').hidden = false;
   $('race').hidden = true;
@@ -312,7 +339,6 @@ function resolveRound(winner, message, wrongSlap = false) {
       }, 350);
     }, 330);
   }
-  advance.hidden = true;
   const readingTime = Math.max(3600, Math.min(8000, explanation.split(/\s+/).length * 240));
   feedbackUntil = performance.now() + readingTime;
   nextDeal = setTimeout(advanceCase, readingTime);
@@ -321,42 +347,60 @@ function resolveRound(winner, message, wrongSlap = false) {
 function advanceCase() {
   if (phase !== 'ruling') return;
   clearTimeout(nextDeal);
-  if (++round < deck.length) {
-    openRound();
+  round++;
+  if (!unlimited && round === matchLength) {
+    showVerdict();
     return;
   }
-  phase = 'verdict';
-  pile.dataset.state = '';
-  hand.hidden = true;
-  courtroom.pose(0);
-  $('folio').textContent = 'FINAL VERDICT';
-  $('case-title').textContent = playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
-  $('clue').textContent = 'You ' + playerPoints + ' · Marshall ' + marshalPoints;
-  $('ruling').hidden = true;
-  $('call').textContent = '';
-  advance.textContent = 'Deal another race';
-  advance.hidden = false;
-  advance.focus({preventScroll: true});
-}
-
-function start() {
-  audio.arm();
-  const shuffledClues = shuffle(clues);
-  const firstByTerm = new Map();
-  for (const clue of shuffledClues) {
-    if (!firstByTerm.has(clue[2])) firstByTerm.set(clue[2], clue);
+  if (unlimited && round % deck.length === 0) {
+    const lastClue = deck.at(-1);
+    const nextDeck = shuffle(clues);
+    if (nextDeck[0] === lastClue) [nextDeck[0], nextDeck[1]] = [nextDeck[1], nextDeck[0]];
+    deck = nextDeck;
   }
-  const core = coreTerms.map(term => firstByTerm.get(term));
-  const rotation = [...firstByTerm.values()].filter(clue => !coreTerms.includes(clue[2]));
-  deck = shuffle([...core, ...rotation.slice(0, 5)]);
-  round = 0;
-  playerPoints = marshalPoints = 0;
-  $('player-score').textContent = $('marshal-score').textContent = '0';
   openRound();
 }
 
-advance.disabled = false;
-advance.addEventListener('click', start);
+function showVerdict() {
+  phase = 'verdict';
+  cancelAnimationFrame(frame);
+  cancelAnimationFrame(strikeFrame);
+  clearTimeout(nextDeal);
+  clearTimeout(reactionTimer);
+  clearDrag();
+  document.body.classList.remove('bench-urgent');
+  pile.dataset.state = '';
+  hand.hidden = true;
+  courtroom.pose(0);
+  $('race').hidden = true;
+  $('folio').textContent = 'FINAL VERDICT';
+  $('case-title').textContent = playerPoints === marshalPoints ? 'The match is tied.'
+    : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
+  $('clue').textContent = 'You ' + playerPoints + ' · Marshall ' + marshalPoints;
+  $('ruling').hidden = true;
+  $('call').textContent = '';
+  finish.hidden = true;
+  modes.hidden = false;
+  advance.focus({preventScroll: true});
+}
+
+function start(keepPlaying) {
+  audio.arm();
+  unlimited = keepPlaying;
+  deck = shuffle(clues);
+  if (!unlimited) deck.length = matchLength;
+  round = 0;
+  playerPoints = marshalPoints = 0;
+  $('player-score').textContent = $('marshal-score').textContent = '0';
+  modes.hidden = true;
+  finish.hidden = !unlimited;
+  openRound();
+}
+
+advance.disabled = continuous.disabled = false;
+advance.addEventListener('click', () => start(false));
+continuous.addEventListener('click', () => start(true));
+finish.addEventListener('click', showVerdict);
 
 document.addEventListener('keydown', event => {
   if (phase !== 'active' || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||

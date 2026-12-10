@@ -88,6 +88,17 @@ body { background: #382a24; }
 .play-pile[data-state="player"] { background: #346b53; }
 .deal-deck { background: #803d36; color: #fff2d6; border: 2px solid #c19a66; box-shadow: 3px 3px #593229; border-radius: 5px; }
 .deal-deck:hover { background: #71342c; }
+#continuous { color: #683026; background: transparent; box-shadow: none; }
+#continuous:hover { background: #f0ddbc; }
+.end-match {
+  align-self: flex-start;
+  padding: .2rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 @media(max-width:760px) {
   .masthead { padding: .55rem .65rem 0; }
   .masthead-note { font-size: .75rem; }
