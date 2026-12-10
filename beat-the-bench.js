@@ -1,4 +1,4 @@
-import {createBenchAudio} from './beat-the-bench-audio.js?v=marshall-reacts';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=race-only';
 
 const terms = {
   precedent: 'Precedent',
@@ -30,13 +30,13 @@ const finalCase = ['Marbury v. Madison (1803)', 'Marshall’s Court concluded th
 
 const $ = id => document.getElementById(id);
 const hand = $('hand');
-const audio = createBenchAudio($('bench-sound'));
+const audio = createBenchAudio();
 const advance = $('advance');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const suits = ['♠', '♥', '♣', '♦'];
 const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
 
-let deck, round, phase = 'intro', timed, began, deadline, dealUntil, penaltyUntil, missedCard;
+let deck, round, phase = 'intro', began, deadline, dealUntil, penaltyUntil, missedCard;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
 let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer, voiceStage;
@@ -160,10 +160,6 @@ function openRound() {
     delete button.dataset.result;
     button.setAttribute('aria-disabled', 'true');
   }
-  if (!timed) {
-    revealRound();
-    return;
-  }
   dealUntil = performance.now() + dealDuration;
   frame = requestAnimationFrame(tick);
 }
@@ -175,8 +171,8 @@ function revealRound() {
   const [title, clue] = deck[round];
   $('case-title').textContent = title;
   $('clue').textContent = clue;
-  $('call').textContent = timed ? 'Slap a card!' : '';
-  $('race').hidden = !timed;
+  $('call').textContent = 'Slap a card!';
+  $('race').hidden = false;
   for (const button of buttons) button.removeAttribute('aria-disabled');
   $('case-title').tabIndex = -1;
   $('case-title').focus({preventScroll: true});
@@ -185,7 +181,7 @@ function revealRound() {
   deadline = began + marshalTime(round);
   nextPulse = began + (deadline - began) * .63;
   voiceStage = 0;
-  if (timed) frame = requestAnimationFrame(tick);
+  frame = requestAnimationFrame(tick);
 }
 
 function tick(now) {
@@ -236,22 +232,16 @@ function tick(now) {
 function slap(button) {
   if (phase !== 'active' || hiddenAt !== null) return;
   const now = performance.now();
-  if (timed && now >= deadline) {
+  if (now >= deadline) {
     resolveRound('marshal', 'Marshall slapped first.');
     return;
   }
   if (now < penaltyUntil) return;
   if (button.dataset.term === deck[round][2]) {
-    resolveRound('player', timed ? 'You beat Marshall to the card.' : 'Correct slap.');
+    resolveRound('player', 'You beat Marshall to the card.');
     return;
   }
   audio.play('miss');
-  if (!timed) {
-    buttons.forEach(card => { delete card.dataset.result; });
-    button.dataset.result = 'miss';
-    $('call').textContent = 'Try another card.';
-    return;
-  }
   missedCard = buttons.indexOf(button);
   penaltyUntil = now + 800;
   button.dataset.result = 'miss';
@@ -269,7 +259,7 @@ function resolveRound(winner, message) {
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
   audio.play(winner === 'marshal' ? 'gavel' : 'slap');
-  if (timed) audio.voice(winner === 'marshal' ? 'strike' : (round % 2 ? 'confound' : 'recoil'));
+  audio.voice(winner === 'marshal' ? 'strike' : (round % 2 ? 'confound' : 'recoil'));
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -285,7 +275,7 @@ function resolveRound(winner, message) {
     if (button.dataset.term === correct) button.dataset.result = 'correct';
   }
   const card = winningCard();
-  if (winner === 'player' && timed && courtroom && !reduceMotion.matches) {
+  if (winner === 'player' && courtroom && !reduceMotion.matches) {
     // Your hand contacts the card first while Marshall follows through and misses it.
     const now = performance.now();
     const progress = Math.min(.98, (now - began) / (deadline - began));
@@ -303,7 +293,7 @@ function resolveRound(winner, message) {
   } else {
     courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card, winner === 'player' ? 1 : 0, card);
   }
-  if (timed && winner === 'marshal') {
+  if (winner === 'marshal') {
     reactionTimer = setTimeout(() => {
       if (phase !== 'ruling' || document.hidden) return;
       courtroom?.pose(0, 'marshal-recover', card);
@@ -314,15 +304,10 @@ function resolveRound(winner, message) {
       }, 350);
     }, 330);
   }
-  advance.textContent = round === deck.length - 1 ? 'See verdict' : 'Deal next case';
-  advance.hidden = timed;
-  if (timed) {
-    const readingTime = Math.max(3600, Math.min(8000, explanation.split(/\s+/).length * 240));
-    feedbackUntil = performance.now() + readingTime;
-    nextDeal = setTimeout(advanceCase, readingTime);
-  } else {
-    advance.focus({preventScroll: true});
-  }
+  advance.hidden = true;
+  const readingTime = Math.max(3600, Math.min(8000, explanation.split(/\s+/).length * 240));
+  feedbackUntil = performance.now() + readingTime;
+  nextDeal = setTimeout(advanceCase, readingTime);
 }
 
 function advanceCase() {
@@ -337,11 +322,10 @@ function advanceCase() {
   hand.hidden = true;
   courtroom?.setHand([]);
   $('folio').textContent = 'FINAL VERDICT';
-  $('case-title').textContent = !timed ? 'Docket complete.' : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
-  $('clue').textContent = timed ? 'You ' + playerPoints + ' · Marshall ' + marshalPoints : 'You matched all ' + deck.length + ' cases.';
+  $('case-title').textContent = playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
+  $('clue').textContent = 'You ' + playerPoints + ' · Marshall ' + marshalPoints;
   $('ruling').hidden = true;
   $('call').textContent = '';
-  $('untimed-option').hidden = false;
   advance.textContent = 'Deal another race';
   advance.hidden = false;
   advance.focus({preventScroll: true});
@@ -349,21 +333,16 @@ function advanceCase() {
 
 function start() {
   audio.arm();
-  timed = !$('untimed').checked;
   deck = [...shuffle(pairs).flat(), finalCase];
   round = 0;
   playerPoints = marshalPoints = 0;
   $('player-score').textContent = $('marshal-score').textContent = '0';
-  $('untimed-option').hidden = true;
   buttons = [];
   openRound();
 }
 
 advance.disabled = false;
-advance.addEventListener('click', () => {
-  if (phase === 'intro' || phase === 'verdict') start();
-  else advanceCase();
-});
+advance.addEventListener('click', start);
 
 document.addEventListener('keydown', event => {
   if (phase !== 'active' || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
@@ -373,7 +352,7 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (timed && phase === 'ruling') {
+  if (phase === 'ruling') {
     if (document.hidden) {
       hiddenAt = performance.now();
       clearTimeout(nextDeal);
@@ -385,7 +364,7 @@ document.addEventListener('visibilitychange', () => {
     }
     return;
   }
-  if (!timed || !['active', 'deal'].includes(phase)) return;
+  if (!['active', 'deal'].includes(phase)) return;
   if (document.hidden) {
     hiddenAt = performance.now();
     cancelAnimationFrame(frame);

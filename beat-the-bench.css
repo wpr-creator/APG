@@ -16,7 +16,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .skip-link:focus { z-index: 100; transform: none; }
 .bench { width: min(94%, 1220px); margin: 0 auto; }
 .masthead { padding: clamp(1.1rem,3vw,2.1rem) 0 .7rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
-.back, .folio, .score, .race, .judge, footer { font: 500 .79rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .04em; }
+.back, .folio, .score, .race, .judge { font: 500 .79rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .04em; }
 .back { color: var(--red); text-underline-offset: .25em; }
 .masthead h1 { margin: .35rem 0 0; font: 600 clamp(3.2rem,7vw,7rem)/.88 "Newsreader", Georgia, serif; letter-spacing: -.055em; }
 .masthead h1 em { color: var(--red); }
@@ -44,7 +44,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .call { min-height: 1.45em; color: var(--red); font-weight: 650; margin: .35rem 0; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
 .action { background: #392b24; color: #fff3db; padding: .62rem 1.1rem; border: 1px solid #392b24; font-weight: 600; }
-.controls label { font-size: .9rem; }
 .hand { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; padding: .8rem 0 .3rem; }
 .term { position: relative; min-height: 90px; color: var(--ink); background: #fff2d8; border: 1px solid #98754c; border-bottom-width: 4px; box-shadow: inset 0 0 0 4px #e9d6b4; text-align: left; padding: .6rem .75rem .5rem; }
 .term kbd { display: block; color: var(--red); font: 600 .8rem "IBM Plex Mono", monospace; }
@@ -53,7 +52,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .term[data-result="correct"] { background: #d6e3cf; border-color: #46725a; }
 .term[data-result="miss"] { background: #efd3c5; border-color: var(--red); }
 .term[aria-disabled="true"] { cursor: default; }
-footer { padding: .8rem 0 1.2rem; color: #665246; }
 @media(max-width: 760px) {
   .table { grid-template-columns: 1fr; }
   .court { min-height: 180px; }
@@ -108,7 +106,6 @@ body { background: #382a24; }
 .play-pile[data-state="player"] { background: #346b53; }
 .deal-deck { background: #803d36; color: #fff2d6; border: 2px solid #c19a66; box-shadow: 3px 3px #593229; border-radius: 5px; }
 .deal-deck:hover { background: #71342c; }
-footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7; font-size: .64rem; text-shadow: 0 1px 3px #211610; }
 @media(max-width:760px) {
   .masthead { padding: .55rem .65rem 0; }
   .masthead-note { font-size: .75rem; }
@@ -142,7 +139,6 @@ footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7
   padding: .55rem;
   white-space: normal;
 }
-.sound-toggle { margin-top: .55rem; padding: .28em .62em; color: #fff2d6; background: #261b17c9; border: 1px solid #b59160; border-radius: 3px; font: 500 .76rem "IBM Plex Mono", monospace; }
 .bench-urgent .race i { background: #a32429; box-shadow: 0 0 .4rem #a3242980; }
 .bench-urgent .docket { border-color: #9d272b; }
 @media(max-width:760px) {

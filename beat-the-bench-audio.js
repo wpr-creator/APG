@@ -1,28 +1,19 @@
 // Short synthesized Foley, armed only by a player gesture.
-export function createBenchAudio(control) {
-  const key = 'apg-bench-muted';
-  let muted = false;
+export function createBenchAudio() {
   let context;
   let noise;
   let activeVoice;
   const voices = new Map();
   const voiceNames = ['think', 'ready', 'strike', 'recoil', 'confound', 'laugh'];
-  const isAudible = () => !muted && context?.state === 'running' && !document.hidden;
+  const isAudible = () => context?.state === 'running' && !document.hidden;
 
   function stopVoice() {
     if (!activeVoice) return;
     activeVoice.stop();
     activeVoice = null;
   }
-  try { muted = localStorage.getItem(key) === '1'; } catch {}
-
-  function sync() {
-    control.textContent = muted ? 'Sound off' : 'Sound on';
-    control.setAttribute('aria-pressed', String(!muted));
-  }
 
   function arm() {
-    if (muted) return;
     try {
       if (!context) {
         const AudioEngine = window.AudioContext || window.webkitAudioContext;
@@ -45,14 +36,6 @@ export function createBenchAudio(control) {
     } catch { /* The visual race works without audio. */ }
   }
 
-  control.addEventListener('click', () => {
-    muted = !muted;
-    if (muted) stopVoice();
-    try { localStorage.setItem(key, muted ? '1' : '0'); } catch {}
-    sync();
-    arm();
-  });
-  sync();
   document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
 
   function knock(at, gain, from, to, duration) {
