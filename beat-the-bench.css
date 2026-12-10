@@ -90,7 +90,7 @@ body { background: #382a24; }
 .court { position: fixed; inset: 0; z-index: -1; min-height: 0; }
 .court::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,#140e1a88 0%,transparent 24%,transparent 73%,#140e1a80); }
 #court-scene canvas { touch-action: none; }
-.judge { top: auto; bottom: 27%; left: 50%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
+.judge { top: auto; bottom: 32%; left: 50%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
 .docket { position: absolute; z-index: 2; top: 1rem; right: 1rem; width: min(32vw, 405px); min-width: 265px; padding: 1rem 1.12rem; box-shadow: 0 8px 23px #170f0e70; border: 1px solid #b89156; }
 .slip h2 { font-size: clamp(1.45rem,2.05vw,2.15rem); }
 .slip h2:focus { outline: none; }
@@ -121,4 +121,32 @@ footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7
   .term .opposite-corner { inset: auto .35rem .18rem auto; }
   .play-pile { top: 42%; }
   .judge { top: 17%; bottom: auto; }
+}
+
+/* The DOM cards remain available to keyboard and assistive technology. */
+.table-cards-ready .hand:not([hidden]) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+.table-cards-ready .hand:focus-within:not([hidden]) {
+  width: min(86%, 850px);
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: .55rem;
+  white-space: normal;
+}
+.sound-toggle { margin-top: .55rem; padding: .28em .62em; color: #fff2d6; background: #261b17c9; border: 1px solid #b59160; border-radius: 3px; font: 500 .76rem "IBM Plex Mono", monospace; }
+.bench-urgent .race i { background: #a32429; box-shadow: 0 0 .4rem #a3242980; }
+.bench-urgent .docket { border-color: #9d272b; }
+@media(max-width:760px) {
+  .table-cards-ready .docket { top: 6.5rem; bottom: auto; max-height: 29svh; }
+  .table-cards-ready .masthead-note { display: none; }
+  .table-cards-ready .judge { top: 44%; left: .65rem; transform: none; }
 }

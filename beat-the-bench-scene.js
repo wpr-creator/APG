@@ -1,7 +1,7 @@
 import * as THREE from './assets/reflecting-pool/three.module.js';
 import {makeMarshall} from './beat-the-bench-marshall.js?v=modeled-court';
 
-export function createCourtroom(container, selectCard) {
+export function createCourtroom(container, selectCard, onContextLost) {
   const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -87,30 +87,44 @@ export function createCourtroom(container, selectCard) {
   box(scene, 'felt', [4.05, .019, 1.47], [0, 1.444, -.64]);
   box(scene, 'felt', [5.42, .016, 2.63], [0, .203, 2.22]);
   const suits = ['♠', '♥', '♣', '♦'];
-  function faceTexture(index) {
+  function faceTexture(index, term) {
     const sheet = document.createElement('canvas');
-    sheet.width = 192;
-    sheet.height = 256;
+    sheet.width = 384;
+    sheet.height = 384;
     const ctx = sheet.getContext('2d');
     ctx.fillStyle = '#fffaef';
     ctx.fillRect(0, 0, sheet.width, sheet.height);
     ctx.strokeStyle = '#cebb9b';
     ctx.lineWidth = 3;
-    ctx.strokeRect(7, 7, 178, 242);
+    ctx.strokeRect(10, 10, 364, 364);
     ctx.fillStyle = index % 2 ? '#a23231' : '#252a28';
-    ctx.font = 'bold 96px Georgia';
-    ctx.textAlign = 'center';
-    ctx.fillText(suits[index], 96, 157);
-    ctx.font = 'bold 34px Georgia';
-    ctx.fillText(String(index + 1), 29, 48);
-    ctx.translate(192, 256);
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 38px Georgia';
+    ctx.fillText(String(index + 1) + suits[index], 25, 57);
+    ctx.save();
+    ctx.translate(384, 384);
     ctx.rotate(Math.PI);
-    ctx.fillText(String(index + 1), 29, 48);
+    ctx.fillText(String(index + 1) + suits[index], 25, 57);
+    ctx.restore();
+    ctx.textAlign = 'center';
+    if (term) {
+      ctx.fillStyle = '#211e1b';
+      const words = term.split(' ');
+      ctx.font = 'bold 57px Georgia';
+      const firstLine = words.length === 1 ? 213 : 180;
+      words.forEach((word, line) => ctx.fillText(word, 192, firstLine + line * 69, 322));
+    } else {
+      ctx.font = 'bold 134px Georgia';
+      ctx.fillText(suits[index], 192, 242);
+    }
     const map = new THREE.CanvasTexture(sheet);
     map.colorSpace = THREE.SRGBColorSpace;
     return new THREE.MeshBasicMaterial({map});
   }
   const faces = suits.map((_, index) => faceTexture(index));
+  let termFaces = [];
+  let handScale = 1;
+  const playerX = index => (index * 1.08 - 1.62) * handScale;
   function playingCard(index, position, size) {
     const card = new THREE.Group();
     card.position.set(...position);
@@ -125,8 +139,10 @@ export function createCourtroom(container, selectCard) {
   const marshalCards = Array.from({length: 4}, (_, index) =>
     playingCard(index, [index * .76 - 1.14, 1.488, -.42], .49));
   const playerCards = Array.from({length: 4}, (_, index) => {
-    const card = playingCard(index, [index * .87 - 1.305, .235, 1.13], .57);
-    card.rotation.y = (index - 1.5) * -.12;
+    const card = playingCard(index, [playerX(index), .55, 1.32], .95);
+    card.rotation.x = .59;
+    card.rotation.y = (index - 1.5) * -.065;
+    card.visible = false;
     return card;
   });
 
@@ -154,13 +170,13 @@ export function createCourtroom(container, selectCard) {
       box(hand, 'hand', [.07, .059, length], [finger * .079 - .118, -.027, -.285]).rotation.y = (finger - 1.5) * .1;
     }
     box(hand, 'hand', [.09, .07, .19], [-side * .169, -.02, -.13]).rotation.y = side * .57;
-    const base = new THREE.Vector3(side * 2.36, .52, 3.19);
-    const rest = new THREE.Vector3(side * 1.97, .59, 1.49);
+    const base = new THREE.Vector3(side * 2.73, .52, 3.19);
+    const rest = new THREE.Vector3(side * 2.47, .54, 1.56);
     const wrist = new THREE.Vector3();
     const direction = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
     return function positionHand(amount, card) {
-      wrist.set(card * .87 - 1.305, .285 + .32 * Math.sin(amount * Math.PI), 1.4).lerp(rest, 1 - amount);
+      wrist.set(playerX(card), .55 + .32 * Math.sin(amount * Math.PI), 1.59).lerp(rest, 1 - amount);
       hand.position.copy(wrist);
       hand.rotation.y = side * (.16 - amount * .32);
       direction.subVectors(wrist, base);
@@ -182,6 +198,11 @@ export function createCourtroom(container, selectCard) {
     const {clientWidth: width, clientHeight: height} = container;
     if (!width || !height || lost) return;
     camera.aspect = width / height;
+    handScale = Math.min(1, camera.aspect / 1.14);
+    for (const [index, card] of playerCards.entries()) {
+      card.position.x = playerX(index);
+      card.scale.setScalar(handScale);
+    }
     camera.fov = camera.aspect < 1.25 ? 41 : 34;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -192,6 +213,7 @@ export function createCourtroom(container, selectCard) {
     lost = true;
     observer.disconnect();
     renderer.domElement.remove();
+    onContextLost();
   });
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -199,7 +221,7 @@ export function createCourtroom(container, selectCard) {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
     raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObjects(playerCards, true)[0]?.object;
+    const hit = raycaster.intersectObjects(playerCards.filter(card => card.visible), true)[0]?.object;
     return hit ? playerCards.indexOf(hit.parent) : -1;
   }
   renderer.domElement.addEventListener('pointermove', event => {
@@ -207,13 +229,26 @@ export function createCourtroom(container, selectCard) {
   });
   renderer.domElement.addEventListener('pointerdown', event => {
     const card = cardAt(event);
-    if (card >= 0) selectCard(card, event);
+    if (card >= 0) selectCard(event, card, renderer.domElement.clientWidth * .11);
   });
   container.append(renderer.domElement);
   observer.observe(container);
   resize();
 
   return {
+    setHand(terms) {
+      for (const face of termFaces) {
+        face.map.dispose();
+        face.dispose();
+      }
+      termFaces = terms.map((term, index) => faceTexture(index, term));
+      for (const [index, model] of playerCards.entries()) {
+        model.visible = Boolean(terms[index]);
+        model.children[1].material = termFaces[index] || faces[index];
+        marshalCards[index].children[1].material = termFaces[index] || faces[index];
+      }
+      draw();
+    },
     pose(progress, outcome, card = 1, playerReach = 0, playerCard = -1, deal = 1, time = 0) {
       const lean = THREE.MathUtils.smoothstep(progress, .18, .85);
       const reach = THREE.MathUtils.smoothstep(progress, .48, .99);
@@ -231,8 +266,9 @@ export function createCourtroom(container, selectCard) {
       }
       for (const [index, model] of playerCards.entries()) {
         const hit = index === card && outcome === 'player';
-        model.position.z = hit ? 1.13 - .15 * playerReach : 1.13;
-        model.rotation.y = hit ? .22 : (index - 1.5) * -.12;
+        model.position.z = hit ? 1.32 - .15 * playerReach : 1.32;
+        model.rotation.x = hit ? .59 - .2 * playerReach : .59;
+        model.rotation.y = hit ? .13 : (index - 1.5) * -.065;
       }
       docket.rotation.y = outcome === 'player' ? .04 : -.2;
       docket.position.z = 2.65 - .58 * (1 - deal);

@@ -1,3 +1,5 @@
+import {createBenchAudio} from './beat-the-bench-audio.js?v=table-terms';
+
 const terms = {
   precedent: 'Precedent',
   stare: 'Stare decisis',
@@ -28,6 +30,7 @@ const finalCase = ['Marbury v. Madison (1803)', 'Marshall’s Court concluded th
 
 const $ = id => document.getElementById(id);
 const hand = $('hand');
+const audio = createBenchAudio($('bench-sound'));
 const advance = $('advance');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const suits = ['♠', '♥', '♣', '♦'];
@@ -36,7 +39,7 @@ const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
 let deck, round, phase = 'intro', timed, began, deadline, dealUntil, penaltyUntil, missedCard;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
-let dragged, nextDeal, feedbackUntil;
+let dragged, nextDeal, feedbackUntil, nextPulse;
 const pile = $('play-pile');
 
 function shuffle(items) {
@@ -70,9 +73,14 @@ function cardHand(keys) {
     hand.append(button);
     return button;
   });
+  syncTable();
 }
 
-function grabCard(event, index) {
+function syncTable() {
+  courtroom?.setHand(buttons.map(button => terms[button.dataset.term]));
+}
+
+function grabCard(event, index, cardWidth) {
   if (phase !== 'active' || dragged || event.button !== 0 || performance.now() < penaltyUntil) return;
   event.preventDefault();
   const card = buttons[index];
@@ -83,7 +91,7 @@ function grabCard(event, index) {
   ghost.tabIndex = -1;
   ghost.setAttribute('aria-hidden', 'true');
   ghost.classList.add('dragged-card');
-  ghost.style.width = rect.width + 'px';
+  ghost.style.width = Math.max(105, cardWidth || rect.width) + 'px';
   document.body.append(ghost);
   card.classList.add('card-held');
   dragged = {id: event.pointerId, card, ghost, x: event.clientX, y: event.clientY, moved: false};
@@ -129,6 +137,8 @@ function openRound() {
   clearTimeout(nextDeal);
   clearDrag();
   pile.dataset.state = 'dealing';
+  document.body.classList.remove('bench-urgent');
+  audio.play('deal');
   phase = 'deal';
   hiddenAt = null;
   penaltyUntil = 0;
@@ -160,6 +170,7 @@ function openRound() {
 function revealRound() {
   phase = 'active';
   pile.dataset.state = 'ready';
+  audio.play('reveal');
   const [title, clue] = deck[round];
   $('case-title').textContent = title;
   $('clue').textContent = clue;
@@ -171,6 +182,7 @@ function revealRound() {
   courtroom?.pose(0);
   began = performance.now();
   deadline = began + marshalTime(round);
+  nextPulse = began + (deadline - began) * .63;
   if (timed) frame = requestAnimationFrame(tick);
 }
 
@@ -191,6 +203,11 @@ function tick(now) {
   }
   const progress = Math.max(0, (now - began) / (deadline - began));
   $('reach').style.transform = 'scaleX(' + progress + ')';
+  document.body.classList.toggle('bench-urgent', progress > .68);
+  if (now >= nextPulse) {
+    audio.play('pulse');
+    nextPulse = now + 760 - 390 * progress;
+  }
   if (!reduceMotion.matches) {
     const misplay = penaltyUntil > now ? Math.max(0, Math.sin(Math.PI * (1 - (penaltyUntil - now) / 800))) : 0;
     courtroom?.pose(progress, undefined, winningCard(), misplay, missedCard, 1, now);
@@ -218,6 +235,7 @@ function slap(button) {
     resolveRound('player', timed ? 'You beat Marshall to the card.' : 'Correct slap.');
     return;
   }
+  audio.play('miss');
   if (!timed) {
     buttons.forEach(card => { delete card.dataset.result; });
     button.dataset.result = 'miss';
@@ -239,6 +257,8 @@ function resolveRound(winner, message) {
   phase = 'ruling';
   clearDrag();
   pile.dataset.state = winner;
+  document.body.classList.remove('bench-urgent');
+  audio.play(winner === 'marshal' ? 'gavel' : 'slap');
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -293,6 +313,7 @@ function advanceCase() {
   phase = 'verdict';
   pile.dataset.state = '';
   hand.hidden = true;
+  courtroom?.setHand([]);
   $('folio').textContent = 'FINAL VERDICT';
   $('case-title').textContent = !timed ? 'Docket complete.' : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
   $('clue').textContent = timed ? 'You ' + playerPoints + ' · Marshall ' + marshalPoints : 'You matched all ' + deck.length + ' cases.';
@@ -305,6 +326,7 @@ function advanceCase() {
 }
 
 function start() {
+  audio.arm();
   timed = !$('untimed').checked;
   deck = [...shuffle(pairs).flat(), finalCase];
   round = 0;
@@ -350,6 +372,7 @@ document.addEventListener('visibilitychange', () => {
     else {
       began += pause;
       deadline += pause;
+      nextPulse += pause;
     }
     if (penaltyUntil) penaltyUntil += pause;
     hiddenAt = null;
@@ -357,6 +380,13 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-scene.js?v=full-court')
-  .then(({createCourtroom}) => { courtroom = createCourtroom($('court-scene'), (index, event) => grabCard(event, index)); })
+import('./beat-the-bench-scene.js?v=table-terms')
+  .then(({createCourtroom}) => {
+    courtroom = createCourtroom($('court-scene'), grabCard, () => {
+      courtroom = null;
+      document.body.classList.remove('table-cards-ready');
+    });
+    document.body.classList.add('table-cards-ready');
+    syncTable();
+  })
   .catch(() => { /* The engraving is the visual fallback. */ });
