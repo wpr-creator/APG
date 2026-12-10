@@ -33,7 +33,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
 
 let deck, round, phase = 'intro', timed, began, deadline, penaltyUntil;
-let playerPoints, marshalPoints, frame, hiddenAt, courtroom;
+let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
 
 function shuffle(items) {
@@ -66,6 +66,7 @@ function cardHand(keys) {
 }
 
 function openRound() {
+  cancelAnimationFrame(strikeFrame);
   phase = 'active';
   hiddenAt = null;
   penaltyUntil = 0;
@@ -160,7 +161,24 @@ function resolveRound(winner, message) {
     button.setAttribute('aria-disabled', 'true');
     if (button.dataset.term === correct) button.dataset.result = 'correct';
   }
-  courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, winningCard());
+  const card = winningCard();
+  if (winner === 'player' && timed && courtroom && !reduceMotion.matches) {
+    // He follows your move, but pulls back before his hand hits the card.
+    const now = performance.now();
+    const progress = Math.min(.98, (now - began) / (deadline - began));
+    const peak = Math.max(.72, progress);
+    const react = time => {
+      const fraction = Math.min(1, (time - now) / 360);
+      const motion = fraction < .45
+        ? progress + (peak - progress) * (fraction / .45)
+        : peak * (1 - (fraction - .45) / .55);
+      courtroom.pose(motion, winner, card);
+      if (fraction < 1) strikeFrame = requestAnimationFrame(react);
+    };
+    strikeFrame = requestAnimationFrame(react);
+  } else {
+    courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card);
+  }
   advance.textContent = round === deck.length - 1 ? 'See verdict' : 'Next case';
   advance.hidden = false;
   advance.focus({preventScroll: true});
@@ -217,6 +235,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-scene.js?v=first-docket')
+import('./beat-the-bench-scene.js?v=modeled-court')
   .then(({createCourtroom}) => { courtroom = createCourtroom($('court-scene')); })
   .catch(() => { /* The engraving is the visual fallback. */ });

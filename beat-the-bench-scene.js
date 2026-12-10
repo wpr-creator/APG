@@ -1,4 +1,5 @@
 import * as THREE from './assets/reflecting-pool/three.module.js';
+import {makeMarshall} from './beat-the-bench-marshall.js?v=modeled-court';
 
 export function createCourtroom(container) {
   const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
@@ -8,8 +9,8 @@ export function createCourtroom(container) {
   scene.background = new THREE.Color(0x382a24);
   scene.fog = new THREE.Fog(0x382a24, 10, 26);
   const camera = new THREE.PerspectiveCamera(36, 1, .1, 40);
-  camera.position.set(1.5, 3.8, 10.3);
-  camera.lookAt(0, 2.05, -.5);
+  camera.position.set(.95, 3.62, 8.2);
+  camera.lookAt(0, 2.12, -.65);
 
   const materials = {
     wood: new THREE.MeshStandardMaterial({color: 0x543024, roughness: .85}),
@@ -18,8 +19,7 @@ export function createCourtroom(container) {
     gold: new THREE.MeshStandardMaterial({color: 0xc8a26a, roughness: .7}),
     paper: new THREE.MeshStandardMaterial({color: 0xf7e8c6, roughness: 1}),
     red: new THREE.MeshStandardMaterial({color: 0x883d30, roughness: 1}),
-    robe: new THREE.MeshStandardMaterial({color: 0x29272a, roughness: 1}),
-    skin: new THREE.MeshStandardMaterial({color: 0xc89770, roughness: 1})
+    teal: new THREE.MeshStandardMaterial({color: 0x477566, roughness: 1})
   };
   function box(parent, material, size, position) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), materials[material]);
@@ -51,22 +51,27 @@ export function createCourtroom(container) {
     box(scene, 'gold', [1.6, .095, .42], [side * 2.86, 2.12, -3.05]).rotation.z = side * -.14;
   }
 
-  const portrait = new THREE.Group();
-  portrait.position.set(-.32, 2.83, -2.15);
-  scene.add(portrait);
-  box(portrait, 'dark', [1.97, 2.7, .16], [0, 0, 0]);
-  box(portrait, 'gold', [1.88, 2.61, .09], [0, 0, .12]);
-  const portraitPaper = new THREE.Mesh(new THREE.PlaneGeometry(1.71, 2.47), new THREE.MeshBasicMaterial({color: 0xe5c9a2}));
-  portraitPaper.position.z = .18;
-  portrait.add(portraitPaper);
-  const frameImage = new THREE.TextureLoader().load(new URL('assets/beat-the-bench/marshall.jpg', document.baseURI).href, texture => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    portraitPaper.material.map = texture;
-    portraitPaper.material.color.setHex(0xffffff);
-    portraitPaper.material.needsUpdate = true;
-    draw();
-  });
-  frameImage.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  // Recessed courtroom and chair, built to be seen from the player's seat.
+  box(scene, 'dark', [3.05, 3.45, .18], [0, 2.84, -3.58]);
+  box(scene, 'light', [2.65, 3.12, .12], [0, 2.84, -3.44]);
+  box(scene, 'red', [2.48, 2.94, .16], [0, 2.84, -3.32]);
+  box(scene, 'dark', [1.9, 2.43, .27], [0, 1.92, -2.5]);
+  box(scene, 'gold', [1.96, .13, .27], [0, 3.15, -2.46]);
+  box(scene, 'red', [1.66, 2.19, .12], [0, 1.93, -2.31]);
+  for (const side of [-1, 1]) {
+    box(scene, 'light', [.22, 5.6, 7.1], [side * 6.1, 2.8, -.5]);
+    box(scene, 'dark', [.26, 1.22, 7.1], [side * 5.95, .62, -.5]);
+    for (const z of [-1.8, .2, 2.2]) {
+      box(scene, 'gold', [.24, 2.9, 1.42], [side * 5.93, 3.14, z]);
+      box(scene, 'paper', [.26, 2.61, 1.17], [side * 5.79, 3.14, z]);
+      box(scene, 'dark', [.28, .064, 1.19], [side * 5.77, 3.14, z]);
+      box(scene, 'dark', [.28, 2.61, .057], [side * 5.77, 3.14, z]);
+    }
+    box(scene, 'wood', [.15, .48, 2.8], [side * 4.45, .95, 2.06]);
+    box(scene, 'gold', [.22, .08, 2.87], [side * 4.45, 1.22, 2.06]);
+  }
+  const marshal = makeMarshall(scene);
+  marshal(0, 0, 0);
 
   box(scene, 'wood', [8.5, 1.24, 2.1], [0, .62, -.95]);
   box(scene, 'gold', [8.65, .08, 2.16], [0, 1.22, -.95]);
@@ -75,9 +80,13 @@ export function createCourtroom(container) {
     box(scene, 'light', [1.36, .88, .08], [x, .61, .14]);
     box(scene, 'wood', [1.21, .74, .09], [x, .61, .19]);
   }
-  for (let i = 0; i < 4; i++) {
-    box(scene, 'paper', [.69, .03, .49], [i * .76 - 1.14, 1.45, -.22]).rotation.y = (i - 1.5) * .12;
-  }
+  const marshalCards = Array.from({length: 4}, (_, i) =>
+    box(scene, 'paper', [.69, .03, .49], [i * .76 - 1.14, 1.45, -.22]));
+  const playerCards = Array.from({length: 4}, (_, i) => {
+    const card = box(scene, 'paper', [.7, .026, .52], [i * .81 - .82, .22, 1.32]);
+    card.rotation.y = (i - 1.5) * -.12;
+    return card;
+  });
 
   const docket = box(scene, 'paper', [1.72, .06, 1.06], [-1.13, .226, 2.05]);
   docket.rotation.y = -.2;
@@ -87,18 +96,6 @@ export function createCourtroom(container) {
   }
   const stamp = box(scene, 'red', [.4, .17, .32], [-1.76, .33, 1.64]);
   stamp.rotation.y = -.2;
-
-  const reach = new THREE.Group();
-  reach.position.set(1.07, 1.72, -1.9);
-  scene.add(reach);
-  box(reach, 'robe', [.42, .3, 1.15], [0, 0, -.48]);
-  box(reach, 'paper', [.37, .25, .16], [0, 0, .1]);
-  box(reach, 'skin', [.31, .13, .27], [0, -.025, .29]);
-  for (let i = 0; i < 4; i++) {
-    const finger = box(reach, 'skin', [.055, .075, .21 - i * .024], [i * .073 - .115, -.042, .48]);
-    finger.rotation.y = (i - 1.5) * -.11;
-  }
-  box(reach, 'skin', [.076, .086, .19], [.17, -.033, .22]).rotation.y = -.42;
 
   let lost = false;
   function draw() {
@@ -125,14 +122,18 @@ export function createCourtroom(container) {
 
   return {
     pose(progress, outcome, card = 1) {
-      const lean = Math.max(0, (progress - .53) / .47);
-      portrait.rotation.x = lean * -.14;
-      portrait.position.z = -2.15 + lean * .27;
-      const strike = Math.max(0, (lean - .67) / .33);
-      reach.position.x = 1.07 - lean * .9 + strike * (card * .76 - 1.31);
-      reach.position.z = -1.9 + lean * 1.8;
-      reach.position.y = 1.72 + Math.sin(lean * Math.PI) * .37 - lean * .19;
-      reach.rotation.x = -.22 * Math.sin(lean * Math.PI);
+      const lean = THREE.MathUtils.smoothstep(progress, .18, .85);
+      const reach = THREE.MathUtils.smoothstep(progress, .48, .99);
+      marshal(lean, reach, card * .76 - 1.14, outcome);
+      for (const [index, model] of marshalCards.entries()) {
+        model.material = index === card && outcome === 'marshal' ? materials.red : materials.paper;
+      }
+      for (const [index, model] of playerCards.entries()) {
+        const hit = index === card && outcome === 'player';
+        model.material = hit ? materials.teal : materials.paper;
+        model.position.z = hit ? 1.13 : 1.32;
+        model.rotation.y = hit ? .22 : (index - 1.5) * -.12;
+      }
       docket.rotation.y = outcome === 'player' ? .04 : -.2;
       stamp.position.y = outcome === 'player' ? .25 : .33;
       draw();
