@@ -28,7 +28,7 @@ button { cursor: pointer; touch-action: manipulation; }
 #court-scene { position: absolute; inset: 0; }
 #court-scene canvas { display: block; width: 100%; height: 100%; }
 .court:has(canvas) .court-portrait { visibility: hidden; }
-.judge { position: absolute; bottom: .65rem; left: 50%; transform: translateX(-50%); color: #fff2d6; padding: .35rem .75rem; border: 1px solid #c39b64; background: #35261e; text-align: center; white-space: nowrap; }
+.judge { position: absolute; top: .65rem; left: .65rem; color: #fff2d6; padding: .35rem .75rem; border: 1px solid #c39b64; background: #35261e; text-align: center; white-space: nowrap; }
 .judge strong { font: 600 1.12rem "Newsreader", Georgia, serif; }
 .docket { background: var(--paper); padding: clamp(1rem,2.8vw,2rem); display: flex; flex-direction: column; }
 .score { display: flex; justify-content: space-between; border-bottom: 1px solid #a08b6b; padding-bottom: .55rem; text-transform: uppercase; }
@@ -69,4 +69,56 @@ footer { padding: .8rem 0 1.2rem; color: #665246; }
     35% { transform: translateY(4px) scale(.985); }
     70% { transform: translateY(-1px); }
   }
+}
+
+/* Playing-card indexing, with the term readable at a glance. */
+.hand { background: #314c40; border: 1px solid #263a30; padding: .65rem; margin-top: .7rem; }
+.term { min-height: 102px; border: 1px solid #c8b89c; border-bottom-width: 3px; border-radius: 8px; color: #242523; background: #fffaf0; box-shadow: 0 3px 6px #17272070; padding: 1.5rem 1.05rem 1.35rem; text-align: center; }
+.term kbd { position: absolute; top: .42rem; left: .58rem; color: #262926; font: 600 .88rem/1 "IBM Plex Mono", monospace; }
+.term[data-suit="red"] kbd { color: #a23231; }
+.term .opposite-corner { inset: auto .58rem .42rem auto; transform: rotate(180deg); }
+.term strong { margin: 0; }
+
+/* The courtroom fills the viewport. The clue and hand sit over the game board. */
+body { background: #382a24; }
+.bench { width: 100%; min-height: 100svh; margin: 0; isolation: isolate; }
+.masthead { position: relative; z-index: 2; width: max-content; max-width: 95%; padding: 1rem 1.25rem 0; display: block; color: #fff2d6; }
+.masthead h1 { font-size: clamp(2.65rem,5vw,4.45rem); text-shadow: 0 2px 6px #1e140e; }
+.masthead h1 em, .back, .masthead-note span { color: #ffdb99; }
+.masthead-note { margin: .35rem 0 0; font-size: .82rem; text-align: left; text-shadow: 0 1px 3px #211610; }
+.table { display: block; min-height: 0; border: 0; background: none; box-shadow: none; }
+.court { position: fixed; inset: 0; z-index: -1; min-height: 0; }
+.court::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,#140e1a88 0%,transparent 24%,transparent 73%,#140e1a80); }
+#court-scene canvas { touch-action: none; }
+.judge { top: auto; bottom: 27%; left: 50%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
+.docket { position: absolute; z-index: 2; top: 1rem; right: 1rem; width: min(32vw, 405px); min-width: 265px; padding: 1rem 1.12rem; box-shadow: 0 8px 23px #170f0e70; border: 1px solid #b89156; }
+.slip h2 { font-size: clamp(1.45rem,2.05vw,2.15rem); }
+.slip h2:focus { outline: none; }
+.slip p:not(.folio) { font-size: clamp(.94rem,1.22vw,1.13rem); }
+.hand { position: fixed; bottom: .85rem; left: 50%; transform: translateX(-50%); z-index: 3; width: min(86%, 850px); margin: 0; background: #253c334d; border-color: #d8c29854; box-shadow: 0 5px 15px #170f0e80; }
+.term { cursor: grab; }
+.term:active { cursor: grabbing; }
+.term[data-result="correct"], .term[data-result="miss"] { cursor: default; }
+.card-held { opacity: .25; }
+.term.dragged-card { position: fixed; z-index: 7; margin: 0; pointer-events: none; transform: translate(-50%, -55%) rotate(-7deg); opacity: .96; box-shadow: 0 10px 24px #130e0d88; }
+.play-pile { position: fixed; z-index: 1; width: clamp(82px,12vw,148px); height: clamp(65px,11vh,92px); left: 50%; top: 58%; transform: translate(-50%,-50%) rotate(-5deg); display: grid; place-content: center; text-align: center; background: #273e32; color: #ffe4ae; border: 2px solid #b59160; border-radius: 7px; box-shadow: 4px 4px 0 #1e2921,8px 8px 0 #38271e; font: 600 .74rem "IBM Plex Mono", monospace; pointer-events: none; }
+.play-pile b { font-size: 1.55rem; line-height: 1.1; }
+.play-pile.receiving { background: #f3e2b8; color: #294939; transform: translate(-50%,-50%) rotate(0); }
+.play-pile[data-state="marshal"] { background: #783c35; }
+.play-pile[data-state="player"] { background: #346b53; }
+.deal-deck { background: #803d36; color: #fff2d6; border: 2px solid #c19a66; box-shadow: 3px 3px #593229; border-radius: 5px; }
+.deal-deck:hover { background: #71342c; }
+footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7; font-size: .64rem; text-shadow: 0 1px 3px #211610; }
+@media(max-width:760px) {
+  .masthead { padding: .55rem .65rem 0; }
+  .masthead-note { font-size: .75rem; }
+  .docket { top: auto; right: .65rem; left: .65rem; bottom: 9.7rem; width: auto; min-width: 0; max-height: 38svh; overflow: auto; padding: .56rem .8rem; }
+  .slip { padding-top: .3rem; }
+  .slip p:not(.folio) { font-size: .93rem; }
+  .hand { width: calc(100% - 1.3rem); gap: .4rem; padding: .4rem; }
+  .term { min-height: 63px; padding: .85rem .6rem; }
+  .term kbd { top: .18rem; left: .35rem; font-size: .67rem; }
+  .term .opposite-corner { inset: auto .35rem .18rem auto; }
+  .play-pile { top: 42%; }
+  .judge { top: 17%; bottom: auto; }
 }

@@ -30,11 +30,14 @@ const $ = id => document.getElementById(id);
 const hand = $('hand');
 const advance = $('advance');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const suits = ['♠', '♥', '♣', '♦'];
 const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
 
-let deck, round, phase = 'intro', timed, began, deadline, penaltyUntil;
+let deck, round, phase = 'intro', timed, began, deadline, dealUntil, penaltyUntil, missedCard;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
+let dragged, nextDeal, feedbackUntil;
+const pile = $('play-pile');
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -53,31 +56,90 @@ function cardHand(keys) {
     button.className = 'term';
     button.setAttribute('aria-keyshortcuts', String(index + 1));
     const shortcut = document.createElement('kbd');
-    shortcut.textContent = index + 1;
+    shortcut.textContent = (index + 1) + suits[index];
+    button.dataset.suit = index % 2 ? 'red' : 'black';
     shortcut.setAttribute('aria-hidden', 'true');
     const label = document.createElement('strong');
     label.textContent = terms[key];
-    button.append(shortcut, label);
+    const corner = shortcut.cloneNode(true);
+    corner.className = 'opposite-corner';
+    button.append(shortcut, label, corner);
     button.dataset.term = key;
-    button.addEventListener('click', () => slap(button));
+    button.addEventListener('click', event => { if (event.detail === 0) slap(button); });
+    button.addEventListener('pointerdown', event => grabCard(event, index));
     hand.append(button);
     return button;
   });
 }
 
+function grabCard(event, index) {
+  if (phase !== 'active' || dragged || event.button !== 0 || performance.now() < penaltyUntil) return;
+  event.preventDefault();
+  const card = buttons[index];
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  const ghost = card.cloneNode(true);
+  ghost.removeAttribute('aria-keyshortcuts');
+  ghost.tabIndex = -1;
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.classList.add('dragged-card');
+  ghost.style.width = rect.width + 'px';
+  document.body.append(ghost);
+  card.classList.add('card-held');
+  dragged = {id: event.pointerId, card, ghost, x: event.clientX, y: event.clientY, moved: false};
+  moveCard(event);
+}
+
+function moveCard(event) {
+  if (!dragged || event.pointerId !== dragged.id) return;
+  dragged.moved ||= Math.hypot(event.clientX - dragged.x, event.clientY - dragged.y) > 9;
+  dragged.ghost.hidden = !dragged.moved;
+  dragged.card.classList.toggle('card-held', dragged.moved);
+  dragged.ghost.style.left = event.clientX + 'px';
+  dragged.ghost.style.top = event.clientY + 'px';
+  const rect = pile.getBoundingClientRect();
+  const over = event.clientX >= rect.left && event.clientX <= rect.right &&
+    event.clientY >= rect.top && event.clientY <= rect.bottom;
+  pile.classList.toggle('receiving', dragged.moved && over);
+}
+
+function clearDrag() {
+  if (!dragged) return;
+  dragged.card.classList.remove('card-held');
+  dragged.ghost.remove();
+  pile.classList.remove('receiving');
+  dragged = null;
+}
+
+document.addEventListener('pointermove', moveCard);
+document.addEventListener('pointercancel', clearDrag);
+document.addEventListener('pointerup', event => {
+  if (!dragged || event.pointerId !== dragged.id) return;
+  const card = dragged.card;
+  const played = !dragged.moved || pile.classList.contains('receiving');
+  clearDrag();
+  if (played) slap(card);
+});
+
+const dealDuration = 850;
+const marshalTime = index => 7900 - index * 480;
+
 function openRound() {
   cancelAnimationFrame(strikeFrame);
-  phase = 'active';
+  clearTimeout(nextDeal);
+  clearDrag();
+  pile.dataset.state = 'dealing';
+  phase = 'deal';
   hiddenAt = null;
   penaltyUntil = 0;
-  const [title, clue] = deck[round];
+  missedCard = -1;
   $('folio').textContent = round === deck.length - 1 ? 'FINAL CASE · REAL RULING' : 'CASE ' + (round + 1) + ' / ' + deck.length;
-  $('case-title').textContent = title;
-  $('clue').textContent = clue;
+  $('case-title').textContent = 'Case incoming…';
+  $('clue').textContent = 'Wait for the case slip to flip.';
   $('ruling').hidden = true;
   $('call').textContent = '';
   advance.hidden = true;
-  $('race').hidden = !timed;
+  $('race').hidden = true;
   $('reach').style.transform = 'scaleX(0)';
   if (!buttons.length || round === deck.length - 1) {
     cardHand(shuffle(round === deck.length - 1 ? ['precedent', 'stare', 'restraint', 'review'] : primaryTerms));
@@ -85,27 +147,54 @@ function openRound() {
   hand.hidden = false;
   for (const button of buttons) {
     delete button.dataset.result;
-    button.removeAttribute('aria-disabled');
+    button.setAttribute('aria-disabled', 'true');
   }
+  if (!timed) {
+    revealRound();
+    return;
+  }
+  dealUntil = performance.now() + dealDuration;
+  frame = requestAnimationFrame(tick);
+}
+
+function revealRound() {
+  phase = 'active';
+  pile.dataset.state = 'ready';
+  const [title, clue] = deck[round];
+  $('case-title').textContent = title;
+  $('clue').textContent = clue;
+  $('call').textContent = timed ? 'Slap a card!' : '';
+  $('race').hidden = !timed;
+  for (const button of buttons) button.removeAttribute('aria-disabled');
   $('case-title').tabIndex = -1;
   $('case-title').focus({preventScroll: true});
   courtroom?.pose(0);
   began = performance.now();
-  // Reading time follows clue length. Marshall gets quicker on later slips.
-  const readingTime = clue.split(/\s+/).length * 125;
-  deadline = began + Math.max(3850, 3150 + readingTime - round * 165 + Math.random() * 670);
+  deadline = began + marshalTime(round);
   if (timed) frame = requestAnimationFrame(tick);
 }
 
 function tick(now) {
-  if (phase !== 'active' || hiddenAt !== null) return;
+  if (hiddenAt !== null) return;
+  if (phase === 'deal') {
+    if (now >= dealUntil) revealRound();
+    else {
+      if (!reduceMotion.matches) courtroom?.pose(0, undefined, 1, 0, -1, 1 - (dealUntil - now) / dealDuration, now);
+      frame = requestAnimationFrame(tick);
+    }
+    return;
+  }
+  if (phase !== 'active') return;
   if (now >= deadline) {
     resolveRound('marshal', 'Marshall slapped first.');
     return;
   }
   const progress = Math.max(0, (now - began) / (deadline - began));
   $('reach').style.transform = 'scaleX(' + progress + ')';
-  if (!reduceMotion.matches) courtroom?.pose(progress, undefined, winningCard());
+  if (!reduceMotion.matches) {
+    const misplay = penaltyUntil > now ? Math.max(0, Math.sin(Math.PI * (1 - (penaltyUntil - now) / 800))) : 0;
+    courtroom?.pose(progress, undefined, winningCard(), misplay, missedCard, 1, now);
+  }
   if (penaltyUntil && now >= penaltyUntil) {
     penaltyUntil = 0;
     $('call').textContent = 'Your hand is ready.';
@@ -135,6 +224,7 @@ function slap(button) {
     $('call').textContent = 'Try another card.';
     return;
   }
+  missedCard = buttons.indexOf(button);
   penaltyUntil = now + 800;
   button.dataset.result = 'miss';
   buttons.forEach(card => card.setAttribute('aria-disabled', 'true'));
@@ -147,6 +237,8 @@ function winningCard() {
 
 function resolveRound(winner, message) {
   phase = 'ruling';
+  clearDrag();
+  pile.dataset.state = winner;
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -163,7 +255,7 @@ function resolveRound(winner, message) {
   }
   const card = winningCard();
   if (winner === 'player' && timed && courtroom && !reduceMotion.matches) {
-    // He follows your move, but pulls back before his hand hits the card.
+    // Your hand contacts the card first while Marshall follows through and misses it.
     const now = performance.now();
     const progress = Math.min(.98, (now - began) / (deadline - began));
     const peak = Math.max(.72, progress);
@@ -172,14 +264,42 @@ function resolveRound(winner, message) {
       const motion = fraction < .45
         ? progress + (peak - progress) * (fraction / .45)
         : peak * (1 - (fraction - .45) / .55);
-      courtroom.pose(motion, winner, card);
+      const playerReach = fraction < .38 ? fraction / .38 : 1 - .85 * ((fraction - .38) / .62);
+      courtroom.pose(motion, winner, card, playerReach, card, 1, time);
       if (fraction < 1) strikeFrame = requestAnimationFrame(react);
     };
     strikeFrame = requestAnimationFrame(react);
   } else {
-    courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card);
+    courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card, winner === 'player' ? 1 : 0, card);
   }
-  advance.textContent = round === deck.length - 1 ? 'See verdict' : 'Next case';
+  advance.textContent = round === deck.length - 1 ? 'See verdict' : 'Deal next case';
+  advance.hidden = timed;
+  if (timed) {
+    const readingTime = Math.max(3600, Math.min(8000, explanation.split(/\s+/).length * 240));
+    feedbackUntil = performance.now() + readingTime;
+    nextDeal = setTimeout(advanceCase, readingTime);
+  } else {
+    advance.focus({preventScroll: true});
+  }
+}
+
+function advanceCase() {
+  if (phase !== 'ruling') return;
+  clearTimeout(nextDeal);
+  if (++round < deck.length) {
+    openRound();
+    return;
+  }
+  phase = 'verdict';
+  pile.dataset.state = '';
+  hand.hidden = true;
+  $('folio').textContent = 'FINAL VERDICT';
+  $('case-title').textContent = !timed ? 'Docket complete.' : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
+  $('clue').textContent = timed ? 'You ' + playerPoints + ' · Marshall ' + marshalPoints : 'You matched all ' + deck.length + ' cases.';
+  $('ruling').hidden = true;
+  $('call').textContent = '';
+  $('untimed-option').hidden = false;
+  advance.textContent = 'Deal another race';
   advance.hidden = false;
   advance.focus({preventScroll: true});
 }
@@ -196,21 +316,8 @@ function start() {
 }
 
 advance.addEventListener('click', () => {
-  if (phase === 'intro' || phase === 'verdict') {
-    start();
-  } else if (phase === 'ruling' && ++round < deck.length) {
-    openRound();
-  } else if (phase === 'ruling') {
-    phase = 'verdict';
-    hand.hidden = true;
-    $('folio').textContent = 'FINAL VERDICT';
-    $('case-title').textContent = !timed ? 'Docket complete.' : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
-    $('clue').textContent = timed ? 'You ' + playerPoints + ' · Marshall ' + marshalPoints : 'You matched all ' + deck.length + ' cases.';
-    $('ruling').hidden = true;
-    $('call').textContent = '';
-    $('untimed-option').hidden = false;
-    advance.textContent = 'Play again';
-  }
+  if (phase === 'intro' || phase === 'verdict') start();
+  else advanceCase();
 });
 
 document.addEventListener('keydown', event => {
@@ -221,20 +328,35 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (!timed || phase !== 'active') return;
+  if (timed && phase === 'ruling') {
+    if (document.hidden) {
+      hiddenAt = performance.now();
+      clearTimeout(nextDeal);
+    } else if (hiddenAt !== null) {
+      const remaining = Math.max(0, feedbackUntil - hiddenAt);
+      feedbackUntil = performance.now() + remaining;
+      hiddenAt = null;
+      nextDeal = setTimeout(advanceCase, remaining);
+    }
+    return;
+  }
+  if (!timed || !['active', 'deal'].includes(phase)) return;
   if (document.hidden) {
     hiddenAt = performance.now();
     cancelAnimationFrame(frame);
   } else if (hiddenAt !== null) {
     const pause = performance.now() - hiddenAt;
-    began += pause;
-    deadline += pause;
+    if (phase === 'deal') dealUntil += pause;
+    else {
+      began += pause;
+      deadline += pause;
+    }
     if (penaltyUntil) penaltyUntil += pause;
     hiddenAt = null;
     frame = requestAnimationFrame(tick);
   }
 });
 
-import('./beat-the-bench-scene.js?v=modeled-court')
-  .then(({createCourtroom}) => { courtroom = createCourtroom($('court-scene')); })
+import('./beat-the-bench-scene.js?v=full-court')
+  .then(({createCourtroom}) => { courtroom = createCourtroom($('court-scene'), (index, event) => grabCard(event, index)); })
   .catch(() => { /* The engraving is the visual fallback. */ });

@@ -62,6 +62,11 @@ function checkHeaders(directory) {
     assert(html.includes('class="game-header"') && html.includes('href="index.html"'), 'Rotunda must retain its course return link.');
     assert(html.includes('course-fonts.css') && html.includes('rotunda.css'), 'Rotunda must use the course fonts and its game styles.');
    }
+   if (entry.name === 'beat-the-bench.html') {
+    assert(html.includes('href="lesson-2-5.html"') && html.includes('id="play-pile"'));
+    assert(html.includes('course-fonts.css') && html.includes('beat-the-bench.css'));
+    continue;
+   }
    if (entry.name === 'reflecting-pool.html') {
     assert(html.includes('class="pool-header"') && html.includes('href="review.html"'), 'Immersive pool must retain its course return link.');
     assert(html.includes('course-fonts.css'), 'Immersive pool must use course fonts.');
