@@ -264,7 +264,7 @@ function validateSharedCourseExperience() {
     const isHistoryHub = relative(file) === 'history-lesson.html' && html.includes('history-hub.css');
     const isHistoryReader = relative(file) === 'history-reader.html' && html.includes('history-reader-theme.css');
     const isHistoryPresenter = relative(file) === 'history-presenter.html' && html.includes('history-presenter.css');
-    const immersivePages = ['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html'];
+    const immersivePages = ['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'];
     const isPoolGame = immersivePages.includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'));
     if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !html.includes('styles-gov-theme.css')) {
       errors.push('Root page is missing the shared visual theme: ' + relative(file));
@@ -281,7 +281,7 @@ function validateSharedCourseExperience() {
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('games/bill-to-regulation/board.css')) return;
     if (relative(file) === 'games/bill-to-regulation/index.html' && /href="board\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../lesson-2-4.html"')) return;
     if (relative(file) === 'games/bill-to-regulation/bureaucratic-simulator.html' && /href="desk\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="index.html"')) return;
-    if (['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
+    if (['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
     if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','lesson-1-6.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','lesson-2-6.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
     const stylesheet = path.relative(path.dirname(file), path.join(root, 'styles-design-system.css')).split(path.sep).join('/');
     if (!html.includes('href="' + stylesheet + '?v=') && !html.includes('href="' + stylesheet + '"')) {

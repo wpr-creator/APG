@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Race Chief Justice John Marshall to match court clues to legal terms. Ungraded AP Government practice.">
+  <title>Beat the Bench · AP Government</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="course-fonts.css">
+  <link rel="stylesheet" href="course-header.css?v=nav-icons">
+  <link rel="stylesheet" href="beat-the-bench.css?v=first-docket">
+  <script defer src="course-data.js?v=unit-synthesis"></script>
+  <script defer src="course-header.js?v=two-unit-menus"></script>
+  <script type="module" src="beat-the-bench.js?v=first-docket"></script>
+</head>
+<body>
+<a class="skip-link" href="#bench">Skip to game</a>
+<main id="bench" class="bench">
+  <header class="masthead">
+    <div><a class="back" href="lesson-2-5.html">← Lesson 2.5</a><h1>Beat the <em>Bench.</em></h1></div>
+    <p class="masthead-note">A race against Chief Justice John Marshall<br><span>Ungraded practice</span></p>
+  </header>
+  <section class="table" aria-label="Courtroom and case slip">
+    <div class="court" aria-hidden="true">
+      <img class="court-portrait" src="assets/beat-the-bench/marshall.jpg" alt="">
+      <div id="court-scene"></div>
+      <span class="judge">CHIEF JUSTICE<br><strong>John Marshall</strong></span>
+    </div>
+    <div class="docket">
+      <div class="score" aria-label="Score"><span>You <b id="player-score">0</b></span><span>Marshall <b id="marshal-score">0</b></span></div>
+      <div class="slip" id="slip">
+        <p class="folio" id="folio">THE DOCKET</p>
+        <h2 id="case-title">Court is in session.</h2>
+        <p id="clue">Read the case slip and slap the matching term before Marshall. Click a card or press 1–4. A wrong slap briefly locks your hand.</p>
+        <p id="ruling" hidden></p>
+      </div>
+      <div class="race" id="race" hidden aria-hidden="true"><span>Marshall’s reach</span><div><i id="reach"></i></div></div>
+      <p class="call" id="call" role="status"></p>
+      <div class="controls">
+        <button class="action" id="advance" type="button">Start race</button>
+        <label id="untimed-option"><input type="checkbox" id="untimed"> Untimed practice</label>
+      </div>
+    </div>
+  </section>
+  <section class="hand" id="hand" aria-label="Slap a term card" hidden></section>
+  <footer><a href="https://www.loc.gov/item/2020632443/">Marshall engraving · Library of Congress</a></footer>
+  <noscript>Enable JavaScript to play Beat the Bench.</noscript>
+</main>
+</body>
+</html>
