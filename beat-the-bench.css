@@ -233,3 +233,62 @@ body { background: #382a24; }
   55% { translate: .2rem 0; rotate: 2deg; }
   80% { translate: -.08rem 0; }
 }
+
+.round-strip {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: .25rem;
+  list-style: none;
+  margin: .75rem 0 .15rem;
+  padding: 0;
+}
+.round-strip li {
+  display: grid;
+  place-items: center;
+  min-height: 1.5rem;
+  color: #674d40;
+  background: #f1e1c3;
+  border: 1px solid #bda88c;
+  border-radius: 2px;
+  font: 600 .73rem "IBM Plex Mono", monospace;
+}
+.round-strip [data-outcome="player"] { color: #fff7dd; background: #315a44; border-color: #315a44; }
+.round-strip [data-outcome="miss"], .round-strip [data-outcome="timeout"] {
+  color: #fff7dd;
+  background: #852d37;
+  border-color: #852d37;
+}
+.score b { display: inline-block; }
+.review-misses { margin: 0 0 .85rem; border-block: 1px solid #bda88c; padding: .5rem 0; }
+.review-misses summary { cursor: pointer; font-weight: 650; }
+.review-misses ol { margin: .55rem 0 .15rem; padding-left: 1.5rem; }
+.review-misses li + li { margin-top: .7rem; padding-top: .55rem; border-top: 1px solid #dcc8ac; }
+.review-misses p { margin: .2rem 0; }
+body[data-verdict] .docket {
+  position: fixed;
+  z-index: 5;
+  inset: auto auto 5svh 50%;
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: 83svh;
+  overflow: auto;
+  translate: -50% 0;
+  animation: verdict-arrives 440ms cubic-bezier(.2,.78,.25,1) both;
+}
+body[data-verdict="player"] .docket { border-color: #315a44; box-shadow: 6px 6px 0 #315a4490; }
+body[data-verdict="marshal"] .docket { border-color: #852d37; }
+body[data-verdict] .folio { letter-spacing: .16em; }
+body[data-verdict] .slip h2 { font-size: clamp(1.9rem, 5vw, 3.1rem); }
+body[data-verdict] .score b { font-size: 1.6rem; }
+body[data-verdict] #call { display: none; }
+@keyframes verdict-arrives {
+  from { opacity: 0; transform: translateY(2rem) rotate(-2deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+body[data-verdict] .round-strip li {
+  animation: verdict-stamp 340ms ease-out both;
+  animation-delay: var(--stamp-delay);
+}
+@keyframes verdict-stamp {
+  from { opacity: 0; transform: translateY(-.45rem) rotate(-6deg) scale(1.14); }
+  to { opacity: 1; transform: none; }
+}

@@ -31,12 +31,12 @@ const marbury = ['Marbury v. Madison (1803)', 'Marshall’s Court concluded that
 const clues = [
   ['The park at dusk', 'An earlier ruling about park closures guides a new speech case. What is that earlier decision called?', 'precedent', 'An earlier decision can supply a legal rule for later cases. That decision is the precedent.'],
   ['Back to the park', 'A park speech dispute raises an issue the court has already decided. The judges apply the earlier ruling because they generally follow settled decisions in similar cases. What practice is this?', 'stare', 'Stare decisis is the practice of adhering to precedent. The earlier decision itself is the precedent.'],
-  ['The school petition', 'Judges resolve a student speech dispute on narrow grounds. They leave the broader school policy in place and defer to elected officials where the Constitution allows discretion. Which approach fits?', 'restraint', 'Judicial restraint favors a narrower decision and deference to elected branches where possible.'],
-  ['The school speech policy', 'In a student speech dispute, the judges announce a broad new interpretation of student speech rights and use it to overturn a longstanding policy. Which approach does this illustrate?', 'activism', 'This clue emphasizes the court’s expansive interpretation and willingness to reshape policy. Invalidating a policy alone does not settle the label.'],
+  ['The school petition', 'Judges resolve a student speech dispute on narrow grounds. They leave the broader school policy in place and defer to elected officials where the Constitution allows discretion. Which judicial philosophy fits?', 'restraint', 'Judicial restraint favors a narrower decision and deference to elected branches where possible.'],
+  ['The school speech policy', 'In a student speech dispute, the judges announce a broad new interpretation of student speech rights and use it to overturn a longstanding policy. Which judicial philosophy does this illustrate?', 'activism', 'This clue emphasizes the court’s expansive interpretation and willingness to reshape policy. Invalidating a policy alone does not settle the label.'],
   ['The station search', 'A judge cites an earlier appellate decision that laid down a rule for searches at transit stations. What is the cited decision an example of?', 'precedent', 'The cited decision is a precedent. It supplies a rule that can guide the current case.'],
   ['A second station search', 'The judge thinks a different rule would be better but applies the settled search rule because the facts are materially similar. What practice is the judge following?', 'stare', 'Following a settled rule in a materially similar case is an example of stare decisis.'],
   ['The courthouse fee', 'The court adopts a sweeping interpretation of a constitutional protection and uses it to reshape how courts across the state collect fees. Which approach does the clue illustrate?', 'activism', 'The breadth of the court’s interpretation and policy change make this an example of judicial activism.'],
-  ['One disputed fee', 'The court decides a narrow question about one fee and leaves the broader fee system for the legislature to revise. Which approach fits?', 'restraint', 'The court chose a limited ruling and left the wider policy choice to lawmakers.'],
+  ['One disputed fee', 'The court decides a narrow question about one fee and leaves the broader fee system for the legislature to revise. Which judicial philosophy fits?', 'restraint', 'The court chose a limited ruling and left the wider policy choice to lawmakers.'],
   marbury,
   ['The executive order', 'Judges rule that an executive order violates the Constitution. Which power allows them to do that?', 'review', 'Judicial review allows courts to determine whether government actions are constitutional.'],
   ['First hearing', 'This court can hear a dispute before any other court has ruled on it. What authority is that?', 'original', 'Original jurisdiction is the authority to hear a case first.'],
@@ -50,7 +50,7 @@ const clues = [
   ['Five join the reasoning', 'Five justices sign one opinion explaining the decision and its reasoning. What kind of opinion is it?', 'majority', 'A majority opinion states the reasoning agreed to by a majority of the Court and guides later cases.'],
   ['Same outcome, different reason', 'A justice agrees with who won but writes separately to explain a different legal reason. What did the justice write?', 'concurrence', 'A concurring opinion agrees with the outcome while offering separate reasoning.'],
   ['On the losing side', 'A justice writes separately to explain why the Court should have ruled for the other side. What did the justice write?', 'dissent', 'A dissenting opinion explains disagreement with the Court’s decision.'],
-  ['Who can sue?', 'The judge asks whether the person bringing the case has a concrete injury the court can remedy. What requirement is at issue?', 'standing', 'Standing concerns who may sue. In federal court an injury must also be traceable to the defendant and redressable by the court.'],
+  ['Who can sue?', 'A federal plaintiff claims a concrete injury caused by the defendant that the court can remedy. What requirement is at issue?', 'standing', 'Standing concerns who may sue. In federal court an injury must also be traceable to the defendant and redressable by the court.'],
   ['A friend of the court', 'A teachers’ association is outside the case but files a written argument to help the justices. What did it file?', 'amicus', 'An amicus curiae brief offers information or argument from someone outside the case.'],
   ['For the United States', 'Which federal official supervises the government’s Supreme Court litigation and often argues for the United States?', 'solicitor', 'The solicitor general represents the federal government before the Supreme Court.'],
   ['No orders from the president', 'Judges can decide cases without taking directions from elected officials. Which principle does that illustrate?', 'independence', 'Judicial independence allows judges to decide cases without direct political control.'],
@@ -98,6 +98,8 @@ const modes = $('match-modes');
 const advance = $('advance');
 const continuous = $('continuous');
 const finish = $('finish');
+const strip = $('round-strip');
+const review = $('review-misses');
 const matchLength = 10;
 const suits = ['♠', '♥', '♣', '♦'];
 const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its case.”', '“Overruled.”'];
@@ -105,6 +107,7 @@ const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its ca
 let deck, round, unlimited, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
+let results = [];
 let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer;
 const pile = $('play-pile');
 const courtroom = createIllustratedCourt($('court-scene'));
@@ -191,6 +194,47 @@ document.addEventListener('pointerup', event => {
   if (played) slap(card);
 });
 
+function renderRoundStrip() {
+  const total = unlimited ? results.length : matchLength;
+  const first = Math.max(0, total - matchLength);
+  const marks = Array.from({length: total - first}, (_, offset) => {
+    const index = first + offset;
+    const mark = document.createElement('li');
+    const result = results[index];
+    mark.dataset.outcome = result?.outcome ?? 'pending';
+    mark.textContent = result ? {player: '✓', miss: '×', timeout: 'M'}[result.outcome] : String(index + 1);
+    mark.style.setProperty('--stamp-delay', offset * 38 + 'ms');
+    const description = 'Round ' + (index + 1) + ': ' + (result ? {
+      player: 'You won', miss: 'Wrong card', timeout: 'Marshall was faster'
+    }[result.outcome] : 'Pending');
+    mark.title = description;
+    mark.setAttribute('aria-label', description);
+    return mark;
+  });
+  strip.setAttribute('aria-label', first ? 'Last ten round results' : 'Round results');
+  strip.replaceChildren(...marks);
+  strip.hidden = !marks.length;
+}
+
+function renderMissedClues() {
+  const list = $('missed-clues');
+  const misses = results.filter(result => result.outcome !== 'player');
+  list.replaceChildren(...misses.map(({title, clue, answer, explanation, outcome}) => {
+    const item = document.createElement('li');
+    const heading = document.createElement('strong');
+    heading.textContent = title + ' · ' + (outcome === 'miss' ? 'Wrong card' : 'Marshall was faster');
+    const question = document.createElement('p');
+    question.textContent = clue;
+    const feedback = document.createElement('p');
+    feedback.textContent = answer + ' · ' + explanation;
+    item.append(heading, question, feedback);
+    return item;
+  }));
+  $('review-summary').textContent = 'Review missed clues (' + misses.length + ')';
+  review.open = false;
+  review.hidden = misses.length === 0;
+}
+
 const dealDuration = 850;
 function marshalTime(index) {
   const normal = Math.max(4700, 8300 - index * 365) + Math.random() * 900;
@@ -237,7 +281,8 @@ function revealRound() {
   $('case-title').focus({preventScroll: true});
   courtroom.pose(0);
   began = performance.now();
-  deadline = began + marshalTime(round);
+  const readingAllowance = Math.max(0, clue.split(/\s+/).length - 16) * 160;
+  deadline = began + marshalTime(round) + readingAllowance;
   nextPulse = began + 340;
   frame = requestAnimationFrame(tick);
 }
@@ -301,7 +346,22 @@ function resolveRound(winner, message, wrongSlap = false) {
   $('player-score').textContent = playerPoints;
   $('marshal-score').textContent = marshalPoints;
   $('call').textContent = message;
-  const [, , correct, explanation] = deck[round % deck.length];
+  const [title, clue, correct, explanation] = deck[round % deck.length];
+  results.push({
+    title, clue, answer: terms[correct], explanation,
+    outcome: winner === 'player' ? 'player' : wrongSlap ? 'miss' : 'timeout'
+  });
+  renderRoundStrip();
+  const lastMark = strip.children[unlimited ? strip.childElementCount - 1 : round];
+  lastMark.animate([
+    {transform: 'rotate(-12deg) scale(1.32)', opacity: .55},
+    {transform: 'rotate(0) scale(1)', opacity: 1}
+  ], {duration: 310, easing: 'cubic-bezier(.18,.72,.32,1)'});
+  $(winner === 'player' ? 'player-score' : 'marshal-score').animate([
+    {transform: 'translateY(.25em) scale(.85)'},
+    {transform: 'translateY(-.09em) scale(1.28)'},
+    {transform: 'translateY(0) scale(1)'}
+  ], 360);
   $('ruling').textContent = terms[correct] + ' · ' + explanation;
   $('ruling').hidden = false;
   $('race').hidden = true;
@@ -371,17 +431,21 @@ function showVerdict() {
   document.body.classList.remove('bench-urgent');
   pile.dataset.state = '';
   hand.hidden = true;
-  courtroom.pose(0);
+  const outcome = playerPoints === marshalPoints ? 'tie' : playerPoints > marshalPoints ? 'player' : 'marshal';
+  document.body.dataset.verdict = outcome;
+  courtroom.pose(0, outcome === 'marshal' ? 'marshal-win' : outcome === 'player' ? 'player' : undefined);
   $('race').hidden = true;
   $('folio').textContent = 'FINAL VERDICT';
   $('case-title').textContent = playerPoints === marshalPoints ? 'The match is tied.'
     : playerPoints > marshalPoints ? 'You beat the bench.' : 'Marshall takes the docket.';
-  $('clue').textContent = 'You ' + playerPoints + ' · Marshall ' + marshalPoints;
+  $('clue').textContent = results.length + (results.length === 1 ? ' round played' : ' rounds played');
   $('ruling').hidden = true;
   $('call').textContent = '';
   finish.hidden = true;
+  renderMissedClues();
   modes.hidden = false;
-  advance.focus({preventScroll: true});
+  $('case-title').tabIndex = -1;
+  $('case-title').focus({preventScroll: true});
 }
 
 function start(keepPlaying) {
@@ -390,6 +454,11 @@ function start(keepPlaying) {
   deck = shuffle(clues);
   if (!unlimited) deck.length = matchLength;
   round = 0;
+  results = [];
+  delete document.body.dataset.verdict;
+  review.hidden = true;
+  $('missed-clues').replaceChildren();
+  renderRoundStrip();
   playerPoints = marshalPoints = 0;
   $('player-score').textContent = $('marshal-score').textContent = '0';
   modes.hidden = true;
