@@ -216,3 +216,8 @@ footer { position: fixed; bottom: .2rem; left: .6rem; padding: 0; color: #fff1d7
 @media(prefers-reduced-motion: reduce) {
   .anime-court .term:hover:not([aria-disabled="true"]) { transform: none; }
 }
+.anime-artwork[data-pose="ponder"] { background-position: left top; }
+.anime-artwork[data-pose="resolve"] { background-position: right top; }
+.anime-artwork[data-pose="recover"] { background-position: left bottom; }
+.anime-artwork[data-pose="frustrated"] { background-position: right bottom; }
+.anime-artwork[data-pose="laugh"] { background-size: cover; background-position: center; }

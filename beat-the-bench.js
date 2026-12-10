@@ -1,4 +1,4 @@
-import {createBenchAudio} from './beat-the-bench-audio.js?v=table-terms';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=marshall-reacts';
 
 const terms = {
   precedent: 'Precedent',
@@ -39,7 +39,7 @@ const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
 let deck, round, phase = 'intro', timed, began, deadline, dealUntil, penaltyUntil, missedCard;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
-let dragged, nextDeal, feedbackUntil, nextPulse;
+let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer, voiceStage;
 const pile = $('play-pile');
 
 function shuffle(items) {
@@ -135,6 +135,7 @@ const marshalTime = index => 7900 - index * 480;
 function openRound() {
   cancelAnimationFrame(strikeFrame);
   clearTimeout(nextDeal);
+  clearTimeout(reactionTimer);
   clearDrag();
   pile.dataset.state = 'dealing';
   document.body.classList.remove('bench-urgent');
@@ -183,6 +184,7 @@ function revealRound() {
   began = performance.now();
   deadline = began + marshalTime(round);
   nextPulse = began + (deadline - began) * .63;
+  voiceStage = 0;
   if (timed) frame = requestAnimationFrame(tick);
 }
 
@@ -204,6 +206,14 @@ function tick(now) {
   const progress = Math.max(0, (now - began) / (deadline - began));
   $('reach').style.transform = 'scaleX(' + progress + ')';
   document.body.classList.toggle('bench-urgent', progress > .68);
+  if (!voiceStage && progress >= .32 && progress < .74) {
+    audio.voice('think');
+    voiceStage = 1;
+  }
+  if (voiceStage < 2 && progress >= .74) {
+    audio.voice('ready');
+    voiceStage = 2;
+  }
   if (now >= nextPulse) {
     audio.play('pulse');
     nextPulse = now + 760 - 390 * progress;
@@ -259,6 +269,7 @@ function resolveRound(winner, message) {
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
   audio.play(winner === 'marshal' ? 'gavel' : 'slap');
+  if (timed) audio.voice(winner === 'marshal' ? 'strike' : (round % 2 ? 'confound' : 'recoil'));
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -291,6 +302,17 @@ function resolveRound(winner, message) {
     strikeFrame = requestAnimationFrame(react);
   } else {
     courtroom?.pose(winner === 'marshal' ? 1 : 0, winner, card, winner === 'player' ? 1 : 0, card);
+  }
+  if (timed && winner === 'marshal') {
+    reactionTimer = setTimeout(() => {
+      if (phase !== 'ruling' || document.hidden) return;
+      courtroom?.pose(0, 'marshal-recover', card);
+      reactionTimer = setTimeout(() => {
+        if (phase !== 'ruling' || document.hidden) return;
+        courtroom?.pose(0, 'marshal-win', card);
+        audio.voice('laugh');
+      }, 350);
+    }, 330);
   }
   advance.textContent = round === deck.length - 1 ? 'See verdict' : 'Deal next case';
   advance.hidden = timed;
@@ -337,6 +359,7 @@ function start() {
   openRound();
 }
 
+advance.disabled = false;
 advance.addEventListener('click', () => {
   if (phase === 'intro' || phase === 'verdict') start();
   else advanceCase();
@@ -380,7 +403,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-import('./beat-the-bench-anime.js?v=ink-gloves')
+import('./beat-the-bench-anime.js?v=marshall-reacts')
   .then(({createIllustratedCourt}) => createIllustratedCourt($('court-scene')))
   .then(illustrated => {
     courtroom = illustrated;

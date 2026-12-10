@@ -4,6 +4,16 @@ export function createBenchAudio(control) {
   let muted = false;
   let context;
   let noise;
+  let activeVoice;
+  const voices = new Map();
+  const voiceNames = ['think', 'ready', 'strike', 'recoil', 'confound', 'laugh'];
+  const isAudible = () => !muted && context?.state === 'running' && !document.hidden;
+
+  function stopVoice() {
+    if (!activeVoice) return;
+    activeVoice.stop();
+    activeVoice = null;
+  }
   try { muted = localStorage.getItem(key) === '1'; } catch {}
 
   function sync() {
@@ -20,6 +30,16 @@ export function createBenchAudio(control) {
         noise = context.createBuffer(1, Math.ceil(context.sampleRate * .18), context.sampleRate);
         const samples = noise.getChannelData(0);
         for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
+        for (const cue of voiceNames) {
+          fetch('assets/beat-the-bench/voice/' + cue + '.wav')
+            .then(response => {
+              if (!response.ok) throw new Error('Voice clip unavailable');
+              return response.arrayBuffer();
+            })
+            .then(bytes => context.decodeAudioData(bytes))
+            .then(buffer => voices.set(cue, buffer))
+            .catch(() => { /* Other cues remain available. */ });
+        }
       }
       if (context.state === 'suspended') context.resume().catch(() => {});
     } catch { /* The visual race works without audio. */ }
@@ -27,11 +47,13 @@ export function createBenchAudio(control) {
 
   control.addEventListener('click', () => {
     muted = !muted;
+    if (muted) stopVoice();
     try { localStorage.setItem(key, muted ? '1' : '0'); } catch {}
     sync();
     arm();
   });
   sync();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
 
   function knock(at, gain, from, to, duration) {
     const note = context.createOscillator();
@@ -61,9 +83,11 @@ export function createBenchAudio(control) {
   }
 
   function play(cue) {
-    if (muted || context?.state !== 'running' || document.hidden) return;
+    if (!isAudible()) return;
     const at = context.currentTime;
     if (cue === 'deal') {
+      stopVoice();
+
       paper(at, .22, 2800, .12);
       paper(at + .065, .12, 1400, .09);
     } else if (cue === 'reveal') {
@@ -85,5 +109,19 @@ export function createBenchAudio(control) {
     }
   }
 
-  return {arm, play};
+  function voice(cue) {
+    const clip = voices.get(cue);
+    if (!isAudible() || !clip) return;
+    stopVoice();
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = clip;
+    gain.gain.value = .62;
+    source.connect(gain).connect(context.destination);
+    activeVoice = source;
+    source.addEventListener('ended', () => { if (activeVoice === source) activeVoice = null; });
+    source.start();
+  }
+
+  return {arm, play, voice};
 }
