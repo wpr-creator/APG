@@ -79,16 +79,19 @@ export function createBenchAudio() {
     } else if (cue === 'slap') {
       paper(at, .32, 950, .13);
       knock(at, .27, 157, 57, .18);
-    } else if (cue === 'gavel') {
+    } else if (cue === 'marshal-slap') {
+      paper(at, .30, 1600, .10);
       paper(at, .21, 650, .09);
       knock(at, .29, 120, 38, .22);
       knock(at + .063, .11, 79, 32, .15);
     } else if (cue === 'miss') {
-      paper(at, .19, 1120, .11);
-      knock(at, .14, 97, 49, .12);
-    } else if (cue === 'pulse') {
-      knock(at, .085, 93, 41, .15);
-      knock(at + .095, .055, 72, 36, .12);
+      paper(at, .34, 1700, .10);
+      knock(at, .20, 115, 49, .12);
+      knock(at + .12, .15, 78, 32, .19);
+    } else if (cue === 'pulse' || cue === 'pulse-urgent') {
+      const urgent = cue === 'pulse-urgent';
+      knock(at, urgent ? .075 : .044, urgent ? 65.4 : 55, urgent ? 65.4 : 55, .27);
+      if (urgent) knock(at + .075, .028, 82.4, 82.4, .18);
     }
   }
 

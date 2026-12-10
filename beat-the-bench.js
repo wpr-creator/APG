@@ -1,32 +1,69 @@
-import {createBenchAudio} from './beat-the-bench-audio.js?v=race-only';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=court-docket';
 
 const terms = {
   precedent: 'Precedent',
   stare: 'Stare decisis',
   activism: 'Judicial activism',
   restraint: 'Judicial restraint',
-  review: 'Judicial review'
+  review: 'Judicial review',
+  original: 'Original jurisdiction',
+  appellate: 'Appellate jurisdiction',
+  district: 'District court',
+  circuit: 'Circuit court',
+  cert: 'Writ of certiorari',
+  four: 'Rule of Four',
+  docket: 'Docket',
+  oral: 'Oral argument',
+  majority: 'Majority opinion',
+  concurrence: 'Concurring opinion',
+  dissent: 'Dissenting opinion',
+  standing: 'Standing',
+  amicus: 'Amicus brief',
+  solicitor: 'Solicitor general',
+  independence: 'Judicial independence',
+  tenure: 'Life tenure',
+  federalist: 'Federalist No. 78'
 };
 
-const pairs = [
-  [
-    ['The park at dusk', 'Last year’s ruling established a rule about when a city can close a park to public speakers. What is that earlier decision called when it guides a new case?', 'precedent', 'An earlier decision can supply a legal rule for later cases. That decision is the precedent.'],
-    ['The park at dusk · rematch', 'The same legal issue returns. The judges apply the earlier ruling because they generally follow settled decisions in similar cases. What practice is this?', 'stare', 'Stare decisis is the practice of adhering to precedent. The earlier decision itself is the precedent.']
-  ],
-  [
-    ['The school petition', 'Judges resolve a student speech dispute on narrow grounds. They leave the broader school policy in place and defer to elected officials where the Constitution allows discretion. Which approach fits?', 'restraint', 'Judicial restraint favors a narrower decision and deference to elected branches where possible.'],
-    ['The school petition · rematch', 'On the same facts, the judges announce a broad new interpretation of student speech rights and use it to overturn a longstanding policy. Which approach does this illustrate?', 'activism', 'This clue emphasizes the court’s expansive interpretation and willingness to reshape policy. Invalidating a policy alone does not settle the label.']
-  ],
-  [
-    ['The station search', 'A judge cites an earlier appellate decision that laid down a rule for searches at transit stations. What is the cited decision an example of?', 'precedent', 'The cited decision is a precedent. It supplies a rule that can guide the current case.'],
-    ['The station search · rematch', 'The judge thinks a different rule would be better but applies the settled search rule because the facts are materially similar. What practice is the judge following?', 'stare', 'Following a settled rule in a materially similar case is an example of stare decisis.']
-  ],
-  [
-    ['The courthouse fee', 'The court adopts a sweeping interpretation of a constitutional protection and uses it to reshape how courts across the state collect fees. Which approach does the clue illustrate?', 'activism', 'The breadth of the court’s interpretation and policy change make this an example of judicial activism.'],
-    ['The courthouse fee · rematch', 'The court instead decides a narrow question about one fee and leaves the broader fee system for the legislature to revise. Which approach fits?', 'restraint', 'The court chose a limited ruling and left the wider policy choice to lawmakers.']
-  ]
+const marbury = ['Marbury v. Madison (1803)', 'Marshall’s Court concluded that a provision of federal law conflicted with the Constitution and could not be applied. What power did the Court exercise?', 'review', 'Judicial review is the power to assess whether government action is constitutional. In Marbury, the Court held that it could not exercise original jurisdiction beyond what the Constitution allowed.'];
+
+const clues = [
+  ['The park at dusk', 'An earlier ruling about park closures guides a new speech case. What is that earlier decision called?', 'precedent', 'An earlier decision can supply a legal rule for later cases. That decision is the precedent.'],
+  ['Back to the park', 'A park speech dispute raises an issue the court has already decided. The judges apply the earlier ruling because they generally follow settled decisions in similar cases. What practice is this?', 'stare', 'Stare decisis is the practice of adhering to precedent. The earlier decision itself is the precedent.'],
+  ['The school petition', 'Judges resolve a student speech dispute on narrow grounds. They leave the broader school policy in place and defer to elected officials where the Constitution allows discretion. Which approach fits?', 'restraint', 'Judicial restraint favors a narrower decision and deference to elected branches where possible.'],
+  ['The school speech policy', 'In a student speech dispute, the judges announce a broad new interpretation of student speech rights and use it to overturn a longstanding policy. Which approach does this illustrate?', 'activism', 'This clue emphasizes the court’s expansive interpretation and willingness to reshape policy. Invalidating a policy alone does not settle the label.'],
+  ['The station search', 'A judge cites an earlier appellate decision that laid down a rule for searches at transit stations. What is the cited decision an example of?', 'precedent', 'The cited decision is a precedent. It supplies a rule that can guide the current case.'],
+  ['A second station search', 'The judge thinks a different rule would be better but applies the settled search rule because the facts are materially similar. What practice is the judge following?', 'stare', 'Following a settled rule in a materially similar case is an example of stare decisis.'],
+  ['The courthouse fee', 'The court adopts a sweeping interpretation of a constitutional protection and uses it to reshape how courts across the state collect fees. Which approach does the clue illustrate?', 'activism', 'The breadth of the court’s interpretation and policy change make this an example of judicial activism.'],
+  ['One disputed fee', 'The court decides a narrow question about one fee and leaves the broader fee system for the legislature to revise. Which approach fits?', 'restraint', 'The court chose a limited ruling and left the wider policy choice to lawmakers.'],
+  marbury,
+  ['The executive order', 'Judges rule that an executive order violates the Constitution. Which power allows them to do that?', 'review', 'Judicial review allows courts to determine whether government actions are constitutional.'],
+  ['First hearing', 'This court can hear a dispute before any other court has ruled on it. What authority is that?', 'original', 'Original jurisdiction is the authority to hear a case first.'],
+  ['Second look', 'A court has authority to review a ruling already made by a lower court. What authority is that?', 'appellate', 'Appellate jurisdiction is the authority to review a lower court’s decision.'],
+  ['Witness on the stand', 'A federal trial begins. Witnesses testify and lawyers introduce evidence. Which level of federal court is hearing it?', 'district', 'Federal district courts are the trial courts of the federal system.'],
+  ['Up from district court', 'An appeal from a federal trial court goes to a regional federal appeals court. What is that court called?', 'circuit', 'A circuit court is a federal court of appeals. It reviews rulings from district courts.'],
+  ['Send up the record', 'The Supreme Court issues an order directing a lower court to send up its case record. What is the order called?', 'cert', 'A writ of certiorari calls up the record of a lower court for review.'],
+  ['Four votes', 'Four justices vote to hear a petition. What custom makes those votes enough to take the case?', 'four', 'Under the Rule of Four, four justices can vote to grant review.'],
+  ['On the calendar', 'The clerk checks the court’s list of pending cases. What is that list called?', 'docket', 'A docket is the court’s list of pending cases.'],
+  ['Questions from the bench', 'Lawyers appear before the justices to present their positions and answer questions aloud. What stage is this?', 'oral', 'During oral argument, attorneys present their positions and answer judges’ questions.'],
+  ['Five join the reasoning', 'Five justices sign one opinion explaining the decision and its reasoning. What kind of opinion is it?', 'majority', 'A majority opinion states the reasoning agreed to by a majority of the Court and guides later cases.'],
+  ['Same outcome, different reason', 'A justice agrees with who won but writes separately to explain a different legal reason. What did the justice write?', 'concurrence', 'A concurring opinion agrees with the outcome while offering separate reasoning.'],
+  ['On the losing side', 'A justice writes separately to explain why the Court should have ruled for the other side. What did the justice write?', 'dissent', 'A dissenting opinion explains disagreement with the Court’s decision.'],
+  ['Who can sue?', 'The judge asks whether the person bringing the case has a concrete injury the court can remedy. What requirement is at issue?', 'standing', 'Standing concerns who may sue. In federal court an injury must also be traceable to the defendant and redressable by the court.'],
+  ['A friend of the court', 'A teachers’ association is outside the case but files a written argument to help the justices. What did it file?', 'amicus', 'An amicus curiae brief offers information or argument from someone outside the case.'],
+  ['For the United States', 'Which federal official supervises the government’s Supreme Court litigation and often argues for the United States?', 'solicitor', 'The solicitor general represents the federal government before the Supreme Court.'],
+  ['No orders from the president', 'Judges can decide cases without taking directions from elected officials. Which principle does that illustrate?', 'independence', 'Judicial independence allows judges to decide cases without direct political control.'],
+  ['During good behavior', 'Article III judges can remain in office during good behavior without running for reelection. What protection does this describe?', 'tenure', 'Life tenure during good behavior helps protect federal judges from political pressure.'],
+  ['Neither sword nor purse', 'Hamilton describes the judiciary as having judgment and argues for judges serving during good behavior. Which reading is this?', 'federalist', 'In Federalist No. 78, Hamilton defends an independent federal judiciary.']
 ];
-const finalCase = ['Marbury v. Madison (1803)', 'Marshall’s Court concluded that a provision of federal law conflicted with the Constitution and could not be applied. What power did the Court exercise?', 'review', 'Judicial review is the power to assess whether government action is constitutional. In Marbury, the Court held that it could not exercise original jurisdiction beyond what the Constitution allowed.'];
+
+const termGroups = [
+  ['precedent', 'stare', 'activism', 'restraint', 'review'],
+  ['original', 'appellate', 'district', 'circuit', 'standing'],
+  ['cert', 'four', 'docket', 'oral', 'amicus', 'solicitor'],
+  ['majority', 'concurrence', 'dissent', 'amicus', 'oral'],
+  ['independence', 'tenure', 'federalist', 'review', 'restraint']
+];
 
 const $ = id => document.getElementById(id);
 const hand = $('hand');
@@ -34,9 +71,10 @@ const audio = createBenchAudio();
 const advance = $('advance');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const suits = ['♠', '♥', '♣', '♦'];
-const primaryTerms = ['precedent', 'stare', 'activism', 'restraint'];
+const coreTerms = ['precedent', 'stare', 'activism', 'restraint'];
+const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its case.”', '“Overruled.”'];
 
-let deck, round, phase = 'intro', began, deadline, dealUntil, penaltyUntil, missedCard;
+let deck, round, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt, courtroom;
 let buttons = [];
 let dragged, nextDeal, feedbackUntil, nextPulse, reactionTimer, voiceStage;
@@ -81,7 +119,7 @@ function syncTable() {
 }
 
 function grabCard(event, index, cardWidth) {
-  if (phase !== 'active' || dragged || event.button !== 0 || performance.now() < penaltyUntil) return;
+  if (phase !== 'active' || dragged || event.button !== 0) return;
   event.preventDefault();
   const card = buttons[index];
   if (!card) return;
@@ -130,7 +168,10 @@ document.addEventListener('pointerup', event => {
 });
 
 const dealDuration = 850;
-const marshalTime = index => 7900 - index * 480;
+function marshalTime(index) {
+  const normal = 8300 - index * 365 + Math.random() * 900;
+  return Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
+}
 
 function openRound() {
   cancelAnimationFrame(strikeFrame);
@@ -142,9 +183,7 @@ function openRound() {
   audio.play('deal');
   phase = 'deal';
   hiddenAt = null;
-  penaltyUntil = 0;
-  missedCard = -1;
-  $('folio').textContent = round === deck.length - 1 ? 'FINAL CASE · REAL RULING' : 'CASE ' + (round + 1) + ' / ' + deck.length;
+  $('folio').textContent = 'CASE ' + (round + 1) + ' / ' + deck.length;
   $('case-title').textContent = 'Case incoming…';
   $('clue').textContent = 'Wait for the case slip to flip.';
   $('ruling').hidden = true;
@@ -152,14 +191,11 @@ function openRound() {
   advance.hidden = true;
   $('race').hidden = true;
   $('reach').style.transform = 'scaleX(0)';
-  if (!buttons.length || round === deck.length - 1) {
-    cardHand(shuffle(round === deck.length - 1 ? ['precedent', 'stare', 'restraint', 'review'] : primaryTerms));
-  }
+  const answer = deck[round][2];
+  const alternatives = termGroups.find(group => group.includes(answer)).filter(key => key !== answer);
+  cardHand(shuffle([answer, ...shuffle(alternatives).slice(0, 3)]));
   hand.hidden = false;
-  for (const button of buttons) {
-    delete button.dataset.result;
-    button.setAttribute('aria-disabled', 'true');
-  }
+  for (const button of buttons) button.setAttribute('aria-disabled', 'true');
   dealUntil = performance.now() + dealDuration;
   frame = requestAnimationFrame(tick);
 }
@@ -179,7 +215,7 @@ function revealRound() {
   courtroom?.pose(0);
   began = performance.now();
   deadline = began + marshalTime(round);
-  nextPulse = began + (deadline - began) * .63;
+  nextPulse = began + 340;
   voiceStage = 0;
   frame = requestAnimationFrame(tick);
 }
@@ -211,21 +247,10 @@ function tick(now) {
     voiceStage = 2;
   }
   if (now >= nextPulse) {
-    audio.play('pulse');
-    nextPulse = now + 760 - 390 * progress;
+    audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
+    nextPulse = now + 670 - 310 * progress;
   }
-  if (!reduceMotion.matches) {
-    const misplay = penaltyUntil > now ? Math.max(0, Math.sin(Math.PI * (1 - (penaltyUntil - now) / 800))) : 0;
-    courtroom?.pose(progress, undefined, winningCard(), misplay, missedCard, 1, now);
-  }
-  if (penaltyUntil && now >= penaltyUntil) {
-    penaltyUntil = 0;
-    $('call').textContent = 'Your hand is ready.';
-    buttons.forEach(button => {
-      delete button.dataset.result;
-      button.removeAttribute('aria-disabled');
-    });
-  }
+  if (!reduceMotion.matches) courtroom?.pose(progress, undefined, winningCard(), 0, -1, 1, now);
   frame = requestAnimationFrame(tick);
 }
 
@@ -236,29 +261,25 @@ function slap(button) {
     resolveRound('marshal', 'Marshall slapped first.');
     return;
   }
-  if (now < penaltyUntil) return;
   if (button.dataset.term === deck[round][2]) {
     resolveRound('player', 'You beat Marshall to the card.');
     return;
   }
-  audio.play('miss');
-  missedCard = buttons.indexOf(button);
-  penaltyUntil = now + 800;
   button.dataset.result = 'miss';
-  buttons.forEach(card => card.setAttribute('aria-disabled', 'true'));
-  $('call').textContent = 'Wrong card. Your hand is locked for a moment.';
+  const gloat = wrongSlapLines[Math.floor(Math.random() * wrongSlapLines.length)];
+  resolveRound('marshal', 'Wrong card. Marshall takes the point. ' + gloat, true);
 }
 
 function winningCard() {
   return buttons.findIndex(button => button.dataset.term === deck[round][2]);
 }
 
-function resolveRound(winner, message) {
+function resolveRound(winner, message, wrongSlap = false) {
   phase = 'ruling';
   clearDrag();
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
-  audio.play(winner === 'marshal' ? 'gavel' : 'slap');
+  audio.play(wrongSlap ? 'miss' : winner === 'marshal' ? 'marshal-slap' : 'slap');
   audio.voice(winner === 'marshal' ? 'strike' : (round % 2 ? 'confound' : 'recoil'));
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
@@ -333,11 +354,17 @@ function advanceCase() {
 
 function start() {
   audio.arm();
-  deck = [...shuffle(pairs).flat(), finalCase];
+  const shuffledClues = shuffle(clues);
+  const firstByTerm = new Map();
+  for (const clue of shuffledClues) {
+    if (!firstByTerm.has(clue[2])) firstByTerm.set(clue[2], clue);
+  }
+  const core = coreTerms.map(term => firstByTerm.get(term));
+  const rotation = [...firstByTerm.values()].filter(clue => !coreTerms.includes(clue[2]));
+  deck = shuffle([...core, ...rotation.slice(0, 5)]);
   round = 0;
   playerPoints = marshalPoints = 0;
   $('player-score').textContent = $('marshal-score').textContent = '0';
-  buttons = [];
   openRound();
 }
 
@@ -376,7 +403,6 @@ document.addEventListener('visibilitychange', () => {
       deadline += pause;
       nextPulse += pause;
     }
-    if (penaltyUntil) penaltyUntil += pause;
     hiddenAt = null;
     frame = requestAnimationFrame(tick);
   }
