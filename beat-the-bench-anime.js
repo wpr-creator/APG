@@ -11,7 +11,6 @@ const sheets = {
 export function createIllustratedCourt(scene) {
   const camera = scene.querySelector('.anime-camera');
   const hands = scene.querySelector('.anime-hands');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const firstPanel = camera.firstElementChild;
   const nextPanel = firstPanel.cloneNode();
   nextPanel.hidden = true;
@@ -37,12 +36,10 @@ export function createIllustratedCourt(scene) {
     incoming.style.backgroundImage = sheets[pose] ? 'url("' + artworkPath + sheets[pose] + '")' : '';
     incoming.hidden = false;
     current = 1 - current;
-    if (!motion.matches) {
-      const impact = pose === 'strike' || pose === 'recoil';
-      fade = incoming.animate([{opacity: 0}, {opacity: 1}], {
-        duration: impact ? 95 : 210, easing: 'ease-out'
-      });
-    }
+    const impact = pose === 'strike' || pose === 'recoil';
+    fade = incoming.animate([{opacity: 0}, {opacity: 1}], {
+      duration: impact ? 95 : 210, easing: 'ease-out'
+    });
   }
 
   for (const sheet of new Set(Object.values(sheets))) {
@@ -56,13 +53,6 @@ export function createIllustratedCourt(scene) {
 
   function pose(progress, outcome, playerReach = 0, playerCard = -1) {
     fallback = 'think';
-    if (motion.matches) {
-      requested = 'think';
-      hands.dataset.side = '';
-      showPose();
-      return;
-    }
-
     if (outcome === 'marshal-win' || outcome === 'marshal-recover') {
       requested = outcome === 'marshal-win' ? 'laugh' : 'recover';
       fallback = 'strike';
@@ -85,10 +75,5 @@ export function createIllustratedCourt(scene) {
     hands.style.setProperty('--reach-x', offset * playerReach * 9 + 'vw');
   }
 
-  motion.addEventListener('change', () => {
-    fade?.cancel();
-    camera.style.removeProperty('--camera-scale');
-    pose(0);
-  });
   return {pose};
 }

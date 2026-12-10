@@ -1,4 +1,4 @@
-import {createIllustratedCourt} from './beat-the-bench-anime.js?v=illustrated-court';
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=court-motion';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=court-docket';
 
 const terms = {
@@ -70,7 +70,6 @@ const $ = id => document.getElementById(id);
 const hand = $('hand');
 const audio = createBenchAudio();
 const advance = $('advance');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const suits = ['♠', '♥', '♣', '♦'];
 const coreTerms = ['precedent', 'stare', 'activism', 'restraint'];
 const wrongSlapLines = ['“Objection sustained.”', '“The bench rests its case.”', '“Overruled.”'];
@@ -222,7 +221,7 @@ function tick(now) {
   if (phase === 'deal') {
     if (now >= dealUntil) revealRound();
     else {
-      if (!reduceMotion.matches) courtroom.pose(0);
+      courtroom.pose(0);
       frame = requestAnimationFrame(tick);
     }
     return;
@@ -247,7 +246,7 @@ function tick(now) {
     audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
     nextPulse = now + 670 - 310 * progress;
   }
-  if (!reduceMotion.matches) courtroom.pose(progress);
+  courtroom.pose(progress);
   frame = requestAnimationFrame(tick);
 }
 
@@ -293,7 +292,7 @@ function resolveRound(winner, message, wrongSlap = false) {
     if (button.dataset.term === correct) button.dataset.result = 'correct';
   }
   const card = winningCard();
-  if (winner === 'player' && !reduceMotion.matches) {
+  if (winner === 'player') {
     // Your hand contacts the card first while Marshall follows through and misses it.
     const now = performance.now();
     const progress = Math.min(.98, (now - began) / (deadline - began));

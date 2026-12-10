@@ -49,13 +49,10 @@ button { cursor: pointer; touch-action: manipulation; }
   .masthead-note { text-align: left; }
   .hand { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-@media(prefers-reduced-motion: reduce) { .term:hover { transform: none !important; } }
-@media (prefers-reduced-motion: no-preference) {
-  .term[data-result="correct"] { animation: card-slap 180ms ease-out; }
-  @keyframes card-slap {
-    35% { transform: translateY(4px) scale(.985); }
-    70% { transform: translateY(-1px); }
-  }
+.term[data-result="correct"] { animation: card-slap 180ms ease-out; }
+@keyframes card-slap {
+  35% { transform: translateY(4px) scale(.985); }
+  70% { transform: translateY(-1px); }
 }
 
 /* Playing-card indexing, with the term readable at a glance. */
@@ -171,63 +168,58 @@ body { background: #382a24; }
   .anime-court .play-pile { top: 37%; }
   .anime-arm { width: 118vw; height: 31svh; bottom: -12svh; }
 }
-@media(prefers-reduced-motion: reduce) {
-  .anime-court .term:hover:not([aria-disabled="true"]) { transform: none; }
-}
 .anime-artwork[data-panel="ponder"] { background-position: left top; }
 .anime-artwork[data-panel="resolve"] { background-position: right top; }
 .anime-artwork[data-panel="recover"] { background-position: left bottom; }
 .anime-artwork[data-panel="frustrated"] { background-position: right bottom; }
 .anime-artwork[data-panel="laugh"] { background-size: cover; background-position: center; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .anime-artwork { animation: court-breathe 4.8s ease-in-out infinite alternate; }
-  @keyframes court-breathe {
-    from { transform: translate(-50%, -50%) scale(1.025); }
-    to { transform: translate(-50%, -50.4%) scale(1.045); }
-  }
-  .anime-camera { scale: var(--camera-scale, 1); transition: scale 230ms ease-out; }
-  .anime-court .court::after {
-    background: radial-gradient(ellipse at 50% 46%, transparent 32%, #100816a0 100%);
-    opacity: .65;
-    transition: opacity 420ms ease-in-out;
-  }
-  .anime-court.bench-urgent .court::after { opacity: .95; }
-  .anime-court .term {
-    transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
-  }
-  .bench:has(.play-pile[data-state="dealing"]) .hand .term {
-    animation: deal-card 360ms cubic-bezier(.15,.75,.23,1) both;
-  }
-  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(2) { animation-delay: 48ms; }
-  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(3) { animation-delay: 96ms; }
-  .bench:has(.play-pile[data-state="dealing"]) .term:nth-child(4) { animation-delay: 144ms; }
-  @keyframes deal-card {
-    from { opacity: 0; translate: 0 -2.8rem; scale: .84; rotate: -12deg; }
-    to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
-  }
-  .bench:has(.play-pile[data-state="ready"]) .slip { animation: turn-slip 230ms ease-out; }
-  @keyframes turn-slip {
-    from { opacity: .7; translate: 0 .35rem; }
-    to { opacity: 1; translate: 0 0; }
-  }
-  .play-pile:is([data-state="player"], [data-state="marshal"])::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border: 2px solid #ffd790;
-    border-radius: inherit;
-    animation: desk-impact 340ms ease-out both;
-    pointer-events: none;
-  }
-  @keyframes desk-impact {
-    from { opacity: .85; scale: .96; }
-    to { opacity: 0; scale: 1.37; }
-  }
-  .hand .term[data-result="miss"] { animation: wrong-slap 255ms ease-out; }
-  @keyframes wrong-slap {
-    25% { translate: -.25rem 0; rotate: -3deg; }
-    55% { translate: .2rem 0; rotate: 2deg; }
-    80% { translate: -.08rem 0; }
-  }
+.anime-artwork { animation: court-breathe 4.8s ease-in-out infinite alternate; }
+@keyframes court-breathe {
+  from { transform: translate(-50%, -50%) scale(1.025); }
+  to { transform: translate(-50%, -50.4%) scale(1.045); }
+}
+.anime-camera { scale: var(--camera-scale, 1); transition: scale 230ms ease-out; }
+.anime-court .court::after {
+  background: radial-gradient(ellipse at 50% 46%, transparent 32%, #100816a0 100%);
+  opacity: .65;
+  transition: opacity 420ms ease-in-out;
+}
+.anime-court.bench-urgent .court::after { opacity: .95; }
+.anime-court .term {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.bench:has(.play-pile[data-state="dealing"]) .hand .term {
+  animation: deal-card 360ms cubic-bezier(.15,.75,.23,1) both;
+}
+.bench:has(.play-pile[data-state="dealing"]) .term:nth-child(2) { animation-delay: 48ms; }
+.bench:has(.play-pile[data-state="dealing"]) .term:nth-child(3) { animation-delay: 96ms; }
+.bench:has(.play-pile[data-state="dealing"]) .term:nth-child(4) { animation-delay: 144ms; }
+@keyframes deal-card {
+  from { opacity: 0; translate: 0 -2.8rem; scale: .84; rotate: -12deg; }
+  to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+}
+.bench:has(.play-pile[data-state="ready"]) .slip { animation: turn-slip 230ms ease-out; }
+@keyframes turn-slip {
+  from { opacity: .7; translate: 0 .35rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+.play-pile:is([data-state="player"], [data-state="marshal"])::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #ffd790;
+  border-radius: inherit;
+  animation: desk-impact 340ms ease-out both;
+  pointer-events: none;
+}
+@keyframes desk-impact {
+  from { opacity: .85; scale: .96; }
+  to { opacity: 0; scale: 1.37; }
+}
+.hand .term[data-result="miss"] { animation: wrong-slap 255ms ease-out; }
+@keyframes wrong-slap {
+  25% { translate: -.25rem 0; rotate: -3deg; }
+  55% { translate: .2rem 0; rotate: 2deg; }
+  80% { translate: -.08rem 0; }
 }
