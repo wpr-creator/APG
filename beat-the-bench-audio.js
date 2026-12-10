@@ -2,6 +2,12 @@
 export function createBenchAudio() {
   let context;
   let noise;
+  let reactionSource;
+  const reactions = new Map();
+  // CC0 human recordings, trimmed to fit the on-screen poses.
+  // Grunts by takareads: https://freesound.org/people/takareads/sounds/841313/
+  // Chuckle by jodybruchon: https://freesound.org/people/jodybruchon/sounds/459455/
+  const reactionNames = ['grunt-one', 'grunt-two', 'chuckle'];
   const isAudible = () => context?.state === 'running' && !document.hidden;
 
   function arm() {
@@ -10,6 +16,16 @@ export function createBenchAudio() {
         const AudioEngine = window.AudioContext || window.webkitAudioContext;
         context = new AudioEngine();
         noise = context.createBuffer(1, Math.ceil(context.sampleRate * .18), context.sampleRate);
+        for (const name of reactionNames) {
+          fetch('assets/beat-the-bench/reactions/' + name + '.wav')
+            .then(response => {
+              if (!response.ok) throw new Error('Reaction recording unavailable');
+              return response.arrayBuffer();
+            })
+            .then(bytes => context.decodeAudioData(bytes))
+            .then(buffer => reactions.set(name, buffer))
+            .catch(() => { /* The other sounds can still play. */ });
+        }
         const samples = noise.getChannelData(0);
         for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
       }
@@ -73,5 +89,30 @@ export function createBenchAudio() {
     }
   }
 
-  return {arm, play};
+  function stopReaction() {
+    reactionSource?.stop();
+    reactionSource = undefined;
+  }
+
+  function react(name) {
+    const buffer = reactions.get(name);
+    if (!isAudible() || !buffer) return;
+    stopReaction();
+    const source = context.createBufferSource();
+    const volume = context.createGain();
+    source.buffer = buffer;
+    volume.gain.value = name === 'chuckle' ? .25 : .21;
+    source.connect(volume).connect(context.destination);
+    reactionSource = source;
+    source.addEventListener('ended', () => {
+      if (reactionSource === source) reactionSource = undefined;
+    });
+    source.start();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopReaction();
+  });
+
+  return {arm, play, react};
 }

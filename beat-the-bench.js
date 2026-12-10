@@ -1,5 +1,5 @@
 import {createIllustratedCourt} from './beat-the-bench-anime.js?v=court-motion';
-import {createBenchAudio} from './beat-the-bench-audio.js?v=slap-score';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=human-reactions';
 
 const terms = {
   precedent: 'Precedent',
@@ -267,6 +267,7 @@ function resolveRound(winner, message, wrongSlap = false) {
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
   audio.play(wrongSlap ? 'miss' : winner === 'marshal' ? 'marshal-slap' : 'slap');
+  audio.react(winner === 'marshal' ? 'grunt-one' : 'grunt-two');
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;
@@ -307,6 +308,7 @@ function resolveRound(winner, message, wrongSlap = false) {
       reactionTimer = setTimeout(() => {
         if (phase !== 'ruling' || document.hidden) return;
         courtroom.pose(0, 'marshal-win');
+        audio.react('chuckle');
       }, 350);
     }, 330);
   }
