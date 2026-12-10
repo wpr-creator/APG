@@ -238,7 +238,8 @@ function renderMissedClues() {
 const dealDuration = 850;
 function marshalTime(index) {
   const normal = Math.max(4700, 8300 - index * 365) + Math.random() * 900;
-  return Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
+  const reactionTime = Math.random() < 1 / 30 ? Math.max(3000, normal * .60) : normal;
+  return reactionTime + 1250;
 }
 
 function openRound() {
