@@ -184,12 +184,6 @@ body { background: #382a24; }
 .anime-artwork[data-panel="frustrated"] { background-position: right bottom; }
 .anime-artwork[data-panel="laugh"] { background-size: cover; background-position: center; }
 
-.anime-artwork { animation: court-breathe 4.8s ease-in-out infinite alternate; }
-@keyframes court-breathe {
-  from { transform: translate(-50%, -50%) scale(1.025); }
-  to { transform: translate(-50%, -50.4%) scale(1.045); }
-}
-.anime-camera { scale: var(--camera-scale, 1); transition: scale 230ms ease-out; }
 .anime-court .court::after {
   background: radial-gradient(ellipse at 50% 46%, transparent 32%, #100816a0 100%);
   opacity: .65;

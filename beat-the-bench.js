@@ -1,4 +1,4 @@
-import {createIllustratedCourt} from './beat-the-bench-anime.js?v=marshal-reactions';
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=illustrated-poses';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=marshal-reactions';
 
 const terms = {
@@ -401,18 +401,14 @@ function resolveRound(winner, message, selectedCard) {
   const card = winningCard();
   animatePlayedCard(selectedCard ?? buttons[card]);
   if (winner === 'player') {
-    // Your hand contacts the card first while Marshall follows through and misses it.
+    // Finish the player's slap before Marshall settles back into his chair.
     const now = performance.now();
-    const progress = Math.min(.98, (now - began) / (deadline - began));
-    const peak = Math.max(.72, progress);
     const react = time => {
-      const fraction = Math.min(1, (time - now) / 360);
-      const motion = fraction < .45
-        ? progress + (peak - progress) * (fraction / .45)
-        : peak * (1 - (fraction - .45) / .55);
-      const playerReach = fraction < .38 ? fraction / .38 : 1 - .85 * ((fraction - .38) / .62);
-      courtroom.pose(motion, winner, playerReach, card);
-      if (fraction < 1) strikeFrame = requestAnimationFrame(react);
+      const elapsed = time - now;
+      const fraction = Math.min(1, elapsed / 360);
+      const playerReach = fraction < .38 ? fraction / .38 : 1 - ((fraction - .38) / .62);
+      courtroom.pose(0, winner, playerReach, card, elapsed);
+      if (elapsed < 900) strikeFrame = requestAnimationFrame(react);
     };
     strikeFrame = requestAnimationFrame(react);
   } else {
@@ -466,7 +462,7 @@ function showVerdict() {
   hand.hidden = true;
   const outcome = playerPoints === marshalPoints ? 'tie' : playerPoints > marshalPoints ? 'player' : 'marshal';
   document.body.dataset.verdict = outcome;
-  courtroom.pose(0, outcome === 'marshal' ? 'marshal-win' : outcome === 'player' ? 'player' : undefined);
+  courtroom.pose(0, outcome === 'marshal' ? 'marshal-win' : outcome === 'player' ? 'player' : undefined, 0, -1, 900);
   $('race').hidden = true;
   $('folio').textContent = 'FINAL VERDICT';
   $('case-title').textContent = playerPoints === marshalPoints ? 'The match is tied.'

@@ -1,5 +1,12 @@
 const artworkPath = 'assets/beat-the-bench/';
+const actingSheet = 'marshall-acting.jpg';
+const actingPoses = [
+  'glance-left', 'glance-right', 'study', 'alert',
+  'draw-back', 'raise-hand', 'reach', 'startled',
+  'flinch', 'wipe-brow', 'exhale', 'acknowledge'
+];
 const sheets = {
+  ...Object.fromEntries(actingPoses.map(pose => [pose, actingSheet])),
   idle: 'marshall-idle.webp',
   ponder: 'marshall-reactions.webp',
   resolve: 'marshall-reactions.webp',
@@ -35,10 +42,14 @@ export function createIllustratedCourt(scene) {
     incoming.style.zIndex = '1';
     incoming.dataset.panel = pose;
     incoming.style.backgroundImage = sheets[pose] ? 'url("' + artworkPath + sheets[pose] + '")' : '';
+    const frame = actingPoses.indexOf(pose);
+    incoming.style.backgroundSize = frame < 0 ? '' : '400% 300%';
+    incoming.style.backgroundPosition = frame < 0 ? '' :
+      (frame % 4) * 100 / 3 + '% ' + Math.floor(frame / 4) * 50 + '%';
     incoming.hidden = false;
     current = 1 - current;
     const impact = pose === 'strike' || pose === 'recoil';
-    if (reducedMotion.matches) return;
+    if (frame >= 0 || reducedMotion.matches) return;
     fade = incoming.animate([{opacity: 0}, {opacity: 1}], {
       duration: impact ? 95 : 210, easing: 'ease-out'
     });
@@ -60,18 +71,20 @@ export function createIllustratedCourt(scene) {
       fallback = 'strike';
     } else if (outcome === 'marshal') requested = 'strike';
     else if (outcome === 'player') {
-      requested = progress > .57 ? 'recoil' : 'frustrated';
-      fallback = 'recoil';
-    } else if (progress > .92) requested = 'strike';
-    else if (progress > .66) requested = 'windup';
-    else if (progress > .48) requested = 'resolve';
-    else if (progress > .12) requested = Math.floor(elapsed / 1450) % 3 === 1 ? 'idle' : 'ponder';
-    else requested = progress > 0 ? 'idle' : 'think';
+      fallback = 'frustrated';
+      requested = reducedMotion.matches ? 'acknowledge' :
+        elapsed < 120 ? 'startled' : elapsed < 270 ? 'flinch' :
+        elapsed < 550 ? 'wipe-brow' : elapsed < 900 ? 'exhale' : 'acknowledge';
+    } else if (progress > .93) requested = 'reach';
+    else if (progress > .80) requested = 'raise-hand';
+    else if (progress > .67) requested = 'draw-back';
+    else if (progress > .52) requested = 'alert';
+    else if (progress > 0 && !reducedMotion.matches) {
+      requested = ['glance-left', 'study', 'glance-right', 'study'][Math.floor(elapsed / 1050) % 4];
+    } else requested = 'think';
 
     const mood = outcome === 'player' ? 'flustered' : progress > .66 && !outcome ? 'pressure' : '';
     if (scene.dataset.mood !== mood) scene.dataset.mood = mood;
-    const scale = outcome === 'marshal' ? 1.065 : 1 + progress * .035;
-    camera.style.setProperty('--camera-scale', scale.toFixed(3));
     showPose();
     hands.dataset.side = playerReach > .04 ? playerCard < 2 ? 'left' : 'right' : '';
     const offset = playerCard === 1 ? 1 : playerCard === 2 ? -1 : 0;
