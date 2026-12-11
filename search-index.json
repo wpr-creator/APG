@@ -752,6 +752,36 @@
     "releaseControlled": false
   },
   {
+    "type": "Resource",
+    "title": "2.6 · GerryMander",
+    "url": "https://gametheorytest.com/gerry/game/",
+    "detail": "Among the Branches · LESSON 2.2 · GAME",
+    "resourceId": "u2-206-gerrymander-game",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · Red Tape",
+    "url": "bill-to-regulation.html",
+    "detail": "Among the Branches · LESSON 2.4 · GAME",
+    "resourceId": "u2-206-red-tape",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "2.6 · Beat the Bench",
+    "url": "beat-the-bench.html",
+    "detail": "Among the Branches · LESSON 2.5 · LESSON REVIEW",
+    "resourceId": "u2-206-beat-the-bench",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
     "type": "Case",
     "title": "Baker v. Carr (1962)",
     "url": "cases/baker-v-carr.html",
