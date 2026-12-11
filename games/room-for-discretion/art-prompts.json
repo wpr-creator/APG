@@ -64,5 +64,12 @@
     "generator": "Built-in image_gen",
     "localOriginal": "exec-606f4b06-0031-4c22-91e4-30b4bb75778f.png",
     "optimization": "RGBA WebP quality84; alpha preserved; original PNG local-only, WebP committed."
+  },
+  "bureaucracyEntrance": {
+    "asset": "assets/bureaucracy-entrance.webp",
+    "generator": "Built-in image_gen",
+    "prompt": "Original hand-inked editorial COMIC game sprite on transparent background. A gigantic WIDE DOUBLE ENTRANCE DOOR, front-facing orthographic, symmetrical two hinged door leaves meeting at center. Entire double door fills nearly all of a landscape 3:2 image. No surroundings, no steps, no wall or doorway frame. Left leaf hinge far left, right leaf hinge far right. Warm ivory wood and frosted glass, irregular black pen outlines and scratchy crosshatching, a little bureaucratic absurdity, matching an illustrated office adventure, no realism or 3D. On the large upper glass area paint large unmistakably legible black block lettering across both leaves exactly: ENTER THE BUREAUCRACY. Three centered lines if needed, readable from distance. No FDA lettering anywhere. Two large round GOLD brass doorknobs side by side at the center seam at 60 percent height. Transparent alpha outside the double door, very small margins. Door leaves same width, not a narrow single office door. No people, other captions or logos.",
+    "localOriginal": "exec-41b97dfe-29df-4d5f-854a-6a5819caab95.png",
+    "optimization": "WebP quality85, max1600x1200, alpha preserved; two clipped display copies animate as separate leaves."
   }
 }
