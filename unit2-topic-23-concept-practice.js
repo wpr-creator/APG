@@ -131,10 +131,10 @@
     },
     {
       lesson: "TOPIC 2.3 · DIVIDED GOVERNMENT",
-      prompt: "An outgoing president near the end of the term asks the Senate to confirm a nominee. Senators from the opposing party delay action, and the nominee is not considered. Which pair of concepts best describes the context and possible institutional result?",
-      choices: ["Lame duck and gridlock", "Reapportionment and redistricting", "Delegate representation and logrolling", "Judicial review"],
+      prompt: "An outgoing president asks the Senate to confirm a nominee, but Senate leaders wait for the next administration. Why does the outgoing president have less leverage?",
+      choices: ["Senators can wait and consider a nominee from the incoming president", "A president loses the appointment power as soon as an election ends", "The House takes over confirmations during the transition", "The courts must choose the nominee during the transition"],
       answer: 0,
-      why: "A lame duck is an outgoing president nearing the end of the term. If disagreement prevents government action, it may contribute to gridlock; opposition alone does not always produce it."
+      why: "The outgoing president still holds office. The approaching change in administration can make senators less willing to act on that president’s requests."
     },
     {
       lesson: "TOPIC 2.3 · BAKER v. CARR",

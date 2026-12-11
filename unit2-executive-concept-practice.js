@@ -604,15 +604,10 @@ window.startConceptPractice([
   {
     "sourceQuestion": null,
     "lesson": "THE PRESIDENT’S TEAM",
-    "prompt": "A president asks several departments to prepare spending plans. Their requests conflict, so a White House office helps compare them and prepares a single budget proposal. Where is that coordination most likely based?",
-    "choices": [
-      "Executive Office of the President",
-      "House Appropriations Committee",
-      "Congressional Budget Office",
-      "Government Accountability Office"
-    ],
+    "prompt": "A president needs more votes for a transportation bill. She meets with lawmakers and agrees to support a change they requested in exchange for their votes. Which tool is she using?",
+    "choices": ["Bargaining and persuasion", "An executive order", "A signing statement", "The regular veto"],
     "answer": 0,
-    "why": "The Executive Office of the President helps coordinate administration policy, including the president’s budget proposal. Congress sets appropriations."
+    "why": "The president is negotiating with lawmakers to build support. Bargaining and persuasion rely on agreement rather than a formal command."
   },
   {
     "lesson": "FEDERALIST NO. 70",
