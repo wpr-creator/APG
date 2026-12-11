@@ -4,17 +4,16 @@
 // Question 5 is divided into five targeted items. Nineteen items apply additional guided-note concepts.
 window.startConceptPractice([
   {
-    "sourceQuestion": 4,
     "lesson": "EXPANDING PRESIDENTIAL POWER",
-    "prompt": "Which change would most directly limit presidential control of domestic spending?",
+    "prompt": "A president asks for more money to expand a program, but Congress approves funding only for the existing program. What does this show?",
     "choices": [
-      "Congress restricts withholding money that it has appropriated.",
-      "The public expects more federal help during economic downturns.",
-      "International crises require more coordination by the executive.",
-      "Federal programs require more agencies to carry out national policy."
+      "Congress can limit the president’s plans through its appropriations",
+      "The president’s budget request authorizes the expansion",
+      "The courts decide how much the program receives",
+      "The Cabinet can enact the president’s proposed spending"
     ],
     "answer": 0,
-    "why": "Congress controls appropriations. Restricting impoundment limits a president’s ability to withhold money Congress has provided; the other developments can increase demands on presidential leadership."
+    "why": "The president proposes a budget. Congress decides which funds to appropriate."
   },
   {
     "sourceQuestion": "5a-veto",
@@ -95,17 +94,16 @@ window.startConceptPractice([
     "why": "Federal justices hold office during good behavior and exercise judicial review. Their decisions can influence policy long after the appointing president leaves."
   },
   {
-    "sourceQuestion": 8,
     "lesson": "BARGAINING WITH CONGRESS",
-    "prompt": "Which strategy assumes a presidential power over members of Congress that the office does not have?",
+    "prompt": "A president wants Congress to pass a proposal, but several members of the president’s own party oppose it. Why might the president need to bargain with them?",
     "choices": [
-      "Unilaterally remove legislators from their party’s general-election ballot.",
-      "Ask White House legislative aides to negotiate with congressional leaders.",
-      "Use public approval ratings to encourage lawmakers to support a proposal.",
-      "Work with leaders of the president’s party to assemble a voting coalition."
+      "Members of Congress have their own votes and political priorities",
+      "The president must obtain a court order before speaking to lawmakers",
+      "Members of the president’s party are required to vote together",
+      "The president decides which bills pass the House"
     ],
     "answer": 0,
-    "why": "The president cannot unilaterally decide which congressional candidates appear on a party’s general-election ballot. Bargaining, party cooperation, and public persuasion are available political tools."
+    "why": "The president can bargain for support, but lawmakers cast their own votes and answer to their constituents."
   },
   {
     "sourceQuestion": 10,
@@ -160,17 +158,16 @@ window.startConceptPractice([
     "why": "Executive agreements use a process different from treaties. Avoiding the treaty vote may reduce one check, although agreements still need a valid legal basis and may depend on Congress."
   },
   {
-    "sourceQuestion": 16,
     "lesson": "APPOINTMENTS AND CHECKS",
-    "prompt": "Congressional leaders oppose the president’s choice for White House chief of staff. What can they do through the appointment process?",
+    "prompt": "A president chooses a White House adviser and nominates a secretary to lead a federal department. Which choice gives the Senate a formal confirmation role?",
     "choices": [
-      "Criticize the choice, because this job does not require Senate confirmation.",
-      "Reject the nominee through a required vote in the House of Representatives.",
-      "Remove the nominee by casting a Senate vote against cloture on a bill.",
-      "Require the president to select a member of the opposition party instead."
+      "The department secretary nomination",
+      "Only the choice of White House adviser",
+      "Both choices require a confirmation vote",
+      "Both positions are filled exclusively by Congress"
     ],
     "answer": 0,
-    "why": "The chief of staff is a White House staff position, not a Senate-confirmed department head. Congress may criticize the appointment without having a confirmation vote."
+    "why": "The Senate confirms Cabinet nominees. White House advisers generally work directly for the president without Senate confirmation."
   },
   {
     "sourceQuestion": 17,
@@ -238,17 +235,16 @@ window.startConceptPractice([
     "why": "The presidency attracts nationwide attention. That platform supports agenda setting but does not give the president parliamentary control of Congress."
   },
   {
-    "sourceQuestion": 33,
     "lesson": "LIMITS ON THE VETO",
-    "prompt": "Congress passes a joint resolution proposing a constitutional amendment. What role does the president have in approving or rejecting it?",
+    "prompt": "A president announces a new policy goal in a speech. What still has to happen if achieving the goal requires a new law?",
     "choices": [
-      "The amendment proposal goes to the states without presidential approval.",
-      "The president must sign it before the states may consider ratification.",
-      "The president may veto it and require a three-fourths congressional override.",
-      "The amendment becomes law if the president leaves it unsigned for ten days."
+      "Congress must pass a bill",
+      "The president can turn the speech into a law by signing it",
+      "The Cabinet must vote to approve the speech",
+      "The Supreme Court must write the bill"
     ],
     "answer": 0,
-    "why": "The Article V amendment process does not present proposed amendments to the president for signature or veto."
+    "why": "A speech can build support for a policy, but Congress still has to pass legislation to create a new law."
   },
   {
     "sourceQuestion": 36,
@@ -329,17 +325,16 @@ window.startConceptPractice([
     "why": "Social media provides a direct and immediate channel to followers. It neither guarantees a supportive audience nor changes formal lawmaking rules."
   },
   {
-    "sourceQuestion": 48,
     "lesson": "APPOINTMENTS AND CHECKS",
-    "prompt": "Which set of positions requires Senate confirmation rather than being selected solely as White House staff?",
+    "prompt": "The Senate rejects the president’s nominee to lead a Cabinet department. Which check has the Senate used?",
     "choices": [
-      "Secretary of state, attorney general, and FBI director.",
-      "Chief of staff, press secretary, and presidential speechwriter.",
-      "Attorney general, chief of staff, and presidential speechwriter.",
-      "Secretary of state, press secretary, and presidential speechwriter."
+      "Advice and consent",
+      "The power to override a veto",
+      "Judicial review",
+      "The president’s appointment power"
     ],
     "answer": 0,
-    "why": "Department heads and the FBI director require Senate confirmation. Many close White House staff positions do not."
+    "why": "The president nominates Cabinet secretaries. The Senate can vote to confirm or reject the nominee."
   },
   {
     "sourceQuestion": 52,
@@ -576,17 +571,16 @@ window.startConceptPractice([
     "why": "The Truman steel seizure illustrates the need for a legal source of power. A crisis does not supply missing constitutional or statutory authority."
   },
   {
-    "sourceQuestion": null,
     "lesson": "THE TWENTY-SECOND AMENDMENT",
-    "prompt": "A vice president succeeds to the presidency and serves three years of the predecessor’s term. How many times may that person subsequently be elected president?",
+    "prompt": "A military crisis calls for a quick response, but the president’s plans require continued funding. How does the Constitution divide responsibility in this situation?",
     "choices": [
-      "Once, because more than two years of another president’s term were served.",
-      "Twice, because serving by succession never counts toward presidential term limits.",
-      "Three times, because the first election after succession receives an exemption.",
-      "Zero times, because succeeding to the office counts as two completed elections."
+      "The president directs military operations, while Congress controls funding",
+      "Congress directs military operations, while the president controls funding",
+      "The Cabinet can approve long-term funding without Congress",
+      "The courts direct operations and authorize military spending"
     ],
     "answer": 0,
-    "why": "The Twenty-Second Amendment permits only one election after serving more than two years of another president’s term."
+    "why": "The president is commander in chief. Congress can shape military commitments through its control of appropriations."
   },
   {
     "sourceQuestion": null,
