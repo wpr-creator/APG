@@ -10,8 +10,8 @@ test('every scene has a shipped raster and every public link uses the new main g
  for(const art of new Set(M.rooms.map(r=>r.art)))A.ok(fs.statSync(path.join(__dirname,'assets',art+'.webp')).size>1000);
  for(const name of ['lesson-2-4.html','lesson-2-6.html','lesson-2-6.html.template']){const html=fs.readFileSync(path.join(root,name),'utf8');A.match(html,/href="room-for-discretion.html"/);A.ok(!html.includes('href="bill-to-regulation.html"'));}
 });
-test('class/guest keys, early handshake, final-only report and bonus guard remain explicit',()=>{
+test('review adventure starts directly as guest without login or school reporting; bonus guard preserved',()=>{
  const fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'../..'),game=fs.readFileSync(path.join(__dirname,'game.js'),'utf8'),entry=fs.readFileSync(path.join(root,'room-for-discretion.html'),'utf8');
- A.match(game,/guest\?'rfd-guest-v1':'rfd-class-v1'/);A.match(game,/if\(guest\|\|completionSent\|\|!s.complete\|\|!M.finish\(s\).ok\)return/);A.match(entry,/type="module" src="game-completion.js"/);
+ A.match(game,/const guest=true/);A.match(game,/const key=\(\)=>'rfd-guest-v1'/);A.ok(!entry.includes('CLASS CHECK-IN'));A.ok(!entry.includes('launchChoices'));A.ok(!entry.includes('game-completion.js'));A.ok(!game.includes('recordClassroomCompletion'));A.match(entry,/<div id="playChoices">/);
  const old=fs.readFileSync(path.join(root,'games/bill-to-regulation/board-game.js'),'utf8');A.match(old,/if\(!GUEST&&!BONUS&&s.story.node==='end'/);
 });
