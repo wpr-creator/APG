@@ -57,5 +57,12 @@
     "hall-near": "Further down the same hallway, turning right toward an office door with FDA painted legibly on the actual door. No people or captions.",
     "fda-leaf": "Isolated front-facing office door leaf, transparent outside, black ink on ivory, FDA and LABELS & PACKAGING painted on frosted glass. Round gold doorknob at right, left hinges. No surrounding frame or floor. Portrait 2:3.",
     "implementation": "Optimized WebP scene images and transparent door sprite; CSS hinge rotation, forward travel, right turn and timed footsteps. Original generation PNGs local-only; shipped WebPs synchronized in Git."
+  },
+  "interiorDoor": {
+    "asset": "assets/interior-door.webp",
+    "prompt": "Create one original transparent-background sprite for a pen-and-ink comic adventure game: a single tall, closed interior government-office wooden door LEAF only, front-facing orthographic, no wall, no floor, no frame, no perspective. Warm ivory paper with lively scratchy black ink outlines, hand crosshatching and irregular cartoon details, absurd bureaucratic editorial comic style. Upper half has a blank pale frosted-glass window with no text at all, lower half wood panels. Left-side hinges and a clearly visible round brass gold doorknob on RIGHT edge about 58 percent down. Portrait aspect ratio 2:3, door fills image width and height with only a very small transparent margin. Actual alpha transparency outside the door. No people, captions, letters, office names, seals, logos, gradients, realism or 3D render. This is a generic interior doorway used for a laboratory, congressional hearing and meeting room; do not write FDA.",
+    "generator": "Built-in image_gen",
+    "localOriginal": "exec-606f4b06-0031-4c22-91e4-30b4bb75778f.png",
+    "optimization": "RGBA WebP quality84; alpha preserved; original PNG local-only, WebP committed."
   }
 }
