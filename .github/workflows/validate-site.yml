@@ -96,3 +96,6 @@ jobs:
 
       - name: Test executive branch organization and audited links
         run: node scripts/test-executive-branch-diagram.js
+
+      - name: Test Room for Discretion and preserved bonus games
+        run: node --test games/room-for-discretion/case.test.cjs games/bill-to-regulation/*.test.cjs

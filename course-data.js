@@ -147,7 +147,7 @@ window.COURSE_DATA = {
           { id: "u2-206-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
           { id: "u2-206-concept-practice", title: "Unit 2 Concept Practice", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },
           { id: "u2-206-gerrymander-game", title: "GerryMander", note: "LESSON 2.2 · GAME", url: "https://gametheorytest.com/gerry/game/" },
-          { id: "u2-206-red-tape", title: "Red Tape", note: "LESSON 2.4 · GAME", url: "bill-to-regulation.html" },
+          { id: "u2-206-red-tape", title: "Room for Discretion", note: "LESSON 2.4 · GAME", url: "room-for-discretion.html" },
           { id: "u2-206-beat-the-bench", title: "Beat the Bench", note: "LESSON 2.5 · LESSON REVIEW", url: "beat-the-bench.html" }
         ]
       },

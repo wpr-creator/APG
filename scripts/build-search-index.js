@@ -41,7 +41,7 @@ entries.push({type:'Page',title:'Powers in Motion',url:'powers-in-motion.html',
 entries.push({type:'Page',title:'2026 Midterm election results',url:'election-results-2026.html',
  detail:'School votes · San Diego · California · Governor · Congress · City · propositions'});
 entries.push({type:'Page',title:'Rotunda · daily class competition',url:'rotunda.html',detail:'Monday–Friday · Government and civics trivia · Presidents · Rights · AP concepts · Class leaderboard'});
-entries.push({type:'Page',title:'Red Tape · bureaucracy board game',url:'https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbxHjbJx5fq7kpftbCkGGuX4zE3OSL6bSQ5Wz7ZSalAlUdG85zwoEt-2YzG7HDugmz21/exec',detail:'Lesson 2.4 · Vape labeling · FDA · Rulemaking · Public comments · Inspections · Enforcement · Bill to Regulation · Law to Regulation'});
+entries.push({type:'Page',title:'Room for Discretion · bureaucracy office adventure',url:'room-for-discretion.html',detail:'Lesson 2.4 · Unit 2 Synthesis · FDA · Rulemaking · Public comments · Oversight · Iron triangles · Issue networks · Red Tape bonus'});
 const terms = new Map();
 for (const unit of context.window.APG_GLOSSARY_UNITS) for (const group of Object.values(unit.groups)) for (const [title,detail] of group) {
  if (!terms.has(title.toLowerCase())) terms.set(title.toLowerCase(),{type:'Term',title,detail,url:'course-tools.html?glossary='+encodeURIComponent(title)+'#words'});

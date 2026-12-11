@@ -49,9 +49,10 @@ function checkHeaders(directory) {
   else if(filename.endsWith('.html')) {
    const html=fs.readFileSync(filename,'utf8');
    const relativeGame=path.relative(root,filename).split(path.sep).join('/');
-   if(relativeGame==='bill-to-regulation.html'){assert(html.includes('href="lesson-2-4.html"'),'Game entrance must return to lesson');assert(html.includes('games/bill-to-regulation/board.css'),'Game entrance must use game styles');continue;}
+   if(relativeGame==='bill-to-regulation.html'){assert(html.includes('href="lesson-2-4.html"'),'Game entrance must return to lesson');assert(html.includes('room-for-discretion.html'),'Legacy school game entrance must route to the current main game');continue;}
+   if(relativeGame==='room-for-discretion.html'){assert(html.includes('href="lesson-2-4.html"'),'Office adventure must return to lesson');assert(html.includes('games/room-for-discretion/game.css'),'Office adventure must use immersive game styles');continue;}
    if(relativeGame==='games/bill-to-regulation/index.html'){assert(html.includes('href="../../lesson-2-4.html"'),'Board game must retain lesson return');assert(/href="board\.css(?:\?[^"]*)?"/.test(html),'Board game must retain immersive styles');continue;}
-   if(relativeGame==='games/bill-to-regulation/bureaucratic-simulator.html'){assert(html.includes('href="index.html"'),'End office game must return to main case');assert(/href="desk\.css(?:\?[^"]*)?"/.test(html),'Office game must retain desk styles');continue;}
+   if(relativeGame==='games/bill-to-regulation/bureaucratic-simulator.html'){assert(html.includes('href="../../room-for-discretion.html"'),'End office game must return to the main adventure');assert(/href="desk\.css(?:\?[^"]*)?"/.test(html),'Office game must retain desk styles');continue;}
    if (entry.name === 'teacher-diagrams.html') continue; // Shelved teacher tool.
    if(/http-equiv=["']refresh/i.test(html))continue;
    if (entry.name === 'harrison-briefing.html') {

@@ -88,3 +88,5 @@ header{flex-wrap:wrap}#processMeter{flex:0 0 100%;width:100%;padding-top:5px;fon
   pointer-events: none;
 }
 #courier #delivery { background: #bbb291; color: #26291b; border-color: #76684c; }
+
+#intro .adventure-return{display:block;width:fit-content;margin-top:18px;color:#e5d7b5;font:11px/1.4 ui-monospace,monospace;letter-spacing:.04em;text-decoration:underline}

@@ -43,3 +43,7 @@ The tracker is for completion credit. The game reports its finishing state from 
 `bill-to-regulation.html` offers Class check-in and Play as a guest for ordinary public visits. Keep the deployed school's `GAME_URL` pointing to that stable URL: embedded visits bypass the chooser and open the game directly, so the existing classroom handshake continues. The lesson resource now points to the public chooser; the existing direct school assignment URL remains valid. No Apps Script redeployment or broader access is needed for this change.
 
 Guest play uses `games/bill-to-regulation/?guest=1`, a separate browser save, and no period/name selection. Explicit guest mode refuses classroom completion in both the game and shared bridge, including when a school nonce arrives. The guest route is practice, without class completion credit. Keep class and guest modes separate when changing the game’s final success hook.
+
+## Room for Discretion (December 11)
+
+The existing school GAME_URL may remain `bill-to-regulation.html`: that stable alias now preserves query/hash and redirects to the new `room-for-discretion.html` main adventure. The same assignment ID and server duplicate protection remain; students with an existing completion for that assignment do not gain a second row. New main registers the wrapper handshake early and reports only after every encounter, five-stage ordering and two saved explanations. Guest is isolated. Bonus Red Tape (`bonus=1`) does not report completion. No Apps Script deployment, roster or student-record change is part of this release.
