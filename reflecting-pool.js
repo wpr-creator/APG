@@ -105,16 +105,8 @@ function renderOptions() {
 
 function selectedPractice() {
   if (isSynthesis) {
-    const groups = lessons.filter(lesson => lesson.unit === 2).map(lesson => practices[lesson.practice]);
-    const questions = [...groups.flat(), ...synthesisQuestions];
-    let offset = 0;
-    const lessonRanges = groups.map(group => {
-      const indices = group.map((_, index) => offset + index);
-      offset += group.length;
-      return indices;
-    });
-    return {key: synthesisPractice, questions, lesson: null, mode: 'unit-review',
-      limit: 3 * groups.length + synthesisQuestions.length, lessonRanges, synthesisStart: offset};
+    return {key: synthesisPractice, questions: synthesisQuestions, lesson: null,
+      mode: 'unit-review', limit: synthesisQuestions.length};
   }
   const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
   const selected = lessons.filter(lesson => document.querySelector(`[name=lesson][value="${lesson.id}"]`)?.checked);
@@ -347,10 +339,7 @@ function renderQuestion() {
 function newAttempt(missed = null) {
   reviewingRecall = Boolean(missed);
   const indices = selection.questions.map((_, index) => index);
-  const sample = selection.mode === 'unit-review'
-    ? [...selection.lessonRanges.flatMap(group => shuffle(group).slice(0, 3)), ...indices.slice(selection.synthesisStart)]
-    : indices;
-  const order = shuffle(missed ?? sample).slice(0, selection.limit);
+  const order = shuffle(missed ?? indices).slice(0, selection.limit);
   session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
   for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
   persist();
@@ -522,7 +511,7 @@ async function loadQuestions() {
   if (isSynthesis) files.push('pool-synthesis.json');
   $('#core-mode').checked = true;
   [bank, practices, extended, recall, lessons, synthesisQuestions] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + '?v=unit2-synthesis', {cache: 'no-cache'});
+    const response = await fetch(file + (file === 'pool-synthesis.json' ? '?v=unit2-ap-synthesis' : '?v=unit2-synthesis'), {cache: 'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     return response.json();
   }));

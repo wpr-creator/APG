@@ -55,6 +55,8 @@ for (const lesson of lessons) {
 console.log('Published practice shortcuts link to distinct banks; the two split sets preserve all 42 original questions.');
 
 const synthesis = JSON.parse(fs.readFileSync('pool-synthesis.json', 'utf8'));
-assert.equal(synthesis.length, 5);
+assert.equal(synthesis.length, 20);
+assert.equal(new Set(synthesis.map(q => q.prompt)).size, 20);
+assert(synthesis.every(q => !q.table && !q.source && !q.image && q.prompt.length <= 240));
 assert(synthesis.every(q => q.unit === 2 && q.choices.length === 4 && q.choices.includes(q.correct)));
 assert(fs.readFileSync('lesson-2-6.html','utf8').includes('href="reflecting-pool.html?practice=unit2-synthesis-concept-practice"'));

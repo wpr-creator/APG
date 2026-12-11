@@ -2,66 +2,261 @@
   {
     "unit": 2,
     "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
-    "prompt": "A president vetoes a bill. Which action would allow Congress to enact it anyway?",
-    "correct": "Override the veto with two-thirds in each chamber.",
+    "prompt": "An industry association sends safety research to an agency and urges a congressional committee to support a proposed rule. What role is the association playing?",
+    "correct": "Providing information and lobbying",
     "choices": [
-      "Override the veto with two-thirds in each chamber.",
-      "Pass the bill again by a simple majority.",
-      "Ask the Supreme Court to sign the bill.",
-      "Have the Senate confirm the bill."
+      "Providing information and lobbying",
+      "Appropriating the agency’s funding",
+      "Issuing a binding regulation",
+      "Deciding whether the rule is constitutional"
     ],
-    "why": "The Constitution allows Congress to override a presidential veto with a two-thirds vote in each chamber."
+    "why": "An interest group can give lawmakers and agencies information and press for a policy. The government institutions make the official decisions."
   },
   {
     "unit": 2,
     "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
-    "prompt": "An agency issues a regulation that exceeds the authority Congress gave it. How can a federal court check the agency in a proper case?",
-    "correct": "Set aside the regulation for exceeding statutory authority.",
+    "prompt": "A congressional committee supports an agency’s plan to inspect more freight carriers. Which action by Congress would most directly expand the agency’s capacity?",
+    "correct": "Enact additional inspection funding",
     "choices": [
-      "Set aside the regulation for exceeding statutory authority.",
-      "Amend the statute to expand the agency’s authority.",
-      "Reduce the agency’s budget for the next fiscal year.",
-      "Replace the administrator with a judge."
+      "Enact additional inspection funding",
+      "Schedule individual inspections",
+      "Issue a regulation on inspection intervals",
+      "Decide an appeal from a freight carrier"
     ],
-    "why": "A federal court can review agency action and set aside a rule that exceeds the agency’s statutory authority."
+    "why": "Congress can expand what an agency can do by appropriating money or granting authority in law."
   },
   {
     "unit": 2,
     "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
-    "prompt": "The president nominates a federal judge. Which institution can block the appointment by withholding consent?",
-    "correct": "The Senate",
+    "prompt": "Transit operators, a transportation committee, and a safety agency repeatedly work together on the same regulations. Which model best explains this relationship?",
+    "correct": "Iron triangle",
     "choices": [
-      "The Senate",
-      "The House of Representatives",
-      "The Supreme Court",
-      "The Cabinet"
+      "Iron triangle",
+      "Judicial review",
+      "Separation of powers among the three branches",
+      "Bicameralism"
     ],
-    "why": "The Senate has the constitutional role of providing advice and consent on federal judicial nominations."
+    "why": "An iron triangle connects an interest group, a congressional committee, and a federal agency that regularly shape policy in the same area."
   },
   {
     "unit": 2,
     "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
-    "prompt": "A court rules that a statutory provision violates the Constitution. Which response is available to Congress if it wants to pursue the same policy goal?",
-    "correct": "Pass a revised law that addresses the constitutional problem.",
+    "prompt": "An agency currently receives $100 million. The president requests $70 million next year, but Congress passes and the president signs a bill funding it at $95 million. Which conclusion follows?",
+    "correct": "The agency received a smaller cut than the president requested",
     "choices": [
-      "Pass a revised law that addresses the constitutional problem.",
-      "Order the court to reverse its judgment.",
-      "Override the judgment by a two-thirds vote.",
-      "Instruct the president to treat the judgment as a veto."
+      "The agency received a smaller cut than the president requested",
+      "Congress enacted the entire proposed cut",
+      "The agency received more than its current funding",
+      "The president’s request determines what the agency can spend"
     ],
-    "why": "Congress can revise a law to pursue its policy within constitutional limits. A court judgment is not a presidential veto."
+    "why": "The enacted cut is $5 million. The president requested a $30 million cut. Congress can choose a different amount through appropriations."
   },
   {
     "unit": 2,
     "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
-    "prompt": "Congress wants an agency to spend less on a program next year. Which direct tool can Congress use?",
-    "correct": "Limit funding in an appropriations law.",
+    "prompt": "An audit finds that a benefits program sent duplicate payments. What is the most direct step the president can take through the executive branch?",
+    "correct": "Direct the department secretary to develop better payment controls",
     "choices": [
-      "Limit funding in an appropriations law.",
-      "Issue a presidential executive order.",
-      "Rewrite the agency’s rule by court order.",
-      "Have a committee cancel the program by press release."
+      "Direct the department secretary to develop better payment controls",
+      "Call a congressional hearing on the payments",
+      "Amend the statute by executive order",
+      "Order the Supreme Court to review the audit"
     ],
-    "why": "Congress can shape agency operations by changing how much money it appropriates and attaching lawful spending conditions."
+    "why": "The president can direct department leadership to improve administration within existing law."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A program’s payment error rate rose from 3% to 8%. A congressional committee wants to find out why. Which action would best serve that goal?",
+    "correct": "Request records and question the agency director at a hearing",
+    "choices": [
+      "Request records and question the agency director at a hearing",
+      "Issue detailed payment instructions directly to caseworkers",
+      "Decide which recipients must repay benefits",
+      "Require the president to replace the director without a vote"
+    ],
+    "why": "Hearings and records requests let Congress investigate agency performance without taking over daily administration."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Congress passes a law requiring agencies to consider qualified small firms when awarding contracts. How does that law shape the bureaucracy?",
+    "correct": "It sets a standard agencies must follow in procurement",
+    "choices": [
+      "It sets a standard agencies must follow in procurement",
+      "It authorizes each agency to decide whether the law applies",
+      "It transfers contract decisions to federal judges",
+      "It lets the president change appropriations by regulation"
+    ],
+    "why": "Congress can make agencies accountable to broader groups by setting requirements for how agencies carry out federal programs."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A dispute turns on whether a federal law conflicts with the Constitution. Which constitutional provision places cases arising under the Constitution within federal judicial power?",
+    "correct": "Article III",
+    "choices": [
+      "Article III",
+      "Article V",
+      "The Necessary and Proper Clause",
+      "The Origination Clause"
+    ],
+    "why": "Article III extends federal judicial power to cases arising under the Constitution. A court must still have jurisdiction over the particular dispute."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Hamilton argues in Federalist No. 78 that judges should follow the Constitution when a statute conflicts with it. Which decision illustrates that principle?",
+    "correct": "Marbury v. Madison",
+    "choices": [
+      "Marbury v. Madison",
+      "Shaw v. Reno",
+      "Baker v. Carr",
+      "Wesberry v. Sanders"
+    ],
+    "why": "Marbury established that the Supreme Court can decline to apply a federal statute that conflicts with the Constitution."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Congress passes a law and the president enforces it. In a proper case, a court sets it aside for violating the Constitution. Which idea from Federalist No. 51 helps explain the arrangement?",
+    "correct": "Government institutions can restrain one another",
+    "choices": [
+      "Government institutions can restrain one another",
+      "Congress can delegate all its responsibilities to the president",
+      "The courts must follow every law Congress passes",
+      "Each branch has equal authority to pass laws"
+    ],
+    "why": "Dividing power and giving institutions checks helps prevent one branch from exercising unchecked authority."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A court reviewing a search applies the same rule it used in an earlier case with materially similar facts. Which principle guides the decision?",
+    "correct": "Stare decisis",
+    "choices": [
+      "Stare decisis",
+      "Judicial appointments",
+      "Original jurisdiction",
+      "Executive discretion"
+    ],
+    "why": "Stare decisis is the practice of following applicable precedent when deciding later cases."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A justice keeps an established rule even though she might have decided the first case differently. What value does her decision protect?",
+    "correct": "Predictability across similar cases",
+    "choices": [
+      "Predictability across similar cases",
+      "Presidential control of the courts",
+      "Congressional control over the outcome",
+      "Automatic reversal of precedent"
+    ],
+    "why": "Following precedent helps people anticipate how courts will apply the law and promotes similar treatment of similar cases."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Two justices retire, and their replacements take a different approach to interpreting the Constitution. What could this change make more likely?",
+    "correct": "A different majority may reconsider a precedent in a later case",
+    "choices": [
+      "A different majority may reconsider a precedent in a later case",
+      "Existing decisions expire when a justice retires",
+      "The Senate can now reverse a previous ruling by vote",
+      "The president can direct the Court to grant a particular appeal"
+    ],
+    "why": "Appointments can change which legal views command a majority. Existing precedent remains in effect unless a later decision changes it."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A court orders a local office to stop using an unlawful policy. The office ignores the order until federal officials enforce it. Which limit on courts does this illustrate?",
+    "correct": "They rely on other officials to carry out their rulings",
+    "choices": [
+      "They rely on other officials to carry out their rulings",
+      "They may review only actions by Congress",
+      "They need permission from the affected office to issue rulings",
+      "They can enforce an order only by writing a new law"
+    ],
+    "why": "Courts can order remedies, but they rely on other officials to implement or enforce them."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "An advocacy group wants a future Supreme Court to reconsider a ruling. Which action gives it an indirect route to that goal?",
+    "correct": "Support candidates who would nominate or confirm justices with its legal views",
+    "choices": [
+      "Support candidates who would nominate or confirm justices with its legal views",
+      "Ask the president to reverse the ruling by executive order",
+      "Ask the House to appoint a new justice",
+      "Petition the Senate to overturn the ruling by simple majority"
+    ],
+    "why": "Advocacy can influence elections, presidential nominations, and Senate confirmations. Any reconsideration still requires a later case."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Congress wants to change which kinds of lower-court cases can be appealed to the Supreme Court. Which power is Congress considering?",
+    "correct": "Changing the Court’s appellate jurisdiction by law within constitutional limits",
+    "choices": [
+      "Changing the Court’s appellate jurisdiction by law within constitutional limits",
+      "Changing a federal court’s final decision by resolution",
+      "Directing justices how to vote on pending appeals",
+      "Removing the Court’s constitutional original jurisdiction by committee vote"
+    ],
+    "why": "Congress can regulate appellate jurisdiction within constitutional limits. That is different from deciding cases or rewriting the Court’s constitutional original jurisdiction."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "The Supreme Court rules that a policy violates the Constitution itself. Supporters want to change the constitutional rule for future cases. What route can they pursue?",
+    "correct": "Propose and seek ratification of a constitutional amendment",
+    "choices": [
+      "Propose and seek ratification of a constitutional amendment",
+      "Pass the same statute again by simple majority",
+      "Ask the president to veto the court decision",
+      "Have an agency reinterpret the ruling through a regulation"
+    ],
+    "why": "An amendment can change the constitutional text that courts apply. Repassing a law does not by itself change the constitutional rule."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "A justice favors leaving a recent precedent in place because it still provides a workable rule. Another justice wants the Court to overrule it. What question are they debating?",
+    "correct": "How much weight the Court should give precedent",
+    "choices": [
+      "How much weight the Court should give precedent",
+      "Whether the Senate should run federal trials",
+      "Whether federal agencies need appropriations",
+      "How to divide military command between the branches"
+    ],
+    "why": "The disagreement concerns when the Court should exercise restraint by following precedent and when it should reconsider an earlier decision."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "The president asks departments to review outdated regulations. Who would generally draft and issue any revisions within the authority granted by law?",
+    "correct": "The agencies responsible for the regulations",
+    "choices": [
+      "The agencies responsible for the regulations",
+      "Congressional party leaders",
+      "The federal courts hearing unrelated cases",
+      "The White House press office"
+    ],
+    "why": "The president can set priorities, while authorized agencies use the required rulemaking process to revise their regulations."
+  },
+  {
+    "unit": 2,
+    "lesson": "UNIT 2 SYNTHESIS · INTERACTIONS AMONG BRANCHES",
+    "prompt": "Congress requires safer school buses and leaves the inspection details to a federal agency. The agency publishes proposed inspection rules and invites public comments. What is the agency doing?",
+    "correct": "Using delegated discretion to develop rules that implement the law",
+    "choices": [
+      "Using delegated discretion to develop rules that implement the law",
+      "Making a new statute through notice and comment",
+      "Deciding a constitutional challenge to the law",
+      "Appropriating funds for school districts"
+    ],
+    "why": "The agency is filling in details within the law Congress passed. Public comments can inform the final rule."
   }
 ]
