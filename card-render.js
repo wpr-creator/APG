@@ -83,7 +83,7 @@ const UNIT_THEMES = {
 function renderDocsPage(opts) {
   const { unit, heroId, gridId, eyebrow, pageTitle } = opts;
   const theme = UNIT_THEMES[unit];
-  const docs = REQUIRED_DOCS.filter(d => d.unit === unit);
+  const docs = REQUIRED_DOCS.filter(d => d.unit === unit || d.additionalUnits?.includes(unit));
 
   const heroEl = document.getElementById(heroId);
   if (heroEl) {
@@ -108,7 +108,7 @@ function renderDocsPage(opts) {
           <div style="background:${theme.headerBg};${theme.headerBorderBottom ? 'border-bottom:' + theme.headerBorderBottom + ';' : ''}padding:18px 20px;">
             <div style="font-size:26px;margin-bottom:6px;">${d.icon}</div>
             <div style="font-family:${theme.headingFont};font-size:15px;font-weight:${theme.headingWeight};text-transform:${theme.headingTransform};color:${theme.cardTitleColor};margin-bottom:3px;">${d.title}</div>
-            <div style="font-size:10px;color:${theme.cardMetaColor};font-family:'JetBrains Mono',monospace;">${d.author} · ${d.year}${d.tag ? " · " + d.tag : ""}</div>
+            <div style="font-size:10px;color:${theme.cardMetaColor};font-family:var(--type-label);">${d.author} · ${d.year}${d.tag ? " · " + d.tag : ""}</div>
           </div>
           <div style="padding:14px 16px;">
             <div style="font-size:12px;line-height:1.7;color:${theme.cardBodyColor};margin-bottom:10px;">${d.blurb}</div>
@@ -146,7 +146,7 @@ function renderCasesPage(opts) {
       <a href="/APG/${c.file}" style="text-decoration:none;">
         <div style="background:${theme.cardBg};border:1px solid ${theme.cardBorder};border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);display:grid;grid-template-columns:72px 1fr;transition:box-shadow 0.15s,border-color 0.15s;" onmouseover="this.style.borderColor='${theme.cardHoverBorder}';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.12)'" onmouseout="this.style.borderColor='${theme.cardBorder}';this.style.boxShadow='0 1px 4px rgba(0,0,0,0.06)'">
           <div style="background:${theme.caseBadgeBg};padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:${theme.caseBadgeDate};">${c.year}</div>
+            <div style="font-family:var(--type-label);font-size:13px;font-weight:600;color:${theme.caseBadgeDate};">${c.year}</div>
             <div style="font-size:8px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:4px;line-height:1.3;">${c.tag}</div>
           </div>
           <div style="padding:13px 15px;">

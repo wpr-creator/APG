@@ -17,7 +17,7 @@
     const title = document.createElement('h3');
     title.textContent = entry.title;
     const detail = document.createElement('p');
-    detail.textContent = isCases ? entry.tag : entry.author;
+    detail.textContent = isCases ? entry.tag : [entry.author, entry.tag].filter(Boolean).join(" · ");
     copy.append(title, detail);
 
     const arrow = document.createElement('span');
@@ -37,7 +37,7 @@
 
   for (const unit of window.COURSE_DATA.units) {
     const number = Number(unit.id.split('-').at(-1));
-    const readings = ordered.filter(entry => entry.unit === number || (isCases && entry.additionalUnits?.includes(number)));
+    const readings = ordered.filter(entry => entry.unit === number || entry.additionalUnits?.includes(number));
     if (!readings.length) continue;
 
     const section = document.createElement('section');
