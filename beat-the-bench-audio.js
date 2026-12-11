@@ -78,6 +78,9 @@ export function createBenchAudio() {
       knock(at + .065, .075, pitch, pitch, .15);
       knock(at + .15, .10, pitch * 1.5, pitch * 1.5, .24);
       paper(at + .20, .065, 2100, .12);
+    } else if (cue === 'grief') {
+      paper(at, .046, 570, .26);
+      knock(at, .045, 142, 88, .29);
     } else if (cue === 'marshal-slap') {
       paper(at, .30, 1600, .10);
       paper(at, .21, 650, .09);
@@ -99,14 +102,14 @@ export function createBenchAudio() {
     reactionSource = undefined;
   }
 
-  function react(name) {
+  function react(name, level = name === 'chuckle' ? .25 : .21) {
     const buffer = reactions.get(name);
     if (!isAudible() || !buffer) return;
     stopReaction();
     const source = context.createBufferSource();
     const volume = context.createGain();
     source.buffer = buffer;
-    volume.gain.value = name === 'chuckle' ? .25 : .21;
+    volume.gain.value = level;
     source.connect(volume).connect(context.destination);
     reactionSource = source;
     source.addEventListener('ended', () => {

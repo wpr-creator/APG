@@ -1,11 +1,17 @@
 const artworkPath = 'assets/beat-the-bench/';
 const actingSheet = 'marshall-acting.jpg';
+const recoilSheet = 'marshall-recoil-sequence.jpg';
+const recoilFrames = Array.from({length: 12}, (_, index) => 'recoil-' + index);
+// Brief anticipation and recoil, then slower follow-through as he settles.
+const recoilStarts = [0, 55, 115, 175, 240, 320, 415, 510, 615, 735, 880, 1030];
+
 const actingPoses = [
   'glance-left', 'glance-right', 'study', 'alert',
   'draw-back', 'raise-hand', 'reach', 'startled',
   'flinch', 'wipe-brow', 'exhale', 'acknowledge'
 ];
 const sheets = {
+  ...Object.fromEntries(recoilFrames.map(pose => [pose, recoilSheet])),
   ...Object.fromEntries(actingPoses.map(pose => [pose, actingSheet])),
   idle: 'marshall-idle.webp',
   ponder: 'marshall-reactions.webp',
@@ -42,7 +48,7 @@ export function createIllustratedCourt(scene) {
     incoming.style.zIndex = '1';
     incoming.dataset.panel = pose;
     incoming.style.backgroundImage = sheets[pose] ? 'url("' + artworkPath + sheets[pose] + '")' : '';
-    const frame = actingPoses.indexOf(pose);
+    const frame = sheets[pose] === recoilSheet ? recoilFrames.indexOf(pose) : actingPoses.indexOf(pose);
     incoming.style.backgroundSize = frame < 0 ? '' : '400% 300%';
     incoming.style.backgroundPosition = frame < 0 ? '' :
       (frame % 4) * 100 / 3 + '% ' + Math.floor(frame / 4) * 50 + '%';
@@ -71,10 +77,9 @@ export function createIllustratedCourt(scene) {
       fallback = 'strike';
     } else if (outcome === 'marshal') requested = 'strike';
     else if (outcome === 'player') {
-      fallback = 'frustrated';
+      fallback = loaded.has(actingSheet) ? 'acknowledge' : 'recoil';
       requested = reducedMotion.matches ? 'acknowledge' :
-        elapsed < 120 ? 'startled' : elapsed < 270 ? 'flinch' :
-        elapsed < 550 ? 'wipe-brow' : elapsed < 900 ? 'exhale' : 'acknowledge';
+        recoilFrames[Math.max(0, recoilStarts.findLastIndex(start => elapsed >= start))];
     } else if (progress > .93) requested = 'reach';
     else if (progress > .80) requested = 'raise-hand';
     else if (progress > .67) requested = 'draw-back';
@@ -92,5 +97,5 @@ export function createIllustratedCourt(scene) {
     hands.style.setProperty('--reach-x', offset * playerReach * 9 + 'vw');
   }
 
-  return {pose};
+  return {pose, recoilDuration: recoilStarts.at(-1)};
 }

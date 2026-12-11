@@ -1,5 +1,5 @@
-import {createIllustratedCourt} from './beat-the-bench-anime.js?v=illustrated-poses';
-import {createBenchAudio} from './beat-the-bench-audio.js?v=marshal-reactions';
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil';
 
 const terms = {
   precedent: 'Precedent',
@@ -108,7 +108,7 @@ let deck, round, unlimited, phase = 'intro', began, deadline, dealUntil;
 let playerPoints, marshalPoints, frame, strikeFrame, hiddenAt;
 let buttons = [];
 let results = [];
-let dragged, playedCard, nextDeal, feedbackUntil, nextPulse, reactionTimer;
+let dragged, playedCard, nextDeal, feedbackUntil, nextPulse, reactionTimer, choosingCue;
 const pile = $('play-pile');
 const courtroom = createIllustratedCourt($('court-scene'));
 
@@ -287,6 +287,7 @@ function revealRound() {
   const readingAllowance = Math.max(0, clue.split(/\s+/).length - 16) * 160;
   deadline = began + marshalTime(round) + readingAllowance;
   nextPulse = began + 340;
+  choosingCue = 0;
   frame = requestAnimationFrame(tick);
 }
 
@@ -311,6 +312,13 @@ function tick(now) {
   if (now >= nextPulse) {
     audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
     nextPulse = now + 670 - 310 * progress;
+  }
+  if (progress >= .72 && choosingCue < 2) {
+    choosingCue = 2;
+    audio.react('grunt-two', .10);
+  } else if (progress >= .39 && choosingCue === 0) {
+    choosingCue = 1;
+    audio.react(round % 2 ? 'grunt-one' : 'chuckle', .10);
   }
   courtroom.pose(progress, undefined, 0, -1, now - began);
   frame = requestAnimationFrame(tick);
@@ -403,12 +411,17 @@ function resolveRound(winner, message, selectedCard) {
   if (winner === 'player') {
     // Finish the player's slap before Marshall settles back into his chair.
     const now = performance.now();
+    let sighed = false;
     const react = time => {
       const elapsed = time - now;
       const fraction = Math.min(1, elapsed / 360);
       const playerReach = fraction < .38 ? fraction / .38 : 1 - ((fraction - .38) / .62);
       courtroom.pose(0, winner, playerReach, card, elapsed);
-      if (elapsed < 900) strikeFrame = requestAnimationFrame(react);
+      if (elapsed >= 735 && !sighed) {
+        sighed = true;
+        audio.play('grief');
+      }
+      if (elapsed < courtroom.recoilDuration) strikeFrame = requestAnimationFrame(react);
     };
     strikeFrame = requestAnimationFrame(react);
   } else {
@@ -462,7 +475,7 @@ function showVerdict() {
   hand.hidden = true;
   const outcome = playerPoints === marshalPoints ? 'tie' : playerPoints > marshalPoints ? 'player' : 'marshal';
   document.body.dataset.verdict = outcome;
-  courtroom.pose(0, outcome === 'marshal' ? 'marshal-win' : outcome === 'player' ? 'player' : undefined, 0, -1, 900);
+  courtroom.pose(0, outcome === 'marshal' ? 'marshal-win' : outcome === 'player' ? 'player' : undefined, 0, -1, courtroom.recoilDuration);
   $('race').hidden = true;
   $('folio').textContent = 'FINAL VERDICT';
   $('case-title').textContent = playerPoints === marshalPoints ? 'The match is tied.'
