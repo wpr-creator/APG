@@ -1,5 +1,5 @@
-import {createIllustratedCourt} from './beat-the-bench-anime.js?v=court-motion';
-import {createBenchAudio} from './beat-the-bench-audio.js?v=human-reactions';
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=marshal-reactions';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=marshal-reactions';
 
 const terms = {
   precedent: 'Precedent',
@@ -173,6 +173,7 @@ function moveCard(event) {
   const rect = pile.getBoundingClientRect();
   const over = event.clientX >= rect.left && event.clientX <= rect.right &&
     event.clientY >= rect.top && event.clientY <= rect.bottom;
+  pile.classList.toggle('drag-target', dragged.moved);
   pile.classList.toggle('receiving', dragged.moved && over);
 }
 
@@ -180,7 +181,7 @@ function clearDrag() {
   if (!dragged) return;
   dragged.card.classList.remove('card-held');
   dragged.ghost.remove();
-  pile.classList.remove('receiving');
+  pile.classList.remove('receiving', 'drag-target');
   dragged = null;
 }
 
@@ -311,7 +312,7 @@ function tick(now) {
     audio.play(progress > .7 ? 'pulse-urgent' : 'pulse');
     nextPulse = now + 670 - 310 * progress;
   }
-  courtroom.pose(progress);
+  courtroom.pose(progress, undefined, 0, -1, now - began);
   frame = requestAnimationFrame(tick);
 }
 
@@ -366,7 +367,8 @@ function resolveRound(winner, message, selectedCard) {
   pile.dataset.state = winner;
   document.body.classList.remove('bench-urgent');
   audio.play(wrongSlap ? 'miss' : winner === 'marshal' ? 'marshal-slap' : 'slap');
-  audio.react(winner === 'marshal' ? 'grunt-one' : 'grunt-two');
+  audio.react(winner === 'marshal' || playerPoints % 2 ? 'grunt-one' : 'grunt-two');
+  if (winner === 'player') audio.play('correct', playerPoints % 3);
   cancelAnimationFrame(frame);
   if (winner === 'player') playerPoints++;
   else marshalPoints++;

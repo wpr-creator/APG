@@ -315,3 +315,68 @@ body[data-verdict] .round-strip li {
   from { opacity: .75; scale: .82; }
   to { opacity: 0; scale: 1.45; }
 }
+
+/* The card target is visible only while dragging. Landing keeps its impact rays. */
+.anime-court .play-pile,
+.anime-court .play-pile:is([data-state="player"], [data-state="marshal"]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.play-pile span { opacity: 0; }
+.anime-court .play-pile.drag-target { background: #741d32; border: 2px dashed #ffd790; }
+.anime-court .play-pile.drag-target.receiving { background: #ffe1a8; }
+.play-pile.drag-target span { opacity: 1; }
+
+.marshall-reactions {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-mood="pressure"] .marshall-reactions,
+[data-mood="flustered"] .marshall-reactions { visibility: visible; }
+.marshall-alert, .marshall-sweat { position: absolute; opacity: 0; }
+.marshall-alert {
+  top: 22%; left: 59%;
+  padding: .04em .29em;
+  color: #582032; background: #fff0c9;
+  border: 2px solid #2f1b2b;
+  border-radius: 50%;
+  font: 800 clamp(1.25rem, 3vw, 2rem) system-ui, sans-serif;
+  rotate: 13deg;
+}
+.marshall-sweat {
+  top: 31%; left: 60%; width: .62rem; height: .9rem;
+  border: 2px solid #23334c;
+  border-radius: 70% 22% 65% 65%;
+  background: #a8e4ef;
+  box-shadow: inset 2px 0 #edfaff;
+}
+.marshall-sweat:nth-of-type(2) { left: 56%; top: 23%; animation-delay: 85ms; }
+.marshall-sweat:nth-of-type(3) { left: 62%; top: 27%; animation-delay: 145ms; }
+[data-mood="pressure"] .marshall-sweat:first-of-type { animation: sweat-flick 950ms ease-out .1s 2; }
+[data-mood="flustered"] .marshall-sweat { animation-name: sweat-flick; animation-duration: 840ms; animation-timing-function: ease-out; }
+[data-mood="flustered"] .marshall-alert { animation: marshal-surprise 920ms ease-out both; }
+[data-mood="flustered"] .anime-camera { animation: marshal-jolt 480ms ease-out; }
+@keyframes sweat-flick {
+  0% { opacity: 0; transform: translate(-.55rem, .35rem) rotate(25deg) scale(.65); }
+  18%, 50% { opacity: 1; }
+  100% { opacity: 0; transform: translate(1.3rem, 1.5rem) rotate(48deg); }
+}
+@keyframes marshal-surprise {
+  0% { opacity: 0; scale: .55; }
+  18% { opacity: 1; scale: 1.18; }
+  42%, 72% { opacity: 1; scale: 1; }
+  100% { opacity: 0; }
+}
+@keyframes marshal-jolt {
+  28% { transform: translate(.45rem, -.4rem) rotate(.45deg); }
+  59% { transform: translate(-.2rem, .12rem) rotate(-.22deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anime-artwork, [data-mood="flustered"] .anime-camera,
+  [data-mood] .marshall-reactions :is(.marshall-alert, .marshall-sweat) { animation: none; }
+  .anime-camera { transition: none; }
+}

@@ -10,6 +10,7 @@ const sheets = {
 
 export function createIllustratedCourt(scene) {
   const camera = scene.querySelector('.anime-camera');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hands = scene.querySelector('.anime-hands');
   const firstPanel = camera.firstElementChild;
   const nextPanel = firstPanel.cloneNode();
@@ -37,6 +38,7 @@ export function createIllustratedCourt(scene) {
     incoming.hidden = false;
     current = 1 - current;
     const impact = pose === 'strike' || pose === 'recoil';
+    if (reducedMotion.matches) return;
     fade = incoming.animate([{opacity: 0}, {opacity: 1}], {
       duration: impact ? 95 : 210, easing: 'ease-out'
     });
@@ -51,7 +53,7 @@ export function createIllustratedCourt(scene) {
     }).catch(() => {});
   }
 
-  function pose(progress, outcome, playerReach = 0, playerCard = -1) {
+  function pose(progress, outcome, playerReach = 0, playerCard = -1, elapsed = 0) {
     fallback = 'think';
     if (outcome === 'marshal-win' || outcome === 'marshal-recover') {
       requested = outcome === 'marshal-win' ? 'laugh' : 'recover';
@@ -63,9 +65,11 @@ export function createIllustratedCourt(scene) {
     } else if (progress > .92) requested = 'strike';
     else if (progress > .66) requested = 'windup';
     else if (progress > .48) requested = 'resolve';
-    else if (progress > .23) requested = 'ponder';
+    else if (progress > .12) requested = Math.floor(elapsed / 1450) % 3 === 1 ? 'idle' : 'ponder';
     else requested = progress > 0 ? 'idle' : 'think';
 
+    const mood = outcome === 'player' ? 'flustered' : progress > .66 && !outcome ? 'pressure' : '';
+    if (scene.dataset.mood !== mood) scene.dataset.mood = mood;
     const scale = outcome === 'marshal' ? 1.065 : 1 + progress * .035;
     camera.style.setProperty('--camera-scale', scale.toFixed(3));
     showPose();

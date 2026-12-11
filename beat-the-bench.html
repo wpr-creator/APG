@@ -8,8 +8,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="course-fonts.css">
   <link rel="preload" href="assets/beat-the-bench/courtroom-anime.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="beat-the-bench.css?v=card-impact">
-  <script type="module" src="beat-the-bench.js?v=card-impact"></script>
+  <link rel="stylesheet" href="beat-the-bench.css?v=marshal-reactions">
+  <script type="module" src="beat-the-bench.js?v=marshal-reactions"></script>
 </head>
 <body class="anime-court">
 <a class="skip-link" href="#bench">Skip to game</a>
@@ -24,20 +24,24 @@
         <div class="anime-camera">
           <div class="anime-artwork" data-panel="think"></div>
         </div>
+        <div class="marshall-reactions">
+          <span class="marshall-alert">!</span>
+          <i class="marshall-sweat"></i><i class="marshall-sweat"></i><i class="marshall-sweat"></i>
+        </div>
         <div class="anime-hands">
           <span class="anime-arm anime-arm-left"></span>
           <span class="anime-arm anime-arm-right"></span>
         </div>
       </div>
     </div>
-    <div id="play-pile" class="play-pile" aria-hidden="true"><span>PLAY PILE</span><b>♦</b></div>
+    <div id="play-pile" class="play-pile" aria-hidden="true"><span>DROP CARD</span></div>
     <div class="docket">
       <div class="score" aria-label="Score"><span>You <b id="player-score">0</b></span><span>Marshall <b id="marshal-score">0</b></span></div>
       <ol class="round-strip" id="round-strip" aria-label="Round results" hidden></ol>
       <div class="slip" id="slip">
         <p class="folio" id="folio">THE DOCKET</p>
         <h2 id="case-title">Court is in session.</h2>
-        <p id="clue">When the case flips, slap the matching term before Marshall. Tap or click a card, drag it to the pile, or press 1–4. A wrong slap gives Marshall the point. He gets faster as the docket goes on.</p>
+        <p id="clue">When the case flips, slap the matching term before Marshall. Tap or click a card, drag it to the drop target, or press 1–4. A wrong slap gives Marshall the point. He gets faster as the docket goes on.</p>
         <p id="ruling" hidden></p>
       </div>
       <div class="race" id="race" hidden aria-hidden="true"><span>Marshall’s reach</span><div><i id="reach"></i></div></div>

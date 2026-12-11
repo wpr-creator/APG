@@ -61,7 +61,7 @@ export function createBenchAudio() {
     source.stop(at + duration);
   }
 
-  function play(cue) {
+  function play(cue, variation = 0) {
     if (!isAudible()) return;
     const at = context.currentTime;
     if (cue === 'deal') {
@@ -73,6 +73,11 @@ export function createBenchAudio() {
     } else if (cue === 'slap') {
       paper(at, .32, 950, .13);
       knock(at, .27, 157, 57, .18);
+    } else if (cue === 'correct') {
+      const pitch = [440, 494, 523][variation];
+      knock(at + .065, .075, pitch, pitch, .15);
+      knock(at + .15, .10, pitch * 1.5, pitch * 1.5, .24);
+      paper(at + .20, .065, 2100, .12);
     } else if (cue === 'marshal-slap') {
       paper(at, .30, 1600, .10);
       paper(at, .21, 650, .09);
