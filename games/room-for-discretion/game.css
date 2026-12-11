@@ -4,3 +4,53 @@
 .door-hint{background:var(--paper);border:2px solid var(--ink);padding:8px 20px;font-size:13px;box-shadow:2px 3px #2225}
 .password-counts{font-size:14px}
 @media(min-width:750px){#certificate{padding:18px 24px}#certificate .big-title{font-size:clamp(38px,5vw,60px)}#certificate p{font-size:14px;margin:9px 0}#certificate .eyebrow{margin:0 0 7px}#certificate .stamp{margin:10px 0;padding:8px 16px;font-size:15px}#certificate h3{margin:12px 0 4px}#certificate .bonus-games{margin-top:10px;gap:14px}#certificate .bonus-games a{padding:12px}#certificate .bonus-games h3{font-size:23px;margin:0 0 5px}#certificate .bonus-games p{margin:0;font-size:13px}#certificate .certificate-route{font-size:13px;line-height:1.5}}
+/* Movement happens in the illustrated world. Gold always means interactive. */
+:root{--gold:#d4a537;--gold-light:#ffdf78}
+#chapter{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#journey{position:absolute;inset:0;perspective:1100px;z-index:2}
+#journeyDoor{position:absolute;height:104%;aspect-ratio:933/1400;left:50%;top:-2%;transform:translateX(-50%);perspective:1100px}
+#doorLeaf{display:block;width:100%;height:100%;transform-origin:19% 50%;transition:transform 1.05s cubic-bezier(.35,.05,.3,1),filter .9s;filter:drop-shadow(8px 8px 6px #171c1855)}
+#journeyDoor.is-open #doorLeaf{transform:rotateY(-108deg);filter:drop-shadow(2px 3px 2px #171c1833)}
+.gold-hotspot{border:2px solid #9b701f!important;border-radius:50%!important;background:#e3bb56a8!important;box-shadow:0 0 0 5px #f2ca6f55,0 0 22px 8px #e2ad3a77!important;color:#4a3510!important;cursor:pointer}
+.gold-hotspot:hover,.gold-hotspot:focus-visible{background:#ffe397dc!important;box-shadow:0 0 0 7px #ffe8a388,0 0 28px 12px #eebd4899!important;outline:3px solid #70531e;outline-offset:5px}
+.door-knob{position:absolute;left:73.5%;top:56.5%;width:43px;height:43px;min-height:0;padding:0;transform:translate(-50%,-50%)}
+#journeyDoor.is-open .door-knob{opacity:0;pointer-events:none}
+.path-hotspot{position:absolute;left:50%;top:79%;transform:translate(-50%,-50%);width:78px;height:60px;padding:5px;min-height:0;border-radius:50%!important}
+.path-hotspot>span[aria-hidden]{font:bold 42px/1 'Trebuchet MS';display:block;text-shadow:1px 2px #fff3}
+#pathLabel{position:absolute;top:75px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 15px/1.3 'Trebuchet MS';color:#342f23;text-shadow:0 1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff}
+#journeyHint{position:absolute;left:4%;bottom:4%;max-width:250px;font:700 15px/1.4 'Trebuchet MS';color:#353125;text-shadow:0 1px 3px #fff,1px 0 3px #fff,-1px 0 3px #fff}
+.journey-entry #roomArt{filter:brightness(.8);transform:scale(1.05)}
+.journey-office #roomArt{transform:scale(1.17) translateX(-8%)}
+.journey-office #journeyDoor{left:62%;height:110%;top:-5%;transform:translateX(-50%) rotateY(-8deg)}
+.journey-near .path-hotspot{left:77%;top:69%}
+.journey-inside .path-hotspot{left:48%;top:76%;border-radius:2px 4px 3px 5px!important;width:90px;height:65px;transform:rotate(-7deg)}
+.journey-inside .path-hotspot>span[aria-hidden]{font-size:0}.journey-inside .path-hotspot>span[aria-hidden]:after{content:'▤';font-size:40px}
+.camera-forward #roomArt{animation:walkDeeper 1.4s ease-in forwards;transform-origin:50% 43%}
+.camera-right #roomArt{animation:turnToOffice 1.05s ease-in-out forwards;transform-origin:76% 50%}
+@keyframes walkDeeper{0%{transform:scale(1) translateY(0)}35%{transform:scale(1.2) translateY(1%)}65%{transform:scale(1.45) translateY(-.5%)}100%{transform:scale(1.85) translateY(0)}}
+@keyframes turnToOffice{from{transform:scale(1)}to{transform:scale(1.6) translateX(-18%) rotate(-2deg)}}
+#responses button{border-color:#a27a2b;box-shadow:2px 3px 0 #7f632a,0 0 12px #e5b95855}
+#responses button:hover{background:#ffedbd}
+#responses button.travel-next{background:#e1ba59;color:#332b19;border-color:#6d5321;box-shadow:3px 4px #6d5321,0 0 20px #e8bc5855}
+#responses button.travel-next:before{color:#785118;border-color:#9f7725;background:#fff1c7}
+#doorArea .door-lettering{position:absolute;top:43%;left:calc(9% + var(--door-position)*31%);width:20%;height:17%;display:grid;place-items:center;text-align:center;font:700 clamp(12px,1.4vw,19px)/1.15 Newsreader,Georgia;color:#211f18;transform:rotate(-.6deg);pointer-events:none;padding:3px 7px;text-shadow:0 1px #e9e0cb88}
+#doorArea button.office-knob{left:calc(27.5% + var(--door-position)*30.8%);top:72%;width:38px;height:38px;min-height:0;padding:0;transform:translate(-50%,-50%);opacity:1}
+#doorArea button.office-knob:before{display:none}
+#doorArea.answered .office-knob:disabled{opacity:.35}#doorArea.answered .office-knob.chosen{opacity:1;transform:translate(-50%,-50%) rotate(30deg);background:#ffdf78!important}
+@media(max-width:600px){#journeyDoor{height:94%;top:3%;left:50%}.door-knob{width:43px;height:43px}.journey-office #journeyDoor{left:55%;height:100%;top:0}#journeyHint{max-width:150px;font-size:13px}#pathLabel{font-size:13px;max-width:230px;white-space:normal;min-width:180px}#doorArea .door-lettering{top:43%;height:18%;font-size:13px;padding:2px}#doorArea button.office-knob{top:65%;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#doorLeaf{transition:none}.camera-forward #roomArt,.camera-right #roomArt{animation:none}}
+#finalDesk button,#certificate button,.title-screen button,.title-screen .primary{border-color:#916a20;box-shadow:2px 3px #7f632a,0 0 12px #e5b95855}
+#checkOrder,#finish,#start,.title-screen .primary{background:#e1ba59;color:#332b19}
+#certificate .bonus-games a{border-color:#a47a25;box-shadow:0 0 14px #e5b95866;background:#f0e2b9}
+.room-transit #roomArt{will-change:transform}
+#doorInterior{position:absolute;left:19%;top:1.5%;width:62%;height:97%;object-fit:cover;object-position:center;border:3px solid #28291f;z-index:0;background:#25251f}
+#doorLeaf{position:relative;z-index:1}.door-knob{z-index:3}
+/* A press must never move a small target out from under the pointer. */
+button.gold-hotspot:active{transform:translate(-50%,-50%) scale(.97)!important}
+.journey-inside .path-hotspot{transform:translate(-50%,-50%) rotate(-7deg)}
+
+/* Keep office names on their drawn plaques and hit targets on the drawn handles. */
+#doorArea .door-lettering{top:48%;left:calc(19% + var(--door-position)*28.8%);width:8.4%;height:7%;font:700 clamp(10px,1vw,15px)/1 Newsreader,Georgia;padding:0;overflow-wrap:normal}
+#doorArea button.office-knob{left:calc(28% + var(--door-position)*28.8%);top:65.5%;width:34px;height:34px}
+@media(max-width:600px){#doorArea .door-lettering{left:calc(5% + var(--door-position)*32%);width:26%;top:46%;height:13%;font-size:13px;background:#f5f0e4ed}#doorArea button.office-knob{left:calc(24% + var(--door-position)*30%);top:65.5%}}
