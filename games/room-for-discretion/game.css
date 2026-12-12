@@ -145,3 +145,9 @@ main{height:calc(100dvh - 58px - var(--route-height))}
  .journey-entry #doorLeaf,.journey-entry #doorLeafRight,#doorLeaf,#roomArt,.thread-pin{transition:none}
  #certificate.just-filed .stamp,.route-current .route-knot{animation:none}
 }
+
+@media(max-width:600px){
+ .recheck-scene main{min-height:480px}
+ .recheck-scene #responses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recheck-scene #responses .travel-next{grid-column:1/-1}
+}

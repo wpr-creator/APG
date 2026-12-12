@@ -85,6 +85,7 @@ function render(animateRoom=false){
  const room=M.scene(s),question=M.question(s);
  correct=s.solved.includes(room.id);
  document.body.classList.add('room-'+room.art);
+ if(question.adaptive)document.body.classList.add('recheck-scene');
  if(room.kind==='doors')document.body.classList.add('door-scene');
  picture(room.art,animateRoom);
  setView(room,room.kind!=='doors');
