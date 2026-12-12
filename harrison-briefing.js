@@ -54,6 +54,11 @@ function shuffle(values) {
   return result;
 }
 
+const harrisonLines = {
+  correct: ['Splendid!', 'My compliments!', 'A fine answer, indeed.'],
+  missed: ['Ah, a tricky one.', 'Let us try another.', 'Onward to the next card.']
+};
+
 function showCard(focus = true) {
   if (!deck.length) {
     deck = shuffle(practiceSets.get(selectedSet));
@@ -84,7 +89,8 @@ function showCard(focus = true) {
       saveRecall(true);
       harrison.classList.remove('turn');
       harrison.classList.add(correct ? 'correct-reaction' : 'miss-reaction');
-      placard.textContent = correct ? 'Well done!' : 'On to the next card.';
+      const lines = harrisonLines[correct ? 'correct' : 'missed'];
+      placard.textContent = lines[(answered - 1) % lines.length];
       feedback.dataset.correct = String(correct);
       feedback.textContent = correct ? 'Correct. ' + card.correct + '.' : 'The answer is ' + card.correct + '.';
       next.hidden = false;
