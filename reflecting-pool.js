@@ -240,14 +240,14 @@ async function updateAvailability() {
   const guest = quick || isSynthesis || $('#guest-practice').checked;
   $('#guest-practice').closest('label').hidden = quick || isSynthesis;
   const identity = useSharedCheckIn ? getStudentSession() : null;
-  $('#student-fields').hidden = guest || useSharedCheckIn;
-  $('#period').required = !guest && !useSharedCheckIn;
-  $('#student').required = !guest && !useSharedCheckIn;
+  $('#student-fields').hidden = guest || Boolean(identity);
+  $('#period').required = !guest && !identity;
+  $('#student').required = !guest && !identity;
   $('#pool-check-in').hidden = guest || !useSharedCheckIn;
   $('#pool-sign-in').hidden = Boolean(identity);
   $('#pool-identity').textContent = identity ? identity.display + ' · ' + identity.period : '';
-  const period = guest ? 'guest' : useSharedCheckIn ? identity?.period : $('#period').value;
-  const name = guest ? 'guest' : useSharedCheckIn ? identity?.display : $('#student').value;
+  const period = guest ? 'guest' : identity?.period || $('#period').value;
+  const name = guest ? 'guest' : identity?.display || $('#student').value;
   const availability = $('#availability');
   const button = $('#begin');
   void renderProgress(guest ? '' : period, guest ? '' : name);
@@ -445,13 +445,12 @@ $('#settings').addEventListener('submit', async event => {
   event.preventDefault();
   if (starting || !bank) return;
   const identity = useSharedCheckIn ? getStudentSession() : null;
-  const period = useSharedCheckIn ? identity?.period : $('#period').value;
-  const name = useSharedCheckIn ? identity?.display : $('#student').value;
+  const period = identity?.period || $('#period').value;
+  const name = identity?.display || $('#student').value;
   selection = selectedPractice();
   const guest = isSynthesis || selection.mode === 'recall' || $('#guest-practice').checked;
-  if (!guest && (useSharedCheckIn ? !identity : !roster.find(entry => entry.id === period)?.students.includes(name))) {
-    if (useSharedCheckIn) openStudentCheckIn();
-    else $('#student').focus();
+  if (!guest && !identity && !roster.find(entry => entry.id === period)?.students.includes(name)) {
+    $('#student').focus();
     return;
   }
   reviewingRecall = false;
@@ -566,8 +565,8 @@ window.addEventListener('focus', refreshCheckIn);
 
 if (!isSynthesis) studentCheckInAvailable().then(available => {
   useSharedCheckIn = available;
-  if (!available) return loadRoster();
   refreshCheckIn();
+  return loadRoster();
 }).catch(() => {
   $('#period').replaceChildren(new Option('Unavailable', ''));
   $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
