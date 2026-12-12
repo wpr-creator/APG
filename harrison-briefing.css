@@ -4,20 +4,20 @@
   width: min(94%, 92rem);
   margin: clamp(1rem, 3vw, 2.5rem) auto;
   display: grid;
-  grid-template-columns: clamp(12rem, 19vw, 16rem) minmax(0, 1fr);
+  grid-template-columns: clamp(10rem, 15vw, 12.5rem) minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 2.75rem);
   align-items: start;
 }
 .briefing-rail {
   background: #e8e8d9;
   border: 1px solid var(--line);
-  padding: clamp(.9rem, 1.6vw, 1.35rem);
+  padding: .7rem;
 }
 .review-hub-link { color: var(--teal); font-size: .86rem; text-underline-offset: .2em; }
-.briefing-rail h2 { margin: .85rem 0 .7rem; font-size: 1.45rem; }
+.briefing-rail h2 { margin: .5rem 0; font-size: 1.2rem; }
 .unit-picker { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
 .lesson-picker { display: grid; margin-top: .55rem; }
-.briefing-rail button { min-height: 44px; }
+.briefing-rail button { min-height: 36px; padding-block:.32rem; font-size:.82rem; }
 .unit-picker button { padding-inline: .35rem; }
 .lesson-picker button {
   border: 0;
@@ -40,7 +40,7 @@
 .briefing-title p { margin-top: .35rem; color: var(--muted); font-size: .94rem; }
 .briefing-game {
   display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
   gap: clamp(.8rem, 2vw, 1.5rem);
   align-items: start;
 }
@@ -58,7 +58,8 @@
   display: grid;
   place-content: center;
   color: #23443d;
-  font: 600 clamp(1.25rem, 3vw, 3.15rem)/.9 var(--type-display);
+  padding: 7%;
+  font: 600 clamp(.72rem, 1.55vw, 1.45rem)/1.04 var(--type-display);
   text-align: center;
 }
 .deck-label { color: var(--rust); font: 600 .76rem/1.4 var(--type-label); }
@@ -92,6 +93,14 @@
   75%{transform:rotate(-.16deg)}
   100%{transform:none}
 }
+@media(prefers-reduced-motion:no-preference){
+  .harrison.correct-reaction :is(.harrison-sign,.placard){animation:harrison-card-lift .6s ease-out}
+  .harrison.miss-reaction :is(.harrison-sign,.placard){animation:harrison-sign-settle .5s ease-out}
+}
+@keyframes harrison-card-lift {
+  40% { transform: translateY(-4%) rotate(-2deg); }
+  70% { transform: translateY(1%) rotate(.7deg); }
+}
 @keyframes harrison-nod{30%{transform:translateY(3px) rotate(3deg)}65%{transform:rotate(-1.5deg)}}
 @keyframes harrison-tilt{55%{transform:rotate(-3deg)}}
 .response{container-type:inline-size;min-width:0;padding:clamp(.8rem,1.6vw,1.4rem);background:#fffdf7;border-top:2px solid var(--teal)}
@@ -117,7 +126,8 @@ button:disabled{cursor:default}
 #next{margin-inline-start:auto;background:var(--ink);color:var(--paper);white-space:nowrap}
 @media(max-width:1050px) {
   .briefing-game { grid-template-columns: minmax(0, 1fr); }
-  .scene { order: 1; max-width: 32rem; }
+  .scene { width: 10rem; }
+  .placard { font-size: .65rem; }
 }
 @media(max-width:650px) {
   .briefing { grid-template-columns: 1fr; }

@@ -8,6 +8,7 @@ const entriesByUnit = new Map();
 const setTitles = new Map();
 const question = document.querySelector('#question');
 const harrison = document.querySelector('.harrison');
+const placard = document.querySelector('.placard');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
@@ -61,6 +62,7 @@ function showCard(focus = true) {
   const card = deck.pop();
   previous = card;
   question.textContent = card.prompt;
+  placard.textContent = card.prompt.length <= 100 ? card.prompt : 'Your turn';
   harrison.classList.remove('turn', 'correct-reaction', 'miss-reaction');
   requestAnimationFrame(() => requestAnimationFrame(() => harrison.classList.add('turn')));
   feedback.textContent = '';
@@ -82,6 +84,7 @@ function showCard(focus = true) {
       saveRecall(true);
       harrison.classList.remove('turn');
       harrison.classList.add(correct ? 'correct-reaction' : 'miss-reaction');
+      placard.textContent = correct ? 'Well done!' : 'On to the next card.';
       feedback.dataset.correct = String(correct);
       feedback.textContent = correct ? 'Correct. ' + card.correct + '.' : 'The answer is ' + card.correct + '.';
       next.hidden = false;
