@@ -25,7 +25,7 @@ const properties = new Map();
 const attemptCache = new Map();
 const propertyStore = {getProperty: key => properties.get(key), setProperty: (key, value) => properties.set(key, value), deleteProperty: key => properties.delete(key)};
 const checkInRoster = {getLastRow: () => 2, getRange: () => ({
-  getDisplayValues: () => [['1A', 'Student, Practice', '900000001']]
+  getValues: () => [['1A', 'Student, Practice', 900000001]]
 })};
 const workbook = {
   getSheetByName: name => name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : rows.length ? sheet : null,

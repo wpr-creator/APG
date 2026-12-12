@@ -561,7 +561,8 @@ function studentIdMap_() {
   if (!id) throw new Error('Set the private student ID workbook first.');
   const sheet = SpreadsheetApp.openById(id).getSheetByName('Student ID Map');
   if (!sheet || sheet.getLastRow() < 2) throw new Error('The private student ID map is unavailable.');
-  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getDisplayValues();
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getValues()
+    .map(row => row.map(value => String(value ?? '').trim()));
 }
 
 // Run from the private collector editor. Distribute each code individually.
