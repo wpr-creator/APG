@@ -1,10 +1,10 @@
 (function(root){'use strict';
 const phases=Object.freeze({
- entry:{art:'hall',kind:'door',action:'Enter the bureaucracy',hint:'Turn the gold doorknob.',next:'long'},
- long:{art:'hall-long',kind:'walk',action:'Walk down the hallway',hint:'Find the FDA office.',next:'near'},
- near:{art:'hall-near',kind:'turn',action:'Turn toward the FDA office',hint:'The FDA office is on your right.',next:'office'},
- office:{art:'hall-near',kind:'door',action:'Open the FDA office door',hint:'Turn the gold doorknob.',next:'inside'},
- inside:{art:'personnel',kind:'file',action:'Pick up your FDA assignment',hint:'The gold file is yours.',next:null}
+ entry:{art:'hall',kind:'door',action:'Enter the bureaucracy',hint:'',next:'long'},
+ long:{art:'hall-long',kind:'walk',action:'Find the FDA office',hint:'',next:'near'},
+ near:{art:'hall-near',kind:'turn',action:'FDA office',hint:'',next:'office'},
+ office:{art:'hall-near',kind:'door',action:'FDA office',hint:'',next:'inside'},
+ inside:{art:'personnel',kind:'file',action:'Your assignment',hint:'',next:null}
 });
 function current(s){return s.index===0&&!s.solved.length?phases[s.arrival]||null:null;}
 function begin(s){return {...s,arrival:'entry'};}

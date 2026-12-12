@@ -121,3 +121,39 @@ button.gold-hotspot:active{transform:translate(-50%,-50%) scale(.97)!important}
 @media(max-width:600px){.journey-entry #journeyDoor{width:98%;height:74%;top:13%}}
 
 .journey-entry #entranceOtherKnob{left:55%}
+/* A red cord and little pinned tags keep the journey visible. */
+:root{--route-height:0px}
+main{height:calc(100dvh - 58px - var(--route-height))}
+#routeRibbon{height:44px;position:relative;background:#f4efe3;border-bottom:1px solid #ada493;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;isolation:isolate}
+#routeRibbon::-webkit-scrollbar{display:none}
+.red-thread{position:absolute;left:0;top:0;width:max(100%,660px);height:44px;z-index:-1;overflow:visible}
+.red-thread path{fill:none;stroke-linecap:round}.thread-shadow{stroke:#4b282844;stroke-width:7;translate:0 1px}.thread-body{stroke:#a32b2a;stroke-width:4.5}.thread-fiber{stroke:#e57661;stroke-width:1.2;stroke-dasharray:3 4}
+#routeMarkers{min-width:660px;margin:0;padding:3px 9px 0;list-style:none;display:grid;grid-template-columns:repeat(11,1fr);gap:1px;height:42px}
+#routeMarkers li{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 10px/1.1 Newsreader,Georgia;color:#6b655c;white-space:nowrap}
+.route-knot{width:17px;height:17px;border:3px double #8e433b;border-radius:45% 55% 51% 49%;background:#f4efe3;box-shadow:1px 1px #201d1844;transform:rotate(-12deg)}
+.route-label{background:#f5f0e4dd;padding:1px 3px;transform:rotate(-1deg)}
+.route-done .route-knot{background:#a6322b;border-color:#71211d}.route-done .route-label{color:#7e3028}
+.route-current .route-knot{border-color:#802b1e;background:#e1b24c;box-shadow:0 0 0 3px #d9b35166,1px 2px #3a291f77;animation:routeArrive .55s ease-out}
+.route-current .route-label{color:#5c281f;text-decoration:underline;text-underline-offset:2px}
+@keyframes routeArrive{from{scale:1.5}to{scale:1}}
+#roomDirection:empty{display:none}
+.journey-long #pathLabel{text-transform:uppercase;letter-spacing:.02em;font-size:17px}
+@media(max-width:600px){main{height:calc(100dvh - 54px - var(--route-height))}}
+.thread-pin{position:absolute;top:8px;width:10px;height:10px;border:2px solid #7c4c16;background:#e5b64a;border-radius:50%;box-shadow:0 0 0 3px #ebbf5366;transform:translateX(-50%);transition:left .7s ease;pointer-events:none;z-index:1}
+#roomName{font-size:clamp(17px,2.4vw,31px);overflow-wrap:normal}
+#routeMarkers li{font-size:11px}
+@media(max-width:600px){#roomName{font-size:22px}}
+@media(max-height:650px) and (min-width:750px){
+ #certificate{padding:10px 18px}
+ #certificate .big-title{font-size:43px;margin:0 0 4px}
+ #certificate p{font-size:12px;line-height:1.3;margin:5px 0}
+ #certificate .eyebrow{font-size:10px!important;margin:0 0 4px}
+ #certificate .stamp{margin:8px 0;padding:6px 12px;font-size:13px;border-width:3px}
+ #certificate .certificate-route{font-size:11px;line-height:1.3}
+ #certificate #showAnswers{font-size:12px;padding:6px 10px}
+ #certificate h3{font-size:18px;margin:8px 0 3px}
+ #certificate .bonus-games{margin-top:7px;gap:12px}
+ #certificate .bonus-games a{padding:8px}
+ #certificate .bonus-games h3{font-size:21px;margin:0 0 4px}
+ #certificate .bonus-games p{font-size:11px;margin:0}
+}
