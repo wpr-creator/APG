@@ -20,15 +20,15 @@ const sheet = {
     };
   }
 };
-const roster = {getLastRow: () => 2, getRange: () => ({getDisplayValues: () => [['1A', 'Practice Student']]})};
+const roster = {getLastRow: () => 2, getRange: () => ({getDisplayValues: () => [['1A', 'Student, Practice'], ['1A', 'Practice Student']]})};
 const properties = new Map();
 const attemptCache = new Map();
 const propertyStore = {getProperty: key => properties.get(key), setProperty: (key, value) => properties.set(key, value), deleteProperty: key => properties.delete(key)};
 const checkInRoster = {getLastRow: () => 2, getRange: () => ({
-  getDisplayValues: () => [['900000001', '1A', 'Practice Student', 'Practice S.']]
+  getDisplayValues: () => [['1A', 'Student, Practice', '900000001']]
 })};
 const workbook = {
-  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student Check-in' ? checkInRoster : rows.length ? sheet : null,
+  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : rows.length ? sheet : null,
   insertSheet: () => sheet
 };
 const context = vm.createContext({
@@ -39,7 +39,7 @@ const context = vm.createContext({
     computeHmacSha256Signature: (value, secret) => crypto.createHmac('sha256', secret).update(value).digest(),
     getUuid: () => crypto.randomUUID()
   },
-  SpreadsheetApp: {openByUrl: () => workbook, flush: () => assert(locked)},
+  SpreadsheetApp: {openByUrl: () => workbook, openById: () => workbook, flush: () => assert(locked)},
   UrlFetchApp: {fetch: () => ({getContentText: () => JSON.stringify(bank)})},
   LockService: {getScriptLock: () => ({
     waitLock() {assert(!locked); locked = true;},
@@ -92,6 +92,7 @@ const authHealth = () => context.doGet({parameter: {type: 'student-check-in-heal
 const call = body => context.doPost({postData: {contents: JSON.stringify(body)}});
 assert.equal(authHealth(), false);
 properties.set('APG_STUDENT_CHECK_IN_SECRET', pilotSecret);
+properties.set('APG_CHECK_IN_ROSTER_ID', 'fictional-private-workbook');
 properties.set('APG_STUDENT_CHECK_IN_ENABLED', 'true');
 assert.equal(authHealth(), true);
 const studentNumber = '900000001';
@@ -108,8 +109,9 @@ properties.set('APG_REQUIRE_POOL_SESSION', 'true');
 assert.equal(submit(correct).result, 'error');
 assert.equal(submit(correct, {sessionToken: session.token + '0'}).result, 'error');
 assert.equal(submit(correct, {sessionToken: session.token, period: '2B', name: 'Different Student'}).result, 'success');
-assert.equal(rows.length, beforeAuthenticatedScore);
-assert.equal(rows[1][1], 'Practice Student');
+assert.equal(rows.length, beforeAuthenticatedScore + 1);
+assert.equal(rows.at(-1)[0], '1A');
+assert.equal(rows.at(-1)[1], 'Student, Practice');
 assert.equal(call({type: 'student-sign-out', sessionToken: session.token}).result, 'success');
 assert.equal(submit(correct, {sessionToken: session.token}).result, 'error');
 const renewed = call({type: 'student-sign-in', studentNumber, code});

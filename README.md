@@ -184,15 +184,13 @@ school score collector. The collector keeps the existing score sheet and
 best-score logic. Optional review and guest practice still run independently.
 The pilot appears only when the collector advertises support.
 
-1. In the restricted AP Gov Student Responses workbook, create the
-   `Student Check-in` tab with these four text columns in order:
-   Student Number, Period, Canonical Name, Display Name. Match the canonical
-   name to the collector's existing Rosters tab and use first name plus last
-   initial for display. Preserve leading zeroes by using plain-text formatting.
+1. Confirm the private AP Gov Aeries Grade Export workbook's Student ID Map
+   matches the score collector's Rosters tab. Set `APG_CHECK_IN_ROSTER_ID`
+   to that private workbook's ID in the collector’s Script Properties.
 2. Deploy the updated `exit-ticket-script.gs` in the existing collector. Set
-   `APG_STUDENT_CHECK_IN_SECRET` in its Script Properties to a randomly generated
-   secret of at least 40 characters. Run `prepareStudentCheckInCodes` in the Apps
-   Script editor. Distribute the resulting codes individually.
+   `APG_STUDENT_CHECK_IN_SECRET` to a randomly generated secret of at least
+   40 characters. Run `prepareStudentCheckInCodes` in the Apps Script editor.
+   It writes the codes to the owner-only Aeries workbook for individual distribution.
 3. Set `APG_STUDENT_CHECK_IN_ENABLED` to `true` for the pilot. Test on a Chromebook
    using an approved test account. Start with a direct Concept Practice link,
    confirm a scored attempt under the same existing student row, and open

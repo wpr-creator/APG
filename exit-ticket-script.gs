@@ -468,11 +468,12 @@ function recordPoolScore(body) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-// The private Student Check-in roster uses Student Number, Period, Canonical Name and Display Name.
+// The private Aeries Student ID Map uses Period, Student and Student ID.
 function studentCheckInSecret_() {
   const props = PropertiesService.getScriptProperties();
   const secret = props.getProperty('APG_STUDENT_CHECK_IN_SECRET');
-  return secret && secret.length >= 40 && props.getProperty('APG_STUDENT_CHECK_IN_ENABLED') === 'true'
+  return secret && secret.length >= 40 && props.getProperty('APG_CHECK_IN_ROSTER_ID') &&
+    props.getProperty('APG_STUDENT_CHECK_IN_ENABLED') === 'true'
     ? secret : '';
 }
 
@@ -508,15 +509,15 @@ function startStudentSession_(body) {
     let mismatch = 0;
     for (let i = 0; i < expected.length; i++) mismatch |= code.charCodeAt(i) ^ expected.charCodeAt(i);
     if (mismatch) return deny();
-    const ss = SpreadsheetApp.openByUrl(SHEET_URL);
-    const sheet = ss.getSheetByName('Student Check-in');
-    if (!sheet || sheet.getLastRow() < 2) return deny();
-    const matches = sheet.getRange(2, 1, sheet.getLastRow() - 1, 4)
-      .getDisplayValues().filter(row => row[0].trim() === number);
+    const matches = studentIdMap_().filter(row => row[2].trim() === number);
     if (matches.length !== 1) return deny();
-    const [, period, name, display] = matches[0].map(value => value.trim());
-    if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || !display ||
-        resolveRosterName_(ss, period, name) !== name) return deny();
+    const [period, mapName] = matches[0].map(value => value.trim());
+    if (!Object.prototype.hasOwnProperty.call(TABS, period) || !mapName) return deny();
+    const name = resolveRosterName_(SpreadsheetApp.openByUrl(SHEET_URL), period, mapName);
+    const [surname, given] = name.split(/,\s*/, 2);
+    if (!surname || !given) return deny();
+    const firstName = PRIVATE_ROSTER_FIRST_NAMES[period + ':' + name] || given.trim().split(/\s+/)[0];
+    const display = firstName + ' ' + [...surname.trim()][0].toUpperCase() + '.';
     const nonce = Utilities.getUuid() + Utilities.getUuid();
     const token = key + '.' + nonce;
     const expires = Date.now() + 8 * 60 * 60 * 1000;
@@ -555,16 +556,29 @@ function endStudentSession_(token) {
   }
 }
 
-// Run only from the private Apps Script editor. Distribute each code individually.
+function studentIdMap_() {
+  const id = PropertiesService.getScriptProperties().getProperty('APG_CHECK_IN_ROSTER_ID');
+  if (!id) throw new Error('Set the private student ID workbook first.');
+  const sheet = SpreadsheetApp.openById(id).getSheetByName('Student ID Map');
+  if (!sheet || sheet.getLastRow() < 2) throw new Error('The private student ID map is unavailable.');
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getDisplayValues();
+}
+
+// Run from the private collector editor. Distribute each code individually.
 function prepareStudentCheckInCodes() {
-  const secret = PropertiesService.getScriptProperties().getProperty('APG_STUDENT_CHECK_IN_SECRET');
+  const props = PropertiesService.getScriptProperties();
+  const secret = props.getProperty('APG_STUDENT_CHECK_IN_SECRET');
   if (!secret || secret.length < 40) throw new Error('Set the student check-in secret first.');
-  const sheet = SpreadsheetApp.openByUrl(SHEET_URL).getSheetByName('Student Check-in');
-  if (!sheet || sheet.getLastRow() < 2) throw new Error('Load the private student check-in roster first.');
-  const numbers = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getDisplayValues().map(row => row[0].trim());
-  if (numbers.some(value => !/^\d{3,14}$/.test(value)) || new Set(numbers).size !== numbers.length) {
-    throw new Error('Each row needs a unique student number.');
+  const rows = studentIdMap_().filter(row => Object.prototype.hasOwnProperty.call(TABS, row[0].trim()));
+  const numbers = rows.map(row => row[2].trim());
+  if (!numbers.length || numbers.some(value => !/^\d{3,14}$/.test(value)) || new Set(numbers).size !== numbers.length) {
+    throw new Error('Each AP Gov row needs a unique student number.');
   }
-  sheet.getRange('E1').setValue('Private class code');
-  sheet.getRange(2, 5, numbers.length, 1).setNumberFormat('@').setValues(numbers.map(number => [studentCode_(number, secret)]));
+  const workbook = SpreadsheetApp.openById(props.getProperty('APG_CHECK_IN_ROSTER_ID'));
+  const sheet = workbook.getSheetByName('Check-in Codes') || workbook.insertSheet('Check-in Codes');
+  sheet.clearContents();
+  sheet.getRange(1, 1, rows.length + 1, 3).setNumberFormat('@').setValues([
+    ['Period', 'Student', 'Private class code'],
+    ...rows.map(([period, name, number]) => [period.trim(), name.trim(), studentCode_(number.trim(), secret)])
+  ]);
 }
