@@ -1,10 +1,16 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const unitTwoLessons = Array.from({length: 6}, (_, index) => ({
+  route: `lesson-2-${index + 1}.html`,
+  label: index === 5 ? 'Synthesis' : `Lesson 2.${index + 1}`,
+  trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
+}));
+
 const pages = [
+  ...unitTwoLessons,
   { route: 'review.html', label: 'Review', trail: [] },
   { route: 'reflecting-pool.html', label: 'Reflecting Pool' },
-  { route: 'lesson-2-5.html', label: 'Lesson 2.5', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']] },
   { route: 'docs/federalist-78.html', label: 'Federalist No. 78', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1'], ['Lesson 2.5', 'lesson-2-5.html']] },
   { route: 'cases/marbury-v-madison.html', label: 'Marbury v. Madison', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1'], ['Lesson 2.5', 'lesson-2-5.html']] }
 ];
@@ -65,6 +71,7 @@ module.exports = class Pilot {
   render({pilot}) {
     const prefix = pilot.route.includes('/') ? '../' : '';
     let html = fs.readFileSync(path.join(root, pilot.route), 'utf8');
+    html = html.replace(/<link rel="stylesheet" href="resource-navigation\.css\?v=winter-pilot">\n/g, '');
     html = replaceOnce(html, /<\/head>/, `<link rel="stylesheet" href="${prefix}resource-navigation.css?v=winter-pilot">\n</head>`, pilot.route);
     html = replaceOnce(html, /course-header\.js\?v=[^"]+/, 'course-header.js?v=winter-pilot', pilot.route);
     const header = courseHeader(prefix);
@@ -77,7 +84,8 @@ module.exports = class Pilot {
         header + '\n$1\n' + trail, pilot.route);
     }
     if (!prefix) {
-      html = replaceOnce(html, /(<a class="skip" href="#main">Skip to lesson<\/a>)(<main id="main">)/,
+      // Legacy lesson pages already have a header. Released lessons can be rendered again.
+      html = replaceOnce(html, /(<a class="skip" href="#main">Skip to lesson<\/a>)\s*(?:<header class="preview-header"[^>]*>[\s\S]*?<\/header>\s*)?(<main id="main">)(?:\s*<nav class="course-breadcrumb"[\s\S]*?<\/nav>)?/,
         `$1\n${header}\n$2\n${trail}`, pilot.route);
     } else {
       html = replaceOnce(html, /(<body[^>]*>)[\s\S]*?<script>renderNav\([\s\S]*?<\/script>/,
@@ -88,3 +96,5 @@ module.exports = class Pilot {
     return html;
   }
 };
+
+module.exports.unitTwoLessons = unitTwoLessons;

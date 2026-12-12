@@ -1,11 +1,13 @@
 import Eleventy from '@11ty/eleventy';
 import {execFileSync} from 'node:child_process';
-import {copyFile, mkdir, mkdtemp, readFile, stat} from 'node:fs/promises';
+import {copyFile, mkdir, mkdtemp, readFile, stat, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
 import assert from 'node:assert/strict';
 import {dirname, extname, join, resolve, sep} from 'node:path';
+
+import layout from '../planning/overhaul/pilot.11ty.js';
 
 const output = await mkdtemp(join(tmpdir(), 'apg-winter-preview-'));
 const files = execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean);
@@ -23,11 +25,18 @@ const eleventy = new Eleventy('planning/overhaul', output, {
 await eleventy.write();
 console.log('APG preview: ' + output);
 
-for (const route of ['lesson-2-5.html', 'docs/federalist-78.html', 'cases/marbury-v-madison.html', 'review.html', 'reflecting-pool.html']) {
+const lessonRoutes = layout.unitTwoLessons.map(page => page.route);
+for (const route of [...lessonRoutes, 'docs/federalist-78.html', 'cases/marbury-v-madison.html', 'review.html', 'reflecting-pool.html']) {
   const html = await readFile(join(output, route), 'utf8');
   assert.equal((html.match(/data-static-course-header/g) || []).length, 1, route);
   assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, route === 'reflecting-pool.html' ? 0 : 1, route);
   assert.ok(!html.includes('id="app-nav"'), route);
+}
+
+if (process.argv.includes('--write-unit-2')) {
+  for (const route of lessonRoutes) {
+    await writeFile(route, await readFile(join(output, route)));
+  }
 }
 
 if (process.argv.includes('--serve')) {

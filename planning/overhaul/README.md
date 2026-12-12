@@ -1,6 +1,6 @@
 # APG winter preview
 
-The pilot covers Lesson 2.5, Federalist No. 78, Marbury v. Madison, Review, and Reflecting Pool.
+The preview covers all five Unit 2 lessons, Unit 2 Synthesis, Federalist No. 78, Marbury v. Madison, Review, and Reflecting Pool.
 The existing page files own the teaching copy. `pilot.11ty.js` generates the
 course header and breadcrumbs in the delivered HTML and removes the old reader
 navigation. Native Resources and Review menus work while JavaScript loads.
@@ -23,5 +23,11 @@ Reflecting Pool. Existing Classroom links still open the same lesson and default
 to Core Concept Practice. Extended and mixed review remain available separately.
 
 `npm run preview:build` writes a fresh static copy to a temporary directory
-and validates the initial HTML for all five routes. The pilot branch builds
+and validates the initial HTML for all ten routes. The pilot branch builds
 in GitHub Actions. GitHub Pages continues publishing from main.
+
+The six Unit 2 lesson HTML files also carry the generated shell in their
+tracked source for the existing GitHub Pages branch deployment. After changing
+the shared layout, run `node scripts/build-winter-preview.mjs --write-unit-2`
+and commit the six updated lesson files with the generator change. The other
+preview pages are generated only for the local preview.
