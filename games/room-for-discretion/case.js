@@ -151,7 +151,19 @@ const recallDistractors={
  ]
 };
 const definitionRooms={continuity:'CIVIL SERVICE',organization:'FEDERAL BUREAUCRACY',commission:'COMMISSION',details:'DISCRETIONARY AUTHORITY',research:'RULEMAKING',proposal:'PROPOSED RULE',network:'ISSUE NETWORK'};
-function question(s){const r=rooms[s.index];if(!r)return null;const count=s.recallProgress?.[r.id]||0,term=!s.solved.includes(r.id)&&recallSchedule[r.id]?.[count];if(!term)return {...r,recall:false};return {id:r.id+':'+term,term,recall:true,line:term==='PUBLIC COMMENTS'?'What are PUBLIC COMMENTS?':'What does '+term+' mean?',options:[c(concepts[term],true,term+': '+concepts[term]),...recallDistractors[term].map(label=>c(label,false,'Not quite. '+term+' means: '+concepts[term]))]};}
+function question(s){
+ const room=rooms[s.index];
+ if(!room)return null;
+ if(s.solved.includes(room.id))return {...room,recall:false};
+
+ const count=s.recallProgress?.[room.id]||0,term=recallSchedule[room.id]?.[count];
+ if(term){
+  return {id:room.id+':'+term,term,recall:true,
+   line:term==='PUBLIC COMMENTS'?'What are PUBLIC COMMENTS?':'What does '+term+' mean?',
+   options:[c(concepts[term],true,term+': '+concepts[term]),...recallDistractors[term].map(label=>c(label,false,'Not quite. '+term+' means: '+concepts[term]))]};
+ }
+ return officeRecheck(s,room)||{...room,recall:false};
+}
 // Recall stays with the casework it prepares the player to do.
 const recallViews={
  'MERIT SYSTEM':{x:30,y:56},
@@ -166,19 +178,19 @@ const recallViews={
 function scene(s){
  const room=rooms[s.index],q=question(s);
  if(!q?.recall)return room||null;
- const view=recallViews[q.term];
+ const view=q.adaptive?room.view:recallViews[q.term];
  return {...room,kind:'conversation',speaker:view?.speaker||room.speaker,view};
 }
 const stages=['Pass the law','Draft the rule','Hear feedback and revise','Finalize and put into practice','Check and correct'];
 function initial(seed=Date.now()){return {version:1,seed:seed>>>0,index:0,solved:[],attempts:{},answers:{},order:[],orderPassed:false,reflections:{choice:'',check:''},complete:false,started:false};}
 function validate(s){return !!s&&s.version===1&&Number.isInteger(s.index)&&s.index>=0&&s.index<=rooms.length&&Array.isArray(s.solved)&&s.solved.every(id=>rooms.some(r=>r.id===id));}
-function options(s){return question(s).options.map((x,i)=>({...x,id:i})).sort((a,b)=>rank(s.seed,question(s).id+':'+a.id)-rank(s.seed,question(s).id+':'+b.id));}
+function options(s){const q=question(s);return q.options.map((x,i)=>({...x,id:i})).sort((a,b)=>rank(s.seed,q.id+':'+a.id)-rank(s.seed,q.id+':'+b.id));}
 function rank(seed,key){let h=seed>>>0;for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;h=Math.imul(h^(h>>>16),2246822507)>>>0;return (h^(h>>>13))>>>0;}
 function choose(old,id){
  const r=rooms[old.index],q=question(old),o=q?.options[id];if(!o)return {ok:false,state:old};
  if(!q.recall&&r.kind==='triangle'&&!triangleCorrect(old))return {ok:false,state:old,reply:'Match the three partners to their contributions first.'};
  const attemptKey=q.recall?q.id:r.id,s={...old,attempts:{...old.attempts,[attemptKey]:(old.attempts[attemptKey]||0)+1},answers:{...old.answers}};
- if(o.ok){if(q.recall){s.recallProgress={...old.recallProgress,[r.id]:(old.recallProgress?.[r.id]||0)+1};s.recallAnswers={...old.recallAnswers,[q.id]:o.label};}else{s.solved=[...new Set([...old.solved,r.id])];s.answers[r.id]=o.label;}}
+ if(o.ok){if(q.adaptive){s.rechecks={...old.rechecks,[r.id]:q.term};}else if(q.recall){s.recallProgress={...old.recallProgress,[r.id]:(old.recallProgress?.[r.id]||0)+1};s.recallAnswers={...old.recallAnswers,[q.id]:o.label};}else{s.solved=[...new Set([...old.solved,r.id])];s.answers[r.id]=o.label;}}
  return {ok:o.ok,state:s,reply:o.reply,term:q.term,recall:q.recall};
 }
 
@@ -200,31 +212,65 @@ const reviewGroups=[
  ['AGENDA','CONGRESSIONAL OVERSIGHT','JUDICIAL REVIEW','POWER OF THE PURSE']
 ];
 
-function reviewQuestions(s){
- if(s.index!==rooms.length||s.complete)return [];
- const missed=new Map();
- for(const room of rooms){
-  const checks=(recallSchedule[room.id]||[]).map(term=>[room.id+':'+term,term]);
-  checks.push([room.id,room.term]);
+// These hosts can use a missed idea in a different part of the case.
+const recheckHosts={
+ organization:['MERIT SYSTEM','POLITICAL PATRONAGE'],
+ research:['CIVIL SERVICE','DEPARTMENT','AGENCY','COMMISSION','GOVERNMENT CORPORATION','FEDERAL BUREAUCRACY','DELEGATED AUTHORITY'],
+ newNotice:['RULEMAKING','PROPOSED RULE','PUBLIC COMMENTS','DISCRETIONARY AUTHORITY'],
+ funding:['POWER OF THE PURSE','AUTHORIZATION','CONGRESSIONAL OVERSIGHT'],
+ mission:['MERIT SYSTEM','POLITICAL PATRONAGE','CIVIL SERVICE','DEPARTMENT','AGENCY','COMMISSION','GOVERNMENT CORPORATION','FEDERAL BUREAUCRACY'],
+ inspection:['IMPLEMENTATION','REGULATION','AGENDA','PUBLIC COMMENTS','PROPOSED RULE','RULEMAKING'],
+ network:['IRON TRIANGLE','PUBLIC COMMENTS'],
+ court:['COMPLIANCE MONITORING','ENFORCEMENT','FINE','REGULATION'],
+ transferCheck:['DELEGATED AUTHORITY','DISCRETIONARY AUTHORITY','CONGRESSIONAL OVERSIGHT','APPROPRIATION','AUTHORIZATION','POWER OF THE PURSE','ISSUE NETWORK','JUDICIAL REVIEW']
+};
+const recheckPrompts={
+ 'MERIT SYSTEM':'Two applicants want a public-service job. The hiring office compares work samples and chooses the stronger candidate. What hiring principle are they using?',
+ 'POLITICAL PATRONAGE':'A supervisor offers a public-service job as a reward for working on her campaign. What does that example illustrate?',
+ 'CIVIL SERVICE':'The lab’s career chemists keep testing products after a new administration takes office. Which group do the chemists belong to?',
+ 'DEPARTMENT':'HHS oversees public health, medical research and other federal health responsibilities through several organizations. What kind of organization is HHS?',
+ 'AGENCY':'FDA handles a specialized part of HHS’s work, including regulating particular products. Which category describes FDA here?',
+ 'COMMISSION':'At another regulator, five members share responsibility for the organization’s major decisions. What structure does that suggest?',
+ 'GOVERNMENT CORPORATION':'The Postal Service delivers mail as a public service and charges for postage and other services. Which kind of organization does this illustrate?',
+ 'FEDERAL BUREAUCRACY':'Departments, regulators and career staff across government put Congress’s laws into action. Which term names that wider system?',
+ 'DELEGATED AUTHORITY':'A law assigns an agency the job of setting product standards. What gives the agency the legal power to act on that assignment?',
+ 'DISCRETIONARY AUTHORITY':'The law requires clearer labels but leaves the exact batch-code format up to the agency. What lets the agency choose that detail?',
+ 'RULEMAKING':'Researchers test options, the agency publishes a draft, and the staff revise it after considering evidence. What process are they carrying out?',
+ 'PROPOSED RULE':'The agency publishes its new draft website requirement and invites a response before making a final decision. What has it published?',
+ 'PUBLIC COMMENTS':'A consumer group submits screenshots and explains a flaw in the agency’s draft. What kind of input has the group provided?',
+ 'REGULATION':'An inspector uses the agency’s binding batch-code requirement as the benchmark. What kind of requirement is that?',
+ 'IMPLEMENTATION':'Once the final requirement takes effect, staff train inspectors and the company replaces its labels. What part of the work do those changes illustrate?',
+ 'CONGRESSIONAL OVERSIGHT':'A committee asks an agency for records so it can see how the agency used its resources. What check is the committee using?',
+ 'POWER OF THE PURSE':'Congress increases funding for reviewers and specifies how the agency may spend it. Which congressional power is at work?',
+ 'AUTHORIZATION':'Congress establishes a new testing program and defines what the agency may do. Which kind of law does that?',
+ 'APPROPRIATION':'Congress enacts a separate measure providing money for an agency’s tests. Which funding tool provides that spending authority?',
+ 'AGENDA':'The administration makes misleading labels its first priority while the agency continues to carry out the same law. What has changed?',
+ 'COMPLIANCE MONITORING':'The case file shows inspectors comparing actual listings with the final requirement before deciding whether they found a violation. What were they doing at that point?',
+ 'ENFORCEMENT':'Records show a violation, and the agency orders the company to correct it using a remedy the law permits. What is that response called?',
+ 'FINE':'The company disputes a monetary penalty the agency assessed for a documented violation. What kind of penalty is it disputing?',
+ 'IRON TRIANGLE':'The wider public meeting is new. For years, the same committee, agency office and manufacturers’ association have exchanged information and support. What describes the continuing three-way relationship?',
+ 'ISSUE NETWORK':'Scientists, local officials, businesses and advocates take different sides on an EPA proposal, and the groups shift as the debate changes. What describes that pattern?',
+ 'JUDICIAL REVIEW':'After the hearing, a company files suit. A judge checks whether the agency acted within its legal power and followed required procedures. What is the judge doing?'
+};
+
+function officeRecheck(s,host){
+ const eligible=recheckHosts[host.id];
+ if(!eligible||s.rechecks?.[host.id])return null;
+ const reviewed=new Set(Object.values(s.rechecks||{}));
+ const misses=new Map(eligible.filter(term=>!reviewed.has(term)).map(term=>[term,0]));
+ for(const room of rooms.slice(0,s.index)){
+  if(room.art===host.art||!s.solved.includes(room.id))continue;
+  const checks=[[room.id,room.term],...(recallSchedule[room.id]||[]).map(term=>[room.id+':'+term,term])];
   for(const [id,term] of checks){
-   const misses=(s.attempts?.[id]||0)-1;
-   if(misses>0)missed.set(term,(missed.get(term)||0)+misses);
+   if(misses.has(term))misses.set(term,misses.get(term)+Math.max(0,(s.attempts?.[id]||0)-1));
   }
  }
- return [...missed].sort((a,b)=>b[1]-a[1]).slice(0,3)
-  .filter(([term])=>!s.reviewedTerms?.includes(term))
-  .map(([term])=>{
-   const choices=reviewGroups.find(group=>group.includes(term));
-   const options=[...choices].sort((a,b)=>rank(s.seed,'review:'+term+':'+a)-rank(s.seed,'review:'+term+':'+b));
-   return {term,line:concepts[term],options};
-  });
+ const [term,count]=[...misses].sort((a,b)=>b[1]-a[1])[0]||[];
+ if(!count)return null;
+ const choices=reviewGroups.find(group=>group.includes(term));
+ return {id:host.id+':recheck:'+term,term,recall:true,adaptive:true,line:recheckPrompts[term],
+  options:choices.map(label=>c(label,label===term,label+': '+concepts[label]+(label===term?'':' Try the clue in this case again.')))};
 }
 
-function reviewAnswer(s,term){
- const question=reviewQuestions(s)[0];
- if(!question||question.term!==term)return null;
- return {...s,reviewedTerms:[...(s.reviewedTerms||[]),term]};
-}
-
-const api={rooms,concepts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,options,choose,advance,orderCorrect,finish,reviewQuestions,reviewAnswer};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
+const api={rooms,concepts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,options,choose,advance,orderCorrect,finish};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
 })(typeof window==='undefined'?globalThis:window);

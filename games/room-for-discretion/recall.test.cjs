@@ -4,28 +4,48 @@ test('incorrect definitions cannot advance; correct recall saves independently o
 test('older solved visits are preserved and unfinished visits acquire only their remaining definition checks',()=>{const s=M.initial(3);s.solved=['staff'];s.answers.staff='The researcher with the right training.';A.equal(M.question(s).recall,false);A.equal(M.advance(s).index,1);const pending={...s,index:18};A.equal(M.question(pending).term,'APPROPRIATION');A.equal(M.question(pending).recall,true);A.equal(s.index,0);});
 test('definition and room choices retain seeded variety and never reveal the answer in a pre-question exhibit',()=>{const fs=require('node:fs'),path=require('node:path'),src=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');A.match(src,/if\(!question.recall\)renderExhibit/);A.match(src,/doors=r.kind==='doors'&&!q.recall/);A.match(src,/const nextState=meta.recall\?s:M.advance\(s\)/);const orders=new Set();for(let seed=1;seed<20;seed++){const s=M.initial(seed);orders.add(M.options(s).map(o=>o.id).join());A.deepEqual(M.options(s),M.options(JSON.parse(JSON.stringify(s))));}A.ok(orders.size>1);});
 
-test('notebook review prioritizes distinct terms from retries and preserves progress on reload',()=>{
- const state={...M.initial(9),index:M.rooms.length,attempts:{
-  'staff:MERIT SYSTEM':3,staff:2,'staff:POLITICAL PATRONAGE':2,
-  comments:2,'comments:PUBLIC COMMENTS':3,funding:2,law:1
- }};
- const questions=M.reviewQuestions(state);
- A.deepEqual(questions.map(q=>q.term),['MERIT SYSTEM','PUBLIC COMMENTS','POLITICAL PATRONAGE']);
- A.deepEqual(questions,M.reviewQuestions(JSON.parse(JSON.stringify(state))));
- for(const q of questions){
-  A.equal(q.line,M.concepts[q.term]);
-  A.equal(new Set(q.options).size,4);
-  A.ok(q.options.includes(q.term));
+test('a missed term comes back in a later relevant office and resumes independently',()=>{
+ const answer=(state)=>M.choose(state,M.question(state).options.findIndex(option=>option.ok)).state;
+ let state=M.initial(9);
+ state=M.choose(state,1).state;
+ state=answer(state);
+ A.equal(M.question(state).term,'POLITICAL PATRONAGE');
+ A.equal(M.question(state).adaptive,undefined);
+ state=M.advance(answer(answer(state)));
+ A.equal(M.question(state).term,'CIVIL SERVICE');
+ state=M.advance(answer(state));
+ for(const term of ['DEPARTMENT','AGENCY','GOVERNMENT CORPORATION']){
+  A.equal(M.question(state).term,term);
+  state=answer(state);
  }
- A.equal(M.reviewAnswer(state,'PUBLIC COMMENTS'),null);
- let saved=M.reviewAnswer(state,'MERIT SYSTEM');
- A.deepEqual(saved.reviewedTerms,['MERIT SYSTEM']);
- saved=JSON.parse(JSON.stringify(saved));
- saved=M.reviewAnswer(saved,'PUBLIC COMMENTS');
- saved=M.reviewAnswer(saved,'POLITICAL PATRONAGE');
- A.deepEqual(M.reviewQuestions(saved),[]);
- A.deepEqual(M.reviewQuestions({...state,index:0}),[]);
- A.deepEqual(M.reviewQuestions({...state,complete:true}),[]);
- A.deepEqual(M.reviewQuestions({...M.initial(9),index:M.rooms.length}),[]);
- A.equal(state.reviewedTerms,undefined);
+ const question=M.question(state);
+ A.equal(question.adaptive,true);
+ A.equal(question.term,'MERIT SYSTEM');
+ A.match(question.line,/Two applicants/);
+ A.equal(question.options.length,4);
+ A.equal(M.scene(state).art,'mailroom');
+ A.equal(M.advance(state),state);
+ const wrong=M.choose(state,question.options.findIndex(option=>!option.ok));
+ A.equal(wrong.ok,false);
+ state=JSON.parse(JSON.stringify(wrong.state));
+ A.deepEqual(M.question(state),question);
+ state=JSON.parse(JSON.stringify(answer(state)));
+ A.deepEqual(state.rechecks,{organization:'MERIT SYSTEM'});
+ A.equal(state.recallProgress.organization,3);
+ A.equal(M.question(state).id,'organization');
+ A.equal(M.question({...state,index:M.rooms.length}),null);
+});
+
+test('the office picks the most-missed eligible term and moves on after one follow-up',()=>{
+ const index=M.rooms.findIndex(room=>room.id==='funding');
+ const initial=M.initial(42);
+ const state={
+  ...initial,index,solved:M.rooms.slice(0,index).map(room=>room.id),recallProgress:{funding:1},
+  attempts:{'law:DELEGATED AUTHORITY':7,'hearingLimit:POWER OF THE PURSE':2,'hearingLimit:AUTHORIZATION':4}
+ };
+ const question=M.question(state);
+ A.equal(question.term,'AUTHORIZATION');
+ A.equal(M.question({...state,rechecks:{funding:'AUTHORIZATION'}}).id,'funding');
+ A.equal(M.question({...state,attempts:{...state.attempts,'hearingLimit:AUTHORIZATION':1}}).term,'POWER OF THE PURSE');
+ A.equal(M.question({...state,attempts:{},solved:[...state.solved,'funding']}).adaptive,undefined);
 });

@@ -194,51 +194,7 @@ function updateRoute(){
  const room=M.rooms[s.index],count=room?(s.recallProgress?.[room.id]||0):0,total=room?(M.recallSchedule[room.id]?.length||0)+1:1,fraction=room&&s.solved.includes(room.id)?1:count/total;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left=(4.545+window.DiscretionRoute.position(s,fraction)*.9091)+'%';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
 }
 function updateProgress(){updateRoute();const pct=s.complete?100:Math.round(s.solved.length/(M.rooms.length+1)*100);$('progress').setAttribute('aria-valuenow',pct);$('progress').firstElementChild.style.width=pct+'%';}
-function renderRecallReview(focusQuestion=false){
- const question=M.reviewQuestions(s)[0];
- const prompt=$('reviewPrompt'),options=$('reviewOptions'),feedback=$('reviewFeedback');
- options.replaceChildren();
- feedback.textContent='';
- if(!question){
-  prompt.textContent='You finished your review.';
-  $('reviewTerms').hidden=true;
- }else{
-  prompt.innerHTML=teach(question.line);
-  for(const term of question.options){
-   const button=document.createElement('button');
-   button.textContent=term;
-   button.onclick=()=>{
-    const next=M.reviewAnswer(s,term);
-    if(!next){
-     cue('wrong');
-     feedback.textContent=term+': '+M.concepts[term]+' Try a different term.';
-     return;
-    }
-    s=next;
-    save();
-    cue('right');
-    feedback.textContent=term+' is correct.';
-    const continueButton=document.createElement('button');
-    const hasMore=M.reviewQuestions(s).length>0;
-    $('reviewTerms').hidden=!hasMore;
-    continueButton.textContent=hasMore?'Next term':'Back to the notebook';
-    continueButton.onclick=()=>{
-     if(hasMore)renderRecallReview(true);
-     else $('recallReview').close();
-    };
-    options.replaceChildren(continueButton);
-    continueButton.focus({preventScroll:true});
-   };
-   options.append(button);
-  }
- }
- if(focusQuestion)prompt.focus({preventScroll:true});
-}
-
-function renderFinal(){picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your case notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">Put the five stages in order.</h2><p>Choose a slip or drag it into a numbered tray. Then leave two short explanations in your own words.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><div class="notebook-actions"><button id="checkOrder">CHECK THE ORDER</button><button id="reviewTerms" hidden>REVIEW TRICKY TERMS</button></div><p id="orderResult" class="order-feedback" role="status"></p><div class="reflections"><label>What detail did FDA choose under Congress’s law?<textarea id="choiceReflection" spellcheck="true"></textarea></label><label>How did someone shape or check FDA’s work? Explain one example.<textarea id="checkReflection" spellcheck="true"></textarea></label></div><div class="finish-row"><button class="primary" id="finish">FILE THE COMPLETED CASE</button><p>Your explanations stay saved in this browser.<br>Both bonus games unlock when you finish.</p></div>';
-const reviewButton=$('reviewTerms');
-reviewButton.hidden=M.reviewQuestions(s).length===0;
-reviewButton.onclick=()=>{startAudio();cue('paper');renderRecallReview();$('recallReview').showModal();$('reviewPrompt').focus({preventScroll:true});};
+function renderFinal(){picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your case notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">Put the five stages in order.</h2><p>Choose a slip or drag it into a numbered tray. Then leave two short explanations in your own words.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><button id="checkOrder">CHECK THE ORDER</button><p id="orderResult" class="order-feedback" role="status"></p><div class="reflections"><label>What detail did FDA choose under Congress’s law?<textarea id="choiceReflection" spellcheck="true"></textarea></label><label>How did someone shape or check FDA’s work? Explain one example.<textarea id="checkReflection" spellcheck="true"></textarea></label></div><div class="finish-row"><button class="primary" id="finish">FILE THE COMPLETED CASE</button><p>Your explanations stay saved in this browser.<br>Both bonus games unlock when you finish.</p></div>';
 $('choiceReflection').value=s.reflections.choice;$('checkReflection').value=s.reflections.check;for(const [id,k]of [['choiceReflection','choice'],['checkReflection','check']])$(id).oninput=e=>{s.reflections[k]=e.target.value;save();};renderOrder();$('checkOrder').onclick=()=>{startAudio();s.orderPassed=M.orderCorrect(s.order);save();$('orderResult').textContent=s.orderPassed?'The process is in order. Add your explanations, then file the case.':'Check what comes before and after each stage. You can return a slip and try again.';cue(s.orderPassed?'right':'wrong');};$('finish').onclick=()=>{startAudio();const done=M.finish(s);if(!done.ok){$('orderResult').textContent=!s.orderPassed?'Check the order first.':'Add both explanations in your own words before filing.';cue('wrong');return;}s=done.state;save();render();$('certificate').classList.add('just-filed');cue('paper');};}
 function renderOrder(){const bank=$('finalDesk').querySelector('.order-bank'),trays=$('finalDesk').querySelector('.order-trays');bank.replaceChildren();trays.replaceChildren();const ordered=[...M.stages.keys()].sort((a,b)=>M.stages[a].localeCompare(M.stages[b]));for(const id of ordered){const b=document.createElement('button');b.textContent=M.stages[id];b.disabled=s.order.includes(id);b.draggable=!b.disabled;b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));b.onclick=()=>placeOrder(id);bank.append(b);}for(let i=0;i<5;i++){const li=document.createElement('li'),id=s.order[i];li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(id)&&id>=0&&id<5)placeOrder(id,i);};if(id===undefined||id===null)li.append(document.createTextNode('Drop a stage here'));else{const text=document.createElement('span');text.textContent=M.stages[id];text.draggable=true;text.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));li.append(text);const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Return '+M.stages[id]+' to the slips');b.onclick=()=>{s.order[i]=null;s.orderPassed=false;save();renderOrder();};li.append(b);}trays.append(li);}}
 function placeOrder(id,index){startAudio();let old=s.order.indexOf(id),target=index??Array.from({length:5},(_,i)=>i).find(i=>s.order[i]==null);if(target===undefined)return;const displaced=s.order[target]??null;s.order[target]=id;if(old>=0&&old!==target)s.order[old]=displaced;s.orderPassed=false;save();cue('paper');renderOrder();}
@@ -246,8 +202,6 @@ function renderCertificate(){$('certificate').classList.remove('just-filed');$('
 document.addEventListener('click',event=>{if(event.target.closest('#journeyKnob,#entranceOtherKnob,#journeyPath')&&!$('journey').hidden)journeyAction?.();});
 document.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.closest('#journeyKnob,#entranceOtherKnob,#journeyPath')&&!$('journey').hidden){event.preventDefault();journeyAction?.();}});
 $('fileButton').onclick=()=>{startAudio();cue('paper');$('caseHistory').innerHTML=s.solved.map(id=>{const r=M.rooms.find(x=>x.id===id);return '<section class="case-entry"><h3>'+esc(r.wing)+' · '+teach(r.term)+'</h3><p>'+teach(s.answers[id]||'Completed')+'</p></section>';}).join('');$('caseFile').showModal();};$('closeFile').onclick=()=>$('caseFile').close();
-$('closeReview').onclick=()=>$('recallReview').close();
-$('recallReview').addEventListener('close',()=>{const reviewButton=$('reviewTerms');if(reviewButton?.hidden)$('checkOrder').focus({preventScroll:true});});
 $('start').onclick=()=>{startAudio();startNew();};$('resume').onclick=()=>{startAudio();s=saved;s.started=true;save();render();};
 function showTitle(){$('resume').hidden=!saved;}
 document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.ctx.suspend().catch(()=>{});else audio.ctx.resume().catch(()=>{});}save();});window.addEventListener('pagehide',()=>{if(s.started)save();});load();showTitle();

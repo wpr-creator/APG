@@ -66,4 +66,4 @@ Related definition checks and application tasks share a location. The next-task 
 
 Office changes dissolve between the existing room illustrations. The opening uses shorter door and hallway moves, in-room camera shifts are quicker, and the certificate stamps when filed. Reduced motion disables those visual effects.
 
-The notebook offers up to three optional terminology checks drawn from first-pass mistakes, prioritizing repeated misses and combining misses on the same term. The review asks students to recognize the term from its definition and saves completed checks locally. It does not affect case completion.
+A concept missed on the first pass can return as a short case question in a later, related office. Case questions use a new example and four seeded choices, prioritize repeated misses, and save with the visit. The base route and notebook requirements stay the same.
