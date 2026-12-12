@@ -1,7 +1,7 @@
 (function(){'use strict';
 const M=window.DiscretionCase,$=id=>document.getElementById(id);
 const guest=true;
-let s=M.initial(),saved=null,shownReply='',correct=false,locked=false,journeyAction=null,roomAction=null,triangleSelected=null;
+let s=M.initial(),saved=null,correct=false,locked=false,journeyAction=null,triangleSelected=null;
 const key=()=>'rfd-guest-v1';
 function load(){try{const v=JSON.parse(localStorage.getItem(key()));if(M.validate(v))saved=v;}catch{}}
 function save(){if(!s.started)return;try{localStorage.setItem(key(),JSON.stringify(s));}catch{}}
@@ -15,7 +15,14 @@ function startAudio(){if(audio){if(audio.ctx.state==='suspended')audio.ctx.resum
 function cue(kind){if(!audio)return;const {ctx,master,buf}=audio,t=ctx.currentTime;if(kind==='paper'||kind==='step'){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=buf;f.type=kind==='paper'?'highpass':'lowpass';f.frequency.value=kind==='paper'?1800:230;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+.18);return;}const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='door'?'triangle':'sine';o.frequency.setValueAtTime(kind==='door'?170:kind==='wrong'?160:570,t);o.frequency.exponentialRampToValueAtTime(kind==='door'?85:kind==='wrong'?120:760,t+.15);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(master);o.start();o.stop(t+.32);}
 const assets='games/room-for-discretion/assets/';
 const alt={mailroom:'A surreal mailroom swallowed by enormous parcel and paper stacks.',budget:'A tiny budget clerk amid huge ledgers, bent cabinets and paper tape.',legal:'Tiny agency lawyers dwarfed by monstrous law books and paperwork.','hall-long':'A long ink-drawn government hallway, with office doors stretching into the distance.','hall-near':'Further down the comic hallway, an FDA office door comes into view on the right.',hall:'An impossible ink-drawn government hallway with doors and towering files.',personnel:'A cartoon personnel clerk and applicants dwarfed by paper files.',lab:'Comic agency researchers examining product packages and evidence.',publication:'A comic printing room with staff preparing the rule.',public:'A public-comment counter crowded with letters and people.',company:'Comic company staff updating products and their online information.',hearing:'A diverse congressional committee of exaggerated ink-drawn characters facing a witness microphone.',president:'An agency leader receiving directions in a comic executive office.',inspection:'Comic inspectors comparing packages, product records and a final requirement.',triangle:'Three regular policy partners meeting among mountains of records.',meeting:'A diverse group of comic characters debating around a conference table.',court:'A comic court clerk and judge examining the legal case file.'};
-function picture(art){$('roomArt').style.transform='';$('roomArt').src=assets+art+'.webp';$('roomArt').alt=alt[art]||alt.hall;}
+function picture(art){
+ const image=$('roomArt'),url=assets+art+'.webp';
+ if(image.getAttribute('src')!==url){
+  image.style.transform='';
+  image.src=url;
+  image.alt=alt[art]||alt.hall;
+ }
+}
 function preload(){const q=M.question(s);if(!q)return;const chosen=M.choose(s,q.options.findIndex(o=>o.ok)).state,next=M.scene(q.recall?chosen:M.advance(chosen));if(next){const img=new Image();img.src=assets+next.art+'.webp';}}
 
 function startNew(){s=M.initial(crypto.getRandomValues(new Uint32Array(1))[0]);s.started=true;save();intro();}
@@ -35,29 +42,48 @@ function showJourney(){
  if(p.kind==='file'){$('speech').hidden=false;$('speaker').textContent='FDA reception';$('speechText').innerHTML='Congress wants clearer vape labels and packaging. FDA has the job of working out the requirements. Pick up your assignment to meet the team.';$('feedback').textContent='';}
  const next=p.next&&window.DiscretionJourney.phases[p.next];if(next){const img=new Image();img.src=assets+next.art+'.webp';}
 }
-function showArrival(){showJourney();}
 const R=window.DiscretionRooms;
 function setView(r,close){const v=R.view(r);$('roomArt').style.transformOrigin=(v.x||50)+'% '+(v.y||50)+'%';$('roomArt').style.transform=close?'scale('+(v.zoom||1)+')':'scale(1)';}
-function showRoomApproach(r){
- updateRoute();s=R.begin(s,r,s.roomVisit||M.rooms[s.index-1]);save();const v=R.view(r),door=s.roomVisit.phase==='door';
- locked=false;$('trianglePuzzle').hidden=true;$('journey').hidden=true;$('titleScreen').hidden=true;$('directory').hidden=true;$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('finalDesk').hidden=true;$('certificate').hidden=true;$('fileButton').hidden=false;$('roomStage').hidden=false;
- document.body.className='room-arrival '+(door?'at-room-door':'in-room');picture(r.art);setView(r,false);
- $('interiorDoor').hidden=!door;$('interiorDoor').classList.remove('open');$('approachPerson').hidden=door;$('roomName').textContent=v.name;$('roomDoorKnob').setAttribute('aria-label','Open '+v.name);$('approachPerson').setAttribute('aria-label',v.action);$('approachCaption').textContent=v.action;$('approachSymbol').textContent=v.seat?'↳':'➜';$('approachPerson').dataset.edge=v.x>70?'right':'center';$('approachPerson').style.left=v.x+'%';$('approachPerson').style.top=v.y+'%';$('roomDirection').textContent='';
- roomAction=()=>{if(locked)return;locked=true;startAudio();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(door){document.body.classList.add('door-opening');$('interiorDoor').classList.add('open');cue('door');$('roomDirection').textContent='';}
-  else{document.body.classList.add('approaching');setView(r,true);$('approachPerson').hidden=true;$('roomDirection').textContent='';for(let i=0;i<3;i++)setTimeout(()=>cue('step'),i*250);if(v.seat)setTimeout(()=>cue('paper'),600);}
-  setTimeout(()=>{s=R.advance(s,r);save();if(door){showRoomApproach(r);$('approachPerson').focus({preventScroll:true});}else{render();$('speechText').focus({preventScroll:true});}},reduced?100:door?1050:1000);
- };
- const img=new Image();img.src=assets+'interior-door.webp';preload();
-}
+function render(){
+ if(window.DiscretionJourney.current(s)){showJourney();return;}
+ for(const id of ['trianglePuzzle','journey','titleScreen','directory','certificate','finalDesk','exhibit'])$(id).hidden=true;
+ locked=false;
+ $('fileButton').hidden=false;
+ $('feedback').textContent='';
+ $('doorArea').replaceChildren();
+ $('doorArea').className='';
+ $('responses').replaceChildren();
+ $('speech').className='speech';
+ document.body.className='';
+ updateProgress();
+ if(s.complete){renderCertificate();return;}
+ if(s.index===M.rooms.length){renderFinal();return;}
 
-function render(){if(window.DiscretionJourney.current(s)){showJourney();return;}const entering=M.scene(s);if(entering&&!R.ready(s,entering)){showRoomApproach(entering);return;}$('roomStage').hidden=true;$('trianglePuzzle').hidden=true;$('journey').hidden=true;locked=false;shownReply='';correct=!!M.rooms[s.index]&&s.solved.includes(M.rooms[s.index].id);$('titleScreen').hidden=true;$('directory').hidden=true;$('certificate').hidden=true;$('finalDesk').hidden=true;$('fileButton').hidden=false;$('feedback').textContent='';$('doorArea').replaceChildren();$('doorArea').className='';$('responses').replaceChildren();$('speech').className='speech';$('exhibit').hidden=true;document.body.className='';updateProgress();if(s.complete){renderCertificate();return;}if(s.index===M.rooms.length){renderFinal();return;}const r=M.scene(s);document.body.classList.add('room-'+r.art);if(r.kind==='doors'&&!M.question(s).recall)document.body.classList.add('door-scene');picture(r.art);setView(r,r.kind!=='doors');$('conceptNote').hidden=true;$('chapter').textContent=r.wing;$('speech').hidden=false;$('speaker').textContent=r.speaker;$('speechText').innerHTML=teach(M.question(s).line);$('responseArea').hidden=false;if(!M.question(s).recall)renderExhibit(r.exhibit);if(correct){const id=s.answers[r.id];showResult(true,(r.options.find(x=>x.label===id)||r.options.find(x=>x.ok)).reply);}else renderOptions();preload();}
+ const room=M.scene(s),question=M.question(s);
+ correct=s.solved.includes(room.id);
+ document.body.classList.add('room-'+room.art);
+ if(room.kind==='doors')document.body.classList.add('door-scene');
+ picture(room.art);
+ setView(room,room.kind!=='doors');
+ $('conceptNote').hidden=true;
+ $('chapter').textContent=room.wing;
+ $('speech').hidden=false;
+ $('speaker').textContent=room.speaker;
+ $('speechText').innerHTML=teach(question.line);
+ $('responseArea').hidden=false;
+ if(!question.recall)renderExhibit(room.exhibit);
+ if(correct){
+  const answer=room.options.find(option=>option.label===s.answers[room.id])||room.options.find(option=>option.ok);
+  showResult(true,answer.reply);
+ }else renderOptions();
+ preload();
+}
 function renderOptions(){
  const current=M.rooms[s.index],q=M.question(s);if(!q.recall&&current.kind==='triangle'&&(!s.triangleChecked||!M.triangleCorrect(s))){renderTriangle();return;}if(!q.recall&&current.kind==='triangle')$('speechText').textContent='These partners keep exchanging information and support. What is their relationship called?';
  const r=M.rooms[s.index],doors=r.kind==='doors'&&!q.recall,target=doors?$('doorArea'):$('responses');target.replaceChildren();
  for(const [position,o]of M.options(s).entries()){
   const b=document.createElement('button');b.type='button';b.dataset.option=o.id;b.onclick=()=>pick(o.id);
-  if(doors){const label=document.createElement('span');label.className='door-lettering';label.innerHTML=teach(o.label.replace('Congress · lawmaking offices','Congress').replace('The president’s policy office','President').replace('Manufacturers’ association office','Manufacturers’ association').replace('FDA’s label-design room','FDA label design').replace('A private water company’s board','Water company').replace('The manufacturers’ meeting','Manufacturers').replace('The campaign office','Campaign office'));label.style.setProperty('--door-position',position);$('doorArea').append(label);b.className='gold-hotspot office-knob';b.style.setProperty('--door-position',position);b.setAttribute('aria-label','Open '+o.label);b.innerHTML='<span class="sr-only">'+esc(o.label)+'</span>';}
+  if(doors){const label=document.createElement('span');label.className='door-lettering';label.innerHTML=teach(o.label.replace('A private water company’s board','Water company').replace('The campaign office','Campaign office'));label.style.setProperty('--door-position',position);$('doorArea').append(label);b.className='gold-hotspot office-knob';b.style.setProperty('--door-position',position);b.setAttribute('aria-label','Open '+o.label);b.innerHTML='<span class="sr-only">'+esc(o.label)+'</span>';}
   else b.innerHTML=teach(o.label);
   target.append(b);
  }
@@ -74,11 +100,61 @@ function renderTriangle(){
  $('checkTriangle').onclick=()=>{startAudio();if(!M.triangleCorrect(s)){cue('wrong');$('triangleStatus').textContent='Not quite. Match each partner to the work it contributes. Select a seated partner to move it.';return;}cue('right');s={...s,triangleChecked:true};save();el.hidden=true;$('responseArea').hidden=false;renderOptions();};
 }
 
-function pick(id){if(locked||correct)return;startAudio();const result=M.choose(s,id);s=result.state;save();cue(result.ok?'right':'wrong');showResult(result.ok,result.reply,result);}
-function showResult(ok,reply,meta={}){updateRoute();const r=M.rooms[s.index],term=meta.term||r.term;$('conceptNote').hidden=!ok||meta.recall;if(ok&&!meta.recall)$('conceptNote').innerHTML=teach(term)+': '+teach(M.concepts[term]||'');correct=ok;shownReply=reply;$('speech').classList.toggle('correct',ok);$('speech').classList.toggle('wrong',!ok);$('feedback').innerHTML=teach(reply);if(!ok)return;if(meta.recall){$('responses').replaceChildren();const b=document.createElement('button');b.className='travel-next';b.textContent=R.view(M.scene(s)).name+' →';b.onclick=()=>{if(locked)return;locked=true;cue('step');walkToRoom();};$('responses').append(b);return;}$('doorArea').classList.add('answered');$('doorArea').querySelector('[data-option="'+M.rooms[s.index].options.findIndex(o=>o.ok)+'"]')?.classList.add('chosen');$('doorArea').querySelectorAll('button').forEach(b=>b.disabled=true);$('responses').innerHTML='';const next=M.scene(M.advance(s)),b=document.createElement('button');b.className='travel-next';b.textContent=next?R.view(next).name+' →':'FILE THE CASE → PUT THE PROCESS IN ORDER';b.onclick=()=>{if(locked)return;locked=true;startAudio();cue('door');s=M.advance(s);save();walkToRoom();};$('responses').append(b);}
-function walkToRoom(){
- const r=M.scene(s);if(!r||r.kind!=='doors'){render();return;}
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('roomStage').hidden=true;document.body.className='room-transit camera-forward';picture('hall-long');$('roomArt').style.transform='';for(let i=0;i<3;i++)setTimeout(()=>cue('step'),i*220);setTimeout(()=>{render();$('speechText').focus({preventScroll:true});},reduced?100:850);
+function pick(id){if(locked||correct)return;startAudio();const before=s,result=M.choose(s,id);s=result.state;save();cue(result.ok?'right':'wrong');showResult(result.ok,result.reply,result,M.scene(before));}
+const taskLabels={
+ staff:'Review the hiring decision',
+ organization:'Identify the federal offices',
+ research:'Examine the packaging study',
+ comments:'Review the shop owner’s evidence',
+ final:'Review the final requirement',
+ dates:'Check the company’s deadline',
+ testimony:'Review FDA’s backlog',
+ hearingLimit:'Check the committee’s recommendation',
+ funding:'Check what Congress funded',
+ inspection:'Check the final rule',
+ finding:'Respond to the inspector’s finding',
+ correction:'Check the company’s fix',
+ triangle:'Match the policy partners',
+ court:'Review the company’s challenge'
+};
+
+function showResult(ok,reply,meta={},current=M.scene(s)){
+ updateRoute();
+ const room=M.rooms[s.index],term=meta.term||room.term;
+ $('conceptNote').hidden=!ok||meta.recall;
+ if(ok&&!meta.recall)$('conceptNote').innerHTML=teach(term)+': '+teach(M.concepts[term]||'');
+ correct=ok;
+ $('speech').classList.toggle('correct',ok);
+ $('speech').classList.toggle('wrong',!ok);
+ $('feedback').innerHTML=teach(reply);
+ if(!ok)return;
+
+ if(current.kind==='doors'){
+  $('doorArea').classList.add('answered');
+  $('doorArea').querySelector('[data-option="'+room.options.findIndex(o=>o.ok)+'"]')?.classList.add('chosen');
+  $('doorArea').querySelectorAll('button').forEach(button=>button.disabled=true);
+ }
+ const nextState=meta.recall?s:M.advance(s),next=M.scene(nextState);
+ const moving=next&&current.art!==next.art;
+ const button=document.createElement('button');
+ button.className='travel-next';
+ const nextQuestion=M.question(nextState);
+ if(!next)button.textContent='Open the case notebook';
+ else if(moving)button.textContent=R.view(next).name+' →';
+ else button.textContent=(!nextQuestion.recall&&taskLabels[next.id])||'Next task';
+ button.onclick=()=>{
+  if(locked)return;
+  locked=true;
+  startAudio();
+  s=nextState;
+  save();
+  if(moving)cue('step');
+  render();
+  const target=next?$('speechText'):$('finalDesk').querySelector('h2');
+  target.focus({preventScroll:true});
+ };
+ $('responses').replaceChildren(button);
+ if(Object.hasOwn(meta,'recall'))button.focus({preventScroll:true});
 }
 
 function renderExhibit(kind){if(!kind)return;const el=$('exhibit');el.hidden=false;let html='';if(kind==='packages')html='<strong>Before → clearer information</strong><img class="package-evidence" src="'+assets+'packages.webp" alt="Two drawn vape packages: candy-like Puff Tarts on the left; plain NICOTINE VAPE, STRAWBERRY, BATCH V17 on the right."><p>Compare what the labels tell people. FDA must support its requirements with evidence.</p>';
@@ -95,14 +171,13 @@ function updateRoute(){
  const room=M.rooms[s.index],count=room?(s.recallProgress?.[room.id]||0):0,total=room?(M.recallSchedule[room.id]?.length||0)+1:1,fraction=room&&s.solved.includes(room.id)?1:count/total;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left=(4.545+window.DiscretionRoute.position(s,fraction)*.9091)+'%';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
 }
 function updateProgress(){updateRoute();const pct=s.complete?100:Math.round(s.solved.length/(M.rooms.length+1)*100);$('progress').setAttribute('aria-valuenow',pct);$('progress').firstElementChild.style.width=pct+'%';}
-function renderFinal(){picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your case notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2>Put the five stages in order.</h2><p>Choose a slip or drag it into a numbered tray. Then leave two short explanations in your own words.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><button id="checkOrder">CHECK THE ORDER</button><p id="orderResult" class="order-feedback" role="status"></p><div class="reflections"><label>What detail did FDA choose under Congress’s law?<textarea id="choiceReflection" spellcheck="true"></textarea></label><label>How did someone shape or check FDA’s work? Explain one example.<textarea id="checkReflection" spellcheck="true"></textarea></label></div><div class="finish-row"><button class="primary" id="finish">FILE THE COMPLETED CASE</button><p>Your explanations stay saved in this browser.<br>Both bonus games unlock when you finish.</p></div>';
+function renderFinal(){picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your case notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">Put the five stages in order.</h2><p>Choose a slip or drag it into a numbered tray. Then leave two short explanations in your own words.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><button id="checkOrder">CHECK THE ORDER</button><p id="orderResult" class="order-feedback" role="status"></p><div class="reflections"><label>What detail did FDA choose under Congress’s law?<textarea id="choiceReflection" spellcheck="true"></textarea></label><label>How did someone shape or check FDA’s work? Explain one example.<textarea id="checkReflection" spellcheck="true"></textarea></label></div><div class="finish-row"><button class="primary" id="finish">FILE THE COMPLETED CASE</button><p>Your explanations stay saved in this browser.<br>Both bonus games unlock when you finish.</p></div>';
 $('choiceReflection').value=s.reflections.choice;$('checkReflection').value=s.reflections.check;for(const [id,k]of [['choiceReflection','choice'],['checkReflection','check']])$(id).oninput=e=>{s.reflections[k]=e.target.value;save();};renderOrder();$('checkOrder').onclick=()=>{startAudio();s.orderPassed=M.orderCorrect(s.order);save();$('orderResult').textContent=s.orderPassed?'The process is in order. Add your explanations, then file the case.':'Check what comes before and after each stage. You can return a slip and try again.';cue(s.orderPassed?'right':'wrong');};$('finish').onclick=()=>{startAudio();const done=M.finish(s);if(!done.ok){$('orderResult').textContent=!s.orderPassed?'Check the order first.':'Add both explanations in your own words before filing.';cue('wrong');return;}s=done.state;save();render();cue('right');};}
 function renderOrder(){const bank=$('finalDesk').querySelector('.order-bank'),trays=$('finalDesk').querySelector('.order-trays');bank.replaceChildren();trays.replaceChildren();const ordered=[...M.stages.keys()].sort((a,b)=>M.stages[a].localeCompare(M.stages[b]));for(const id of ordered){const b=document.createElement('button');b.textContent=M.stages[id];b.disabled=s.order.includes(id);b.draggable=!b.disabled;b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));b.onclick=()=>placeOrder(id);bank.append(b);}for(let i=0;i<5;i++){const li=document.createElement('li'),id=s.order[i];li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(id)&&id>=0&&id<5)placeOrder(id,i);};if(id===undefined||id===null)li.append(document.createTextNode('Drop a stage here'));else{const text=document.createElement('span');text.textContent=M.stages[id];text.draggable=true;text.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));li.append(text);const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Return '+M.stages[id]+' to the slips');b.onclick=()=>{s.order[i]=null;s.orderPassed=false;save();renderOrder();};li.append(b);}trays.append(li);}}
 function placeOrder(id,index){startAudio();let old=s.order.indexOf(id),target=index??Array.from({length:5},(_,i)=>i).find(i=>s.order[i]==null);if(target===undefined)return;const displaced=s.order[target]??null;s.order[target]=id;if(old>=0&&old!==target)s.order[old]=displaced;s.orderPassed=false;save();cue('paper');renderOrder();}
 function renderCertificate(){$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Case complete';picture('company');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">CASE COMPLETE</h2><p>You followed a law through the offices that put it into action.</p><div class="stamp">SHOW MR. ROGERS YOUR SCREEN</div><p class="certificate-route">Pass the law → Draft the rule → Hear feedback and revise → Finalize and put into practice → Check and correct</p><p>The company corrected its listing. FDA checked the fix.<br>The agency’s work was shaped by evidence, public input and accountability.</p><button id="showAnswers">YOUR EXPLANATIONS</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="lesson-2-6.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();for(const value of [s.reflections.choice,s.reflections.check]){const p=document.createElement('p');p.textContent=value;e.append(p);}cue('paper');};updateProgress();}
 document.addEventListener('click',event=>{if(event.target.closest('#journeyKnob,#entranceOtherKnob,#journeyPath')&&!$('journey').hidden)journeyAction?.();});
 document.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.closest('#journeyKnob,#entranceOtherKnob,#journeyPath')&&!$('journey').hidden){event.preventDefault();journeyAction?.();}});
-$('roomDoorKnob').onclick=$('approachPerson').onclick=()=>roomAction?.();
 $('fileButton').onclick=()=>{startAudio();cue('paper');$('caseHistory').innerHTML=s.solved.map(id=>{const r=M.rooms.find(x=>x.id===id);return '<section class="case-entry"><h3>'+esc(r.wing)+' · '+teach(r.term)+'</h3><p>'+teach(s.answers[id]||'Completed')+'</p></section>';}).join('');$('caseFile').showModal();};$('closeFile').onclick=()=>$('caseFile').close();
 $('start').onclick=()=>{startAudio();startNew();};$('resume').onclick=()=>{startAudio();s=saved;s.started=true;save();render();};
 function showTitle(){$('resume').hidden=!saved;}

@@ -1,8 +1,29 @@
 const {test}=require('node:test'),A=require('node:assert/strict'),R=require('./rooms.js'),M=require('./case.js');
-test('all room arrivals save and restore without advancing a learning encounter',()=>{let s={...M.initial(28),started:true};for(const r of M.rooms){if(r.kind==='triangle')for(let i=0;i<3;i++)s=M.placeTriangle(s,i,i);if(r.kind==='doors')A.equal(R.ready(s,r),true);else{A.equal(R.ready(s,r),false);s=R.begin(s,r,M.rooms[s.index-1]);const expected=M.rooms[s.index-1]?.art===r.art||s.index===0?'approach':'door';A.equal(s.roomVisit.phase,expected);let count=0;while(!R.ready(s,r)){s=JSON.parse(JSON.stringify(s));A.equal(M.validate(s),true);A.equal(s.index,M.rooms.indexOf(r));A.equal(s.solved.includes(r.id),false);s=R.advance(s,r);A.ok(++count<=2);}A.equal(s.roomVisit.phase,'ready');}while(!s.solved.includes(r.id)){const q=M.question(s);s=M.choose(s,q.options.findIndex(o=>o.ok)).state;}s=M.advance(s);}A.equal(s.index,M.rooms.length);A.equal(M.finish(s).ok,false);});
-test('each room has an approach and later speakers change the camera target',()=>{for(const r of M.rooms.filter(r=>r.kind!=='doors')){const v=R.view(r);A.ok(v.name&&v.action);A.ok(v.x>10&&v.x<90&&v.y>20&&v.y<80);A.ok(v.zoom>1&&v.zoom<1.5);A.ok(M.concepts[r.term]);}for(const id of ['hearing','triangle','meeting'])A.equal(R.places[id].seat,true);A.notEqual(R.view(M.rooms.find(r=>r.id==='staff')).x,R.view(M.rooms.find(r=>r.id==='organization')).x);});
-test('old solved visits stay solved while old unsolved saves can enter their room',()=>{const s=M.initial(8);s.index=17;const r=M.rooms[s.index];A.equal(R.ready({...s,solved:[r.id]},r),true);const pending=R.begin(s,r,M.rooms[16]);A.ok(pending.roomVisit);A.equal(s.roomVisit,undefined);A.equal(R.advance(pending,{id:'not-this-room'}),pending);});
-test('main UI routes new rooms through door and approach before showing questions',()=>{const fs=require('node:fs'),path=require('node:path'),game=fs.readFileSync(path.join(__dirname,'game.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'../../room-for-discretion.html'),'utf8');A.match(game,/if\(entering&&!R.ready\(s,entering\)\)\{showRoomApproach/);A.match(game,/s=R.advance\(s,r\);save\(\)/);A.match(html,/id="roomDoorKnob"/);A.match(html,/id="approachPerson"/);A.ok(fs.statSync(path.join(__dirname,'assets/interior-door.webp')).size>1000);});
+
+test('office art supports different speakers and locations',()=>{
+ for(const room of M.rooms){
+  const view=R.view(room);
+  A.ok(view.name);
+  A.ok(view.x>10&&view.x<90&&view.y>20&&view.y<80);
+ }
+ const staff=M.rooms.find(room=>room.id==='staff');
+ const researcher=M.rooms.find(room=>room.id==='continuity');
+ A.equal(staff.art,researcher.art);
+ A.notEqual(R.view(staff).x,R.view(researcher).x);
+});
+
+test('older doorway and approach saves resume the pending task in its current office',()=>{
+ for(const phase of ['door','approach','ready']){
+  const initial=M.initial(8);
+  const completed=M.choose(initial,0).state;
+  const restored=JSON.parse(JSON.stringify({...completed,roomVisit:{id:'staff:POLITICAL PATRONAGE',art:'president',phase}}));
+  A.ok(M.validate(restored));
+  A.equal(M.scene(restored).art,'personnel');
+  A.equal(M.question(restored).term,'POLITICAL PATRONAGE');
+  A.equal(restored.recallAnswers['staff:MERIT SYSTEM'],M.concepts['MERIT SYSTEM']);
+  A.deepEqual(restored.solved,[]);
+ }
+});
 
 test('academic terms are uppercase semantic bold without nesting or matching parts of words',()=>{const fs=require('node:fs'),vm=require('node:vm'),src=fs.readFileSync(require('node:path').join(__dirname,'game.js'),'utf8'),start=src.indexOf('const esc='),end=src.indexOf('\nlet audio;');const result=vm.runInNewContext(src.slice(start,end)+`;teach('An agency uses discretionary authority. Regulations need delegated authority. <img>')`);A.equal(result,'An <strong>AGENCY</strong> uses <strong>DISCRETIONARY AUTHORITY</strong>. <strong>REGULATIONS</strong> need <strong>DELEGATED AUTHORITY</strong>. &lt;img&gt;');A.equal(vm.runInNewContext(src.slice(start,end)+`;teach('finely tuned')`),'finely tuned');});
 test('triangle partner matching swaps seats, survives restore and gates the concept response',()=>{let s=M.initial(77);s.index=M.rooms.findIndex(r=>r.kind==='triangle');const r=M.rooms[s.index],correct=r.options.findIndex(o=>o.ok);A.equal(M.choose(s,correct).ok,false);s=M.placeTriangle(s,0,1);s=M.placeTriangle(s,1,0);s=M.placeTriangle(s,2,2);A.equal(M.triangleCorrect(s),false);const before=JSON.stringify(s);A.equal(M.placeTriangle(s,-1,1),s);A.equal(JSON.stringify(s),before);s=M.placeTriangle(s,0,0);A.deepEqual(s.triangleSlots,[0,1,2]);s=JSON.parse(JSON.stringify(s));A.equal(M.triangleCorrect(s),true);A.equal(M.choose(s,correct).ok,true);A.equal(M.finish(s).ok,false);});

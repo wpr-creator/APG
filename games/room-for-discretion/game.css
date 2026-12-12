@@ -43,7 +43,6 @@
 #finalDesk button,#certificate button,.title-screen button,.title-screen .primary{border-color:#916a20;box-shadow:2px 3px #7f632a,0 0 12px #e5b95855}
 #checkOrder,#finish,#start,.title-screen .primary{background:#e1ba59;color:#332b19}
 #certificate .bonus-games a{border-color:#a47a25;box-shadow:0 0 14px #e5b95866;background:#f0e2b9}
-.room-transit #roomArt{will-change:transform}
 #doorInterior{position:absolute;left:19%;top:1.5%;width:62%;height:97%;object-fit:cover;object-position:center;border:3px solid #28291f;z-index:0;background:#25251f}
 #doorLeaf{position:relative;z-index:1}.door-knob{z-index:3}
 /* A press must never move a small target out from under the pointer. */
@@ -54,30 +53,14 @@ button.gold-hotspot:active{transform:translate(-50%,-50%) scale(.97)!important}
 #doorArea .door-lettering{top:48%;left:calc(19% + var(--door-position)*28.8%);width:8.4%;height:7%;font:700 clamp(10px,1vw,15px)/1 Newsreader,Georgia;padding:0;overflow-wrap:normal}
 #doorArea button.office-knob{left:calc(28% + var(--door-position)*28.8%);top:65.5%;width:34px;height:34px}
 @media(max-width:600px){#doorArea .door-lettering{left:calc(5% + var(--door-position)*32%);width:26%;top:46%;height:13%;font-size:13px;background:#f5f0e4ed}#doorArea button.office-knob{left:calc(24% + var(--door-position)*30%);top:65.5%}}
-/* Each location is entered, then approached, before its conversation. */
+/* Shift the view as players work with different speakers in one room. */
 #roomArt{transition:transform .95s cubic-bezier(.2,.5,.25,1),transform-origin .95s,opacity .2s}
-#roomStage{position:absolute;inset:0;z-index:4;perspective:1200px}
-#interiorDoor{position:absolute;height:106%;aspect-ratio:2/3;left:50%;top:-3%;transform:translateX(-50%);perspective:1100px}
-#interiorDoor img{width:100%;height:100%;object-fit:contain;transform-origin:15% 50%;transition:transform 1s cubic-bezier(.35,.05,.3,1);filter:drop-shadow(8px 8px 3px #25252566)}
-#interiorDoor.open img{transform:rotateY(-108deg)}
-#roomName{position:absolute;left:21%;top:28%;width:56%;font:700 clamp(21px,3vw,37px)/1.1 Newsreader,Georgia;text-align:center;pointer-events:none;transition:opacity .3s}
-#roomDoorKnob{position:absolute;left:78%;top:55.5%;width:43px;height:43px;transform:translate(-50%,-50%)}
-#interiorDoor.open #roomName,#interiorDoor.open #roomDoorKnob{visibility:hidden}
-#approachPerson{position:absolute;width:58px;height:58px;min-height:0;padding:0;transform:translate(-50%,-50%);font-size:32px}
-#approachCaption{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:max-content;max-width:230px;padding:7px 12px;background:#fff9e9;border:2px solid #83621b;box-shadow:2px 3px #302a2244;font-size:15px;line-height:1.25;text-align:center}
-#roomDirection{position:absolute;bottom:3%;left:4%;margin:0;background:#f5f0e4ed;padding:6px 10px;font-size:14px;border-left:4px solid var(--gold)}
 #conceptNote{font-size:13px;line-height:1.35;margin:7px 0;color:#744c17;max-width:52ch}
 #conceptNote strong{color:#7e2921}
-.room-arrival #roomArt{filter:brightness(.95)}
-.room-arrival.approaching #roomArt{filter:none}
-.room-arrival.approaching .art-wrap{animation:approachFootsteps .9s ease}
-@keyframes approachFootsteps{0%,100%{translate:0 0}25%,75%{translate:0 3px}50%{translate:0 -2px}}
-@media(max-width:600px){#interiorDoor{height:96%;top:2%;max-width:96%;width:96%}#roomName{font-size:25px}#approachCaption{max-width:175px;font-size:13px}#conceptNote{font-size:12px}}
+@media(max-width:600px){#conceptNote{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#roomArt{transition:none}}
 
-.at-room-door #roomStage:before{content:"";position:absolute;inset:0;background:url("assets/hall-long.webp") center 44%/cover;opacity:1;transition:opacity 1s}
-.at-room-door.door-opening #roomStage:before{opacity:0}
 
-#approachPerson[data-edge="right"] #approachCaption{left:auto;right:-15px;transform:none}
 @media(max-height:650px) and (min-width:750px){#conceptNote{font-size:12px;margin:5px 0}.speech{max-width:58%;}#speechText{font-size:16px;line-height:1.3}#feedback{font-size:12px;line-height:1.3}#responses button{font-size:14px}}
 @media(max-height:650px) and (min-width:750px){
  #finalDesk{padding:10px 18px;inset:2.5% 4%}
@@ -136,13 +119,10 @@ main{height:calc(100dvh - 58px - var(--route-height))}
 .route-current .route-knot{border-color:#802b1e;background:#e1b24c;box-shadow:0 0 0 3px #d9b35166,1px 2px #3a291f77;animation:routeArrive .55s ease-out}
 .route-current .route-label{color:#5c281f;text-decoration:underline;text-underline-offset:2px}
 @keyframes routeArrive{from{scale:1.5}to{scale:1}}
-#roomDirection:empty{display:none}
 .journey-long #pathLabel{text-transform:uppercase;letter-spacing:.02em;font-size:17px}
 @media(max-width:600px){main{height:calc(100dvh - 54px - var(--route-height))}}
 .thread-pin{position:absolute;top:8px;width:10px;height:10px;border:2px solid #7c4c16;background:#e5b64a;border-radius:50%;box-shadow:0 0 0 3px #ebbf5366;transform:translateX(-50%);transition:left .7s ease;pointer-events:none;z-index:1}
-#roomName{font-size:clamp(17px,2.4vw,31px);overflow-wrap:normal}
 #routeMarkers li{font-size:11px}
-@media(max-width:600px){#roomName{font-size:22px}}
 @media(max-height:650px) and (min-width:750px){
  #certificate{padding:10px 18px}
  #certificate .big-title{font-size:43px;margin:0 0 4px}
