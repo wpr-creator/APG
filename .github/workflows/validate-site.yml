@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - codex/apg-winter-break-preview
 
 permissions:
   contents: read
@@ -21,6 +22,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+
+      - name: Build the winter pilot
+        run: npm ci && npm run preview:build
 
       - name: Validate site
         run: node scripts/validate-site.js

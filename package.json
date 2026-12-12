@@ -1,0 +1,11 @@
+{
+  "name": "apg-winter-preview",
+  "private": true,
+  "scripts": {
+    "preview:build": "node scripts/build-winter-preview.mjs",
+    "preview:serve": "node scripts/build-winter-preview.mjs --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

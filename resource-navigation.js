@@ -54,7 +54,7 @@
   addLessonReturns();
   if (!main) return;
 
-  if (lessonMatch || reader || filename === 'units.html') {
+  if ((lessonMatch || reader || filename === 'units.html') && !main.querySelector('.course-breadcrumb')) {
     const breadcrumb=document.createElement('nav');breadcrumb.className='course-breadcrumb';breadcrumb.setAttribute('aria-label','Breadcrumb');
     const list=document.createElement('ol');
     const add=(label,path)=>{const li=document.createElement('li');if(path){const a=document.createElement('a');a.href=new URL(path,root).href;a.textContent=label;li.append(a);}else{const span=document.createElement('span');span.textContent=label;span.setAttribute('aria-current','page');li.append(span);}list.append(li);};

@@ -43,7 +43,7 @@ const tools=fs.readFileSync(path.join(root,'course-tools.html'),'utf8');
 for(const id of ['exit-ticket-form','exit-period','exit-student','exit-response','exit-question','exit-status','exit-ticket-success']) assert(tools.includes('id="'+id+'"'));
 function checkHeaders(directory) {
  for(const entry of fs.readdirSync(directory,{withFileTypes:true})) {
-  if (['.git', '.work', 'planning', 'lib'].includes(entry.name)) continue;
+  if (['.git', 'node_modules', '.work', 'planning', 'lib'].includes(entry.name)) continue;
   const filename=path.join(directory,entry.name);
   if(entry.isDirectory())checkHeaders(filename);
   else if(filename.endsWith('.html')) {

@@ -23,6 +23,19 @@
     Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9',
     Lesson: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7'
   };
+  function bindDropdown(disclosure) {
+    const summary = disclosure.querySelector('summary');
+    document.addEventListener('click', event => {
+      if (!disclosure.contains(event.target)) disclosure.open = false;
+    });
+    disclosure.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && disclosure.open) {
+        disclosure.open = false;
+        summary.focus();
+      }
+    });
+  }
+  header.querySelectorAll('[data-static-course-header] details.course-nav-dropdown').forEach(bindDropdown);
   function groupLinks(title, links, first = links[0], iconKey = title) {
     const disclosure = document.createElement('details');
     disclosure.className = 'course-nav-dropdown';
@@ -44,15 +57,7 @@
     disclosure.append(summary, options);
     first?.replaceWith(disclosure);
     options.append(...links);
-    document.addEventListener('click', event => {
-      if (!disclosure.contains(event.target)) disclosure.open = false;
-    });
-    disclosure.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && disclosure.open) {
-        disclosure.open = false;
-        summary.focus();
-      }
-    });
+    bindDropdown(disclosure);
     return disclosure;
   }
   const resources = [...(nav?.children ?? [])].filter(link =>
@@ -130,7 +135,7 @@
   searchScript.src = new URL('course-search.js?v=clean-links',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=unit-overview',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=static-breadcrumb',root).href;
   document.head.appendChild(resourceScript);
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';

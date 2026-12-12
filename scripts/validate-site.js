@@ -12,7 +12,7 @@ const errors = [];
 
 function walk(directory) {
   fs.readdirSync(directory, { withFileTypes: true }).forEach(function (entry) {
-    if (entry.name === '.git') return;
+    if (['.git', 'node_modules', 'overhaul'].includes(entry.name)) return;
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(file);
     else files.push(file);
