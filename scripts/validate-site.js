@@ -1534,9 +1534,9 @@ function validateSharedCourseExperience() {
   REQUIRED_GUIDE_FILES.forEach(function (file) {
     const page = fs.readFileSync(file, 'utf8');
     const usesEditorialReader = page.includes('executive-readers.css') && /course-header\.js(?:\?v=[^"\s]+)?/.test(page);
-    if (!usesEditorialReader && (!page.includes('nav-render.js?v=20260929-clean-guides') ||
-        !page.includes('course-shell.js?v=20261102-universal'))) {
-      errors.push('Document or case cannot load shared course navigation: ' + relative(file));
+    if (!/<header class="preview-header" data-static-course-header>/.test(page) ||
+        !page.includes('course-header.js') || page.includes('id="app-nav"')) {
+      errors.push('Document or case is missing the static header or still has legacy navigation: ' + relative(file));
     }
     if (page.includes('data-required.js') || /AP ADDENDUM SUMMARY|addAddendumSummary\(|class="(?:doc|case|page)-hero-tags"|class="reading-path"|doc-margin-tag|doc-annotation-tags|doc-annotation-tag/.test(page)) {
       errors.push('Document or case contains retired summary panels, redundant tags, or reader instructions: ' + relative(file));
@@ -1588,7 +1588,7 @@ function validateSharedCourseExperience() {
   });
   ['declaration-of-independence.html', 'constitution-preamble.html', 'gettysburg-address.html'].forEach(function (file) {
     const page = fs.readFileSync(path.join(root, 'docs', file), 'utf8');
-    if (!page.includes('class="course-shell"') || !page.includes('AP UNITED STATES GOVERNMENT') ||
+    if (!page.includes('data-static-course-header') || !page.includes('aria-label="Breadcrumb"') ||
         !page.includes('document-end') || page.includes('reader-header') || page.includes('reading-path')) {
       errors.push('Unit 1 reader is missing its course shell or retains redundant reader furniture: docs/' + file);
     }

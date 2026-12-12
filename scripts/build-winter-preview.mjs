@@ -26,7 +26,8 @@ await eleventy.write();
 console.log('APG preview: ' + output);
 
 const lessonRoutes = layout.unitTwoLessons.map(page => page.route);
-for (const route of [...lessonRoutes, 'docs/federalist-78.html', 'cases/marbury-v-madison.html', 'review.html', 'reflecting-pool.html']) {
+const readerRoutes = layout.readers.map(page => page.route);
+for (const route of [...lessonRoutes, ...readerRoutes, 'review.html', 'reflecting-pool.html']) {
   const html = await readFile(join(output, route), 'utf8');
   assert.equal((html.match(/data-static-course-header/g) || []).length, 1, route);
   assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, route === 'reflecting-pool.html' ? 0 : 1, route);
@@ -37,6 +38,12 @@ if (process.argv.includes('--write-unit-2')) {
   for (const route of lessonRoutes) {
     await writeFile(route, await readFile(join(output, route)));
   }
+}
+
+for (const route of readerRoutes) {
+  const rendered = await readFile(join(output, route), 'utf8');
+  if (process.argv.includes('--write-readers')) await writeFile(route, rendered);
+  else assert.equal(await readFile(route, 'utf8'), rendered, route + ' needs --write-readers');
 }
 
 if (process.argv.includes('--serve')) {

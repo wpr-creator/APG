@@ -17,6 +17,7 @@
     }
   }
   async function addLessonReturns() {
+    if (reader && main.querySelector('.course-breadcrumb')) return;
     let lessons = document.body.dataset.resourceLessons?.split(' ') ?? [];
     if (filename === 'reflecting-pool.html' || filename === 'harrison-briefing.html') {
       const params = new URLSearchParams(location.search);
