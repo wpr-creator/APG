@@ -188,5 +188,43 @@ function placeTriangle(old,member,slot){if(!Number.isInteger(member)||member<0||
 function triangleCorrect(s){return [0,1,2].every(i=>s.triangleSlots?.[i]===i);}
 function orderCorrect(order){return order.length===5&&stages.every((_,i)=>order[i]===i);}
 function finish(old){if(old.index!==rooms.length||old.solved.length!==rooms.length||!orderCorrect(old.order)||!old.orderPassed||!old.reflections.choice.trim()||!old.reflections.check.trim())return {ok:false,state:old};return {ok:true,state:{...old,complete:true}};}
-const api={rooms,concepts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,options,choose,advance,orderCorrect,finish};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
+const reviewGroups=[
+ ['MERIT SYSTEM','POLITICAL PATRONAGE','CIVIL SERVICE','FEDERAL BUREAUCRACY'],
+ ['DEPARTMENT','AGENCY','COMMISSION','GOVERNMENT CORPORATION'],
+ ['DELEGATED AUTHORITY','DISCRETIONARY AUTHORITY','AUTHORIZATION','APPROPRIATION'],
+ ['AUTHORIZATION','APPROPRIATION','POWER OF THE PURSE','CONGRESSIONAL OVERSIGHT'],
+ ['RULEMAKING','PROPOSED RULE','PUBLIC COMMENTS','REGULATION'],
+ ['IMPLEMENTATION','RULEMAKING','ENFORCEMENT','COMPLIANCE MONITORING'],
+ ['COMPLIANCE MONITORING','ENFORCEMENT','FINE','JUDICIAL REVIEW'],
+ ['IRON TRIANGLE','ISSUE NETWORK','FEDERAL BUREAUCRACY','CIVIL SERVICE'],
+ ['AGENDA','CONGRESSIONAL OVERSIGHT','JUDICIAL REVIEW','POWER OF THE PURSE']
+];
+
+function reviewQuestions(s){
+ if(s.index!==rooms.length||s.complete)return [];
+ const missed=new Map();
+ for(const room of rooms){
+  const checks=(recallSchedule[room.id]||[]).map(term=>[room.id+':'+term,term]);
+  checks.push([room.id,room.term]);
+  for(const [id,term] of checks){
+   const misses=(s.attempts?.[id]||0)-1;
+   if(misses>0)missed.set(term,(missed.get(term)||0)+misses);
+  }
+ }
+ return [...missed].sort((a,b)=>b[1]-a[1]).slice(0,3)
+  .filter(([term])=>!s.reviewedTerms?.includes(term))
+  .map(([term])=>{
+   const choices=reviewGroups.find(group=>group.includes(term));
+   const options=[...choices].sort((a,b)=>rank(s.seed,'review:'+term+':'+a)-rank(s.seed,'review:'+term+':'+b));
+   return {term,line:concepts[term],options};
+  });
+}
+
+function reviewAnswer(s,term){
+ const question=reviewQuestions(s)[0];
+ if(!question||question.term!==term)return null;
+ return {...s,reviewedTerms:[...(s.reviewedTerms||[]),term]};
+}
+
+const api={rooms,concepts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,options,choose,advance,orderCorrect,finish,reviewQuestions,reviewAnswer};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
 })(typeof window==='undefined'?globalThis:window);

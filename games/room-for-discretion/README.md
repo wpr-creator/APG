@@ -61,3 +61,9 @@ Walking/route verification: seeded model tests traverse all51 exchanges, preserv
 ## Office practice visits
 
 Related definition checks and application tasks share a location. The next-task button keeps players in the current room for follow-up work, or takes them directly to the next location named on the button. Door choices are used for the committee summons and EPA transfer, where identifying the destination is the answer. Older guest saves resume the pending exchange even if they contain an earlier doorway or approach phase.
+
+## Animation and recall review
+
+Office changes dissolve between the existing room illustrations. The opening uses shorter door and hallway moves, in-room camera shifts are quicker, and the certificate stamps when filed. Reduced motion disables those visual effects.
+
+The notebook offers up to three optional terminology checks drawn from first-pass mistakes, prioritizing repeated misses and combining misses on the same term. The review asks students to recognize the term from its definition and saves completed checks locally. It does not affect case completion.
