@@ -120,6 +120,7 @@ header > div:first-child { display:flex; align-items:baseline; flex-wrap:wrap; }
 #bay-items { gap:0; }
 #bay-items .bay-item { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; padding:.53rem .25rem; }
 #bay-items .bay-item:hover { color:white; background:#bfa27223; }
+.unit-exhibit-link { color:var(--brass); padding:.4rem .55rem; font-size:.83rem; font-weight:650; text-underline-offset:.2em; }
 </style>
 </head>
 <body>
@@ -151,7 +152,7 @@ header > div:first-child { display:flex; align-items:baseline; flex-wrap:wrap; }
     </aside>
   </section>
   <footer>
-    <nav class="gallery-shortcuts" aria-label="Gallery shortcuts"><button data-go-to-bay="1" disabled>Unit 1</button><button data-go-to-bay="2" disabled>Unit 2</button></nav>
+    <nav class="gallery-shortcuts" aria-label="Gallery shortcuts"><button data-go-to-bay="1" disabled>Unit 1</button><a class="unit-exhibit-link" href="civic-collection-unit-2.html">Unit 2 Exhibit →</a></nav>
     <p id="help">Walk with WASD or ↑ ↓ · Drag to look · Click a figure to inspect</p>
     <span id="status">Loading</span>
     <button id="entrance" class="secondary">Entrance</button>

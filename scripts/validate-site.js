@@ -253,6 +253,7 @@ function validateSharedCourseExperience() {
   rootPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
     if (/http-equiv=["']refresh/i.test(html)) return;
+    if (relative(file) === 'civic-collection-unit-2.html' && html.includes('content="noindex, nofollow"') && html.includes('games/civic-collection/unit-2.js')) return;
     if (relative(file) === 'civic-collection-preview.html' && html.includes('content="noindex, nofollow"') && html.includes('games/civic-collection/gallery.js')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
@@ -280,6 +281,7 @@ function validateSharedCourseExperience() {
   });
   typographyPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
+    if (relative(file) === 'civic-collection-unit-2.html' && html.includes('content="noindex, nofollow"') && html.includes('games/civic-collection/unit-2.js')) return;
     if (relative(file) === 'civic-collection-preview.html' && html.includes('content="noindex, nofollow"') && html.includes('games/civic-collection/gallery.js')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
