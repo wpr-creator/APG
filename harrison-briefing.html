@@ -7,13 +7,13 @@
   <title>Recall with President Harrison · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-  <link rel="stylesheet" href="harrison-briefing.css?v=side-rail">
+  <link rel="stylesheet" href="harrison-briefing.css?v=visible-answers">
   <script type="module" src="harrison-briefing.js?v=side-rail"></script>
 <link rel="stylesheet" href="course-header.css?v=resource-lessons"><script defer src="course-data.js?v=unit-menu"></script><script defer src="course-header.js?v=resource-lessons"></script></head>
 <body>
   <a class="skip" href="#main">Skip to recall</a>
   <main id="main" class="briefing">
-    <aside class="briefing-rail" aria-labelledby="practice-title">
+    <aside id="practice-picker" class="briefing-rail" aria-labelledby="practice-title">
       <a class="review-hub-link" href="review.html">← Review</a>
       <h2 id="practice-title">Choose practice</h2>
       <div id="unit-picker" class="unit-picker" aria-label="Units" role="group"></div>
@@ -59,7 +59,7 @@
       </div>
     </div>
     <div class="response" hidden>
-      <p id="deck-label" class="deck-label"></p>
+      <div class="deck-heading"><p id="deck-label" class="deck-label"></p><a href="#practice-picker">Change practice</a></div>
       <h2 id="question" tabindex="-1"></h2>
       <div id="choices" role="group" aria-labelledby="question"></div>
       <div class="response-footer">
