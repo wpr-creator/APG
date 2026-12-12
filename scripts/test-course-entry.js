@@ -125,7 +125,10 @@ assert(!unit2Page.includes('href="iron-triangles.html"'));
 assert(!synthesis2.includes('href="iron-triangles.html"'));
 assert(!synthesis2.includes('u2-206-guided-notes'));
 assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href="iron-triangles.html"'));
-assert.equal(fs.readFileSync(path.join(root,'lesson-2-6.html'),'utf8'),synthesis2);
+const SharedLayout = require('../planning/overhaul/pilot.11ty.js');
+const synthesisPage = SharedLayout.unitTwoLessons.find(page => page.route === 'lesson-2-6.html');
+assert.equal(fs.readFileSync(path.join(root, synthesisPage.route), 'utf8'),
+  new SharedLayout().render({pilot: synthesisPage}, synthesis2));
 assert(unit2Page.includes('href="lesson-2-6.html"'));
 assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit Synthesis</p>'));
 assert(!unit2Page.includes('<template id="lesson-2-6-card">'));

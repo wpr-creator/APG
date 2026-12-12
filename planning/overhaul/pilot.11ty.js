@@ -68,9 +68,9 @@ module.exports = class Pilot {
     };
   }
 
-  render({pilot}) {
+  render({pilot}, sourceHtml) {
     const prefix = pilot.route.includes('/') ? '../' : '';
-    let html = fs.readFileSync(path.join(root, pilot.route), 'utf8');
+    let html = sourceHtml ?? fs.readFileSync(path.join(root, pilot.route), 'utf8');
     html = html.replace(/<link rel="stylesheet" href="resource-navigation\.css\?v=winter-pilot">\n/g, '');
     html = replaceOnce(html, /<\/head>/, `<link rel="stylesheet" href="${prefix}resource-navigation.css?v=winter-pilot">\n</head>`, pilot.route);
     html = replaceOnce(html, /course-header\.js\?v=[^"]+/, 'course-header.js?v=winter-pilot', pilot.route);
