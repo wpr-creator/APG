@@ -200,3 +200,18 @@ The pilot appears only when the collector advertises support.
 
 The roster, student numbers and script properties belong only in the
 restricted school workbook and Apps Script project.
+
+### Game checkpoints
+
+The shared account saves assigned Core Concept Practice checkpoints by lesson,
+Rotunda daily climbs, Beat the Bench matches, Room for Discretion, Red Tape
+and 260 Days at Work. The school collector keeps checkpoints on the owner-only
+Aeries workbook’s Game Progress tab. The browser also keeps the signed-in
+student’s current checkpoint locally when a connection drops. Rotunda still
+uses its separate leaderboard and verifies classroom completions through
+the collector. Game checkpoints do not create grades.
+
+Guest runs do not sync to the workbook. A sign-in inside an already-open
+standalone game offers a link to reload into the signed-in run, so the existing
+guest run is not reattributed. Review links to third-party websites, including
+GerryMander, have their own storage.

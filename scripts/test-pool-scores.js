@@ -27,8 +27,20 @@ const propertyStore = {getProperty: key => properties.get(key), setProperty: (ke
 const checkInRoster = {getLastRow: () => 2, getRange: () => ({
   getValues: () => [['1A', 'Student, Practice', 900000001]]
 })};
+const checkpoints = [['Account', 'Game', 'Revision', 'Checkpoint', 'Updated']];
+const progressSheet = {
+  getLastRow: () => checkpoints.length,
+  getRange(row, column, count, width) {
+    return {
+      getValues: () => checkpoints.slice(row - 1, row - 1 + count).map(values => values.slice(column - 1, column - 1 + width)),
+      setNumberFormat() { return this; },
+      setValues(values) { checkpoints[row - 1] = values[0]; },
+      setValue(value) { checkpoints[row - 1][column - 1] = value; }
+    };
+  }
+};
 const workbook = {
-  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : rows.length ? sheet : null,
+  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : name === 'Game Progress' ? progressSheet : rows.length ? sheet : null,
   insertSheet: () => sheet
 };
 const context = vm.createContext({
@@ -115,6 +127,16 @@ assert.equal(rows.at(-1)[1], 'Student, Practice');
 assert.equal(call({type: 'student-sign-out', sessionToken: session.token}).result, 'success');
 assert.equal(submit(correct, {sessionToken: session.token}).result, 'error');
 const renewed = call({type: 'student-sign-in', studentNumber});
+const game = {type: 'game-progress', game: 'beat-the-bench', sessionToken: renewed.token};
+assert.equal(call({...game, action: 'read'}).checkpoint, null);
+const first = call({...game, action: 'save', revision: '', checkpoint: {round: 1}});
+assert.equal(first.result, 'success');
+assert.equal(call({...game, action: 'save', revision: '', checkpoint: {round: 1}}).revision, first.revision);
+assert.equal(call({...game, action: 'read'}).checkpoint.round, 1);
+assert.equal(call({...game, action: 'save', revision: '', checkpoint: {round: 2}}).result, 'conflict');
+assert.equal(call({...game, action: 'save', revision: first.revision, checkpoint: {round: 2}}).result, 'success');
+assert.equal(call({...game, action: 'read', sessionToken: renewed.token + '0'}).result, 'error');
+assert.equal(call({...game, action: 'read', game: 'rotunda'}).checkpoint, null);
 const sessionKey = 'apg_session_' + renewed.token.split('.')[0];
 properties.set(sessionKey, JSON.stringify({...JSON.parse(properties.get(sessionKey)), expires: 0}));
 assert.equal(submit(correct, {sessionToken: renewed.token}).result, 'error');

@@ -29,6 +29,7 @@ function doPost(e) {
     if (type === 'pool-score') return recordPoolScore(body);
     if (type === 'student-sign-in') return startStudentSession_(body);
     if (type === 'student-sign-out') return endStudentSession_(body.sessionToken);
+    if (type === 'game-progress') return studentGameProgress_(body);
 
     // ── Democracy, Filtered final judgment ──
     if (type === 'democracy-filtered') {
@@ -355,15 +356,18 @@ function doGet(e) {
 }
 
 function recordRotundaCompletion_(body) {
-  const {period, name, sessionId, clientId} = body;
+  const {sessionId, clientId} = body;
+  const identity = body.sessionToken ? verifyStudentSession_(body.sessionToken) : null;
+  const period = identity ? identity.period : body.period;
+  const name = identity ? identity.name : body.name;
   const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-  if (!Object.hasOwn(TABS, period) || typeof name !== 'string' || !/^\S+ [\p{L}]\.$/u.test(name) ||
+  if (!Object.hasOwn(TABS, period) || typeof name !== 'string' || (!identity && !/^\S+ [\p{L}]\.$/u.test(name)) ||
       typeof sessionId !== 'string' || typeof clientId !== 'string' ||
       !uuid.test(sessionId) || !uuid.test(clientId)) {
     throw Error('Rotunda completion details are missing.');
   }
   const ss = SpreadsheetApp.openByUrl(SHEET_URL);
-  const student = resolveRosterName_(ss, period, name);
+  const student = identity ? identity.name : resolveRosterName_(ss, period, name);
   const response = UrlFetchApp.fetch('https://apg-rotunda-scores.endearingbuffalo5.chatgpt.site/state', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     payload: JSON.stringify({sessionId, clientId})
@@ -554,4 +558,46 @@ function studentIdMap_() {
   if (!sheet || sheet.getLastRow() < 2) throw new Error('The private student ID map is unavailable.');
   return sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getValues()
     .map(row => row.map(value => String(value ?? '').trim()));
+}
+
+function studentGameProgress_(body) {
+  const student = verifyStudentSession_(body.sessionToken);
+  const games = ['red-tape', 'room-for-discretion', 'beat-the-bench', 'rotunda', '260-days-at-work',
+    ...Object.keys(POOL_PRACTICES).map(lesson => 'pool-' + lesson)];
+  if (!games.includes(body.game) || !['read', 'save'].includes(body.action)) {
+    throw new Error('Unknown game progress request.');
+  }
+  const json = body.action === 'save' ? JSON.stringify(body.checkpoint) : '';
+  if (body.action === 'save' && (!json || json.length > 44000 ||
+      !body.checkpoint || typeof body.checkpoint !== 'object' || Array.isArray(body.checkpoint))) {
+    throw new Error('This checkpoint could not be saved.');
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(8000);
+  try {
+    const workbook = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('APG_CHECK_IN_ROSTER_ID'));
+    let sheet = workbook.getSheetByName('Game Progress');
+    if (!sheet && body.action === 'read') return studentJson_({result: 'success', revision: '', checkpoint: null});
+    if (!sheet) {
+      sheet = workbook.insertSheet('Game Progress');
+      sheet.appendRow(['Session account key', 'Game', 'Revision', 'Checkpoint', 'Updated']);
+      sheet.setFrozenRows(1);
+    }
+    const key = student.property;
+    const count = sheet.getLastRow() - 1;
+    const rows = count ? sheet.getRange(2, 1, count, 2).getValues() : [];
+    const match = rows.findIndex(row => row[0] === key && row[1] === body.game);
+    const row = match < 0 ? sheet.getLastRow() + 1 : match + 2;
+    const [revision, stored] = match < 0 ? ['', ''] : sheet.getRange(row, 3, 1, 2).getValues()[0];
+    if (body.action === 'read') return studentJson_({result: 'success', revision, checkpoint: stored ? JSON.parse(stored) : null});
+    if (stored === json) return studentJson_({result: 'success', revision});
+    if (body.revision !== revision) return studentJson_({result: 'conflict'});
+    const next = Utilities.getUuid();
+    sheet.getRange(row, 1, 1, 4).setNumberFormat('@').setValues([[key, body.game, next, json]]);
+    sheet.getRange(row, 5).setValue(new Date());
+    SpreadsheetApp.flush();
+    return studentJson_({result: 'success', revision: next});
+  } finally {
+    lock.releaseLock();
+  }
 }

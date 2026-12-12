@@ -1,3 +1,4 @@
+import {gameProgress} from '../../game-progress.js?v=shared-progress';
 import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil';
 
@@ -111,6 +112,26 @@ let results = [];
 let dragged, playedCard, nextDeal, feedbackUntil, nextPulse, reactionTimer, choosingCue;
 const pile = $('play-pile');
 const courtroom = createIllustratedCourt($('court-scene'));
+
+const saveStatus = document.createElement('p');
+saveStatus.setAttribute('role', 'status');
+modes.after(saveStatus);
+const progress = gameProgress('beat-the-bench', {label: saveStatus});
+const resumeMatch = document.createElement('button');
+resumeMatch.type = 'button';
+resumeMatch.className = 'action deal-deck';
+resumeMatch.textContent = 'Resume match';
+resumeMatch.hidden = true;
+modes.append(resumeMatch);
+let savedMatch;
+
+function saveMatch(completed = false) {
+  if (!progress.account) return;
+  progress.save({
+    unlimited, deck: deck.map(clue => clue[0]), round: completed ? round : results.length,
+    results: results.map(({title, outcome}) => [title, outcome]), playerPoints, marshalPoints, completed
+  }, completed);
+}
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -389,6 +410,7 @@ function resolveRound(winner, message, selectedCard) {
     outcome: winner === 'player' ? 'player' : wrongSlap ? 'miss' : 'timeout'
   });
   renderRoundStrip();
+  saveMatch(!unlimited && results.length === matchLength);
   const lastMark = strip.children[unlimited ? strip.childElementCount - 1 : round];
   lastMark.animate([
     {transform: 'rotate(-12deg) scale(1.32)', opacity: .55},
@@ -464,6 +486,8 @@ function advanceCase() {
 
 function showVerdict() {
   phase = 'verdict';
+  saveMatch(true);
+  resumeMatch.hidden = true;
   cancelAnimationFrame(frame);
   cancelAnimationFrame(strikeFrame);
   clearTimeout(nextDeal);
@@ -505,6 +529,8 @@ function start(keepPlaying) {
   $('player-score').textContent = $('marshal-score').textContent = '0';
   modes.hidden = true;
   finish.hidden = !unlimited;
+  resumeMatch.hidden = true;
+  saveMatch();
   openRound();
 }
 
@@ -512,6 +538,43 @@ advance.disabled = continuous.disabled = false;
 advance.addEventListener('click', () => start(false));
 continuous.addEventListener('click', () => start(true));
 finish.addEventListener('click', showVerdict);
+progress.ready.then(checkpoint => {
+  if (phase !== 'intro' || !checkpoint || checkpoint.completed ||
+      !Array.isArray(checkpoint.deck) || !Array.isArray(checkpoint.results) ||
+      !Number.isInteger(checkpoint.round) || checkpoint.round < 0 ||
+      (!checkpoint.unlimited && checkpoint.round >= matchLength)) return;
+  const titles = new Map(clues.map(clue => [clue[0], clue]));
+  const restored = checkpoint.deck.map(title => titles.get(title));
+  if (!restored.length || restored.some(clue => !clue)) return;
+  const records = checkpoint.results.map(([title, outcome]) => {
+    const clue = titles.get(title);
+    if (!clue || !['player', 'miss', 'timeout'].includes(outcome)) return null;
+    return {title, clue: clue[1], answer: terms[clue[2]], explanation: clue[3], outcome};
+  });
+  if (records.some(result => !result) || records.length !== checkpoint.round ||
+      !Number.isInteger(checkpoint.playerPoints) || !Number.isInteger(checkpoint.marshalPoints)) return;
+  savedMatch = {...checkpoint, deck: restored, results: records};
+  resumeMatch.hidden = false;
+});
+resumeMatch.addEventListener('click', () => {
+  if (!savedMatch || phase !== 'intro') return;
+  const {playerPoints: player, marshalPoints: marshal} = savedMatch;
+  ({unlimited, deck, round, results} = savedMatch);
+  playerPoints = player;
+  marshalPoints = marshal;
+  $('player-score').textContent = playerPoints;
+  $('marshal-score').textContent = marshalPoints;
+  modes.hidden = true;
+  finish.hidden = !unlimited;
+  renderRoundStrip();
+  if (unlimited && round > 0 && round % deck.length === 0) {
+    const lastClue = deck.at(-1);
+    deck = shuffle(clues);
+    if (deck[0] === lastClue) [deck[0], deck[1]] = [deck[1], deck[0]];
+  }
+  audio.arm();
+  openRound();
+});
 
 document.addEventListener('keydown', event => {
   if (phase !== 'active' || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||

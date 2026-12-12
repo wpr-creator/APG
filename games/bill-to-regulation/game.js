@@ -1,8 +1,13 @@
-(()=>{'use strict';
-const C=window.BureauCase,$=id=>document.getElementById(id),KEY='fourth-branch-agency-workflow-4';let s=C.initial(),live=false,activePaper=null,audio=null,master=null,phonePage=0,eventNow=null,eventDue=0,receiptTimer,visibleStage=0,nextOffice=0,rigInMotion=false;
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.schema===3&&v.stage>=0&&v.stage<=10)s={...s,...v};}catch{}
+(async()=>{'use strict';
+const C=window.BureauCase,$=id=>document.getElementById(id);
+const label=document.createElement('p');label.setAttribute('role','status');$('start').before(label);
+const {gameProgress}=await import('../../game-progress.js?v=shared-progress');
+const progress=gameProgress('260-days-at-work',{guest:new URLSearchParams(location.search).get('guest')==='1',label});
+const restored=await progress.ready;
+const KEY=progress.account?'apg-260-days:'+progress.account:'fourth-branch-agency-workflow-4';let s=C.initial(),live=false,activePaper=null,audio=null,master=null,phonePage=0,eventNow=null,eventDue=0,receiptTimer,visibleStage=0,nextOffice=0,rigInMotion=false;
+try{const v=restored??JSON.parse(localStorage.getItem(KEY));if(v&&v.schema===3&&v.stage>=0&&v.stage<=10)s={...s,...v};}catch{}
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{}progress.save(s);}
 function noise(duration=.07,volume=.08,frequency=1800){if(!audio||!master)return;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate),a=buffer.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(a.length*.18));const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),g=audio.createGain();source.buffer=buffer;filter.type='bandpass';filter.frequency.value=frequency;g.gain.value=volume;source.connect(filter);filter.connect(g);g.connect(master);source.start();}
 function beep(kind='key'){if(!audio)return;audio.resume();if(kind==='paper'){noise(.24,.14,1200);return;}if(kind==='stamp'){noise(.13,.55,240);return;}if(kind==='key'){noise(.04,.18,1700+Math.random()*900);return;}if(kind==='printer'){for(let i=0;i<8;i++)setTimeout(()=>noise(.045,.16,900+i*80),i*75);return;}const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=kind==='ring'?620:190;g.gain.setValueAtTime(.001,audio.currentTime);g.gain.linearRampToValueAtTime(kind==='ring'?.13:.07,audio.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.35);o.connect(g);g.connect(master);o.start();o.stop(audio.currentTime+.36);}
 function ambience(){try{if(audio){audio.resume();return;}audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.22;master.connect(audio.destination);const n=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),data=n.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.13;const fan=audio.createBufferSource(),low=audio.createBiquadFilter(),g=audio.createGain();fan.buffer=n;fan.loop=true;low.type='lowpass';low.frequency.value=480;g.gain.value=.25;fan.connect(low);low.connect(g);g.connect(master);fan.start();const hum=audio.createOscillator(),hg=audio.createGain();hum.frequency.value=60;hg.gain.value=.025;hum.connect(hg);hg.connect(master);hum.start();}catch{}}

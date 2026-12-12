@@ -1,3 +1,4 @@
+import {gameProgress} from './game-progress.js?v=shared-progress';
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=number-only';
 const $ = selector => document.querySelector(selector);
@@ -35,6 +36,8 @@ function canRecord(health, lesson) {
   return Boolean(health?.poolScores) && (!['2.4', '2.5'].includes(lesson) || health.poolLessons?.includes(lesson));
 }
 let recording;
+let attemptProgress;
+const savedPracticeStores = new Map();
 let useSharedCheckIn = false;
 let roster = [];
 let starting = false;
@@ -281,6 +284,7 @@ function persist() {
   if (reviewingRecall) return;
   try {
     localStorage.setItem(sessionKey, JSON.stringify(session));
+    attemptProgress?.save({attemptKey: sessionKey, session}, session.position === session.order.length);
   } catch {
     $('#error').textContent = 'This browser could not save your progress for later.';
     $('#error').hidden = false;
@@ -463,7 +467,19 @@ $('#settings').addEventListener('submit', async event => {
   student = guest ? null : {name, period, sessionKey: identity?.token.split('.')[0]};
   try {
     sessionKey = await attemptKey(guest ? 'guest' : period, guest ? 'guest' : name, selection);
-    session = loadAttempt(sessionKey, selection, Math.min(selection.limit ?? Infinity, selection.questions.length));
+    attemptProgress = null;
+    if (!guest && identity && selection.lesson) {
+      const id = 'pool-' + selection.lesson + ':' + student.sessionKey;
+      if (!savedPracticeStores.has(id)) savedPracticeStores.set(id, gameProgress('pool-' + selection.lesson));
+      attemptProgress = savedPracticeStores.get(id);
+    }
+    const count = Math.min(selection.limit ?? Infinity, selection.questions.length);
+    session = loadAttempt(sessionKey, selection, count);
+    const stored = await attemptProgress?.ready;
+    if (!session && stored?.attemptKey === sessionKey) {
+      localStorage.setItem(sessionKey, JSON.stringify(stored.session));
+      session = loadAttempt(sessionKey, selection, count);
+    }
     if (!session) newAttempt();
     else if (session.position >= session.order.length) finish();
     else renderQuestion();

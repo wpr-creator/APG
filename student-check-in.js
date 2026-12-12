@@ -29,8 +29,18 @@ async function request(data) {
   return result;
 }
 
+function loadCheckInStyles() {
+  if (document.querySelector('link[data-student-check-in]')) return;
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.dataset.studentCheckIn = '';
+  stylesheet.href = new URL('./student-check-in.css', import.meta.url);
+  document.head.append(stylesheet);
+}
+
 let dialog;
 export function openStudentCheckIn() {
+  loadCheckInStyles();
   if (!dialog) {
     dialog = document.createElement('dialog');
     dialog.className = 'student-check-in-dialog';
@@ -66,10 +76,7 @@ export function openStudentCheckIn() {
 
 export async function mountStudentCheckIn(nav) {
   if (!nav || nav.querySelector('.student-check-in') || !await studentCheckInAvailable()) return;
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./student-check-in.css', import.meta.url);
-  document.head.append(stylesheet);
+  loadCheckInStyles();
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'student-check-in';

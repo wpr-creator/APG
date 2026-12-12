@@ -1,10 +1,16 @@
-(function(){'use strict';
+(async function(){'use strict';
 const M=window.DiscretionCase,$=id=>document.getElementById(id);
-const guest=true;
+const label=document.createElement('p');
+label.setAttribute('role','status');
+$('fileButton').before(label);
+const {gameProgress}=await import('../../game-progress.js?v=shared-progress');
+const progress=gameProgress('room-for-discretion',{guest:new URLSearchParams(location.search).get('guest')==='1',label});
+const restored=await progress.ready;
+const guest=!progress.account;
 let s=M.initial(),saved=null,correct=false,locked=false,journeyAction=null,triangleSelected=null;
-const key=()=>'rfd-guest-v1';
-function load(){try{const v=JSON.parse(localStorage.getItem(key()));if(M.validate(v))saved=v;}catch{}}
-function save(){if(!s.started)return;try{localStorage.setItem(key(),JSON.stringify(s));}catch{}}
+const key=()=>progress.account?'rfd-account-v1:'+progress.account:'rfd-guest-v1';
+function load(){if(M.validate(restored)){saved=restored;return;}try{const v=JSON.parse(localStorage.getItem(key()));if(M.validate(v))saved=v;}catch{}}
+function save(){if(!s.started)return;try{localStorage.setItem(key(),JSON.stringify(s));}catch{}progress.save(s,s.orderPassed===true);}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const terms=['COMPLIANCE DEADLINE','EFFECTIVE DATE','JUDICIAL REVIEW','AGENDA','CONGRESSIONAL OVERSIGHT','DISCRETIONARY AUTHORITY','DELEGATED AUTHORITY','COMPLIANCE MONITORING','FEDERAL BUREAUCRACY','POLITICAL PATRONAGE','POWER OF THE PURSE','PROPOSED RULE','PUBLIC COMMENTS','ISSUE NETWORK','IRON TRIANGLE','CIVIL SERVICE','MERIT SYSTEM','IMPLEMENTATION','APPROPRIATION','AUTHORIZATION','RULEMAKING','REGULATION','ENFORCEMENT','FINE'];
 const termPattern=new RegExp('\\b('+[...terms,'REGULATIONS','DEPARTMENTS','DEPARTMENT','AGENCIES','AGENCY','COMMISSIONS','COMMISSION','GOVERNMENT CORPORATIONS','GOVERNMENT CORPORATION'].sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
