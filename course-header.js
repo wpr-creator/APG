@@ -23,8 +23,7 @@
     Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9',
     Lesson: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7'
   };
-  function bindDropdown(disclosure) {
-    const summary = disclosure.querySelector('summary');
+  function bindDropdown(disclosure, summary) {
     document.addEventListener('click', event => {
       if (!disclosure.contains(event.target)) disclosure.open = false;
     });
@@ -35,7 +34,11 @@
       }
     });
   }
-  header.querySelectorAll('[data-static-course-header] details.course-nav-dropdown').forEach(bindDropdown);
+  if (header.hasAttribute?.('data-static-course-header')) {
+    nav?.querySelectorAll('details.course-nav-dropdown').forEach(disclosure => {
+      bindDropdown(disclosure, disclosure.querySelector('summary'));
+    });
+  }
   function groupLinks(title, links, first = links[0], iconKey = title) {
     const disclosure = document.createElement('details');
     disclosure.className = 'course-nav-dropdown';
@@ -57,7 +60,7 @@
     disclosure.append(summary, options);
     first?.replaceWith(disclosure);
     options.append(...links);
-    bindDropdown(disclosure);
+    bindDropdown(disclosure, summary);
     return disclosure;
   }
   const resources = [...(nav?.children ?? [])].filter(link =>
