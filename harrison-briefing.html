@@ -7,19 +7,26 @@
   <title>Recall with President Harrison · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-  <link rel="stylesheet" href="course-choice.css?v=20261128">
-  <link rel="stylesheet" href="harrison-briefing.css?v=answer-tints">
-  <script type="module" src="harrison-briefing.js?v=shared-progress"></script>
+  <link rel="stylesheet" href="harrison-briefing.css?v=side-rail">
+  <script type="module" src="harrison-briefing.js?v=side-rail"></script>
 <link rel="stylesheet" href="course-header.css?v=resource-lessons"><script defer src="course-data.js?v=unit-menu"></script><script defer src="course-header.js?v=resource-lessons"></script></head>
 <body>
-  <header class="briefing-header">
-    <a class="review-hub-fallback" href="review.html">← Review hub</a>
-    <label class="course-choice-label" for="lesson">Practice</label>
-    <select id="lesson" class="course-choice" disabled><option value="" selected disabled>Choose a unit or lesson</option></select>
-  </header>
-  <main>
-    <h1>Not Here for a Long Time,<br><em>But Here for a Good Time</em> <span>Recall with President Harrison</span></h1>
-    <p id="recall-status" role="status" hidden></p>
+  <a class="skip" href="#main">Skip to recall</a>
+  <main id="main" class="briefing">
+    <aside class="briefing-rail" aria-labelledby="practice-title">
+      <a class="review-hub-link" href="review.html">← Review</a>
+      <h2 id="practice-title">Choose practice</h2>
+      <div id="unit-picker" class="unit-picker" aria-label="Units" role="group"></div>
+      <div id="lesson-picker" class="lesson-picker" aria-label="Lessons" role="group"></div>
+      <p id="recall-status" role="status">Loading practice…</p>
+      <p id="recall-account" role="status" hidden></p>
+    </aside>
+    <section class="briefing-content" aria-labelledby="briefing-title">
+      <header class="briefing-title">
+        <h1 id="briefing-title">Recall with <em>President Harrison</em></h1>
+        <p>Not Here for a Long Time, But Here for a Good Time</p>
+      </header>
+      <div class="briefing-game">
     <div class="scene" hidden>
       <div class="harrison">
         <svg class="harrison-art" viewBox="0 0 1536 1024" role="img" aria-labelledby="harrison-art-title">
@@ -48,17 +55,21 @@
             </g>
           </g>
         </svg>
-        <div class="placard"><h2 id="question" tabindex="-1"></h2></div>
+        <div class="placard" aria-hidden="true">Quick<br>Recall</div>
       </div>
     </div>
     <div class="response" hidden>
+      <p id="deck-label" class="deck-label"></p>
+      <h2 id="question" tabindex="-1"></h2>
       <div id="choices" role="group" aria-labelledby="question"></div>
       <div class="response-footer">
         <p id="feedback" role="status"></p>
         <button id="next" type="button" hidden>Next question</button>
       </div>
     </div>
-    <noscript><p>Turn on JavaScript to use Quick Recall.</p></noscript>
+      </div>
+      <noscript><p>Turn on JavaScript to use Quick Recall.</p></noscript>
+    </section>
   </main>
 </body>
 </html>

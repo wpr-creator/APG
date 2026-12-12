@@ -1,22 +1,25 @@
 import {gameProgress} from './game-progress.js?v=shared-progress';
-const lesson = document.querySelector('#lesson');
+const unitPicker = document.querySelector('#unit-picker');
+const lessonPicker = document.querySelector('#lesson-picker');
+const status = document.querySelector('#recall-status');
+const deckLabel = document.querySelector('#deck-label');
+let selectedSet, browsingUnit;
+const entriesByUnit = new Map();
+const setTitles = new Map();
 const question = document.querySelector('#question');
 const harrison = document.querySelector('.harrison');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
 let practiceSets, deck, previous, answered = 0, correctCount = 0;
-const label = document.createElement('p');
-label.setAttribute('role', 'status');
-lesson.after(label);
-const progress = gameProgress('harrison-recall', {label});
+const progress = gameProgress('harrison-recall', {label: document.querySelector('#recall-account')});
 
 function saveRecall(answeredCard = false) {
-  const bank = practiceSets.get(lesson.value);
+  const bank = practiceSets.get(selectedSet);
   const remaining = answeredCard ? deck : [...deck, previous];
   if (remaining.some(card => !card)) return;
   progress.save({
-    lesson: lesson.value, answered, correctCount,
+    lesson: selectedSet, answered, correctCount,
     remaining: remaining.map(card => [bank.indexOf(card), card.prompt.slice(0, 40)])
   }, answeredCard);
 }
@@ -52,7 +55,7 @@ function shuffle(values) {
 
 function showCard(focus = true) {
   if (!deck.length) {
-    deck = shuffle(practiceSets.get(lesson.value));
+    deck = shuffle(practiceSets.get(selectedSet));
     if (deck.length > 1 && deck.at(-1) === previous) [deck[0], deck[deck.length - 1]] = [deck.at(-1), deck[0]];
   }
   const card = deck.pop();
@@ -93,14 +96,15 @@ function showCard(focus = true) {
 
 next.addEventListener('click', () => showCard());
 function startDeck(focus = true, restored = null) {
-  if (!practiceSets.has(lesson.value)) return;
+  if (!practiceSets.has(selectedSet)) return;
+  deckLabel.textContent = setTitles.get(selectedSet);
   document.querySelector('.scene').hidden = false;
   document.querySelector('.response').hidden = false;
   deck = [];
   previous = null;
   answered = correctCount = 0;
-  if (restored?.lesson === lesson.value && Array.isArray(restored.remaining)) {
-    const bank = practiceSets.get(lesson.value);
+  if (restored?.lesson === selectedSet && Array.isArray(restored.remaining)) {
+    const bank = practiceSets.get(selectedSet);
     const priorDeck = restored.remaining.map(([index, prompt]) => bank[index]?.prompt.startsWith(prompt) ? bank[index] : null);
     if (priorDeck.every(Boolean)) {
       deck = priorDeck;
@@ -110,7 +114,34 @@ function startDeck(focus = true, restored = null) {
   }
   showCard(focus);
 }
-lesson.addEventListener('change', () => startDeck());
+function pickerButton(text, value, pressed, onClick) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  button.dataset.value = value;
+  button.setAttribute('aria-pressed', String(pressed));
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function chooseUnit(unit) {
+  browsingUnit = unit;
+  for (const button of unitPicker.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.value === unit));
+  }
+  const options = [[unit, 'Whole unit'], ...entriesByUnit.get(unit)];
+  lessonPicker.replaceChildren(...options.map(([id, title]) =>
+    pickerButton(title, id, id === selectedSet, () => {
+      if (selectedSet === id) return;
+      selectedSet = id;
+      for (const button of lessonPicker.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.value === id));
+      }
+      startDeck();
+      question.scrollIntoView({block: 'nearest'});
+    })
+  ));
+}
 
 try {
   const settings = fetch('site-content.json', {cache:'no-store'})
@@ -123,33 +154,44 @@ try {
   if (responses.some(response => !response.ok)) throw Error('Questions unavailable');
   const [bank, catalog] = await Promise.all(responses.map(response => response.json()));
   practiceSets = new Map();
-  const units = document.createElement('optgroup');
-  units.label = 'Whole unit';
-  const lessons = document.createElement('optgroup');
-  lessons.label = 'Individual lessons';
-  const byUnit = new Map();
   for (const {id, unit, title} of catalog) {
     if (!bank[id]?.length) continue;
+    const unitId = String(unit);
+    const description = id + ' · ' + title;
     practiceSets.set(id, bank[id]);
-    if (!byUnit.has(unit)) byUnit.set(unit, []);
-    byUnit.get(unit).push(...bank[id]);
-    lessons.append(new Option(id + ' ' + title, id));
+    setTitles.set(id, description);
+    if (!entriesByUnit.has(unitId)) entriesByUnit.set(unitId, []);
+    entriesByUnit.get(unitId).push([id, description]);
   }
-  if (!byUnit.size) throw Error('Questions unavailable');
-  for (const [unit, cards] of byUnit) {
-    practiceSets.set(String(unit), [...new Map(cards.map(card => [card.prompt, card])).values()]);
-    units.append(new Option('Unit ' + unit + ' · All lessons', String(unit)));
+  if (!entriesByUnit.size) throw Error('Questions unavailable');
+  for (const [unit, entries] of entriesByUnit) {
+    const cards = entries.flatMap(([id]) => practiceSets.get(id));
+    practiceSets.set(unit, [...new Map(cards.map(card => [card.prompt, card])).values()]);
+    setTitles.set(unit, 'Unit ' + unit + ' · Whole unit');
+    unitPicker.append(pickerButton('Unit ' + unit, unit, false, () => chooseUnit(unit)));
   }
-  lesson.append(units, lessons);
-  const currentUnit = /^gov-(\d+)$/.exec((await settings)?.currentUnit)?.[1];
-  const restored = await progress.ready;
+  status.hidden = true;
   const requested = new URLSearchParams(location.search).get('lesson');
-  lesson.value = practiceSets.has(requested) ? requested : practiceSets.has(restored?.lesson) ? restored.lesson
-    : byUnit.has(Number(currentUnit)) ? currentUnit : '';
-  lesson.disabled = false;
-  startDeck(false, restored);
+  const defaultUnit = entriesByUnit.keys().next().value;
+  const directUnit = practiceSets.has(requested) ? requested.split('.')[0] : defaultUnit;
+  chooseUnit(directUnit);
+  const [configuration, restored] = await Promise.all([settings, progress.ready]);
+  if (!selectedSet) {
+    const currentUnit = /^gov-(\d+)$/.exec(configuration?.currentUnit)?.[1];
+    const initial = practiceSets.has(requested) ? requested : practiceSets.has(restored?.lesson) ? restored.lesson
+      : entriesByUnit.has(currentUnit) ? currentUnit : defaultUnit;
+    selectedSet = initial;
+    if (browsingUnit === directUnit && !unitPicker.contains(document.activeElement) &&
+        !lessonPicker.contains(document.activeElement)) {
+      chooseUnit(initial.split('.')[0]);
+    } else {
+      for (const button of lessonPicker.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.value === initial));
+      }
+    }
+    startDeck(false, restored);
+  }
 } catch {
-  const status = document.querySelector('#recall-status');
   status.textContent = 'Questions could not load. Refresh to try again.';
   status.hidden = false;
 }
