@@ -801,29 +801,20 @@ function validateSharedCourseExperience() {
     unit2Landing.indexOf('const unitSources = document.createElement("section")')
   );
   const unit2ConceptPractice = fs.readFileSync(path.join(root, 'unit2-concept-practice.js'), 'utf8');
-  const unit2ConceptPracticeHtml = fs.readFileSync(path.join(root, 'unit2-concept-practice.html'), 'utf8');
   const unit2Topic23Practice = fs.readFileSync(path.join(root, 'unit2-topic-23-concept-practice.js'), 'utf8');
-  const unit2Topic23PracticeHtml = fs.readFileSync(path.join(root, 'unit2-topic-23-concept-practice.html'), 'utf8');
   const requiredTestCoverage = [
     'Federalist No. 57', 'Republicanism', 'Incumbency',
     'discretionary spending', 'mandatory spending', 'A comparison of the two chambers',
     'Adapted summary of James Madison, Federalist No. 57', 'question-stimulus'
   ];
   if ((unit2ConceptPractice.match(/prompt: "/g) || []).length !== 43 ||
-      requiredTestCoverage.some(function (phrase) { return !unit2ConceptPractice.includes(phrase); }) ||
-      !unit2ConceptPracticeHtml.includes('QUESTION 1 OF 43') ||
-      !unit2ConceptPracticeHtml.includes('aria-valuemax="43"') ||
-      !unit2ConceptPracticeHtml.includes('unit2-concept-practice.css?v=20261029-source-comparison-practice') ||
-      !unit2ConceptPracticeHtml.includes('unit2-concept-practice.js?v=20261029-source-comparison-practice')) {
-    errors.push('Topics 2.1–2.2 practice must cover the upcoming test topics with source and comparison practice, without image-dependent items, and report its 43-question progress accurately.');
+      requiredTestCoverage.some(function (phrase) { return !unit2ConceptPractice.includes(phrase); })) {
+    errors.push('Topics 2.1–2.2 practice must cover the upcoming test topics with source and comparison practice, without image-dependent items.');
   }
   const topic23Coverage = ['delegate', 'trustee', 'politico', 'Baker v. Carr', 'Shaw v. Reno', 'Federalist No. 10', 'reapportionment', 'redistricting', 'gerrymandering', 'party leader', 'gridlock'];
   if ((unit2Topic23Practice.match(/prompt: "/g) || []).length !== 25 ||
-      topic23Coverage.some(function (phrase) { return !unit2Topic23Practice.toLowerCase().includes(phrase.toLowerCase()); }) ||
-      !unit2Topic23PracticeHtml.includes('QUESTION 1 OF 25') ||
-      !unit2Topic23PracticeHtml.includes('aria-valuemax="25"') ||
-      !unit2Topic23PracticeHtml.includes('unit2-topic-23-concept-practice.js?v=20261112-shared-engine')) {
-    errors.push('Topic 2.3 practice must cover representation models, districting concepts, required cases, and political behavior with accurate progress.');
+      topic23Coverage.some(function (phrase) { return !unit2Topic23Practice.toLowerCase().includes(phrase.toLowerCase()); })) {
+    errors.push('Topic 2.3 practice must cover representation models, districting concepts, required cases, and political behavior.');
   }
   const unitDetailMarkup = homepage.slice(homepage.indexOf('<section class="view" id="unit-detail"'), homepage.indexOf('<section class="view" id="foundations"'));
   if (unitDetailMarkup.includes('back-to-units') || unit2Landing.includes('getElementById("back-to-units")')) {
@@ -1114,11 +1105,20 @@ function validateSharedCourseExperience() {
       unitResourceAppCode.includes('className = "lesson-jump"')) {
     errors.push('Lesson rows must hide empty categories, put Guided Notes first, use two columns, and omit the lesson-jump menu.');
   }
-  const unit1ConceptPractice = fs.readFileSync(path.join(root, 'unit1-concept-practice.html'), 'utf8');
   const unit1ConceptScript = fs.readFileSync(path.join(root, 'unit1-concept-practice.js'), 'utf8');
-  ['1.1–1.2<br><span>CONCEPT PRACTICE</span>', 'Choose the idea that best fits each example.', 'QUESTION 1', 'NEXT QUESTION →'].forEach(function (requiredText) {
-    if (!unit1ConceptPractice.includes(requiredText)) errors.push('Unit 1 Concept Practice is missing: ' + requiredText);
-  });
+  for (const practice of [
+    'unit1-concept-practice', 'unit1-history-concept-practice', 'unit1-topic-16-concept-practice',
+    'unit1-topic-17-19-concept-practice', 'unit2-concept-practice', 'unit2-topic-23-concept-practice',
+    'unit2-executive-concept-practice'
+  ]) {
+    const page = fs.readFileSync(path.join(root, practice + '.html'), 'utf8');
+    const destination = 'reflecting-pool.html?practice=' + practice;
+    if (!page.includes('window.location.replace("' + destination + '")') ||
+        !page.includes('href="' + destination + '"') || page.includes('rel="stylesheet"') ||
+        /<script\b[^>]*src=/.test(page)) {
+      errors.push('Practice shortcut must open its Reflecting Pool bank directly: ' + practice);
+    }
+  }
   if ((unit1ConceptScript.match(/lesson: "/g) || []).length !== 42 ||
       !unit1ConceptScript.includes('NATURAL RIGHTS') ||
       !unit1ConceptScript.includes('EQUALITY') ||
@@ -1134,12 +1134,8 @@ function validateSharedCourseExperience() {
       unit1ConceptScript.includes('Math.random')) {
     errors.push('Unit 1 Concept Practice must keep all 42 assessment-aligned questions spanning Topics 1.1 and 1.2.');
   }
-  const historyConceptPractice = fs.readFileSync(path.join(root, 'unit1-history-concept-practice.html'), 'utf8');
   const historyConceptScript = fs.readFileSync(path.join(root, 'unit1-history-concept-practice.js'), 'utf8');
-  if (!historyConceptPractice.includes('TOPICS 1.3–1.5') ||
-      !historyConceptPractice.includes('1.3–1.5<br><span>CONCEPT PRACTICE</span>') ||
-      !historyConceptPractice.includes('unit1-history-concept-practice.js?v=20260910') ||
-      (historyConceptScript.match(/lesson:/g) || []).length !== 33 ||
+  if ((historyConceptScript.match(/lesson:/g) || []).length !== 33 ||
       !historyConceptScript.includes('SHAYS’ REBELLION') ||
       !historyConceptScript.includes('GREAT COMPROMISE') ||
       !historyConceptScript.includes('Three-Fifths Compromise') ||
@@ -1154,11 +1150,8 @@ function validateSharedCourseExperience() {
       parsedSiteContent.assignmentUrls['u1-103-105-concept-practice'] !== 'unit1-history-concept-practice.html') {
     errors.push('Topics 1.3–1.5 Concept Practice must be open in the Unit 1 Concept Practice row.');
   }
-  const topic16Practice = fs.readFileSync(path.join(root, 'unit1-topic-16-concept-practice.html'), 'utf8');
   const topic16Script = fs.readFileSync(path.join(root, 'unit1-topic-16-concept-practice.js'), 'utf8');
-  if (!topic16Practice.includes('1.6<br><span>CONCEPT PRACTICE</span>') ||
-      !topic16Practice.includes('unit1-topic-16-concept-practice.js?v=20260913') ||
-      (topic16Script.match(/lesson:/g) || []).length !== 28 ||
+  if ((topic16Script.match(/lesson:/g) || []).length !== 28 ||
       !topic16Script.includes('SEPARATION OF POWERS') ||
       !topic16Script.includes('CHECKS AND BALANCES') ||
       !topic16Script.includes('POWER OF THE PURSE') ||
@@ -1170,11 +1163,8 @@ function validateSharedCourseExperience() {
       parsedSiteContent.assignmentUrls['u1-16-concept-practice'] !== 'unit1-topic-16-concept-practice.html') {
     errors.push('Topic 1.6 Concept Practice must keep all 28 assessment-aligned, randomized questions and remain open.');
   }
-  const topic1719Practice = fs.readFileSync(path.join(root, 'unit1-topic-17-19-concept-practice.html'), 'utf8');
   const topic1719Script = fs.readFileSync(path.join(root, 'unit1-topic-17-19-concept-practice.js'), 'utf8');
-  if (!topic1719Practice.includes('1.7–1.9<br><span>CONCEPT PRACTICE</span>') ||
-      !topic1719Practice.includes('unit1-topic-17-19-concept-practice.js?v=20260918') ||
-      (topic1719Script.match(/lesson:/g) || []).length !== 37 ||
+  if ((topic1719Script.match(/lesson:/g) || []).length !== 37 ||
       !topic1719Script.includes('MCCULLOCH v. MARYLAND') ||
       !topic1719Script.includes('UNITED STATES v. LOPEZ') ||
       !topic1719Script.includes('BLOCK GRANTS') ||

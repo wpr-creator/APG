@@ -9,3 +9,4 @@ Newsreader retains its variable optical-size and weight axes.
 Public Sans retains its variable weight axis.
 IBM Plex Mono includes regular, medium, and semibold.
 Runtime: course-fonts.css with font-display:swap and existing fallback fonts.
+The Newsreader Latin subsets are used for common characters. The full fonts remain available for extended characters.

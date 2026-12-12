@@ -13,13 +13,25 @@ panelToggle.addEventListener('click', () => {
   panelToggle.title = label;
 });
 // Natural park ambience defaults on; an explicit mute is remembered.
-const fieldAudio=new Audio('assets/reflecting-pool/park-ambience.m4a');fieldAudio.loop=true;fieldAudio.preload='none';fieldAudio.volume=.45;
+const fieldAudio = new Audio();
+fieldAudio.loop = true;
+fieldAudio.preload = 'none';
+fieldAudio.volume = .45;
+let ambienceStarted = false;
 let soundEnabled=true;try{soundEnabled=localStorage.getItem('apg-pool-sound')!=='false';}catch{}
 function soundState(){const button=$('#ambient-sound');button.setAttribute('aria-pressed',String(soundEnabled));button.setAttribute('aria-label',soundEnabled?'Mute ambience':'Turn ambience on');button.title=soundEnabled?'Turn sound off':'Turn sound on';}
-async function updateSound(){fieldAudio.volume=soundEnabled?.45:0;if(!soundEnabled||document.hidden){fieldAudio.pause();return;}try{await fieldAudio.play();document.removeEventListener('pointerdown',unlockAmbience);document.removeEventListener('keydown',unlockAmbience);}catch{/* Autoplay may wait for the next trusted gesture; keep the selected preference. */}}
-function unlockAmbience(event){if(soundEnabled&&!event.target.closest?.('#ambient-sound'))updateSound();}
+async function updateSound(){fieldAudio.volume=soundEnabled?.45:0;if(!soundEnabled||document.hidden){fieldAudio.pause();return;}if(!ambienceStarted)return;try{await fieldAudio.play();document.removeEventListener('pointerdown',unlockAmbience);document.removeEventListener('keydown',unlockAmbience);}catch{/* Autoplay may wait for the next trusted gesture; keep the selected preference. */}}
+function startAmbience() {
+  if (!soundEnabled) return;
+  if (!ambienceStarted) {
+    fieldAudio.src = 'assets/reflecting-pool/park-ambience.m4a';
+    ambienceStarted = true;
+  }
+  updateSound();
+}
+function unlockAmbience(event){if(!event.target.closest?.('#ambient-sound'))startAmbience();}
 document.addEventListener('pointerdown',unlockAmbience);document.addEventListener('keydown',unlockAmbience);
-$('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('apg-pool-sound',String(soundEnabled));}catch{}soundState();updateSound();});document.addEventListener('visibilitychange',updateSound);soundState();updateSound();
+$('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('apg-pool-sound',String(soundEnabled));}catch{}soundState();if(soundEnabled)startAmbience();else updateSound();});document.addEventListener('visibilitychange',updateSound);soundState();
 
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
 
@@ -41,10 +53,11 @@ const savedPracticeStores = new Map();
 let useSharedCheckIn = false;
 let roster = [];
 let starting = false;
+let questionsReady = false;
 const reviewLength = 20;
 const recallLength = 10;
 const unitTitles = ['Foundations', 'Branches'];
-let bank, practices, extended, recall, lessons, synthesisQuestions, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
+let bank = [], practices, extended, recall = {}, lessons, synthesisQuestions, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
 function populateStudents() {
   const period = roster.find(entry => entry.id === $('#period').value);
@@ -62,7 +75,7 @@ async function loadRoster() {
   for (const period of roster) select.add(new Option(period.label || period.id, period.id));
   select.disabled = false;
   populateStudents();
-  if (bank) updateAvailability();
+  if (questionsReady) updateAvailability();
 }
 
 function shuffle(items) {
@@ -382,7 +395,8 @@ async function submitScore() {
       if (earlier?.points > points) pending = earlier;
       localStorage.setItem(pendingKey, JSON.stringify(pending));
     } catch { /* The current attempt can still be sent. */ }
-    if (!canRecord(await recordingHealth(), selection.lesson)) throw Error('Score saving for this lesson is unavailable. Your work is saved in this browser.');
+    recording = await recordingHealth();
+    if (!canRecord(recording, selection.lesson)) throw Error('Score saving for this lesson is unavailable. Your work is saved in this browser.');
     const identity = student.sessionKey ? getStudentSession() : null;
     if (student.sessionKey && identity?.token.split('.')[0] !== student.sessionKey) {
       openStudentCheckIn();
@@ -452,12 +466,12 @@ $('#settings').addEventListener('change', event => {
     const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
     for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
   }
-  if (bank) updateAvailability();
+  if (questionsReady) updateAvailability();
 });
 
 $('#settings').addEventListener('submit', async event => {
   event.preventDefault();
-  if (starting || !bank) return;
+  if (starting || !questionsReady) return;
   const identity = useSharedCheckIn ? getStudentSession() : null;
   const period = identity?.period || $('#period').value;
   const name = identity?.display || $('#student').value;
@@ -485,7 +499,7 @@ $('#settings').addEventListener('submit', async event => {
     }
     const count = Math.min(selection.limit ?? Infinity, selection.questions.length);
     session = loadAttempt(sessionKey, selection, count);
-    const stored = await attemptProgress?.ready;
+    const stored = session ? null : await attemptProgress?.ready;
     if (!session && stored?.attemptKey === sessionKey) {
       localStorage.setItem(sessionKey, JSON.stringify(stored.session));
       session = loadAttempt(sessionKey, selection, count);
@@ -538,15 +552,71 @@ $('#close-review').addEventListener('click', () => {
   $('#review').focus();
 });
 
+async function loadBank(file) {
+  const version = file === 'pool-synthesis.json' ? 'unit2-ap-synthesis' : 'unit2-synthesis';
+  const response = await fetch(file + '?v=' + version, {cache: 'no-cache'});
+  if (!response.ok) throw Error('Question bank unavailable');
+  return response.json();
+}
+
+const showQuestionError = () => {
+  $('#error').textContent = 'The questions could not load. Please refresh to try again.';
+  $('#error').hidden = false;
+};
+
+async function loadMixedReview() {
+  [bank, practices, extended] = await Promise.all([
+    loadBank('pool-questions.json'), loadBank('pool-practices.json'), loadBank('pool-extended.json')
+  ]);
+  lessons = lessons.filter(lesson => practices[lesson.practice]?.length);
+  renderOptions();
+  questionsReady = true;
+  updateAvailability();
+}
+
+function showLessonDirectory() {
+  renderLessonDirectory();
+  const mixed = $('#mixed-review');
+  let loading = false;
+  mixed.addEventListener('toggle', async () => {
+    if (!mixed.open || loading || questionsReady) return;
+    loading = true;
+    prepareCheckIn();
+    $('#error').hidden = true;
+    try {
+      await loadMixedReview();
+    } catch {
+      showQuestionError();
+    } finally {
+      loading = false;
+    }
+  });
+}
+
 async function loadQuestions() {
-  const files = ['pool-questions.json', 'pool-practices.json', 'pool-extended.json', 'pool-quick-recall.json', 'pool-lessons.json'];
-  if (isSynthesis) files.push('pool-synthesis.json');
   $('#core-mode').checked = true;
-  [bank, practices, extended, recall, lessons, synthesisQuestions] = await Promise.all(files.map(async file => {
-    const response = await fetch(file + (file === 'pool-synthesis.json' ? '?v=unit2-ap-synthesis' : '?v=unit2-synthesis'), {cache: 'no-cache'});
-    if (!response.ok) throw Error('Question bank unavailable');
-    return response.json();
-  }));
+  if (isSynthesis) {
+    synthesisQuestions = await loadBank('pool-synthesis.json');
+    $('#practice-options').hidden = true;
+    $('#linked-practice').hidden = false;
+    $('#linked-practice').textContent = 'Unit 2 Concept Practice · Ungraded';
+    questionsReady = true;
+    updateAvailability();
+    return;
+  }
+  const practiceQuery = query.get('practice');
+  const wantsRecall = query.has('recall') || query.get('mode') === 'recall';
+  if (!practiceQuery && !wantsRecall) {
+    lessons = await loadBank('pool-lessons.json');
+    unitProgress = lessons.filter(lesson => lesson.unit === 2);
+    showLessonDirectory();
+    return;
+  }
+  prepareCheckIn();
+  [lessons, practices, extended, recall] = await Promise.all([
+    loadBank('pool-lessons.json'), loadBank('pool-practices.json'), loadBank('pool-extended.json'),
+    wantsRecall ? loadBank('pool-quick-recall.json') : {}
+  ]);
   unitProgress = lessons.filter(lesson => lesson.unit === 2);
   lessons = lessons.flatMap(lesson => {
     if (practices[lesson.practice]?.length) return [lesson];
@@ -559,11 +629,7 @@ async function loadQuestions() {
     linkedPractice = directRecall.practice ?? directRecall.id;
     $('#recall-mode').checked = true;
   }
-  if (isSynthesis) {
-    $('#practice-options').hidden = true;
-    $('#linked-practice').hidden = false;
-    $('#linked-practice').textContent = 'Unit 2 Concept Practice · Ungraded';
-  } else if (linkedPractice) {
+  if (linkedPractice) {
     $('#practice-options').hidden = true;
     $('#linked-practice').hidden = false;
     const matching = lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice);
@@ -577,48 +643,54 @@ async function loadQuestions() {
       $('#extended-mode').checked = true;
     }
   } else {
-    renderOptions();
-    renderLessonDirectory();
+    showLessonDirectory();
     if (query.has('practice') || query.has('recall')) {
       $('#lesson-directory-title').textContent = 'Practice link unavailable. Choose your lesson.';
     }
+    return;
   }
+  questionsReady = true;
   updateAvailability();
-  if (!isSynthesis) recordingHealth().then(
-    available => { recording = available; updateAvailability(); },
-    () => { recording = null; updateAvailability(); }
-  );
 }
 
 $('#pool-sign-in').addEventListener('click', openStudentCheckIn);
-function refreshCheckIn() { if (useSharedCheckIn && bank && !$('#setup').hidden) updateAvailability(); }
+function refreshCheckIn() { if (useSharedCheckIn && questionsReady && !$('#setup').hidden) updateAvailability(); }
 window.addEventListener('apg-student-session', refreshCheckIn);
 window.addEventListener('storage', refreshCheckIn);
 window.addEventListener('focus', refreshCheckIn);
 
-if (!isSynthesis) studentCheckInAvailable().then(available => {
-  useSharedCheckIn = available;
-  refreshCheckIn();
-  return loadRoster();
-}).catch(() => {
-  $('#period').replaceChildren(new Option('Unavailable', ''));
-  $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
-  $('#roster-status').hidden = false;
+let checkInReady;
+function prepareCheckIn() {
+  checkInReady ??= studentCheckInAvailable().then(available => {
+    useSharedCheckIn = available;
+    refreshCheckIn();
+    return loadRoster();
+  }).catch(() => {
+    $('#period').replaceChildren(new Option('Unavailable', ''));
+    $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
+    $('#roster-status').hidden = false;
+  });
+}
+
+
+loadQuestions().catch(showQuestionError).then(() => {
+  // Let the assignment UI paint before starting the optional scenery renderer.
+  window.setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(loadScenery, {timeout: 2500});
+    else loadScenery();
+  }, 1500);
 });
 
-loadQuestions().catch(() => {
-  $('#error').textContent = 'The questions could not load. Please refresh to try again.';
-  $('#error').hidden = false;
-});
-
-(async () => {
+async function loadScenery() {
   try {
     const {createPoolScene} = await import('./pool-scene.js?v=20261128-great-hall');
     scene = createPoolScene($('#world'));
     scene.setView(document.body.dataset.view);
-    const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128-seated-lincoln');
-    await enablePoolGPU($('#world'), $('#pool-gpu'));
+    if (navigator.gpu) {
+      const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128-seated-lincoln');
+      await enablePoolGPU($('#world'), $('#pool-gpu'));
+    }
   } catch {
     // Practice stays available if either graphics backend is unsupported.
   }
-})();
+}
