@@ -82,7 +82,7 @@
   }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
-    const choices = [['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html'], ['Concept Practice', 'reflecting-pool.html']].map(([label, file]) => {
+    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;

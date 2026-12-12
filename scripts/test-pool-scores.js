@@ -75,6 +75,11 @@ assert.equal(submit(wrong).result, 'success');
 assert.equal(rows[1][5], 0);
 assert.equal(submit(correct).result, 'success');
 assert.deepEqual(Array.from(rows[1].slice(3, 6)), [20, 20, 1]);
+// A client can retry the same submission after losing the success response.
+const recordedRow = rows[1];
+assert.equal(submit(correct).result, 'success');
+assert.equal(rows.length, 2);
+assert.equal(rows[1], recordedRow);
 assert.equal(submit(wrong).result, 'success');
 assert.equal(rows[1][5], 1);
 assert.equal(rows[1][1], 'Practice Student');

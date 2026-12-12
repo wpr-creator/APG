@@ -23,10 +23,10 @@ const eleventy = new Eleventy('planning/overhaul', output, {
 await eleventy.write();
 console.log('APG preview: ' + output);
 
-for (const route of ['lesson-2-5.html', 'docs/federalist-78.html', 'cases/marbury-v-madison.html']) {
+for (const route of ['lesson-2-5.html', 'docs/federalist-78.html', 'cases/marbury-v-madison.html', 'review.html', 'reflecting-pool.html']) {
   const html = await readFile(join(output, route), 'utf8');
   assert.equal((html.match(/data-static-course-header/g) || []).length, 1, route);
-  assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, 1, route);
+  assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, route === 'reflecting-pool.html' ? 0 : 1, route);
   assert.ok(!html.includes('id="app-nav"'), route);
 }
 

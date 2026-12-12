@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const pages = [
+  { route: 'review.html', label: 'Review', trail: [] },
+  { route: 'reflecting-pool.html', label: 'Reflecting Pool' },
   { route: 'lesson-2-5.html', label: 'Lesson 2.5', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']] },
   { route: 'docs/federalist-78.html', label: 'Federalist No. 78', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1'], ['Lesson 2.5', 'lesson-2-5.html']] },
   { route: 'cases/marbury-v-madison.html', label: 'Marbury v. Madison', trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1'], ['Lesson 2.5', 'lesson-2-5.html']] }
@@ -12,8 +14,8 @@ const menus = [
     ['Landmark Cases', 'landmark-cases.html'], ['Glossary', 'index.html#words']
   ]],
   ['Review', [
-    ['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html'],
-    ['Concept Practice', 'reflecting-pool.html']
+    ['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'],
+    ['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html']
   ]]
 ];
 const icons = {
@@ -66,7 +68,14 @@ module.exports = class Pilot {
     html = replaceOnce(html, /<\/head>/, `<link rel="stylesheet" href="${prefix}resource-navigation.css?v=winter-pilot">\n</head>`, pilot.route);
     html = replaceOnce(html, /course-header\.js\?v=[^"]+/, 'course-header.js?v=winter-pilot', pilot.route);
     const header = courseHeader(prefix);
+    if (pilot.route === 'reflecting-pool.html') {
+      return replaceOnce(html, /<header class="pool-header">/, header + '\n<header class="pool-header">', pilot.route);
+    }
     const trail = breadcrumb(pilot, prefix);
+    if (pilot.route === 'review.html') {
+      return replaceOnce(html, /(<main class="review-main" id="main">)/,
+        header + '\n$1\n' + trail, pilot.route);
+    }
     if (!prefix) {
       html = replaceOnce(html, /(<a class="skip" href="#main">Skip to lesson<\/a>)(<main id="main">)/,
         `$1\n${header}\n$2\n${trail}`, pilot.route);

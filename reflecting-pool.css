@@ -192,3 +192,20 @@ body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min
   #settings .student-fields { grid-template-columns:minmax(118px,.5fr) minmax(0,1fr); }
   .setup-actions { grid-row:2; align-self:end; }
 }
+
+/* Assignment entry */
+#lesson-directory h3 { margin: .6rem 0; font-size: 1rem; }
+#assigned-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+#assigned-lessons h4 { margin: 0; color: var(--teal); font: 600 .85rem var(--mono); }
+#assigned-lessons ul { margin: .45rem 0; padding: 0; list-style: none; }
+#assigned-lessons a { display: block; padding: .34rem 0; border-top: 1px solid var(--line); color: var(--ink); }
+#mixed-review { margin-top: .65rem; border-top: 1px solid var(--line); }
+#mixed-review summary { padding: .55rem 0; cursor: pointer; }
+#settings #practice-mode label[hidden] { display: none; }
+@media (min-width: 851px) {
+  #settings #linked-practice { grid-row: 1; }
+  #settings .setup-actions { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  #assigned-lessons { grid-template-columns: 1fr; }
+}

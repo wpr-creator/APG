@@ -84,6 +84,30 @@ function checkbox(labelText, name, value) {
   return label;
 }
 
+function renderLessonDirectory() {
+  for (const [index, title] of unitTitles.entries()) {
+    const unit = index + 1;
+    const column = document.createElement('section');
+    const heading = document.createElement('h4');
+    heading.textContent = `Unit ${unit} · ${title}`;
+    const list = document.createElement('ul');
+    for (const lesson of lessons.filter(item => item.unit === unit && item.practice)) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '?' + new URLSearchParams({practice: lesson.practice});
+      link.textContent = `${lesson.id} · ${lesson.title}`;
+      item.append(link);
+      list.append(item);
+    }
+    column.append(heading, list);
+    $('#assigned-lessons').append(column);
+  }
+  const mixed = $('#mixed-review');
+  mixed.append($('#settings'));
+  mixed.hidden = false;
+  $('#lesson-directory').hidden = false;
+}
+
 function renderOptions() {
   unitTitles.forEach((title, index) => {
     const unit = index + 1;
@@ -120,11 +144,11 @@ function selectedPractice() {
   const assigned = single.length === 1 ? single[0] : null;
   const extras = assigned ? extended[assigned.practice] : null;
   const recallQuestions = assigned && (query.has('recall') || query.get('mode') === 'recall') ? recall[assigned.id] : null;
-  $('#practice-mode').hidden = !extras?.length && !recallQuestions?.length;
+  $('#practice-mode').hidden = !assigned?.practice && !recallQuestions?.length;
   $('#recall-option').hidden = !recallQuestions?.length;
   $('#extended-mode').closest('label').hidden = !extras?.length;
   $('#core-mode').closest('label').hidden = !!assigned && !assigned.practice;
-  if (assigned?.practice) $('#core-count').textContent = `· ${practices[assigned.practice].length} questions`;
+  if (assigned?.practice) $('#core-count').textContent = `· ${practices[assigned.practice].length} questions · submitted when signed in`;
   if (recallQuestions?.length) {
     $('#recall-count').textContent = `· ${Math.min(recallLength, recallQuestions.length)} questions · ungraded`;
     if (!assigned.practice || $('#recall-mode').checked) return {
@@ -203,20 +227,6 @@ async function renderProgress(period, name) {
       const title = document.createElement(status === 'Not open yet' ? 'span' : 'a');
       if (title.tagName === 'A') {
         title.href = '?practice=' + encodeURIComponent(lesson.practice);
-        title.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          linkedPractice = lesson.practice;
-          query.delete('recall');
-          query.delete('mode');
-          query.set('practice', linkedPractice);
-          history.replaceState(null, '', title.href);
-          $('#core-mode').checked = true;
-          $('#practice-options').hidden = true;
-          $('#linked-practice').textContent = 'Lesson ' + lesson.id + ' · ' + lesson.title;
-          $('#linked-practice').hidden = false;
-          void updateAvailability();
-        });
       }
       title.textContent = lesson.id + ' · ' + lesson.title;
       const state = document.createElement('span');
@@ -271,7 +281,7 @@ async function updateAvailability() {
   button.disabled = false;
   if (saved?.position === count) {
     button.firstChild.nodeValue = 'View results ';
-    availability.textContent = saved.saved ? 'Completed · score saved' : 'Completed on this device';
+    availability.textContent = saved.saved ? 'Saved for your teacher' : practice.lesson && !guest ? 'Finished on this device · score still needs to be saved' : 'Finished on this device';
   } else if (saved) {
     button.firstChild.nodeValue = 'Resume practice ';
     availability.textContent = `Saved on this device · question ${saved.position + 1} of ${count}`;
@@ -386,7 +396,7 @@ async function submitScore() {
       signal: AbortSignal.timeout(20000)
     });
     const result = await response.json();
-    if (result.result !== 'success') throw Error(result.message || 'Your score could not be saved.');
+    if (!response.ok || result.result !== 'success') throw Error(result.message || 'Your score could not be saved.');
     session.saved = true;
     try {
       const receipt = await completionKey(student.period, student.name, selection.lesson);
@@ -563,8 +573,15 @@ async function loadQuestions() {
     $('#linked-practice').textContent = matching.length === 1
       ? `Lesson ${matching[0].id} · ${matching[0].title}`
       : 'Lessons 1.1–1.2 · Combined review';
+    if (query.get('mode') === 'extended' && extended[linkedPractice]?.length) {
+      $('#extended-mode').checked = true;
+    }
   } else {
     renderOptions();
+    renderLessonDirectory();
+    if (query.has('practice') || query.has('recall')) {
+      $('#lesson-directory-title').textContent = 'Practice link unavailable. Choose your lesson.';
+    }
   }
   updateAvailability();
   if (!isSynthesis) recordingHealth().then(

@@ -13,7 +13,7 @@
   <style>
     .review-main{width:min(76rem,calc(100% - 2.5rem));margin:clamp(2rem,5vw,4.5rem) auto}
     .review-main h1{font-size:var(--type-size-display);line-height:1;margin:0 0 clamp(1.3rem,3vw,2.2rem)}
-    .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+    .review-grid{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
     .review-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);background:#e2e8d9;border:1px solid var(--line);text-decoration:none}
     .review-card--rotunda{background:var(--ink);color:var(--paper)}
     .review-card--rotunda .review-art{color:#bcd7cc;border-bottom-color:#bcd7cc55}
@@ -34,6 +34,16 @@
   <main class="review-main" id="main">
     <h1>Review</h1>
     <div class="review-grid">
+      <a class="review-card" href="reflecting-pool.html">
+        <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M42 62h176m-151-5h126m-121-5h116m-110 0V30h104v22M75 30h110v-7H75zm9-7v-5h92v5M89 34v14m12-14v14m12-14v14m12-14v14m10-14v14m12-14v14m12-14v14m12-14v14M76 67l-31 25h170l-31-25M103 75h54m-77 9h100"/>
+        </svg>
+        <div class="review-copy">
+          <span class="label">Assigned practice</span>
+          <h2>Concept Practice</h2><span class="review-arrow" aria-hidden="true">→</span>
+          <p>Open Reflecting Pool and choose the lesson your teacher assigned.</p>
+        </div>
+      </a>
       <a class="review-card review-card--rotunda" href="rotunda.html">
         <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
           <path d="M61 88h138m-129-6h120m-112-5h104v-8H78zm14-8V57h76v12m-72-12v-5h68v5m-65-5c1-15 10-27 24-30m38 30c-1-15-10-27-24-30m-26 30c1-14 6-25 15-30m23 30c-1-14-6-25-15-30m-4 30V22m-7 0h14v-8h-14zm7-8V8m-28 53v5m14-5v5m14-5v5m14-5v5m14-5v5"/>
@@ -54,16 +64,6 @@
           <span class="label">Recall</span>
           <h2>Recall with President Harrison</h2><span class="review-arrow" aria-hidden="true">→</span>
           <p>Review key facts and terms at your own pace. Ungraded.</p>
-        </div>
-      </a>
-      <a class="review-card" href="reflecting-pool.html">
-        <svg class="review-art" viewBox="0 0 260 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M42 62h176m-151-5h126m-121-5h116m-110 0V30h104v22M75 30h110v-7H75zm9-7v-5h92v5M89 34v14m12-14v14m12-14v14m12-14v14m10-14v14m12-14v14m12-14v14m12-14v14M76 67l-31 25h170l-31-25M103 75h54m-77 9h100"/>
-        </svg>
-        <div class="review-copy">
-          <span class="label">Concept Practice</span>
-          <h2>The Reflecting Pool</h2><span class="review-arrow" aria-hidden="true">→</span>
-          <p>Work through AP-style questions for your lesson.</p>
         </div>
       </a>
     </div>
