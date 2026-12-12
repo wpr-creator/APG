@@ -44,6 +44,5 @@ for (const {id, practice} of lessons) {
  extended[practice] = questions.filter((_, index) => !core.has(index));
 }
 fs.writeFileSync('pool-extended.json',JSON.stringify(extended));
-fs.writeFileSync('pool-lessons.json',JSON.stringify(lessons,null,2)+'\n');
 fs.writeFileSync('pool-practices.json',JSON.stringify(practices));
 fs.writeFileSync('pool-questions.json',JSON.stringify(clean));console.log('Pool questions:',clean.length);for(let n=1;n<=5;n++)console.log('Unit',n,clean.filter(q=>q.unit===n).length);

@@ -33,3 +33,10 @@ and commit the six updated lesson files with the generator change. The case and 
 `node scripts/build-winter-preview.mjs --write-readers` after changing the shell
 or lesson assignments. Lesson return links come from the published lesson pages.
 Other preview-only shells are generated locally.
+
+Lesson display titles, resource destinations and homepage shortcut order are
+maintained in `course-data.js`. Run `node scripts/build-search-index.js` after
+editing the catalog. It generates search, homepage shortcuts and the Reflecting
+Pool lesson directory, and checks that lesson card links agree with the catalog.
+Keep day-to-day release settings and link overrides in `site-content.json`.
+Question banks are separate from the lesson directory.

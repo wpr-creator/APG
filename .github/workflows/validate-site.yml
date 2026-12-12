@@ -29,7 +29,7 @@ jobs:
       - name: Validate site
         run: node scripts/validate-site.js
 
-      - name: Check search index coverage and freshness
+      - name: Check lesson catalogs and search index
         run: node scripts/build-search-index.js --check
 
       - name: Test search aliases and spelling

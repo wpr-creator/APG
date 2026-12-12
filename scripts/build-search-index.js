@@ -1,4 +1,4 @@
-/* Rebuild after changing lesson titles, resources, readers, or glossary data. */
+/* Rebuild the student catalogs after changing lessons, resources, readers, or glossary data. */
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -7,20 +7,42 @@ const context = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'glossary-data.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(path.join(root,'course-data.js'),'utf8'), context);
 const decode = text => text.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#(?:39|x27);/g,"'").replace(/&(?:nbsp|#160);/g,' ').replace(/\s+/g,' ').trim();
+const course = context.window.COURSE_DATA;
+const resourcesById = new Map(course.units.flatMap(unit =>
+ [...(unit.resources || []), ...Object.values(unit.lessonResources || {}).flat()]
+).map(resource => [resource.id, resource]));
+const shortcuts = Object.fromEntries(Object.entries(course.lessonShortcutIds).map(([lesson, refs]) => [
+ lesson, Object.entries(refs).map(([label, id]) => {
+  const resource = resourcesById.get(id);
+  if (!resource?.url) throw Error('Missing shortcut resource: ' + id);
+  return {label, id, url: resource.url};
+ })
+]));
+const practiceBanks = JSON.parse(fs.readFileSync(path.join(root,'pool-practices.json'),'utf8'));
+const lessons = Object.entries(shortcuts).map(([id, refs]) => {
+ const unit = Number(id.split('.')[0]);
+ const title = course.units.find(item => item.id === 'gov-' + unit)?.lessonTitles?.find(([number]) => number === id)?.[1];
+ const url = refs.find(ref => ref.label === 'Concept Practice')?.url;
+ const practice = url && (new URL(url, 'https://apg.invalid/').searchParams.get('practice') ?? url.match(/^([\w-]+)\.html$/)?.[1]);
+ if (!title || !practiceBanks[practice]?.length) throw Error('Missing practice catalog entry for lesson ' + id);
+ return {id, unit, title, practice};
+});
 const entries = [];
 for (const file of fs.readdirSync(root).filter(name => /^lesson-[12]-\d\.html$/.test(name))) {
  const html = fs.readFileSync(path.join(root,file),'utf8');
  if (/http-equiv=["']refresh/i.test(html)) continue;
- const title = decode(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || file);
  const number = file.match(/lesson-(\d)-(\d)/).slice(1).join('.');
+ const unit = course.units.find(unit => unit.id === 'gov-' + number[0]);
+ const title = unit.lessonTitles?.find(([id]) => id === number)?.[1];
+ if (!title) throw Error('Missing catalog title for ' + file);
  entries.push({type:'Lesson',title:number+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});
- const unit = context.window.COURSE_DATA.units.find(unit => unit.id === 'gov-' + number[0]);
  const resources = [...(unit.resources || []), ...Object.values(unit.lessonResources || {}).flat()];
  // Index the actual cards on each lesson, not archived or unassigned resources.
- const ids = new Set([...html.matchAll(/data-resource-id="([^"]+)"/g)].map(match => match[1]));
- for (const id of ids) {
+ for (const [tag, id] of html.matchAll(/<a\b[^>]*data-resource-id="([^"]+)"[^>]*>/g)) {
   const resource = resources.find(item => item.id === id);
-  if (!resource || !resource.url) throw Error('Missing lesson resource: ' + id);
+  if (!resource?.url) throw Error('Missing lesson resource: ' + id);
+  const href = tag.match(/\shref="([^"]+)"/)?.[1];
+  if (href && href.replaceAll('&amp;', '&') !== resource.url) throw Error('Lesson card must match catalog URL: ' + id);
   entries.push({type:'Resource', title:number+' · '+resource.title.replace(/^[12]\.\d\s+/, ''), url:resource.url,
    detail:[title,resource.note,resource.group].filter(Boolean).join(' · '),
    resourceId:id,unitId:unit.id,lesson:number,
@@ -47,10 +69,16 @@ for (const unit of context.window.APG_GLOSSARY_UNITS) for (const group of Object
  if (!terms.has(title.toLowerCase())) terms.set(title.toLowerCase(),{type:'Term',title,detail,url:'course-tools.html?glossary='+encodeURIComponent(title)+'#words'});
 }
 entries.push(...terms.values());
-const output = JSON.stringify(entries,null,2)+'\n';
+const outputs = {'search-index.json': entries, 'lesson-shortcuts.json': shortcuts, 'pool-lessons.json': lessons};
+for (const [file, data] of Object.entries(outputs)) {
+ const output = JSON.stringify(data,null,2)+'\n';
+ const destination = path.join(root,file);
+ if (process.argv.includes('--check')) {
+  if (fs.readFileSync(destination,'utf8') !== output) throw Error(file+' is stale. Run node scripts/build-search-index.js');
+ } else fs.writeFileSync(destination,output);
+}
 if (process.argv.includes('--check')) {
- if(fs.readFileSync(path.join(root,'search-index.json'),'utf8')!==output) throw Error('Search index is stale. Run node scripts/build-search-index.js');
  for(const entry of entries) if(!/^https?:\/\//.test(entry.url) && !fs.existsSync(path.join(root,entry.url.split(/[?#]/)[0]))) throw Error('Missing search destination: '+entry.url);
  for(const title of ['Baker v. Carr','Federalist','2.2','Federalism']) if(!entries.some(entry=>entry.title.toLowerCase().includes(title.toLowerCase()))) throw Error('Missing search coverage: '+title);
-} else fs.writeFileSync(path.join(root,'search-index.json'),output);
-console.log(`Search index: ${entries.length} entries`);
+}
+console.log(`Catalog: ${entries.length} search entries, ${lessons.length} practice lessons`);

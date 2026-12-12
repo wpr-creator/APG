@@ -129,6 +129,7 @@ window.COURSE_DATA = {
         "2.4": [
           { id: "u2-204-guided-notes", title: "2.4 GUIDED NOTES", url: "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit" },
           { id: "u2-204-lesson-slides", title: "2.4 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-24-the-fourth-branch" },
+          { id: "u2-204-concept-practice", title: "2.4 Concept Practice", url: "reflecting-pool.html?practice=unit2-bureaucracy-concept-practice", category: "concept-practice" },
           { id: "u2-204-recall", title: "RECALL PRACTICE", url: "harrison-briefing.html?lesson=2.4" },
           { id: "u2-204-iron-triangles", title: "IRON TRIANGLES & ISSUE NETWORKS", url: "iron-triangles.html" }
         ],
@@ -274,6 +275,20 @@ window.COURSE_DATA = {
 // Canonical Unit 1 lesson navigation; resource URLs remain in the unit resource list.
 (() => {
   const unit = window.COURSE_DATA.units.find(unit => unit.id === "gov-1");
-  unit.lessonTitles = [["1.1", "The founding promise"], ["1.2", "Democracy, filtered"], ["1.3", "The history lesson"], ["1.4", "Ambition checks ambition"], ["1.5", "…but a composition of both."]];
+  unit.lessonTitles = [["1.1", "The Founding Promise"], ["1.2", "Democracy, Filtered"], ["1.3", "The History Lesson"], ["1.4", "Ambition Checks Ambition"], ["1.5", "…but a composition of both."], ["1.6", "Foundations..."]];
   unit.lessonResources = Object.fromEntries(unit.lessonTitles.map(([number]) => [number, unit.resources.filter(resource => resource.lesson.startsWith(number + " —"))]));
 })();
+
+// Ordered homepage shortcuts. Their destinations come from the resources above.
+window.COURSE_DATA.lessonShortcutIds = {
+  "1.1": {"Guided Notes": "u1-101-guided-notes", "Slides": "u1-101-slides", "Concept Practice": "u1-101-concept-practice"},
+  "1.2": {"Guided Notes": "u1-102-guided-notes", "Slides": "u1-102-slides", "Concept Practice": "u1-102-concept-practice"},
+  "1.3": {"Guided Notes": "u1-103-guided-notes", "Slides": "u1-103-slides", "Concept Practice": "u1-103-105-concept-practice"},
+  "1.4": {"Guided Notes": "u1-104-guided-notes", "Slides": "u1-104-slides", "Concept Practice": "u1-16-concept-practice"},
+  "1.5": {"Guided Notes": "u1-105-guided-notes", "Slides": "u1-105-slides", "Concept Practice": "u1-17-19-concept-practice"},
+  "2.1": {"Guided Notes": "u2-201-guided-notes", "Slides": "u2-201-lesson-slides", "Concept Practice": "u2-21-22-concept-practice"},
+  "2.2": {"Guided Notes": "u2-202-guided-notes", "Slides": "u2-202-lesson-slides", "Concept Practice": "u2-203-concept-practice"},
+  "2.3": {"Guided Notes": "u2-203-guided-notes", "Slides": "u2-203-lesson-slides", "Concept Practice": "u2-203-executive-practice"},
+  "2.4": {"Guided Notes": "u2-204-guided-notes", "Slides": "u2-204-lesson-slides", "Concept Practice": "u2-204-concept-practice", "Recall": "u2-204-recall"},
+  "2.5": {"Concept Practice": "u2-205-concept-practice"}
+};
