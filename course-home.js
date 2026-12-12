@@ -34,8 +34,8 @@
       const lesson = unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
       const card = document.getElementById('current-unit');
       const unitUrl = /^gov-[12]$/.test(unit.id) ? 'unit' + unit.id.at(-1) + '.html' : 'units.html';
-      const lessonUrl = lesson && /^[12]\.[1-5]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
-      document.getElementById('current-label').textContent = lessonUrl ? 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
+      const lessonUrl = lesson && /^[12]\.[1-6]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
+      document.getElementById('current-label').textContent = lessonUrl ? lesson[0].endsWith('.6') ? 'UNIT SYNTHESIS' : 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
       document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
       const focus = document.getElementById('current-focus');
       if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
@@ -43,6 +43,9 @@
       card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
+      if (lessonUrl && window.APG_RENDER_LESSON_SHORTCUTS) {
+        void window.APG_RENDER_LESSON_SHORTCUTS(card.parentElement, settings);
+      }
     }
     if (settings.classroomUrl) {
       const classroom = new URL(settings.classroomUrl);

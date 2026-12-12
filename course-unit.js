@@ -10,6 +10,19 @@
       if (['concepts','documents','amendments','examguide','frq'].includes(location.hash.slice(1))) { location.replace('unit1-reference.html' + location.hash); return; }
     }
     const unit = window.COURSE_DATA.units.find(item => item.id === unitId);
+    const current = document.getElementById('unit-current-lesson');
+    const active = settings.currentUnit === unitId &&
+      unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
+    if (current && active && unit.lessonResources?.[active[0]]?.length) {
+      const [number, title] = active;
+      const link = current.querySelector('#unit-current-link');
+      link.href = 'lesson-' + number.replace('.', '-') + '.html';
+      link.textContent = (number.endsWith('.6') ? 'Synthesis' : number) + ' · ' + title;
+      current.hidden = false;
+      if (window.APG_RENDER_LESSON_SHORTCUTS) {
+        void window.APG_RENDER_LESSON_SHORTCUTS(current, settings);
+      }
+    }
     document.querySelectorAll('[data-resource-id]').forEach(link => {
       const id = link.dataset.resourceId;
       const resource = unit.resources.find(item => item.id === id);

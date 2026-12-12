@@ -1,0 +1,41 @@
+.classroom-shortcuts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.classroom-shortcuts-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .48rem .8rem;
+  border: 1px solid #899d90;
+  color: var(--ink);
+  font-size: .9rem;
+  text-decoration: none;
+}
+.classroom-shortcuts-list a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.classroom-shortcuts-list .classroom-practice {
+  background: var(--ink);
+  color: var(--paper);
+}
+.class-panel > .classroom-shortcuts-list {
+  margin-top: .75rem;
+}
+.unit-current-lesson {
+  width: min(1310px, 91%);
+  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 2vw, 2rem);
+  background: #e2e8d9;
+  border-block: 1px solid #b8c7b4;
+}
+.unit-current-lesson .label { color: var(--rust); text-transform: uppercase; }
+.unit-current-lesson h2 {
+  margin: .45rem 0;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+}
+.unit-current-lesson h2 a { text-underline-offset: .13em; }
+.unit-current-lesson > .classroom-shortcuts-list { margin-top: .85rem; }
+.classroom-shortcuts-list[hidden], .unit-current-lesson[hidden] { display: none; }

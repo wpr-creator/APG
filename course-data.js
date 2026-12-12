@@ -290,5 +290,5 @@ window.COURSE_DATA.lessonShortcutIds = {
   "2.2": {"Guided Notes": "u2-202-guided-notes", "Slides": "u2-202-lesson-slides", "Concept Practice": "u2-203-concept-practice"},
   "2.3": {"Guided Notes": "u2-203-guided-notes", "Slides": "u2-203-lesson-slides", "Concept Practice": "u2-203-executive-practice"},
   "2.4": {"Guided Notes": "u2-204-guided-notes", "Slides": "u2-204-lesson-slides", "Concept Practice": "u2-204-concept-practice", "Recall": "u2-204-recall"},
-  "2.5": {"Concept Practice": "u2-205-concept-practice"}
+  "2.5": {"Guided Notes": "u2-205-guided-notes", "Slides": "u2-205-lesson-slides", "Concept Practice": "u2-205-concept-practice"}
 };
