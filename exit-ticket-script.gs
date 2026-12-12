@@ -562,7 +562,7 @@ function studentIdMap_() {
 
 function studentGameProgress_(body) {
   const student = verifyStudentSession_(body.sessionToken);
-  const games = ['red-tape', 'room-for-discretion', 'beat-the-bench', 'rotunda', '260-days-at-work',
+  const games = ['red-tape', 'room-for-discretion', 'beat-the-bench', 'rotunda', '260-days-at-work', 'harrison-recall',
     ...Object.keys(POOL_PRACTICES).map(lesson => 'pool-' + lesson)];
   if (!games.includes(body.game) || !['read', 'save'].includes(body.action)) {
     throw new Error('Unknown game progress request.');

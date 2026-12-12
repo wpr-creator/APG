@@ -1,10 +1,25 @@
+import {gameProgress} from './game-progress.js?v=shared-progress';
 const lesson = document.querySelector('#lesson');
 const question = document.querySelector('#question');
 const harrison = document.querySelector('.harrison');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
-let practiceSets, deck, previous;
+let practiceSets, deck, previous, answered = 0, correctCount = 0;
+const label = document.createElement('p');
+label.setAttribute('role', 'status');
+lesson.after(label);
+const progress = gameProgress('harrison-recall', {label});
+
+function saveRecall(answeredCard = false) {
+  const bank = practiceSets.get(lesson.value);
+  const remaining = answeredCard ? deck : [...deck, previous];
+  if (remaining.some(card => !card)) return;
+  progress.save({
+    lesson: lesson.value, answered, correctCount,
+    remaining: remaining.map(card => [bank.indexOf(card), card.prompt.slice(0, 40)])
+  }, answeredCard);
+}
 
 const choiceMarks = [
   ['path', {d:'M12 4 21 20H3Z'}],
@@ -59,6 +74,9 @@ function showCard(focus = true) {
       }
       const correct = choice === card.correct;
       if (!correct) button.classList.add('missed');
+      answered++;
+      if (correct) correctCount++;
+      saveRecall(true);
       harrison.classList.remove('turn');
       harrison.classList.add(correct ? 'correct-reaction' : 'miss-reaction');
       feedback.dataset.correct = String(correct);
@@ -69,16 +87,27 @@ function showCard(focus = true) {
     return button;
   });
   choices.replaceChildren(...buttons);
+  saveRecall();
   if (focus) question.focus({preventScroll:true});
 }
 
 next.addEventListener('click', () => showCard());
-function startDeck(focus = true) {
+function startDeck(focus = true, restored = null) {
   if (!practiceSets.has(lesson.value)) return;
   document.querySelector('.scene').hidden = false;
   document.querySelector('.response').hidden = false;
   deck = [];
   previous = null;
+  answered = correctCount = 0;
+  if (restored?.lesson === lesson.value && Array.isArray(restored.remaining)) {
+    const bank = practiceSets.get(lesson.value);
+    const priorDeck = restored.remaining.map(([index, prompt]) => bank[index]?.prompt.startsWith(prompt) ? bank[index] : null);
+    if (priorDeck.every(Boolean)) {
+      deck = priorDeck;
+      answered = Number(restored.answered) || 0;
+      correctCount = Number(restored.correctCount) || 0;
+    }
+  }
   showCard(focus);
 }
 lesson.addEventListener('change', () => startDeck());
@@ -113,9 +142,12 @@ try {
   }
   lesson.append(units, lessons);
   const currentUnit = /^gov-(\d+)$/.exec((await settings)?.currentUnit)?.[1];
-  lesson.value = byUnit.has(Number(currentUnit)) ? currentUnit : '';
+  const restored = await progress.ready;
+  const requested = new URLSearchParams(location.search).get('lesson');
+  lesson.value = practiceSets.has(requested) ? requested : practiceSets.has(restored?.lesson) ? restored.lesson
+    : byUnit.has(Number(currentUnit)) ? currentUnit : '';
   lesson.disabled = false;
-  startDeck(false);
+  startDeck(false, restored);
 } catch {
   const status = document.querySelector('#recall-status');
   status.textContent = 'Questions could not load. Refresh to try again.';

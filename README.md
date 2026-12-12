@@ -204,8 +204,8 @@ restricted school workbook and Apps Script project.
 ### Game checkpoints
 
 The shared account saves assigned Core Concept Practice checkpoints by lesson,
-Rotunda daily climbs, Beat the Bench matches, Room for Discretion, Red Tape
-and 260 Days at Work. The school collector keeps checkpoints on the owner-only
+Rotunda daily climbs, Beat the Bench matches, Harrison Quick Recall, Room for
+Discretion, Red Tape and 260 Days at Work. The school collector keeps checkpoints on the owner-only
 Aeries workbook’s Game Progress tab. The browser also keeps the signed-in
 student’s current checkpoint locally when a connection drops. Rotunda still
 uses its separate leaderboard and verifies classroom completions through
