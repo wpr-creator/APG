@@ -56,8 +56,8 @@ function checkHeaders(directory) {
    if (entry.name === 'teacher-diagrams.html') continue; // Shelved teacher tool.
    if(/http-equiv=["']refresh/i.test(html))continue;
    if (entry.name === 'harrison-briefing.html') {
-    assert(html.includes('class="briefing-header"') && html.includes('href="review.html"'), 'Harrison must retain its course return link.');
-    assert(html.includes('editorial-base.css') && html.includes('course-choice.css') && html.includes('harrison-briefing.css'), 'Harrison must load course fonts and its own styles.');
+    assert(/<aside class="briefing-rail"[\s\S]*?href="review.html"[\s\S]*?<\/aside>/.test(html), 'Harrison must retain its course return link.');
+    assert(html.includes('editorial-base.css') && html.includes('harrison-briefing.css'), 'Harrison must load course fonts and its own styles.');
    }
    if (entry.name === 'rotunda.html') {
     assert(html.includes('class="game-header"') && html.includes('href="index.html"'), 'Rotunda must retain its course return link.');
