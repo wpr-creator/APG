@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Civic Collection | Walkable gallery</title>
+<style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui,-apple-system,sans-serif;
+  background:#191d23;
+  color:#f5eee1;
+  --plate:#171a20ed;
+  --line:#ba9c743f;
+  --brass:#e6c391;
+  --muted:#d3c3ae;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100svh; }
+main { display:grid; grid-template-rows:auto minmax(330px,1fr) auto; min-height:100svh; }
+header {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:13px clamp(15px,3vw,40px); min-height:62px;
+  background:#101318; border-bottom:1px solid var(--line);
+}
+h1 { font:400 clamp(1.25rem,3vw,1.86rem) Georgia,serif; margin:0; }
+.preview { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--brass); }
+#walkable { touch-action:none; position:relative; min-height:0; background:#282c35; isolation:isolate; overflow:hidden; }
+canvas { display:block; width:100%; height:100%; position:absolute; inset:0; cursor:grab; }
+canvas:active { cursor:grabbing; }
+canvas:focus-visible { outline:2px solid var(--brass); outline-offset:-3px; }
+#start {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  z-index:2; box-shadow:0 16px 54px #0008; white-space:nowrap;
+}
+.bay-tag { position:absolute; z-index:1; pointer-events:none; transform:translate(-50%,-50%);
+  padding:4px 7px; border:1px solid #ad8b64; border-radius:4px; color:#f6e2c0;
+  background:#1b1b21dd; font-size:.70rem; font-weight:650; white-space:nowrap; }
+#prompt-panel {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; gap:.7rem;
+  padding:8px 12px; min-height:42px; max-width:calc(100% - 32px);
+  background:#171a20ec; color:#f7eee0; border:1px solid var(--line); border-radius:6px;
+  text-align:center; font-size:.88rem; white-space:nowrap;
+}
+#walkable:not([data-mode=walk]) #prompt-panel { display:none; }
+#object-label,#bay-browser {
+  position:absolute; right:22px; top:24px; width:min(345px,calc(100% - 44px));
+  max-height:calc(100% - 48px); overflow:auto; z-index:4;
+  background:var(--plate); border:1px solid var(--line); padding:20px 22px;
+  border-radius:6px; box-shadow:0 16px 36px #0006;
+}
+#object-room { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--brass); }
+h2 { font:400 2rem Georgia,serif; margin:6px 0 10px; }
+p { font-size:.9rem; margin:0; line-height:1.49; }
+#achievement { margin-top:14px; }
+#object-state,#inspection-controls { color:var(--muted); font-size:.8rem; }
+#inspection-controls { margin:15px 0 0; }
+#variants { padding:0; margin:15px 0 0; list-style:none; }
+#variants li { display:flex; justify-content:space-between; gap:.6rem; align-items:baseline;
+  padding:7px 0; border-top:1px solid var(--line); font-size:.78rem; }
+#variants span { color:var(--muted); text-align:right; }
+#bay-browser { width:min(390px,calc(100% - 44px)); }
+#bay-items { display:grid; gap:5px; }
+.bay-item { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:.73rem; }
+.bay-item span { color:var(--muted); font-size:.73rem; }
+.browse-heading {display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
+#bay-browser h2 {font-size:1.37rem; margin:0;}
+#object-progress {margin-top:8px; color:var(--muted); font-size:.8rem;}
+#activity-link {display:inline-block; color:var(--brass); margin-top:10px; font-size:.81rem;}
+#variants li {display:grid; grid-template-columns:1fr; justify-items:start;}
+#variants li span {text-align:left;}
+button.finish::before {content:""; display:inline-block; height:.72em;width:.72em; margin-right:.5em;
+ background:var(--swatch); border-radius:50%;}
+button.finish[aria-pressed=true] {border-color:#f0c57c; box-shadow:0 0 0 1px #f0c57c;}
+header .header-actions {display:flex; gap:.75rem; align-items:center;}
+.actions { margin-top:13px; display:flex; flex-wrap:wrap; gap:7px; }
+button {
+  border:1px solid #aa8860; background:var(--brass); color:#221b16; border-radius:4px;
+  padding:9px 13px; font:600 .83rem system-ui,sans-serif; cursor:pointer;
+}
+button:disabled { cursor:default; opacity:.70; }
+button.secondary { background:#221f1b; color:#fae6c5; }
+button:focus-visible { outline:2px solid #fff1db; outline-offset:3px; }
+footer {
+  padding:11px clamp(15px,3vw,40px); display:flex; gap:.8rem 1.1rem; flex-wrap:wrap;
+  align-items:center; justify-content:space-between; background:#101318; color:var(--muted);
+  border-top:1px solid var(--line);
+}
+#status { font-size:.81rem; color:var(--brass); }
+@media(max-width:700px) {
+  .preview { font-size:.59rem; text-align:right; }
+  #object-label,#bay-browser { padding:14px; top:12px; right:12px; width:min(285px,calc(100% - 24px)); }
+  h2 { font-size:1.49rem; }
+  #variants li { padding:4px 0; }
+}
+.gallery-shortcuts { display:flex; flex-wrap:wrap; gap:.4rem; }
+.apg-return { display:block; margin-bottom:.2rem; color:var(--brass); font-size:.78rem; }
+#prompt-panel { white-space:normal; flex-wrap:wrap; }
+footer { flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><a class="apg-return" href="index.html">← AP Gov</a><h1>The Civic Collection</h1></div>
+    <div class="header-actions"><span class="preview">Fictional preview progress</span>
+      <button id="demo-unlocks" class="secondary" aria-pressed="false">Show all demo unlocks</button></div>
+  </header>
+  <section id="walkable" data-mode="ready" aria-label="Walkable exhibit">
+    <span class="bay-tag" aria-hidden="true" hidden>Unit 1</span>
+    <span class="bay-tag" aria-hidden="true" hidden>Unit 2</span>
+    <button id="start" disabled>Loading the 3D gallery…</button>
+    <div id="prompt-panel"><span id="prompt">Loading…</span><button id="select-object" hidden>Inspect · E</button><button id="browse-bay" class="secondary" hidden>Browse this bay</button></div>
+    <aside id="bay-browser" aria-labelledby="bay-heading" hidden>
+      <div class="browse-heading"><h2 id="bay-heading">Collection</h2><button id="close-browse" class="secondary">Close</button></div>
+      <div id="bay-items"></div>
+    </aside>
+    <aside id="object-label" aria-labelledby="object-title" hidden>
+      <p id="object-room"></p>
+      <h2 id="object-title"></h2>
+      <p id="object-state"></p>
+      <p id="achievement"></p>
+      <p id="object-progress" hidden></p>
+      <a id="activity-link" target="_blank" rel="noopener" hidden>Open the APG activity</a>
+      <ul id="variants" aria-label="Figure variants"></ul>
+      <p id="inspection-controls" hidden>Drag or use the arrow keys to rotate. Scroll or use + and − to zoom.</p>
+      <div class="actions"><button id="close-label">Put back</button><button class="secondary" id="bobble" hidden>Play bobble</button></div>
+    </aside>
+  </section>
+  <footer>
+    <nav class="gallery-shortcuts" aria-label="Gallery shortcuts"><button data-go-to-bay="1" disabled>Browse Unit 1</button><button data-go-to-bay="2" disabled>Browse Unit 2</button></nav>
+    <p id="help">Walk with WASD or ↑ ↓ · Drag to look · Click a figure to inspect</p>
+    <span id="status">Loading</span>
+    <button id="entrance" class="secondary">Reset to entrance</button>
+  </footer>
+</main>
+<script type="module" src="games/civic-collection/gallery.js?v=apg-preview"></script>
+</body>
+</html>
