@@ -80,7 +80,7 @@ async function run() {
     gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL));
   renderer.setPixelRatio(isSoftware ? .70 : Math.min(devicePixelRatio, 1.30));
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.01;
+  renderer.toneMappingExposure = .91;
   renderer.shadowMap.enabled = !isSoftware;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -118,7 +118,7 @@ async function run() {
   });
   main.add(venue.scene);
 
-  const roomFill = new HemisphereLight(0xf0f4ff, 0x8a6356, .60);
+  const roomFill = new HemisphereLight(0xe8f0ff, 0x786052, .34);
   roomFill.layers.enable(1);
   main.add(roomFill);
   function spot(color, xyz, target, intensity, angle, distance, layer = 0) {
@@ -129,11 +129,11 @@ async function run() {
     main.add(fixture, fixture.target);
     return fixture;
   }
-  const fill = new DirectionalLight(0xfcdfba, .44);
+  const fill = new DirectionalLight(0xf2e4d1, .28);
   fill.position.set(-5, 9, 7.2);
   main.add(fill);
 
-  const skylight = spot(0xddeeff, [0, 12.40, 5.9], [0, 0, 3.3], 197, .96, 24);
+  const skylight = spot(0xddeeff, [0, 12.40, 5.9], [0, 0, 3.3], 155, .96, 24);
   if (!isSoftware) {
     skylight.castShadow=true;
     skylight.shadow.mapSize.set(1024,1024);
@@ -143,7 +143,7 @@ async function run() {
     skylight.shadow.normalBias=.036;
   }
   spot(0xffd4a4, [-3.4, 9.5, 2.0], [0, 6.8, -1.65], 75, .80, 19);
-  spot(0xffedd2, [0, 10.2, 7.5], [0, 2.5, .45], 118, .81, 20);
+  spot(0xffedd2, [0, 10.2, 7.5], [0, 2.5, .45], 82, .81, 20);
 
   function bayRigs(x, warm) {
     return [
@@ -485,8 +485,11 @@ async function run() {
       yaw = 0;
       pitch = 0;
       held.clear();
+      browse.hidden = true;
+      restingLabel = null;
+      label.hidden = true;
       pointCamera();
-      openBrowse();
+      canvas.focus({preventScroll:true});
     });
   }
   browseAction.addEventListener('click',openBrowse);

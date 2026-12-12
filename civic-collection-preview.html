@@ -100,20 +100,40 @@ footer {
 .apg-return { display:block; margin-bottom:.2rem; color:var(--brass); font-size:.78rem; }
 #prompt-panel { white-space:normal; flex-wrap:wrap; }
 footer { flex-wrap:wrap; }
+
+header, footer { padding-block: .5rem; }
+header { min-height: 0; }
+header h1 { font-size: clamp(1.1rem, 2vw, 1.55rem); }
+header .apg-return { display:inline; margin-right:.75rem; }
+header > div:first-child { display:flex; align-items:baseline; flex-wrap:wrap; }
+.gallery-shortcuts button, #entrance, #browse-bay, #close-browse {
+  background:transparent; color:var(--brass); border-color:transparent;
+  padding:.4rem .5rem; border-radius:0;
+}
+.gallery-shortcuts button:hover, #entrance:hover, #browse-bay:hover { border-bottom-color:var(--brass); }
+.demo-menu { position:relative; z-index:8; font-size:.8rem; }
+.demo-menu summary { cursor:pointer; color:var(--brass); }
+.demo-menu button { position:absolute; right:0; top:1.65rem; width:max-content; }
+#help { font-size:.76rem; }
+#prompt-panel { padding:.15rem .65rem; min-height:0; bottom:14px; }
+#bay-browser { width:min(300px,calc(100% - 32px)); padding:14px; }
+#bay-items { gap:0; }
+#bay-items .bay-item { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; padding:.53rem .25rem; }
+#bay-items .bay-item:hover { color:white; background:#bfa27223; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <div><a class="apg-return" href="index.html">← AP Gov</a><h1>The Civic Collection</h1></div>
-    <div class="header-actions"><span class="preview">Fictional preview progress</span>
-      <button id="demo-unlocks" class="secondary" aria-pressed="false">Show all demo unlocks</button></div>
+    <div class="header-actions"><span class="preview">Demo</span>
+      <details class="demo-menu"><summary>Settings</summary><button id="demo-unlocks" class="secondary" aria-pressed="false">Show all demo unlocks</button></details></div>
   </header>
   <section id="walkable" data-mode="ready" aria-label="Walkable exhibit">
     <span class="bay-tag" aria-hidden="true" hidden>Unit 1</span>
     <span class="bay-tag" aria-hidden="true" hidden>Unit 2</span>
     <button id="start" disabled>Loading the 3D gallery…</button>
-    <div id="prompt-panel"><span id="prompt">Loading…</span><button id="select-object" hidden>Inspect · E</button><button id="browse-bay" class="secondary" hidden>Browse this bay</button></div>
+    <div id="prompt-panel"><span id="prompt">Loading…</span><button id="select-object" hidden>Inspect · E</button><button id="browse-bay" class="secondary" hidden>Find a figure</button></div>
     <aside id="bay-browser" aria-labelledby="bay-heading" hidden>
       <div class="browse-heading"><h2 id="bay-heading">Collection</h2><button id="close-browse" class="secondary">Close</button></div>
       <div id="bay-items"></div>
@@ -131,12 +151,12 @@ footer { flex-wrap:wrap; }
     </aside>
   </section>
   <footer>
-    <nav class="gallery-shortcuts" aria-label="Gallery shortcuts"><button data-go-to-bay="1" disabled>Browse Unit 1</button><button data-go-to-bay="2" disabled>Browse Unit 2</button></nav>
+    <nav class="gallery-shortcuts" aria-label="Gallery shortcuts"><button data-go-to-bay="1" disabled>Unit 1</button><button data-go-to-bay="2" disabled>Unit 2</button></nav>
     <p id="help">Walk with WASD or ↑ ↓ · Drag to look · Click a figure to inspect</p>
     <span id="status">Loading</span>
-    <button id="entrance" class="secondary">Reset to entrance</button>
+    <button id="entrance" class="secondary">Entrance</button>
   </footer>
 </main>
-<script type="module" src="games/civic-collection/gallery.js?v=apg-preview"></script>
+<script type="module" src="games/civic-collection/gallery.js?v=exhibit-first"></script>
 </body>
 </html>
