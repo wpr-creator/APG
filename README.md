@@ -52,8 +52,10 @@ The 2.4 and 2.5 Core Concept Practice banks are in `pool-practices.json`. Deploy
 
 The existing standalone unit, document, case, review, and practice files remain in the repository so their established URLs and AP content continue to work.
 
-See `docs/ARCHITECTURE.md` for the canonical/legacy file map, compatibility
-routes, and safe teacher-publishing guidance.
+Start with the [repository map](docs/ARCHITECTURE.md#where-changes-belong)
+to find the right files for a change. Draft layouts live in
+`planning/templates/`. Beat the Bench, Room for Discretion, and the Red Tape
+implementation are grouped by game under `games/`.
 
 ## Course settings
 

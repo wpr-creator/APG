@@ -9,7 +9,7 @@ test('institutional checks and influence do not replace the five law-to-action s
 test('every scene has a shipped raster and every public link uses the new main game',()=>{
  const fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'../..');
  for(const art of new Set(M.rooms.map(r=>r.art)))A.ok(fs.statSync(path.join(__dirname,'assets',art+'.webp')).size>1000);
- for(const name of ['lesson-2-4.html','lesson-2-6.html','lesson-2-6.html.template']){const html=fs.readFileSync(path.join(root,name),'utf8');A.match(html,/href="room-for-discretion.html"/);A.ok(!html.includes('href="bill-to-regulation.html"'));}
+ for(const name of ['lesson-2-4.html','lesson-2-6.html','planning/templates/lesson-2-6.html.template']){const html=fs.readFileSync(path.join(root,name),'utf8');A.match(html,/href="room-for-discretion.html"/);A.ok(!html.includes('href="bill-to-regulation.html"'));}
 });
 test('review adventure starts directly as guest without login or school reporting; bonus guard preserved',()=>{
  const fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'../..'),game=fs.readFileSync(path.join(__dirname,'game.js'),'utf8'),entry=fs.readFileSync(path.join(root,'room-for-discretion.html'),'utf8');

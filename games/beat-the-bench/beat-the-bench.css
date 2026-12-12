@@ -123,7 +123,7 @@ body { background: #382a24; }
   width: max(100vw, calc(100svh * 1672 / 941));
   aspect-ratio: 1672 / 941;
   transform: translate(-50%, -50%);
-  background-image: url("assets/beat-the-bench/courtroom-anime.webp");
+  background-image: url("../../assets/beat-the-bench/courtroom-anime.webp");
   background-size: 200% 200%;
   background-position: left top;
   background-repeat: no-repeat;
@@ -165,7 +165,7 @@ body { background: #382a24; }
 /* Keep the art behind the table while the hands can reach over the cards. */
 .anime-camera { position: absolute; inset: 0; overflow: hidden; z-index: -2; }
 .court::after { z-index: -1; }
-.anime-arm { position: absolute; bottom: -17svh; left: 50%; width: min(100vw, 1220px); height: 47svh; background-image: url("assets/beat-the-bench/player-hands.webp?v=ink-gloves"); background-size: 100% 100%; background-repeat: no-repeat; transform: translateX(-50%); }
+.anime-arm { position: absolute; bottom: -17svh; left: 50%; width: min(100vw, 1220px); height: 47svh; background-image: url("../../assets/beat-the-bench/player-hands.webp?v=ink-gloves"); background-size: 100% 100%; background-repeat: no-repeat; transform: translateX(-50%); }
 .anime-arm-left { clip-path: inset(0 50% 0 0); }
 .anime-arm-right { clip-path: inset(0 0 0 50%); }
 .anime-hands[data-side="left"] .anime-arm-left,

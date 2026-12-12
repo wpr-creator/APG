@@ -4,23 +4,26 @@ APG is a dependency-free static site published from the repository's `main`
 branch with GitHub Pages. There is no build step: the files in the repository
 are the files students receive.
 
-## Canonical student experience
+## Where changes belong
 
-The current home experience is the hash-routed application rooted at
-`index.html`:
+| Change | Start here |
+| --- | --- |
+| Homepage and shared navigation | `index.html`, `course-home.*`, `course-header.*`, `course-data.js` |
+| Unit and lesson presentation | Published root HTML routes, `editorial-base.css`, and the shared styles linked from that page |
+| Lesson titles and resource links | `course-data.js` and the relevant lesson HTML, with runtime overrides in `site-content.json` and shortcut mappings in `lesson-shortcuts.json` |
+| Daily agenda, availability, and active lesson | `site-content.json` |
+| Documents and cases | `docs/` and `cases/` |
+| Interactive games | `games/<game>/` for game-specific code, with established public launch routes at the root and shared asset collections under `assets/` |
+| Reflecting Pool and Rotunda | Their existing root pages, scripts and data. The private Rotunda Scores checkout depends on the current shared engine and curriculum paths. |
+| Draft unit and synthesis layouts | `planning/templates/`. Treat relative links as relative to the final published route. |
+| Search, checks and generators | `scripts/`. Regenerate `search-index.json` with `node scripts/build-search-index.js` when changing indexed content. |
+| School Apps Script integrations | `integrations/` and the existing integration entry points. Private credentials and student records belong in school-managed systems. |
 
-- `index.html` defines the application shell and accessible page structure.
-- `app.js` handles routing, rendering, interactive activities, and the teacher
-  editor.
-- `styles.css` contains the current shell's visual and responsive system.
-- `course-data.js`, `glossary-data.js`, and the other `*-data.js` files provide
-  curriculum and activity data.
-- `site-content.json` contains frequently changed course state such as the
-  current unit, unlocks, agenda, upcoming work, and assignment URLs.
-- `us-politics-events.json` is the source-linked political-history calendar.
-
-When changing the current home, agenda, units, foundations, glossary, or skill
-builder experience, start with these files.
+The student homepage starts at `index.html`. `entry-router.js` preserves older
+bookmarks. `course-tools.html` hosts existing interactive tools. Before changing
+a shared stylesheet or module, check which HTML pages link to it. Preserve
+established student URLs and use the same shared navigation and design layers
+when revising multiple lesson pages.
 
 ## Standalone curriculum pages
 

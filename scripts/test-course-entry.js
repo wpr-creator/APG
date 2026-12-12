@@ -114,7 +114,7 @@ assert(!unit1Page.includes('class="unit-practice"'));
 assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
 assert(unit1Page.includes('<h3>Foundations...</h3><p>Unit Synthesis</p>'));
 assert(!synthesis1.includes('Unit Study Map'));
-const synthesis2=fs.readFileSync(path.join(root,'lesson-2-6.html.template'),'utf8');
+const synthesis2=fs.readFileSync(path.join(root,'planning','templates','lesson-2-6.html.template'),'utf8');
 for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
  assert(synthesis2.includes('href="'+href+'"'));
 }
@@ -150,7 +150,7 @@ assert(!fs.readFileSync(path.join(root,'app.js'),'utf8').includes('guide-ballot-
 for (const number of [3,4,5]) {
  const route = 'unit'+number+'.html';
  const published = fs.readFileSync(path.join(root,route),'utf8');
- const draft = fs.readFileSync(path.join(root,route+'.template'),'utf8');
+ const draft = fs.readFileSync(path.join(root,'planning','templates',route+'.template'),'utf8');
  assert(published.includes('content="noindex"') && published.includes('url=units.html'));
  assert.equal((draft.match(/class="lesson-row"/g) || []).length,6);
  assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,5);
@@ -158,5 +158,5 @@ for (const number of [3,4,5]) {
  assert(!draft.includes('href="lesson-'));
  assert.equal(settings.unitUnlocks['gov-'+number],false);
  assert(!fs.existsSync(path.join(root,'lesson-'+number+'-6.html')));
- assert(fs.existsSync(path.join(root,'lesson-'+number+'-6.html.template')));
+ assert(fs.existsSync(path.join(root,'planning','templates','lesson-'+number+'-6.html.template')));
 }

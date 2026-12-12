@@ -1,4 +1,4 @@
-import * as THREE from './assets/reflecting-pool/three.module.js';
+import * as THREE from '../../assets/reflecting-pool/three.module.js';
 
 export function makeMarshall(scene) {
   const material = color => new THREE.MeshStandardMaterial({color, roughness: .92, flatShading: true});
