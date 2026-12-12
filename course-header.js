@@ -14,7 +14,7 @@
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=pilot', root))
+  import(new URL('student-check-in.js?v=number-only', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;

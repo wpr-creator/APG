@@ -1,5 +1,5 @@
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
-import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=pilot';
+import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=number-only';
 const $ = selector => document.querySelector(selector);
 
 const panelToggle = $('#panel-toggle');

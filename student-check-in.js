@@ -35,7 +35,7 @@ export function openStudentCheckIn() {
     dialog = document.createElement('dialog');
     dialog.className = 'student-check-in-dialog';
     dialog.setAttribute('aria-labelledby', 'student-check-in-title');
-    dialog.innerHTML = '<form><h2 id="student-check-in-title">AP Gov check-in</h2><label>Student number<input name="studentNumber" inputmode="numeric" pattern="[0-9]{3,14}" required></label><label>Private class code<input name="code" type="password" minlength="10" maxlength="10" autocomplete="off" required></label><p role="status"></p><div><button type="submit">Sign in</button> <button type="button">Close</button></div></form>';
+    dialog.innerHTML = '<form><h2 id="student-check-in-title">AP Gov check-in</h2><label>Student number<input name="studentNumber" inputmode="numeric" pattern="[0-9]{3,14}" required></label><p role="status"></p><div><button type="submit">Sign in</button> <button type="button">Close</button></div></form>';
     document.body.append(dialog);
     const form = dialog.querySelector('form');
     const status = dialog.querySelector('[role="status"]');
@@ -49,7 +49,7 @@ export function openStudentCheckIn() {
       status.textContent = 'Checking in…';
       try {
         const {token, period, display, expires} = await request({
-          type: 'student-sign-in', studentNumber: fields.get('studentNumber'), code: fields.get('code')
+          type: 'student-sign-in', studentNumber: fields.get('studentNumber')
         });
         localStorage.setItem(storageKey, JSON.stringify({token, period, display, expires}));
         window.dispatchEvent(new Event('apg-student-session'));
@@ -57,7 +57,6 @@ export function openStudentCheckIn() {
       } catch (error) {
         status.textContent = error.message;
       } finally {
-        form.elements.code.value = '';
         submit.disabled = false;
       }
     });

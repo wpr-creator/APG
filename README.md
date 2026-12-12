@@ -189,15 +189,14 @@ The pilot appears only when the collector advertises support.
    to that private workbook's ID in the collector’s Script Properties.
 2. Deploy the updated `exit-ticket-script.gs` in the existing collector. Set
    `APG_STUDENT_CHECK_IN_SECRET` to a randomly generated secret of at least
-   40 characters. Run `prepareStudentCheckInCodes` in the Apps Script editor.
-   It writes the codes to the owner-only Aeries workbook for individual distribution.
+   40 characters. This secret stays server-side and signs the browser session.
+   Students enter their school student number.
 3. Set `APG_STUDENT_CHECK_IN_ENABLED` to `true` for the pilot. Test on a Chromebook
    using an approved test account. Start with a direct Concept Practice link,
    confirm a scored attempt under the same existing student row, and open
    another lesson in a second tab. Verify guest mode and sign-out.
-4. Set `APG_REQUIRE_POOL_SESSION` to `true` after the pilot is verified and codes
-   are issued. To back out, disable that property before disabling the pilot.
+4. Set `APG_REQUIRE_POOL_SESSION` to `true` after the pilot is verified. To back out, disable that property before disabling the pilot.
    Other activity integrations continue to use their existing check-ins.
 
-The roster, student numbers, codes, and script properties belong only in the
+The roster, student numbers and script properties belong only in the
 restricted school workbook and Apps Script project.
