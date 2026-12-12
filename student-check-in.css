@@ -1,0 +1,19 @@
+.student-check-in, .student-check-in-dialog button {
+  border: 1px solid #a7b2a5;
+  background: #f4f1e8;
+  color: #183630;
+  padding: .45rem .6rem;
+  font: inherit;
+  cursor: pointer;
+}
+.student-check-in { font-size: .75rem; }
+.student-check-in-dialog {
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 1.4rem;
+  border: 1px solid #a7b2a5;
+  background: #f4f1e8;
+  color: #183630;
+}
+.student-check-in-dialog::backdrop { background: #142d28aa; }
+.student-check-in-dialog label { display: grid; gap: .25rem; margin: .65rem 0; }
+.student-check-in-dialog input { padding: .45rem; font: inherit; }

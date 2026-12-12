@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const bank = require('../pool-practices.json');
 const rows = [];
 let locked = false;
@@ -20,11 +21,24 @@ const sheet = {
   }
 };
 const roster = {getLastRow: () => 2, getRange: () => ({getDisplayValues: () => [['1A', 'Practice Student']]})};
+const properties = new Map();
+const attemptCache = new Map();
+const propertyStore = {getProperty: key => properties.get(key), setProperty: (key, value) => properties.set(key, value), deleteProperty: key => properties.delete(key)};
+const checkInRoster = {getLastRow: () => 2, getRange: () => ({
+  getDisplayValues: () => [['900000001', '1A', 'Practice Student', 'Practice S.']]
+})};
 const workbook = {
-  getSheetByName: name => name === 'Rosters' ? roster : rows.length ? sheet : null,
+  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student Check-in' ? checkInRoster : rows.length ? sheet : null,
   insertSheet: () => sheet
 };
 const context = vm.createContext({
+  PropertiesService: {getScriptProperties: () => propertyStore},
+  CacheService: {getScriptCache: () => ({get: key => attemptCache.get(key), put: (key, value) => attemptCache.set(key, value), remove: key => attemptCache.delete(key)})},
+  Utilities: {
+    base64EncodeWebSafe: bytes => Buffer.from(bytes).toString('base64url'),
+    computeHmacSha256Signature: (value, secret) => crypto.createHmac('sha256', secret).update(value).digest(),
+    getUuid: () => crypto.randomUUID()
+  },
   SpreadsheetApp: {openByUrl: () => workbook, flush: () => assert(locked)},
   UrlFetchApp: {fetch: () => ({getContentText: () => JSON.stringify(bank)})},
   LockService: {getScriptLock: () => ({
@@ -72,3 +86,34 @@ for (const [lesson, id] of [
 }
 assert.equal(rows.length, 4);
 console.log('Lessons 1.1 and 1.2 save separate best-score rows.');
+
+const pilotSecret = crypto.randomBytes(32).toString('hex');
+const authHealth = () => context.doGet({parameter: {type: 'student-check-in-health'}}).studentCheckIn;
+const call = body => context.doPost({postData: {contents: JSON.stringify(body)}});
+assert.equal(authHealth(), false);
+properties.set('APG_STUDENT_CHECK_IN_SECRET', pilotSecret);
+properties.set('APG_STUDENT_CHECK_IN_ENABLED', 'true');
+assert.equal(authHealth(), true);
+const studentNumber = '900000001';
+const code = context.studentCode_(studentNumber, pilotSecret);
+assert.equal(call({type: 'student-sign-in', studentNumber, code: 'invalidXYZ'}).result, 'error');
+const session = call({type: 'student-sign-in', studentNumber, code});
+assert.equal(session.result, 'success');
+assert.equal(session.display, 'Practice S.');
+assert.equal(session.period, '1A');
+assert.ok(!JSON.stringify(session).includes(studentNumber));
+assert.ok(!Object.hasOwn(session, 'name'));
+const beforeAuthenticatedScore = rows.length;
+properties.set('APG_REQUIRE_POOL_SESSION', 'true');
+assert.equal(submit(correct).result, 'error');
+assert.equal(submit(correct, {sessionToken: session.token + '0'}).result, 'error');
+assert.equal(submit(correct, {sessionToken: session.token, period: '2B', name: 'Different Student'}).result, 'success');
+assert.equal(rows.length, beforeAuthenticatedScore);
+assert.equal(rows[1][1], 'Practice Student');
+assert.equal(call({type: 'student-sign-out', sessionToken: session.token}).result, 'success');
+assert.equal(submit(correct, {sessionToken: session.token}).result, 'error');
+const renewed = call({type: 'student-sign-in', studentNumber, code});
+const sessionKey = 'apg_session_' + renewed.token.split('.')[0];
+properties.set(sessionKey, JSON.stringify({...JSON.parse(properties.get(sessionKey)), expires: 0}));
+assert.equal(submit(correct, {sessionToken: renewed.token}).result, 'error');
+console.log('Student check-in, spoofed score identity, logout and expiry checks passed.');

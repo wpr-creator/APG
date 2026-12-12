@@ -176,3 +176,30 @@ closed status while retaining the link to the course-wide ticket page.
 Unit 2 opens the current canonical lesson directly when it is the active unit.
 Use `unit2.html?overview=1` for the lesson overview; the current lesson appears
 first there, and lesson breadcrumbs/footer links preserve access to that list.
+
+## Shared student check-in pilot
+
+The shared header and Reflecting Pool support a single browser session with the
+school score collector. The collector keeps the existing score sheet and
+best-score logic. Optional review and guest practice still run independently.
+The pilot appears only when the collector advertises support.
+
+1. In the restricted AP Gov Student Responses workbook, create the
+   `Student Check-in` tab with these four text columns in order:
+   Student Number, Period, Canonical Name, Display Name. Match the canonical
+   name to the collector's existing Rosters tab and use first name plus last
+   initial for display. Preserve leading zeroes by using plain-text formatting.
+2. Deploy the updated `exit-ticket-script.gs` in the existing collector. Set
+   `APG_STUDENT_CHECK_IN_SECRET` in its Script Properties to a randomly generated
+   secret of at least 40 characters. Run `prepareStudentCheckInCodes` in the Apps
+   Script editor. Distribute the resulting codes individually.
+3. Set `APG_STUDENT_CHECK_IN_ENABLED` to `true` for the pilot. Test on a Chromebook
+   using an approved test account. Start with a direct Concept Practice link,
+   confirm a scored attempt under the same existing student row, and open
+   another lesson in a second tab. Verify guest mode and sign-out.
+4. Set `APG_REQUIRE_POOL_SESSION` to `true` after the pilot is verified and codes
+   are issued. To back out, disable that property before disabling the pilot.
+   Other activity integrations continue to use their existing check-ins.
+
+The roster, student numbers, codes, and script properties belong only in the
+restricted school workbook and Apps Script project.

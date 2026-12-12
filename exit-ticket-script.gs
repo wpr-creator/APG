@@ -27,6 +27,8 @@ function doPost(e) {
     const type = body.type || 'exit';
     if (type === 'rotunda-completion') return recordRotundaCompletion_(body);
     if (type === 'pool-score') return recordPoolScore(body);
+    if (type === 'student-sign-in') return startStudentSession_(body);
+    if (type === 'student-sign-out') return endStudentSession_(body.sessionToken);
 
     // ── Democracy, Filtered final judgment ──
     if (type === 'democracy-filtered') {
@@ -330,6 +332,7 @@ function doGet(e) {
   const callback = String((e && e.parameter && e.parameter.callback) || '').trim();
   let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true, poolLessons: Object.keys(POOL_PRACTICES) } : { running: true };
 
+  if (type === 'student-check-in-health') payload = { studentCheckIn: Boolean(studentCheckInSecret_()) };
   if (type === 'rotunda-completion-health') payload.rotundaCompletion = true;
 
   if (submissionId) {
@@ -411,8 +414,12 @@ const POOL_PRACTICES = {
   };
 
 function recordPoolScore(body) {
-  const period = String(body.period || '').trim();
-  const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+  const identity = body.sessionToken ? verifyStudentSession_(body.sessionToken) : null;
+  if (!identity && PropertiesService.getScriptProperties().getProperty('APG_REQUIRE_POOL_SESSION') === 'true') {
+    throw new Error('Sign in before saving your score.');
+  }
+  const period = identity ? identity.period : String(body.period || '').trim();
+  const name = identity ? identity.name : String(body.name || '').trim().replace(/\s+/g, ' ');
   const lesson = String(body.lesson || '').trim();
 
   if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || name.length > 100 ||
@@ -420,7 +427,7 @@ function recordPoolScore(body) {
     throw new Error('Choose your class period and name.');
   }
   const ss = SpreadsheetApp.openByUrl(SHEET_URL);
-  const canonical = resolveRosterName_(ss, period, name);
+  const canonical = identity ? identity.name : resolveRosterName_(ss, period, name);
 
   const response = UrlFetchApp.fetch('https://wpr-creator.github.io/APG/pool-practices.json');
   const questions = JSON.parse(response.getContentText())[POOL_PRACTICES[lesson]];
@@ -459,4 +466,105 @@ function recordPoolScore(body) {
   }
   return ContentService.createTextOutput(JSON.stringify({result: 'success'}))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// The private Student Check-in roster uses Student Number, Period, Canonical Name and Display Name.
+function studentCheckInSecret_() {
+  const props = PropertiesService.getScriptProperties();
+  const secret = props.getProperty('APG_STUDENT_CHECK_IN_SECRET');
+  return secret && secret.length >= 40 && props.getProperty('APG_STUDENT_CHECK_IN_ENABLED') === 'true'
+    ? secret : '';
+}
+
+function studentDigest_(value, secret) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(value, secret)).replace(/=+$/, '');
+}
+
+function studentJson_(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function studentCode_(number, secret) {
+  return studentDigest_('code:' + number, secret).slice(0, 10);
+}
+
+function startStudentSession_(body) {
+  const deny = () => studentJson_({result: 'error', message: 'Check your student number and class code or ask your teacher.'});
+  const secret = studentCheckInSecret_();
+  const number = String(body.studentNumber || '').trim();
+  const code = String(body.code || '').trim();
+  if (!secret || !/^\d{3,14}$/.test(number) || !/^[A-Za-z0-9_-]{10}$/.test(code)) return deny();
+  const key = studentDigest_('roster:' + number, secret);
+  const props = PropertiesService.getScriptProperties();
+  const cache = CacheService.getScriptCache();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const throttleKey = 'apg_attempt_' + key;
+    const attempts = Number(cache.get(throttleKey) || 0);
+    if (attempts >= 12) return deny();
+    cache.put(throttleKey, String(attempts + 1), 900);
+    const expected = studentCode_(number, secret);
+    let mismatch = 0;
+    for (let i = 0; i < expected.length; i++) mismatch |= code.charCodeAt(i) ^ expected.charCodeAt(i);
+    if (mismatch) return deny();
+    const ss = SpreadsheetApp.openByUrl(SHEET_URL);
+    const sheet = ss.getSheetByName('Student Check-in');
+    if (!sheet || sheet.getLastRow() < 2) return deny();
+    const matches = sheet.getRange(2, 1, sheet.getLastRow() - 1, 4)
+      .getDisplayValues().filter(row => row[0].trim() === number);
+    if (matches.length !== 1) return deny();
+    const [, period, name, display] = matches[0].map(value => value.trim());
+    if (!Object.prototype.hasOwnProperty.call(TABS, period) || !name || !display ||
+        resolveRosterName_(ss, period, name) !== name) return deny();
+    const nonce = Utilities.getUuid() + Utilities.getUuid();
+    const token = key + '.' + nonce;
+    const expires = Date.now() + 8 * 60 * 60 * 1000;
+    props.setProperty('apg_session_' + key, JSON.stringify({
+      digest: studentDigest_('token:' + token, secret), period, name, expires
+    }));
+    cache.remove(throttleKey);
+    return studentJson_({result: 'success', token, period, display, expires});
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function verifyStudentSession_(token) {
+  const secret = studentCheckInSecret_();
+  const match = typeof token === 'string' && token.match(/^([A-Za-z0-9_-]{43})\.[0-9a-f-]{72}$/i);
+  if (!secret || !match) throw new Error('Sign in again to save your score.');
+  const props = PropertiesService.getScriptProperties();
+  const property = 'apg_session_' + match[1];
+  const session = JSON.parse(props.getProperty(property) || 'null');
+  if (!session || session.expires <= Date.now() || session.digest !== studentDigest_('token:' + token, secret)) {
+    throw new Error('Sign in again to save your score.');
+  }
+  return {...session, property};
+}
+
+function endStudentSession_(token) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const session = verifyStudentSession_(token);
+    PropertiesService.getScriptProperties().deleteProperty(session.property);
+    return studentJson_({result: 'success'});
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Run only from the private Apps Script editor. Distribute each code individually.
+function prepareStudentCheckInCodes() {
+  const secret = PropertiesService.getScriptProperties().getProperty('APG_STUDENT_CHECK_IN_SECRET');
+  if (!secret || secret.length < 40) throw new Error('Set the student check-in secret first.');
+  const sheet = SpreadsheetApp.openByUrl(SHEET_URL).getSheetByName('Student Check-in');
+  if (!sheet || sheet.getLastRow() < 2) throw new Error('Load the private student check-in roster first.');
+  const numbers = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getDisplayValues().map(row => row[0].trim());
+  if (numbers.some(value => !/^\d{3,14}$/.test(value)) || new Set(numbers).size !== numbers.length) {
+    throw new Error('Each row needs a unique student number.');
+  }
+  sheet.getRange('E1').setValue('Private class code');
+  sheet.getRange(2, 5, numbers.length, 1).setNumberFormat('@').setValues(numbers.map(number => [studentCode_(number, secret)]));
 }
