@@ -230,8 +230,8 @@ export function playMotion(item,now) {
   for (const {node,kind,rest,position} of item.motions) {
     const wave=Math.sin(t*14.8)*Math.exp(-2.4*t);
     if (kind==='head') {
-      node.rotation.x=rest.x+wave*.24;
-      node.rotation.z=rest.z+wave*.14;
+      node.rotation.x=rest.x+wave*.115;
+      node.rotation.z=rest.z+wave*.09;
     } else if (kind==='swing') {
       node.rotation.z=rest.z+wave*.36;
     } else if (kind.startsWith('gear')) {

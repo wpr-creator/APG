@@ -1,3 +1,4 @@
+import {refineFigure,installMounts} from './sculpt.js';
 import {
   CanvasTexture, AgXToneMapping, AmbientLight, Box3, Color, DirectionalLight, Group, HemisphereLight,
   Mesh, MeshBasicMaterial, MeshPhysicalMaterial, OrthographicCamera, Plane, PlaneGeometry,
@@ -168,6 +169,8 @@ async function run(){
     plaque.position.set(frame.centers[bay-1],2.33,-.82);
     scene.add(plaque);
   }
+  installMounts(scene,catalog,shadeByBay);
+  for(const source of sources.values())refineFigure(source);
   const items=new Map();
   const choices=[...catalog];
   for(const [slot,entry] of choices.entries()){
