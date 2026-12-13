@@ -1,0 +1,1548 @@
+[
+  {
+    "id": "locke",
+    "name": "John Locke",
+    "unit": 1,
+    "art": "locke",
+    "achievement": "Complete the assigned Lesson 1.1 Recall on natural rights and the social contract.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-1.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -6.51,
+      0.5932,
+      0.76
+    ],
+    "scale": 0.051,
+    "pose": [
+      -1.23,
+      -0.76,
+      0.58,
+      6
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "liberty-bell",
+    "name": "Liberty Bell",
+    "unit": 1,
+    "art": "liberty-bell",
+    "achievement": "Complete the assigned Lesson 1.1 founding-ideals review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-1.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -6.199999999999999,
+      0.62379,
+      0.71
+    ],
+    "scale": 0.051,
+    "pose": [
+      -0.92,
+      -0.71,
+      0.603,
+      -13
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "convention-clerk",
+    "name": "Convention clerk",
+    "unit": 1,
+    "art": "convention-clerk",
+    "achievement": "Complete the assigned History Lesson activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-3.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.919999999999999,
+      0.59985,
+      0.74
+    ],
+    "scale": 0.051,
+    "pose": [
+      -0.64,
+      -0.74,
+      0.585,
+      2
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "amendment-keeper",
+    "name": "Amendment keeper",
+    "unit": 1,
+    "art": "amendment-keeper",
+    "achievement": "Complete the assigned Article V activity or practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-4.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.629999999999999,
+      0.6344299999999999,
+      0.72
+    ],
+    "scale": 0.051,
+    "pose": [
+      -0.35,
+      -0.72,
+      0.611,
+      -10
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "federalism-press",
+    "name": "Federalism press",
+    "unit": 1,
+    "art": "federalism-press",
+    "achievement": "Complete the assigned division-of-powers and Federalist No. 39 review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-5.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.319999999999999,
+      0.5918699999999999,
+      0.76
+    ],
+    "scale": 0.057,
+    "pose": [
+      -0.04,
+      -0.76,
+      0.579,
+      -8
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "harrison",
+    "name": "William Henry Harrison · First Briefing",
+    "unit": 0,
+    "art": "harrison",
+    "achievement": "Finish an assigned 10-question Harrison Recall session or earn the first published Recall milestone.",
+    "url": "https://wpr-creator.github.io/APG/harrison-briefing.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "retro",
+        "requirement": "Complete every distinct prompt in an eligible Recall lesson.",
+        "earned": true,
+        "progress": "Example progress: all Lesson 1.1 prompts complete."
+      },
+      {
+        "name": "Platinum · Unit 1 Foundations",
+        "palette": "platinum-foundations",
+        "artId": "harrison-foundations",
+        "requirement": "Answer all 64 distinct Unit 1 Recall prompts correctly at least once.",
+        "earned": false,
+        "progress": "Example progress: 18 of 64 distinct prompts.",
+        "url": "https://wpr-creator.github.io/APG/harrison-briefing.html"
+      },
+      {
+        "name": "Platinum · Unit 2 Branches",
+        "palette": "platinum-branches",
+        "artId": "harrison-branches",
+        "requirement": "Answer all 251 distinct Unit 2 Recall prompts correctly at least once.",
+        "earned": false,
+        "progress": "Example progress: 72 of 251 distinct prompts.",
+        "url": "https://wpr-creator.github.io/APG/harrison-briefing.html"
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.029999999999999,
+      0.62911,
+      0.69
+    ],
+    "scale": 0.051,
+    "pose": [
+      0.25,
+      -0.69,
+      0.607,
+      8
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "preamble-scribe",
+    "name": "Preamble scribe",
+    "unit": 1,
+    "art": "preamble-scribe",
+    "achievement": "Complete assigned Unit 1 synthesis on the founding documents and amendments.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-6.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.719999999999999,
+      0.60251,
+      0.74
+    ],
+    "scale": 0.051,
+    "pose": [
+      0.56,
+      -0.74,
+      0.587,
+      3
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "documents",
+    "name": "Founding document case",
+    "unit": 0,
+    "art": "documents",
+    "achievement": "Complete a future verified source-reading challenge.",
+    "url": null,
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.369999999999999,
+      0.60517,
+      0.69
+    ],
+    "scale": 0.067,
+    "pose": [
+      0.91,
+      -0.69,
+      0.589,
+      -8
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "argument",
+    "name": "Federalist and Anti-Federalist",
+    "unit": 1,
+    "art": "argument",
+    "achievement": "Complete the assigned Federalist No. 10 and Brutus No. 1 comparison.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-2.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.039999999999999,
+      0.59586,
+      0.67
+    ],
+    "scale": 0.055,
+    "pose": [
+      1.24,
+      -0.67,
+      0.582,
+      10
+    ],
+    "museumTier": "Miniature",
+    "shelf": "front"
+  },
+  {
+    "id": "mason",
+    "name": "George Mason",
+    "unit": 1,
+    "art": "mason",
+    "achievement": "Complete the assigned Lesson 1.2 review on Anti-Federalist arguments.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-2.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": "Mason represents an Anti-Federalist voice. The pamphleteer at the comparison lectern represents Brutus.",
+    "bay": 1,
+    "position": [
+      -6.51,
+      1.0347600000000001,
+      0.33
+    ],
+    "scale": 0.08,
+    "pose": [
+      -1.23,
+      -0.33,
+      0.912,
+      9
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "sherman",
+    "name": "Roger Sherman",
+    "unit": 1,
+    "art": "sherman",
+    "achievement": "Complete the assigned Lesson 1.3 review on the Articles and the Great Compromise.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-3.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -6.1899999999999995,
+      0.98422,
+      0.385
+    ],
+    "scale": 0.08,
+    "pose": [
+      -0.91,
+      -0.385,
+      0.874,
+      -7
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "lincoln",
+    "name": "Abraham Lincoln",
+    "unit": 1,
+    "art": "lincoln",
+    "achievement": "Complete the assigned Lesson 1.1 Gettysburg Address activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-1.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.85,
+      1.0680100000000001,
+      0.38
+    ],
+    "scale": 0.073,
+    "pose": [
+      -0.57,
+      -0.38,
+      0.937,
+      12
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "marshall-federalism",
+    "name": "John Marshall · Federalism",
+    "unit": 1,
+    "art": "marshall-federalism",
+    "achievement": "Complete the assigned McCulloch v. Maryland review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-5.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.52,
+      0.9922,
+      0.395
+    ],
+    "scale": 0.08,
+    "pose": [
+      -0.24,
+      -0.395,
+      0.88,
+      -10
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "ambition",
+    "name": "Ambition Checks Ambition",
+    "unit": 1,
+    "art": "ambition",
+    "achievement": "Complete the assigned Federalist No. 51 or checks-and-balances challenge.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-4.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.02,
+      0.98289,
+      0.4
+    ],
+    "scale": 0.088,
+    "pose": [
+      0.26,
+      -0.4,
+      0.873,
+      0
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "uncle-sam",
+    "name": "Uncle Sam",
+    "unit": 0,
+    "art": "uncle-sam",
+    "achievement": "Complete the optional cross-unit review set once its assigned activities are published.",
+    "url": null,
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.499999999999999,
+      1.0680100000000001,
+      0.4
+    ],
+    "scale": 0.068,
+    "pose": [
+      0.78,
+      -0.4,
+      0.937,
+      -4
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "washington",
+    "name": "George Washington",
+    "unit": 1,
+    "art": "washington",
+    "achievement": "Complete the assigned Constitutional Convention review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-3.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.09,
+      1.08929,
+      0.36
+    ],
+    "scale": 0.08,
+    "pose": [
+      1.19,
+      -0.36,
+      0.953,
+      -12
+    ],
+    "museumTier": "Standard",
+    "shelf": "mid"
+  },
+  {
+    "id": "tocqueville",
+    "name": "Alexis de Tocqueville",
+    "unit": 1,
+    "art": "tocqueville",
+    "achievement": "Complete Lesson 1.2 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/reflecting-pool.html?practice=unit1-democracy-filtered-concept-practice",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -6.379999999999999,
+      1.4696700000000003,
+      -0.11
+    ],
+    "scale": 0.08,
+    "pose": [
+      -1.1,
+      0.11,
+      1.239,
+      -6
+    ],
+    "museumTier": "Standard",
+    "shelf": "upper"
+  },
+  {
+    "id": "franklin",
+    "name": "Benjamin Franklin",
+    "unit": 1,
+    "art": "franklin",
+    "achievement": "Complete Lesson 1.3 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-3.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.89,
+      1.44307,
+      -0.071
+    ],
+    "scale": 0.088,
+    "pose": [
+      -0.61,
+      0.071,
+      1.219,
+      11
+    ],
+    "museumTier": "Standard",
+    "shelf": "upper"
+  },
+  {
+    "id": "jefferson",
+    "name": "Thomas Jefferson",
+    "unit": 1,
+    "art": "jefferson",
+    "achievement": "Complete Lesson 1.1 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/reflecting-pool.html?practice=unit1-founding-promise-concept-practice",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "copper",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -5.3999999999999995,
+      1.4031700000000003,
+      0.11
+    ],
+    "scale": 0.098,
+    "pose": [
+      -0.12,
+      -0.11,
+      1.189,
+      -9
+    ],
+    "museumTier": "Standard",
+    "shelf": "upper"
+  },
+  {
+    "id": "madison",
+    "name": "James Madison",
+    "unit": 1,
+    "art": "madison",
+    "achievement": "Complete Lesson 1.4 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-4.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "silver",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.749999999999999,
+      1.5361699999999998,
+      -0.05
+    ],
+    "scale": 0.08,
+    "pose": [
+      0.53,
+      0.05,
+      1.289,
+      5
+    ],
+    "museumTier": "Standard",
+    "shelf": "upper"
+  },
+  {
+    "id": "hamilton",
+    "name": "Alexander Hamilton",
+    "unit": 1,
+    "art": "hamilton",
+    "achievement": "Complete Lesson 1.5 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-1-5.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "cobalt",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 1,
+    "position": [
+      -4.2299999999999995,
+      1.4843000000000002,
+      -0.13
+    ],
+    "scale": 0.08,
+    "pose": [
+      1.05,
+      0.13,
+      1.25,
+      3
+    ],
+    "museumTier": "Standard",
+    "shelf": "upper"
+  },
+  {
+    "id": "convention",
+    "name": "Constitutional Convention",
+    "unit": 1,
+    "art": "convention",
+    "achievement": "Complete all five assigned Unit 1 Core Concept Practices.",
+    "url": "https://wpr-creator.github.io/APG/unit1.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Showpiece",
+    "showpiece": true,
+    "category": "showpiece",
+    "placement": null,
+    "description": "Example progress: 5 of 5 practices complete.",
+    "bay": 1,
+    "position": [
+      -5.279999999999999,
+      2.19319,
+      -0.63
+    ],
+    "scale": 0.164,
+    "pose": [
+      0,
+      0.63,
+      1.783,
+      -7
+    ],
+    "museumTier": "Showpiece",
+    "shelf": "rear"
+  },
+  {
+    "id": "clay",
+    "name": "Henry Clay",
+    "unit": 2,
+    "art": "clay",
+    "achievement": "Complete Lesson 2.1 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-1.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -3.0799999999999996,
+      1.9498000000000002,
+      -0.65
+    ],
+    "scale": 0.083,
+    "museumTier": "Standard",
+    "shelf": "rear",
+    "pose": [
+      -0.92,
+      0.65,
+      1.6,
+      13
+    ]
+  },
+  {
+    "id": "warren",
+    "name": "Earl Warren",
+    "unit": 2,
+    "art": "warren",
+    "achievement": "Complete Lesson 2.2 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-2.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.7899999999999996,
+      1.4444,
+      -0.04
+    ],
+    "scale": 0.083,
+    "museumTier": "Standard",
+    "shelf": "upper",
+    "pose": [
+      -0.63,
+      0.04,
+      1.22,
+      6
+    ]
+  },
+  {
+    "id": "theodore",
+    "name": "Theodore Roosevelt",
+    "unit": 2,
+    "art": "theodore",
+    "achievement": "Complete Lesson 2.3 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-3.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "petrol",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.6399999999999997,
+      1.5242,
+      -0.03
+    ],
+    "scale": 0.083,
+    "museumTier": "Standard",
+    "shelf": "upper",
+    "pose": [
+      0.52,
+      0.03,
+      1.28,
+      6
+    ]
+  },
+  {
+    "id": "rulemaking-clerk",
+    "name": "Rulemaking clerk",
+    "unit": 2,
+    "art": "rulemaking-clerk",
+    "achievement": "Complete Lesson 2.4 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/reflecting-pool.html?practice=unit2-bureaucracy-concept-practice",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "teal",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.1299999999999997,
+      1.4843000000000002,
+      -0.15
+    ],
+    "scale": 0.083,
+    "museumTier": "Standard",
+    "shelf": "upper",
+    "pose": [
+      1.03,
+      0.15,
+      1.25,
+      5
+    ]
+  },
+  {
+    "id": "john-marshall",
+    "name": "John Marshall",
+    "unit": 2,
+    "art": "approved-marshall",
+    "achievement": "Complete Lesson 2.5 Core Concept Practice.",
+    "url": "https://wpr-creator.github.io/APG/reflecting-pool.html?practice=unit2-judiciary-concept-practice",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "core",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.2899999999999996,
+      1.3247,
+      0.18
+    ],
+    "scale": 0.097,
+    "museumTier": "Standard",
+    "shelf": "upper",
+    "pose": [
+      -0.13,
+      -0.18,
+      1.13,
+      -13
+    ]
+  },
+  {
+    "id": "house-clerk",
+    "name": "House clerk",
+    "unit": 2,
+    "art": "house-clerk",
+    "achievement": "Complete the assigned Congress in Four Frames or From Bill to Law activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-1.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -3.42,
+      0.61847,
+      0.72
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      -1.26,
+      -0.72,
+      0.599,
+      -10
+    ]
+  },
+  {
+    "id": "budget-analyst",
+    "name": "Budget analyst",
+    "unit": 2,
+    "art": "budget-analyst",
+    "achievement": "Complete the assigned Follow the Money activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-1.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -3.13,
+      0.6197999999999999,
+      0.67
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      -0.97,
+      -0.67,
+      0.6,
+      2
+    ]
+  },
+  {
+    "id": "chisholm",
+    "name": "Shirley Chisholm",
+    "unit": 2,
+    "art": "chisholm",
+    "achievement": "Complete the assigned Lesson 2.2 representation and congressional voices activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-2.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -3.26,
+      1.4976,
+      -0.1
+    ],
+    "scale": 0.074,
+    "museumTier": "Standard",
+    "shelf": "upper",
+    "pose": [
+      -1.1,
+      0.1,
+      1.26,
+      -9
+    ]
+  },
+  {
+    "id": "mapmaker",
+    "name": "District mapmaker",
+    "unit": 2,
+    "art": "mapmaker",
+    "achievement": "Complete the assigned APG districting review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-2.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": "This award uses the APG review criterion. The external Gerrymander game has no confirmed finish signal.",
+    "bay": 2,
+    "position": [
+      -2.8299999999999996,
+      0.5932,
+      0.72
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      -0.67,
+      -0.72,
+      0.58,
+      -5
+    ]
+  },
+  {
+    "id": "case-reporter",
+    "name": "Case reporter",
+    "unit": 2,
+    "art": "case-reporter",
+    "achievement": "Complete the assigned Baker v. Carr and Shaw v. Reno comparison.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-2.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.53,
+      0.5932,
+      0.62
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      -0.37,
+      -0.62,
+      0.58,
+      8
+    ]
+  },
+  {
+    "id": "hamilton-energy",
+    "name": "Hamilton · Executive Energy",
+    "unit": 2,
+    "art": "hamilton-energy",
+    "achievement": "Complete the assigned Federalist No. 70 activity.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-3.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Metallic",
+        "palette": "cobalt",
+        "requirement": "Complete all distinct Recall prompts in the associated lesson after earning the painted figure.",
+        "earned": true,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -3.07,
+      1.04806,
+      0.42
+    ],
+    "scale": 0.078,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      -0.91,
+      -0.42,
+      0.922,
+      -8
+    ]
+  },
+  {
+    "id": "franklin-roosevelt",
+    "name": "Franklin D. Roosevelt",
+    "unit": 2,
+    "art": "franklin-roosevelt",
+    "achievement": "Complete the assigned presidential roles review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-3.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.8099999999999996,
+      1.0986,
+      0.37
+    ],
+    "scale": 0.073,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      -0.65,
+      -0.37,
+      0.96,
+      5
+    ]
+  },
+  {
+    "id": "presidential-toolbox",
+    "name": "Presidential toolbox",
+    "unit": 2,
+    "art": "presidential-toolbox",
+    "achievement": "Complete the assigned presidential powers and tools review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-3.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -0.9999999999999998,
+      0.61581,
+      0.71
+    ],
+    "scale": 0.063,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      1.16,
+      -0.71,
+      0.597,
+      8
+    ]
+  },
+  {
+    "id": "copier-survivor",
+    "name": "Copier Survivor",
+    "unit": 2,
+    "art": "copier-survivor",
+    "achievement": "Finish the assigned Room for Discretion case, including the final process notebook.",
+    "url": "https://wpr-creator.github.io/APG/room-for-discretion.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.2299999999999995,
+      0.61714,
+      0.76
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      -0.07,
+      -0.76,
+      0.598,
+      -8
+    ]
+  },
+  {
+    "id": "register-editor",
+    "name": "Federal Register editor",
+    "unit": 2,
+    "art": "register-editor",
+    "achievement": "Complete the assigned rulemaking and public comment activity in Room for Discretion.",
+    "url": "https://wpr-creator.github.io/APG/room-for-discretion.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Copper Federal Register Editor",
+        "palette": "copper",
+        "requirement": "Finish two distinct case routes once route outcomes are recorded.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.3399999999999999,
+      0.6597,
+      0.61
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      0.82,
+      -0.61,
+      0.63,
+      -6
+    ]
+  },
+  {
+    "id": "iron-triangle",
+    "name": "The Iron Triangle",
+    "unit": 2,
+    "art": "iron-triangle",
+    "achievement": "Complete the assigned Lesson 2.4 challenge on agencies, Congress, and interest groups.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-4.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.9599999999999997,
+      1.0055,
+      0.47
+    ],
+    "scale": 0.075,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      0.2,
+      -0.47,
+      0.89,
+      1
+    ]
+  },
+  {
+    "id": "office-worker",
+    "name": "The Weary Office Worker",
+    "unit": 2,
+    "art": "office-worker",
+    "achievement": "Reach the end of an eligible Daytime Office shift once the game records the finish.",
+    "url": null,
+    "earned": false,
+    "variants": [
+      {
+        "name": "Chrome Office Worker",
+        "palette": "chrome",
+        "requirement": "Complete the optional office challenge once its finish criterion is available.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.9499999999999997,
+      0.62113,
+      0.68
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      0.21,
+      -0.68,
+      0.601,
+      11
+    ]
+  },
+  {
+    "id": "marshall-slap",
+    "name": "Marshall · Slap-the-Card",
+    "unit": 2,
+    "art": "marshall-slap",
+    "achievement": "Finish an assigned 10-card Beat the Bench match, even if Marshall wins.",
+    "url": "https://wpr-creator.github.io/APG/beat-the-bench.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Gunmetal Marshall",
+        "palette": "gunmetal",
+        "requirement": "Win a completed Beat the Bench match.",
+        "earned": true,
+        "progress": null
+      },
+      {
+        "name": "Platinum Marshall",
+        "palette": "platinum",
+        "requirement": "Correctly match every eligible term across completed Beat the Bench matches.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.5599999999999996,
+      0.9922,
+      0.38
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "mid",
+    "pose": [
+      -0.4,
+      -0.38,
+      0.88,
+      -15
+    ]
+  },
+  {
+    "id": "marbury",
+    "name": "William Marbury",
+    "unit": 2,
+    "art": "marbury",
+    "achievement": "Complete the assigned Marbury v. Madison review.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-5.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.6499999999999997,
+      0.6197999999999999,
+      0.69
+    ],
+    "scale": 0.05,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      0.51,
+      -0.69,
+      0.6,
+      -8
+    ]
+  },
+  {
+    "id": "thurgood",
+    "name": "Thurgood Marshall",
+    "unit": 2,
+    "art": "thurgood",
+    "achievement": "Complete the assigned review on civil rights litigation and the role of courts.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-5.html",
+    "earned": true,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.3599999999999997,
+      1.0986,
+      0.42
+    ],
+    "scale": 0.076,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      0.8,
+      -0.42,
+      0.96,
+      3
+    ]
+  },
+  {
+    "id": "oconnor",
+    "name": "Sandra Day O’Connor",
+    "unit": 2,
+    "art": "oconnor",
+    "achievement": "Complete the assigned review on judicial appointments and the Court.",
+    "url": "https://wpr-creator.github.io/APG/lesson-2-5.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "review",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.6699999999999997,
+      1.0986,
+      0.36
+    ],
+    "scale": 0.071,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      0.49,
+      -0.36,
+      0.96,
+      -7
+    ]
+  },
+  {
+    "id": "three-branches",
+    "name": "Three Branches",
+    "unit": 2,
+    "art": "three-branches",
+    "achievement": "Complete an assigned Powers in Motion scenario walkthrough once a finish can be confirmed.",
+    "url": "https://wpr-creator.github.io/APG/powers-in-motion.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Retro Enamel Three Branches",
+        "palette": "teal",
+        "requirement": "Complete all eligible Powers in Motion scenarios.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -0.9799999999999998,
+      0.9922,
+      0.34
+    ],
+    "scale": 0.086,
+    "museumTier": "Standard",
+    "shelf": "mid",
+    "pose": [
+      1.18,
+      -0.34,
+      0.88,
+      9
+    ]
+  },
+  {
+    "id": "separation",
+    "name": "Separation of Powers",
+    "unit": 2,
+    "art": "separation",
+    "achievement": "Complete all five assigned Unit 2 Core Concept Practices.",
+    "url": "https://wpr-creator.github.io/APG/unit2.html",
+    "earned": false,
+    "variants": [],
+    "edition": "Showpiece",
+    "showpiece": true,
+    "category": "showpiece",
+    "placement": null,
+    "description": "Example progress: 4 of 5 complete. Lesson 2.4 remains.",
+    "bay": 2,
+    "position": [
+      -2.1599999999999997,
+      2.1759000000000004,
+      -0.67
+    ],
+    "scale": 0.167,
+    "museumTier": "Showpiece",
+    "shelf": "rear",
+    "pose": [
+      0,
+      0.67,
+      1.77,
+      -3
+    ]
+  },
+  {
+    "id": "eagle",
+    "name": "Golden Eagle",
+    "unit": 0,
+    "art": "eagle",
+    "achievement": "Complete the first eligible Rotunda Daily Climb.",
+    "url": "https://wpr-creator.github.io/APG/rotunda.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Capitol Brass Eagle",
+        "palette": "brass",
+        "requirement": "Reach a published height milestone in a completed eligible Rotunda climb.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": false,
+    "category": "game",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -2.0839999999999996,
+      0.5799,
+      0.863
+    ],
+    "scale": 0.055,
+    "museumTier": "Miniature",
+    "shelf": "front",
+    "pose": [
+      0.076,
+      -0.863,
+      0.57,
+      -9
+    ]
+  },
+  {
+    "id": "liberty",
+    "name": "Statue of Liberty",
+    "unit": 0,
+    "art": "liberty",
+    "achievement": "Complete the assigned Core practices and both Recall banks for the proposed cross-unit challenge.",
+    "url": "https://wpr-creator.github.io/APG/units.html",
+    "earned": true,
+    "variants": [
+      {
+        "name": "Platinum Torch",
+        "palette": "torch",
+        "requirement": "Complete the stricter cross-unit criterion once it is published.",
+        "earned": false,
+        "progress": null
+      },
+      {
+        "name": "All-Platinum Liberty",
+        "palette": "platinum",
+        "requirement": "Complete the all-platinum cross-unit criterion once it is published.",
+        "earned": false,
+        "progress": null
+      }
+    ],
+    "edition": "Painted",
+    "showpiece": true,
+    "category": "completist",
+    "placement": null,
+    "description": null,
+    "bay": 2,
+    "position": [
+      -1.2399999999999998,
+      1.9764000000000002,
+      -0.6
+    ],
+    "scale": 0.13,
+    "museumTier": "Showpiece",
+    "shelf": "rear",
+    "pose": [
+      0.92,
+      0.6,
+      1.62,
+      -13
+    ]
+  }
+]
