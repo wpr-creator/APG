@@ -172,7 +172,7 @@ window.COURSE_DATA = {
     },
     {
       id: "gov-3", number: "Unit 3", title: "Civil Liberties and Civil Rights",
-      question: "How does the Constitution protect individual freedom, and how have people used it to demand equal treatment?",
+      question: "How free are we, and how equal are we?",
       standards: "AP Unit Weight · 13–18%",
       lessons: [
         ["We the People, Protected", "", "AP Topics 3.1, 3.7", "Civil liberties, civil rights, the Bill of Rights, and selective incorporation", ""],
