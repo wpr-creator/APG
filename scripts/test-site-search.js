@@ -38,3 +38,9 @@ assert.equal(availableEntries([notes],{...locked,assignmentUrls:{[notes.resource
 console.log('Lesson material search passed: notes, slides, practice, tools, release controls, schedules, and URL overrides.');
 
 for(const query of ['2026 election results','midterm results','school votes']) assert(search(available,query).some(x=>x.entry.url==='election-results-2026.html'),`Missing archived results: ${query}`);
+assert.equal(search(index,'Unit 2 Synthesis')[0].entry.url,'lesson-2-6.html');
+for (const entry of index) {
+  if (entry.lesson === '2.6' || entry.url === 'lesson-2-6.html') {
+    assert(entry.title.startsWith('Unit 2 Synthesis · '));
+  }
+}

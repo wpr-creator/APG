@@ -25,7 +25,7 @@ const readers = ['cases', 'docs'].flatMap(folder =>
 
 const unitTwoLessons = Array.from({length: 6}, (_, index) => ({
   route: `lesson-2-${index + 1}.html`,
-  label: index === 5 ? 'Synthesis' : `Lesson 2.${index + 1}`,
+  label: index === 5 ? 'Unit 2 Synthesis' : `Lesson 2.${index + 1}`,
   trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
 }));
 

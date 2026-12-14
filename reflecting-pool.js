@@ -600,7 +600,7 @@ async function loadQuestions() {
     synthesisQuestions = await loadBank('pool-synthesis.json');
     $('#practice-options').hidden = true;
     $('#linked-practice').hidden = false;
-    $('#linked-practice').textContent = 'Unit 2 Concept Practice · Ungraded';
+    $('#linked-practice').textContent = 'Unit 2 Synthesis · Concept Practice · Ungraded';
     questionsReady = true;
     updateAvailability();
     return;

@@ -17,7 +17,11 @@
       const [number, title] = active;
       const link = current.querySelector('#unit-current-link');
       link.href = 'lesson-' + number.replace('.', '-') + '.html';
-      link.textContent = (number.endsWith('.6') ? 'Synthesis' : number) + ' · ' + title;
+      link.textContent = (number === '2.6' ? 'Unit 2 Synthesis' : number.endsWith('.6') ? 'Synthesis' : number) + ' · ' + title;
+      if (number === '2.6') {
+        current.querySelector('.label').textContent = 'Current focus';
+        current.querySelector('nav').setAttribute('aria-label','Unit 2 Synthesis materials');
+      }
       current.hidden = false;
       if (window.APG_RENDER_LESSON_SHORTCUTS) {
         void window.APG_RENDER_LESSON_SHORTCUTS(current, settings);

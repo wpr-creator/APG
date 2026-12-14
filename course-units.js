@@ -29,7 +29,7 @@
         top.append(label,state);
         const title = document.createElement('h3'); title.textContent = unit.title;
         const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
-        const action = document.createElement('span'); action.textContent = activeLesson ? 'OPEN LESSON ' + activeLesson : 'OPEN UNIT';
+        const action = document.createElement('span'); action.textContent = activeLesson === '2.6' ? 'Open Unit 2 Synthesis' : activeLesson ? 'OPEN LESSON ' + activeLesson : 'OPEN UNIT';
         const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden','true');
         bottom.append(action,arrow); link.append(top,artwork,title,bottom); open.appendChild(link);
       } else if (unit.id === 'gov-0') {

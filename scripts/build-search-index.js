@@ -33,9 +33,10 @@ for (const file of fs.readdirSync(root).filter(name => /^lesson-[12]-\d\.html$/.
  if (/http-equiv=["']refresh/i.test(html)) continue;
  const number = file.match(/lesson-(\d)-(\d)/).slice(1).join('.');
  const unit = course.units.find(unit => unit.id === 'gov-' + number[0]);
+ const displayNumber = number === '2.6' ? 'Unit 2 Synthesis' : number;
  const title = unit.lessonTitles?.find(([id]) => id === number)?.[1];
  if (!title) throw Error('Missing catalog title for ' + file);
- entries.push({type:'Lesson',title:number+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});
+ entries.push({type:'Lesson',title:displayNumber+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});
  const resources = [...(unit.resources || []), ...Object.values(unit.lessonResources || {}).flat()];
  // Index the actual cards on each lesson, not archived or unassigned resources.
  for (const [tag, id] of html.matchAll(/<a\b[^>]*data-resource-id="([^"]+)"[^>]*>/g)) {
@@ -43,7 +44,7 @@ for (const file of fs.readdirSync(root).filter(name => /^lesson-[12]-\d\.html$/.
   if (!resource?.url) throw Error('Missing lesson resource: ' + id);
   const href = tag.match(/\shref="([^"]+)"/)?.[1];
   if (href && href.replaceAll('&amp;', '&') !== resource.url) throw Error('Lesson card must match catalog URL: ' + id);
-  entries.push({type:'Resource', title:number+' · '+resource.title.replace(/^[12]\.\d\s+/, ''), url:resource.url,
+  entries.push({type:'Resource', title:displayNumber+' · '+resource.title.replace(/^[12]\.\d\s+/, ''), url:resource.url,
    detail:[title,resource.note,resource.group].filter(Boolean).join(' · '),
    resourceId:id,unitId:unit.id,lesson:number,
    releaseControlled:unit.id==='gov-1'||resource.category==='concept-practice'||id==='u2-21-22-concept-practice'});

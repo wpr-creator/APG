@@ -1,3 +1,7 @@
+  // Use a topic name for the presidential AP standard to avoid a lesson number.
+  function displayStandard(code) {
+    return code === '2.6' ? 'The Presidency' : (code || '');
+  }
   // ══════════════════════════════════════════════════════════
   //  DATA: SCOTUS CASES
   // ══════════════════════════════════════════════════════════
@@ -68,7 +72,7 @@
           card.className = 'gloss-term';
           card.dataset.term = term.toLowerCase();
           card.dataset.unit = u.key;
-          card.innerHTML = '<div class="gloss-term-head"><div class="gloss-term-name">' + term + '</div><span class="gloss-term-standard">' + (standards[0] || '') + '</span><i class="ti ti-chevron-down gloss-term-toggle" aria-hidden="true"></i></div><div class="gloss-term-body">' + def + '<div class="gloss-term-links"><span class="gloss-link copy-link" data-copy="' + term.replace(/"/g,'&quot;') + '"><i class="ti ti-clipboard"></i> Copy</span></div></div>';
+          card.innerHTML = '<div class="gloss-term-head"><div class="gloss-term-name">' + term + '</div><span class="gloss-term-standard">' + (displayStandard(standards[0])) + '</span><i class="ti ti-chevron-down gloss-term-toggle" aria-hidden="true"></i></div><div class="gloss-term-body">' + def + '<div class="gloss-term-links"><span class="gloss-link copy-link" data-copy="' + term.replace(/"/g,'&quot;') + '"><i class="ti ti-clipboard"></i> Copy</span></div></div>';
 
           card.querySelector('.gloss-term-head').addEventListener('click', function() { card.classList.toggle('open'); });
           card.querySelector('.copy-link').addEventListener('click', function(e) {
@@ -140,7 +144,7 @@
     label.textContent = results.length + ' result' + (results.length !== 1 ? 's' : '') + ' for "' + q + '"';
     list.innerHTML = results.map(function(d) {
       var hi = d.term.replace(new RegExp(q, 'gi'), function(m) { return '<mark>' + m + '</mark>'; });
-      return '<div class="search-result-item" data-term="' + d.term.toLowerCase().replace(/"/g,'&quot;') + '"><div class="sri-term">' + hi + '</div><div class="sri-unit">Unit ' + d.unitNum + ' · ' + d.group + ' · ' + (d.standards[0] || '') + '</div></div>';
+      return '<div class="search-result-item" data-term="' + d.term.toLowerCase().replace(/"/g,'&quot;') + '"><div class="sri-term">' + hi + '</div><div class="sri-unit">Unit ' + d.unitNum + ' · ' + d.group + ' · ' + (displayStandard(d.standards[0])) + '</div></div>';
     }).join('') || '<div style="padding:12px 1rem;font-size:13px;color:var(--gray-400);">No terms found for &ldquo;' + q + '&rdquo;</div>';
 
     list.querySelectorAll('.search-result-item').forEach(function(item) {
@@ -180,7 +184,7 @@
     clearTimeout(tooltipTimeout);
     var data = TERM_INDEX.get(termKey.toLowerCase());
     if (!data) return;
-    tooltip.innerHTML = '<div class="tt-term">' + data.term + '</div><span class="tt-standard">Unit ' + data.unitNum + ' · ' + (data.standards[0] || '') + ' · ' + data.group + '</span><div class="tt-def">' + data.def + '</div>';
+    tooltip.innerHTML = '<div class="tt-term">' + data.term + '</div><span class="tt-standard">Unit ' + data.unitNum + ' · ' + (displayStandard(data.standards[0])) + ' · ' + data.group + '</span><div class="tt-def">' + data.def + '</div>';
     tooltip.classList.add('visible');
     positionTooltip(e);
   }
@@ -345,7 +349,7 @@
     document.getElementById('fc-card').classList.remove('flipped');
     document.getElementById('fc-unit-label').textContent = 'UNIT ' + card.unitNum + ' · ' + card.unitLabel;
     document.getElementById('fc-term-text').textContent = card.term;
-    document.getElementById('fc-standard-text').textContent = card.standards[0] || '';
+    document.getElementById('fc-standard-text').textContent = displayStandard(card.standards[0]);
     document.getElementById('fc-group-text').textContent = card.group;
     document.getElementById('fc-def-text').textContent = card.def;
     document.getElementById('fc-counter').textContent = (fcIndex + 1) + ' / ' + fcDeck.length;

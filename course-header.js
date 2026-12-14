@@ -188,7 +188,7 @@
         if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
         links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
       }
-      links.push(unitLink('Synthesis', 'lesson-' + unitNumber + '-6.html'));
+      links.push(unitLink(unitNumber === '2' ? 'Unit 2 Synthesis' : 'Synthesis', 'lesson-' + unitNumber + '-6.html'));
       const dropdown = groupLinks(unit.number, links, null, 'Lesson');
       dropdown.classList.add('home-lesson-menu');
       nav.insertBefore(dropdown, exit);

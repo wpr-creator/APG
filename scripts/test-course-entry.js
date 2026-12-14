@@ -130,7 +130,7 @@ const synthesisPage = SharedLayout.unitTwoLessons.find(page => page.route === 'l
 assert.equal(fs.readFileSync(path.join(root, synthesisPage.route), 'utf8'),
   new SharedLayout().render({pilot: synthesisPage}, synthesis2));
 assert(unit2Page.includes('href="lesson-2-6.html"'));
-assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit Synthesis</p>'));
+assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit 2 Synthesis</p>'));
 assert(!unit2Page.includes('<template id="lesson-2-6-card">'));
 assert.match(synthesis2, /class="material notes"[^>]+href="https:\/\/drive\.google\.com\/file\/d\/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4\/view\?usp=drivesdk"[^>]*>.*?Unit Study Map/);
 const archive=fs.readFileSync(path.join(root,'unit1-reference.html'),'utf8');

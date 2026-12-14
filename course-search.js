@@ -57,7 +57,9 @@
       const link = document.createElement('a');
       link.href = destination.href;
       const name = document.createElement('strong');
-      name.textContent = item.lesson ? item.label + ' · Lesson ' + item.lesson : item.label;
+      const label = item.label.replace(/^(?:Lesson )?2[.]6(?= · |$)/i, 'Unit 2 Synthesis');
+      name.textContent = item.lesson === '2.6' ? label + ' · Unit 2 Synthesis' :
+        item.lesson ? label + ' · Lesson ' + item.lesson : label;
       link.append(name);
       results.append(link);
     }
@@ -93,7 +95,7 @@
     opener=document.activeElement===document.body?button:document.activeElement;dialog.showModal();input.focus();
     settings=null;results.replaceChildren();status.textContent='Loading search…';
     try {
-      request ||= fetch(new URL('search-index.json?v=20261113-election-archive',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();});
+      request ||= fetch(new URL('search-index.json?v=unit2-synthesis-label',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();});
       [index,settings]=await Promise.all([request,fetch(new URL('site-content.json',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();}),loadEngine(),loadShortcuts()]);shortcuts=await window.APG_LESSON_SHORTCUTS?.(settings) || [];render();
     } catch (_) {request=null;status.textContent='Search could not load. Close and reopen to retry, or use Units, Library, and Glossary in the navigation.';}
   }

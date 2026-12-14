@@ -47,7 +47,7 @@ async function run(settings, ok = true) {
   for (const [index, menu] of nav.slice(0,2).entries()) {
     const options = menu.children[1].children;
     assert.equal(options[0].textContent,'Unit '+(index+1)+' overview');
-    assert.equal(options.at(-1).textContent,'Synthesis');
+    assert.equal(options.at(-1).textContent,index === 1 ? 'Unit 2 Synthesis' : 'Synthesis');
   }
   assert.equal(nav.at(-1).className,'preview-exit');
   console.log('Exit Ticket links appear only for an open question. Closed, draft-only, and failed settings stay hidden.');

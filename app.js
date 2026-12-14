@@ -319,7 +319,7 @@
         const summary = document.createElement("summary");
         summary.className = "unit-resource-summary";
         const heading = document.createElement("h2");
-        heading.textContent = `${number} — ${lessonTitle}`;
+        heading.textContent = `${number === "2.6" ? "Unit 2 Synthesis" : number} — ${lessonTitle}`;
         const count = document.createElement("span");
         count.className = "unit-resource-count";
         count.textContent = `${lessonResources.length} ${lessonResources.length === 1 ? "RESOURCE" : "RESOURCES"}`;
