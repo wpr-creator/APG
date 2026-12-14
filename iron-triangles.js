@@ -4,12 +4,12 @@ const scenarios = [
     shortActors: ['Congressional Committee', 'Federal Agency', 'Interest Group'],
     actors: ['Congressional committee', 'Federal agency', 'Interest group'],
     exchanges: [
-      ['Funding & authority', 'Recommends funding and proposes changes to agency authority.'],
-      ['Reports & expertise', 'Shares data, reports, and expert advice.'],
-      ['Hearings & access', 'Invites testimony and considers policy proposals.'],
-      ['Lobbying & support', 'Pushes for policies and rallies political support.'],
-      ['Rules & enforcement', 'Writes and enforces rules that affect the group.'],
-      ['Data & comments', 'Shares industry or community data and comments on proposed rules.']
+      ['Funding & authority', 'The committee recommends funding and proposes limits on agency power. Congress votes on the bill.'],
+      ['Reports & expertise', 'The agency reports what is working and explains what it needs.'],
+      ['Hearings & access', 'The committee invites the group to explain how a proposal would affect its members.'],
+      ['Lobbying & support', 'The group asks lawmakers for changes and rallies support for its position.'],
+      ['Rules & enforcement', 'The agency writes rules under the law and checks that members follow them.'],
+      ['Data & comments', 'The group shares evidence and comments on proposed rules.']
     ],
     actions: [
       ['Review an agency program', [0, 1, 2, 3], 'Congress can use evidence from the agency and the interest group to decide whether to change the program.'],
@@ -426,30 +426,61 @@ function actorMark(name, role, shortName = '') {
   return badge;
 }
 
+const reasons = [
+  'Lawmakers need information to oversee programs. Agencies need legal authority and funding to keep working.',
+  'Lawmakers want to hear how a policy affects people. The group wants a say before lawmakers act.',
+  'The agency needs evidence from people affected by its rules. The group wants rules its members can follow.'
+];
+
+const ongoing = {
+  'Airline safety': ['Reports on runway incidents help lawmakers decide where the FAA needs more support.', 'Lawmakers need examples from flights. Airlines want time to adapt to new safety rules.', 'Pilots spot problems with alerts. The FAA can use their reports to improve training rules.'],
+  'Crop insurance': ['Congress needs results before changing coverage. The agency needs authority to try new plans.', 'Farmers want coverage that fits their crops. Lawmakers need to know where current plans fall short.', 'Growers know which losses are hard to prove. That helps the agency design coverage farmers can use.'],
+  'Prescription drug review': ['Congress uses FDA review times to judge whether the fee program works.', 'Lawmakers need to know how fees affect drugmakers. Companies want predictable review times.', 'The FDA needs evidence about new drugs. Companies need to know what evidence to submit.'],
+  'Air quality standards': ['Congress checks results. The EPA explains what the law lets it do.', 'Manufacturers want lawmakers to understand costs. Lawmakers need examples from factories.', 'The EPA needs data from plants. Manufacturers need clear rules for meeting the limits.'],
+  'Wireless networks': ['Congress decides whether to allow auctions. The FCC knows which frequencies are available.', 'Lawmakers need estimates of demand. Carriers want access to more frequencies.', 'The FCC needs reports of interference. Carriers need licenses to operate.'],
+  'Bank deposit insurance': ['Congress uses reports on bank failures to weigh changes in coverage.', 'Banks want a say in coverage changes. Lawmakers need to know how customers might react.', 'The FDIC needs bank data to measure risk. Banks need to know what they owe.'],
+  'Commercial trucking': ['Lawmakers check whether driving limits improve safety. The agency supplies the evidence.', 'Truckers want workable schedules. Lawmakers need to hear how limits affect deliveries.', 'The agency needs real driving records. Carriers need to know when drivers must rest.'],
+  'F-35 Lightning II': ['Senators need progress reports before recommending future spending. The office needs continued funding.', 'Senators need delivery estimates. The contractor wants future orders.', 'The office needs aircraft that pass its tests. The contractor needs clear terms to get paid.'],
+  'Artemis Moon rocket': ['NASA needs support for future missions. Senators need reliable cost and launch estimates.', 'Lawmakers need realistic schedules. Boeing wants future work.', 'NASA depends on rocket deliveries. Boeing depends on NASA contracts.'],
+  'School meals': ['Congress needs results to judge the program. USDA needs funding to run it.', 'Schools want enough money for meals. Lawmakers need to know what a meal costs.', 'USDA needs feedback from kitchens. Schools need standards they can meet.']
+};
+
+function exchangeRow(index, detail) {
+  const [from,to] = directions[index];
+  const [label, explanation] = current.exchanges[index];
+  const row = element('div','');
+  row.className = detail ? 'exchange-row' : 'exchange-row trace-row';
+  row.append(element('strong', (index+1) + '. ' + label),
+    element('span',current.shortActors[from]+' → '+current.shortActors[to]));
+  if (detail) row.append(element('p',explanation));
+  return row;
+}
+
 const arrowButtons = directions.map((_, i) => {
   const button = element('button', '');
   button.type = 'button';
   button.className = 'arrow-' + i;
   button.setAttribute('aria-controls', inspector.id);
   button.addEventListener('click', () => {
-    const [label, explanation] = current.exchanges[i];
-    showResult((i + 1) + '. ' + label, explanation, [i], button);
-    if (!inspector.hidden) {
-      const reverse = i ^ 1;
-      const back = element('button','Reverse direction · ' + (reverse + 1) + ' ↩');
-      back.onclick = () => {
-        arrowButtons[reverse].click();
-        arrowButtons[reverse].focus({preventScroll:true});
-      };
-      result.append(back);
+    const reverse = i ^ 1;
+    showResult(current.exchanges[i][0], '', [i], button);
+    if (inspector.hidden) return;
+    paths[reverse].classList.add('paired');
+    arrowButtons[reverse].classList.add('paired');
+    result.replaceChildren(exchangeRow(i,true), exchangeRow(reverse,true),
+      element('h4','Why they work together'),element('p',(ongoing[current.title] || reasons)[Math.floor(i/2)]));
+    if (!reducedMotion.matches) {
+      const {pulse,frames} = trails[reverse];
+      motion.push(pulse.animate(frames,{duration:1250,delay:1300}));
     }
   });
   labelPanel.append(button);
   return button;
 });
 
-function showResult(title, explanation, active, trigger = null, source = null) {
+function showResult(title, explanation, active, trigger = null) {
   stopTrace();
+  document.querySelectorAll('.iron-network-map path.selected').forEach(path => path.classList.remove('selected'));
   if (trigger && trigger === selectedControl && trigger !== traceButton) {
     showResult('', '', []);
     return;
@@ -459,25 +490,29 @@ function showResult(title, explanation, active, trigger = null, source = null) {
   selectedControl?.setAttribute('aria-expanded', 'true');
   inspector.hidden = !title;
   guide.hidden = !!title;
-  paths.forEach(path => path.classList.remove('unrelated'));
-  arrowButtons.forEach(button => button.classList.remove('unrelated'));
+  paths.forEach(path => path.classList.remove('unrelated','paired'));
+  arrowButtons.forEach(button => button.classList.remove('unrelated','paired'));
   result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
-  if (source) {
-    const link = element('a', source[0]);
-    link.href = source[1];
-    result.append(link);
-  }
-
-  if (active.length) {
-    const [from,to] = directions[active[0]];
-    result.prepend(element('p', current.actors[from] + ' → ' + current.actors[to]));
-  }
   highlightExchange(active[0]);
 }
 
 const networkView = byId('iron-network-view');
 const triangleView = map.closest('.iron-layout');
 const exchangeView = list.closest('.iron-exchanges');
+
+// Roles follow the participants on the map. A blank role means influence on this decision.
+const debates = {
+  'Airline safety': [['Oversight','Training'], 'How can airports prevent collisions?', 'Controllers raised staffing concerns. Airlines wanted steady funding. Auditors pointed to aging equipment.', 'Congress decides funding. The FAA trains controllers and runs the air traffic system.'],
+  'Crop insurance': [['Legislation','Program rules'], 'Which crops should insurance cover?', 'Growers proposed changes. Agents explained how policies work on farms. Researchers checked the risks.', 'Congress sets the program’s limits. USDA reviews coverage options within those limits.'],
+  'Prescription drug review': [['Legislation','Drug approval'], 'How should drug reviews be funded?', 'Drugmakers wanted to renew fees that help pay for reviews. Doctors questioned the evidence used to approve drugs.', 'Congress decides whether to renew the fees. The FDA decides whether to approve a drug.'],
+  'Air quality standards': [['Legislation','Air standards'], 'How clean must the air be?', 'The EPA tightened pollution limits. State officials explained how to meet them. Manufacturers raised concerns about permits.', 'The EPA sets standards under the Clean Air Act. Congress can change the law.'],
+  'Wireless networks': [['Legislation','Civilian use','Federal use'], 'Who can use radio frequencies?', 'Wireless companies wanted more capacity. Smaller carriers wanted access too. Federal agencies also needed space on the airwaves.', 'The FCC manages use outside the federal government. NTIA manages federal use. Congress sets the law.'],
+  'Bank deposit insurance': [['Legislation','Program rules'], 'Should more deposits be insured?', 'One banker wanted more protection for business accounts. Others raised costs or asked lawmakers to study the change first.', 'The FDIC presented options. Congress can change the legal coverage limit.'],
+  'Commercial trucking': [['Oversight','Rest rules',null,'Legislation'], 'When must drivers rest?', 'The agency changed rest rules for safety. Drivers’ schedules and delivery times became part of the debate when trucking firms and brokers testified.', 'The agency wrote the rule. Congress later suspended parts of it through a spending law.'],
+  'Affordable Care Act (Obamacare)': [['Legislation','Federal rollout',null,null,'State rollout'], 'How did people get coverage?', 'Doctors supported reform. Budget analysts estimated costs. Once Congress acted, federal and state officials took on new jobs.', 'Congress passed the law. Federal agencies opened HealthCare.gov. California ran its own marketplace.'],
+  'TikTok ownership law': [['Legislation',null,null,null,'Judicial review'], 'Who could decide TikTok’s future?', 'TikTok and creators argued the law limited speech. The Justice Department defended it over data security concerns.', 'Congress passed the law. The Supreme Court rejected the First Amendment challenge in 2025.'],
+  'Electric vehicle charging': [['Funding','Standards',null,null,'Project selection'], 'Where should chargers go?', 'After Congress funded charging stations, Ohio chose projects. Pilot provided a site and EVgo installed chargers.', 'Congress provided funding. Federal officials set standards. Ohio selected locations under those rules.']
+};
 
 function renderNetwork(show = false) {
   networkView.hidden = !show;
@@ -488,25 +523,39 @@ function renderNetwork(show = false) {
   compare.hidden = !current.issueNetwork || notes;
   compare.textContent = show ? 'Back to triangle' : 'Show issue network';
   byId('example-actions').hidden = show || notes || !current.actions?.length;
-  guide.replaceChildren(element('h3',show ? 'Who else has a say?' : notes ? 'Worksheet' : 'Who needs whom?'),
-    element('p', show ? 'Select a participant to see how they influenced this issue. As the debate changes, different groups can join or leave.' :
-      notes ? 'Choose a number to see what moves along that arrow.' : 'Select a regular partner to see what it gives and receives. Follow an arrow for an example.'));
+  guide.replaceChildren(element('h3',notes ? 'Worksheet' : 'Iron triangle'),
+    element('p','A congressional committee, a federal agency and an interest group work together on the same issue over time.'),
+    element('p',notes ? 'Choose a number to see both arrows.' : 'Choose an arrow to see what each side gives and receives.'));
   if (!show) return;
-
   const people = current.network || current.issueNetwork;
-  if (current.issueNetwork) {
-    const additions = people.filter(person => !current.actors.includes(person[1]));
-    guide.append(element('h4','Beyond the triangle'),element('p',additions.map(person => person[1]).join(' · ')));
-  }
+  const [roles, question, debate, decision] = debates[current.title];
+  guide.replaceChildren(element('h3',question),element('p',debate),
+    element('h4','Who decides?'),element('p',decision),element('h4','Issue network'),
+    element('p','People join or leave as the issue changes. Groups that agree on one question may disagree on the next.'));
+  // The two left-hand actors occupy the opposite rows from the original SVG order.
+  const spokes = networkView.querySelectorAll('svg path');
+
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
-  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source]) => {
+  byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source],index) => {
     const item = element('li', '');
     const heading = element('button', '');
+    const official = Boolean(roles[index]);
+    const spoke = spokes[[0,1,4,3,2][index]];
+    spoke.classList.toggle('influence',!official);
+    spoke.classList.remove('selected');
     heading.type = 'button';
     heading.className = 'network-actor-heading';
     heading.addEventListener('click', () => {
-      showResult(name, detail, [], heading, source);
+      showResult(name, detail, [], heading);
+      if (inspector.hidden) return;
+      spoke.classList.add('selected');
+      result.append(element('h4','Who decides?'),element('p',decision));
+      if (source) {
+        const link = element('a',source[0]);
+        link.href = source[1];
+        result.append(link);
+      }
     });
     heading.setAttribute('aria-controls', inspector.id);
     heading.setAttribute('aria-expanded', 'false');
@@ -517,6 +566,9 @@ function renderNetwork(show = false) {
     heading.append(words);
     item.append(heading);
     if (label) heading.append(element('strong', label));
+    const power = element('span',official ? roles[index] : 'Influence');
+    power.className = official ? 'public-role' : 'public-input';
+    heading.append(power);
     return item;
   }));
 }
@@ -600,40 +652,23 @@ traceButton.addEventListener('click', () => {
     return;
   }
   const [title, route, outcome] = current.actions[Number(actionControl.value)];
-  const [starter] = directions[route[0]];
-  showResult(title, 'Starts with ' + current.actors[starter] + '.', [], traceButton);
+  showResult(title, outcome, [], traceButton);
+  const rows = route.map(index => exchangeRow(index,false));
+  result.replaceChildren(element('h3',title),...rows,element('p',outcome));
   workspace.classList.add('is-tracing');
-  if (map.getBoundingClientRect().bottom > innerHeight) {
-    const headerBottom = document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0;
-    window.scrollBy({top: workspace.getBoundingClientRect().top - headerBottom - 10, behavior: 'instant'});
-  }
-  actorAt(starter).classList.add('is-sending');
   traceButton.textContent = 'Stop trace';
-
-
   function nextStep(step) {
+    rows.forEach((row,i) => row.classList.toggle('now',i === step));
+    paths.forEach((path,index) => path.classList.toggle('is-traced',route.slice(0,step).includes(index)));
+    highlightExchange(route[step]);
     if (step === route.length) {
       traceTimer = null;
       traceButton.textContent = 'Replay trace';
-      highlightExchange();
-      paths.forEach((path, index) => path.classList.toggle('is-traced', route.includes(index)));
-      result.replaceChildren(element('p', 'Trace complete · ' + route.length + ' exchanges'),
-        element('h3', title), element('p', outcome));
-
       return;
     }
-    const index = route[step];
-    const [from, to] = directions[index];
-    const [label, description] = current.exchanges[index];
-
-    paths.forEach((path, i) => path.classList.toggle('is-traced', route.slice(0, step).includes(i)));
-    highlightExchange(index);
-    result.replaceChildren(element('p', 'Step ' + (step + 1) + ' of ' + route.length + ' · ' + title),
-      element('h3', label), element('p', current.actors[from] + ' → ' + current.actors[to]), element('p', description));
-
-    traceTimer = setTimeout(() => nextStep(step + 1), 5000);
+    traceTimer = setTimeout(() => nextStep(step+1), 2800);
   }
-  traceTimer = setTimeout(() => nextStep(0), 2200);
+  nextStep(0);
 });
 byId('iron-close').addEventListener('click', () => {
   const trigger = selectedControl;
