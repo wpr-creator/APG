@@ -46,14 +46,28 @@ const ledger = {
   setFrozenRows() {},
   getRange() {assert(locked);return {getValues:()=>completions};}
 };
+const evidence=[];
+const milestoneSheet={
+  ...progressSheet,
+  appendRow(row){evidence.push(row);}, setFrozenRows(){},
+  getLastRow:()=>evidence.length,
+  getRange(row,col,num,width){
+    assert(locked);
+    return {
+      getValues:()=>evidence.slice(row-1,row-1+num).map(r=>r.slice(col-1,col-1+width)),
+      setValues(values){ evidence[row-1]=values[0]; }
+    };
+  }
+};
 const workbook = {
-  getSheetByName: name => name === 'Activity Completions' ? (completions.length ? ledger : null) : name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : name === 'Game Progress' ? progressSheet : rows.length ? sheet : null,
-  insertSheet: name => name === 'Activity Completions' ? ledger : sheet
+  getSheetByName: name => name==='Achievement Progress' ? (evidence.length?milestoneSheet:null) : name === 'Activity Completions' ? (completions.length ? ledger : null) : name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : name === 'Game Progress' ? progressSheet : rows.length ? sheet : null,
+  insertSheet: name => name==='Achievement Progress'?milestoneSheet:name === 'Activity Completions' ? ledger : sheet
 };
 const context = vm.createContext({
   PropertiesService: {getScriptProperties: () => propertyStore},
   CacheService: {getScriptCache: () => ({get: key => attemptCache.get(key), put: (key, value) => attemptCache.set(key, value), remove: key => attemptCache.delete(key)})},
   Utilities: {
+    formatDate:()=> '2026-12-14',
     base64EncodeWebSafe: bytes => Buffer.from(bytes).toString('base64url'),
     computeHmacSha256Signature: (value, secret) => crypto.createHmac('sha256', secret).update(value).digest(),
     getUuid: () => crypto.randomUUID()
@@ -181,6 +195,43 @@ assert.equal(call({...finish,activityId:'extended:2.4'}).recorded,true);
 assert.equal(completions.length,5);
 assert(!JSON.stringify(completions).includes(renewed.token));
 assert(!JSON.stringify(completions).includes(studentNumber));
+const activity=events=>call({type:'milestones',sessionToken:renewed.token,events});
+const stats=()=>JSON.parse(evidence[1][4]);
+assert.equal(evidence.length,2);
+assert.equal(stats().core['2.2'].points,20);
+assert.equal(call({type:'milestones',events:['retry:cleared']}).result,'error');
+assert.deepEqual(activity(['frq:1','finish:core:2.2','retry:cleared']).accepted,['retry:cleared']);
+assert(stats().earned.includes('second-chances'));
+const match='bench:76e0b4dd-4715-4480-8cac-7592ce4b15aa:10';
+activity([match,match,'proposal:states']);
+activity([match,'proposal:congress']);
+assert.equal(Object.keys(stats().matches).length,1);
+assert(stats().earned.includes('unanimous-decision'));
+assert(stats().earned.includes('constitutional-convention'));
+assert(!JSON.stringify(evidence).includes(renewed.token));
+assert(!JSON.stringify(evidence).includes(studentNumber));
+const snapshot=stats();
+const weeks=vm.runInContext('SCHOOL_WEEKS_',context);
+assert(!weeks.flat().includes('2026-12-23'));
+assert(!weeks.flat().includes('2027-01-04'));
+assert(!weeks.flat().some(d=>new Date(d).getUTCDay()===3));
+for(const [i,date] of weeks.slice(0,4).flat().entries()) snapshot.days[date]={rank:i===0?1:2,score:450+i*10};
+context.scoreMilestones_(snapshot);
+for(const id of ['regular','perfect-attendance','personal-best','summit','top-of-the-rotunda'])assert(snapshot.earned.includes(id),id);
+assert(!snapshot.earned.includes('capitol-resident'));
+const finishDay='2026-12-11', clientId=crypto.randomUUID();
+locked=true;
+context.achievementFinish_({property:evidence[1][0]},'rotunda',{date:finishDay,clientId});
+locked=false;
+context.UrlFetchApp.fetch=()=>({getContentText:()=>JSON.stringify({date:finishDay,own:{score:540,rank:1},rows:[{score:540,rank:1}]})});
+const closeDay={type:'settle-climb',date:finishDay,clientId,sessionToken:renewed.token};
+assert.equal(call({...closeDay,date:'2026-12-14'}).result,'error');
+assert.equal(call({...closeDay,clientId:crypto.randomUUID()}).result,'error');
+assert(call(closeDay).settled);
+assert(call(closeDay).settled);
+assert.equal(stats().best,540);
+assert.equal(Object.keys(stats().days).length,1);
+assert(!JSON.stringify(evidence).includes(clientId));
 const sessionKey = 'apg_session_' + renewed.token.split('.')[0];
 properties.set(sessionKey, JSON.stringify({...JSON.parse(properties.get(sessionKey)), expires: 0}));
 assert.equal(submit(correct, {sessionToken: renewed.token}).result, 'error');

@@ -1,3 +1,4 @@
+const amendmentEarned = import('./achievement-events.js').then(m=>m.bindMilestone()).catch(()=>()=>{});
 const articlevFinish = import('./activity-finishes.js').then(m => m.bindFinish()).catch(() => null);
 (() => {
   "use strict";
@@ -117,6 +118,8 @@ const articlevFinish = import('./activity-finishes.js').then(m => m.bindFinish()
     if (passes) {
       $("#ratification").classList.add("is-complete");
       $("#success").hidden = false;
+      const route=proposalRoute;
+      void amendmentEarned.then(mark=>mark('proposal:'+route));
       void articlevFinish.then(finish => finish?.('article-v'));
 
       $("#success").scrollIntoView({ behavior: scrollBehavior, block: "center" });

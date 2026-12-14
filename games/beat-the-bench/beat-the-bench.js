@@ -1,3 +1,4 @@
+import {milestone} from '../../achievement-events.js';
 import {gameProgress} from '../../game-progress.js?v=shared-progress';
 import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil';
@@ -123,11 +124,18 @@ resumeMatch.className = 'action deal-deck';
 resumeMatch.textContent = 'Resume match';
 resumeMatch.hidden = true;
 modes.append(resumeMatch);
-let savedMatch;
+let savedMatch, matchKey;
 
 function saveMatch(completed = false) {
   if (!progress.account) return;
+  if (completed && !unlimited && results.length===matchLength) {
+    milestone(progress.account,'bench:'+matchKey+':'+playerPoints);
+    results.forEach((result,i)=>{
+      if (result.outcome==='player') milestone(progress.account,'term:'+deck[i][2]);
+    });
+  }
   progress.save({
+    matchKey,
     unlimited, deck: deck.map(clue => clue[0]), round: completed ? round : results.length,
     results: results.map(({title, outcome}) => [title, outcome]), playerPoints, marshalPoints, completed
   }, completed);
@@ -516,6 +524,7 @@ function showVerdict() {
 
 function start(keepPlaying) {
   audio.arm();
+  matchKey = crypto.randomUUID();
   unlimited = keepPlaying;
   deck = shuffle(clues);
   if (!unlimited) deck.length = matchLength;
@@ -559,6 +568,7 @@ progress.ready.then(checkpoint => {
 resumeMatch.addEventListener('click', () => {
   if (!savedMatch || phase !== 'intro') return;
   const {playerPoints: player, marshalPoints: marshal} = savedMatch;
+  matchKey=savedMatch.matchKey || crypto.randomUUID();
   ({unlimited, deck, round, results} = savedMatch);
   playerPoints = player;
   marshalPoints = marshal;

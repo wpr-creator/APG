@@ -1,5 +1,7 @@
+const triangleEarned = import('./achievement-events.js').then(m=>m.bindMilestone()).catch(()=>()=>{});
 const scenarios = [
   {
+    awardKey: 'model',
     title: 'The basic model',
     shortActors: ['Congressional Committee', 'Federal Agency', 'Interest Group'],
     actors: ['Congressional committee', 'Federal agency', 'Interest group'],
@@ -18,6 +20,7 @@ const scenarios = [
     ]
   },
   {
+    awardKey: 'airline',
     title: 'Airline safety',
     shortActors: ["House Aviation", "FAA", "A4A"],
     actors: ['House Aviation Subcommittee', 'Federal Aviation Administration (FAA)', 'Airlines for America (A4A)'],
@@ -44,6 +47,7 @@ const scenarios = [
     source: ['House aviation hearing and A4A testimony', 'https://transportation.house.gov/uploadedfiles/03-04-2025_aviation_hearing_-_nicholas_calio_-_testimony.pdf']
   },
   {
+    awardKey: 'crop',
     title: 'Crop insurance',
     shortActors: ["House Agriculture", "USDA Risk Agency", "Crop Alliance"],
     actors: ['House Agriculture Committee', 'USDA Risk Management Agency (RMA)', 'Specialty Crop Farm Bill Alliance'],
@@ -70,6 +74,7 @@ const scenarios = [
     source: ['Grower testimony to the House Agriculture Committee', 'https://agriculture.house.gov/uploadedfiles/testimony-package_talley_02.11.2025.pdf']
   },
   {
+    awardKey: 'drug',
     title: 'Prescription drug review',
     shortActors: ["House Health", "FDA", "PhRMA"],
     actors: ['House Energy & Commerce Health Subcommittee', 'Food and Drug Administration (FDA)', 'Pharmaceutical Research and Manufacturers of America (PhRMA)'],
@@ -96,6 +101,7 @@ const scenarios = [
     source: ['House hearing on FDA user-fee reauthorization', 'https://www.govinfo.gov/content/pkg/CHRG-117hhrg57563/html/CHRG-117hhrg57563.htm']
   },
   {
+    awardKey: 'air',
     title: 'Air quality standards',
     shortActors: ["House Environment", "EPA", "Manufacturers (NAM)"],
     actors: ['House Energy & Commerce Environment Subcommittee', 'Environmental Protection Agency (EPA)', 'National Association of Manufacturers (NAM)'],
@@ -122,6 +128,7 @@ const scenarios = [
     source: ['House subcommittee record on air quality standards and industry testimony', 'https://energycommerce.house.gov/posts/subcommittee-chair-carter-opening-remarks-at-environment-subcommittee-markup-of-a-bill-to-modernize-air-quality-standards']
   },
   {
+    awardKey: 'wireless',
     title: 'Wireless networks',
     shortActors: ['House Communications', 'FCC', 'CTIA'],
     actors: ['House Communications and Technology Subcommittee', 'Federal Communications Commission (FCC)', 'CTIA'],
@@ -148,6 +155,7 @@ const scenarios = [
     source: ['House spectrum hearing with FCC and CTIA testimony', 'https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=109797']
   },
   {
+    awardKey: 'deposit',
     title: 'Bank deposit insurance',
     shortActors: ['House Financial Services', 'FDIC', 'Texas Bankers'],
     actors: ['House Financial Services Committee', 'Federal Deposit Insurance Corporation (FDIC)', 'Texas Bankers Association'],
@@ -174,6 +182,7 @@ const scenarios = [
     source: ['House hearing on deposit insurance with Texas Bankers Association testimony', 'https://financialservices.house.gov/calendar/eventsingle.aspx?EventID=410904']
   },
   {
+    awardKey: 'truck',
     title: 'Commercial trucking',
     shortActors: ['House Small Business', 'FMCSA', 'Trucking Associations'],
     actors: ['House Small Business Contracting and Workforce Subcommittee', 'Federal Motor Carrier Safety Administration (FMCSA)', 'American Trucking Associations (ATA)'],
@@ -200,6 +209,7 @@ const scenarios = [
     source: ['House hearing on FMCSA driving-hour rules with ATA testimony', 'https://smallbusiness.house.gov/calendar/eventsingle.aspx?EventID=350593']
   },
   {
+    awardKey: 'jet',
     title: 'F-35 Lightning II',
     shortActors: ['Senate Armed Services', 'F-35 Program Office', 'Lockheed Martin'],
     actors: ['Senate Armed Services Committee', 'Department of Defense F-35 Joint Program Office (JPO)', 'Lockheed Martin'],
@@ -221,6 +231,7 @@ const scenarios = [
     source: ['Senate hearing on the F-35 Joint Strike Fighter program', 'https://www.armed-services.senate.gov/hearings/16-04-26-f-35-joint-strike-fighter-program-']
   },
   {
+    awardKey: 'aca',
     title: 'Affordable Care Act (Obamacare)',
     image: ['assets/presidents/barack-obama.jpg', 'President Barack Obama'],
     network: [
@@ -233,6 +244,7 @@ const scenarios = [
     source: ['CMS overview of Affordable Care Act insurance oversight', 'https://beta.cms.gov/marketplace/about/oversight']
   },
   {
+    awardKey: 'artemis',
     title: 'Artemis Moon rocket',
     shortActors: ['Senate Commerce', 'NASA', 'Boeing'],
     actors: ['Senate Commerce, Science, and Transportation Committee', 'NASA', 'Boeing'],
@@ -253,6 +265,7 @@ const scenarios = [
     source: ['NASA Artemis II press kit and contractor roles', 'https://www.nasa.gov/artemis-ii-press-kit/']
   },
   {
+    awardKey: 'meals',
     title: 'School meals',
     shortActors: ['Senate Agriculture', 'USDA', 'School Nutrition Assn.'],
     actors: ['Senate Agriculture, Nutrition, and Forestry Committee', 'U.S. Department of Agriculture (USDA)', 'School Nutrition Association (SNA)'],
@@ -272,6 +285,7 @@ const scenarios = [
     source: ['School Nutrition Association testimony before Senate Agriculture', 'https://www.agriculture.senate.gov/imo/media/doc/Testimony_Bauscher.pdf']
   },
   {
+    awardKey: 'tiktok',
     title: 'TikTok ownership law',
     image: ['assets/organization-logos/tiktok.png', 'TikTok logo'],
     network: [
@@ -284,6 +298,7 @@ const scenarios = [
     source: ['Supreme Court decision in TikTok Inc. v. Garland', 'https://www.supremecourt.gov/opinions/24pdf/24-656_ca7d.pdf']
   },
   {
+    awardKey: 'ev',
     title: 'Electric vehicle charging',
     image: ['assets/iron-triangles/ev-charging.jpg', 'A public electric vehicle charging station', 'U.S. Department of Energy charging photograph', 'https://afdc.energy.gov/fuels/electricity-charging-public'],
     network: [
@@ -465,6 +480,8 @@ const arrowButtons = directions.map((_, i) => {
     const reverse = i ^ 1;
     showResult(current.exchanges[i][0], '', [i], button);
     if (inspector.hidden) return;
+    const pair='triangle:'+current.awardKey+':'+Math.floor(i/2);
+    void triangleEarned.then(mark=>mark(pair));
     paths[reverse].classList.add('paired');
     arrowButtons[reverse].classList.add('paired');
     result.replaceChildren(exchangeRow(i,true), exchangeRow(reverse,true),
@@ -549,6 +566,8 @@ function renderNetwork(show = false) {
     heading.addEventListener('click', () => {
       showResult(name, detail, [], heading);
       if (inspector.hidden) return;
+      const participant='network:'+current.awardKey+':'+index;
+      void triangleEarned.then(mark=>mark(participant));
       spoke.classList.add('selected');
       result.append(element('h4','Who decides?'),element('p',decision));
       if (source) {

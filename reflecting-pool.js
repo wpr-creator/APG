@@ -1,3 +1,4 @@
+import {milestone} from './achievement-events.js';
 import {firstFinish} from './activity-finishes.js';
 import {gameProgress} from './game-progress.js?v=shared-progress';
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
@@ -443,6 +444,7 @@ function finish() {
   }
   show('summary');
   const correct = session.order.filter(id => selection.questions[id].correct === session.answers[id]).length;
+  if (reviewingRecall && session.order.length && correct===session.order.length) milestone(finishAccount,'retry:cleared');
   $('#score-title').textContent = `${correct} of ${session.order.length} correct · ${Math.round(100 * correct / session.order.length)}%`;
   $('#score-title').focus();
   $('#retry-score').hidden = true;

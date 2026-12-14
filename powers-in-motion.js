@@ -1,3 +1,4 @@
+const checksEarned = import('./achievement-events.js').then(m=>m.bindMilestone()).catch(()=>()=>{});
 (() => {
   const $ = id => document.getElementById(id);
   const branches = {
@@ -363,6 +364,10 @@
       }
       if (hash !== location.hash) history.pushState(null, '', hash);
       select();
+      if (checkNumbers.includes(id)) {
+        const chosen=id;
+        void checksEarned.then(mark=>mark('check:'+chosen));
+      }
       if (link.closest('#scenario-list')) workspace.scrollIntoView();
       if (event.detail === 0 && !notes) play.focus({preventScroll:true});
     });

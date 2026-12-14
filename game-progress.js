@@ -1,3 +1,4 @@
+import {milestone} from './achievement-events.js';
 import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=activity';
 
 import {firstFinish} from './activity-finishes.js';
@@ -63,10 +64,11 @@ export function gameProgress(game, options = {}) {
           firstFinish(account, game + ':' + route);
         }
       }
-    } else if (game === 'beat-the-bench' && state.completed && state.results?.length > 0) {
+    } else if (game === 'beat-the-bench' && state.completed && !state.unlimited && state.results?.length === 10) {
       firstFinish(account, game);
     } else if (game === '260-days-at-work' && state.immersive?.rotation?.shiftDay?.closed === true) {
       firstFinish(account, game);
+      milestone(account,'shift:'+state.immersive.rotation.agency);
     } else if (game === 'red-tape' && state.story?.node === 'end' && !state.pendingRecap) {
       firstFinish(account, game);
     } else if (game === 'harrison-recall' && state.answered > 0 && state.remaining?.length === 0) {

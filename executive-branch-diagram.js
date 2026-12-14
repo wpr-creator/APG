@@ -1,3 +1,4 @@
+const departmentEarned = import('./achievement-events.js').then(m=>m.bindMilestone()).catch(()=>()=>{});
 /* A measured, fully expanded organization map. All content is local; no runtime API required. */
 (function () {
   'use strict';
@@ -64,6 +65,10 @@
       titleButton.setAttribute('aria-expanded', 'false');
       titleButton.tabIndex = item === root ? 0 : -1;
       titleButton.addEventListener('click', () => {
+        if (root.children.some(group=>group.children?.includes(item)) && item.title.startsWith('Department of ')) {
+          const dept=item.title.slice(14).toLowerCase().replaceAll(' ','-');
+          void departmentEarned.then(mark=>mark('department:'+dept));
+        }
         const path = nodePath(item.id);
         const details = [item.desc];
         if (path.length > 1) details.push('Place in the executive branch: ' + path.join(' → ') + '.');

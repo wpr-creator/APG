@@ -29,6 +29,8 @@ function doPost(e) {
     if (type === 'pool-score') return recordPoolScore(body);
     if (type === 'student-sign-in') return startStudentSession_(body);
     if (type === 'student-sign-out') return endStudentSession_(body.sessionToken);
+    if (type === 'milestones') return milestoneBatch_(body);
+    if (type === 'settle-climb') return settleClimb_(body);
     if (type === 'activity-finish') return recordActivityFinish_(body);
     if (type === 'game-progress') return studentGameProgress_(body);
 
@@ -335,7 +337,7 @@ function doGet(e) {
   let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true, poolLessons: Object.keys(POOL_PRACTICES) } : { running: true };
 
   if (type === 'student-check-in-health') payload = { studentCheckIn: Boolean(studentCheckInSecret_()) };
-  if (type === 'activity-finish-health') payload.activityFinishes = true;
+  if (type === 'activity-finish-health') Object.assign(payload,{activityFinishes:true,milestones:true});
   if (type === 'rotunda-completion-health') payload.rotundaCompletion = true;
 
   if (submissionId) {
@@ -398,7 +400,7 @@ function recordRotundaCompletion_(body) {
       target.setValues([[today, period, student, new Date().toISOString(), sessionId]]);
       SpreadsheetApp.flush();
     }
-    verifiedFinishLocked_(identity, 'rotunda');
+    verifiedFinishLocked_(identity, 'rotunda', {date:today,clientId});
   } finally {
     lock.releaseLock();
   }
@@ -468,7 +470,7 @@ function recordPoolScore(body) {
       tab.getRange(row, 1, 1, 7).setValues([[period, canonical, lesson, correct, questions.length, best, new Date()]]);
     }
     SpreadsheetApp.flush();
-    verifiedFinishLocked_(identity, 'core:' + lesson);
+    verifiedFinishLocked_(identity, 'core:' + lesson, {correct,total:questions.length});
   } finally {
     lock.releaseLock();
   }
@@ -629,6 +631,7 @@ function recordActivityFinish_(body) {
   try {
     firstFinishLocked_(student, id);
     SpreadsheetApp.flush();
+    achievementFinish_(student,id);
     return studentJson_({result:'success', recorded:true});
   } finally {
     lock.releaseLock();
@@ -654,7 +657,7 @@ function firstFinishLocked_(student, id) {
 }
 
 // Grades and verified daily climbs must still save if the private ledger is unavailable.
-function verifiedFinishLocked_(student, id) {
+function verifiedFinishLocked_(student, id, detail) {
   if (!student) return;
   try {
     firstFinishLocked_(student, id);
@@ -662,4 +665,182 @@ function verifiedFinishLocked_(student, id) {
   } catch (error) {
     console.error('Activity completion unavailable for ' + id);
   }
+  achievementFinish_(student,id,detail);
 }
+
+// Private collectible evidence. Publish rule changes without deleting earned IDs.
+function milestoneStore_(student, update) {
+  const book=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('APG_CHECK_IN_ROSTER_ID'));
+  let sheet=book.getSheetByName('Achievement Progress');
+  const header=['Account key','Awards','Climb days','Final best','Evidence','Updated'];
+  if(!sheet){
+    sheet=book.insertSheet('Achievement Progress');
+    sheet.appendRow(header);
+    sheet.setFrozenRows(1);
+  }
+  if(sheet.getRange(1,1,1,6).getValues()[0].join('|')!==header.join('|')) throw Error('Check achievement headers.');
+  const count=sheet.getLastRow()-1;
+  const index=count?sheet.getRange(2,1,count,1).getValues().findIndex(r=>r[0]===student.property):-1;
+  const row=index<0?count+2:index+2;
+  const prior=index<0?'':sheet.getRange(row,5,1,1).getValues()[0][0];
+  const s=prior?JSON.parse(prior):{earned:[],facts:[],days:{},matches:{},core:{}};
+  if(!prior){
+    const ledger=book.getSheetByName('Activity Completions');
+    if(ledger && ledger.getLastRow()>1){
+      const existing=ledger.getRange(1,1,ledger.getLastRow(),2).getValues();
+      s.facts=existing.filter(r=>r[0]===student.property).map(r=>'finish:'+r[1]);
+    }
+  }
+  update(s);
+  scoreMilestones_(s);
+  const data=JSON.stringify(s);
+  if(data.length>47000) throw Error('Achievement row full.');
+  if(prior!==data) sheet.getRange(row,1,1,6).setValues([[student.property,s.earned.join(', '),Object.keys(s.days).length,s.best??'',data,new Date()]]);
+  SpreadsheetApp.flush();
+}
+
+function scoreMilestones_(s) {
+  const facts=new Set(s.facts), earned=new Set(s.earned);
+  const award=(id,ok)=>{if(ok)earned.add(id);};
+  const all=(prefix,items)=>items.every(item=>facts.has(prefix+item));
+  const count=prefix=>s.facts.filter(f=>f.startsWith(prefix)).length;
+  award('second-chances',facts.has('retry:cleared'));
+  award('harrison',facts.has('harrison:ten'));
+  award('checks-and-balances',count('check:')>=9);
+  award('three-branches',count('check:')>0);
+  award('constitutional-convention',all('proposal:',['congress','states']));
+  award('bureaucrat',count('department:')>=15);
+  award('career-civil-servant',count('shift:')>=4);
+  award('historian',all('docs:',MILESTONE_DOCS_));
+  award('legal-scholar',all('cases:',MILESTONE_CASES_));
+  award('insider',TRIANGLES_.some(id=>all('triangle:'+id+':',[0,1,2])));
+  award('washington-insider',NETWORKS_.filter(id=>all('network:'+id+':',[0,1,2,3,4])).length>=3);
+  const matches=Object.values(s.matches), wins=matches.filter(p=>p>5).length;
+  award('bench-warmer',matches.length>=10);
+  award('marshall-win',wins>0);
+  award('contempt-of-court',wins>=5);
+  award('unanimous-decision',matches.includes(10));
+  award('all-terms',all('term:',BENCH_TERMS_));
+  award('glutton-for-punishment',all('finish:',['room-for-discretion:full-case','red-tape','260-days-at-work']));
+  award('both-routes',all('finish:',['room-for-discretion:full-case','room-for-discretion:basics']));
+  const units=[1,2];
+  for(const unit of units){
+    const lessons=Object.keys(POOL_PRACTICES).filter(id=>id.startsWith(unit+'.'));
+    if(!lessons.length) continue;
+    const core=all('finish:core:',lessons);
+    const available=lessons.filter(id=>EXTENDED_.includes(id));
+    const extended=available.length>0 && all('finish:extended:',available);
+    award('core-'+unit,core);
+    award('overachiever-'+unit,extended);
+    award('all-practice-'+unit,core&&extended);
+    award('recall-master-'+unit,all('prompt:'+unit+':',PROMPTS_[unit]));
+  }
+  award('liberty',units.every(u=>earned.has('core-'+u)&&facts.has('finish:recall:'+u)));
+  award('all-activities',earned.has('glutton-for-punishment')&&matches.length>0&&earned.has('checks-and-balances')&&
+    earned.has('insider')&&earned.has('washington-insider')&&earned.has('bureaucrat')&&
+    all('finish:',['article-v','democracy-filtered','rotunda']));
+  award('returning-scholar',Object.values(s.core).filter(c=>c.returned).length>=3);
+  const dates=Object.keys(s.days).sort();
+  award('eagle',dates.length>0);
+  award('capitol-resident',dates.length>=50);
+  let best=-1, improvements=0;
+  for(const date of dates){
+    const d=s.days[date];
+    if(d.rank===1) earned.add('top-of-the-rotunda');
+    if(d.rank && d.score>best){if(best>=0) improvements++;best=d.score;}
+  }
+  if(best>=0)s.best=best;
+  award('summit',best>=480);
+  award('personal-best',improvements>=5);
+  let streak=0;
+  for(const week of SCHOOL_WEEKS_){
+    if(!dates.length||week[0]>dates[dates.length-1]) break;
+    const played=week.filter(date=>s.days[date]).length;
+    award('perfect-attendance',played===week.length);
+    if(week.length>=2)streak=played>=2?streak+1:0;
+    award('regular',streak>=4);
+  }
+  s.earned=[...earned];
+}
+
+function milestoneBatch_(body){
+  const student=verifyStudentSession_(body.sessionToken);
+  if(!Array.isArray(body.events)||!body.events.length||body.events.length>40) throw Error('Invalid milestones.');
+  const valid=new Set(MILESTONE_FACTS_);
+  const accepted=body.events.filter(f=>typeof f==='string'&&
+    (valid.has(f)||/^bench:[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}:(?:10|[0-9])$/.test(f)));
+  const lock=LockService.getScriptLock(); lock.waitLock(10000);
+  try{
+    if(accepted.length)milestoneStore_(student,s=>{
+      const facts=new Set(s.facts);
+      for(const event of accepted){
+        if(!event.startsWith('bench:')){facts.add(event);continue;}
+        const [,key,points]=event.split(':');
+        if(!s.matches.hasOwnProperty(key)&&Object.keys(s.matches).length<500)s.matches[key]=Number(points);
+      }
+      s.facts=[...facts];
+    });
+    return studentJson_({result:'success',accepted});
+  }finally{lock.releaseLock();}
+}
+
+// Only the score service can establish a closed day's points and rank.
+function settleClimb_(body){
+  const student=verifyStudentSession_(body.sessionToken);
+  const {date,clientId}=body;
+  if(typeof date!=='string'||!SCHOOL_WEEKS_.some(w=>w.includes(date))||date>=Utilities.formatDate(new Date(),TIME_ZONE,'yyyy-MM-dd')||
+     typeof clientId!=='string'||!/^([a-f0-9-]{36})$/.test(clientId))throw Error('Invalid climb date or client.');
+  const url='https://apg-rotunda-scores.endearingbuffalo5.chatgpt.site/leaderboard?date='+date+'&clientId='+clientId;
+  const board=JSON.parse(UrlFetchApp.fetch(url).getContentText());
+  const own=board.own;
+  if(board.date!==date||!own||!Number.isInteger(own.score)||own.score<0||own.score>700||
+    !Number.isInteger(own.rank)||own.rank<1||!board.rows?.some(r=>r.score===own.score&&r.rank===own.rank))throw Error('Result pending.');
+  const lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    milestoneStore_(student,s=>{
+      const d=s.days[date];
+      if(!d||d.key!==climbClientKey_(date,clientId))throw Error('No matching verified climb.');
+      if(!d.rank) {d.score=own.score;d.rank=own.rank;}
+    });
+    return studentJson_({result:'success',settled:true});
+  }finally{lock.releaseLock();}
+}
+
+function climbClientKey_(date,clientId){
+  return studentDigest_('climb:'+date+':'+clientId,studentCheckInSecret_()).slice(0,22);
+}
+function achievementFinish_(student,id,detail){
+  if(!student)return;
+  try{
+    milestoneStore_(student,s=>{
+      if(!s.facts.includes('finish:'+id))s.facts.push('finish:'+id);
+      if(id==='rotunda'&&detail&&SCHOOL_WEEKS_.some(w=>w.includes(detail.date))){
+        if(!s.days[detail.date]) s.days[detail.date]={key:climbClientKey_(detail.date,detail.clientId)};
+      }
+      if(id.startsWith('core:')&&detail){
+        const today=Utilities.formatDate(new Date(),TIME_ZONE,'yyyy-MM-dd');
+        const lesson=id.slice(5);
+        const prior=s.core[lesson];
+        if(!prior)s.core[lesson]={first:today,points:detail.correct,total:detail.total};
+        else{
+          if(prior.first!==today)prior.returned=true;
+          if(prior.total===detail.total&&detail.correct-prior.points>=5&&!s.earned.includes('comeback'))s.earned.push('comeback');
+        }
+      }
+    });
+  }catch(error){console.error('Milestone sync unavailable for '+id);}
+}
+// Generated private achievement inventory
+const SCHOOL_WEEKS_=[["2026-11-30","2026-12-01","2026-12-03","2026-12-04"],["2026-12-07","2026-12-08","2026-12-10","2026-12-11"],["2026-12-14","2026-12-15","2026-12-17","2026-12-18"],["2027-01-05","2027-01-07","2027-01-08"],["2027-01-11","2027-01-12","2027-01-14","2027-01-15"],["2027-01-19","2027-01-21","2027-01-22"],["2027-01-25","2027-01-26","2027-01-28","2027-01-29"],["2027-02-01","2027-02-02","2027-02-04","2027-02-05"],["2027-02-08","2027-02-09","2027-02-11"],["2027-02-16","2027-02-18","2027-02-19"],["2027-02-22","2027-02-23","2027-02-25","2027-02-26"],["2027-03-01","2027-03-02","2027-03-04","2027-03-05"],["2027-03-08","2027-03-09","2027-03-11","2027-03-12"],["2027-03-15","2027-03-16","2027-03-18","2027-03-19"],["2027-03-22","2027-03-23","2027-03-25","2027-03-26"],["2027-04-05","2027-04-06","2027-04-08","2027-04-09"],["2027-04-12","2027-04-13","2027-04-15","2027-04-16"],["2027-04-19","2027-04-20","2027-04-22","2027-04-23"],["2027-04-26","2027-04-27","2027-04-29","2027-04-30"],["2027-05-03","2027-05-04","2027-05-06","2027-05-07"],["2027-05-10","2027-05-11","2027-05-13","2027-05-14"],["2027-05-17","2027-05-18","2027-05-20","2027-05-21"],["2027-05-24","2027-05-25","2027-05-27"]];
+const PROMPTS_={"1":["10j8zf9","1x0trlw","wqxi1w","1ltdl1k","1s32ym3","1sgzclz","14oi31l","f5h0ep","2gx0ad","xcd6sa","1igqhtg","11xunl8","1mlkozj","1sqs0lb","1vowmqy","1txyaps","c008db","kh42eu","uygozc","1qe5btg","3p92so","z04rmh","17a9ewy","gtovtf","1ijj0f2","1d6dcbd","1f78pe3","1imu246","begrdm","bszu24","rhjh4m","njgef9","dvg1lz","ezuq9c","111w13g","111edjp","1eabjoe","1tmui8a","2pspbq","1bvtt1y","b6rw6j","kcst4i","1cvwzd1","1u0taxi","1973vca","b57avs","1bkqdfe","1ovtalx","ipgv5e","o3n9nw","1uitudw","c9sb09","ckdy3e","1qe09xi","1c1l862","13hq7ro","8i11g5","w7a6iv","17w5nk3","1mrlsyh","5yz8zs","lgd2j7","1b2vher","poqtxk"],"2":["wiu4sc","5zx6he","741h3q","6j9rt8","1q9ah1m","jtipt3","yv1k4w","1o4xdkg","mefejj","axparx","1prjmcd","u25arq","1tsyos4","28zlru","1ei7n54","1ebxlwu","1iw7gdj","180nqck","j7p1pu","v39eyj","1b4zs5w","12pgxzv","kbf5e9","efkqws","1eg0b69","of86uj","1aq1jm8","161sfsj","u2d0zt","hgz8tc","1srwcyl","ucifid","foyfnp","4q9aee","1ya7ji0","h29jjm","q3jq4","j1hswu","1lllg5i","zyv5zd","1tss2w8","1qb8olz","figa0j","tny420","17iyt7d","c2wdgr","4kszqr","rucphd","13qsc58","32xz88","jyl1s5","14qjujz","hzp2n3","1nz9zkg","uq6gbk","hjaiua","fn4byq","y0woio","1n9n2tw","wh8jxx","ymdgv5","oeodfe","1gwc9k8","8jbp56","1vw6ir8","qfx3hd","1ogf99w","159q80g","1a7ogai","vci0t9","i88pwd","f73v5e","1s4yapc","1t5kkce","w0ikif","1npu5sf","zofukw","mg2f4z","1l8rxfv","edfkef","1pmheq8","5wxpvr","kjt9nq","1o444sp","17wka0j","1lhbfzl","72agtk","drjme8","17xkw75","15tjpjj","120bi50","fj5xzc","zfy6kd","1lt0dm6","1ekt4qv","15kejlo","egrl3g","65bfo5","1yyi2ce","tthv9g","6422u2","l3bec9","1qyn7q3","1bkx357","1li37mz","10fmucs","hpk4gz","146hrzf","fl4ntv","mgox5t","1qasu6t","1yb9q6r","1bo8oss","12i3jt8","s1ddhq","qkkdu2","qv9g4d","15zlec3","1924ilt","1khzuft","1o0iz9k","1anxxsr","85ciox","1589sbr","2ca3zx","pko309","meyje3","1j9ifws","1kpzxwp","1f0qdoq","f2cqfk","1g9xrdo","1wyfjzy","1ljxwoz","zgpzt8","1dlwyvi","tbat2","1ckgw55","gzhhvr","1xkp9ht","18v1mj0","1bylupx","1mebu0e","v07pji","1dut9ku","1qydukd","lx3f8w","gjz6ha","1xcz89a","xojaoj","pzo9rm","1mifdg0","1nbqd0c","qd6fkl","1r5z9mk","nq7m52","ujy0ny","1r55dy0","1auztcc","7sci26","160y5rp","16qs8kg","1mqka4h","1o4654d","3f1w77","1pw9z2w","1ce5owy","190w9eq","17j8fd","297sbf","qifxmm","d05c3z","17nzvj1","5s4lt1","17kkh8t","pabgzf","1kxaezv","lsqwux","1wc2rpy","18ggdh4","1mrautc","p2pjl","o490jm","xr0az3","pc0hoy","xuii17","d0bqd0","18y79mf","zqjmea","hds9ux","9tui1o","1knx3ml","mxn63e","1c4ec20","ts3iyo","1avz4vu","tev4ox","1d7llid","1uweztp","qh8yf7","b12rdu","qzerff","1w3ejm8","1mcifke","xgdmwd","10cm7ip","wdwvgj","gji89y","1hu7gz7","jpg35z","a5witt","iuqncz","63s3lm","yeas45","1p1ay1l","1evgis1","1w8skdk","d9v5tc","eeh728","1w18d2f","a3agza","1jjyqrd","1mf7lq7","17pg3ab","1rsuh0d","im7ykj","1trykoj","1l17m2","rk3ay6","yg0okw","1pm8iru","1tzqi2j","1a1omu9","ncoo9b","1n39ht3","1au7o9e","w5c4wb","1wwgpi4","1cj1mx9","6kud85","13d4ddv","1ul23o1","1kr2k6m","i9d7cg","11qdpzf","ew9n34","5jltvy","1fn9x63","1n3z7dx","1a5bllw","up5qxk"]};
+const EXTENDED_=["1.2","1.3","1.4","1.5","2.1","2.2","2.3","2.4","2.5"];
+const MILESTONE_DOCS_=["declaration-of-independence","articles-of-confederation","constitution","federalist-10","federalist-51","brutus-1","federalist-70","federalist-78","letter-birmingham-jail"];
+const MILESTONE_CASES_=["marbury-v-madison","mcculloch-v-maryland","us-v-lopez","schenck-v-us","engel-v-vitale","gideon-v-wainwright","tinker-v-des-moines","nyt-v-us","wisconsin-v-yoder","brown-v-board","mcdonald-v-chicago","baker-v-carr","shaw-v-reno","citizens-united-v-fec"];
+const TRIANGLES_=["model","airline","crop","drug","air","wireless","deposit","truck","jet","artemis","meals"];
+const NETWORKS_=["airline","crop","drug","air","wireless","deposit","truck","aca","tiktok","ev"];
+const BENCH_TERMS_=["precedent","stare","restraint","activism","review","original","appellate","district","circuit","cert","four","docket","oral","majority","concurrence","dissent","standing","amicus","solicitor","independence","tenure","federalist"];
+const MILESTONE_FACTS_=["retry:cleared","harrison:ten","term:precedent","term:stare","term:restraint","term:activism","term:review","term:original","term:appellate","term:district","term:circuit","term:cert","term:four","term:docket","term:oral","term:majority","term:concurrence","term:dissent","term:standing","term:amicus","term:solicitor","term:independence","term:tenure","term:federalist","shift:water","shift:weather","shift:passport","shift:safety","docs:declaration-of-independence","docs:articles-of-confederation","docs:constitution","docs:federalist-10","docs:federalist-51","docs:brutus-1","docs:federalist-70","docs:federalist-78","docs:letter-birmingham-jail","cases:marbury-v-madison","cases:mcculloch-v-maryland","cases:us-v-lopez","cases:schenck-v-us","cases:engel-v-vitale","cases:gideon-v-wainwright","cases:tinker-v-des-moines","cases:nyt-v-us","cases:wisconsin-v-yoder","cases:brown-v-board","cases:mcdonald-v-chicago","cases:baker-v-carr","cases:shaw-v-reno","cases:citizens-united-v-fec","check:veto","check:override","check:funding","check:nomination","check:review-action","check:confirmation","check:impeachment","check:review-law","check:presidential-impeachment","department:state","department:the-treasury","department:defense","department:justice","department:the-interior","department:agriculture","department:commerce","department:labor","department:health-and-human-services","department:housing-and-urban-development","department:transportation","department:energy","department:education","department:veterans-affairs","department:homeland-security","proposal:states","proposal:congress"].concat(
+  TRIANGLES_.flatMap(id=>[0,1,2].map(n=>'triangle:'+id+':'+n)),
+  NETWORKS_.flatMap(id=>[0,1,2,3,4].map(n=>'network:'+id+':'+n)),
+  Object.keys(PROMPTS_).flatMap(u=>PROMPTS_[u].map(p=>'prompt:'+u+':'+p))
+);

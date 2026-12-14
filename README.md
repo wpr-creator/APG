@@ -232,3 +232,34 @@ are client reports for achievements only. A Harrison deck counts after every car
 has been answered. FRQ rubrics and guest play are excluded. New activities need
 a stable ID in the collector and a finish event at the actual end.
 Test with `node scripts/test-first-finish.cjs` and `node scripts/test-pool-scores.js`.
+
+### Private collectible evidence
+
+The school collector keeps the Achievement Progress tab in the same private
+workbook as Activity Completions. One row per account keeps earned IDs and
+compact evidence. No public gallery, score change or FRQ tracking. Exploration
+flags report deliberate actions such as opening a check or its reasoning. They
+do not certify reading or mastery. Guest work is excluded. Never recycle a key.
+Existing Activity Completions are consulted on first use. Do not infer historical
+match wins, climb dates or improvement from a current checkpoint.
+
+* Rotunda attendance uses verified unique school dates. Perfect attendance means
+  all scheduled climbs in a school week. Regular requires two days in each of
+  four consecutive eligible weeks. Weeks with fewer than two climbs are skipped.
+  The later visit on the original browser requests a closed-day result using
+  the original client ID, checked against a private keyed digest. Only a matched
+  result counts for rank one, the 480-point Summit, or five improvements over
+  earlier personal bests. Clearing browser storage can lose a pending lookup.
+* A comeback means five more points than the first tracked Core score at equal
+  length. Returning Scholar counts later-day repeats in three different lessons.
+  Extended awards use only available banks. Prompt mastery combines correct
+  Harrison responses across unit and lesson decks.
+* Match awards use standard ten-card verdicts, with one persistent ID per match.
+  The collector retains up to 500 distinct match results. A clocked-out shift
+  records its agency. Explorer awards use unique explicit interactions, including
+  all three exchange pairs in one triangle and all five actors in each of three
+  networks. The reading awards use the nine required texts and fourteen cases.
+* Update the inventory with `node scripts/build-milestone-rules.cjs` when changing
+  the calendar, prompts, lesson banks or resource keys. Check with `--check`,
+  `node scripts/test-milestone-client.cjs` and `node scripts/test-pool-scores.js`.
+  Release the updated collector at the existing URL before deploying client changes.

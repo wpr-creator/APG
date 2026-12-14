@@ -1,3 +1,4 @@
+import {verifiedClimb} from './achievement-events.js';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
 import {online,recordCompletion} from './rotunda-online.js?v=shared-progress';
@@ -275,6 +276,7 @@ async function updateSenateFloor(climb) {
    if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
    try{
     await recordCompletion(climb.sessionId,climb.student);
+    verifiedClimb(climb.student.account,climb.date,online.client());
     if(save?.sessionId===climb.sessionId){
      save.completionRecorded=true;
      writeStorage(userKey,save);progress.save({state:save,clientId:online.client()},true);

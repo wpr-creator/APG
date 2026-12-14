@@ -1,3 +1,10 @@
+import {milestone} from './achievement-events.js';
+// Content fingerprints keep the same prompt recognizable when shuffled or moved.
+function promptKey(text) {
+  let n=2166136261;
+  for (const c of text.trim()) n=Math.imul(n^c.codePointAt(0),16777619);
+  return (n>>>0).toString(36);
+}
 import {gameProgress} from './game-progress.js?v=shared-progress';
 const unitPicker = document.querySelector('#unit-picker');
 const lessonPicker = document.querySelector('#lesson-picker');
@@ -74,6 +81,8 @@ function showCard(focus = true) {
       if (!correct) button.classList.add('missed');
       answered++;
       if (correct) correctCount++;
+      if (answered>=10) milestone(progress.account,'harrison:ten');
+      if (correct) milestone(progress.account,'prompt:'+selectedSet[0]+':'+promptKey(card.prompt));
       saveRecall(true);
       tally.textContent = correctCount + ' / ' + answered + ' correct';
       const lines = harrisonLines[correct ? 'correct' : 'missed'];
