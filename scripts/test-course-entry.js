@@ -163,8 +163,8 @@ for (const number of [3,4,5]) {
  const published = fs.readFileSync(path.join(root,route),'utf8');
  const draft = fs.readFileSync(path.join(root,'planning','templates',route+'.template'),'utf8');
  assert(published.includes('content="noindex"') && published.includes('url=units.html'));
- assert.equal((draft.match(/class="lesson-row"/g) || []).length,6);
- assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,5);
+ assert.equal((draft.match(/class="lesson-row"/g) || []).length,number===3 ? 8 : 6);
+ assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,number===3 ? 7 : 5);
  assert.match(draft,/data-unit-synthesis[^>]*>.*SYN.*<h3>[^<]+<\/h3><p>Unit Synthesis<\/p>/);
  assert(!draft.includes('href="lesson-'));
  assert.equal(settings.unitUnlocks['gov-'+number],false);
@@ -178,7 +178,7 @@ for (let n=1; n<=5; n++) {
  const page = n===1 ? synthesis1 : n===2 ? synthesis2 :
   fs.readFileSync(path.join(root,'planning','templates','unit'+n+'-synthesis.html.template'),'utf8');
  assert.deepEqual([...page.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match=>match[1]),
-  ['Across Unit '+n,'Required Readings','Practice',...(n===2 || (n>2 && page.includes('id="practice-games-title"')) ? ['Review Games'] : [])]);
+  [...(n===3 ? ['A protest for equal treatment'] : []),'Across Unit '+n,'Required Readings','Practice',...(n===2 || (n>2 && page.includes('id="practice-games-title"')) ? ['Review Games'] : [])]);
  assert(page.includes('data-unit-synthesis="SYN"'));
  assert(page.indexOf('Synthesis Study Map') >= 0 && page.indexOf('Synthesis Study Map') < page.indexOf('Synthesis Slides'));
  assert(page.includes('foundational-documents.html#unit-'+n) && page.includes('landmark-cases.html#unit-'+n));
@@ -212,3 +212,26 @@ for(const name of ['lesson','unit2-synthesis','unit3-synthesis','unit4-synthesis
  checkResourceLayout('planning/templates/'+name+'.html.template',true);
 }
 console.log('Lesson and synthesis layouts checked, including future templates.');
+const third = context.window.COURSE_DATA.units.find(unit=>unit.id==='gov-3');
+assert.equal(third.lessonTitles.length,7);
+assert.equal(third.lessonTitles[6][1],'Equal Justice Under Law');
+assert.equal(third.synthesis.route,'unit3-synthesis.html');
+const caseFiles = new Set();
+third.lessonTitles.forEach(([number,title],i)=>{
+ assert.equal(number,'3.'+(i+1));
+ const route='lesson-'+number.replace('.','-')+'.html';
+ const file='planning/templates/'+route+'.template';
+ checkResourceLayout(file,true);
+ const draft=fs.readFileSync(path.join(root,file),'utf8');
+ assert(!fs.existsSync(path.join(root,route)));
+ assert(draft.includes('data-lesson="'+number+'"') && draft.includes('<h1 id="title">'+title+'</h1>'));
+ assert(!draft.includes('data-unit-synthesis'));
+ for(const {url} of third.lessonResources[number]){
+  assert(draft.includes('href="'+url+'"'));
+  const [source,anchor]=url.split('#');
+  const content=fs.readFileSync(path.join(root,source),'utf8');
+  if(anchor)assert(content.includes('id="'+anchor+'"'));
+  if(source.startsWith('cases/'))caseFiles.add(source);
+ }
+});
+assert.equal(caseFiles.size,8);

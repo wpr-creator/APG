@@ -191,10 +191,9 @@
 
     for (const unit of openUnits) {
       const unitNumber = unit.id.split('-').at(-1);
-      const synthesisId = unitNumber + '.6';
       const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
       for (const [id, title] of unit.lessonTitles ?? []) {
-        if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
+        if (/^[12]\.6$/.test(id) || !unit.lessonResources?.[id]?.length) continue;
         links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
       }
       links.push(unitLink(unit.number + ' Synthesis', unit.synthesis?.route || 'unit' + unitNumber + '-synthesis.html'));

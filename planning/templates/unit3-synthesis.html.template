@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Unit 3 Synthesis · Civil Liberties and Civil Rights</title>
+<title>Unit 3 Synthesis · Liberty and Justice for All?</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="styles-design-system.css?v=material-fonts">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
@@ -16,13 +16,21 @@
 <section class="opening" aria-labelledby="title">
   <div class="opening-copy">
     <p class="label">Unit 3 Synthesis</p>
-    <h1 id="title"><em>Civil Liberties and Civil Rights</em></h1>
-    <div class="essential-question"><p class="label">Essential question</p><p class="eq"><!-- Confirmed unit essential question --></p></div>
+    <h1 id="title"><em>Liberty and Justice for All?</em></h1>
+    <div class="essential-question"><p class="label">Essential question</p><p class="eq">How does the Constitution protect individual freedom, and how have people used it to demand equal treatment?</p></div>
   </div>
   <nav class="primary-materials" aria-label="Study Map &amp; Slides">
     <a class="material notes" aria-disabled="true" data-slot="map"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#map"></use></svg><span class="material-title">Synthesis Study Map</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
     <a class="material slides" aria-disabled="true" data-slot="slides"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#slides"></use></svg><span class="material-title">Synthesis Slides</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
   </nav>
+</section>
+<section class="supporting" aria-labelledby="connections">
+  <h2 id="connections">A protest for equal treatment</h2>
+  <div>
+    <p><strong>POWER</strong> · People speak and assemble to demand equal treatment.</p>
+    <p><strong>CHECKS</strong> · Courts can uphold a restriction on a protest or strike it down if it violates the Constitution.</p>
+    <p><strong>ACCESS</strong> · Organizers bring lawsuits and press lawmakers to change the law.</p>
+  </div>
 </section>
 <section class="supporting" aria-labelledby="across-title">
   <div class="section-heading"><h2 id="across-title">Across Unit 3</h2></div>
@@ -34,6 +42,8 @@
 <section class="supporting" aria-labelledby="readings-title">
   <div class="section-heading"><h2 id="readings-title">Required Readings</h2></div>
   <div class="activity-links synthesis-readings">
+    <a href="docs/constitution.html"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#doc"></use></svg><h3>U.S. Constitution</h3><p>Bill of Rights and Fourteenth Amendment</p></a>
+    <a href="docs/letter-birmingham-jail.html"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#doc"></use></svg><h3>Letter from Birmingham Jail</h3><p>Martin Luther King Jr.</p></a>
     <a href="foundational-documents.html#unit-3">
       <svg viewBox="0 0 64 56" aria-hidden="true"><path d="M14 4h37a6 6 0 0 1 0 12h-6m6-12a6 6 0 0 0-6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1 0-12h29a6 6 0 0 0 0 12M9 40V10a6 6 0 0 1 5-6M17 14h20M17 20h20M17 26h14"/><path class="accent" d="m26 34 3-4 2 4 3-2h4"/></svg>
       <h3>Foundational Documents</h3>

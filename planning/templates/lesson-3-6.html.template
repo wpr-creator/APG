@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Lesson 3.6 · The Right to Be Left Alone</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="styles-design-system.css?v=material-fonts">
+<link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
+
+<link rel="stylesheet" href="course-header.css?v=two-unit-menus"><link rel="stylesheet" href="course-arrows.css?v=20261103"><link rel="stylesheet" href="course-motion.css?v=unit-paper"><script src="course-data.js?v=unit-syn" defer></script><script src="course-header.js?v=two-unit-menus" defer></script><script src="lesson-resources.js" defer></script><script src="course-arrows.js?v=20261103" defer></script>
+<link rel="stylesheet" href="lesson-links.css">
+</head>
+<body data-unit="gov-3" data-lesson="3.6">
+<a class="skip" href="#main">Skip to lesson</a>
+<main id="main">
+<section class="opening" aria-labelledby="title">
+  <div class="opening-copy">
+    <p class="label">Lesson 3.6 · AP Topic 3.9</p>
+    <h1 id="title">The Right to Be Left Alone</h1>
+    <p>Privacy and substantive due process</p>
+    <div class="essential-question"><p class="label">Essential question</p><p class="eq"><!-- Exact EQ from confirmed notes --></p></div>
+  </div>
+  <nav class="primary-materials" aria-label="Notes &amp; Slides">
+    <a class="material notes" aria-disabled="true" data-slot="notes"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#notes"></use></svg><span class="material-title">Guided Notes</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
+    <a class="material slides" aria-disabled="true" data-slot="slides"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#slides"></use></svg><span class="material-title">Lesson Slides</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
+  </nav>
+</section>
+<section class="supporting" aria-labelledby="reading-title">
+  <div class="section-heading"><h2 id="reading-title">Readings</h2><p>Compare how the Court addressed privacy in Griswold, Roe, and Dobbs. These examples are outside the required case list.</p></div>
+  <div class="activity-links">
+    <a href="docs/bill-of-rights.html"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#doc"></use></svg><span class="resource-type">Constitutional text</span><h3>Bill of Rights</h3><p>Fifth and Ninth Amendments</p><span class="arrow" aria-hidden="true">→</span></a>
+    <a href="docs/constitution.html#amendments"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#doc"></use></svg><span class="resource-type">Constitutional text</span><h3>Fourteenth Amendment</h3><p>Section 1 · Due Process Clause</p><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="supporting" aria-labelledby="practice-title">
+  <div class="section-heading"><h2 id="practice-title">Practice</h2></div>
+  <div class="activity-links">
+    <a aria-disabled="true" data-slot="practice"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#practice"></use></svg><h3>Concept Practice</h3><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main></body></html>

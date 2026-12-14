@@ -21,16 +21,19 @@
     <img class="unit-opening-art" src="assets/unit-art/unit-3.svg" width="180" height="140" alt="">
     <p class="label">AP GOVERNMENT / UNIT 3</p>
     <h1>Civil Liberties<br><em>and Civil Rights</em></h1>
+    <p class="eq">How does the Constitution protect individual freedom, and how have people used it to demand equal treatment?</p>
   </header>
   <div class="unit-workspace unit-workspace-single">
     <section class="lesson-index" aria-labelledby="lessons-title">
       <div class="index-heading"><h2 id="lessons-title">Lessons</h2></div>
-    <div class="lesson-row"><span class="lesson-no">3.1</span><div><h3>First Amendment Freedoms</h3></div></div>
-    <div class="lesson-row"><span class="lesson-no">3.2</span><div><h3>Rights of the Accused</h3></div></div>
-    <div class="lesson-row"><span class="lesson-no">3.3</span><div><h3>Privacy and the Second Amendment</h3></div></div>
-    <div class="lesson-row"><span class="lesson-no">3.4</span><div><h3>Equal Protection</h3></div></div>
-    <div class="lesson-row"><span class="lesson-no">3.5</span><div><h3>Required Cases</h3></div></div>
-      <div class="lesson-row" data-unit-synthesis="SYN" data-synthesis-route="unit3-synthesis.html"><span class="lesson-no" aria-hidden="true">SYN</span><div><h3>Civil Liberties and Civil Rights</h3><p>Unit Synthesis</p></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.1</span><div><h3>We the People, Protected</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.2</span><div><h3>A Wall of Separation?</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.3</span><div><h3>The Price of Free Speech</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.4</span><div><h3>The Right to Bear Arms</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.5</span><div><h3>Innocent Until Proven Guilty</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.6</span><div><h3>The Right to Be Left Alone</h3></div></div>
+    <div class="lesson-row"><span class="lesson-no">3.7</span><div><h3>Equal Justice Under Law</h3></div></div>
+      <div class="lesson-row" data-unit-synthesis="SYN" data-synthesis-route="unit3-synthesis.html"><span class="lesson-no" aria-hidden="true">SYN</span><div><h3>Liberty and Justice for All?</h3><p>Unit Synthesis</p></div></div>
     </section>
   </div>
 </main>

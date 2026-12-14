@@ -172,15 +172,55 @@ window.COURSE_DATA = {
     },
     {
       id: "gov-3", number: "Unit 3", title: "Civil Liberties and Civil Rights",
-      question: "How should government balance freedom and order?",
+      question: "How does the Constitution protect individual freedom, and how have people used it to demand equal treatment?",
       standards: "AP Unit Weight · 13–18%",
       lessons: [
-        ["First Amendment Freedoms", "When may government limit expression or religion?", "AP Topics 3.2–3.5", "Apply speech, press, assembly, establishment, and free-exercise doctrine.", "Use precedent to decide a rights claim"],
-        ["Rights of the Accused", "What makes a criminal process fair?", "AP Topics 3.6–3.8", "Examine search, counsel, self-incrimination, due process, and incorporation.", "Apply a procedural protection to a scenario"],
-        ["Privacy and the Second Amendment", "Which rights protect personal autonomy?", "AP Topics 3.9–3.10", "Analyze privacy and individual gun-rights doctrine.", "Compare competing constitutional claims"],
-        ["Equal Protection", "How has the Constitution addressed discrimination?", "AP Topics 3.11–3.13", "Trace civil-rights movements and levels of scrutiny.", "Explain how government classifications are evaluated"],
-        ["Required Cases", "How does precedent change constitutional meaning?", "AP Unit 3 Cases", "Compare facts, holdings, reasoning, and constitutional clauses across required cases.", "Connect one required case to a new situation"]
+        ["We the People, Protected", "", "AP Topics 3.1, 3.7", "Civil liberties, civil rights, the Bill of Rights, and selective incorporation", ""],
+        ["A Wall of Separation?", "", "AP Topics 3.2", "Establishment and free exercise of religion", ""],
+        ["The Price of Free Speech", "", "AP Topics 3.3–3.4", "Freedom of speech, press, assembly, and petition", ""],
+        ["The Right to Bear Arms", "", "AP Topics 3.5–3.7", "The Second Amendment, public safety, and selective incorporation", ""],
+        ["Innocent Until Proven Guilty", "", "AP Topics 3.6, 3.8", "The Fourth, Fifth, Sixth, and Eighth Amendments and procedural due process", ""],
+        ["The Right to Be Left Alone", "", "AP Topics 3.9", "Privacy and substantive due process", ""],
+        ["Equal Justice Under Law", "", "AP Topics 3.10–3.13", "Equal protection, social movements, government responses, and affirmative action", ""]
       ],
+      lessonTitles: [["3.1", "We the People, Protected"], ["3.2", "A Wall of Separation?"], ["3.3", "The Price of Free Speech"], ["3.4", "The Right to Bear Arms"], ["3.5", "Innocent Until Proven Guilty"], ["3.6", "The Right to Be Left Alone"], ["3.7", "Equal Justice Under Law"]],
+      lessonResources: {
+        "3.1": [
+          {"id": "u3-301-reading-1", "title": "U.S. Constitution", "url": "docs/constitution.html"},
+          {"id": "u3-301-reading-2", "title": "Bill of Rights", "url": "docs/bill-of-rights.html"},
+          {"id": "u3-301-reading-3", "title": "Fourteenth Amendment", "url": "docs/constitution.html#amendments"},
+          {"id": "u3-301-reading-4", "title": "McDonald v. Chicago", "url": "cases/mcdonald-v-chicago.html"}
+        ],
+        "3.2": [
+          {"id": "u3-302-reading-1", "title": "Engel v. Vitale", "url": "cases/engel-v-vitale.html"},
+          {"id": "u3-302-reading-2", "title": "Wisconsin v. Yoder", "url": "cases/wisconsin-v-yoder.html"}
+        ],
+        "3.3": [
+          {"id": "u3-303-reading-1", "title": "Schenck v. United States", "url": "cases/schenck-v-us.html"},
+          {"id": "u3-303-reading-2", "title": "Tinker v. Des Moines", "url": "cases/tinker-v-des-moines.html"},
+          {"id": "u3-303-reading-3", "title": "New York Times Co. v. United States", "url": "cases/nyt-v-us.html"}
+        ],
+        "3.4": [
+          {"id": "u3-304-reading-1", "title": "Second Amendment", "url": "docs/bill-of-rights.html"},
+          {"id": "u3-304-reading-2", "title": "Fourteenth Amendment", "url": "docs/constitution.html#amendments"},
+          {"id": "u3-304-reading-3", "title": "McDonald v. Chicago", "url": "cases/mcdonald-v-chicago.html"}
+        ],
+        "3.5": [
+          {"id": "u3-305-reading-1", "title": "Bill of Rights", "url": "docs/bill-of-rights.html"},
+          {"id": "u3-305-reading-2", "title": "Fourteenth Amendment", "url": "docs/constitution.html#amendments"},
+          {"id": "u3-305-reading-3", "title": "Gideon v. Wainwright", "url": "cases/gideon-v-wainwright.html"}
+        ],
+        "3.6": [
+          {"id": "u3-306-reading-1", "title": "Bill of Rights", "url": "docs/bill-of-rights.html"},
+          {"id": "u3-306-reading-2", "title": "Fourteenth Amendment", "url": "docs/constitution.html#amendments"}
+        ],
+        "3.7": [
+          {"id": "u3-307-reading-1", "title": "Fourteenth Amendment", "url": "docs/constitution.html#amendments"},
+          {"id": "u3-307-reading-2", "title": "Brown v. Board of Education", "url": "cases/brown-v-board.html"},
+          {"id": "u3-307-reading-3", "title": "Letter from Birmingham Jail", "url": "docs/letter-birmingham-jail.html"}
+        ]
+      },
+      synthesis: {title: "Liberty and Justice for All?", route: "unit3-synthesis.html"},
       resources: [
         { id: "ap-u3-overview", lesson: "UNIT 3 COURSE HUB", title: "UNIT 3 OVERVIEW", url: "unit3.html" },
         { id: "ap-u3-documents", lesson: "FOUNDATIONAL DOCUMENTS", title: "UNIT 3 DOCUMENTS", url: "unit3-docs.html" },

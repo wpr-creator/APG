@@ -28,7 +28,7 @@ const lessons = Object.entries(shortcuts).map(([id, refs]) => {
  return {id, unit, title, practice};
 });
 const entries = [];
-for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.html$/.test(name) || /^lesson-[1-5]-[1-5]\.html$/.test(name))) {
+for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.html$/.test(name) || /^lesson-[1-5]-[1-9]\.html$/.test(name))) {
  const html = fs.readFileSync(path.join(root,file),'utf8');
  if (/http-equiv=["']refresh/i.test(html)) continue;
  const syn = file.match(/^unit([1-5])-synthesis/);
