@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="notes" viewBox="0 0 64 56"><path d="M12 4h39v48H12zM18 4v48M8 12h8M8 23h8M8 34h8M8 45h8M25 15h18M25 23h18M25 31h12"/><path stroke="#a9442e" d="M26 40l3 3 7-7"/></symbol>
+  <symbol id="slides" viewBox="0 0 64 56"><path d="M5 6h54v5H5zM9 11v27h46V11M32 38v13m-11 0 11-9 11 9"/><path stroke="#a9442e" d="M27 18v13l11-7z"/></symbol>
+  <symbol id="map" viewBox="0 0 64 56"><path d="M5 12l18-7 18 7 18-7v39l-18 7-18-7-18 7zM23 5v39m18-32v39"/><path stroke="#a9442e" d="M12 34l7-10 14 7 13-11m0-4 7 7m0-7-7 7"/></symbol>
+  <symbol id="practice" viewBox="0 0 64 56"><path d="M23 8H12v44h40V8H41M23 4h18v9H23zM31 23h13M31 33h13M31 43h13"/><path stroke="#a9442e" d="M18 22l3 3 5-6M18 32l3 3 5-6M18 42l3 3 5-6"/></symbol>
+  <symbol id="rubric" viewBox="0 0 64 56"><path d="M10 5h44v46H10zM10 16h44M10 28h44M10 40h44M38 16v35M16 22h15M16 34h15M16 46h15"/><path stroke="#a9442e" d="M42 22l3 3 5-6M42 34l3 3 5-6"/></symbol>
+  <symbol id="triangle" viewBox="0 0 64 56"><path d="M28 15 11 41m6 5h30m6-5L36 15M32 4a6 6 0 1 0 .1 0M10 40a6 6 0 1 0 .1 0M54 40a6 6 0 1 0 .1 0"/><path stroke="#a9442e" d="M32 24v9m-7 4 7-4 7 4"/></symbol>
+  <symbol id="balance" viewBox="0 0 64 56"><path d="M32 6v43M18 51h28M6 15h52M14 15 4 36h20L14 15m36 0L40 36h20L50 15M4 36q10 13 20 0m16 0q10 13 20 0"/><path stroke="#a9442e" d="M27 7l5-4 5 4"/></symbol>
+  <symbol id="recall" viewBox="0 0 64 56"><path d="M12 15h43v34H12zM6 36 2 9l40-6 1 7M21 39h25"/><path stroke="#a9442e" d="M29 26a5 4 0 1 1 7 4l-2 2m0 3h.2"/></symbol>
+  <symbol id="game" viewBox="0 0 64 56"><path d="M18 13h28q9 0 11 12l4 18q-1 11-10 4l-9-10H22l-9 10Q4 54 3 43l4-18q2-12 11-12ZM32 13V7h9V3M14 25h12m-6-6v12"/><path stroke="#a9442e" d="M43 28h2m3-6h2"/></symbol>
+  <symbol id="frames" viewBox="0 0 64 56"><path d="M5 6h54v44H5zM32 6v44M5 28h54M12 16h13m-13 5h8M40 35v8m6-5v5m6-9v9"/><path stroke="#a9442e" d="M12 40l5 4 8-10M40 16h12"/></symbol>
+  <symbol id="money" viewBox="0 0 64 56"><path d="M5 9h54v33H5zM10 47h44M15 52h34M32 14a11 11 0 1 0 .1 0M11 25h4m34 0h4"/><path stroke="#a9442e" d="M35 20h-5q-5 0-1 5l6 1q4 5-1 5h-6m4-13v15"/></symbol>
+  <symbol id="file" viewBox="0 0 64 56"><path d="M13 4h26l12 12v36H13zM39 4v13h12M21 24h22M21 31h22M21 38h13"/><path stroke="#a9442e" d="M33 46l4-4 3 3 5-3"/></symbol>
+  <symbol id="briefcase" viewBox="0 0 64 56"><path d="M5 16h54v33H5zM23 16V7h18v9M5 24l12 8h11m8 0h11l12-8"/><path stroke="#a9442e" d="M28 28h8v9h-8z"/></symbol>
+  <symbol id="flow" viewBox="0 0 64 56"><path d="M4 5h22v13H4zM38 38h22v13H38zM33 11h16v20m-6-6 6 6 6-6M31 45H15V25m-6 6 6-6 6 6"/><path stroke="#a9442e" d="M11 12h8m26 33h8"/></symbol>
+  <symbol id="doc" viewBox="0 0 64 56"><path d="M14 4h37a6 6 0 0 1 0 12h-6m6-12a6 6 0 0 0-6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1 0-12h29a6 6 0 0 0 0 12M9 40V10a6 6 0 0 1 5-6M17 14h20M17 20h20M17 26h14"/><path stroke="#a9442e" d="m26 34 3-4 2 4 3-2h4"/></symbol>
+  <symbol id="court" viewBox="0 0 64 56"><path d="M3 19 32 4l29 15H3Zm4 4h50M11 27v16m8-16v16m9-16v16m8-16v16m9-16v16m8-16v16M7 47h50M3 52h58"/><path stroke="#a9442e" d="M28 13h8"/></symbol>
+</svg>

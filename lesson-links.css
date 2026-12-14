@@ -1,0 +1,89 @@
+/* Shared lesson and synthesis links. Separate neighbors without enclosing them. */
+body main#main :is(.primary-materials,.activity-links) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  align-self:center;
+}
+body main#main :is(.primary-materials,.activity-links) > a {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ink);
+  box-shadow:none;
+  transform:none;
+  text-decoration:none;
+}
+body main#main :is(.primary-materials,.activity-links) > a:nth-of-type(odd):not(:last-of-type) {
+  border-right:1px solid var(--line);
+  padding-right:24px;
+}
+body main#main :is(.primary-materials,.activity-links) > a:nth-of-type(n+3) {
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+body main#main :is(.primary-materials,.activity-links) > a:is(:hover,:focus-visible) {
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+}
+body main#main :is(.primary-materials,.activity-links) > a:focus-visible {
+  outline:2px solid var(--teal);
+  outline-offset:5px;
+}
+body main#main a .lesson-icon {
+  display:block;
+  width:58px;
+  height:51px;
+  flex:none;
+  fill:none;
+  stroke:var(--teal);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+body main#main .primary-materials .material-top {display:none}
+body main#main .primary-materials .material-title,
+body main#main .activity-links a h3 {
+  font-size:var(--type-size-card);
+  line-height:1.1;
+  padding:0;
+  margin:12px 0 0;
+  overflow-wrap:anywhere;
+}
+body main#main .primary-materials .material-title br {display:none}
+body main#main .primary-materials a:hover .material-title {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+body main#main .primary-materials .material-action {
+  padding:0;
+  border:none;
+  margin:14px 0 0;
+  color:var(--teal);
+  align-items:center;
+}
+body main#main .activity-links a .resource-type {margin-top:10px;padding:0;color:var(--rust)}
+body main#main .activity-links a .resource-type + h3 {margin-top:5px}
+body main#main .activity-links a p {margin:9px 0 0;max-width:36ch}
+body main#main .activity-links a strong {padding-top:16px}
+body main#main .activity-links a .arrow {top:12px;right:22px;bottom:auto;color:var(--teal)}
+body main#main .activity-links a:nth-of-type(n+3) .arrow {top:32px}
+@media(min-width:1150px){
+  body[data-unit-synthesis] main#main .activity-links.across-branches:has(>a:nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  body main#main .activity-links.across-branches:has(>a:nth-child(3)) > a:nth-child(2) {border-right:1px solid var(--line);padding-right:24px}
+  body main#main .activity-links.across-branches > a:nth-child(3) {padding-top:0;border-top:0}
+  body main#main .activity-links.across-branches > a:nth-child(3) .arrow {top:12px}
+}
+@media(max-width:650px){
+  body main#main .supporting .activity-links {grid-template-columns:1fr;gap:18px}
+  body main#main .supporting .activity-links > a:nth-of-type(odd) {border-right:0;padding-right:0}
+  body main#main .supporting .activity-links > a + a {border-top:1px solid var(--line);padding-top:18px}
+  body main#main .supporting .activity-links > a + a .arrow {top:30px}
+  body main#main .primary-materials {gap:14px}
+  body main#main .primary-materials .material-title {font-size:clamp(22px,6vw,28px)}
+  body main#main .primary-materials .material-action {letter-spacing:0}
+}
