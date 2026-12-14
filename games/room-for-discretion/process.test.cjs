@@ -3,7 +3,7 @@ const M=require('./process.js'),old=require('./case.js'),B=require('./basics.js'
 test('signed bill is context and the first decision belongs to the agency',()=>{
  A.match(M.opening,/Congress passes a bill.*president signs.*agency/);
  A.equal(M.question(M.initial()).term,'DELEGATED AUTHORITY');
- A.deepEqual(M.rooms.map(r=>r.id),['delegation','discretion','draft','proposal','comments','revision','final','practice','check','enforce']);
+ A.deepEqual(M.rooms.map(r=>r.id),['delegation','grant','discretion','choice','rulemaking','draft','proposal','draftLimit','comments','revision','final','binding','practice','training','enforce','remedy']);
  A.doesNotMatch(JSON.stringify([M.rooms,M.report]),/FDA|vape|GSA|compliance monitoring|fine\b|inspection/i);
 });
 test('the ribbon and notebook follow the same five steps through mistakes and reloads',()=>{
@@ -34,4 +34,22 @@ test('older reports and completion dates are preserved, partial work resumes in 
  A.ok(migrated.legacyReport&&migrated.complete);
  A.deepEqual(migrated.earlierWork.reportWords,prior.reportWords);
  A.deepEqual(B.completedRoutes(migrated),prior.completedRoutes);
+});
+test('each term is followed by a new situation in its own room at the same stage',()=>{
+ A.equal(M.rooms.length,16);
+ for(let i=0;i<16;i+=2){
+  const [recall,apply]=M.rooms.slice(i,i+2);
+  A.equal(recall.application,false);A.equal(apply.application,true);
+  A.equal(recall.term,apply.term);A.equal(recall.stage,apply.stage);
+  A.notEqual(recall.art,apply.art);
+  A.equal(recall.options[0].label,recall.term);
+  A.ok(apply.options[0].reply.includes(recall.term));
+ }
+});
+test('ten-question saves keep their notebook, prior completion and next topic',()=>{
+ const state={...M.initial(23),version:3,index:4,solved:['delegation','discretion','draft','proposal']};
+ A.equal(M.question(M.restore(state)).id,'comments');
+ const notebook=M.restore({...state,index:10,order:[0,1,2,3,4],orderPassed:true,reportOpen:true});
+ A.equal(notebook.index,16);A.ok(notebook.reportOpen);
+ A.ok(M.restore({...state,index:10,complete:true}).complete);
 });

@@ -6,7 +6,7 @@ Signed-in play uses the existing Game Progress checkpoint for room-for-discretio
 
 ## Current route — From Bill to Rule
 
-process.js supplies ten agency questions in fixed order. Congress passes a bill and the president signs it as context above the first question. The five-step sort and illustrated report follow. No adaptive detours. The Basics is independent vocabulary practice. Keep the existing full-case milestone key. case.js supplies shared definitions, save compatibility and historical test coverage. The earlier 38-question route is superseded.
+process.js supplies eight term questions paired with eight applications in fixed order. Congress passes a bill and the president signs it as context above the first question. The five-step sort and illustrated report follow. No adaptive detours. The Basics is independent vocabulary practice. Keep the existing full-case milestone key. case.js supplies shared definitions, save compatibility and historical test coverage. The earlier 38-question route is superseded.
 
 ## Previous December 14 classroom route
 

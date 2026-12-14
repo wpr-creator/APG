@@ -138,7 +138,7 @@ function render(animateRoom=false){
  $('conceptNote').textContent=s.index===0?M.opening:'';
  $('chapter').textContent=room.wing;
  $('speech').hidden=false;
- $('speaker').textContent=room.speaker+' · '+(s.index+1)+' of '+M.rooms.length;
+ $('speaker').textContent=room.speaker+(room.application?' · Apply it':'')+' · '+(s.index+1)+' of '+M.rooms.length;
  $('speechText').innerHTML=teach(question.line);
  $('responseArea').hidden=false;
 
@@ -299,7 +299,7 @@ function renderCertificate(){$('certificate').classList.remove('just-filed');$('
  (s.legacyReport?M.legacyRows:M.report).forEach((r,i)=>{const p=document.createElement('p');p.innerHTML=esc(r[1])+'<strong>'+esc(s.legacyReport?s.earlierWork.reportWords[i]:s.reportWords[i])+'</strong>'+esc(r[3]);e.append(p);});
  if(!e.hidden)e.scrollIntoView({block:'nearest'});
  }for(const value of [s.reflections?.choice,s.reflections?.check].filter(Boolean)){const p=document.createElement('p');p.textContent=value;e.append(p);}cue('paper');};updateProgress();}
-$('fileButton').onclick=()=>{startAudio();cue('paper');$('caseHistory').innerHTML=s.solved.map(id=>{const r=M.rooms.find(x=>x.id===id);return '<section class="case-entry"><h3>'+esc(r.wing)+'</h3><p>'+teach(s.answers[id]||'Completed')+'</p></section>';}).join('');$('caseFile').showModal();};$('closeFile').onclick=()=>$('caseFile').close();
+$('fileButton').onclick=()=>{startAudio();cue('paper');$('caseHistory').innerHTML=s.solved.filter(id=>s.answers[id]).map(id=>{const r=M.rooms.find(x=>x.id===id);return '<section class="case-entry"><h3>'+esc(r.wing)+' · '+teach(r.term)+'</h3><p>'+teach(s.answers[id]||'Completed')+'</p></section>';}).join('');$('caseFile').showModal();};$('closeFile').onclick=()=>$('caseFile').close();
 const B=window.DiscretionBasics;
 function openCase(fresh){
  startAudio();

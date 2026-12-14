@@ -11,43 +11,71 @@ const rooms=[
  'What do we call the power Congress gave our agency through this law?',
  'DELEGATED AUTHORITY','Congress gives an agency the legal power to carry out a specific job.',
  'DISCRETIONARY AUTHORITY','CONGRESSIONAL OVERSIGHT','Congress gave the agency power to act. The agency hasn’t chosen the details yet.'),
+ step(0,'grant','hearing','Committee counsel',
+ 'A safety agency needs legal power to set workplace standards. Which action gives it that power?',
+ 'A law gives the agency that job','DELEGATED AUTHORITY comes from the law. A hearing or a presidential priority alone cannot give the agency a new legal power.',
+ 'A committee holds a safety hearing','The president prioritizes safety','Which action changes what the agency is legally allowed to do?'),
  step(1,'discretion','directory','Agency director',
  'A law sets a goal but leaves the details open. What lets the agency choose those details?',
  'DISCRETIONARY AUTHORITY','The agency can choose how to meet the goal within the limits Congress set.',
  'DELEGATED AUTHORITY','JUDICIAL REVIEW','Focus on the agency’s freedom to choose how to do the job.'),
- step(1,'draft','publication','Staff researcher',
- 'An agency needs a new rule to carry out a law. What should it do before asking the public for feedback?',
- 'Study the issue and draft a rule','The agency uses research to decide what to propose and why.',
- 'Publish the final rule right away','Require everyone to follow the draft','People need a draft to read before they can suggest changes.'),
+ step(1,'choice','legal','Agency lawyer',
+ 'A law requires companies to report accidents but leaves the deadline open. What can the agency decide?',
+ 'How soon reports are due','Choosing a deadline uses DISCRETIONARY AUTHORITY. The agency still has to require reports.',
+ 'Whether reports are required','Whether to repeal the law','Congress already decided that companies must report accidents. What detail is still open?'),
+ step(1,'rulemaking','publication','Policy adviser',
+ 'What is the whole process an agency uses to develop and issue rules under a law?',
+ 'RULEMAKING','The agency researches a problem, proposes a rule, considers feedback and issues a final rule.',
+ 'IMPLEMENTATION','ENFORCEMENT','The agency is developing requirements. It is too early to enforce them.'),
+ step(1,'draft','directory','Staff researcher',
+ 'Congress calls for safer equipment. Which agency action is part of writing a new rule?',
+ 'Study injuries and draft a safety standard','Research and drafting are part of RULEMAKING. Training and enforcing deal with rules already in place.',
+ 'Train employers to follow an existing standard','Order a factory to correct a proven violation','Look for the action that creates a new requirement.'),
  step(1,'proposal','press','Publication clerk',
  'An agency publishes a draft in the Federal Register so people can respond. What is this draft called?',
  'PROPOSED RULE','The agency is showing what it wants to require. The draft is still open to changes.',
  'REGULATION','PUBLIC COMMENTS','Look for the name of the draft, before the rule is final.'),
+ step(1,'draftLimit','legal','Agency lawyer',
+ 'An agency has only proposed a new deadline. A business misses that date. Can the agency punish it under the proposal?',
+ 'No. The deadline is still a draft.','A PROPOSED RULE gives people a chance to respond. Publishing a draft alone creates no new duty.',
+ 'Yes. The agency published the date.','Yes. The business knew about the draft.','Has the proposed deadline become a binding requirement yet?'),
  step(2,'comments','public','Public feedback desk',
  'An agency invites feedback on a proposed rule. People send suggestions through Regulations.gov. What are those responses called?',
  'PUBLIC COMMENTS','Anyone can share evidence, point out problems or suggest a change.',
  'CONGRESSIONAL OVERSIGHT','JUDICIAL REVIEW','These suggestions come from people responding to a draft.'),
  step(2,'revision','meeting','Policy adviser',
- 'People have sent feedback on a proposed rule. What should the agency do next?',
- 'Weigh the evidence and revise if needed','The agency explains why it kept or changed the proposal. Comments are evidence, not votes.',
+ 'A thousand messages support a draft. One engineer shows a safety flaw. What should the agency do?',
+ 'Weigh the evidence and revise if needed','PUBLIC COMMENTS are not votes. One well-supported concern can justify a change even when most people like the draft.',
  'Adopt whichever idea gets the most votes','Ask Congress to pass the draft as a new law','The agency must consider the reasons people give. This is not an election.'),
  step(3,'final','press','Publication clerk',
  'After considering public input, an agency publishes a final rule under a law. What do we call that rule?',
  'REGULATION','A regulation sets requirements. The process of developing it is called RULEMAKING.',
  'PROPOSED RULE','RULEMAKING','Choose the finished rule itself, not the process used to write it.'),
+ step(3,'binding','publication','Records clerk',
+ 'A school needs to know which safety requirement it must follow today. Which document should it use?',
+ 'The final rule that applies today','A REGULATION can create a binding requirement. A draft or a suggestion cannot do that on its own.',
+ 'The draft circulated for public feedback','A recommendation from a hearing','Which document actually sets a requirement for the school?'),
  step(3,'practice','personnel','Training officer',
  'The final rule is published. The agency trains staff and explains what people must do. What is this stage called?',
  'IMPLEMENTATION','The agency puts the rule into practice so people can follow it.',
  'ENFORCEMENT','RULEMAKING','The rule is already written. Staff are getting it working.'),
- step(4,'check','legal','Agency lawyer',
- 'A rule now applies. Someone reports a possible violation. What should the agency do first?',
- 'Check the facts against the rule','A report is a reason to check. It does not prove anyone broke the rule.',
- 'Order a correction based on the report','Ask Congress to rewrite the rule','Find out whether the rule was actually broken.'),
- step(4,'enforce','directory','Agency director',
+ step(3,'training','broadcast','Training supervisor',
+ 'A new rule requires emergency announcements in two languages. Which action puts the rule into practice?',
+ 'Train staff to record both versions','Training helps staff carry out the rule. That is IMPLEMENTATION.',
+ 'Invite suggestions on a proposed change','Ask Congress to expand the program','The rule is final. What helps people carry it out?'),
+ step(4,'enforce','legal','Agency director',
  'An agency confirms that someone broke a rule and orders them to fix it. What is that action called?',
  'ENFORCEMENT','Once a violation is confirmed, the agency can require a correction if the law allows it.',
- 'IMPLEMENTATION','RULEMAKING','The rule is in place. The agency is responding to a proven violation.')
+ 'IMPLEMENTATION','RULEMAKING','The rule is in place. The agency is responding to a proven violation.'),
+ step(4,'remedy','directory','Agency director',
+ 'A law lets an agency order repairs. It confirms a factory broke a safety rule. Which action uses that power?',
+ 'Require the factory to fix the problem','Ordering a repair is ENFORCEMENT. Checking the facts comes first. A penalty is not automatic.',
+ 'Ask the factory for additional records','Publish a draft of a new safety rule','The agency already confirmed the violation. Which action requires a fix?')
 ];
+rooms.forEach((room,i)=>{
+ room.application=i%2===1;
+ if(room.application)room.term=rooms[i-1].term;
+});
 const concepts=previous.concepts;
 const report=[
  [0,'Congress passes a bill and the president signs it. The law gives the agency ','DELEGATED AUTHORITY','.','Which power comes from the law?'],
@@ -59,22 +87,30 @@ const report=[
  ['Presidential direction','The president sets priorities for executive agencies through a policy ','AGENDA','.','Which term describes policy priorities?'],
  ['Congressional checks','When a committee asks agency leaders to explain their work, it exercises ','CONGRESSIONAL OVERSIGHT','.','Which branch is checking agency performance?']
 ];
-function initial(seed){return {...previous.initial(seed),version:3,reportWords:[]};}
+function initial(seed){return {...previous.initial(seed),version:4,reportWords:[]};}
 function validate(s){
- if(s?.version!==3)return previous.validate(s);
- return Number.isInteger(s.index)&&s.index>=0&&s.index<=rooms.length&&Array.isArray(s.solved)&&s.solved.every(id=>rooms.some(r=>r.id===id));
+ if(![3,4].includes(s?.version))return previous.validate(s);
+ return Number.isInteger(s.index)&&s.index>=0&&s.index<=rooms.length&&Array.isArray(s.solved)&&s.solved.every(id=>(s.version===3&&id==="check")||rooms.some(r=>r.id===id));
 }
 function restore(old){
  if(!validate(old))return null;
- if(old.version===3)return old;
+ if(old.version===4)return old;
+ if(old.version===3){
+  const prior=['delegation','discretion','draft','proposal','comments','revision','final','practice','check','enforce'];
+  const index=old.complete||old.index>=prior.length?rooms.length:
+   (old.index===8?14:rooms.findIndex(r=>r.id===prior[old.index]));
+  const solved=rooms.slice(0,index).map(r=>r.id);
+  if(old.solved.includes(rooms[index]?.id))solved.push(rooms[index].id);
+  return {...old,version:4,index,solved};
+ }
  // Keep previous answers, milestones and notebook work. Resume at the first equivalent unfinished step.
  const s={...initial(old.seed),started:old.started,basics:old.basics,completedRoutes:old.completedRoutes,reflections:old.reflections||{choice:'',check:''},complete:!!old.complete,
   earlierWork:{solved:old.solved,answers:old.answers,recallAnswers:old.recallAnswers,reportWords:old.reportWords,order:old.order}};
  const done=old.complete||old.index===(old.version===1?32:previous.rooms.length);
- const equivalents=['law','details','research','proposal','comments','retest','final','implementation','inspection','finding'];
+ const equivalents=['law','law','details','details','research','research','proposal','proposal','comments','retest','final','final','implementation','implementation','finding','finding'];
  for(const [i,r] of rooms.entries()){
   if(!done&&!old.solved.includes(equivalents[i])&&!(i===0&&old.recallAnswers?.['law:DELEGATED AUTHORITY']))break;
-  s.solved.push(r.id);s.answers[r.id]=r.options[0].label;
+  s.solved.push(r.id);
  }
  s.index=s.solved.length;
  if(s.basics?.missed?.includes(10)){
