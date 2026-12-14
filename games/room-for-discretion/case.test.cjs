@@ -16,3 +16,12 @@ test('review adventure supports account checkpoints and guest play; bonus guard 
  A.match(game,/const guest=!progress.account/);A.match(game,/rfd-account-v1/);A.match(game,/rfd-guest-v1/);A.ok(!entry.includes('CLASS CHECK-IN'));A.ok(!entry.includes('launchChoices'));A.ok(!entry.includes('game-completion.js'));A.ok(!game.includes('recordClassroomCompletion'));A.match(entry,/<div id="playChoices">/);
  const old=fs.readFileSync(path.join(root,'games/bill-to-regulation/board-game.js'),'utf8');A.match(old,/if\(!GUEST&&!BONUS&&s.story.node==='end'/);
 });
+
+test('five steps connect executive priorities to carrying out a law',()=>{
+ A.deepEqual(M.stages,['Pass the law','Draft the rule','Review comments and revise','Apply the final rule','Check and fix violations']);
+ const action=id=>M.rooms.find(r=>r.id===id).options.find(o=>o.ok).label;
+ A.match(action('details'),/size of the warning/);
+ A.match(action('mission'),/online warnings/);
+ A.equal(action('finding'),'ENFORCEMENT');
+ A.match(action('correction'),/updated label/);
+});

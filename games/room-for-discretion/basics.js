@@ -13,9 +13,9 @@ const groups=[
    'Political patronage rewards political loyalty or service with jobs. The merit system rewards qualifications.']
  ],
  [
-  ['Delegated Authority','legal','In our fictional “six-seven” example, a law gives the General Services Administration (GSA) the power to carry out a ban in official announcements. What is that power called?',
+  ['Delegated Authority','legal','Congress gives GSA the power to ban a catchphrase in announcements. What is that power called?',
    'Delegated authority is the power the law gives an agency to do a job. Congress assigned this job to GSA.'],
-  ['Discretionary Authority','lab','GSA chooses how to detect the catchphrase. What gives it room to choose those details?',
+  ['Discretionary Authority','lab','The law leaves the details to GSA. What power lets GSA choose how to detect the phrase?',
    'Discretionary authority is the room a law leaves an agency to choose how to do its job.'],
   ['Rulemaking','publication','GSA tests recordings, publishes a draft and revises it. What process develops the rule?',
    'Rulemaking develops a regulation. A proposed rule is still a draft.'],
@@ -23,7 +23,7 @@ const groups=[
    'Public comments give an agency evidence and arguments. GSA can use the recording to fix the filter.']
  ],
  [
-  ['Regulation','press','GSA issues a final requirement that allows ordinary numbers but blocks the catchphrase. What is that requirement called?',
+  ['Regulation','press','GSA issues a final rule under the law. What do we call that rule?',
    'A regulation sets a requirement under a law. Rulemaking is how the agency develops it.'],
   ['Implementation','company','Staff train coworkers and replace recordings. What do we call putting a policy into practice?',
    'Implementation turns a law into action. Training staff is one way to make a rule work.'],
@@ -39,13 +39,13 @@ const groups=[
    'Congress uses the power of the purse to shape what agencies can do. The president can propose funding.'],
   ['Authorization','legal','Congress establishes a vehicle safety program and spells out what it can do. What is this called?',
    'An authorization creates or continues a program and defines its job.'],
-  ['Appropriation','budget','Which measure gives the program spending authority to hire more engineers?',
+  ['Appropriation','budget','What gives the program money to hire engineers?',
    'An appropriation gives spending authority. An authorization sets out what the program can do.']
  ],
  [
   ['Iron Triangle','triangle','A congressional committee, the Department of Agriculture and a farm interest group work together regularly. What relationship is this?',
    'An iron triangle has three regular partners. They share expertise, information and support.'],
-  ['Issue Network','meeting','Scientists, farmers, residents and officials form shifting alliances over water quality. What does this illustrate?',
+  ['Issue Network','meeting','Different groups join and leave a debate over water quality. Which term describes this changing group?',
    'An issue network brings more people into a policy debate. Alliances can change from one proposal to the next.']
  ]
 ];
