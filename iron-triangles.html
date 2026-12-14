@@ -8,16 +8,20 @@
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="iron-triangles.css?v=exchange3">
+<link rel="stylesheet" href="iron-triangles.css?v=projector1">
 <script defer src="course-data.js?v=unit-menu"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<script type="module" src="iron-triangles.js?v=exchange3"></script>
+<script type="module" src="iron-triangles.js?v=projector1"></script>
+<link rel="stylesheet" href="diagram-classroom.css?v=1">
+<script defer src="diagram-classroom.js?v=1"></script>
 </head>
 <body data-resource-lessons="2.1 2.4">
 <a class="skip" href="#main">Skip to the diagram</a>
 <main id="main" class="iron-page">
   <header class="iron-opening">
     <h1>Iron Triangles <span>&amp; Issue Networks</span></h1>
+<button class="course-toggle" aria-expanded="false">Course menu</button>
+<button class="reference-open" aria-haspopup="dialog">Reference</button>
   </header>
   <div class="iron-workspace">
     <div class="iron-toolbar">
@@ -83,13 +87,16 @@
       </aside>
     </div>
   </div>
-  <section class="iron-exchanges" aria-labelledby="exchange-title">
+  <dialog id="reference" aria-label="Diagram reference">
+<form method="dialog"><button>Close</button></form>
+<section class="iron-exchanges" aria-labelledby="exchange-title">
     <h2 id="exchange-title">What moves in each direction?</h2>
     <p>An <strong>iron triangle</strong> is an ongoing relationship among a congressional committee, a federal agency, and an interest group working in the same policy area.</p>
     <ol id="exchange-list"></ol>
     <p><strong>Explain one exchange.</strong> What does the sender give, and how might it change the way a law is carried out?</p>
   </section>
   <footer class="iron-source"><h2>Source</h2><a id="iron-source"></a> <a id="iron-photo-credit" hidden></a></footer>
+</dialog>
 </main>
 </body>
 </html>

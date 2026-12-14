@@ -1,0 +1,83 @@
+.course-toggle {display:none}
+#reference {width:min(94vw,1150px);max-height:90dvh;background:var(--paper,#f3f0e8);color:var(--ink);border:1px solid #809488;padding:20px}
+#reference::backdrop {background:#12342eb3}
+#reference form {text-align:right}
+#reference button,.iron-opening button {font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid #96aa9b;padding:7px 12px}
+@media screen and (min-width:950px) {
+ body:not(.course-open) :is(.preview-header,.resource-lesson-return) {display:none!important}
+ .course-toggle {display:block}
+ main:is(.powers,.iron-page) {width:min(97%,1660px);padding:0;margin:0 auto}
+ .powers-intro,.iron-opening {height:60px;display:flex;align-items:center;gap:10px;margin:0;padding:0}
+ .powers-intro h1,.iron-opening h1 {font-size:clamp(30px,3vw,44px);margin:0 auto 0 0}
+ .mode {margin:0}
+ .powers-workspace {padding:8px 0 0;grid-template-columns:minmax(0,1fr) 36%;gap:2vw}
+ .powers-workspace #branch-map,.powers-workspace.is-tracing #branch-map {height:calc(100dvh - 78px);max-height:1000px}
+ .powers-panel {align-self:center;font-size:clamp(18px,1.52vw,24px)}
+ .powers-panel h2 {margin:4px 0 8px}
+ #scenario-step p:not(.label),#scenario-summary {line-height:1.32}
+ #experiment {font-size:inherit}
+ #experiment:not(:empty){padding:3px 0}
+ #experiment div:has(+meter),#experiment div:has(+meter)+meter {display:inline-block;width:48%}
+ #experiment button {padding:4px 8px}
+ #powers-scenario .step-buttons button {font-size:clamp(16px,1.25vw,20px);padding:5px 8px}
+ .step-buttons {margin-top:5px}
+ .edge-caption {font-size:27px}
+ .map-edge .edge-line {stroke-width:5}
+ .iron-toolbar {padding:5px 8px;flex-wrap:nowrap}
+ .iron-toolbar select {max-width:22vw}
+ .iron-map-shell {grid-template-columns:minmax(0,1fr) 32%;font-size:clamp(18px,1.45vw,23px)}
+ #iron-figures {padding:0}
+ .iron-stage,.iron-network-view {max-width:1250px;padding:0 6px}
+ .iron-map,.iron-workspace.is-tracing .iron-map,.iron-network-map {height:clamp(440px,calc(100dvh - 120px),920px);min-height:0}
+ #iron-guide,#iron-inspector {padding:12px 14px}
+ #iron-inspector {padding-top:38px}
+ #iron-result p,#iron-guide p {line-height:1.33}
+ #iron-result button {padding:6px 0;line-height:1.22}
+ #iron-result h4 {margin:8px 0 2px}
+ #arrow-labels .iron-arrow-caption {font-size:clamp(17px,1.42vw,23px);max-width:15vw}
+ #arrow-labels .iron-arrow-number {font-size:23px}
+ .iron-map svg path[data-line] {stroke-width:3.4}
+ .iron-network-map {grid-template-rows:repeat(4,minmax(0,1fr));gap:0 2%}
+ #iron-network-actors li:nth-child(1){grid-area:1/2/3/3}
+ #iron-network-actors li:nth-child(2){grid-area:1/3/3/4}
+ #iron-network-actors li:nth-child(3){grid-area:3/3/5/4}
+ #iron-network-actors li:nth-child(4){grid-area:3/1/5/2}
+ #iron-network-actors li:nth-child(5){grid-area:1/1/3/2}
+ .iron-network-hub {grid-area:3/2/5/3;padding:4px}
+ .network-actor-heading {padding:2px;gap:3px}
+ .network-actor-heading h3 {font-size:clamp(18px,1.6vw,25px)}
+ .network-actor-heading strong {font-size:clamp(16px,1.3vw,20px);line-height:1.15}
+}
+@media screen and (min-width:950px) and (max-height:680px) {
+ .powers-intro,.iron-opening {height:52px}
+ .iron-map,.iron-workspace.is-tracing .iron-map,.iron-network-map {height:clamp(440px,calc(100dvh - 110px),570px)}
+ #iron-inspector {padding:35px 10px 4px}
+ #iron-result h3 {font-size:24px;margin-bottom:4px}
+ #iron-result button {padding:4px 0}
+ .actor .actor-mark {height:52px}
+ .network-actor-heading .actor-mark {height:42px}
+ .powers-panel h2 {font-size:26px}
+ #scenario-step h3 {font-size:22px}
+ #experiment {font-size:17px}
+}
+@media screen and (min-width:950px) {
+ /* Space each opposing pair along its own shaft, including two-line captions. */
+ .arrow-0 {left:32.4%;top:36%}
+ .arrow-1 {left:29.8%;top:54%}
+ .arrow-2 {left:68.3%;top:36%}
+ .arrow-3 {left:70.2%;top:54%}
+ .iron-toolbar:has(#example-actions[hidden]) #iron-case {max-width:42vw}
+ .iron-network-map path:nth-child(1){d:path('M300 285L300 95')}
+ .iron-network-map path:nth-child(2){d:path('M300 285L500 95')}
+ .iron-network-map path:nth-child(3){d:path('M300 285L100 95')}
+ .iron-network-map path:nth-child(4){d:path('M300 285L500 285')}
+ .iron-network-map path:nth-child(5){d:path('M300 285L100 285')}
+ .iron-network-hub {max-width:80%}
+ .network-actor-heading {width:94%;margin:auto}
+ .network-actor-heading .actor-badge {height:55px;width:55px}
+}
+@media screen and (min-width:950px) {
+ .arrow-4 {left:42%}
+ .arrow-5 {left:58%}
+ #arrow-labels :is(.arrow-4,.arrow-5) .iron-arrow-caption {max-width:16vw}
+}

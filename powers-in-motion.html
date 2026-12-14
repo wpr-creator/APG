@@ -8,16 +8,20 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="editorial-base.css">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="powers-in-motion.css?v=exchange3">
+<link rel="stylesheet" href="powers-in-motion.css?v=projector1">
 <script defer src="course-data.js?v=20261119-executive-branch-resource"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<script defer src="powers-in-motion.js?v=exchange3"></script>
+<script defer src="powers-in-motion.js?v=projector1"></script>
+<link rel="stylesheet" href="diagram-classroom.css?v=1">
+<script defer src="diagram-classroom.js?v=1"></script>
 </head>
 <body data-resource-lessons="2.1 2.3">
 <a class="skip" href="#main">Skip to diagram</a>
 <main id="main" class="powers">
 <header class="powers-intro">
 <h1>Powers in <em>Motion</em></h1>
+<button class="course-toggle" aria-expanded="false">Course menu</button>
+<button class="reference-open" aria-haspopup="dialog">Reference</button>
 <div class="mode"><button id="explore" aria-pressed="true">Explore</button><button id="notes" aria-pressed="false">Notes</button></div>
 <a class="unit-return" href="unit2.html?overview=1">Unit 2</a>
 </header>
@@ -49,11 +53,14 @@
 
 </section>
 </div>
+<dialog id="reference" aria-label="Diagram reference">
+<form method="dialog"><button>Close</button></form>
 <section class="powers-reference" aria-labelledby="checks-title">
 <h2 id="checks-title">Checks and balances</h2>
 <div id="scenario-list"></div>
 </section>
 <noscript><p>Enable JavaScript to explore the diagram, or read the <a href="docs/federalist-51.html">Federalist No. 51 guide</a>.</p></noscript>
+</dialog>
 </main>
 </body>
 </html>
