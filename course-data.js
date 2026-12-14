@@ -143,7 +143,7 @@ window.COURSE_DATA = {
         ],
         "2.6": [
           { id: "u2-206-study-map", title: "UNIT STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk" },
-          { id: "u2-206-lesson-slides", title: "2.6 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-26-interaction-among-the-branches/" },
+          { id: "u2-206-lesson-slides", title: "SYNTHESIS SLIDES", url: "https://slides.com/westonrogers/apg-26-among-the-branches" },
           { id: "u2-206-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
           { id: "u2-206-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
           { id: "u2-206-concept-practice", title: "Unit 2 Concept Practice", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },

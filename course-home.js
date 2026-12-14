@@ -40,12 +40,9 @@
       const focus = document.getElementById('current-focus');
       if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
       card.href = lessonUrl || unitUrl;
-      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? 'Open lesson' : 'Open unit';
+      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? lesson[0].endsWith('.6') ? 'Open synthesis' : 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
-      if (lessonUrl && window.APG_RENDER_LESSON_SHORTCUTS) {
-        void window.APG_RENDER_LESSON_SHORTCUTS(card.parentElement, settings);
-      }
     }
     if (settings.classroomUrl) {
       const classroom = new URL(settings.classroomUrl);
