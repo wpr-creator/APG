@@ -5,17 +5,17 @@ const groups=[
  [
   ['Federal Bureaucracy','directory','Which term describes all the federal departments and agencies that carry out laws?',
    'People sometimes call these offices the “fourth branch.” They put federal laws into action.'],
-  ['Civil Service','personnel','What do we call the civilian workforce of the federal government?',
+  ['Civil Service','lab','What do we call the civilian workforce of the federal government?',
    'Inspectors, scientists and other career employees often keep their jobs when presidents change.'],
   ['Merit System','personnel','A hiring panel chooses the applicant with the strongest skills and test results. What system is it using?',
    'Hiring and promotion depend on qualifications and performance.'],
-  ['Political Patronage','president','A federal official gives someone a government job as a reward for helping win the election. What is this called?',
+  ['Political Patronage','personnel','A federal official gives someone a government job as a reward for helping win the election. What is this called?',
    'The person got the job for political loyalty. Under the merit system, qualifications matter.']
  ],
  [
   ['Delegated Authority','legal','A law gives a federal agency power to write rules. What do we call the power Congress gives it?',
    'Congress assigns the agency a job and gives it legal power to do that job.'],
-  ['Discretionary Authority','directory','Congress sets a goal but leaves the agency free to choose how to reach it. What power lets the agency choose?',
+  ['Discretionary Authority','meeting','Congress sets a goal but leaves the agency free to choose how to reach it. What power lets the agency choose?',
    'The agency can decide details within the limits Congress set.'],
   ['Rulemaking','publication','An agency drafts a rule, asks for feedback, revises it and publishes the final version. What is this whole process called?',
    'Rulemaking is the process. A regulation is the rule that comes out of it.'],
@@ -25,11 +25,11 @@ const groups=[
  [
   ['Regulation','press','An agency publishes a final rule that people must follow. What do we call that rule?',
    'A regulation sets a requirement under a law. A proposed rule is still a draft.'],
-  ['Implementation','personnel','An agency trains staff and explains how to follow a new rule. What is putting a policy into practice called?',
+  ['Implementation','training','An agency trains staff and explains how to follow a new rule. What is putting a policy into practice called?',
    'Implementation makes a policy work in everyday life.'],
   ['Agenda','president','The president sets priorities for executive agencies. What do we call this set of policy goals?',
    'The president can guide agency priorities within the limits of the law.'],
-  ['Enforcement','legal','An agency confirms a violation and orders a correction. What is this action called?',
+  ['Enforcement','factory','An agency confirms a violation and orders a correction. What is this action called?',
    'Enforcement is how an agency responds when someone breaks a rule.']
  ],
  [
@@ -80,7 +80,7 @@ function advance(state){
  }
  return next;
 }
-const reviewArt=['directory','lab','personnel','personnel','legal','lab','publication','public','press','personnel','president','legal','hearing','budget','legal','budget','triangle','meeting'];
+const reviewArt=['directory','lab','personnel','personnel','legal','deadline','publication','public','press','training','president','factory','hearing','budget','legal','budget','triangle','meeting'];
 function choices(state){
  const index=state.review??state.index;
  const group=groups.find(items=>items.includes(cards[index]));

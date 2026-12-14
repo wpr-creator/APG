@@ -340,3 +340,6 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
  body.room-president #speech{max-width:42%}
  body.room-briefing #speech{max-width:49%}
 }
+@media(min-width:880px){
+ body:is(.room-training,.room-deadline,.room-research,.room-factory) #speech{max-width:46%}
+}

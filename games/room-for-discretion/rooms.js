@@ -1,6 +1,10 @@
 (function(root){'use strict';
 // Keep successive tasks in the same room while reframing for different speakers.
 const places={
+ deadline:{name:'Planning office',x:68,y:50,zoom:1.04},
+ research:{name:'Safety lab',x:68,y:50,zoom:1.04},
+ factory:{name:'Factory floor',x:68,y:50,zoom:1.04},
+ training:{name:'Staff training room',x:68,y:50,zoom:1.04},
  briefing:{name:'Disaster relief office',x:68,y:52,zoom:1.04},
  broadcast:{name:'Announcement studio',x:52,y:52,zoom:1.06},
  directory:{name:'Department directory',x:66,y:46,zoom:1.08},

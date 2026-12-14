@@ -64,6 +64,7 @@ window.createOfficeSound=function(ctx){
   }
  }
  const profiles={
+  training:'chairs',deadline:'paper',research:'scan',factory:'packing',
   directory:'keys',personnel:'keys',legal:'paper',budget:'adding',president:'paper',
   lab:'scan',retest:'scan',inspection:'scan',correction:'scan',
   press:'press',publication:'press',company:'packing',mailroom:'packing',

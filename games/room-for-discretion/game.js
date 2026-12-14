@@ -31,6 +31,10 @@ function startAudio(){
 function cue(kind){if(!audio)return;const {ctx,master,buf}=audio,t=ctx.currentTime;if(kind==='paper'||kind==='step'){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=buf;f.type=kind==='paper'?'highpass':'lowpass';f.frequency.value=kind==='paper'?1800:230;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+.18);return;}const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='door'?'triangle':'sine';o.frequency.setValueAtTime(kind==='door'?170:kind==='wrong'?160:570,t);o.frequency.exponentialRampToValueAtTime(kind==='door'?85:kind==='wrong'?120:760,t+.15);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(master);o.start();o.stop(t+.32);}
 const assets='games/room-for-discretion/assets/';
 const alt={
+ training:'An instructor shows staff how to carry out a new rule.',
+ factory:'An inspector gives a repair order to a factory supervisor beside damaged equipment.',
+ research:'Safety engineers study machine guards and sketch ideas for a standard.',
+ deadline:'Agency staff compare possible deadlines on a wall calendar.',
  briefing:'A director briefs relief workers beside a map of a flooded community.',
  broadcast:'Clerks listen to recorded announcements beside an enormous microphone and tape recorder.',
  directory:'A clerk points through a maze of offices and stairways.',
@@ -75,6 +79,7 @@ const R=window.DiscretionRooms;
 function setView(r,close){const v=R.view(r);$('roomArt').style.transformOrigin=(v.x||50)+'% '+(v.y||50)+'%';$('roomArt').style.transform=close?'scale('+(v.zoom||1)+')':'scale(1)';}
 // Each short action runs inside the scene, behind the question and buttons.
 const actions={
+ training:'sheet',factory:'sheet',research:'lens',deadline:'folder',
  briefing:'folder',broadcast:'mic',personnel:'resume',mailroom:'parcel',directory:'folder',legal:'folder',
  lab:'lens',retest:'lens',publication:'sheet',press:'sheet',public:'letter',
  hearing:'mic',water:'mic',budget:'ledger',president:'folder',company:'parcel',
@@ -349,6 +354,7 @@ function renderBasics(){
  const art=review===undefined?baseArt:B.reviewArt[review];
  const prompt=review===undefined?basePrompt:M.recheckPrompts[keyTerm];
  const explanation=review===undefined?baseReply:M.concepts[keyTerm];
+ document.body.className='recheck-scene basics room-'+art;
  audio?.scene(art);
  audio?.talk(art,answered?explanation:prompt,answered);
  picture(art,true);

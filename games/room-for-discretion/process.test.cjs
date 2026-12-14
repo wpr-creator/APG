@@ -72,3 +72,11 @@ test('the red pin stays on the ribbon at every step and centers on each stop',()
  R.stops.forEach(({start},i)=>A.ok(Math.abs(R.pinPercent({index:start})-100*(i+.5)/R.stops.length)<.001));
  for(let index=0;index<=M.rooms.length;index++)for(const f of [0,1])A.ok(R.pinPercent({index},f)>0&&R.pinPercent({index},f)<100);
 });
+test('illustrations match what the student is asked to do, including review visits',()=>{
+ const scenes=Object.fromEntries(M.rooms.map(r=>[r.id,r.art]));
+ for(const [id,art] of Object.entries({discretion:'meeting',choice:'deadline',draft:'research',practice:'training',training:'broadcast',remedy:'factory',revision:'meeting',comments:'public'})) A.equal(scenes[id],art,id);
+ for(const [term,art,retry] of [['Implementation','training','training'],['Discretionary Authority','meeting','deadline'],['Enforcement','factory','factory'],['Political Patronage','personnel','personnel']]){
+  const i=B.cards.findIndex(row=>row[0]===term);
+  A.equal(B.cards[i][1],art);A.equal(B.reviewArt[i],retry);
+ }
+});
