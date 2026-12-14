@@ -56,3 +56,12 @@ for (const [filter, expected] of [['all', 27], ['rights', 10], ['voting', 7]]) {
   }
 }
 console.log('Amendment collection tests passed: all 27, Bill of Rights and voting filters, and unchanged explanations.');
+
+// Readings taught in the published course notes.
+function unitReadings(items, unit) {
+  return Array.from(items).filter(item => item.unit === unit || item.additionalUnits?.includes(unit)).map(item => item.id).sort();
+}
+assert.deepEqual(unitReadings(context.window.REQUIRED_CASES, 1), ['lopez', 'mcculloch']);
+assert.deepEqual(unitReadings(context.window.REQUIRED_CASES, 2), ['baker', 'marbury', 'shaw']);
+assert.deepEqual(unitReadings(context.window.REQUIRED_DOCS, 1), ['articles', 'bill-of-rights', 'brutus1', 'constitution', 'declaration', 'fed10', 'fed39', 'fed51', 'gettysburg']);
+assert.deepEqual(unitReadings(context.window.REQUIRED_DOCS, 2), ['fed70', 'fed78']);

@@ -22,7 +22,7 @@ const SCOTUS_CASES = [
     tip: "Know this cold. Any FRQ about the judiciary, separation of powers, or checks and balances will likely test judicial review."
   },
   {
-    name: "McCulloch v. Maryland", year: 1819, unit: 2,
+    name: "McCulloch v. Maryland", year: 1819, unit: 1,
     issue: "Does Congress have the power to create a national bank? Can states tax federal institutions?",
     ruling: "Yes and no. Congress has implied powers; states cannot tax federal government.",
     sig: "Established implied powers via the Necessary & Proper Clause and federal supremacy over the states.",
@@ -92,7 +92,7 @@ const SCOTUS_CASES = [
     tip: "Pair with Baker v. Carr. Shaw addresses racial gerrymandering -- know the difference between political and racial gerrymandering."
   },
   {
-    name: "United States v. Lopez", year: 1995, unit: 2,
+    name: "United States v. Lopez", year: 1995, unit: 1,
     issue: "Did Congress exceed its Commerce Clause power by banning guns near schools?",
     ruling: "Yes. The Gun-Free School Zones Act exceeded Congressional commerce power.",
     sig: "A prominent modern limit on Congress's Commerce Clause power: the Court found gun possession near a school was not economic activity substantially connected to interstate commerce.",
@@ -305,7 +305,7 @@ const DEFAULT_CONTENT = {
         "Separation of Powers & Checks and Balances",
         "American Political Values & Culture"
       ],
-      "key_cases": [],
+      "key_cases": ["McCulloch v. Maryland (1819)", "United States v. Lopez (1995)"],
       "key_docs": [
         "Declaration of Independence",
         "Articles of Confederation",
@@ -328,9 +328,8 @@ const DEFAULT_CONTENT = {
       ],
       "key_cases": [
         "Marbury v. Madison (1803)",
-        "McCulloch v. Maryland (1819)",
-        "U.S. v. Nixon (1974)",
-        "Clinton v. City of New York (1998)"
+        "Baker v. Carr (1962)",
+        "Shaw v. Reno (1993)"
       ],
       "key_docs": [
         "Federalist No. 70",

@@ -298,7 +298,7 @@ function validateSharedCourseExperience() {
     'course-data.js?v=20261128-practice-titles',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
-    'data-required.js?v=20261007-case-summary-audit',
+    'data-required.js?v=lesson-cases',
     'election-2026-data.js?v=20261015-plain-propositions',
     'app.js?v=conditional-ticket',
     'data-view-link="home"',
