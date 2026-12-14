@@ -14,7 +14,12 @@ test('old saves keep solved work, unfinished recall and written answers',()=>{
  A.equal(M.restore({...completed,complete:true}).complete,true);
  A.equal(M.finish({...completed,reflections:{choice:' ',check:''}}).ok,false);
 });
-test('definition and room choices retain seeded variety and never reveal the answer in a pre-question exhibit',()=>{const fs=require('node:fs'),path=require('node:path'),src=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');A.match(src,/if\(!question.recall\)renderExhibit/);A.match(src,/doors=r.kind==='doors'&&!q.recall/);A.match(src,/const nextState=meta.recall\?s:M.advance\(s\)/);const orders=new Set();for(let seed=1;seed<20;seed++){const s=M.initial(seed);orders.add(M.options(s).map(o=>o.id).join());A.deepEqual(M.options(s),M.options(JSON.parse(JSON.stringify(s))));}A.ok(orders.size>1);});
+test('active route keeps seeded answer variety and avoids case exhibits',()=>{
+ const fs=require('node:fs'),path=require('node:path'),src=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
+ const M=require('./process.js');
+ A.match(src,/window.DiscretionProcess/);
+ A.doesNotMatch(src,/renderExhibit|renderTriangle/);
+ const orders=new Set();for(let seed=1;seed<20;seed++){const s=M.initial(seed);orders.add(M.options(s).map(o=>o.id).join());A.deepEqual(M.options(s),M.options(JSON.parse(JSON.stringify(s))));}A.ok(orders.size>1);});
 
 test('a missed term comes back in a later relevant office and resumes independently',()=>{
  const answer=(state)=>M.choose(state,M.question(state).options.findIndex(option=>option.ok)).state;

@@ -4,7 +4,11 @@
 
 Signed-in play uses the existing Game Progress checkpoint for room-for-discretion. Count distinct keys of completedRoutes (basics and full-case), never saves or attempts. Each value has completedAt (first completion, client UTC ISO string, null for a previously finished save with unknown time). Basics requires the last correct answer including any required review. Full Case requires successful filing. Replays retain both keys. Guest play remains local. These are practice milestones, not verified exam scores. The gallery preview still uses sample unlocks.
 
-## December 14 classroom route
+## Current route — From Bill to Rule
+
+process.js supplies ten agency questions in fixed order. Congress passes a bill and the president signs it as context above the first question. The five-step sort and illustrated report follow. No adaptive detours. The Basics is independent vocabulary practice. Keep the existing full-case milestone key. case.js supplies shared definitions, save compatibility and historical test coverage. The earlier 38-question route is superseded.
+
+## Previous December 14 classroom route
 
 Students order five steps and drag lesson terms onto the lines of an illustrated report answering the essential question. Presidential direction and congressional oversight can happen throughout. Older written answers remain saved.
 

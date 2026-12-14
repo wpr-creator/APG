@@ -333,3 +333,5 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
 .answer-go{font:bold 16px/1.4 'Trebuchet MS',sans-serif;background:linear-gradient(transparent 55%,#f7d78d 55%);padding:0 5px}
 #answerBubble:hover .answer-go{background:#ffdb7e}
 @media(prefers-reduced-motion:no-preference){#answerBubble{animation:answer-arrive .18s ease-out}@keyframes answer-arrive{from{opacity:.2;scale:.95}to{opacity:1;scale:1}}}
+
+#speech #conceptNote:not([hidden]){color:#513b28;font-size:clamp(15px,1.4vw,20px);line-height:1.28;border-bottom:1px solid #a88b66;padding-bottom:9px;margin-bottom:10px}

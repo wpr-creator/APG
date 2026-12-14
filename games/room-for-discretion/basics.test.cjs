@@ -63,10 +63,10 @@ test('route milestones survive restarts and replays, including a final Basics re
  assert.deepEqual(B.completedRoutes({complete:true}),{'full-case':{completedAt:null}});
 });
 
-test('announcement practice uses the recording studio and all review scenes have artwork',()=>{
+test('standalone terms and reviews have artwork',()=>{
  const fs=require('node:fs'),path=require('node:path');
  for(const [i,[term,art]] of B.cards.entries()){
-  if(['Implementation','Compliance Monitoring','Enforcement','Discretionary Authority'].includes(term))assert.equal(art,'broadcast');
+  assert.doesNotMatch(B.cards[i][2],/GSA|FDA|catchphrase|banned phrase|six-seven/);
   for(const scene of [art,B.reviewArt[i]])assert.ok(fs.statSync(path.join(__dirname,'assets',scene+'.webp')).size>1000);
  }
 });
@@ -86,12 +86,12 @@ test('public feedback questions identify a proposal and an invitation to respond
 test('examples distinguish the actor, the authority and the action',()=>{
  const prompt=term=>B.cards.find(c=>c[0]===term)[2];
  const room=id=>M.rooms.find(r=>r.id===id);
- assert.match(prompt('Delegated Authority'),/Congress bans/);
- assert.match(prompt('Discretionary Authority'),/GSA free to choose/);
+ assert.match(prompt('Delegated Authority'),/power Congress gives/);
+ assert.match(prompt('Discretionary Authority'),/agency free to choose/);
  assert.match(prompt('Appropriation'),/existing.*spend/);
  assert.match(prompt('Authorization'),/creating.*program/);
  assert.match(prompt('Power of the Purse'),/power.*Congress/i);
- assert.match(prompt('Compliance Monitoring'),/check whether/);
+ assert.match(prompt('Agenda'),/president sets priorities/);
  assert.match(prompt('Enforcement'),/confirms.*orders/);
  assert.match(room('staff').line,/reward/);
  assert.equal(room('staff').term,'POLITICAL PATRONAGE');

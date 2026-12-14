@@ -13,33 +13,33 @@ const groups=[
    'The person got the job for political loyalty. Under the merit system, qualifications matter.']
  ],
  [
-  ['Delegated Authority','legal','In our example, Congress bans “six-seven” in federal announcements. What do we call the power Congress gives GSA to carry out the ban?',
-   'Congress gave the General Services Administration (GSA) a job and the legal power to do it.'],
-  ['Discretionary Authority','broadcast','Congress banned the catchphrase but left GSA free to choose how to detect it. What power lets GSA make that choice?',
-   'Congress set the goal. GSA can choose a method within the limits of the law.'],
-  ['Rulemaking','publication','GSA drafts a rule, asks for feedback, revises it and publishes the final version. What is this whole process called?',
+  ['Delegated Authority','legal','A law gives a federal agency power to write rules. What do we call the power Congress gives it?',
+   'Congress assigns the agency a job and gives it legal power to do that job.'],
+  ['Discretionary Authority','directory','Congress sets a goal but leaves the agency free to choose how to reach it. What power lets the agency choose?',
+   'The agency can decide details within the limits Congress set.'],
+  ['Rulemaking','publication','An agency drafts a rule, asks for feedback, revises it and publishes the final version. What is this whole process called?',
    'Rulemaking is the process. A regulation is the rule that comes out of it.'],
-  ['Public Comments','public','GSA asks for feedback on a proposed rule. People send suggestions through Regulations.gov. What are those suggestions called?',
-   'Before GSA makes the rule final, it considers what people sent in. One good example can lead to a change. It’s not a vote.']
+  ['Public Comments','public','An agency asks for feedback on a proposed rule. People send suggestions through Regulations.gov. What are those suggestions called?',
+   'Before making the rule final, the agency considers what people sent in. It’s not a vote.']
  ],
  [
-  ['Regulation','press','GSA publishes a final rule that federal offices must follow. What do we call that binding rule?',
+  ['Regulation','press','An agency publishes a final rule that people must follow. What do we call that rule?',
    'A regulation sets a requirement under a law. A proposed rule is still a draft.'],
-  ['Implementation','broadcast','To put the new rule into practice, GSA trains staff and replaces old recordings. What stage is this?',
-   'Implementation is the work that makes a policy operate day to day.'],
-  ['Compliance Monitoring','broadcast','An inspector listens to announcements to check whether offices follow the rule. What is this check called?',
-   'The inspector is checking for a violation. Enforcement comes after a violation is confirmed.'],
-  ['Enforcement','broadcast','An inspector confirms an office used the banned phrase. GSA orders the office to replace the recording. What is that order an example of?',
-   'Checking the recording is compliance monitoring. Requiring the office to fix a violation is enforcement.']
+  ['Implementation','personnel','An agency trains staff and explains how to follow a new rule. What is putting a policy into practice called?',
+   'Implementation makes a policy work in everyday life.'],
+  ['Agenda','president','The president sets priorities for executive agencies. What do we call this set of policy goals?',
+   'The president can guide agency priorities within the limits of the law.'],
+  ['Enforcement','legal','An agency confirms a violation and orders a correction. What is this action called?',
+   'Enforcement is how an agency responds when someone breaks a rule.']
  ],
  [
-  ['Congressional Oversight','hearing','A committee in Congress asks federal officials to explain delays in vehicle safety reviews. What is Congress doing?',
+  ['Congressional Oversight','hearing','A committee in Congress asks an agency director to explain delays. What is Congress doing?',
    'Congress can hold hearings and ask for records to check how agencies carry out laws.'],
   ['Power of the Purse','budget','Which power lets Congress increase, cut or withhold funding for a federal agency?',
    'Congress can shape an agency’s work by controlling how much money it gets.'],
-  ['Authorization','legal','Congress passes a law creating a vehicle safety program and defining its job. What type of law sets up the program?',
+  ['Authorization','legal','Congress passes a law creating a federal program and defining its job. What type of law sets up the program?',
    'An authorization defines what the program can do. Funding is a separate question.'],
-  ['Appropriation','budget','Congress passes a law letting an existing safety program spend money to hire engineers. What is that funding law called?',
+  ['Appropriation','budget','Congress passes a law letting an existing program spend money to hire staff. What is that funding law called?',
    'An appropriation provides spending authority. The power of the purse is Congress’s broader control over funding.']
  ],
  [
@@ -80,7 +80,7 @@ function advance(state){
  }
  return next;
 }
-const reviewArt=['directory','lab','personnel','personnel','legal','lab','publication','public','press','company','inspection','correction','hearing','budget','legal','budget','triangle','meeting'];
+const reviewArt=['directory','lab','personnel','personnel','legal','lab','publication','public','press','personnel','president','legal','hearing','budget','legal','budget','triangle','meeting'];
 function choices(state){
  const index=state.review??state.index;
  const group=groups.find(items=>items.includes(cards[index]));
