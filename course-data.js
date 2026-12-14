@@ -54,6 +54,7 @@ window.COURSE_DATA = {
         { id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3 The History Lesson Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-history-concept-practice.html" },
         { id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.4 Ambition Checks Ambition Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-16-concept-practice.html" },
         { id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.5 …but a composition of both. Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-17-19-concept-practice.html" },
+        { id: "u1-synthesis-study-map", lesson: "Unit 1 Synthesis", title: "Synthesis Study Map", note: "PDF", category: "reading", url: "https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view" },
         { id: "u1-synthesis-slides", lesson: "Unit 1 Synthesis", title: "Synthesis Slides", category: "slides", url: "https://slides.com/westonrogers/apg-u1-syn-foundations" },
         { id: "u1-synthesis-practice", lesson: "Unit 1 Synthesis", title: "Concept Practice", note: "20 mixed questions · Ungraded", category: "concept-practice", url: "reflecting-pool.html?practice=unit1-synthesis-concept-practice" },
         { id: "u1-synthesis-recall", lesson: "Unit 1 Synthesis", title: "Recall with President Harrison", category: "reading", url: "harrison-briefing.html?lesson=1" },

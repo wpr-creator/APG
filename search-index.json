@@ -407,20 +407,20 @@
   },
   {
     "type": "Resource",
-    "title": "Unit 1 Synthesis · Synthesis Slides",
-    "url": "https://slides.com/westonrogers/apg-u1-syn-foundations",
-    "detail": "Foundations",
-    "resourceId": "u1-synthesis-slides",
+    "title": "Unit 1 Synthesis · Synthesis Study Map",
+    "url": "https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view",
+    "detail": "Foundations · PDF",
+    "resourceId": "u1-synthesis-study-map",
     "unitId": "gov-1",
     "lesson": "1.6",
     "releaseControlled": true
   },
   {
     "type": "Resource",
-    "title": "Unit 1 Synthesis · Concept Practice",
-    "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice",
-    "detail": "Foundations · 20 mixed questions · Ungraded",
-    "resourceId": "u1-synthesis-practice",
+    "title": "Unit 1 Synthesis · Synthesis Slides",
+    "url": "https://slides.com/westonrogers/apg-u1-syn-foundations",
+    "detail": "Foundations",
+    "resourceId": "u1-synthesis-slides",
     "unitId": "gov-1",
     "lesson": "1.6",
     "releaseControlled": true
@@ -451,6 +451,16 @@
     "url": "harrison-briefing.html?lesson=1",
     "detail": "Foundations",
     "resourceId": "u1-synthesis-recall",
+    "unitId": "gov-1",
+    "lesson": "1.6",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · Concept Practice",
+    "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice",
+    "detail": "Foundations · 20 mixed questions · Ungraded",
+    "resourceId": "u1-synthesis-practice",
     "unitId": "gov-1",
     "lesson": "1.6",
     "releaseControlled": true

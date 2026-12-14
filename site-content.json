@@ -28,6 +28,7 @@
   "agendaTitle": "AGENDA",
   "agendaText": "COMING SOON.",
   "assignmentUnlocks": {
+    "u1-synthesis-study-map": true,
     "u1-synthesis-slides": true,
     "u1-synthesis-practice": true,
     "u1-synthesis-recall": true,
