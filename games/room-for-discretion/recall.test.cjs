@@ -9,9 +9,9 @@ test('old saves keep solved work, unfinished recall and written answers',()=>{
  A.equal(s.answers.staff,'Earlier response');
  const completed=M.restore({...old,index:32,solved:[...M.rooms.map(r=>r.id),'coalition','limit','triangleRoute'],
   order:[0,1,2,3,4],orderPassed:true,reflections:{choice:'One',check:'Two'}});
- A.equal(M.finish(completed).ok,true);
+ A.equal(M.finish(completed).ok,false);
  A.deepEqual(completed.reflections,{choice:'One',check:'Two'});
- A.equal(M.finish({...completed,reflections:{choice:'One',check:''}}).ok,true);
+ A.equal(M.restore({...completed,complete:true}).complete,true);
  A.equal(M.finish({...completed,reflections:{choice:' ',check:''}}).ok,false);
 });
 test('definition and room choices retain seeded variety and never reveal the answer in a pre-question exhibit',()=>{const fs=require('node:fs'),path=require('node:path'),src=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');A.match(src,/if\(!question.recall\)renderExhibit/);A.match(src,/doors=r.kind==='doors'&&!q.recall/);A.match(src,/const nextState=meta.recall\?s:M.advance\(s\)/);const orders=new Set();for(let seed=1;seed<20;seed++){const s=M.initial(seed);orders.add(M.options(s).map(o=>o.id).join());A.deepEqual(M.options(s),M.options(JSON.parse(JSON.stringify(s))));}A.ok(orders.size>1);});

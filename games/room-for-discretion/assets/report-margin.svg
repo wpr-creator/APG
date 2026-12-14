@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 490" fill="none" stroke="#292621" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="shade" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 4 0" stroke-width=".95"/></pattern>
+ <g id="page" fill="#fcf6e8"><path d="m0 0 59 -3 10 9 -1 13 -67 3Z"/><path d="m59 -3 0 10 10 -1M4 6l46 -2M4 10l51 -2M5 14l54 -2M6 18l32 -2" stroke-width="1.2"/></g>
+ <g id="post"><path d="m0 0 2 26 -3 1 0 3 11 0 -1 -3 -2 -1 1 -26Z" fill="#fbf6e9"/><path d="m2 3 2 21m1 -22 0 21" stroke-width="1"/></g>
+</defs>
+<path d="M53 21C-54 138 158 106 59 192S-5 294 68 313 91 407 48 471" stroke="#a42620" stroke-width="3"/>
+<g transform="rotate(-4 55 63)" fill="#fff9ec">
+<path d="M22 94 21 51 37 45Q33 26 50 19L52 12 62 11 64 18Q79 22 80 44L98 51 98 94Z"/>
+<path d="M37 45Q40 18 55 20Q43 28 46 44M51 42 54 23M61 24 64 41M68 25 74 43M57 11V1l16 3 -15 4M32 44 85 44"/>
+<path d="m9 60 48 -19 51 19 -98 1Z"/><path d="m25 57 32 -12 32 12Z" fill="url(#shade)"/>
+<use href="#post" x="18" y="62"/><use href="#post" x="35" y="62"/><use href="#post" x="52" y="62"/><use href="#post" x="69" y="62"/><use href="#post" x="87" y="62"/>
+<path d="m14 92 87 1 1 5 5 1 1 4 -101 -1 1 -4 6 -1Z" fill="url(#shade)"/></g>
+<g transform="translate(15 158) rotate(7 45 40)" fill="#fff9ef">
+<path d="M1 58 3 18 32 17 39 12 39 0 55 3 40 7 40 12 51 16 86 17 89 58Z"/>
+<path d="M20 26 40 12 66 26Z"/><path d="M8 27v9h6v-9ZM70 27v9h7v-9ZM9 42v9h5v-9ZM71 42v9h7v-9ZM36 56V39q6-8 12 0v17" fill="url(#shade)"/>
+<use href="#post" x="23" y="27"/><use href="#post" x="54" y="27"/><path d="M-3 59 93 58M-2 62 89 63"/></g>
+<g transform="translate(17 293)"><use href="#page" transform="rotate(9)"/><use href="#page" y="20"/><use href="#page" y="40" transform="rotate(-6)"/><use href="#page" y="59"/><use href="#page" y="77" transform="rotate(4)"/>
+<path fill="#fcf6e8" d="M27 49Q10 22 33 17L30 10 49 16 53 9 57 19Q73 23 62 48L70 52 23 57Z"/><path d="M30 31q8-11 12 0 -6 7-12 0M47 30q8-11 12 0 -6 7-12 0M42 31 4 45 47 38M40 45l13 -2M34 25l7 2M48 27l8 -3"/>
+<use href="#page" x="10" y="48"/><use href="#page" x="7" y="67"/><use href="#page" x="12" y="86"/></g>
+<g transform="translate(60 451) rotate(-12)"><circle r="30" fill="#fff8e9" stroke="#a42620"/><circle r="25" stroke="#a42620" stroke-dasharray="2 3"/><path d="m-14 1 10 12 26 -31" stroke="#a42620" stroke-width="5"/></g>
+</svg>

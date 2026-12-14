@@ -183,7 +183,33 @@ const triangleMembers=[{label:'FDA',role:'Carries out the program and supplies e
 function placeTriangle(old,member,slot){if(!Number.isInteger(member)||member<0||member>2||!Number.isInteger(slot)||slot<0||slot>2)return old;const slots=[0,1,2].map(i=>old.triangleSlots?.[i]??null),from=slots.indexOf(member),displaced=slots[slot];slots[slot]=member;if(from>=0&&from!==slot)slots[from]=displaced;return {...old,triangleSlots:slots,triangleChecked:false};}
 function triangleCorrect(s){return [0,1,2].every(i=>s.triangleSlots?.[i]===i);}
 function orderCorrect(order){return order.length===5&&stages.every((_,i)=>order[i]===i);}
-function finish(old){if(old.index!==rooms.length||old.solved.length!==rooms.length||!orderCorrect(old.order)||!old.orderPassed||!(old.reflections.choice.trim()||old.reflections.check.trim()))return {ok:false,state:old};return {ok:true,state:{...old,complete:true}};}
+const essentialQuestion='How do federal agencies turn laws into action, and who shapes or checks that work?';
+// The stage numbers reuse the student's ordered slips. Direction and oversight can occur throughout.
+const report=[
+ [0,'Congress passes a law. The power it gives an agency to act is called ','DELEGATED AUTHORITY','.','Who gave the agency its power?'],
+ ['The president','The president sets priorities for executive agencies through a policy ','AGENDA','.','Look for the term for policy priorities.'],
+ [1,'An agency uses ','DISCRETIONARY AUTHORITY',' to choose details the law leaves open.','Which power lets the agency make choices within the law?'],
+ [2,'People send evidence and ideas as ','PUBLIC COMMENTS','. The agency uses them to improve the draft.','What can people submit about a draft rule?'],
+ [3,'The agency publishes a final rule. Training staff to put it into practice is ','IMPLEMENTATION','.','Which term means putting a policy into practice?'],
+ [4,'Inspectors check whether people follow the rule. This is ','COMPLIANCE MONITORING','.','Inspectors are checking for a violation. They have not found one yet.'],
+ ['If a rule is broken','Requiring a company to fix a proven violation is an example of ','ENFORCEMENT','.','Which term means taking action after a violation?'],
+ ['Congress checks','When a committee asks agency leaders to explain their work, it exercises ','CONGRESSIONAL OVERSIGHT','.','Who is checking the agency itself?']
+];
+function reportCorrect(s){
+ return report.every((row,i)=>s.reportWords?.[i]===row[2]);
+}
+function placeWord(s,word,index){
+ if(!report.some(row=>row[2]===word)||!Number.isInteger(index)||index<0||index>=report.length)return s;
+ const reportWords=report.map((_,i)=>s.reportWords?.[i]||null);
+ const from=reportWords.indexOf(word);
+ if(from>=0)reportWords[from]=reportWords[index];
+ reportWords[index]=from===index?null:word;
+ return {...s,reportWords};
+}
+function finish(old){
+ if(old.index!==rooms.length||!rooms.every(r=>old.solved.includes(r.id))||!orderCorrect(old.order)||!old.orderPassed||!reportCorrect(old))return {ok:false,state:old};
+ return {ok:true,state:{...old,complete:true}};
+}
 const reviewGroups=[
  ['MERIT SYSTEM','POLITICAL PATRONAGE','CIVIL SERVICE','FEDERAL BUREAUCRACY'],
  ['DEPARTMENT','AGENCY','COMMISSION','GOVERNMENT CORPORATION'],
@@ -262,5 +288,5 @@ function officeRecheck(s,host){
   options:choices.map(label=>c(label,label===term,label+': '+concepts[label]+(label===term?'':' Try the clue in this case again.')))};
 }
 
-const api={rooms,concepts,recheckPrompts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,restore,options,choose,advance,orderCorrect,finish};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
+const api={essentialQuestion,report,reportCorrect,placeWord,rooms,concepts,recheckPrompts,stages,recallSchedule,definitionRooms,question,scene,triangleMembers,placeTriangle,triangleCorrect,initial,validate,restore,options,choose,advance,orderCorrect,finish};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DiscretionCase=api;
 })(typeof window==='undefined'?globalThis:window);

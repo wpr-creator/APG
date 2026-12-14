@@ -276,3 +276,42 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
 @media(max-width:600px){
  #doorArea button.office-knob:after{width:29vw;right:-6vw;height:32vh}
 }
+
+/* A single sheet, with the lesson terms written directly on the lines. */
+#finalDesk.report-page{
+ background: url(assets/report-margin.svg) 1% center / 10% 93% no-repeat,
+ radial-gradient(ellipse at 30% 40%,#fffdf3,#f4ecda);
+ padding:clamp(12px,2.5vh,30px) 3% 12px 11%;
+ border:0;box-shadow:1px 2px #998f7c,4px 5px #faf0dc,8px 12px 18px #231c1590;
+}
+#finalDesk.report-page h2{font:700 clamp(21px,2.25vw,34px)/1.08 Newsreader,Georgia,serif;max-width:48em}
+#finalDesk.report-page>p{color:#634438;margin:5px 0}
+.word-ink{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 1.5em;margin:1vh 0;padding:5px 0;border-block:1px solid #ab9680}
+#finalDesk.report-page :is(.word-ink,.report-lines) button{
+ background:transparent;border:0;border-radius:0;box-shadow:none;min-height:26px;
+ padding:2px 4px;font:700 clamp(12px,1.04vw,16px)/1.15 'Trebuchet MS',sans-serif;color:#174d72;cursor:grab;text-transform:none;
+}
+#finalDesk.report-page .word-ink button:disabled{color:#746c61;opacity:.7;text-decoration:line-through;cursor:default}
+.report-lines>div{display:grid;grid-template-columns:21% 1fr;align-items:baseline;gap:1.2em;padding:clamp(3px,.78vh,10px) 0;font-size:clamp(14px,1.16vw,19px);line-height:1.32}
+.report-lines b{color:#892b25;font:700 1.04em/1.12 Georgia,serif}
+#finalDesk.report-page .report-lines .ink-blank{min-width:12em;border-bottom:2px solid #4e4941;vertical-align:baseline;cursor:pointer}
+#finalDesk.report-page .ink-blank:empty,#finalDesk.report-page .ink-blank:has(strong:empty){vertical-align:bottom}
+#finalDesk.report-page :is(.word-ink,.report-lines) button:is(:hover:not(:disabled),[aria-pressed=true],.over){background:linear-gradient(transparent 15%,#f7d57d 16% 93%,transparent 94%)}
+#finalDesk.report-page .report-lines button[aria-invalid=true]{border-color:#ad2222;color:#a51d18;text-decoration:line-through}
+#finalDesk.report-page .finish-row{justify-content:flex-start;margin-top:1vh}
+#reportHint{color:#83251d;font-weight:bold;font-size:14px}
+#savedExplanations{text-align:left;max-width:48em;margin:auto}
+@media(max-height:740px){
+ #finalDesk.report-page{inset:1.5% 2%;padding:9px 2% 9px 10%}
+ #finalDesk.report-page h2{font-size:21px}
+ #finalDesk.report-page>p{font-size:13px}
+ .word-ink{gap:0 12px;padding:2px;margin:4px 0}
+ .report-lines>div{font-size:13px;padding:2px 0;line-height:1.15;gap:10px}
+ #finalDesk.report-page :is(.word-ink,.report-lines) button{min-height:23px;font-size:12px}
+}
+@media(max-width:760px){
+ #finalDesk.report-page{background:#fcf6ea;padding:14px}
+ .report-lines>div{grid-template-columns:1fr;gap:3px;padding:9px 0}
+}
+#finalDesk.report-page button[draggable=false]{touch-action:none;user-select:none;cursor:grab}
+.moving-term{position:fixed;z-index:10000;pointer-events:none;transform:translate(-50%,-135%) rotate(-3deg);color:#113e60;text-shadow:0 1px white;font:800 15px 'Trebuchet MS',sans-serif;background:linear-gradient(transparent 8%,#ffe4a2 9% 92%,transparent 93%);white-space:nowrap}
