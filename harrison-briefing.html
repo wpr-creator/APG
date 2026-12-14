@@ -7,69 +7,44 @@
   <title>Recall with President Harrison · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-  <link rel="stylesheet" href="harrison-briefing.css?v=animated-placard">
-  <script type="module" src="harrison-briefing.js?v=harrison-quips"></script>
+  <link rel="stylesheet" href="harrison-briefing.css?v=woodcut-1">
+  <script type="module" src="harrison-briefing.js?v=woodcut-1"></script>
 <link rel="stylesheet" href="course-header.css?v=resource-lessons"><script defer src="course-data.js?v=unit-menu"></script><script defer src="course-header.js?v=resource-lessons"></script></head>
 <body>
   <a class="skip" href="#main">Skip to recall</a>
   <main id="main" class="briefing">
-    <aside class="briefing-rail" id="practice-picker" aria-labelledby="practice-title">
+    <aside class="briefing-rail" aria-label="Recall navigation">
       <a class="review-hub-link" href="review.html">← Review</a>
-      <h2 id="practice-title">Choose practice</h2>
-      <div id="unit-picker" class="unit-picker" aria-label="Units" role="group"></div>
-      <div id="lesson-picker" class="lesson-picker" aria-label="Lessons" role="group"></div>
-      <p id="recall-status" role="status">Loading practice…</p>
+      <h1>Not Here for a Long Time, <em>But Here for a Good Time</em></h1>
       <p id="recall-account" role="status" hidden></p>
+      <button id="pick" aria-haspopup="dialog">Change practice ▾</button>
+      <dialog id="practice-picker" aria-labelledby="practice-title">
+        <form method="dialog"><button aria-label="Close practice menu">×</button></form>
+        <h2 id="practice-title">Choose practice</h2>
+        <div id="unit-picker" aria-label="Units" role="group"></div>
+        <div id="lesson-picker" aria-label="Lessons" role="group"></div>
+      </dialog>
     </aside>
-    <section class="briefing-content" aria-labelledby="briefing-title">
-      <header class="briefing-title">
-        <h1 id="briefing-title">Not Here for a Long Time, <em>But Here for a Good Time</em></h1>
-        <p>Recall with President Harrison</p>
-      </header>
-      <div class="briefing-game">
-    <div class="scene" hidden>
-      <div class="harrison">
-        <svg class="harrison-art" viewBox="0 0 1536 1024" role="img" aria-labelledby="harrison-art-title">
-          <title id="harrison-art-title">President William Henry Harrison holding a question card</title>
-          <defs>
-            <image id="harrison-print" href="assets/harrison-briefing/harrison-lithograph.webp" width="1536" height="1024"/>
-            <clipPath id="harrison-body-clip">
-              <path clip-rule="evenodd" d="M0 0H1536V1024H0Z M125 0H458V324L435 353 403 395 333 400 270 365 224 320 174 297 125 255Z M454 342H1074L1101 222H1379V339H1485V945H641L629 997H350L338 917 366 864H454Z"/>
-            </clipPath>
-            <clipPath id="harrison-sign-clip">
-              <path d="M449 337H1070L1097 217H1385V334H1490V950H645L633 1002H345L331 916 363 859H449Z"/>
-            </clipPath>
-            <clipPath id="harrison-head-clip">
-              <path d="M115 0H466V326L442 357 408 400 332 406 265 369 220 325 169 302 115 258Z"/>
-            </clipPath>
-          </defs>
-          <use href="#harrison-print" clip-path="url(#harrison-body-clip)"/>
-          <g class="harrison-sign">
-            <use href="#harrison-print" clip-path="url(#harrison-sign-clip)"/>
-          </g>
-          <g class="harrison-head">
-            <use href="#harrison-print" clip-path="url(#harrison-head-clip)"/>
-            <g class="harrison-eyelids" aria-hidden="true">
-              <path fill="#c9a37d" d="M300 226q14-25 41-18 6 2 9 7-26 15-50 11Zm76-22q13-18 32-11l7 9q-19 12-39 2Z"/>
-              <path d="M302 224q22 0 45-11m31-10q15 2 34-3" fill="none" stroke="#46362c" stroke-width="2.5" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
-        <div class="placard" aria-hidden="true">Your turn</div>
+    <p id="recall-status" role="status">Loading practice…</p>
+    <section class="scene" aria-label="Recall with President William Henry Harrison" hidden>
+      <img src="assets/harrison-briefing/harrison-woodcut.webp" alt="William Henry Harrison presents an open book." fetchpriority="high">
+      <div class="response" hidden>
+        <div class="prompt">
+          <p id="deck-label"></p>
+          <p class="speaker">President Harrison asks</p>
+          <h2 id="question" tabindex="-1"></h2>
+        </div>
+        <div class="answers">
+          <div class="folio"><span>Your answer</span><span id="tally"></span></div>
+          <div id="choices" role="group" aria-labelledby="question"></div>
+          <div class="reply">
+            <p id="feedback" role="status"></p>
+            <button id="next" type="button" hidden>Next question →</button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="response" hidden>
-      <div class="deck-heading"><p id="deck-label" class="deck-label"></p><a href="#practice-picker">Change practice</a></div>
-      <h2 id="question" tabindex="-1"></h2>
-      <div id="choices" role="group" aria-labelledby="question"></div>
-      <div class="response-footer">
-        <p id="feedback" role="status"></p>
-        <button id="next" type="button" hidden>Next question</button>
-      </div>
-    </div>
-      </div>
-      <noscript><p>Turn on JavaScript to use Quick Recall.</p></noscript>
     </section>
+    <noscript>Turn on JavaScript to use Quick Recall.</noscript>
   </main>
 </body>
 </html>

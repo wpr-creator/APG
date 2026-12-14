@@ -7,8 +7,15 @@ let selectedSet, browsingUnit;
 const entriesByUnit = new Map();
 const setTitles = new Map();
 const question = document.querySelector('#question');
-const harrison = document.querySelector('.harrison');
-const placard = document.querySelector('.placard');
+const picker = document.querySelector('#practice-picker');
+const tally = document.querySelector('#tally');
+document.querySelector('#pick').onclick = () => picker.showModal();
+picker.addEventListener('click', e => {
+  if (e.target === picker) {
+    const r=picker.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();
+  }
+});
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
@@ -25,26 +32,6 @@ function saveRecall(answeredCard = false) {
   }, answeredCard);
 }
 
-const choiceMarks = [
-  ['path', {d:'M12 4 21 20H3Z'}],
-  ['rect', {x:5,y:5,width:14,height:14,rx:1}],
-  ['circle', {cx:12,cy:12,r:8}],
-  ['path', {d:'m12 3 9 9-9 9-9-9Z'}]
-];
-
-function choiceMark(index) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('choice-mark');
-  const [tag, attributes] = choiceMarks[index];
-  const shape = document.createElementNS(ns, tag);
-  for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
-  svg.append(shape);
-  return svg;
-}
-
 function shuffle(values) {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
@@ -56,7 +43,7 @@ function shuffle(values) {
 
 const harrisonLines = {
   correct: ['Splendid!', 'My compliments!', 'A fine answer, indeed.'],
-  missed: ['Ah, a tricky one.', 'Let us try another.', 'Onward to the next card.']
+  missed: ['Ah, a tricky one.', 'Not quite.', 'A close call.']
 };
 
 function showCard(focus = true) {
@@ -67,16 +54,17 @@ function showCard(focus = true) {
   const card = deck.pop();
   previous = card;
   question.textContent = card.prompt;
-  placard.textContent = card.prompt.length <= 100 ? card.prompt : 'Your turn';
-  harrison.classList.remove('turn', 'correct-reaction', 'miss-reaction');
-  requestAnimationFrame(() => requestAnimationFrame(() => harrison.classList.add('turn')));
+  tally.textContent = correctCount + ' / ' + answered + ' correct';
+  question.dataset.mobileLong = String(card.prompt.length > 50);
+  question.dataset.long = String(card.prompt.length > 110);
   feedback.textContent = '';
   delete feedback.dataset.correct;
   next.hidden = true;
   const buttons = shuffle([...card.choices, card.harrisonDistractor]).map((choice, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.append(choiceMark(index), document.createTextNode(choice));
+    button.dataset.letter = 'ABCD'[index];
+    button.textContent = choice;
     button.addEventListener('click', () => {
       for (const option of buttons) {
         option.disabled = true;
@@ -87,12 +75,11 @@ function showCard(focus = true) {
       answered++;
       if (correct) correctCount++;
       saveRecall(true);
-      harrison.classList.remove('turn');
-      harrison.classList.add(correct ? 'correct-reaction' : 'miss-reaction');
+      tally.textContent = correctCount + ' / ' + answered + ' correct';
       const lines = harrisonLines[correct ? 'correct' : 'missed'];
-      placard.textContent = lines[(answered - 1) % lines.length];
+      const line = lines[(answered - 1) % lines.length];
       feedback.dataset.correct = String(correct);
-      feedback.textContent = correct ? 'Correct. ' + card.correct + '.' : 'The answer is ' + card.correct + '.';
+      feedback.textContent = '“' + line + (correct ? '' : ' I was looking for ' + card.correct + '.') + '”';
       next.hidden = false;
       next.focus();
     });
@@ -141,6 +128,7 @@ function chooseUnit(unit) {
   const options = [[unit, 'Whole unit'], ...entriesByUnit.get(unit)];
   lessonPicker.replaceChildren(...options.map(([id, title]) =>
     pickerButton(title, id, id === selectedSet, () => {
+      picker.close();
       if (selectedSet === id) return;
       selectedSet = id;
       for (const button of lessonPicker.children) {
