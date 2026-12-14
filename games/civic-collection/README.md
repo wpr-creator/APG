@@ -1,6 +1,6 @@
 # Civic Collection preview
 
-Review links to /APG/civic-collection-preview.html. The previous Unit 2 URL redirects here.
+The preview is for local development. Its two entry files are kept in the Civic Collection work area outside the Pages checkout.
 All five units share one scene. Progress is fictional and resets on reload.
 
 Install dependencies in src and run

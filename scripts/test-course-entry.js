@@ -53,18 +53,6 @@ function checkHeaders(directory) {
    if(relativeGame==='room-for-discretion.html'){assert(html.includes('href="lesson-2-4.html"'),'Office adventure must return to lesson');assert(html.includes('games/room-for-discretion/game.css'),'Office adventure must use immersive game styles');continue;}
    if(relativeGame==='games/bill-to-regulation/index.html'){assert(html.includes('href="../../lesson-2-4.html"'),'Board game must retain lesson return');assert(/href="board\.css(?:\?[^"]*)?"/.test(html),'Board game must retain immersive styles');continue;}
    if(relativeGame==='games/bill-to-regulation/bureaucratic-simulator.html'){assert(html.includes('href="../../room-for-discretion.html"'),'End office game must return to the main adventure');assert(/href="desk\.css(?:\?[^"]*)?"/.test(html),'Office game must retain desk styles');continue;}
-   if (relativeGame === 'civic-collection-unit-2.html') {
-    assert(html.includes('href="civic-collection-preview.html"') && html.includes('content="0;url=civic-collection-preview.html"'));
-    continue;
-   }
-   if (relativeGame === 'civic-collection-preview.html') {
-    assert(html.includes('href="index.html"'), 'Civic Collection preview must link back to AP Gov');
-    assert(html.includes('content="noindex, nofollow"'), 'Keep the Civic Collection demo out of search');
-    assert(html.includes('Fictional preview progress'));
-    for (let bay=1; bay<=5; bay++) assert(html.includes('data-bay="'+bay+'"'));
-    assert(html.includes('games/civic-collection/gallery.js'), 'Load the Civic Collection viewer');
-    continue;
-   }
    if (entry.name === 'teacher-diagrams.html') continue; // Shelved teacher tool.
    if(/http-equiv=["']refresh/i.test(html))continue;
    if (entry.name === 'harrison-briefing.html') {
