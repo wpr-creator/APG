@@ -133,7 +133,6 @@ window.COURSE_DATA = {
           { id: "u2-204-guided-notes", title: "2.4 GUIDED NOTES", url: "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit" },
           { id: "u2-204-lesson-slides", title: "2.4 LESSON SLIDES", url: "https://slides.com/westonrogers/apg-24-the-fourth-branch" },
           { id: "u2-204-concept-practice", title: "2.4 Concept Practice", url: "reflecting-pool.html?practice=unit2-bureaucracy-concept-practice", category: "concept-practice" },
-          { id: "u2-204-recall", title: "RECALL PRACTICE", url: "harrison-briefing.html?lesson=2.4" },
           { id: "u2-204-iron-triangles", title: "IRON TRIANGLES & ISSUE NETWORKS", url: "iron-triangles.html" }
         ],
         "2.5": [
@@ -294,6 +293,6 @@ window.COURSE_DATA.lessonShortcutIds = {
   "2.1": {"Guided Notes": "u2-201-guided-notes", "Slides": "u2-201-lesson-slides", "Concept Practice": "u2-21-22-concept-practice"},
   "2.2": {"Guided Notes": "u2-202-guided-notes", "Slides": "u2-202-lesson-slides", "Concept Practice": "u2-203-concept-practice"},
   "2.3": {"Guided Notes": "u2-203-guided-notes", "Slides": "u2-203-lesson-slides", "Concept Practice": "u2-203-executive-practice"},
-  "2.4": {"Guided Notes": "u2-204-guided-notes", "Slides": "u2-204-lesson-slides", "Concept Practice": "u2-204-concept-practice", "Recall": "u2-204-recall"},
+  "2.4": {"Guided Notes": "u2-204-guided-notes", "Slides": "u2-204-lesson-slides", "Concept Practice": "u2-204-concept-practice"},
   "2.5": {"Guided Notes": "u2-205-guided-notes", "Slides": "u2-205-lesson-slides", "Concept Practice": "u2-205-concept-practice"}
 };
