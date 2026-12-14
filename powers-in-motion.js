@@ -9,44 +9,44 @@
   // Each path points from the institution acting to the one receiving the action.
   const scenarios = {
     veto:{from:'president',to:'congress',path:'M254 139 Q102 181 100 352',label:'Veto',labelPosition:.35,title:'A president vetoes a bill',source:constitution+'article-1/',steps:[
-      ['Congress passes the bill','The House and Senate pass the same text and send it to the president.','send-bill'],
-      ['The president returns it','In a regular veto, the president sends the bill and objections back to the chamber where it began.','veto'],
-      ['Congress can reconsider','The bill can still become law if two-thirds of those voting in each chamber vote to override, with a quorum present.','override']
+      ['Congress passes the bill','The House and Senate pass the same bill and send it to the president.','send-bill'],
+      ['The president returns it','With a regular veto, the president rejects the bill and sends it back to Congress with reasons.','veto'],
+      ['Congress can reconsider','The bill can still become law if two thirds of each chamber vote to override the veto.','override']
     ]},
     override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:'Override|veto',labelPosition:.29,title:'Congress attempts an override',source:constitution+'article-1/',steps:[
-      ['The veto comes back','The president returns the bill with objections. Neither chamber is required to vote again.','veto'],
-      ['Both chambers must agree','The original chamber votes first. If two thirds support an override, the other chamber votes.','override'],
-      ['The threshold decides','With a quorum present, two thirds of those voting in each chamber must agree for the bill to become law.','override']
+      ['The veto comes back','The president vetoes a bill. Congress can try to pass it again without the president’s approval.','veto'],
+      ['Both chambers must agree','The chamber where the bill started votes first. If two thirds vote yes, the other chamber votes.','override'],
+      ['The threshold decides','If both chambers reach two thirds, the bill becomes law. Otherwise, the veto stands.','override']
     ]},
     nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:'Nominate|judges',labelPosition:.32,title:'A president nominates a judge',source:constitution+'article-2/',steps:[
-      ['A federal judgeship opens','The president selects a nominee for an Article III court and sends the nomination to the Senate.','send-nomination'],
-      ['The Senate considers the nomination','The Senate can give or withhold its consent. The House does not vote on judicial confirmation.','senate-consent'],
-      ['The president can appoint','If the Senate consents, the president can appoint the judge. The judge may then decide cases independently.','nomination']
+      ['A federal judgeship opens','A seat opens on a federal court.','courts'],
+      ['The president nominates','The president nominates someone for the seat and sends the name to the Senate.','send-nomination'],
+      ['The president can appoint','The president can appoint the judge only if the Senate confirms the nominee.','nomination']
     ]},
     confirmation:{from:'congress',to:'courts',path:'M209 390 Q320 308 430 390',label:'Confirm judges',labelPosition:.5,title:'The Senate weighs confirmation',source:constitution+'article-2/',steps:[
-      ['The president sends a nomination','The president sends the nomination to the Senate for its consent.','send-nomination'],
-      ['The Senate can consent','The Senate can vote to confirm or reject the nominee, or leave the nomination without a vote.','senate-consent'],
-      ['Consent opens the way to appointment','Confirmation lets the president complete the appointment. It does not give the Senate control over how the judge rules.','nomination']
+      ['The president sends a nomination','The president nominates a federal judge.','send-nomination'],
+      ['The Senate can consent','Only the Senate votes on confirmation. A majority can approve the nominee.','senate-consent'],
+      ['Consent opens the way to appointment','Without Senate confirmation, the president cannot appoint that person to the seat.','nomination']
     ]},
-    'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:'Review federal|laws',labelPosition:.5,title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
-      ['A dispute reaches a court','A party in a case argues that a federal statute conflicts with the Constitution.','courts'],
-      ['The court weighs the conflict','If the Constitution and the law conflict, the court applies the Constitution. This is judicial review.','review-law'],
-      ['Lawmakers can respond','Congress may revise the law to address the constitutional problem. Passing the same text again does not resolve the conflict.','congress']
+    'review-law':{from:'courts',to:'congress',path:'M430 427 Q320 504 209 427',label:'Judicial review|of laws',labelPosition:.5,title:'A court reviews a federal law',source:'cases/marbury-v-madison.html',steps:[
+      ['A dispute reaches a court','Someone challenges a federal law in court.','courts'],
+      ['The court weighs the conflict','The court uses judicial review to decide whether the law violates the Constitution.','review-law'],
+      ['Lawmakers can respond','If the court strikes down the law, Congress can rewrite it to fix the problem.','congress']
     ]},
-    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:'Review executive|actions',labelPosition:.50,title:'A court reviews executive action',source:constitution+'article-3/',steps:[
-      ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.','courts'],
-      ['The court decides the legal issue','A court with jurisdiction can order the executive branch to stop an unlawful action.','review-action'],
-      ['The executive can respond','The administration may appeal or revise its action to address the ruling.','president']
+    'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:'Judicial review|of executive actions',labelPosition:.50,title:'A court reviews executive action',source:constitution+'article-3/',steps:[
+      ['An executive action is challenged','Someone challenges a president’s executive order in court.','courts'],
+      ['The court decides the legal issue','The court uses judicial review to decide whether the order violates a law or the Constitution.','review-action'],
+      ['The executive can respond','The court can block an unlawful order. The president can appeal or change the order.','president']
     ]},
     impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:'Impeach and|remove judges',labelPosition:.5,title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
-      ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','congress'],
-      ['The Senate holds a trial','The Senate holds a trial. Conviction requires two thirds of senators present.','congress'],
-      ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.','impeachment']
+      ['The House considers charges','A House majority votes to impeach a federal judge. That means bringing formal charges.','congress'],
+      ['The Senate holds a trial','The Senate holds a trial. Two thirds of senators present must vote to convict.','congress'],
+      ['Conviction removes the judge','Conviction removes the judge from office. Impeachment alone does not.','impeachment']
     ]},
-    funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Agency|funding',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
-      ['The executive proposes a program','The administration may ask Congress to fund a new program.','request-funding'],
-      ['Congress decides on appropriations','Congress can grant, limit, or decline funding through the legislative process.','funding'],
-      ['Agencies spend within the law','An agency must follow the limits Congress enacted when it spends public funds.','president']
+    funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Power of the|purse',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
+      ['The executive proposes a program','The president asks Congress to fund an agency.','request-funding'],
+      ['Congress decides on appropriations','Congress uses the power of the purse to decide how much to provide.','funding'],
+      ['Agencies spend within the law','An appropriation lets the agency spend money only as the law allows.','president']
     ]}
   };
 
@@ -59,17 +59,17 @@
 
   const groups = [
     {title:'Congress and the president', color:'#28685c', checks:{
-      veto:'The president returns a bill with objections.',
+      veto:'The president rejects a bill and explains why.',
       override:'Congress can override with a two-thirds vote in each chamber.',
-      funding:'Congress sets spending limits through appropriations.'
+      funding:'Congress decides how much agencies can spend.'
     }},
     {title:'The president and the courts', color:'#963f2d', checks:{
-      nomination:'The president selects nominees for federal judgeships.',
+      nomination:'The president nominates federal judges.',
       'review-action':'Federal courts can block unlawful executive actions.'
     }},
     {title:'Congress and the courts', color:'#465484', checks:{
       confirmation:'The Senate can approve or reject judicial nominees.',
-      'review-law':'Federal courts can decline to apply unconstitutional laws.',
+      'review-law':'Courts can strike down unconstitutional laws.',
       impeachment:'The House impeaches. Senate conviction removes the judge.'
     }}
   ];
@@ -189,7 +189,7 @@
     veto:['Bill sent','Vetoed','Override possible'],
     override:['Bill returned','Two votes','Override vote'],
     funding:['Budget request','Spending limit','Funds available'],
-    nomination:['Nominee','Senate review','Appointment'],
+    nomination:['Open seat','Nomination sent','Appointment'],
     confirmation:['Nominee','Senate vote','If confirmed'],
     impeachment:['Charges','Senate trial','If convicted'],
     'review-law':['Lawsuit','Law challenged','Possible revision'],
@@ -228,14 +228,14 @@
       experiment.querySelector('button').onclick = () => tally(133 - meter.value);
     }
     if (id === 'funding' && position === null) {
-      experiment.innerHTML = '<div>FDA requests $9M</div><meter min="0" max="9" value="9"></meter><div>Enacted $6M</div><meter min="0" max="9" value="6"></meter><button>Restore $3M</button><p role="status">The agency must scale back inspections or cut other costs.</p>';
+      experiment.innerHTML = '<div>President asks for $9M</div><meter min="0" max="9" value="9"></meter><div>Congress gives $6M</div><meter min="0" max="9" value="6"></meter><button>Restore $3M</button><p role="status">The FDA must cut inspections or other costs.</p>';
       const meter = experiment.querySelectorAll('meter')[1];
       const button = experiment.querySelector('button');
       button.onclick = () => {
         meter.value = 15 - meter.value;
-        meter.previousElementSibling.textContent = 'Enacted $' + meter.value + 'M';
+        meter.previousElementSibling.textContent = 'Congress gives $' + meter.value + 'M';
         button.textContent = meter.value === 9 ? 'Cut $3M' : 'Restore $3M';
-        experiment.querySelector('p').textContent = meter.value === 9 ? 'The agency can fund the full inspection plan.' : 'The agency must scale back inspections or cut other costs.';
+        experiment.querySelector('p').textContent = meter.value === 9 ? 'The FDA can pay for all planned inspections.' : 'The FDA must cut inspections or other costs.';
       };
     }
   }
