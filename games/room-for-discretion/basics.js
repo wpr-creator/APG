@@ -19,8 +19,8 @@ const groups=[
    'Discretionary authority is the room a law leaves an agency to choose how to do its job.'],
   ['Rulemaking','publication','GSA tests recordings, publishes a draft and revises it. What process develops the rule?',
    'Rulemaking develops a regulation. A proposed rule is still a draft.'],
-  ['Public Comments','public','A manager sends GSA a recording showing that the filter blocked “offices six and seven.” What kind of input is this?',
-   'Public comments give an agency evidence and arguments. GSA can use the recording to fix the filter.']
+  ['Public Comments','public','GSA asks for feedback on a proposed rule. People send suggestions through Regulations.gov. What are those suggestions called?',
+   'Before GSA makes the rule final, it considers what people sent in. One good example can lead to a change. It’s not a vote.']
  ],
  [
   ['Regulation','press','GSA issues a final rule under the law. What do we call that rule?',

@@ -70,3 +70,15 @@ test('announcement practice uses the recording studio and all review scenes have
   for(const scene of [art,B.reviewArt[i]])assert.ok(fs.statSync(path.join(__dirname,'assets',scene+'.webp')).size>1000);
  }
 });
+
+test('public feedback questions identify a proposal and an invitation to respond',()=>{
+ const basic=B.cards.find(([term])=>term==='Public Comments')[2];
+ const room=M.rooms.find(r=>r.id==='comments');
+ for(const prompt of [basic,room.line,M.recheckPrompts['PUBLIC COMMENTS']]){
+  assert.match(prompt,/proposed rule/i);
+  assert.match(prompt,/asks|invites/i);
+  assert.doesNotMatch(prompt,/public comments/i);
+ }
+ assert.match(basic,/Regulations\.gov/);
+ assert.doesNotMatch(room.speaker,/comment/i);
+});
