@@ -122,7 +122,12 @@ const unit2Page=fs.readFileSync(path.join(root,'unit2.html'),'utf8');
 assert(!unit2Page.includes('class="unit-resources"'));
 assert(!unit2Page.includes('href="powers-in-motion.html"'));
 assert(!unit2Page.includes('href="iron-triangles.html"'));
-assert(!synthesis2.includes('href="iron-triangles.html"'));
+assert(synthesis2.includes('href="iron-triangles.html"'));
+for (const [i, page] of [synthesis1, synthesis2].entries()) {
+  for (const library of ['foundational-documents', 'landmark-cases']) {
+    assert(page.includes('href="' + library + '.html#unit-' + (i + 1) + '"'));
+  }
+}
 assert(!synthesis2.includes('u2-206-guided-notes'));
 assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href="iron-triangles.html"'));
 const SharedLayout = require('../planning/overhaul/pilot.11ty.js');

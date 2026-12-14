@@ -783,6 +783,16 @@
   },
   {
     "type": "Resource",
+    "title": "Unit 2 Synthesis · IRON TRIANGLES & ISSUE NETWORKS",
+    "url": "iron-triangles.html",
+    "detail": "Among the Branches",
+    "resourceId": "u2-204-iron-triangles",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
     "title": "Unit 2 Synthesis · UNIT 2 FRQ RUBRIC",
     "url": "unit2-frq-self-score.html",
     "detail": "Among the Branches",

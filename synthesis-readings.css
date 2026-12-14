@@ -1,0 +1,8 @@
+.synthesis-readings > a {display:flex;flex-direction:column;align-items:flex-start}
+.synthesis-readings > a > svg {width:58px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.synthesis-readings .accent {stroke:var(--rust)}
+.synthesis-readings p {max-width:36ch;margin:0 0 18px}
+.synthesis-readings strong {margin-top:auto;color:var(--teal);font:600 15px/1.4 var(--type-label,monospace)}
+@media(min-width:1150px){
+ body[data-lesson] .across-branches {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
