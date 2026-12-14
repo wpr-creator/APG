@@ -145,7 +145,7 @@ window.COURSE_DATA = {
         ]
       },
       synthesis: {title: "Among the Branches", route: "unit2-synthesis.html", resources: [
-          { id: "u2-syn-study-map", title: "SYNTHESIS STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1W4VZjf-GaGB1XiIk7FfSyNre9wIMnEWi/view?usp=drivesdk" },
+          { id: "u2-syn-study-map", title: "SYNTHESIS STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk" },
           { id: "u2-syn-lesson-slides", title: "SYNTHESIS SLIDES", url: "https://slides.com/westonrogers/apg-u2-syn-among-the-branches" },
           { id: "u2-syn-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
           { id: "u2-syn-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
