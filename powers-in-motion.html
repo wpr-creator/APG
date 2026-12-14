@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="editorial-base.css">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="powers-in-motion.css?v=projector1">
+<link rel="stylesheet" href="powers-in-motion.css?v=sequence2">
 <script defer src="course-data.js?v=20261119-executive-branch-resource"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<script defer src="powers-in-motion.js?v=projector1"></script>
+<script defer src="powers-in-motion.js?v=sequence2"></script>
 <link rel="stylesheet" href="diagram-classroom.css?v=2">
 <script defer src="diagram-classroom.js?v=1"></script>
 </head>
@@ -38,17 +38,9 @@
 <p id="scenario-direction" class="label"></p>
 <h2 id="scenario-title"></h2>
 <p id="scenario-summary" aria-live="polite" hidden></p>
+<ol id="scenario-step" aria-live="polite"></ol>
+<div class="step-buttons"><button type="button" id="play">Play sequence</button></div>
 <div id="experiment"></div>
-<div id="scenario-step" aria-live="polite" aria-atomic="true">
-<p id="step-number" class="label"></p>
-<h3 id="step-title"></h3>
-<p id="step-text"></p>
-</div>
-<div class="step-buttons">
-<button type="button" id="previous">Previous</button>
-<button type="button" id="play">Play sequence</button>
-<button type="button" id="next">Next step</button>
-</div>
 </div>
 
 </section>

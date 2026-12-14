@@ -15,8 +15,8 @@
     ]},
     override:{from:'congress',to:'president',path:'M138 352 Q176 233 287 142',label:'Override|veto',labelPosition:.29,title:'Congress attempts an override',source:constitution+'article-1/',steps:[
       ['The veto comes back','The president returns the bill with objections. Neither chamber is required to vote again.','veto'],
-      ['Both chambers must agree','The chamber where the bill began votes first. If it reaches two-thirds, the other chamber then votes.','override'],
-      ['The threshold decides','If both chambers reach two-thirds of those voting, with a quorum present, the bill becomes law despite the veto. Otherwise, the override fails.','override']
+      ['Both chambers must agree','The original chamber votes first. If two thirds support an override, the other chamber votes.','override'],
+      ['The threshold decides','With a quorum present, two thirds of those voting in each chamber must agree for the bill to become law.','override']
     ]},
     nomination:{from:'president',to:'courts',path:'M386 139 Q538 181 540 352',label:'Nominate|judges',labelPosition:.32,title:'A president nominates a judge',source:constitution+'article-2/',steps:[
       ['A federal judgeship opens','The president selects a nominee for an Article III court and sends the nomination to the Senate.','send-nomination'],
@@ -35,12 +35,12 @@
     ]},
     'review-action':{from:'courts',to:'president',path:'M502 352 Q464 233 353 142',label:'Review executive|actions',labelPosition:.50,title:'A court reviews executive action',source:constitution+'article-3/',steps:[
       ['An executive action is challenged','A party brings a case arguing that an executive action exceeds statutory or constitutional limits.','courts'],
-      ['The court decides the legal issue','A court with jurisdiction may block unlawful action through an appropriate remedy. The details depend on the case.','review-action'],
+      ['The court decides the legal issue','A court with jurisdiction can order the executive branch to stop an unlawful action.','review-action'],
       ['The executive can respond','The administration may appeal or revise its action to address the ruling.','president']
     ]},
     impeachment:{from:'congress',to:'courts',path:'M207 361 Q320 230 433 361',label:'Impeach and|remove judges',labelPosition:.5,title:'Congress can remove a federal judge',source:constitution+'article-1/',steps:[
       ['The House considers charges','A majority vote in the House can impeach a federal judge. Impeachment brings charges.','congress'],
-      ['The Senate holds a trial','Conviction requires two-thirds of senators present.','congress'],
+      ['The Senate holds a trial','The Senate holds a trial. Conviction requires two thirds of senators present.','congress'],
       ['Conviction removes the judge','Removal follows conviction. An unpopular ruling does not itself end a judge’s tenure.','impeachment']
     ]},
     funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Agency|funding',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
@@ -157,7 +157,7 @@
     nodes.set(id,node);
   }
 
-  let id, position = 0, timer = null, paused = false, completed = false;
+  let id, position = null, timer = null, paused = false, completed = false;
   const play = $('play');
   function stop() {
     clearTimeout(timer);
@@ -171,7 +171,8 @@
       if (position === scenarios[id].steps.length - 1) {
         completed = true;
         stop();
-        $('step-number').textContent = 'Sequence complete · ' + scenarios[id].steps.length + ' steps';
+        position = null;
+        render();
         return;
       }
       position++;
@@ -200,7 +201,7 @@
     experiment.replaceChildren();
     if (notes || !outcomes[id]) return;
     const label = graphic('text',{x:320,y:246,'text-anchor':'middle',class:'seal'});
-    label.textContent = outcomes[id][position];
+    label.textContent = position === null ? '' : outcomes[id][position];
     stamp.append(label);
     if (direction) {
       const paper = graphic('g',{transform:'translate(320 200)'});
@@ -214,7 +215,7 @@
         travel.beginElement();
       }
     }
-    if (['override','veto'].includes(id) && position === 2) {
+    if (['override','veto'].includes(id) && position === null) {
       experiment.innerHTML = '<b>Example vote · all members voting</b><div>House <meter min="0" max="435" value="290"></meter> 290/435</div><div>Senate <meter min="0" max="100" value="66"></meter> <span>66/100</span></div><button>Change one Senate vote</button><p role="status"></p>';
       const meter = experiment.querySelectorAll('meter')[1];
       function tally(value) {
@@ -226,8 +227,8 @@
       tally(66);
       experiment.querySelector('button').onclick = () => tally(133 - meter.value);
     }
-    if (id === 'funding' && position === 2) {
-      experiment.innerHTML = '<b>Example · inspections</b><div>Requested $9M</div><meter min="0" max="9" value="9"></meter><div>Enacted $6M</div><meter min="0" max="9" value="6"></meter><button>Restore $3M</button><p role="status">The agency must scale back inspections or cut other costs.</p>';
+    if (id === 'funding' && position === null) {
+      experiment.innerHTML = '<div>FDA requests $9M</div><meter min="0" max="9" value="9"></meter><div>Enacted $6M</div><meter min="0" max="9" value="6"></meter><button>Restore $3M</button><p role="status">The agency must scale back inspections or cut other costs.</p>';
       const meter = experiment.querySelectorAll('meter')[1];
       const button = experiment.querySelector('button');
       button.onclick = () => {
@@ -238,7 +239,7 @@
       };
     }
   }
-  let stepMotion;
+
   function render() {
     const overview = id === 'all-checks';
     svg.classList.toggle('is-overview',overview);
@@ -247,7 +248,7 @@
     $('scenario-title').hidden = overview;
     $('scenario-step').hidden = overview || notes;
     const steps = overview ? [['','']] : scenarios[id].steps;
-    const [heading,description,action] = steps[position];
+    const action = position === null ? id : steps[position][2];
     const transfer = notes ? null : storyRoutes[action];
     const direction = notes ? scenarios[id] : scenarios[action] ?? transfer;
     illustrate(id,direction);
@@ -269,19 +270,17 @@
     $('scenario-summary').hidden = overview || !notes;
     $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : initiatingBranch ? branches[initiatingBranch].name : '';
     if (!notes && transfer) $('scenario-direction').textContent += ' · ' + outcomes[id][position];
-    $('step-number').textContent = overview ? '' : 'Step '+(position+1)+' of '+steps.length;
     $('play').parentElement.hidden = overview || notes;
-    $('step-title').textContent = heading;
-    $('step-text').textContent = description;
-    stepMotion?.cancel();
-    if (!overview && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      stepMotion = $('scenario-step').animate(
-        [{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
-        {duration:220,easing:'cubic-bezier(.2,.7,.25,1)'}
-      );
+    const list = $('scenario-step');
+    if (position === null) {
+      list.replaceChildren();
+      if (!overview && !notes) for (const [,description] of steps) {
+        const item = document.createElement('li');
+        item.textContent = description;
+        list.append(item);
+      }
     }
-    $('previous').disabled = position === 0;
-    $('next').disabled = position === steps.length-1;
+    Array.from(list.children).forEach((item,i) => item.classList.toggle('current', i === position));
     for (const [key,node] of nodes) {
       node.classList.toggle('is-source',key === initiatingBranch);
       node.classList.toggle('is-target',key === direction?.to);
@@ -324,7 +323,7 @@
     stop();
     const key = location.hash.slice(1);
     id = Object.hasOwn(scenarios,key) ? key : 'all-checks';
-    position = 0;
+    position = null;
     render();
   }
   addEventListener('hashchange',select);
@@ -358,7 +357,7 @@
       if (hash !== location.hash) history.pushState(null, '', hash);
       select();
       if (link.closest('#scenario-list')) workspace.scrollIntoView();
-      if (event.detail === 0 && !notes) $('next').focus({preventScroll:true});
+      if (event.detail === 0 && !notes) play.focus({preventScroll:true});
     });
   }
   $('all-checks').addEventListener('click', event => {
@@ -367,14 +366,6 @@
     select();
     document.querySelector('.map-edge')?.focus({preventScroll:true});
   });
-  for (const [control, offset] of [[$('previous'), -1], [$('next'), 1]]) {
-    control.addEventListener('click', () => {
-      completed = false;
-      stop();
-      position += offset;
-      render();
-    });
-  }
   play.addEventListener('click', () => {
     if (timer !== null) {
       stop();
