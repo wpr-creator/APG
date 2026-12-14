@@ -3,7 +3,7 @@ const M=require('./process.js'),old=require('./case.js'),B=require('./basics.js'
 test('signed bill is context and the first decision belongs to the agency',()=>{
  A.match(M.opening,/Congress passes a bill.*president signs.*agency/);
  A.equal(M.question(M.initial()).term,'DELEGATED AUTHORITY');
- A.deepEqual(M.rooms.map(r=>r.id),['delegation','grant','discretion','choice','rulemaking','draft','proposal','draftLimit','comments','revision','final','binding','practice','training','enforce','remedy','agenda','direction','oversight','testimony','purse','funds']);
+ A.deepEqual(M.rooms.map(r=>r.id),['delegation','grant','discretion','choice','rulemaking','draft','proposal','draftLimit','comments','revision','final','binding','practice','training','enforce','remedy','agenda','direction','oversight','testimony','purse','funds','judicial']);
  A.doesNotMatch(JSON.stringify([M.rooms.map(({line,options,speaker})=>[line,options,speaker]),M.report]),/FDA|vape|GSA|compliance monitoring|fine\b|inspection/i);
 });
 test('the ribbon and notebook follow the same five steps through mistakes and reloads',()=>{
@@ -35,9 +35,9 @@ test('older reports and completion dates are preserved, partial work resumes in 
  A.deepEqual(migrated.earlierWork.reportWords,prior.reportWords);
  A.deepEqual(B.completedRoutes(migrated),prior.completedRoutes);
 });
-test('each term is followed by a new situation in its own room at the same stage',()=>{
- A.equal(M.rooms.length,22);
- for(let i=0;i<M.rooms.length;i+=2){
+test('each paired term is followed by a new situation in its own room at the same stage',()=>{
+ A.equal(M.rooms.length,23);
+ for(let i=0;i<M.rooms.length-1;i+=2){
   const [recall,apply]=M.rooms.slice(i,i+2);
   A.equal(recall.application,false);A.equal(apply.application,true);
   A.equal(recall.term,apply.term);A.equal(recall.stage,apply.stage);
@@ -55,8 +55,8 @@ test('ten-question saves keep their notebook, prior completion and next topic',(
 });
 test('direction and oversight follow the process without changing the five-stage sort',()=>{
  const checks=M.rooms.slice(16);
- A.deepEqual(checks.map(r=>r.art),['president','briefing','hearing','water','budget','personnel']);
- A.deepEqual(checks.filter(r=>!r.application).map(r=>r.term),['AGENDA','CONGRESSIONAL OVERSIGHT','POWER OF THE PURSE']);
+ A.deepEqual(checks.map(r=>r.art),['president','briefing','hearing','water','budget','personnel','court']);
+ A.deepEqual(checks.filter(r=>!r.application).map(r=>r.term),['AGENDA','CONGRESSIONAL OVERSIGHT','POWER OF THE PURSE','JUDICIAL REVIEW']);
  A.equal(M.stages.length,5);
  const old={...M.initial(),version:4,index:16,solved:M.rooms.slice(0,16).map(r=>r.id),order:[0,1,2,3,4],orderPassed:true,reportOpen:true,reportWords:M.report.map(r=>r[2])};
  const s=M.restore(old);
@@ -79,4 +79,19 @@ test('illustrations match what the student is asked to do, including review visi
   const i=B.cards.findIndex(row=>row[0]===term);
   A.equal(B.cards[i][1],art);A.equal(B.reviewArt[i],retry);
  }
+});
+
+test('the five outline terms appear in sequence after their rooms, with court review before the notebook',()=>{
+ A.deepEqual(R.stops.map(x=>x.start),[0,4,8,10,14,16,23]);
+ A.deepEqual(M.stages,['DELEGATED AUTHORITY','PROPOSED RULE','PUBLIC COMMENTS','REGULATION & IMPLEMENTATION','ENFORCEMENT']);
+ M.stages.forEach((term,i)=>{
+  A.equal(R.markers({index:R.stops[i].start})[i].label,(i+1)+'. '+M.stageActions[i]);
+  A.equal(R.markers({index:R.stops[i+1].start})[i].label,(i+1)+'. '+term);
+ });
+ const old={...M.initial(),version:5,index:22,solved:M.rooms.slice(0,22).map(r=>r.id),order:[0,1,2,3,4],orderPassed:true,reportWords:M.report.map(r=>r[2])};
+ const s=M.restore(old);
+ A.equal(M.question(s).term,'JUDICIAL REVIEW');
+ A.ok(!M.finish(s).ok);
+ A.ok(M.finish(M.advance(M.choose(s,0).state)).ok);
+ A.equal(M.restore({...old,complete:true}).index,M.rooms.length);
 });

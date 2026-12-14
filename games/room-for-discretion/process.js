@@ -2,9 +2,10 @@
 'use strict';
 const previous=typeof module!=='undefined'?require('./case.js'):root.DiscretionCase;
 const opening='Congress passes a bill. The president signs it into law. The law gives your agency the job of writing the rules.';
-const stages=['Pass the law','Draft the rule','Review comments and revise','Publish and apply the final rule','Check and correct'];
+const stages=['DELEGATED AUTHORITY','PROPOSED RULE','PUBLIC COMMENTS','REGULATION & IMPLEMENTATION','ENFORCEMENT'];
+const stageActions=['Congress assigns the job','Agency drafts a rule','Public gives feedback','Agency puts the rule into practice','Agency corrects violations'];
 function step(stage,id,art,speaker,line,answer,why,other,another,clue){
- return {stage,id,art,speaker,line,wing:stages[stage]||"Direction and oversight",term:answer,options:[{label:answer,ok:true,reply:why},...[other,another].map(label=>({label,ok:false,reply:clue}))]};
+ return {stage,id,art,speaker,line,wing:stageActions[stage]||"Direction and oversight",term:answer,options:[{label:answer,ok:true,reply:why},...[other,another].map(label=>({label,ok:false,reply:clue}))]};
 }
 const rooms=[
  step(0,'delegation','legal','Agency lawyer',
@@ -15,11 +16,11 @@ const rooms=[
  'A safety agency needs legal power to set workplace standards. Which action gives it that power?',
  'A law gives the agency that job','DELEGATED AUTHORITY comes from the law. A hearing or a presidential priority alone cannot give the agency a new legal power.',
  'A committee holds a safety hearing','The president prioritizes safety','Which action changes what the agency is legally allowed to do?'),
- step(1,'discretion','meeting','Agency director',
+ step(0,'discretion','meeting','Agency director',
  'A law sets a goal but leaves the details open. What lets the agency choose those details?',
  'DISCRETIONARY AUTHORITY','The agency can choose how to meet the goal within the limits Congress set.',
  'DELEGATED AUTHORITY','JUDICIAL REVIEW','Focus on the agency’s freedom to choose how to do the job.'),
- step(1,'choice','deadline','Planning director',
+ step(0,'choice','deadline','Planning director',
  'A law requires companies to report accidents but leaves the deadline open. What can the agency decide?',
  'How soon reports are due','Choosing a deadline uses DISCRETIONARY AUTHORITY. The agency still has to require reports.',
  'Whether reports are required','Whether to repeal the law','Congress already decided that companies must report accidents. What detail is still open?'),
@@ -36,9 +37,9 @@ const rooms=[
  'PROPOSED RULE','The agency is showing what it wants to require. The draft is still open to changes.',
  'REGULATION','PUBLIC COMMENTS','Look for the name of the draft, before the rule is final.'),
  step(1,'draftLimit','legal','Agency lawyer',
- 'An agency has only proposed a new deadline. A business misses that date. Can the agency punish it under the proposal?',
- 'No. The deadline is still a draft.','A PROPOSED RULE gives people a chance to respond. Publishing a draft alone creates no new duty.',
- 'Yes. The agency published the date.','Yes. The business knew about the draft.','Has the proposed deadline become a binding requirement yet?'),
+ 'An agency shares a draft of a new safety rule. What can people do now?',
+ 'Suggest changes to the draft','A PROPOSED RULE gives people a chance to respond. Publishing a draft alone creates no new duty.',
+ 'Vote to make the draft a law','Enforce the draft immediately','A draft is still open for feedback.'),
  step(2,'comments','public','Public feedback desk',
  'An agency invites feedback on a proposed rule. People send suggestions through Regulations.gov. What are those responses called?',
  'PUBLIC COMMENTS','Anyone can share evidence, point out problems or suggest a change.',
@@ -97,7 +98,11 @@ const rooms=[
  'The president wants more staff at an agency. Which action gives the agency new money to hire them?',
  'Congress enacts a funding law','Congress uses the POWER OF THE PURSE. An APPROPRIATION gives the agency spending authority. A request alone does not.',
  'The president proposes a larger budget','A committee recommends more hiring',
- 'Which action makes funding legally available instead of just recommending it?')
+ 'Which action makes funding legally available instead of just recommending it?'),
+ step(5,'judicial','court','Agency lawyer',
+ 'A judge strikes down an agency rule because Congress never gave the agency that power. Which check did the court use?',
+ 'JUDICIAL REVIEW','Courts can set aside a rule that goes beyond the authority Congress gave the agency.',
+ 'CONGRESSIONAL OVERSIGHT','POWER OF THE PURSE','Who decided whether the rule was legal?')
 ];
 rooms.forEach((room,i)=>{
  room.application=i%2===1;
@@ -106,25 +111,25 @@ rooms.forEach((room,i)=>{
 const concepts=previous.concepts;
 const report=[
  [0,'Congress passes a bill and the president signs it. The law gives the agency ','DELEGATED AUTHORITY','.','Which power comes from the law?'],
- [1,'An agency uses ','DISCRETIONARY AUTHORITY',' to choose details the law leaves open.','Who gets to decide the details?'],
- [2,'People suggest changes to a draft through ','PUBLIC COMMENTS','. The agency considers their reasons.','How can people respond to a draft?'],
+ [1,'When drafting a proposed rule, the agency uses ','DISCRETIONARY AUTHORITY',' to choose details the law leaves open.','Who gets to decide the details?'],
+ [2,'People suggest changes to a draft through ','PUBLIC COMMENTS','. The agency weighs the evidence and revises the draft if needed.','How can people respond to a draft?'],
  [3,'The agency publishes its final rule, called a ','REGULATION','.','What is the finished rule called?'],
  ['Putting it to work','Training staff to carry out the rule is part of ','IMPLEMENTATION','.','Which term means putting a policy into practice?'],
  [4,'The agency checks the facts. Ordering a fix for a proven violation is ','ENFORCEMENT','.','Which term means taking action after a violation?'],
  ['Presidential direction','The president sets priorities for executive agencies through a policy ','AGENDA','.','Which term describes policy priorities?'],
  ['Congressional checks','When a committee asks agency leaders to explain their work, it exercises ','CONGRESSIONAL OVERSIGHT','.','Which branch is checking agency performance?']
 ];
-function initial(seed){return {...previous.initial(seed),version:5,reportWords:[]};}
+function initial(seed){return {...previous.initial(seed),version:6,reportWords:[]};}
 function validate(s){
- if(![3,4,5].includes(s?.version))return previous.validate(s);
+ if(![3,4,5,6].includes(s?.version))return previous.validate(s);
  return Number.isInteger(s.index)&&s.index>=0&&s.index<=rooms.length&&Array.isArray(s.solved)&&s.solved.every(id=>(s.version===3&&id==="check")||rooms.some(r=>r.id===id));
 }
 function restore(old){
  if(!validate(old))return null;
- if(old.version===5)return old;
- if(old.version===4){
-  if(!old.complete)return {...old,version:5};
-  return {...old,version:5,index:rooms.length};
+ if(old.version===6)return old;
+ if(old.version===4||old.version===5){
+  if(!old.complete)return {...old,version:6};
+  return {...old,version:6,index:rooms.length};
  }
  if(old.version===3){
   const prior=['delegation','discretion','draft','proposal','comments','revision','final','practice','check','enforce'];
@@ -132,7 +137,7 @@ function restore(old){
    (old.index===8?14:rooms.findIndex(r=>r.id===prior[old.index]));
   const solved=rooms.slice(0,index).map(r=>r.id);
   if(old.solved.includes(rooms[index]?.id))solved.push(rooms[index].id);
-  return {...old,version:5,index,solved};
+  return {...old,version:6,index,solved};
  }
  // Keep previous answers, milestones and notebook work. Resume at the first equivalent unfinished step.
  const s={...initial(old.seed),started:old.started,basics:old.basics,completedRoutes:old.completedRoutes,reflections:old.reflections||{choice:'',check:''},complete:!!old.complete,
@@ -185,7 +190,7 @@ function placeWord(s,word,index){
  reportWords[index]=from===index?null:word;
  return {...s,reportWords};
 }
-const api={rooms,opening,stages,concepts,report,initial,validate,restore,question,scene:question,options,choose,advance,reportCorrect,finish,
+const api={rooms,opening,stages,stageActions,concepts,report,initial,validate,restore,question,scene:question,options,choose,advance,reportCorrect,finish,
  essentialQuestion:previous.essentialQuestion,orderCorrect:previous.orderCorrect,placeWord,legacyRows:previous.report,recheckPrompts:{...previous.recheckPrompts,
  'DISCRETIONARY AUTHORITY':'The law leaves the deadline open. What lets an agency choose a deadline?',
  'REGULATION':'What do we call a final rule an agency issues under a law?',
