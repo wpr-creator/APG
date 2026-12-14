@@ -3,23 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the six directions of checks and balances and follow each branch’s response.">
+<meta name="description" content="Explore the eight checks of checks and balances and follow each branch’s response.">
 <title>Powers in Motion — AP Government</title>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="editorial-base.css">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="powers-in-motion.css?v=complete-trace">
+<link rel="stylesheet" href="powers-in-motion.css?v=exchange2">
 <script defer src="course-data.js?v=20261119-executive-branch-resource"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<link rel="stylesheet" href="diagram-note.css?v=1">
-<script defer src="diagram-note.js?v=1"></script>
-<script defer src="powers-in-motion.js?v=complete-trace"></script>
+<script defer src="powers-in-motion.js?v=exchange2"></script>
 </head>
 <body data-resource-lessons="2.1 2.3">
 <a class="skip" href="#main">Skip to diagram</a>
 <main id="main" class="powers">
 <header class="powers-intro">
 <h1>Powers in <em>Motion</em></h1>
+<div class="mode"><button id="explore" aria-pressed="true">Explore</button><button id="notes" aria-pressed="false">Notes</button></div>
 <a class="unit-return" href="unit2.html?overview=1">Unit 2</a>
 </header>
 <div class="powers-workspace">
@@ -29,11 +28,13 @@
 </section>
 <section class="powers-panel" aria-label="Checks and balances diagram details">
 <a id="all-checks" href="#all-checks" hidden>← All checks</a>
+<div id="guide"><h2>Who can check whom?</h2><p>Select a branch to see its powers, or follow a numbered arrow.</p></div>
 <ul id="pair-legend" aria-label="Branch pair colors"></ul>
 <div id="powers-scenario">
 <p id="scenario-direction" class="label"></p>
 <h2 id="scenario-title"></h2>
 <p id="scenario-summary" aria-live="polite" hidden></p>
+<div id="experiment"></div>
 <div id="scenario-step" aria-live="polite" aria-atomic="true">
 <p id="step-number" class="label"></p>
 <h3 id="step-title"></h3>

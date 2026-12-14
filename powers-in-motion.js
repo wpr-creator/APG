@@ -51,17 +51,17 @@
   };
 
   const storyRoutes = {
-    'send-bill': {from:'congress', to:'president', path:'M138 352 Q176 233 287 142'},
-    'send-nomination': {from:'president', to:'congress', path:'M254 139 Q102 181 100 352'},
-    'senate-consent': {from:'congress', to:'president', path:'M138 352 Q176 233 287 142'},
-    'request-funding': {from:'president', to:'congress', path:'M254 139 Q102 181 100 352'}
+    'send-bill': {from:'congress', to:'president', path:'M163 347 Q250 290 274 142'},
+    'send-nomination': {from:'president', to:'congress', path:'M235 139 Q34 149 61 347'},
+    'senate-consent': {from:'congress', to:'president', path:'M163 347 Q250 290 274 142'},
+    'request-funding': {from:'president', to:'congress', path:'M235 139 Q34 149 61 347'}
   };
 
   const groups = [
     {title:'Congress and the president', color:'#28685c', checks:{
       veto:'The president returns a bill with objections.',
       override:'Congress can override with a two-thirds vote in each chamber.',
-      funding:'Congress controls agency funding and spending.'
+      funding:'Congress sets spending limits through appropriations.'
     }},
     {title:'The president and the courts', color:'#963f2d', checks:{
       nomination:'The president selects nominees for federal judgeships.',
@@ -179,6 +179,63 @@
       advance();
     }, 5500);
   }
+  let notes = false;
+  const guide = $('guide');
+  const intro = guide.innerHTML;
+  const stamp = graphic('g', {'pointer-events':'none','aria-hidden':'true'});
+  svg.append(stamp);
+  const outcomes = {
+    veto:['Bill sent','Vetoed','Override possible'],
+    override:['Bill returned','Two votes','Override vote'],
+    funding:['Budget request','Spending limit','Funds available'],
+    nomination:['Nominee','Senate review','Appointment'],
+    confirmation:['Nominee','Senate vote','If confirmed'],
+    impeachment:['Charges','Senate trial','If convicted'],
+    'review-law':['Lawsuit','Law challenged','Possible revision'],
+    'review-action':['Lawsuit','Court order','Appeal or revise']
+  };
+  function illustrate(id, direction) {
+    stamp.replaceChildren();
+    const experiment = $('experiment');
+    experiment.replaceChildren();
+    if (notes || !outcomes[id]) return;
+    const label = graphic('text',{x:320,y:246,'text-anchor':'middle',class:'seal'});
+    label.textContent = outcomes[id][position];
+    stamp.append(label);
+    if (direction) {
+      const paper = graphic('g',{transform:'translate(320 200)'});
+      paper.append(graphic('path',{d:'M-14 -18H6L14 -10V18H-14Z M6 -18V-10H14 M-8 -4H8 M-8 2H8 M-8 8H3',fill:'#fff6db',stroke:'#93432e','stroke-width':2}));
+      stamp.append(paper);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const travel = graphic('animateMotion',{path:direction.path,dur:'1.25s',begin:'indefinite'});
+        paper.append(travel);
+        travel.beginElement();
+      }
+    }
+    if (['override','veto'].includes(id) && position === 2) {
+      experiment.innerHTML = '<b>Example vote · all members voting</b><div>House <meter min="0" max="435" value="290"></meter> 290/435</div><div>Senate <meter min="0" max="100" value="66"></meter> <span>66/100</span></div><button>Change one Senate vote</button><p role="status"></p>';
+      const meter = experiment.querySelectorAll('meter')[1];
+      function tally(value) {
+        meter.value = value;
+        meter.nextElementSibling.textContent = value + '/100';
+        label.textContent = value === 67 ? 'Becomes law' : 'Veto stands';
+        experiment.querySelector('p').textContent = value === 67 ? 'Both chambers reached two thirds. The bill becomes law.' : 'The Senate fell one vote short. The veto stands.';
+      }
+      tally(66);
+      experiment.querySelector('button').onclick = () => tally(133 - meter.value);
+    }
+    if (id === 'funding' && position === 2) {
+      experiment.innerHTML = '<b>Example · inspections</b><div>Requested $9M</div><meter min="0" max="9" value="9"></meter><div>Enacted $6M</div><meter min="0" max="9" value="6"></meter><button>Restore $3M</button><p role="status">The agency must scale back inspections or cut other costs.</p>';
+      const meter = experiment.querySelectorAll('meter')[1];
+      const button = experiment.querySelector('button');
+      button.onclick = () => {
+        meter.value = 15 - meter.value;
+        meter.previousElementSibling.textContent = 'Enacted $' + meter.value + 'M';
+        button.textContent = meter.value === 9 ? 'Cut $3M' : 'Restore $3M';
+        experiment.querySelector('p').textContent = meter.value === 9 ? 'The agency can fund the full inspection plan.' : 'The agency must scale back inspections or cut other costs.';
+      };
+    }
+  }
   let stepMotion;
   function render() {
     const overview = id === 'all-checks';
@@ -186,11 +243,17 @@
     $('all-checks').hidden = overview;
     legend.hidden = !overview;
     $('scenario-title').hidden = overview;
-    $('scenario-step').hidden = overview;
+    $('scenario-step').hidden = overview || notes;
     const steps = overview ? [['','']] : scenarios[id].steps;
     const [heading,description,action] = steps[position];
-    const transfer = storyRoutes[action];
-    const direction = scenarios[action] ?? transfer;
+    const transfer = notes ? null : storyRoutes[action];
+    const direction = notes ? scenarios[id] : scenarios[action] ?? transfer;
+    illustrate(id,direction);
+    guide.hidden = !overview;
+
+    guide.innerHTML = notes ? '<h2>Worksheet</h2><p>Choose a number to reveal the check.</p>' : intro;
+
+    $('experiment').hidden = notes || overview;
     const initiatingBranch = direction?.from ?? (branches[action] ? action : null);
     storyEdge.classList.remove('is-acting');
     storyEdge.style.display = transfer ? '' : 'none';
@@ -201,10 +264,11 @@
     }
     $('scenario-title').textContent = overview ? '' : (checkNumbers.indexOf(id) + 1) + '. ' + scenarios[id].label.replace('|',' ');
     $('scenario-summary').textContent = overview ? '' : groupByCheck.get(id).summary;
-    $('scenario-summary').hidden = overview;
+    $('scenario-summary').hidden = overview || !notes;
     $('scenario-direction').textContent = direction ? branches[direction.from].name+' → '+branches[direction.to].name : initiatingBranch ? branches[initiatingBranch].name : '';
+    if (!notes && transfer) $('scenario-direction').textContent += ' · ' + outcomes[id][position];
     $('step-number').textContent = overview ? '' : 'Step '+(position+1)+' of '+steps.length;
-    $('play').parentElement.hidden = overview;
+    $('play').parentElement.hidden = overview || notes;
     $('step-title').textContent = heading;
     $('step-text').textContent = description;
     stepMotion?.cancel();
@@ -222,11 +286,11 @@
       node.classList.remove('is-receiving');
     }
     for (const [key,edge] of edges) {
-      const active = key === action;
+      const active = key === (notes ? id : action);
       edge.classList.toggle('is-active',active);
       edge.classList.remove('is-acting');
       edge.querySelector('.edge-line').setAttribute('marker-end',overview ? 'url(#pair-head-'+groups.indexOf(groupByCheck.get(key).group)+')' : active ? 'url(#active-head)' : 'url(#arrow-head)');
-      if (active && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (active && !notes && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         edge.getBoundingClientRect();
         edge.classList.add('is-acting');
         nodes.get(direction.to)?.classList.add('is-receiving');
@@ -237,17 +301,23 @@
       storyEdge.classList.add('is-acting');
       nodes.get(transfer.to)?.classList.add('is-receiving');
     }
-    window.DiagramNote?.position();
+
     for (const [key,link] of choices) {
       if (key === id) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
     }
   }
-  const scenarioPanel = $('powers-scenario');
-  const scenarioHome = scenarioPanel.parentElement;
-  const workspace = scenarioHome.closest('.powers-workspace');
+  const workspace = document.querySelector('.powers-workspace');
+  for (const mode of ['explore','notes']) {
+    $(mode).onclick = () => {
+      notes = mode === 'notes';
+      $('explore').setAttribute('aria-pressed', String(!notes));
+      $('notes').setAttribute('aria-pressed', String(notes));
+      select();
+    };
+  }
   function select() {
     workspace.classList.remove('is-tracing');
-    window.DiagramNote?.dismiss();
+    edges.forEach(edge => edge.classList.remove('muted'));
     completed = false;
     stop();
     const key = location.hash.slice(1);
@@ -260,19 +330,33 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const hash = link.getAttribute('href');
-      if (!window.DiagramNote) {
-        if (hash === location.hash) { event.preventDefault(); select(); }
+      event.preventDefault();
+      const branch = [...nodes].find(([,node]) => node === link)?.[0];
+      if (branch) {
+        history.pushState(null,'','#all-checks');
+        select();
+        legend.hidden = true;
+        guide.replaceChildren();
+        const title = document.createElement('h2');
+        title.textContent = branches[branch].name;
+        guide.append(title);
+        nodes.get(branch).classList.add('is-source');
+        $('all-checks').hidden = false;
+        for (const key of checkNumbers) {
+          const check = scenarios[key];
+          edges.get(key).classList.toggle('muted',check.from !== branch);
+          if (check.from !== branch) continue;
+          const button = document.createElement('button');
+          button.textContent = choices.get(key).textContent;
+          button.onclick = () => { choices.get(key).click(); $('all-checks').focus({preventScroll:true}); };
+          guide.append(button);
+        }
         return;
       }
-      event.preventDefault();
       if (hash !== location.hash) history.pushState(null, '', hash);
       select();
-      const anchor = link.querySelector('.edge-badge, rect') ?? link;
-      window.DiagramNote.show(link, [scenarioPanel], {
-        anchor,
-        focus: event.detail === 0,
-        restore: () => scenarioHome.append(scenarioPanel)
-      });
+      if (link.closest('#scenario-list')) workspace.scrollIntoView();
+      if (event.detail === 0 && !notes) $('next').focus({preventScroll:true});
     });
   }
   $('all-checks').addEventListener('click', event => {
@@ -299,7 +383,7 @@
     if (!paused) position = 0;
     if (matchMedia('(min-width: 841px)').matches) {
       // Use the existing side column during replay so the moving arrows stay visible.
-      window.DiagramNote?.dismiss();
+
       workspace.classList.add('is-tracing');
       const {top, bottom} = svg.getBoundingClientRect();
       const headerBottom = document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0;

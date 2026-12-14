@@ -242,3 +242,59 @@
 .actor.is-sending strong { text-decoration: underline 2px #226d61; text-underline-offset: .22em; }
 .actor.is-receiving strong { text-decoration: underline 2px #a9442e; text-underline-offset: .22em; }
 #iron-result p + p, #iron-result p + h3 { margin-top: 5px; }
+.iron-opening {margin-bottom:10px}
+.iron-opening h1 {font-size:clamp(32px,4vw,50px)}
+.iron-map-shell {display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,26vw,380px)}
+#iron-figures {padding:8px 0}
+#iron-inspector,#iron-guide {position:relative;inset:auto;width:auto;box-shadow:none;background:none;border:none;border-left:1px solid #a7b4a2;padding:24px 18px;align-self:center}
+#iron-inspector {padding-top:40px}
+#iron-guide h3,#iron-result h3 {font-size:28px;line-height:1.1;margin:0 0 12px}
+#iron-result h4 {margin:16px 0 4px;color:#93432e}
+#iron-result button {display:block;width:100%;border:0;border-top:1px solid #adb8ad;color:var(--ink);font:inherit;text-align:left;background:none;padding:9px 0;cursor:pointer}
+#iron-result button:hover {text-decoration:underline}
+.actor {cursor:pointer;z-index:2}
+.actor:is(:hover,:focus-visible,[aria-expanded=true]) strong {color:#93432e;text-decoration:underline}
+.unrelated {opacity:.25}
+.notes .iron-arrow-caption {display:none}
+#arrow-labels .iron-arrow-number {font-size:19px}
+#worksheet[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#example-actions {margin-left:auto}
+@media(min-width:950px){
+ .iron-map,.iron-workspace.is-tracing .iron-map {height:clamp(495px,calc(100svh - 255px),620px)}
+ .iron-stage {padding:0 8px}
+ .actor strong {font-size:clamp(18px,1.6vw,24px)}
+ .actor .actor-mark {height:65px}
+ #arrow-labels .iron-arrow-caption {max-width:13vw}
+}
+@media(max-width:949px){
+ .iron-map-shell {grid-template-columns:1fr}
+ #iron-inspector,#iron-guide {border:0;border-top:1px solid #a7b4a2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .iron-network-view:not([hidden]) li {animation:join-network .6s ease-out both}
+ .iron-network-view li:nth-child(n+3){animation-delay:.25s}
+ @keyframes join-network {from {opacity:0;transform:translateY(25px) scale(.8)}}
+}
+#arrow-labels {position:absolute;inset:0;pointer-events:none}
+#arrow-labels button {pointer-events:auto}
+.arrow-0 {left:29.4%;top:42%}
+.arrow-1 {left:31%;top:51.4%}
+.arrow-2 {left:71%;top:42%}
+.arrow-3 {left:69%;top:51.4%}
+.arrow-4 {top:81.33%}
+.arrow-5 {top:93.78%}
+.iron-topic {top:54%;width:30%}
+.iron-topic:has(img:not([hidden])) {top:46%}
+.iron-topic h2 {font-size:clamp(20px,2vw,30px)}
+#iron-topic-image {height:64px;max-width:100%}
+#iron-figures:has(.iron-network-view:not([hidden])) {background:#f4f1e7}
+.iron-network-map {height:auto;min-height:530px;grid-template-rows:repeat(3,1fr)}
+.network-actor-heading h3 {font-size:clamp(17px,1.55vw,24px)}
+.network-actor-heading .actor-mark {height:55px;max-width:100%}
+.iron-network-hub {font-size:clamp(20px,2vw,30px)}
+.iron-network-map:has([aria-expanded=true]) li:not(:has([aria-expanded=true])) {opacity:.65}
+#arrow-labels .iron-arrow-caption {font-size:clamp(14px,1.23vw,18px)}
+#iron-result p + button {margin-top:18px}
+#iron-result button:focus-visible,.actor:focus-visible {outline:3px solid #226d61}
+.iron-toolbar {padding-block:7px}
+.iron-opening {margin-bottom:6px}

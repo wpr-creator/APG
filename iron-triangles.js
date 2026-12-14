@@ -330,7 +330,10 @@ const traceButton = byId('iron-play');
 const caseControl = byId('iron-case');
 const result = byId('iron-result');
 const inspector = byId('iron-inspector');
-const mapShell = inspector.parentElement;
+const guide = byId('iron-guide');
+const compare = byId('compare');
+const worksheet = byId('worksheet');
+let notes = false;
 let selectedControl = null;
 const list = byId('exchange-list');
 const labelPanel = byId('arrow-labels');
@@ -344,8 +347,13 @@ traceLayer.classList.add('iron-trace-layer');
 map.append(traceLayer);
 
 const trails = paths.map(path => {
-  const pulse = document.createElementNS(svgNamespace, 'circle');
-  pulse.setAttribute('r', '6');
+  const pulse = document.createElementNS(svgNamespace, 'path');
+  pulse.setAttribute('d', ['M-11 -9H11V9H-11Z M-7 -4H7 M-7 1H7 M-7 5H2',
+    'M-10 -10H10V10H-10Z M-6 6V1 M0 6V-4 M6 6V-7',
+    'M-11 -8H11V8H-11Z M-11 -8L0 1L11 -8',
+    'M-11 -9H11V5H0L-6 10V5H-11Z M-7 -3H7',
+    'M-10 -11H10V11H-10Z M-6 0L-1 5L6 -5',
+    'M-11 -9H11V5H1L-5 10V5H-11Z M-7 -3H7'][paths.indexOf(path)]);
   pulse.classList.add('iron-trail');
   traceLayer.append(pulse);
   const length = path.getTotalLength();
@@ -359,7 +367,7 @@ const trails = paths.map(path => {
 let current = scenarios[0];
 let motion = [];
 let traceTimer = null;
-let traceAnchor = null;
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const workspace = map.closest('.iron-workspace');
 const actorAt = index => actorControls[index].closest('.actor');
@@ -367,7 +375,7 @@ const actorAt = index => actorControls[index].closest('.actor');
 function stopTrace() {
   clearTimeout(traceTimer);
   traceTimer = null;
-  traceAnchor = null;
+
   traceButton.textContent = 'Trace action';
   workspace.classList.remove('is-tracing');
   paths.forEach(path => path.classList.remove('is-traced'));
@@ -426,46 +434,19 @@ const arrowButtons = directions.map((_, i) => {
   button.addEventListener('click', () => {
     const [label, explanation] = current.exchanges[i];
     showResult((i + 1) + '. ' + label, explanation, [i], button);
+    if (!inspector.hidden) {
+      const reverse = i ^ 1;
+      const back = element('button','Reverse direction · ' + (reverse + 1) + ' ↩');
+      back.onclick = () => {
+        arrowButtons[reverse].click();
+        arrowButtons[reverse].focus({preventScroll:true});
+      };
+      result.append(back);
+    }
   });
   labelPanel.append(button);
   return button;
 });
-
-function positionResult() {
-  if (!selectedControl || inspector.hidden) return;
-  const shell = mapShell.getBoundingClientRect();
-  const control = (traceAnchor ?? selectedControl).getBoundingClientRect();
-  const panel = inspector.getBoundingClientRect();
-  const gap = 10;
-  const middleX = (control.left + control.right) / 2;
-  const middleY = (control.top + control.bottom) / 2;
-  const sides = [
-    {x: control.left - panel.width - gap, y: middleY - panel.height / 2},
-    {x: control.right + gap, y: middleY - panel.height / 2}
-  ];
-  if (middleX > shell.left + shell.width / 2) sides.reverse();
-  const top = Math.max(shell.top, document.querySelector('.preview-header')?.getBoundingClientRect().bottom ?? 0);
-  const bottom = Math.min(shell.bottom, window.innerHeight);
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-  const occupied = [...mapShell.querySelectorAll('.actor, .iron-topic, .iron-arrow-caption, #arrow-labels button, .network-actor-heading, .iron-network-hub')]
-    .filter(node => !selectedControl.contains(node))
-    .map(node => node.getBoundingClientRect());
-  const sidePositions = sides.filter(({x}) => x >= shell.left + gap && x + panel.width <= shell.right - gap)
-    .flatMap(({x, y}) => [y, middleY - panel.height + gap, middleY - gap].map(candidate => ({
-      x, y: clamp(candidate, top + gap, bottom - panel.height - gap)
-    })));
-  // Keep the note close to the selected control while leaving other labels readable.
-  const overlap = ({x, y}) => occupied.reduce((area, rect) => area
-    + Math.max(0, Math.min(x + panel.width, rect.right) - Math.max(x, rect.left))
-    * Math.max(0, Math.min(y + panel.height, rect.bottom) - Math.max(y, rect.top)), 0);
-  const side = sidePositions.sort((a, b) => overlap(a) - overlap(b))[0];
-  const x = side?.x ?? clamp(middleX - panel.width / 2, shell.left + gap, shell.right - panel.width - gap);
-  const above = control.top - panel.height - gap;
-  const below = control.bottom + gap;
-  const y = side?.y ?? (below + panel.height <= bottom || above < top ? below : above);
-  inspector.style.left = (x - shell.left) + 'px';
-  inspector.style.top = (y - shell.top) + 'px';
-}
 
 function showResult(title, explanation, active, trigger = null, source = null) {
   stopTrace();
@@ -477,13 +458,20 @@ function showResult(title, explanation, active, trigger = null, source = null) {
   selectedControl = trigger;
   selectedControl?.setAttribute('aria-expanded', 'true');
   inspector.hidden = !title;
+  guide.hidden = !!title;
+  paths.forEach(path => path.classList.remove('unrelated'));
+  arrowButtons.forEach(button => button.classList.remove('unrelated'));
   result.replaceChildren(...(title ? [element('h3', title), element('p', explanation)] : []));
   if (source) {
     const link = element('a', source[0]);
     link.href = source[1];
     result.append(link);
   }
-  positionResult();
+
+  if (active.length) {
+    const [from,to] = directions[active[0]];
+    result.prepend(element('p', current.actors[from] + ' → ' + current.actors[to]));
+  }
   highlightExchange(active[0]);
 }
 
@@ -495,11 +483,21 @@ function renderNetwork(show = false) {
   networkView.hidden = !show;
   triangleView.hidden = show;
   exchangeView.hidden = show;
-  byId('example-actions').hidden = show || !current.actions?.length;
+
   showResult('', '', []);
+  compare.hidden = !current.issueNetwork || notes;
+  compare.textContent = show ? 'Back to triangle' : 'Show issue network';
+  byId('example-actions').hidden = show || notes || !current.actions?.length;
+  guide.replaceChildren(element('h3',show ? 'Who else has a say?' : notes ? 'Worksheet' : 'Who needs whom?'),
+    element('p', show ? 'Select a participant to see how they influenced this issue. As the debate changes, different groups can join or leave.' :
+      notes ? 'Choose a number to see what moves along that arrow.' : 'Select a regular partner to see what it gives and receives. Follow an arrow for an example.'));
   if (!show) return;
 
-  const people = current.network;
+  const people = current.network || current.issueNetwork;
+  if (current.issueNetwork) {
+    const additions = people.filter(person => !current.actors.includes(person[1]));
+    guide.append(element('h4','Beyond the triangle'),element('p',additions.map(person => person[1]).join(' · ')));
+  }
   byId('iron-network-topic').textContent = current.title;
   setCaseImage('iron-network-image');
   byId('iron-network-actors').replaceChildren(...people.map(([role, name, label, detail, markRole, source]) => {
@@ -521,7 +519,6 @@ function renderNetwork(show = false) {
     if (label) heading.append(element('strong', label));
     return item;
   }));
-  if (!current.network) byId('iron-back').focus({preventScroll:true});
 }
 
 function setCaseImage(id) {
@@ -555,6 +552,7 @@ function renderScenario(index, animate = false) {
     const corner = node.closest('.actor');
     corner.querySelector('.actor-mark')?.remove();
     corner.classList.add('has-mark');
+    corner.setAttribute('aria-label',current.actors[role] + ' · gives and receives');
     corner.prepend(actorMark(current.actors[role], role, current.shortActors[role]));
   });
   byId('example-actions').hidden = !current.actions?.length;
@@ -611,7 +609,7 @@ traceButton.addEventListener('click', () => {
   }
   actorAt(starter).classList.add('is-sending');
   traceButton.textContent = 'Stop trace';
-  positionResult();
+
 
   function nextStep(step) {
     if (step === route.length) {
@@ -621,18 +619,18 @@ traceButton.addEventListener('click', () => {
       paths.forEach((path, index) => path.classList.toggle('is-traced', route.includes(index)));
       result.replaceChildren(element('p', 'Trace complete · ' + route.length + ' exchanges'),
         element('h3', title), element('p', outcome));
-      positionResult();
+
       return;
     }
     const index = route[step];
     const [from, to] = directions[index];
     const [label, description] = current.exchanges[index];
-    traceAnchor = arrowButtons[index];
+
     paths.forEach((path, i) => path.classList.toggle('is-traced', route.slice(0, step).includes(i)));
     highlightExchange(index);
     result.replaceChildren(element('p', 'Step ' + (step + 1) + ' of ' + route.length + ' · ' + title),
       element('h3', label), element('p', current.actors[from] + ' → ' + current.actors[to]), element('p', description));
-    positionResult();
+
     traceTimer = setTimeout(() => nextStep(step + 1), 5000);
   }
   traceTimer = setTimeout(() => nextStep(0), 2200);
@@ -648,5 +646,56 @@ document.addEventListener('keydown', event => {
 traceButton.setAttribute('aria-controls', inspector.id);
 traceButton.setAttribute('aria-expanded', 'false');
 actionControl.addEventListener('change', () => showResult('', '', []));
-window.addEventListener('resize', positionResult);
+
+compare.onclick = () => renderNetwork(networkView.hidden);
+worksheet.onclick = () => {
+  notes = !notes;
+  worksheet.setAttribute('aria-pressed',String(notes));
+  worksheet.textContent = notes ? 'Back to examples' : 'Notes';
+  workspace.classList.toggle('notes',notes);
+  if (notes) {
+    worksheet.dataset.previous = caseControl.value;
+    renderScenario(0);
+  } else renderScenario(Number(worksheet.dataset.previous));
+  caseControl.disabled = notes;
+};
+
+actorControls.forEach((node,role) => {
+  const actor = actorAt(role);
+  actor.setAttribute('role','button');
+  actor.tabIndex = 0;
+  actor.setAttribute('aria-controls', inspector.id);
+  actor.onkeydown = event => {
+    if (['Enter',' '].includes(event.key)) {
+      event.preventDefault();
+      actor.click();
+    }
+  };
+  actor.onclick = () => {
+    showResult(current.actors[role], '', [], actor);
+    if (inspector.hidden) return;
+    actor.classList.add('is-sending');
+    for (const side of [0,1]) {
+      result.append(element('h4',side ? 'Receives' : 'Gives'));
+      directions.forEach((pair,i) => {
+        if (!pair.includes(role)) {
+          paths[i].classList.add('unrelated');
+          arrowButtons[i].classList.add('unrelated');
+        }
+        if (pair[side] !== role) return;
+        const row = element('button',(i+1) + '. ' + current.exchanges[i][0] +
+          (side ? ' from ' : ' to ') + current.shortActors[pair[1-side]]);
+        row.onclick = () => {
+          arrowButtons[i].click();
+          arrowButtons[i].focus({preventScroll:true});
+        };
+        result.append(row);
+        if (!reducedMotion.matches) {
+          const {pulse,frames} = trails[i];
+          motion.push(pulse.animate(frames,{duration:1200,delay:side*1300}));
+        }
+      });
+    }
+  };
+});
 renderScenario(0);

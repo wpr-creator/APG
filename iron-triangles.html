@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="styles-design-system.css">
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
 <link rel="stylesheet" href="course-header.css?v=nav-icons">
-<link rel="stylesheet" href="iron-triangles.css?v=complete-trace">
+<link rel="stylesheet" href="iron-triangles.css?v=exchange2">
 <script defer src="course-data.js?v=unit-menu"></script>
 <script defer src="course-header.js?v=current-unit-menu"></script>
-<script type="module" src="iron-triangles.js?v=complete-trace"></script>
+<script type="module" src="iron-triangles.js?v=exchange2"></script>
 </head>
 <body data-resource-lessons="2.1 2.4">
 <a class="skip" href="#main">Skip to the diagram</a>
@@ -23,6 +23,8 @@
     <div class="iron-toolbar">
       <label for="iron-case">Case</label>
       <select id="iron-case"></select>
+      <button id="compare" hidden>Show issue network</button>
+      <button id="worksheet" aria-pressed="false">Notes</button>
       <div id="example-actions" hidden>
         <select id="iron-action" aria-label="Action to trace"></select>
         <button type="button" id="iron-play">Trace action</button>
@@ -74,6 +76,7 @@
     </div>
           </section>
       </div>
+      <div id="iron-guide"></div>
       <aside id="iron-inspector" aria-label="Selected relationship" hidden>
         <button id="iron-close" type="button" aria-label="Close details">×</button>
         <div id="iron-result" aria-live="polite"></div>

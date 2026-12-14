@@ -110,3 +110,29 @@ body:has(.powers) { --diagram-note-width: 375px; --diagram-note-paper: #f3f0e8; 
 @media (min-width: 841px) {
   .powers-workspace.is-tracing #branch-map { max-height: calc(100svh - 125px); }
 }
+.mode {display:flex;margin-left:auto}
+.mode button[aria-pressed=true],#guide button:hover {background:var(--ink);color:var(--paper)}
+#guide button {display:block;width:100%;text-align:left;margin:6px 0}
+#guide p {margin:0 0 22px}
+.powers-panel h2 {font-size:clamp(26px,2.6vw,38px)}
+.powers-workspace {grid-template-columns:minmax(0,1fr) minmax(340px,33%)}
+#branch-map {max-height:clamp(420px,calc(100svh - 205px),720px)}
+.map-edge.muted, #branch-map:not(.is-overview) .map-edge:not(.is-active){opacity:.25}
+.map-edge:hover,.map-edge:focus-visible {opacity:1!important}
+.seal {fill:#983d28;font:700 16px 'Public Sans',sans-serif}
+#scenario-step {background:none;border-top:1px solid var(--line);padding:12px 0;min-height:0}
+#experiment:not(:empty){padding:8px 0 14px;font-size:16px}
+#experiment meter {width:45%;accent-color:#226d61}
+.step-buttons {gap:5px}
+#powers-scenario .step-buttons button {font-size:15px}
+@media(max-width:840px){.powers-workspace{grid-template-columns:1fr}.powers-intro{flex-wrap:wrap}}
+#experiment p {margin:6px 0;line-height:1.35}
+#experiment button {min-height:36px}
+#experiment meter {display:inline-block}
+.powers-intro h1 {font-size:clamp(32px,4vw,50px)}
+.powers-panel {padding-top:6px}
+#all-checks {min-height:34px;margin-bottom:2px}
+#scenario-step {padding-top:6px}
+#scenario-step p {margin:4px 0}
+#scenario-direction {margin:6px 0}
+.seal {paint-order:stroke;stroke:#f3f0e8;stroke-width:5px}
