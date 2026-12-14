@@ -20,6 +20,7 @@
   if (review) review.href = new URL('review.html',root).href;
   const menuIcons = {
     Resources: 'M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14',
+    Rotunda: 'M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20',
     Review: 'M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11M8 11l4 4 9-9',
     Lesson: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7'
   };
@@ -39,10 +40,7 @@
       bindDropdown(disclosure, disclosure.querySelector('summary'));
     });
   }
-  function groupLinks(title, links, first = links[0], iconKey = title) {
-    const disclosure = document.createElement('details');
-    disclosure.className = 'course-nav-dropdown';
-    const summary = document.createElement('summary');
+  function appendMenuIcon(target, iconKey) {
     if (Object.hasOwn(menuIcons, iconKey)) {
       const ns = 'http://www.w3.org/2000/svg';
       const icon = document.createElementNS(ns, 'svg');
@@ -52,8 +50,14 @@
       icon.classList.add('course-nav-icon');
       path.setAttribute('d', menuIcons[iconKey]);
       icon.append(path);
-      summary.append(icon);
+      target.append(icon);
     }
+  }
+  function groupLinks(title, links, first = links[0], iconKey = title) {
+    const disclosure = document.createElement('details');
+    disclosure.className = 'course-nav-dropdown';
+    const summary = document.createElement('summary');
+    appendMenuIcon(summary, iconKey);
     summary.append(title);
     const options = document.createElement('div');
     options.className = 'course-nav-options';
@@ -82,14 +86,19 @@
   }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
-    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Rotunda', 'rotunda.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
+    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;
       return link;
     });
-    groupLinks('Review', choices, review);
-    standalone?.remove();
+    const dropdown = groupLinks('Review', choices, review);
+    const rotunda = standalone || document.createElement('a');
+    rotunda.href = new URL('rotunda.html', root).href;
+    rotunda.replaceChildren();
+    appendMenuIcon(rotunda, 'Rotunda');
+    rotunda.append('ROTUNDA');
+    dropdown.after(rotunda);
   }
   if (nav) {
     nav.id ||= 'course-primary-navigation';

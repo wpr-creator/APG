@@ -171,3 +171,4 @@ body.course-slide-deck {
   height: auto;
   min-height: 0;
 }
+.preview-nav > a[href$="/rotunda.html"] { gap:.4em; }
