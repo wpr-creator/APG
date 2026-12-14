@@ -753,6 +753,16 @@
   },
   {
     "type": "Resource",
+    "title": "2.6 · GerryMander",
+    "url": "https://gametheorytest.com/gerry/game/",
+    "detail": "Among the Branches · LESSON 2.2 · LESSON REVIEW",
+    "resourceId": "u2-206-gerrymander-game",
+    "unitId": "gov-2",
+    "lesson": "2.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
     "title": "2.6 · Room for Discretion",
     "url": "room-for-discretion.html",
     "detail": "Among the Branches · LESSON 2.4 · LESSON REVIEW",
