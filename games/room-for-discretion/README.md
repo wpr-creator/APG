@@ -6,7 +6,7 @@ Signed-in play uses the existing Game Progress checkpoint for room-for-discretio
 
 ## Current route — From Bill to Rule
 
-process.js supplies eleven term questions paired with eleven applications in fixed order. Congress passes a bill and the president signs it as context above the first question. After the five stages, six questions cover the president’s agenda, congressional oversight and the power of the purse. These checks apply throughout. The five-step sort and illustrated report follow. No adaptive detours. The Basics is independent vocabulary practice. Keep the existing full-case milestone key. case.js supplies shared definitions, save compatibility and historical test coverage. The earlier 38-question route is superseded.
+process.js supplies eleven short recall questions paired with eleven applications and one judicial review scenario in fixed order. Congress passes a bill and the president signs it as context above the first question. After the five stages, seven questions cover presidential direction, congressional oversight, the power of the purse and judicial review. These checks apply throughout. The five-step sort and illustrated report follow. No adaptive detours. The Basics is independent vocabulary practice. Keep the existing full-case milestone key. case.js supplies shared definitions, save compatibility and historical test coverage. The earlier 38-question route is superseded.
 
 ## Previous December 14 classroom route
 

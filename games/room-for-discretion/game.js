@@ -141,7 +141,7 @@ function render(animateRoom=false){
  illustrate(room.art);
  setView(room,room.kind!=='doors');
  $('conceptNote').hidden=s.index!==0&&room.id!=='agenda';
- $('conceptNote').textContent=s.index===0?M.opening:room.id==='agenda'?'The president can guide agencies and Congress can check their work at any point.':'';
+ $('conceptNote').textContent=s.index===0?M.opening:room.id==='agenda'?'These checks can happen throughout the process. Who directs agencies, controls funding and reviews rules?':'';
  $('chapter').textContent=room.wing;
  $('speech').hidden=false;
  $('speaker').textContent=room.speaker+(room.application?' · Apply it':'')+' · '+(s.index+1)+' of '+M.rooms.length;

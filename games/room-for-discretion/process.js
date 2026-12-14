@@ -8,13 +8,13 @@ const stageNotes=[
  'The agency shares a draft for feedback.',
  'People suggest changes. The agency weighs them.',
  'The agency publishes the rule and puts it to work.',
- 'The agency acts when someone breaks the rule.'
+ 'The agency checks for violations and orders fixes.'
 ];
 function misplaced(order){
  if(!stages.every((_,i)=>order[i]!=null))return [];
  return stages.map((_,i)=>i).filter(i=>order[i]!==i);
 }
-const stageActions=['Congress assigns the job','Agency drafts a rule','Public gives feedback','Agency puts the rule into practice','Agency corrects violations'];
+const stageActions=['Congress assigns the job','Agency proposes a rule','Public responds','Agency publishes and applies','Agency checks and corrects'];
 function step(stage,id,art,speaker,line,answer,why,other,another,clue){
  return {stage,id,art,speaker,line,wing:stageActions[stage]||"Direction and oversight",term:answer,options:[{label:answer,ok:true,reply:why},...[other,another].map(label=>({label,ok:false,reply:clue}))]};
 }
@@ -48,9 +48,9 @@ const rooms=[
  'PROPOSED RULE','The agency is showing what it wants to require. The draft is still open to changes.',
  'REGULATION','PUBLIC COMMENTS','Look for the name of the draft, before the rule is final.'),
  step(1,'draftLimit','legal','Agency lawyer',
- 'An agency shares a draft of a new safety rule. What can people do now?',
- 'Suggest changes to the draft','A PROPOSED RULE gives people a chance to respond. Publishing a draft alone creates no new duty.',
- 'Vote to make the draft a law','Enforce the draft immediately','A draft is still open for feedback.'),
+ 'An agency proposes a new safety rule. A business asks if it must follow the draft today. What should the agency say?',
+ 'No. It is still a draft.','A PROPOSED RULE is a draft. The agency cannot enforce it just because it published it.',
+ 'Yes. It was published.','Yes. Congress approved it.','Has the agency issued a final rule yet?'),
  step(2,'comments','public','Public feedback desk',
  'An agency invites feedback on a proposed rule. People send suggestions through Regulations.gov. What are those responses called?',
  'PUBLIC COMMENTS','Anyone can share evidence, point out problems or suggest a change.',
@@ -64,34 +64,33 @@ const rooms=[
  'REGULATION','A regulation sets requirements. The process of developing it is called RULEMAKING.',
  'PROPOSED RULE','RULEMAKING','Choose the finished rule itself, not the process used to write it.'),
  step(3,'binding','legal','Records clerk',
- 'A school needs to know which safety requirement it must follow today. Which document should it use?',
- 'The final rule that applies today','A REGULATION can create a binding requirement. A draft or a suggestion cannot do that on its own.',
- 'The draft circulated for public feedback','A recommendation from a hearing','Which document actually sets a requirement for the school?'),
+ 'Congress passed a workplace safety law. The agency issued a final rule under it. What did the agency add?',
+ 'Specific requirements employers must follow','A REGULATION spells out how to follow the law Congress passed.',
+ 'A new law that replaces the original law','Advice employers can choose to ignore','What makes an agency rule different from advice?'),
  step(3,'practice','training','Training officer',
- 'The final rule is published. The agency trains staff and explains what people must do. What is this stage called?',
+ 'The rule is final. The agency trains staff and explains how to follow it. What is this work called?',
  'IMPLEMENTATION','The agency puts the rule into practice so people can follow it.',
- 'ENFORCEMENT','RULEMAKING','The rule is already written. Staff are getting it working.'),
+ 'ENFORCEMENT','RULEMAKING','The agency has finished writing the rule. Now it helps people carry it out.'),
  step(3,'training','broadcast','Training supervisor',
- 'A new rule requires emergency announcements in two languages. Which action puts the rule into practice?',
- 'Train staff to record both versions','Training helps staff carry out the rule. That is IMPLEMENTATION.',
- 'Invite suggestions on a proposed change','Ask Congress to expand the program','The rule is final. What helps people carry it out?'),
+ 'A new rule requires emergency alerts in two languages. How can an agency help local stations follow it?',
+ 'Train stations to send both versions','Training helps stations carry out the rule. That is IMPLEMENTATION.',
+ 'Invite comments on the draft rule','Penalize a station for a violation','Which action helps people put the rule into practice?'),
  step(4,'enforce','inspection','Agency director',
  'An agency confirms that someone broke a rule and orders them to fix it. What is that action called?',
  'ENFORCEMENT','Once a violation is confirmed, the agency can require a correction if the law allows it.',
  'IMPLEMENTATION','RULEMAKING','The rule is in place. The agency is responding to a proven violation.'),
  step(4,'remedy','factory','Safety inspector',
- 'A law lets an agency order repairs. It confirms a factory broke a safety rule. Which action uses that power?',
- 'Require the factory to fix the problem','Ordering a repair is ENFORCEMENT. Checking the facts comes first. A penalty is not automatic.',
- 'Ask the factory for additional records','Publish a draft of a new safety rule','The agency already confirmed the violation. Which action requires a fix?'),
+ 'A factory may have broken a safety rule. What should the agency do before ordering repairs?',
+ 'Check what happened against the rule','ENFORCEMENT must be based on a violation. If the factory followed the rule, there is nothing to correct.',
+ 'Count how many people want repairs','Write a new rule to cover the incident','What would show that the factory broke an existing rule?'),
  step(5,'agenda','president','White House adviser',
- 'What do we call the priorities the president sets for executive agencies?',
- 'AGENDA','The president can set priorities within the law. The president also nominates many agency leaders, subject to Senate confirmation.',
- 'APPROPRIATION','CONGRESSIONAL OVERSIGHT','Think about the goals a president wants agencies to pursue.'),
+ 'How can the president direct an executive agency as it carries out a law?',
+ 'Set priorities within the law','The president can tell an agency which goals to focus on. Congress still sets the limits in the law.',
+ 'Change the law without Congress','Approve new spending alone','Who passes laws and decides how much money agencies get?'),
  step(5,'direction','briefing','Disaster relief director',
- 'A law lets our agency decide which aid requests to review first. How can the president speed up help after a flood?',
- 'Prioritize applications from flood victims','Directing our work is part of the president’s AGENDA. We still have to follow the law and use funds Congress provided.',
- 'Increase our funding without asking Congress','Cancel the eligibility rules in the law',
- 'The president can set priorities where the law gives us a choice.'),
+ 'The president asks a relief agency to help flood victims first. The law lets the agency choose the order. What can it do?',
+ 'Review flood applications first','The agency can follow the president’s AGENDA where the law leaves a choice. It must still follow the law.',
+ 'Ignore the eligibility rules','Spend more than Congress allowed','Which part of the job did Congress leave open?'),
  step(5,'oversight','hearing','Committee chair',
  'Members of Congress call an agency director to a hearing to explain how the agency carries out a law. What is this check called?',
  'CONGRESSIONAL OVERSIGHT','Congress can question officials and request records to see whether an agency is doing its job.',
@@ -105,11 +104,11 @@ const rooms=[
  'Which power lets Congress influence agencies by increasing, limiting or withholding funds?',
  'POWER OF THE PURSE','Congress can shape what an agency can do by deciding how much money it may spend and for what purpose.',
  'DISCRETIONARY AUTHORITY','JUDICIAL REVIEW','Think about who controls federal spending.'),
- step(5,'funds','personnel','Hiring director',
- 'The president wants more staff at an agency. Which action gives the agency new money to hire them?',
- 'Congress enacts a funding law','Congress uses the POWER OF THE PURSE. An APPROPRIATION gives the agency spending authority. A request alone does not.',
- 'The president proposes a larger budget','A committee recommends more hiring',
- 'Which action makes funding legally available instead of just recommending it?'),
+ step(5,'funds','hearing','Committee counsel',
+ 'The president requests more money for an agency. What must happen before it can spend that new money?',
+ 'Congress must pass a funding bill that becomes law','Congress uses the POWER OF THE PURSE. A presidential budget request alone gives the agency no new money.',
+ 'The president must announce a new spending goal','A committee must recommend a larger budget',
+ 'Which action gives the agency permission to spend the money?'),
  step(5,'judicial','court','Agency lawyer',
  'A judge strikes down an agency rule because Congress never gave the agency that power. Which check did the court use?',
  'JUDICIAL REVIEW','Courts can set aside a rule that goes beyond the authority Congress gave the agency.',
@@ -117,17 +116,18 @@ const rooms=[
 ];
 rooms.forEach((room,i)=>{
  room.application=i%2===1;
+ if(room.id==='agenda')room.term='AGENDA';
  if(room.application)room.term=rooms[i-1].term;
 });
 const concepts=previous.concepts;
 const report=[
  [0,'Congress passes a bill and the president signs it. The law gives the agency ','DELEGATED AUTHORITY','.','Which power comes from the law?'],
- [1,'When drafting a proposed rule, the agency uses ','DISCRETIONARY AUTHORITY',' to choose details the law leaves open.','Who gets to decide the details?'],
+ [1,'To draft a rule, the agency uses ','DISCRETIONARY AUTHORITY',' to choose details the law leaves open.','Who gets to decide the details?'],
  [2,'People suggest changes to a draft through ','PUBLIC COMMENTS','. The agency weighs the evidence and revises the draft if needed.','How can people respond to a draft?'],
  [3,'The agency publishes its final rule, called a ','REGULATION','.','What is the finished rule called?'],
  ['Putting it to work','Training staff to carry out the rule is part of ','IMPLEMENTATION','.','Which term means putting a policy into practice?'],
  [4,'The agency checks the facts. Ordering a fix for a proven violation is ','ENFORCEMENT','.','Which term means taking action after a violation?'],
- ['Presidential direction','The president sets priorities for executive agencies through a policy ','AGENDA','.','Which term describes policy priorities?'],
+ ['Presidential direction','The president guides agencies by setting priorities in a policy ','AGENDA','.','Which term describes policy priorities?'],
  ['Congressional checks','When a committee asks agency leaders to explain their work, it exercises ','CONGRESSIONAL OVERSIGHT','.','Which branch is checking agency performance?']
 ];
 function initial(seed){return {...previous.initial(seed),version:6,reportWords:[]};}

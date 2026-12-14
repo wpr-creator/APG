@@ -18,7 +18,7 @@ const places={
  legal:{name:'Legal counsel office',x:65,y:57,zoom:1.3},
  personnel:{name:'Personnel office',x:30,y:56,zoom:1.32},
  lab:{name:'Research laboratory',x:67,y:57,zoom:1.3},
- publication:{name:'Rulemaking office',x:36,y:56,zoom:1.3},
+ publication:{name:'Policy office',x:36,y:56,zoom:1.3},
  public:{name:'Public feedback desk',x:72,y:48,zoom:1.34},
  company:{name:'Company office',x:62,y:57,zoom:1.3},
  hearing:{name:'Congressional hearing room',x:52,y:67,zoom:1.3},

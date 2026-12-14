@@ -42,7 +42,8 @@ test('each paired term is followed by a new situation in its own room at the sam
   A.equal(recall.application,false);A.equal(apply.application,true);
   A.equal(recall.term,apply.term);A.equal(recall.stage,apply.stage);
   A.notEqual(recall.art,apply.art);
-  A.equal(recall.options[0].label,recall.term);
+  if(recall.id==='agenda') A.equal(recall.options[0].label,'Set priorities within the law');
+  else A.equal(recall.options[0].label,recall.term);
   A.ok(apply.options[0].reply.includes(recall.term));
  }
 });
@@ -55,7 +56,7 @@ test('ten-question saves keep their notebook, prior completion and next topic',(
 });
 test('direction and oversight follow the process without changing the five-stage sort',()=>{
  const checks=M.rooms.slice(16);
- A.deepEqual(checks.map(r=>r.art),['president','briefing','hearing','water','budget','personnel','court']);
+ A.deepEqual(checks.map(r=>r.art),['president','briefing','hearing','water','budget','hearing','court']);
  A.deepEqual(checks.filter(r=>!r.application).map(r=>r.term),['AGENDA','CONGRESSIONAL OVERSIGHT','POWER OF THE PURSE','JUDICIAL REVIEW']);
  A.equal(M.stages.length,5);
  const old={...M.initial(),version:4,index:16,solved:M.rooms.slice(0,16).map(r=>r.id),order:[0,1,2,3,4],orderPassed:true,reportOpen:true,reportWords:M.report.map(r=>r[2])};
@@ -101,4 +102,11 @@ test('only misplaced slips are flagged and only after all five are placed',()=>{
  A.deepEqual(M.misplaced([2,1,null,3,4]),[]);
  A.deepEqual(M.misplaced([2,1,0,3,4]),[0,2]);
  A.deepEqual(M.misplaced([0,1,2,3,4]),[]);
+});
+
+test('the long route follows the lesson from assignment through enforcement, then checks',()=>{
+ const groups=[['DELEGATED AUTHORITY','DISCRETIONARY AUTHORITY'],['RULEMAKING','PROPOSED RULE'],['PUBLIC COMMENTS'],['REGULATION','IMPLEMENTATION'],['ENFORCEMENT'],['AGENDA','CONGRESSIONAL OVERSIGHT','POWER OF THE PURSE','JUDICIAL REVIEW']];
+ groups.forEach((terms,i)=>A.deepEqual(M.rooms.filter(r=>r.stage===i&&!r.application).map(r=>r.term),terms));
+ A.deepEqual(M.report.map(r=>r[0]).filter(Number.isInteger),[0,1,2,3,4]);
+ for(const r of M.rooms) A.ok(!require('./rooms.js').view(r).name.toUpperCase().includes(r.term));
 });
