@@ -31,12 +31,13 @@ function startAudio(){
 function cue(kind){if(!audio)return;const {ctx,master,buf}=audio,t=ctx.currentTime;if(kind==='paper'||kind==='step'){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=buf;f.type=kind==='paper'?'highpass':'lowpass';f.frequency.value=kind==='paper'?1800:230;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+.18);return;}const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='door'?'triangle':'sine';o.frequency.setValueAtTime(kind==='door'?170:kind==='wrong'?160:570,t);o.frequency.exponentialRampToValueAtTime(kind==='door'?85:kind==='wrong'?120:760,t+.15);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(master);o.start();o.stop(t+.32);}
 const assets='games/room-for-discretion/assets/';
 const alt={
+ briefing:'A director briefs relief workers beside a map of a flooded community.',
  broadcast:'Clerks listen to recorded announcements beside an enormous microphone and tape recorder.',
  directory:'A clerk points through a maze of offices and stairways.',
  retest:'Researchers compare a package with an online listing.',
  press:'Clerks collect pages from an enormous printing press.',
  correction:'Inspectors check the corrected product listing.',
- water:'A committee hears testimony about the water program.',mailroom:'A surreal mailroom swallowed by enormous parcel and paper stacks.',budget:'A tiny budget clerk amid huge ledgers, bent cabinets and paper tape.',legal:'Tiny agency lawyers dwarfed by monstrous law books and paperwork.','hall-long':'A long ink-drawn government hallway, with office doors stretching into the distance.','hall-near':'Further down the comic hallway, an FDA office door comes into view on the right.',hall:'An impossible ink-drawn government hallway with doors and towering files.',personnel:'A cartoon personnel clerk and applicants dwarfed by paper files.',lab:'Comic agency researchers examining product packages and evidence.',publication:'A comic printing room with staff preparing the rule.',public:'A public-comment counter crowded with letters and people.',company:'Comic company staff updating products and their online information.',hearing:'A diverse congressional committee of exaggerated ink-drawn characters facing a witness microphone.',president:'An agency leader receiving directions in a comic executive office.',inspection:'Comic inspectors comparing packages, product records and a final requirement.',triangle:'Three regular policy partners meeting among mountains of records.',meeting:'A diverse group of comic characters debating around a conference table.',court:'A comic court clerk and judge examining the legal case file.'};
+ water:'A committee hears testimony about the water program.',mailroom:'A surreal mailroom swallowed by enormous parcel and paper stacks.',budget:'A tiny budget clerk amid huge ledgers, bent cabinets and paper tape.',legal:'Tiny agency lawyers dwarfed by monstrous law books and paperwork.','hall-long':'A long ink-drawn government hallway, with office doors stretching into the distance.','hall-near':'Further down the comic hallway, an FDA office door comes into view on the right.',hall:'An impossible ink-drawn government hallway with doors and towering files.',personnel:'A cartoon personnel clerk and applicants dwarfed by paper files.',lab:'Comic agency researchers examining product packages and evidence.',publication:'A comic printing room with staff preparing the rule.',public:'A public-comment counter crowded with letters and people.',company:'Comic company staff updating products and their online information.',hearing:'A diverse congressional committee of exaggerated ink-drawn characters facing a witness microphone.',president:'An agency leader receiving directions in a comic executive office.',inspection:'Safety staff examine products and records at a workbench.',triangle:'Three regular policy partners meeting among mountains of records.',meeting:'A diverse group of comic characters debating around a conference table.',court:'A comic court clerk and judge examining the legal case file.'};
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function picture(art,animateRoom=false){
@@ -74,7 +75,7 @@ const R=window.DiscretionRooms;
 function setView(r,close){const v=R.view(r);$('roomArt').style.transformOrigin=(v.x||50)+'% '+(v.y||50)+'%';$('roomArt').style.transform=close?'scale('+(v.zoom||1)+')':'scale(1)';}
 // Each short action runs inside the scene, behind the question and buttons.
 const actions={
- broadcast:'mic',personnel:'resume',mailroom:'parcel',directory:'folder',legal:'folder',
+ briefing:'folder',broadcast:'mic',personnel:'resume',mailroom:'parcel',directory:'folder',legal:'folder',
  lab:'lens',retest:'lens',publication:'sheet',press:'sheet',public:'letter',
  hearing:'mic',water:'mic',budget:'ledger',president:'folder',company:'parcel',
  inspection:'scanner',correction:'scanner',triangle:'partners',meeting:'network',court:'verdict'
@@ -134,8 +135,8 @@ function render(animateRoom=false){
  picture(room.art,animateRoom);
  illustrate(room.art);
  setView(room,room.kind!=='doors');
- $('conceptNote').hidden=s.index!==0;
- $('conceptNote').textContent=s.index===0?M.opening:'';
+ $('conceptNote').hidden=s.index!==0&&room.id!=='agenda';
+ $('conceptNote').textContent=s.index===0?M.opening:room.id==='agenda'?'The president can guide agencies and Congress can check their work at any point.':'';
  $('chapter').textContent=room.wing;
  $('speech').hidden=false;
  $('speaker').textContent=room.speaker+(room.application?' · Apply it':'')+' · '+(s.index+1)+' of '+M.rooms.length;
@@ -190,7 +191,7 @@ function showResult(ok,reply,meta={},current=M.scene(s),question=M.question(s)){
 function updateRoute(){
  const el=$('routeRibbon');el.hidden=!s.started;document.documentElement.style.setProperty('--route-height',s.started?'44px':'0px');if(!s.started)return;
  const markers=window.DiscretionRoute.markers(s);$('routeMarkers').replaceChildren();for(const [i,m]of markers.entries()){const li=document.createElement('li');li.className='route-'+m.state;li.innerHTML='<span class="route-knot" aria-hidden="true"></span><span class="route-label">'+esc(m.label)+'</span>';if(m.state==='current')li.setAttribute('aria-current','step');li.title=m.label+(m.state==='done'?' · visited':m.state==='current'?' · here':'');$('routeMarkers').append(li);}
- const room=M.rooms[s.index],fraction=room&&s.solved.includes(room.id)?1:0;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left=(100/12+window.DiscretionRoute.position(s,fraction)*5/6)+'%';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
+ const room=M.rooms[s.index],fraction=room&&s.solved.includes(room.id)?1:0;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left=window.DiscretionRoute.pinPercent(s,fraction)+'%';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
 }
 function updateProgress(){updateRoute();const pct=s.complete?100:Math.round(s.solved.length/(M.rooms.length+1)*100);$('progress').setAttribute('aria-valuenow',pct);$('progress').firstElementChild.style.width=pct+'%';}
 function renderFinal(){$('routeRibbon').hidden=true;document.documentElement.style.setProperty('--route-height','0px');picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">Put the five stages in order.</h2><p>Click the steps in order or drag them into the trays.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><p id="orderResult" class="order-feedback" role="status"></p><div class="finish-row"><button class="primary" id="openReport" hidden>Use these steps in my report</button></div>';

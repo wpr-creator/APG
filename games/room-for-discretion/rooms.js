@@ -1,10 +1,11 @@
 (function(root){'use strict';
 // Keep successive tasks in the same room while reframing for different speakers.
 const places={
+ briefing:{name:'Disaster relief office',x:68,y:52,zoom:1.04},
  broadcast:{name:'Announcement studio',x:52,y:52,zoom:1.06},
  directory:{name:'Department directory',x:66,y:46,zoom:1.08},
  retest:{name:'Evidence lab',x:65,y:52,zoom:1.08},
- press:{name:'Final rule press',x:66,y:55,zoom:1.08},
+ press:{name:'Printing office',x:66,y:55,zoom:1.08},
  correction:{name:'Follow-up desk',x:68,y:53,zoom:1.08},
  water:{name:'Water program hearing',x:66,y:53,zoom:1.08},
  hall:{name:'Office corridor',x:50,y:60,zoom:1},

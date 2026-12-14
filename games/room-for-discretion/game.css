@@ -114,7 +114,7 @@ main{height:calc(100dvh - 58px - var(--route-height))}
 #routeRibbon::-webkit-scrollbar{display:none}
 .red-thread{position:absolute;left:0;top:0;width:max(100%,660px);height:44px;z-index:-1;overflow:visible}
 .red-thread path{fill:none;stroke-linecap:round}.thread-shadow{stroke:#4b282844;stroke-width:7;translate:0 1px}.thread-body{stroke:#a32b2a;stroke-width:4.5}.thread-fiber{stroke:#e57661;stroke-width:1.2;stroke-dasharray:3 4}
-#routeMarkers{min-width:660px;margin:0;padding:3px 9px 0;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;height:42px}
+#routeMarkers{min-width:660px;margin:0;padding:3px 9px 0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;height:42px}
 #routeMarkers li{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 10px/1.1 Newsreader,Georgia;color:#6b655c;white-space:nowrap}
 .route-knot{width:17px;height:17px;border:3px double #8e433b;border-radius:45% 55% 51% 49%;background:#f4efe3;box-shadow:1px 1px #201d1844;transform:rotate(-12deg)}
 .route-label{background:#f5f0e4dd;padding:1px 3px;transform:rotate(-1deg)}
@@ -335,3 +335,8 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
 @media(prefers-reduced-motion:no-preference){#answerBubble{animation:answer-arrive .18s ease-out}@keyframes answer-arrive{from{opacity:.2;scale:.95}to{opacity:1;scale:1}}}
 
 #speech #conceptNote:not([hidden]){color:#513b28;font-size:clamp(15px,1.4vw,20px);line-height:1.28;border-bottom:1px solid #a88b66;padding-bottom:9px;margin-bottom:10px}
+
+@media(min-width:880px){
+ body.room-president #speech{max-width:42%}
+ body.room-briefing #speech{max-width:49%}
+}
