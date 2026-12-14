@@ -178,8 +178,37 @@ for (let n=1; n<=5; n++) {
  const page = n===1 ? synthesis1 : n===2 ? synthesis2 :
   fs.readFileSync(path.join(root,'planning','templates','unit'+n+'-synthesis.html.template'),'utf8');
  assert.deepEqual([...page.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match=>match[1]),
-  ['Across Unit '+n,'Required Readings','Practice',...(n===1 ? [] : ['Review Games'])]);
+  ['Across Unit '+n,'Required Readings','Practice',...(n===2 || (n>2 && page.includes('id="practice-games-title"')) ? ['Review Games'] : [])]);
  assert(page.includes('data-unit-synthesis="SYN"'));
  assert(page.indexOf('Synthesis Study Map') >= 0 && page.indexOf('Synthesis Study Map') < page.indexOf('Synthesis Slides'));
  assert(page.includes('foundational-documents.html#unit-'+n) && page.includes('landmark-cases.html#unit-'+n));
 }
+
+// The global Review dropdown is outside main. Preserve that link on static headers.
+function checkResourceLayout(file, draft = false) {
+ const html = fs.readFileSync(path.join(root,file),'utf8');
+ const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+ assert(main && html.includes('href="lesson-links.css'), file+' needs the shared resource layout');
+ assert(!/harrison-briefing|>\s*Recall\s*<|#recall\b/i.test(main), file+' must keep Recall under Review');
+ if (!draft) assert(!main.includes('data-slot='),file+' has unfinished draft links');
+ const groups = [...main.matchAll(/<(nav|div) class="(?:primary-materials|activity-links)[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)];
+ assert(groups.length>=2,file+' needs material and activity links');
+ for (const [, ,body] of groups) {
+  const links = [...body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+  assert(links.length,file+' should omit empty sections');
+  for(const [,link] of links) {
+   assert(/<svg\b[^>]*aria-hidden="true"/.test(link) && link.indexOf('<svg') < link.search(/<h3|class="material-title"/),file+' needs an SVG above each resource title');
+   if(link.includes('lesson-icons.svg#')) {
+    const id=link.match(/lesson-icons\.svg#([\w-]+)/)[1];
+    assert(fs.readFileSync(path.join(root,'assets/lesson-icons.svg'),'utf8').includes('id="'+id+'"'),file+' missing icon '+id);
+   }
+  }
+ }
+}
+for (const file of fs.readdirSync(root).filter(f=>/^(?:lesson-[1-9]\d*-\d+|unit\d+-synthesis)\.html$/.test(f))) {
+ if (!/http-equiv="refresh"/i.test(fs.readFileSync(path.join(root,file),'utf8'))) checkResourceLayout(file);
+}
+for(const name of ['lesson','unit2-synthesis','unit3-synthesis','unit4-synthesis','unit5-synthesis']) {
+ checkResourceLayout('planning/templates/'+name+'.html.template',true);
+}
+console.log('Lesson and synthesis layouts checked, including future templates.');

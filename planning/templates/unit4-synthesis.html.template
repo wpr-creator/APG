@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
 
 <link rel="stylesheet" href="course-header.css?v=two-unit-menus"><link rel="stylesheet" href="course-arrows.css?v=20261103"><link rel="stylesheet" href="course-motion.css?v=unit-paper"><script src="course-data.js?v=unit-syn" defer></script><script src="course-header.js?v=two-unit-menus" defer></script><script src="course-unit.js?v=unit-syn" defer></script><script src="course-arrows.js?v=20261103" defer></script><link rel="stylesheet" href="synthesis-readings.css?v=unit-order">
+<link rel="stylesheet" href="lesson-links.css">
 </head>
 <body data-unit="gov-4" data-unit-synthesis="SYN"><a class="skip" href="#main">Skip to synthesis</a>
 <main id="main">
@@ -19,13 +20,15 @@
     <div class="essential-question"><p class="label">Essential question</p><p class="eq"><!-- Confirmed unit essential question --></p></div>
   </div>
   <nav class="primary-materials" aria-label="Study Map &amp; Slides">
-    <!-- Synthesis Study Map PDF, then Synthesis Slides -->
+    <a class="material notes" aria-disabled="true" data-slot="map"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#map"></use></svg><span class="material-title">Synthesis Study Map</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
+    <a class="material slides" aria-disabled="true" data-slot="slides"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#slides"></use></svg><span class="material-title">Synthesis Slides</span><span class="material-action">Open <span aria-hidden="true">→</span></span></a>
   </nav>
 </section>
 <section class="supporting" aria-labelledby="across-title">
   <div class="section-heading"><h2 id="across-title">Across Unit 4</h2></div>
   <div class="activity-links">
-    <!-- Unit-wide diagrams and tools -->
+    <a aria-disabled="true" data-slot="rubric"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#rubric"></use></svg><h3>Unit 4 FRQ Rubric</h3><span class="arrow" aria-hidden="true">→</span></a>
+    <!-- Add only confirmed unit diagrams here. -->
   </div>
 </section>
 <section class="supporting" aria-labelledby="readings-title">
@@ -46,13 +49,8 @@
 <section class="supporting" aria-labelledby="practice-title">
   <div class="section-heading"><h2 id="practice-title">Practice</h2></div>
   <div class="activity-links">
-    <!-- Unit Concept Practice, then FRQs and scoring guides -->
+    <a aria-disabled="true" data-slot="practice"><svg class="lesson-icon" viewBox="0 0 64 56" aria-hidden="true"><use href="assets/lesson-icons.svg#practice"></use></svg><h3>Unit 4 Concept Practice</h3><span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
-<section class="supporting" aria-labelledby="practice-games-title">
-  <div class="section-heading"><h2 id="practice-games-title">Review Games</h2></div>
-  <div class="activity-links">
-    <!-- Unit review games -->
-  </div>
-</section>
+<!-- Add Review Games only for confirmed unit-specific games. -->
 </main></body></html>

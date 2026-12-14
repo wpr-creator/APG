@@ -215,3 +215,9 @@ Guest runs do not sync to the workbook. A sign-in inside an already-open
 standalone game offers a link to reload into the signed-in run, so the existing
 guest run is not reattributed. Review links to third-party websites, including
 GerryMander, have their own storage.
+
+### Lesson and synthesis layouts
+
+Start future lessons from `planning/templates/lesson.html.template` and synthesis pages from the corresponding unit template. Keep `lesson-links.css` and the green SVGs in `assets/lesson-icons.svg`. Use thin dividers, natural height and an icon above each title. Replace each disabled draft slot with a verified resource link and its course resource ID, or omit it. Remove unused sections. Copy the exact essential question from the notes. Add Review Games only when the unit has its own games. Recall belongs only in the shared Review menu and Review page.
+
+Run `node scripts/preview-lesson-layouts.js` to rebuild the local Unit 3–5 examples from the draft unit outlines. Open `index.html` in the sibling folder named after your checkout with the suffix `-lesson-previews`. These examples are disposable and excluded from Git. Keep the unit locks and public routes unchanged until release. Run `node scripts/test-course-entry.js` before publication.
