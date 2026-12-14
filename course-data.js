@@ -54,6 +54,9 @@ window.COURSE_DATA = {
         { id: "u1-103-105-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.3 The History Lesson Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-history-concept-practice.html" },
         { id: "u1-16-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.4 Ambition Checks Ambition Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-16-concept-practice.html" },
         { id: "u1-17-19-concept-practice", lesson: "CONCEPT PRACTICE", title: "1.5 …but a composition of both. Concept Practice", note: "PRACTICE · IMMEDIATE FEEDBACK", category: "guided-notes", url: "unit1-topic-17-19-concept-practice.html" },
+        { id: "u1-synthesis-slides", lesson: "Unit 1 Synthesis", title: "Synthesis Slides", category: "slides", url: "https://slides.com/westonrogers/apg-u1-syn-foundations" },
+        { id: "u1-synthesis-practice", lesson: "Unit 1 Synthesis", title: "Concept Practice", note: "20 mixed questions · Ungraded", category: "concept-practice", url: "reflecting-pool.html?practice=unit1-synthesis-concept-practice" },
+        { id: "u1-synthesis-recall", lesson: "Unit 1 Synthesis", title: "Recall with President Harrison", category: "reading", url: "harrison-briefing.html?lesson=1" },
         { id: "u1-practice-frqs", lesson: "CONCEPT PRACTICE", title: "CONSTITUTIONAL AMENDMENTS", note: "CONCEPT APPLICATION · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-practice-frqs.html" },
         { id: "u1-education-frq", lesson: "CONCEPT PRACTICE", title: "THE FEDERAL ROLE IN EDUCATION", note: "ARGUMENT ESSAY · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-education-frq.html" },
         { id: "u1-federalism-frq", lesson: "CONCEPT PRACTICE", title: "FEDERALISM'S DESIGN", note: "ARGUMENT ESSAY · WRITE & SELF-SCORE", category: "guided-notes", url: "unit1-federalism-frq.html" },
@@ -275,7 +278,7 @@ window.COURSE_DATA = {
 // Canonical Unit 1 lesson navigation; resource URLs remain in the unit resource list.
 (() => {
   const unit = window.COURSE_DATA.units.find(unit => unit.id === "gov-1");
-  unit.lessonTitles = [["1.1", "The Founding Promise"], ["1.2", "Democracy, Filtered"], ["1.3", "The History Lesson"], ["1.4", "Ambition Checks Ambition"], ["1.5", "…but a composition of both."], ["1.6", "Foundations..."]];
+  unit.lessonTitles = [["1.1", "The Founding Promise"], ["1.2", "Democracy, Filtered"], ["1.3", "The History Lesson"], ["1.4", "Ambition Checks Ambition"], ["1.5", "…but a composition of both."], ["1.6", "Foundations"]];
   unit.lessonResources = Object.fromEntries(unit.lessonTitles.map(([number]) => [number, unit.resources.filter(resource => resource.lesson.startsWith(number + " —"))]));
 })();
 

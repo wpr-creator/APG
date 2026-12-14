@@ -1,0 +1,262 @@
+[
+  {
+    "unit": 1,
+    "lesson": "1.1 · The Founding Promise",
+    "prompt": "A government exists mainly to protect life and liberty. Which ideal explains the rights being protected?",
+    "choices": [
+      "Natural rights",
+      "Limited government",
+      "Republicanism",
+      "Popular sovereignty"
+    ],
+    "correct": "Natural rights",
+    "why": "NATURAL RIGHTS belong to people before government exists. Life and liberty are the clearest clues."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.1 · The Founding Promise",
+    "prompt": "A constitution begins by announcing that its authority comes from the people. Which ideal is most direct?",
+    "choices": [
+      "Popular sovereignty",
+      "Limited government",
+      "Protection of natural rights",
+      "Elite democracy"
+    ],
+    "correct": "Popular sovereignty",
+    "why": "POPULAR SOVEREIGNTY answers where government power originates: with the people."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.1 · The Founding Promise",
+    "prompt": "Citizens elect lawmakers to make policy instead of voting on every national law themselves. Which principle?",
+    "choices": [
+      "Direct democracy",
+      "Republicanism",
+      "Social contract",
+      "Limited government"
+    ],
+    "correct": "Republicanism",
+    "why": "REPUBLICANISM means people govern through elected representatives."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.1 · The Founding Promise",
+    "prompt": "A president can be investigated and removed for abusing office. Which ideal does this demonstrate?",
+    "choices": [
+      "Popular sovereignty",
+      "Limited government",
+      "Pluralism",
+      "Direct democracy"
+    ],
+    "correct": "Limited government",
+    "why": "Even the president is subject to constitutional rules and consequences under LIMITED GOVERNMENT."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.2 · Democracy, Filtered",
+    "prompt": "A city invites thousands of residents to speak, organize, and help shape a new public-safety plan. Which model?",
+    "choices": [
+      "Participatory democracy",
+      "Elite democracy",
+      "Pluralist democracy",
+      "Constitutionally limited government"
+    ],
+    "correct": "Participatory democracy",
+    "why": "PARTICIPATORY DEMOCRACY emphasizes broad citizen involvement in political decisions."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.2 · Democracy, Filtered",
+    "prompt": "Business, labor, environmental, and consumer organizations compete to influence the same bill. Which model?",
+    "choices": [
+      "Participatory democracy",
+      "Elite democracy",
+      "Pluralist democracy",
+      "Direct democracy"
+    ],
+    "correct": "Pluralist democracy",
+    "why": "PLURALIST DEMOCRACY features organized groups competing to influence public policy."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.2 · Democracy, Filtered",
+    "prompt": "What is Brutus No. 1’s central worry about a very large republic?",
+    "choices": [
+      "Citizens will vote too frequently.",
+      "Distant lawmakers may overlook local views.",
+      "States will control too much foreign policy.",
+      "Factions will disappear completely."
+    ],
+    "correct": "Distant lawmakers may overlook local views.",
+    "why": "BRUTUS worries that a large republic creates distant representation that cannot accurately express the people’s views."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.2 · Democracy, Filtered",
+    "prompt": "Why does Madison prefer a large republic for controlling factions?",
+    "choices": [
+      "It removes disagreement among citizens.",
+      "It creates many interests that compete.",
+      "It allows citizens to vote on every law.",
+      "It gives one group permanent control."
+    ],
+    "correct": "It creates many interests that compete.",
+    "why": "A larger political sphere contains more interests, making it harder for one faction to form a lasting majority and dominate."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.3 · The History Lesson",
+    "prompt": "Congress asks the states for money, but several states refuse. Which weakness of the Articles does this reveal?",
+    "choices": [
+      "Congress could not tax individuals directly",
+      "Congress could remove state governors",
+      "Congress controlled too much interstate trade",
+      "Congress had an overly powerful executive"
+    ],
+    "correct": "Congress could not tax individuals directly",
+    "why": "Under the Articles, Congress could request money but lacked an effective independent power to raise revenue through taxes."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.3 · The History Lesson",
+    "prompt": "An armed uprising threatens public order, but the national government cannot respond effectively. What did this suggest after Shays’ Rebellion?",
+    "choices": [
+      "The national government needed more capacity",
+      "The states needed separate foreign policies",
+      "Congress needed fewer ways to raise revenue",
+      "The national government already had too much military power"
+    ],
+    "correct": "The national government needed more capacity",
+    "why": "SHAYS’ REBELLION became evidence that the Articles left the national government too weak to address serious security and economic unrest."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.3 · The History Lesson",
+    "prompt": "Large states want representation based on population; small states want equal representation. What settled the dispute?",
+    "choices": [
+      "Population-based House; equal-state Senate",
+      "Both chambers based only on population",
+      "One chamber with one vote for each state",
+      "A president who assigns seats to each state"
+    ],
+    "correct": "Population-based House; equal-state Senate",
+    "why": "The GREAT COMPROMISE created a bicameral Congress: population in the House and equal state representation in the Senate."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.3 · The History Lesson",
+    "prompt": "Congress has proposed an amendment. What must happen before it becomes part of the Constitution?",
+    "choices": [
+      "Three-fourths of the states must ratify it",
+      "The president must sign it",
+      "A national popular majority must approve it",
+      "The Supreme Court must rewrite it"
+    ],
+    "correct": "Three-fourths of the states must ratify it",
+    "why": "Under ARTICLE V, proposal is only the first stage. Ratification requires approval from three-fourths of the states."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.4 · Ambition Checks Ambition",
+    "prompt": "What does separation of powers do?",
+    "choices": [
+      "Assigns different powers to different branches",
+      "Gives every branch the same responsibilities",
+      "Places all national power in Congress",
+      "Lets states control the national branches"
+    ],
+    "correct": "Assigns different powers to different branches",
+    "why": "SEPARATION OF POWERS divides legislative, executive, and judicial authority among three branches."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.4 · Ambition Checks Ambition",
+    "prompt": "The president vetoes a bill passed by Congress. What does this illustrate?",
+    "choices": [
+      "An executive check on Congress",
+      "A judicial check on the executive branch",
+      "Federalism between two levels of government",
+      "A legislative check"
+    ],
+    "correct": "An executive check on Congress",
+    "why": "The VETO lets the president block legislation passed by Congress."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.4 · Ambition Checks Ambition",
+    "prompt": "A president nominates a Supreme Court justice and the Senate votes on confirmation. Why did the framers divide this job?",
+    "choices": [
+      "Each branch can limit the ambition of the other",
+      "The House must control all judicial appointments",
+      "Judges should be chosen by direct popular vote",
+      "The president should act without outside review"
+    ],
+    "correct": "Each branch can limit the ambition of the other",
+    "why": "The shared appointment power applies Federalist No. 51: ambition in one branch is checked by authority in another."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.4 · Ambition Checks Ambition",
+    "prompt": "What does Madison mean when he says “ambition must be made to counteract ambition”?",
+    "choices": [
+      "Officials can resist rival branches",
+      "Candidates should compete for the same office",
+      "Congress should control the personal goals of judges",
+      "Presidents should appoint ambitious cabinet members"
+    ],
+    "correct": "Officials can resist rival branches",
+    "why": "Each branch needs constitutional tools and institutional motives to defend its authority against encroachment."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.5 · …but a composition of both.",
+    "prompt": "Residents pay both state and federal income taxes. What does this illustrate?",
+    "choices": [
+      "Concurrent powers",
+      "Reserved powers",
+      "Exclusive powers",
+      "Judicial powers"
+    ],
+    "correct": "Concurrent powers",
+    "why": "CONCURRENT POWERS may be exercised by both national and state governments. Taxation is a major example."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.5 · …but a composition of both.",
+    "prompt": "A valid federal law conflicts directly with a state law. Which rule applies?",
+    "choices": [
+      "The valid federal law takes precedence",
+      "The state law always takes precedence",
+      "Both laws become unenforceable",
+      "The governor chooses which law controls"
+    ],
+    "correct": "The valid federal law takes precedence",
+    "why": "Under the SUPREMACY CLAUSE, valid federal law prevails over conflicting state law."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.5 · …but a composition of both.",
+    "prompt": "Which comparison between McCulloch and Lopez is accurate?",
+    "choices": [
+      "McCulloch affirmed power; Lopez limited it",
+      "Both cases allowed states to tax federal institutions",
+      "McCulloch limited commerce power; Lopez created implied powers",
+      "Both cases made state law supreme over federal law"
+    ],
+    "correct": "McCulloch affirmed power; Lopez limited it",
+    "why": "Together the cases show that federal power is substantial but not unlimited."
+  },
+  {
+    "unit": 1,
+    "lesson": "1.5 · …but a composition of both.",
+    "prompt": "Congress offers highway money only to states that follow a national safety rule. How is Congress influencing state policy?",
+    "choices": [
+      "Attaching conditions to federal funds",
+      "Using the president’s commander-in-chief power",
+      "Giving states an unfunded mandate",
+      "Invoking state supremacy"
+    ],
+    "correct": "Attaching conditions to federal funds",
+    "why": "Congress can use its TAXING AND SPENDING POWER to encourage state action by placing conditions on federal grants."
+  }
+]

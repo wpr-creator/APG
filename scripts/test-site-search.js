@@ -44,3 +44,4 @@ for (const entry of index) {
     assert(entry.title.startsWith('Unit 2 Synthesis · '));
   }
 }
+assert.equal(search(index,'Unit 1 Synthesis')[0].entry.url,'lesson-1-6.html');

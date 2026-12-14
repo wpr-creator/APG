@@ -33,7 +33,7 @@ for (const file of fs.readdirSync(root).filter(name => /^lesson-[12]-\d\.html$/.
  if (/http-equiv=["']refresh/i.test(html)) continue;
  const number = file.match(/lesson-(\d)-(\d)/).slice(1).join('.');
  const unit = course.units.find(unit => unit.id === 'gov-' + number[0]);
- const displayNumber = number === '2.6' ? 'Unit 2 Synthesis' : number;
+ const displayNumber = number.endsWith('.6') ? unit.number + ' Synthesis' : number;
  const title = unit.lessonTitles?.find(([id]) => id === number)?.[1];
  if (!title) throw Error('Missing catalog title for ' + file);
  entries.push({type:'Lesson',title:displayNumber+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});

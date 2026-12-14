@@ -64,7 +64,7 @@
       add('Units', 'units.html');
       const unit = lessonMatch[1];
       add('Unit ' + unit, 'unit' + unit + '.html' + (unit === '2' ? '?overview=1' : ''));
-      add(lessonMatch[2] === '6' ? (unit === '2' ? 'Unit 2 Synthesis' : 'Synthesis') : 'Lesson ' + unit + '.' + lessonMatch[2]);
+      add(lessonMatch[2] === '6' ? 'Unit ' + unit + ' Synthesis' : 'Lesson ' + unit + '.' + lessonMatch[2]);
     }
     else if(reader){add('Library','course-tools.html#foundations');const title=main.querySelector('h1');add(title?.textContent.trim()||'Reading');}
     else add('Units');

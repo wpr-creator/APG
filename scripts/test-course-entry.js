@@ -112,7 +112,7 @@ for (const [index, resource] of unit1.resources.filter(item => item.lesson === '
 }
 assert(!unit1Page.includes('class="unit-practice"'));
 assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
-assert(unit1Page.includes('<h3>Foundations...</h3><p>Unit Synthesis</p>'));
+assert(unit1Page.includes('<h3>Foundations</h3><p>Unit 1 Synthesis</p>'));
 assert(!synthesis1.includes('Unit Study Map'));
 const synthesis2=fs.readFileSync(path.join(root,'planning','templates','lesson-2-6.html.template'),'utf8');
 for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {

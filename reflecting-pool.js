@@ -36,7 +36,8 @@ $('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
 
 const query = new URLSearchParams(location.search);
-const synthesisPractice = 'unit2-synthesis-concept-practice';
+const synthesisUnit = query.get('practice') === 'unit1-synthesis-concept-practice' ? 1 : 2;
+const synthesisPractice = 'unit' + synthesisUnit + '-synthesis-concept-practice';
 const isSynthesis = query.get('practice') === synthesisPractice;
 async function recordingHealth() {
   const response = await fetch(endpoint + '?type=pool-health', {
@@ -597,10 +598,10 @@ function showLessonDirectory() {
 async function loadQuestions() {
   $('#core-mode').checked = true;
   if (isSynthesis) {
-    synthesisQuestions = await loadBank('pool-synthesis.json');
+    synthesisQuestions = await loadBank(synthesisUnit === 1 ? 'pool-unit1-synthesis.json' : 'pool-synthesis.json');
     $('#practice-options').hidden = true;
     $('#linked-practice').hidden = false;
-    $('#linked-practice').textContent = 'Unit 2 Synthesis · Concept Practice · Ungraded';
+    $('#linked-practice').textContent = 'Unit ' + synthesisUnit + ' Synthesis · Concept Practice · Ungraded';
     questionsReady = true;
     updateAvailability();
     return;

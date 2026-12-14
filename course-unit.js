@@ -17,7 +17,7 @@
       const [number, title] = active;
       const link = current.querySelector('#unit-current-link');
       link.href = 'lesson-' + number.replace('.', '-') + '.html';
-      link.textContent = (number === '2.6' ? 'Unit 2 Synthesis' : number.endsWith('.6') ? 'Synthesis' : number) + ' · ' + title;
+      link.textContent = (number.endsWith('.6') ? unit.number + ' Synthesis' : number) + ' · ' + title;
       if (number === '2.6') {
         current.querySelector('.label').textContent = 'Current focus';
         current.querySelector('nav').setAttribute('aria-label','Unit 2 Synthesis materials');
@@ -33,7 +33,16 @@
       const scheduled = Date.parse(settings.assignmentUnlockAt?.[id] || '');
       const unlocked = settings.assignmentUnlocks?.[id] || (Number.isFinite(scheduled) && scheduled <= Date.now());
       const url = settings.assignmentUrls?.[id] ?? resource?.url;
-      if (url && unlocked) link.href = url;
+      if (url && unlocked) {
+        link.href = url;
+        link.removeAttribute('aria-disabled');
+        if (id === 'u1-synthesis-slides') {
+          const action = document.createElement('span');
+          action.className = 'material-action';
+          action.textContent = 'Open ↗';
+          link.append(action);
+        }
+      }
       else { link.removeAttribute('href');link.setAttribute('aria-disabled','true'); }
     });
     const index = document.querySelector('.lesson-index');
