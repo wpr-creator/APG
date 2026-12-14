@@ -62,3 +62,11 @@ test('route milestones survive restarts and replays, including a final Basics re
  assert.deepEqual(B.completedRoutes({basics,complete:true,completedRoutes:both},'later'),both);
  assert.deepEqual(B.completedRoutes({complete:true}),{'full-case':{completedAt:null}});
 });
+
+test('announcement practice uses the recording studio and all review scenes have artwork',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const [i,[term,art]] of B.cards.entries()){
+  if(['Implementation','Compliance Monitoring','Enforcement','Discretionary Authority'].includes(term))assert.equal(art,'broadcast');
+  for(const scene of [art,B.reviewArt[i]])assert.ok(fs.statSync(path.join(__dirname,'assets',scene+'.webp')).size>1000);
+ }
+});

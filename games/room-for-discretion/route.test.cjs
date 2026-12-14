@@ -1,17 +1,20 @@
 const {test}=require('node:test'),A=require('node:assert/strict'),M=require('./case.js'),R=require('./rooms.js'),Route=require('./route.js');
 function questions(){const list=[];let s=M.initial(105);while(s.index<M.rooms.length){const room=M.rooms[s.index];if(room.kind==='triangle')for(let i=0;i<3;i++)s=M.placeTriangle(s,i,i);while(!s.solved.includes(room.id)){list.push({q:M.question(s),scene:M.scene(s),state:s});s=M.choose(s,M.question(s).options.findIndex(o=>o.ok)).state;}s=M.advance(s);}return list;}
-test('recall and casework share office visits throughout the full route',()=>{
+test('recall visits the office responsible for each concept',()=>{
  const route=questions();
  A.equal(route.length,38);
  A.equal(new Set(route.map(item=>item.scene.art)).size,20);
  A.equal(route[0].scene.id,'law');
+ A.deepEqual(route.filter(item=>item.q.recall).map(item=>item.scene.art),
+ ['legal','personnel','personnel','directory','lab','mailroom','budget','legal','correction']);
+ for(const term of Object.keys(M.concepts)) A.ok(R.places[M.recallOffices[term][0]],term);
  const visits=[];
  for(const {scene} of route){
   if(visits.at(-1)?.art!==scene.art)visits.push({art:scene.art,tasks:0});
   visits.at(-1).tasks++;
   A.ok(R.view(scene).name);
  }
- for(const [art,count] of Object.entries({personnel:4,mailroom:4,lab:2,hearing:4,inspection:2,correction:2,meeting:2})){
+ for(const [art,count] of Object.entries({personnel:4,mailroom:1,lab:2,hearing:1,inspection:2,correction:2,meeting:2})){
   A.ok(visits.some(visit=>visit.art===art&&visit.tasks>=count),art);
  }
  A.deepEqual(route.filter(item=>item.scene.kind==='doors').map(item=>item.q.id),['summons','transfer']);

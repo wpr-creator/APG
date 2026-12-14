@@ -15,7 +15,7 @@ const groups=[
  [
   ['Delegated Authority','legal','Congress gives GSA the power to ban a catchphrase in announcements. What is that power called?',
    'Delegated authority is the power the law gives an agency to do a job. Congress assigned this job to GSA.'],
-  ['Discretionary Authority','lab','The law leaves the details to GSA. What power lets GSA choose how to detect the phrase?',
+  ['Discretionary Authority','broadcast','The law leaves the details to GSA. What power lets GSA choose how to detect the phrase?',
    'Discretionary authority is the room a law leaves an agency to choose how to do its job.'],
   ['Rulemaking','publication','GSA tests recordings, publishes a draft and revises it. What process develops the rule?',
    'Rulemaking develops a regulation. A proposed rule is still a draft.'],
@@ -25,11 +25,11 @@ const groups=[
  [
   ['Regulation','press','GSA issues a final rule under the law. What do we call that rule?',
    'A regulation sets a requirement under a law. Rulemaking is how the agency develops it.'],
-  ['Implementation','company','Staff train coworkers and replace recordings. What do we call putting a policy into practice?',
+  ['Implementation','broadcast','Staff train coworkers and replace recordings. What do we call putting a policy into practice?',
    'Implementation turns a law into action. Training staff is one way to make a rule work.'],
-  ['Compliance Monitoring','inspection','An inspector compares an announcement with the final rule. What is the inspector doing?',
+  ['Compliance Monitoring','broadcast','An inspector compares an announcement with the final rule. What is the inspector doing?',
    'Compliance monitoring checks what people actually do against a specific requirement.'],
-  ['Enforcement','correction','An announcement breaks the rule. GSA requires a correction. What is this response called?',
+  ['Enforcement','broadcast','An announcement breaks the rule. GSA requires a correction. What is this response called?',
    'Enforcement responds to a violation. Checking the replacement afterward is compliance monitoring.']
  ],
  [
@@ -80,7 +80,7 @@ function advance(state){
  }
  return next;
 }
-const reviewArt=['mailroom','lab','personnel','personnel','legal','legal','retest','public','inspection','company','inspection','correction','hearing','budget','legal','budget'];
+const reviewArt=['directory','lab','personnel','personnel','legal','lab','publication','public','press','company','inspection','correction','hearing','budget','legal','budget','triangle','meeting'];
 function choices(state){
  const index=state.review??state.index;
  const group=groups.find(items=>items.includes(cards[index]));

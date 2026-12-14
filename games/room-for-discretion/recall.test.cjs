@@ -35,7 +35,7 @@ test('a missed term comes back in a later relevant office and resumes independen
  A.equal(question.term,'MERIT SYSTEM');
  A.match(question.line,/Two applicants/);
  A.equal(question.options.length,4);
- A.equal(M.scene(state).art,'mailroom');
+ A.equal(M.scene(state).art,'personnel');
  A.equal(M.advance(state),state);
  const wrong=M.choose(state,question.options.findIndex(option=>!option.ok));
  A.equal(wrong.ok,false);

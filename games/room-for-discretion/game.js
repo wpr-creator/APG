@@ -31,6 +31,7 @@ function startAudio(){
 function cue(kind){if(!audio)return;const {ctx,master,buf}=audio,t=ctx.currentTime;if(kind==='paper'||kind==='step'){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=buf;f.type=kind==='paper'?'highpass':'lowpass';f.frequency.value=kind==='paper'?1800:230;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+.18);return;}const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='door'?'triangle':'sine';o.frequency.setValueAtTime(kind==='door'?170:kind==='wrong'?160:570,t);o.frequency.exponentialRampToValueAtTime(kind==='door'?85:kind==='wrong'?120:760,t+.15);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(master);o.start();o.stop(t+.32);}
 const assets='games/room-for-discretion/assets/';
 const alt={
+ broadcast:'Clerks listen to recorded announcements beside an enormous microphone and tape recorder.',
  directory:'A clerk points through a maze of offices and stairways.',
  retest:'Researchers compare a package with an online listing.',
  press:'Clerks collect pages from an enormous printing press.',
@@ -73,7 +74,7 @@ const R=window.DiscretionRooms;
 function setView(r,close){const v=R.view(r);$('roomArt').style.transformOrigin=(v.x||50)+'% '+(v.y||50)+'%';$('roomArt').style.transform=close?'scale('+(v.zoom||1)+')':'scale(1)';}
 // Each short action runs inside the scene, behind the question and buttons.
 const actions={
- personnel:'resume',mailroom:'parcel',directory:'folder',legal:'folder',
+ broadcast:'mic',personnel:'resume',mailroom:'parcel',directory:'folder',legal:'folder',
  lab:'lens',retest:'lens',publication:'sheet',press:'sheet',public:'letter',
  hearing:'mic',water:'mic',budget:'ledger',president:'folder',company:'parcel',
  inspection:'scanner',correction:'scanner',triangle:'partners',meeting:'network',court:'verdict'
@@ -88,23 +89,27 @@ function illustrate(art){
  prop.className=actions[art];
  layer.append(prop);
 }
-// One accessible action, illustrated as a prop. The surrounding scene also accepts a tap.
-const props={
- folder:'<path fill="#deb04e" d="M8 58 6 15l29-2 7 7 39-1-3 41Z"/><path fill="#fff8df" d="M15 39 18 7l54 4-3 38Z"/><path d="m28 16 33 3m-34 4 24 2"/><path fill="#f8cb64" d="m8 59 7-28 70-3-7 32Z"/>',
- lens:'<path stroke-width="12" d="M53 40 75 60"/><path stroke="#edba4f" stroke-width="6" d="M53 40 75 60"/><circle cx="36" cy="28" r="23" fill="#ffd477"/><circle cx="36" cy="28" r="17" fill="#fff9e9"/><path d="M24 29q1-10 11-12"/>',
- letter:'<path fill="#fff6da" d="m6 13 76-3 2 46-76 2Z"/><path d="m9 56 28-26m46 25L54 29"/><path fill="#f6cb6d" d="M6 13 44 41 82 10Z"/><circle cx="44" cy="39" r="7" fill="#a63827"/>',
- notebook:'<path fill="#f7c55d" d="m17 6 58 2-3 54-58-2Z"/><path fill="#fff6dd" d="M22 4 78 6 75 56 20 54Z"/><path d="M14 14h12m-13 12h12M12 38h12M11 49h12m9-30 36 1m-36 7 32 1m-32 7 28 1"/><path stroke="#a63827" d="m47 44 5 5 14-11"/>'
-};
-function markAction(button,art,final=false){
- const icon=final?'notebook':({lens:'lens',scanner:'lens',letter:'letter',sheet:'letter',ledger:'notebook',parcel:'letter'})[actions[art]]||'folder';
- const caption=button.textContent;
- button.innerHTML='<svg aria-hidden="true" viewBox="0 0 96 72" fill="none" stroke="#28251e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+props[icon]+'<circle fill="#ffe09a" cx="77" cy="52" r="14"/><path d="M70 52h14m-6-6 6 6-6 6"/></svg><span>'+esc(caption)+'</span>';
+// The whole speech bubble advances. One focus target for mouse, touch and keyboard.
+function clearAnswer(){
+ $('answerBubble')?.remove();
 }
-document.querySelector('.art-wrap').addEventListener('click',event=>{
- if(event.target.closest('button')||event.detail>1||$('responseArea').hidden)return;
- $('responses').querySelector('.travel-next')?.click();
-});
+function affirm(answer,explanation,destination,advance){
+ clearAnswer();
+ for(const id of ['speech','responseArea','exhibit','trianglePuzzle'])$(id).hidden=true;
+ $('doorArea').replaceChildren();
+ const button=document.createElement('button');
+ button.id='answerBubble';
+ button.type='button';
+ button.innerHTML='<span class="answer-stamp">✓ Correct</span><span class="answer-name">'+teach(answer.replace(/\\.$/,''))+'</span><span class="answer-why">'+teach(explanation)+'</span><span class="answer-go">'+esc(destination)+' →</span>';
+ button.onclick=()=>{
+  if(button.disabled)return;
+  button.disabled=true;clearAnswer();advance();
+ };
+ $('scene').append(button);
+ button.focus({preventScroll:true});
+}
 function render(animateRoom=false){
+ clearAnswer();
 
  for(const id of ['trianglePuzzle','titleScreen','directory','certificate','finalDesk','exhibit'])$(id).hidden=true;
  locked=false;
@@ -144,7 +149,7 @@ function render(animateRoom=false){
 }
 function renderOptions(){
  const current=M.rooms[s.index],q=M.question(s);if(!q.recall&&current.kind==='triangle'&&(!s.triangleChecked||!M.triangleCorrect(s))){renderTriangle();return;}if(!q.recall&&current.kind==='triangle')$('speechText').textContent='These partners keep exchanging information and support. What is their relationship called?';
- audio?.talk(current.speaker,$('speechText').textContent);
+ audio?.talk(M.scene(s).speaker,$('speechText').textContent);
  const r=M.rooms[s.index],doors=r.kind==='doors'&&!q.recall,target=doors?$('doorArea'):$('responses');target.replaceChildren();
  for(const [position,o]of M.options(s).entries()){
   const b=document.createElement('button');b.type='button';b.dataset.option=o.id;b.onclick=()=>{if(doors)cue('door');pick(o.id);};
@@ -180,54 +185,22 @@ function renderTriangle(){
 
 }
 
-function pick(id){if(locked||correct)return;startAudio();const before=s,result=M.choose(s,id);s=result.state;save();cue(result.ok?'right':'wrong');showResult(result.ok,result.reply,result,M.scene(before));}
-const taskLabels={
- staff:'Review the hiring decision',
- organization:'Identify the federal offices',
- research:'Examine the packaging study',
- comments:'Review the shop owner’s evidence',
- final:'Review the final requirement',
- dates:'Check who does what',
- testimony:'Review FDA’s backlog',
- hearingLimit:'Check the committee’s recommendation',
- funding:'Check what Congress funded',
- inspection:'Check the final rule',
- finding:'Respond to the inspector’s finding',
- correction:'Check the company’s fix',
- triangle:'Match the policy partners',
- court:'Review the company’s challenge'
-};
-
-function showResult(ok,reply,meta={},current=M.scene(s)){
+function pick(id){if(locked||correct)return;startAudio();const before=s,result=M.choose(s,id);s=result.state;save();cue(result.ok?'right':'wrong');showResult(result.ok,result.reply,result,M.scene(before),M.question(before));}
+function showResult(ok,reply,meta={},current=M.scene(s),question=M.question(s)){
  updateRoute();
- const room=M.rooms[s.index];
-
  correct=ok;
- $('speech').classList.toggle('correct',ok);
- $('speech').classList.toggle('wrong',!ok);
- $('feedback').innerHTML=teach(reply);
  audio?.talk(current.speaker,reply,true);
- if(!ok)return;
- if(!reducedMotion()&&['personnel','court','correction'].includes(current.art)){
-  const stamp=document.createElement('span');
-  stamp.className='verdict';
-  $('officeAction').replaceChildren(stamp);
- }
-
- if(current.kind==='doors'){
-  $('doorArea').classList.add('answered');
-  $('doorArea').querySelector('[data-option="'+room.options.findIndex(o=>o.ok)+'"]')?.classList.add('chosen');
-  $('doorArea').querySelectorAll('button').forEach(button=>button.disabled=true);
+ if(!ok){
+  $('speech').classList.add('wrong');
+  $('feedback').innerHTML=teach(reply);
+  return;
  }
  const nextState=meta.recall?s:M.advance(s),next=M.scene(nextState);
  const moving=next&&current.art!==next.art;
- const button=document.createElement('button');
- button.className='travel-next';
- const nextQuestion=M.question(nextState);
- if(!next)button.textContent='Open the case notebook';
- else if(moving)button.textContent=R.view(next).name+' →';
- else button.textContent=(!nextQuestion.recall&&taskLabels[next.id])||'Next task';
- button.onclick=()=>{
+ const answer=question.recall?question.term:question.options.find(o=>o.ok).label;
+ const explanation=question.recall?M.concepts[question.term]:reply;
+ const destination=!next?'Open the case notebook':moving?R.view(next).name:'Next question';
+ affirm(answer,explanation,destination,()=>{
   if(locked)return;
   locked=true;
   startAudio();
@@ -237,10 +210,7 @@ function showResult(ok,reply,meta={},current=M.scene(s)){
   render(moving);
   const target=next?$('speechText'):$('finalDesk').querySelector('h2');
   target.focus({preventScroll:true});
- };
- markAction(button,current.art,!next);
- $('responses').replaceChildren(button);
- if(Object.hasOwn(meta,'recall'))button.focus({preventScroll:true});
+ });
 }
 
 function renderExhibit(kind){if(!kind)return;const el=$('exhibit');el.hidden=false;let html='';if(kind==='packages')html='<strong>Before → clearer information</strong><img class="package-evidence" src="'+assets+'packages.webp" alt="Two drawn vape packages: candy-like Puff Tarts on the left; plain NICOTINE VAPE, STRAWBERRY, BATCH V17 on the right."><p>Compare what the labels tell people. FDA must support its requirements with evidence.</p>';
@@ -423,21 +393,14 @@ function renderBasics(){
  $('speaker').textContent=review!==undefined?'Quick review · '+R.places[art].name:'The Basics · '+(index+1)+' of '+total;
  $('speechText').textContent=prompt;
  if(answered){
-  $('speech').classList.add('correct');
-  feedback.innerHTML='<strong>'+esc(keyTerm)+'</strong> · '+teach(explanation);
-  const button=document.createElement('button');
-  button.className='travel-next';
   const next=B.advance(s.basics);
-  button.textContent=next.index===total&&next.review===undefined?'See results':'Next question →';
-  button.onclick=()=>{
+  const destination=next.index===total&&next.review===undefined?'See results':'Next question';
+  affirm(keyTerm,explanation,destination,()=>{
    cue('paper');
    s.basics=next;
    save();
    renderBasics();
-  };
-  markAction(button,art,next.index===total&&next.review===undefined);
-  responses.append(button);
-  button.focus({preventScroll:true});
+  });
   return;
  }
  for(const id of B.choices(s.basics)){
@@ -464,6 +427,7 @@ $('resume').onclick=()=>openCase(false);
 $('basics').onclick=()=>openBasics(true);
 $('resumeBasics').onclick=()=>openBasics(false);
 function returnToTitle(){
+ clearAnswer();
  audio?.scene(null);
  save();
  saved=s;

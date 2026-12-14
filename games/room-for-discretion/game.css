@@ -315,3 +315,21 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
 }
 #finalDesk.report-page button[draggable=false]{touch-action:none;user-select:none;cursor:grab}
 .moving-term{position:fixed;z-index:10000;pointer-events:none;transform:translate(-50%,-135%) rotate(-3deg);color:#113e60;text-shadow:0 1px white;font:800 15px 'Trebuchet MS',sans-serif;background:linear-gradient(transparent 8%,#ffe4a2 9% 92%,transparent 93%);white-space:nowrap}
+
+/* One speech bubble for the answer, its meaning and the way forward. */
+#answerBubble,#answerBubble:active{
+ position:absolute;z-index:20;top:50%;left:50%;transform:translate(-50%,-50%);
+ display:grid;justify-items:center;gap:clamp(10px,2vh,19px);
+ width:min(600px,88%);padding:clamp(23px,4vh,42px) clamp(20px,4vw,54px);
+ border:3px solid #241f19;border-radius:56px 42px 62px 37px / 35px 53px 40px 60px;
+ color:#201d17;background:#fff9ec;box-shadow:6px 7px 0 #221d17,0 0 0 100vmax #15130f55;
+ text-align:center;cursor:pointer;text-transform:none;letter-spacing:normal;
+}
+#answerBubble:after{content:'';position:absolute;left:20%;bottom:-17px;transform:skewX(-26deg) rotate(32deg);width:29px;height:29px;background:inherit;border:solid #241f19;border-width:0 3px 3px 0;box-shadow:5px 5px #221d17}
+#answerBubble:focus-visible{outline:4px solid #ffce62;outline-offset:8px}
+.answer-stamp{color:#206147;font:bold 19px/1.2 'Courier New',monospace;text-transform:uppercase;letter-spacing:2px;transform:rotate(-3deg)}
+.answer-name{font:800 clamp(24px,3vw,37px)/1.07 Newsreader,Georgia,serif;overflow-wrap:anywhere;text-wrap:balance}
+.answer-why{font:400 clamp(16px,1.75vw,21px)/1.36 'Trebuchet MS',sans-serif;text-wrap:pretty}
+.answer-go{font:bold 16px/1.4 'Trebuchet MS',sans-serif;background:linear-gradient(transparent 55%,#f7d78d 55%);padding:0 5px}
+#answerBubble:hover .answer-go{background:#ffdb7e}
+@media(prefers-reduced-motion:no-preference){#answerBubble{animation:answer-arrive .18s ease-out}@keyframes answer-arrive{from{opacity:.2;scale:.95}to{opacity:1;scale:1}}}
