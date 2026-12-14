@@ -1,7 +1,7 @@
 const{test}=require('node:test'),A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'../..'),html=fs.readFileSync(path.join(root,'bill-to-regulation.html'),'utf8');
 function redirect(embedded){let destination;const window={};window.parent=embedded?{}:window;const location={search:'?v=release',hash:'#saved',replace:x=>destination=x};vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{window,location,URLSearchParams});return destination;}
-test('the review adventure starts directly without a school login screen',()=>{const main=fs.readFileSync(path.join(root,'room-for-discretion.html'),'utf8');A.match(main,/<div id="playChoices">/);A.match(main,/START AT THE FRONT DOOR/);A.ok(!main.includes('classLink'));A.ok(!main.includes('guestBegin'));A.ok(!main.includes('game-completion.js'));});
+test('the review adventure starts directly without a school login screen',()=>{const main=fs.readFileSync(path.join(root,'room-for-discretion.html'),'utf8');A.match(main,/<div id="playChoices">/);A.match(main,/THE BASICS/);A.match(main,/THE FULL CASE/);A.doesNotMatch(main,/journeyKnob/);A.ok(!main.includes('classLink'));A.ok(!main.includes('guestBegin'));A.ok(!main.includes('game-completion.js'));});
 test('legacy school URL preserves query and hash while opening the new adventure',()=>{A.equal(redirect(true),'./room-for-discretion.html?v=release#saved');A.equal(redirect(false),'./room-for-discretion.html?v=release#saved');});
 test('guest, class wrapper, and signed-in saves use separate keys',()=>{
  const source=fs.readFileSync(path.join(__dirname,'board-game.js'),'utf8');

@@ -2,7 +2,9 @@
 
 ## December 14 classroom route
 
-The current route begins with the bill becoming law. Five red-string stages lead to 38 core questions covering 26 terms, the partner puzzle, a five-stage sort and one short response. The ribbon hides during the sort. The 12–18 minute pacing target awaits classroom timing. Twenty illustrated backgrounds support the route. Motion respects system preferences.
+Both modes open directly on a question and save independently in the same checkpoint. The Basics uses 18 key terms and the fictional announcement, safety and farm examples from Lesson 2.4 notes, The Fourth Branch. After two intervening questions, a missed term may return in a new scenario, capped at two extra questions. Only the Full Case has a notebook and bonus links.
+
+The Full Case begins with the bill becoming law. Five red-string stages lead to 38 core questions covering 26 terms, the partner puzzle, a five-stage sort and one short response. The ribbon hides during the sort. The 12–18 minute pacing target awaits classroom timing. Twenty illustrated backgrounds support the route. Motion respects system preferences.
 
 Only missed terms qualify for extra scenarios. After two misses the speaker gives a clue. A missed follow-up can return as a simpler definition at a later eligible desk. Each host can ask one follow-up, with six maximum across the case. Older saves keep solved work and written responses. The shared student-session service handles signed-in checkpoints and guest saves stay local.
 
