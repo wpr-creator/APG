@@ -255,7 +255,7 @@ function validateSharedCourseExperience() {
     if (/http-equiv=["']refresh/i.test(html)) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
-    const isEditorialPage = ['index.html','review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
+    const isEditorialPage = ['index.html','review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
     const isNewShell = ['index.html', 'course-tools.html'].includes(relative(file)) && html.includes('href="styles.css');
     const isUnitZeroRedirect = relative(file) === 'unit0.html' && html.includes('url=./#gov-0');
     const isAgendaRedirect = relative(file) === 'agenda.html' && html.includes('url=./#home');
@@ -284,7 +284,7 @@ function validateSharedCourseExperience() {
     if (relative(file) === 'games/bill-to-regulation/index.html' && /href="board\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../lesson-2-4.html"')) return;
     if (relative(file) === 'games/bill-to-regulation/bureaucratic-simulator.html' && /href="desk\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../room-for-discretion.html"')) return;
     if (['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
-    if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
+    if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
     const stylesheet = path.relative(path.dirname(file), path.join(root, 'styles-design-system.css')).split(path.sep).join('/');
     if (!html.includes('href="' + stylesheet + '?v=') && !html.includes('href="' + stylesheet + '"')) {
       errors.push('Page is missing the shared typography system: ' + relative(file));
@@ -1186,32 +1186,18 @@ function validateSharedCourseExperience() {
   const firstLessonResource = courseData.indexOf('id: "u1-104-changing-constitution"', unit1ResourceStart);
   const unit1PracticeIds = ['u1-101-concept-practice', 'u1-102-concept-practice', 'u1-103-105-concept-practice', 'u1-16-concept-practice', 'u1-17-19-concept-practice'];
   const frqPracticeScript = fs.readFileSync(path.join(root, 'unit1-practice-frqs.js'), 'utf8');
-  const frqPages = [
-    ['u1-practice-frqs', 'unit1-practice-frqs.html', 'CONCEPT APPLICATION', 'The Twenty-Seventh Amendment'],
-    ['u1-education-frq', 'unit1-education-frq.html', 'ARGUMENT ESSAY', "whether the federal government's role in education should be expanded"],
-    ['u1-federalism-frq', 'unit1-federalism-frq.html', 'ARGUMENT ESSAY', "success of the framers' federalist design"]
-  ];
-  frqPages.forEach(function ([id, file, type, promptText], index) {
-    const html = fs.readFileSync(path.join(root, file), 'utf8');
-    if (!courseData.includes('id: "' + id + '", lesson: "CONCEPT PRACTICE"') ||
-        parsedSiteContent.assignmentUnlocks[id] !== true ||
-        parsedSiteContent.assignmentUrls[id] !== file ||
-        !html.includes('<h1>' + type + '</h1>') ||
-        !html.includes(promptText) ||
-        !html.includes('unit1-practice-frqs.js?v=20260923-pages') ||
-        !html.includes('unit1-practice-frqs.css?v=20260923-pages') ||
-        !html.includes('Your draft and self-scores save on this device; they are not sent to your teacher.') ||
-        (html.match(/class="frq" data-frq=/g) || []).length !== 1 ||
-        !html.includes('data-frq="' + (index + 1) + '"') ||
-        (html.match(/<textarea /g) || []).length !== 1 ||
-        /<span>FRQ [123]<\/span>/.test(html)) {
-      errors.push('Unit 1 Practice FRQ page is missing or incorrectly labeled: ' + file);
-    }
-  });
-  if (!frqPracticeScript.includes('localStorage.setItem') ||
-      !frqPracticeScript.includes('records[index] = snapshot()') ||
-      frqPracticeScript.includes('fetch(')) {
-    errors.push('Unit 1 Practice FRQ local drafts are missing or may overwrite another page.');
+  const rubric = fs.readFileSync(path.join(root,'unit1-frq-self-score.html'),'utf8');
+  for (const [id,section] of [['u1-practice-frqs','amendments'],['u1-education-frq','education'],['u1-federalism-frq','federalism']]) {
+    const url = 'unit1-frq-self-score.html#' + section;
+    const redirect = fs.readFileSync(path.join(root,id.replace('u1-','unit1-')+'.html'),'utf8');
+    if (!courseData.includes(url) || parsedSiteContent.assignmentUrls[id] !== url ||
+        parsedSiteContent.assignmentUnlocks[id] !== true || !redirect.includes('url='+url) ||
+        !rubric.includes('id="'+section+'"')) errors.push('Missing Unit 1 rubric route: '+id);
+  }
+  if (/<textarea|contenteditable/i.test(rubric) || (rubric.match(/class="rubric-feedback"/g)||[]).length!==3 ||
+      (rubric.match(/class="prompt"/g)||[]).length!==3 || !rubric.includes('unit1-practice-frqs.js') ||
+      !frqPracticeScript.includes('localStorage.setItem') || frqPracticeScript.includes('fetch(')) {
+    errors.push('Check the three Unit 1 self-scoring rubrics and local score storage.');
   }
   const unit1PracticePositions = unit1PracticeIds.map(function (id) { return courseData.indexOf('id: "' + id + '"', unit1ResourceStart); });
   if (firstUnit1Resource < unit1ResourceStart || firstUnit1Resource > firstLessonResource ||

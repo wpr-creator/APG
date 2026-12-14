@@ -286,8 +286,8 @@
   {
     "type": "Resource",
     "title": "1.4 · CONSTITUTIONAL AMENDMENTS",
-    "url": "unit1-practice-frqs.html",
-    "detail": "Ambition Checks Ambition · CONCEPT APPLICATION · WRITE & SELF-SCORE",
+    "url": "unit1-frq-self-score.html#amendments",
+    "detail": "Ambition Checks Ambition · CONCEPT APPLICATION · SELF-SCORING",
     "resourceId": "u1-practice-frqs",
     "unitId": "gov-1",
     "lesson": "1.4",
@@ -382,8 +382,8 @@
   {
     "type": "Resource",
     "title": "1.5 · THE FEDERAL ROLE IN EDUCATION",
-    "url": "unit1-education-frq.html",
-    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "url": "unit1-frq-self-score.html#education",
+    "detail": "…but a composition of both. · ARGUMENT ESSAY · SELF-SCORING",
     "resourceId": "u1-education-frq",
     "unitId": "gov-1",
     "lesson": "1.5",
@@ -392,8 +392,8 @@
   {
     "type": "Resource",
     "title": "1.5 · FEDERALISM'S DESIGN",
-    "url": "unit1-federalism-frq.html",
-    "detail": "…but a composition of both. · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "url": "unit1-frq-self-score.html#federalism",
+    "detail": "…but a composition of both. · ARGUMENT ESSAY · SELF-SCORING",
     "resourceId": "u1-federalism-frq",
     "unitId": "gov-1",
     "lesson": "1.5",
@@ -703,37 +703,19 @@
   },
   {
     "type": "Resource",
+    "title": "Unit 1 Synthesis · Unit 1 FRQ Rubric",
+    "url": "unit1-frq-self-score.html",
+    "detail": "Foundations · Constitutional amendments · Education · Federalism",
+    "resourceId": "u1-syn-frq-rubric",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
     "title": "Unit 1 Synthesis · Concept Practice",
     "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice",
     "detail": "Foundations · 20 mixed questions · Ungraded",
     "resourceId": "u1-synthesis-practice",
-    "unitId": "gov-1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · CONSTITUTIONAL AMENDMENTS",
-    "url": "unit1-practice-frqs.html",
-    "detail": "Foundations · CONCEPT APPLICATION · WRITE & SELF-SCORE",
-    "resourceId": "u1-practice-frqs",
-    "unitId": "gov-1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · THE FEDERAL ROLE IN EDUCATION",
-    "url": "unit1-education-frq.html",
-    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-education-frq",
-    "unitId": "gov-1",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · FEDERALISM'S DESIGN",
-    "url": "unit1-federalism-frq.html",
-    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-federalism-frq",
     "unitId": "gov-1",
     "releaseControlled": true
   },

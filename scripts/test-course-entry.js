@@ -102,9 +102,10 @@ for(const [number] of unit1.lessonTitles){
 }
 const unit1Page=fs.readFileSync(path.join(root,'unit1.html'),'utf8');
 const synthesis1=fs.readFileSync(path.join(root,'unit1-synthesis.html'),'utf8');
+assert.equal((synthesis1.match(/href="unit1-frq-self-score.html"/g)||[]).length,1);
 for (const resource of unit1.resources.filter(item => item.lesson === 'CONCEPT PRACTICE')) {
  assert(!unit1Page.includes(resource.id), resource.id + ' belongs outside the unit overview');
- if (resource.url.includes('frq')) assert(synthesis1.includes(resource.id));
+ if (resource.url.includes('frq')) assert(!synthesis1.includes(resource.id));
 }
 for (const [index, resource] of unit1.resources.filter(item => item.lesson === 'CONCEPT PRACTICE' && !item.url.includes('frq')).entries()) {
  const lesson = fs.readFileSync(path.join(root, 'lesson-1-' + (index + 1) + '.html'), 'utf8');
