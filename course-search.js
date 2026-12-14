@@ -55,11 +55,22 @@
       try { destination = new URL(item.url, root); } catch { continue; }
       if (!['http:', 'https:'].includes(destination.protocol)) continue;
       const link = document.createElement('a');
+      // Old browser history may still hold the former lesson URLs or labels.
+      const legacy = destination.origin === root.origin &&
+        destination.pathname.match(/\/lesson-([12])-6\.html$/);
+      if (legacy) destination.pathname = new URL('unit'+legacy[1]+'-synthesis.html',root).pathname;
       link.href = destination.href;
       const name = document.createElement('strong');
-      const label = item.label.replace(/^(?:Lesson )?2[.]6(?= · |$)/i, 'Unit 2 Synthesis');
-      name.textContent = item.lesson === '2.6' ? label + ' · Unit 2 Synthesis' :
-        item.lesson ? label + ' · Lesson ' + item.lesson : label;
+      const unit = destination.pathname.match(/\/unit([12])-synthesis\.html$/)?.[1];
+      const label = String(item.label || '')
+        .replace(/\bLesson\s+([12])\.0?6\b/gi,'Unit $1 Synthesis')
+        .replace(/^([12])\.0?6\b/,'Unit $1 Synthesis');
+      const oldUnit = item.lesson?.match?.(/^([12])\.0?6$/)?.[1];
+      const suffix = oldUnit ? 'Unit '+oldUnit+' Synthesis' :
+        item.lesson === 'SYN' ? 'Unit '+settings.currentUnit.split('-').pop()+' Synthesis' :
+        item.lesson ? 'Lesson '+item.lesson : '';
+      name.textContent = unit ? 'Unit '+unit+' Synthesis' :
+        suffix && !label.includes(suffix) ? label+' · '+suffix : label;
       link.append(name);
       results.append(link);
     }
@@ -69,7 +80,7 @@
     if (!index || !settings) return;
     if(!window.APG_SEARCH)return;
     const query=input.value.trim();
-    if(!query&&category==='All'){status.textContent='';renderSuggestions('Current lesson',shortcuts);renderSuggestions('Recently opened',readRecent().filter(item=>!shortcuts.some(row=>row.url===item.url)));return;}
+    if(!query&&category==='All'){status.textContent='';renderSuggestions(settings.currentLesson==='SYN'?'Current synthesis':'Current lesson',shortcuts);renderSuggestions('Recently opened',readRecent().filter(item=>!shortcuts.some(row=>row.url===item.url)));return;}
     const matches=window.APG_SEARCH.search(window.APG_SEARCH.availableEntries(index,settings),query,category);
     status.textContent = matches.length ? `${matches.length} result${matches.length===1?'':'s'}${matches.length>30?' · showing the first 30':''}${matches.some(item=>item.approximate)?' · includes close spelling matches':''}` : 'No matches. Try a shorter title or another concept.';
     for (const {entry,terms} of matches.slice(0,30)) {

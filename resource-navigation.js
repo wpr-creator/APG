@@ -32,7 +32,13 @@
     }
     const referrer = document.referrer ? new URL(document.referrer) : null;
     const links = lessons.flatMap(lesson => {
-      if (!/^[012]\.[1-6]$/.test(lesson) || lesson === '2.5' || lesson === '2.6') return [];
+      if (!/^[012]\.[1-6]$/.test(lesson) || lesson === '2.5') return [];
+      if (/^[12]\.6$/.test(lesson)) {
+        const link = document.createElement('a');
+        link.href = new URL('unit' + lesson[0] + '-synthesis.html', root);
+        link.textContent = 'Unit ' + lesson[0] + ' Synthesis';
+        return [link];
+      }
       const href = lesson.startsWith('0.')
         ? new URL('index.html#gov-0', root)
         : new URL('lesson-' + lesson.replace('.', '-') + '.html', root);

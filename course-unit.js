@@ -47,7 +47,7 @@
     const upcoming = [];
     const orderedLessons = unitId === 'gov-2' ? unit.lessonTitles : [...unit.lessonTitles].sort(([a],[b]) => Number(settings.currentUnit === unitId && b === settings.currentLesson) - Number(settings.currentUnit === unitId && a === settings.currentLesson));
     orderedLessons.forEach(([number,title]) => {
-      if (number === synthesis?.dataset.unitSynthesis) return;
+      if (/^[12]\.6$/.test(number) || number === synthesis?.dataset.unitSynthesis) return;
       const resources = unit.lessonResources?.[number] || [];
       if (!resources.length) { upcoming.push([number,title]); return; }
       const link = document.createElement('a');

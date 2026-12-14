@@ -135,10 +135,10 @@
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=syn-routes',root).href;
+  searchScript.src = new URL('course-search.js?v=syn-history',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=dropdown-navigation',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=syn-history',root).href;
   document.head.appendChild(resourceScript);
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
