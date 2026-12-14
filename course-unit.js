@@ -36,12 +36,6 @@
       if (url && unlocked) {
         link.href = url;
         link.removeAttribute('aria-disabled');
-        if (id === 'u1-synthesis-slides') {
-          const action = document.createElement('span');
-          action.className = 'material-action';
-          action.textContent = 'Open ↗';
-          link.append(action);
-        }
       }
       else { link.removeAttribute('href');link.setAttribute('aria-disabled','true'); }
     });

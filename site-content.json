@@ -28,7 +28,7 @@
   "agendaTitle": "AGENDA",
   "agendaText": "COMING SOON.",
   "assignmentUnlocks": {
-    "u1-synthesis-slides": false,
+    "u1-synthesis-slides": true,
     "u1-synthesis-practice": true,
     "u1-synthesis-recall": true,
     "u2-204-concept-practice": true,
