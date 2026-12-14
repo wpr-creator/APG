@@ -1,23 +1,21 @@
-import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
 import {online,recordCompletion} from './rotunda-online.js?v=shared-progress';
-import {getStudentSession} from './student-check-in.js?v=number-only';
+import {getStudentSession} from './student-check-in.js?v=activity';
 import {gameProgress} from './game-progress.js?v=shared-progress';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch{storageOK=false;return null;}}
 function writeStorage(k,value){try{localStorage.setItem(k,JSON.stringify(value));}catch{storageOK=false;}}
-let roster = [];
 let climbStudent = null;
-const periodSelect = $('#period'), studentSelect = $('#student');
 const signedIn = getStudentSession();
 const progress = gameProgress('rotunda', {label: $('#rotunda-identity')});
 const userKey = progress.account ? key + ':' + progress.account : key;
-if (signedIn) {
- periodSelect.closest('label').hidden = true;
- studentSelect.closest('label').hidden = true;
+if (!signedIn) {
+ $('#start').hidden = true;
+ $('#guest-climb').className = 'primary';
+ $('#guest-climb').textContent = 'Start guest climb';
 }
 async function accountClientId(account) {
  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rotunda:' + account));
@@ -29,44 +27,17 @@ async function accountClientId(account) {
 }
 function currentClimbStudent() {
  const session = getStudentSession();
- if (signedIn) return session?.token.split('.')[0] === progress.account
+ return session && session.token.split('.')[0] === progress.account
    ? {period: session.period, name: session.display, account: progress.account} : null;
- return {period:periodSelect.value,name:studentSelect.value};
 }
 function enteredName() {
- if (signedIn) return currentClimbStudent()?.name.replace(/ [\p{L}]\.$/u, '') ?? null;
- const period = roster.find(entry => entry.id === periodSelect.value);
- const name = studentSelect.value;
- if (!period?.students.includes(name)) return null;
- return name.replace(/ [\p{L}]\.$/u, '');
+ return currentClimbStudent()?.name.replace(/ [\p{L}]\.$/u, '') ?? null;
 }
 function updateStartAvailability() {
  const day = schedule();
  $('#start').disabled = busy || !bank.length || !curriculum ||
   (!day.open && !(canResume() && save.done)) || !enteredName();
 }
-function populateStudents() {
- const period = roster.find(entry => entry.id === periodSelect.value);
- studentSelect.replaceChildren(new Option(period?'Choose your name':'Choose a period first',''));
- const names = [...(period?.students || [])].sort((a, b) =>
-  a.localeCompare(b, 'en', {sensitivity: 'base'})
- );
- for (const name of names) studentSelect.add(new Option(name,name));
- studentSelect.disabled = !period;
- updateStartAvailability();
-}
-periodSelect.addEventListener('change',populateStudents);
-studentSelect.addEventListener('change',updateStartAvailability);
-fetchCourseRoster().then(periods=>{
- roster = periods;
- periodSelect.replaceChildren(new Option('Choose your period',''),...roster.map(period=>new Option(period.label||period.id,period.id)));
- periodSelect.disabled = false;
- populateStudents();
-}).catch(()=>{
- periodSelect.replaceChildren(new Option('Unavailable',''));
- $('#roster-status').textContent = 'The class roster could not load. Refresh to try again or play as a guest.';
- $('#roster-status').hidden = false;
-});
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 function applyMotion() {
   reduced = motionPreference.matches;

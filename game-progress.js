@@ -1,4 +1,6 @@
-import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=number-only';
+import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=activity';
+
+import {activityGuest} from './activity-entry.js';
 
 export function gameProgress(game, options = {}) {
   const session = options.guest ? null : getStudentSession();
@@ -18,7 +20,7 @@ export function gameProgress(game, options = {}) {
   if (label) {
     label.hidden = false;
     if (!account) {
-      if (options.guest) label.textContent = 'Guest progress stays on this device.';
+      if (options.guest || activityGuest) label.textContent = 'Guest · No class credit';
       else {
         const button = document.createElement('button');
         button.type = 'button';

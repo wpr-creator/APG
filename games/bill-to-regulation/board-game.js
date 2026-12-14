@@ -1,5 +1,7 @@
-(async()=>{'use strict';const B=window.ProcessBoard,L=window.VapeStory,J=window.VapeCase,D=window.DocketData,C=window.SectionCards,$=id=>document.getElementById(id),GUEST=new URLSearchParams(location.search).get('guest')==='1',BONUS=new URLSearchParams(location.search).get('bonus')==='1',APG=window.parent===window;
+(async()=>{'use strict';const B=window.ProcessBoard,L=window.VapeStory,J=window.VapeCase,D=window.DocketData,C=window.SectionCards,$=id=>document.getElementById(id),BONUS=new URLSearchParams(location.search).get('bonus')==='1',APG=window.parent===window;
 const label=document.createElement('p');label.setAttribute('role','status');$('playMode').after(label);
+const {activityGuest}=await import('../../activity-entry.js');
+const GUEST=activityGuest||new URLSearchParams(location.search).get('guest')==='1';
 const {gameProgress}=await import('../../game-progress.js?v=shared-progress');
 const progress=gameProgress('red-tape',{guest:!APG||GUEST||BONUS,label:APG?label:null});
 const restored=await progress.ready;

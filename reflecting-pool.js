@@ -1,6 +1,6 @@
 import {gameProgress} from './game-progress.js?v=shared-progress';
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
-import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=number-only';
+import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=activity';
 const $ = selector => document.querySelector(selector);
 
 const panelToggle = $('#panel-toggle');
@@ -50,7 +50,8 @@ function canRecord(health, lesson) {
 let recording;
 let attemptProgress;
 const savedPracticeStores = new Map();
-let useSharedCheckIn = false;
+let useSharedCheckIn = Boolean(getStudentSession());
+$('#guest-practice').checked = !getStudentSession();
 let roster = [];
 let starting = false;
 let questionsReady = false;
@@ -655,14 +656,18 @@ async function loadQuestions() {
 
 $('#pool-sign-in').addEventListener('click', openStudentCheckIn);
 function refreshCheckIn() { if (useSharedCheckIn && questionsReady && !$('#setup').hidden) updateAvailability(); }
-window.addEventListener('apg-student-session', refreshCheckIn);
+window.addEventListener('apg-student-session', () => {
+  useSharedCheckIn = true;
+  $('#guest-practice').checked = !getStudentSession();
+  refreshCheckIn();
+});
 window.addEventListener('storage', refreshCheckIn);
 window.addEventListener('focus', refreshCheckIn);
 
 let checkInReady;
 function prepareCheckIn() {
   checkInReady ??= studentCheckInAvailable().then(available => {
-    useSharedCheckIn = available;
+    useSharedCheckIn = available || Boolean(getStudentSession());
     refreshCheckIn();
     return loadRoster();
   }).catch(() => {

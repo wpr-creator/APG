@@ -34,12 +34,12 @@ function loadCheckInStyles() {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.dataset.studentCheckIn = '';
-  stylesheet.href = new URL('./student-check-in.css', import.meta.url);
+  stylesheet.href = new URL('./student-check-in.css?v=activity', import.meta.url);
   document.head.append(stylesheet);
 }
 
 let dialog;
-export function openStudentCheckIn() {
+export function openStudentCheckIn({activity = false} = {}) {
   loadCheckInStyles();
   if (!dialog) {
     dialog = document.createElement('dialog');
@@ -50,12 +50,18 @@ export function openStudentCheckIn() {
     const form = dialog.querySelector('form');
     const status = dialog.querySelector('[role="status"]');
     form.querySelector('[type="button"]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('cancel', event => {
+      if (dialog.dataset.activity === 'true') event.preventDefault();
+    });
     dialog.addEventListener('close', () => { form.reset(); status.textContent = ''; });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const submit = form.querySelector('[type="submit"]');
       const fields = new FormData(form);
+      if (submit.disabled) return;
       submit.disabled = true;
+      const alternate = form.querySelector('[type="button"]');
+      alternate.disabled = true;
       status.textContent = 'Checking in…';
       try {
         const {token, period, display, expires} = await request({
@@ -67,11 +73,17 @@ export function openStudentCheckIn() {
       } catch (error) {
         status.textContent = error.message;
       } finally {
+        alternate.disabled = false;
         submit.disabled = false;
       }
     });
   }
-  if (!dialog.open) dialog.showModal();
+  if (dialog.open) return dialog;
+  dialog.dataset.activity = String(activity);
+  dialog.querySelector('[type="button"]').textContent = activity ? 'Continue as guest' : 'Close';
+  dialog.showModal();
+  dialog.querySelector('input').focus();
+  return dialog;
 }
 
 export async function mountStudentCheckIn(nav) {
