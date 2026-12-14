@@ -178,7 +178,7 @@ for (let n=1; n<=5; n++) {
  const page = n===1 ? synthesis1 : n===2 ? synthesis2 :
   fs.readFileSync(path.join(root,'planning','templates','unit'+n+'-synthesis.html.template'),'utf8');
  assert.deepEqual([...page.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match=>match[1]),
-  ['Across Unit '+n,'Required Readings','Practice','Review Games']);
+  ['Across Unit '+n,'Required Readings','Practice',...(n===1 ? [] : ['Review Games'])]);
  assert(page.includes('data-unit-synthesis="SYN"'));
  assert(page.indexOf('Synthesis Study Map') >= 0 && page.indexOf('Synthesis Study Map') < page.indexOf('Synthesis Slides'));
  assert(page.includes('foundational-documents.html#unit-'+n) && page.includes('landmark-cases.html#unit-'+n));

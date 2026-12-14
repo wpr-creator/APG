@@ -58,7 +58,6 @@ window.COURSE_DATA = {
         { id: "u1-synthesis-slides", lesson: "Unit 1 Synthesis", title: "Synthesis Slides", category: "slides", url: "https://slides.com/westonrogers/apg-u1-syn-foundations" },
         { id: "u1-synthesis-practice", lesson: "Unit 1 Synthesis", title: "Concept Practice", note: "20 mixed questions · Ungraded", category: "concept-practice", url: "reflecting-pool.html?practice=unit1-synthesis-concept-practice" },
         { id: "u1-syn-frq-rubric", lesson: "Unit 1 Synthesis", title: "Unit 1 FRQ Rubric", note: "Constitutional amendments · Education · Federalism", category: "reading", url: "unit1-frq-self-score.html" },
-        { id: "u1-synthesis-recall", lesson: "Unit 1 Synthesis", title: "Recall with President Harrison", category: "reading", url: "harrison-briefing.html?lesson=1" },
         { id: "u1-practice-frqs", lesson: "CONCEPT PRACTICE", title: "CONSTITUTIONAL AMENDMENTS", note: "CONCEPT APPLICATION · SELF-SCORING", category: "guided-notes", url: "unit1-frq-self-score.html#amendments" },
         { id: "u1-education-frq", lesson: "CONCEPT PRACTICE", title: "THE FEDERAL ROLE IN EDUCATION", note: "ARGUMENT ESSAY · SELF-SCORING", category: "guided-notes", url: "unit1-frq-self-score.html#education" },
         { id: "u1-federalism-frq", lesson: "CONCEPT PRACTICE", title: "FEDERALISM'S DESIGN", note: "ARGUMENT ESSAY · SELF-SCORING", category: "guided-notes", url: "unit1-frq-self-score.html#federalism" },

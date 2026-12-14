@@ -720,15 +720,6 @@
     "releaseControlled": true
   },
   {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · Recall with President Harrison",
-    "url": "harrison-briefing.html?lesson=1",
-    "detail": "Foundations",
-    "resourceId": "u1-synthesis-recall",
-    "unitId": "gov-1",
-    "releaseControlled": true
-  },
-  {
     "type": "Page",
     "title": "Unit 2 Synthesis · Among the Branches",
     "url": "unit2-synthesis.html",
