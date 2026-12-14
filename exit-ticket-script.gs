@@ -29,6 +29,7 @@ function doPost(e) {
     if (type === 'pool-score') return recordPoolScore(body);
     if (type === 'student-sign-in') return startStudentSession_(body);
     if (type === 'student-sign-out') return endStudentSession_(body.sessionToken);
+    if (type === 'activity-finish') return recordActivityFinish_(body);
     if (type === 'game-progress') return studentGameProgress_(body);
 
     // ── Democracy, Filtered final judgment ──
@@ -334,6 +335,7 @@ function doGet(e) {
   let payload = type === 'pool-health' ? { poolScores: true, rosterInitials: true, poolLessons: Object.keys(POOL_PRACTICES) } : { running: true };
 
   if (type === 'student-check-in-health') payload = { studentCheckIn: Boolean(studentCheckInSecret_()) };
+  if (type === 'activity-finish-health') payload.activityFinishes = true;
   if (type === 'rotunda-completion-health') payload.rotundaCompletion = true;
 
   if (submissionId) {
@@ -396,6 +398,7 @@ function recordRotundaCompletion_(body) {
       target.setValues([[today, period, student, new Date().toISOString(), sessionId]]);
       SpreadsheetApp.flush();
     }
+    verifiedFinishLocked_(identity, 'rotunda');
   } finally {
     lock.releaseLock();
   }
@@ -465,6 +468,7 @@ function recordPoolScore(body) {
       tab.getRange(row, 1, 1, 7).setValues([[period, canonical, lesson, correct, questions.length, best, new Date()]]);
     }
     SpreadsheetApp.flush();
+    verifiedFinishLocked_(identity, 'core:' + lesson);
   } finally {
     lock.releaseLock();
   }
@@ -599,5 +603,63 @@ function studentGameProgress_(body) {
     return studentJson_({result: 'success', revision: next});
   } finally {
     lock.releaseLock();
+  }
+}
+
+// First finishes are independent of grades, high scores and replaceable checkpoints.
+// Stable IDs are never URLs, build versions, question hashes or student display names.
+function recordActivityFinish_(body) {
+  const student = verifyStudentSession_(body.sessionToken);
+  const id = body.activityId;
+  const lessons = Object.keys(POOL_PRACTICES);
+  const units = [...new Set(lessons.map(key => key.split('.')[0]))];
+  const allowed = [
+    'beat-the-bench', 'room-for-discretion:basics', 'room-for-discretion:full-case',
+    'red-tape', '260-days-at-work', 'review:mixed', 'article-v', 'democracy-filtered',
+    ...lessons.map(key => 'extended:' + key),
+    ...lessons.map(key => 'quick-recall:' + key),
+    ...[...lessons, ...units].map(key => 'recall:' + key),
+    ...units.map(key => 'synthesis:' + key),
+    ...units.map(key => 'review:' + key)
+  ];
+  if (!allowed.includes(id) || !Number.isSafeInteger(body.total) || body.total < 1 ||
+      body.total !== body.finished || body.total > 10000) throw Error('Incomplete or unknown activity.');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    firstFinishLocked_(student, id);
+    SpreadsheetApp.flush();
+    return studentJson_({result:'success', recorded:true});
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Call only under the collector script lock. Never return a student's history to the client.
+function firstFinishLocked_(student, id) {
+  if (!student) return;
+  const book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('APG_CHECK_IN_ROSTER_ID'));
+  let sheet = book.getSheetByName('Activity Completions');
+  const header = ['Account key', 'Activity ID', 'First recorded'];
+  if (!sheet) {
+    sheet = book.insertSheet('Activity Completions');
+    sheet.appendRow(header);
+    sheet.setFrozenRows(1);
+  }
+  const rows = sheet.getRange(1, 1, sheet.getLastRow(), 3).getValues();
+  if (header.some((name, i) => rows[0][i] !== name)) throw Error('Check the activity ledger headers.');
+  if (!rows.some(row => row[0] === student.property && row[1] === id)) {
+    sheet.appendRow([student.property, id, new Date()]);
+  }
+}
+
+// Grades and verified daily climbs must still save if the private ledger is unavailable.
+function verifiedFinishLocked_(student, id) {
+  if (!student) return;
+  try {
+    firstFinishLocked_(student, id);
+    SpreadsheetApp.flush();
+  } catch (error) {
+    console.error('Activity completion unavailable for ' + id);
   }
 }

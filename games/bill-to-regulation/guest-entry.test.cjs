@@ -13,6 +13,6 @@ test('guest, class wrapper, and signed-in saves use separate keys',()=>{
  ]){
   A.equal(vm.runInNewContext(selection+'KEY',{GUEST,progress:{account}}),key);
  }
- A.match(source,/gameProgress\('red-tape',\{guest:!APG\|\|GUEST\|\|BONUS/);
+ A.match(source,/gameProgress\('red-tape',\{guest:!APG\|\|GUEST,label/);
  A.match(source,/if\(!GUEST&&!BONUS&&s\.story\.node==='end'&&!FinalOrder\.pending\(s\)&&B\.earned\(s\)\.length===10&&!completionReported\)/);
 });

@@ -1,5 +1,6 @@
 import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=activity';
 
+import {firstFinish} from './activity-finishes.js';
 import {activityGuest} from './activity-entry.js';
 
 export function gameProgress(game, options = {}) {
@@ -53,12 +54,32 @@ export function gameProgress(game, options = {}) {
     return result;
   }
 
+  // An observed finish survives a subsequent reset, even during an in-flight save.
+  function observeFinish(state) {
+    if (!account || !state) return;
+    if (game === 'room-for-discretion') {
+      for (const route of ['basics','full-case']) {
+        if (state.completedRoutes?.[route] || (route === 'full-case' && state.complete === true)) {
+          firstFinish(account, game + ':' + route);
+        }
+      }
+    } else if (game === 'beat-the-bench' && state.completed && state.results?.length > 0) {
+      firstFinish(account, game);
+    } else if (game === '260-days-at-work' && state.immersive?.rotation?.shiftDay?.closed === true) {
+      firstFinish(account, game);
+    } else if (game === 'red-tape' && state.story?.node === 'end' && !state.pendingRecap) {
+      firstFinish(account, game);
+    } else if (game === 'harrison-recall' && state.answered > 0 && state.remaining?.length === 0) {
+      firstFinish(account, 'recall:' + state.lesson);
+    }
+  }
   function saveLocal(record) { try { if (key) localStorage.setItem(key, JSON.stringify(record)); } catch {} }
   function schedule(delay = 900) {
     if (timer === undefined) timer = setTimeout(flush, delay);
   }
   const ready = account ? request('read').then(result => {
     revision = result.revision;
+    observeFinish(result.checkpoint);
     if (local?.pending && local.revision === revision) {
       pending ??= local.checkpoint;
       schedule();
@@ -104,6 +125,7 @@ export function gameProgress(game, options = {}) {
   }
   function save(checkpoint, immediate = false) {
     if (!account) return;
+    observeFinish(checkpoint);
     pending = JSON.parse(JSON.stringify(checkpoint));
     saveLocal({revision, checkpoint: pending, pending: true});
     if (immediate) void flush();

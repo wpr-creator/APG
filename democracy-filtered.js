@@ -1,3 +1,4 @@
+const democracyfilteredFinish = import('./activity-finishes.js').then(m => m.bindFinish()).catch(() => null);
 (() => {
   "use strict";
   const key = "apg-democracy-filtered-v1";
@@ -200,7 +201,9 @@
     try {
       await fetch(submissionUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(submission) });
       if (!await verifySubmission(submission.submissionId)) throw new Error("Submission could not be confirmed");
-      state.submission.confirmed = true; save(); updateReport(); showAward();
+      state.submission.confirmed = true;
+      void democracyfilteredFinish.then(finish => finish?.('democracy-filtered'));
+      save(); updateReport(); showAward();
       $("#decision-award").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
       button.disabled = false; button.textContent = "TRY SUBMISSION AGAIN";

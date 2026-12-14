@@ -221,3 +221,14 @@ GerryMander, have their own storage.
 Start future lessons from `planning/templates/lesson.html.template` and synthesis pages from the corresponding unit template. Keep `lesson-links.css` and the green SVGs in `assets/lesson-icons.svg`. Use thin dividers, natural height and an icon above each title. Replace each disabled draft slot with a verified resource link and its course resource ID, or omit it. Remove unused sections. Copy the exact essential question from the notes. Add Review Games only when the unit has its own games. Recall belongs only in the shared Review menu and Review page.
 
 Run `node scripts/preview-lesson-layouts.js` to rebuild the local Unit 3–5 examples from the draft unit outlines. Open `index.html` in the sibling folder named after your checkout with the suffix `-lesson-previews`. These examples are disposable and excluded from Git. Keep the unit locks and public routes unchanged until release. Run `node scripts/test-course-entry.js` before publication.
+
+### Achievement completion records
+
+Keep the same activity ID when revising a game, question bank, page title or URL.
+The school collector stores the first signed-in finish per account and ID in
+Activity Completions in the private check-in workbook. Never clear it on replay.
+Core practice and Rotunda use their existing submission handlers. Other finishes
+are client reports for achievements only. A Harrison deck counts after every card
+has been answered. FRQ rubrics and guest play are excluded. New activities need
+a stable ID in the collector and a finish event at the actual end.
+Test with `node scripts/test-first-finish.cjs` and `node scripts/test-pool-scores.js`.

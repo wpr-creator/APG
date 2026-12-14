@@ -39,9 +39,16 @@ const progressSheet = {
     };
   }
 };
+const completions = [];
+const ledger = {
+  getLastRow: () => completions.length,
+  appendRow(row) {assert(locked);completions.push(row);},
+  setFrozenRows() {},
+  getRange() {assert(locked);return {getValues:()=>completions};}
+};
 const workbook = {
-  getSheetByName: name => name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : name === 'Game Progress' ? progressSheet : rows.length ? sheet : null,
-  insertSheet: () => sheet
+  getSheetByName: name => name === 'Activity Completions' ? (completions.length ? ledger : null) : name === 'Rosters' ? roster : name === 'Student ID Map' ? checkInRoster : name === 'Game Progress' ? progressSheet : rows.length ? sheet : null,
+  insertSheet: name => name === 'Activity Completions' ? ledger : sheet
 };
 const context = vm.createContext({
   PropertiesService: {getScriptProperties: () => propertyStore},
@@ -155,6 +162,25 @@ const savedRoutes = call(bothSave);
 assert.equal(savedRoutes.result,'success');
 assert.equal(call(bothSave).revision,savedRoutes.revision);
 assert.deepEqual(call({...rfd,action:'read'}).checkpoint.completedRoutes,bothRoutes);
+assert.equal(completions.length,2);
+assert.equal(completions[1][1],'core:2.2');
+assert.equal(submit(wrong,{sessionToken:renewed.token}).result,'success');
+assert.equal(completions.length,2);
+const finish = {type:'activity-finish', sessionToken:renewed.token, activityId:'recall:2.4', total:8, finished:8};
+for (const bad of [{activityId:'self-review:congress'},{finished:7},{total:0,finished:0},{activityId:'core:2.4'},{activityId:'rotunda'},{sessionToken:''},{activityId:'unknown'}]) {
+ assert.equal(call({...finish,...bad}).result,'error');
+}
+assert.equal(completions.length,2);
+assert.equal(call(finish).recorded,true);
+const firstRecord=completions[2];
+assert.equal(call({...finish,total:12,finished:12,page:'revised'}).recorded,true);
+assert.equal(completions.length,3);
+assert.equal(completions[2],firstRecord);
+assert.equal(call({...finish,activityId:'recall:2'}).recorded,true);
+assert.equal(call({...finish,activityId:'extended:2.4'}).recorded,true);
+assert.equal(completions.length,5);
+assert(!JSON.stringify(completions).includes(renewed.token));
+assert(!JSON.stringify(completions).includes(studentNumber));
 const sessionKey = 'apg_session_' + renewed.token.split('.')[0];
 properties.set(sessionKey, JSON.stringify({...JSON.parse(properties.get(sessionKey)), expires: 0}));
 assert.equal(submit(correct, {sessionToken: renewed.token}).result, 'error');

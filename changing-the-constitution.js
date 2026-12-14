@@ -1,3 +1,4 @@
+const articlevFinish = import('./activity-finishes.js').then(m => m.bindFinish()).catch(() => null);
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
@@ -116,6 +117,8 @@
     if (passes) {
       $("#ratification").classList.add("is-complete");
       $("#success").hidden = false;
+      void articlevFinish.then(finish => finish?.('article-v'));
+
       $("#success").scrollIntoView({ behavior: scrollBehavior, block: "center" });
     }
   }

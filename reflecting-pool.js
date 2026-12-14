@@ -1,3 +1,4 @@
+import {firstFinish} from './activity-finishes.js';
 import {gameProgress} from './game-progress.js?v=shared-progress';
 import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
 import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=activity';
@@ -49,7 +50,7 @@ function canRecord(health, lesson) {
   return Boolean(health?.poolScores) && (!['2.4', '2.5'].includes(lesson) || health.poolLessons?.includes(lesson));
 }
 let recording;
-let attemptProgress;
+let attemptProgress, finishAccount;
 const savedPracticeStores = new Map();
 let useSharedCheckIn = Boolean(getStudentSession());
 $('#guest-practice').checked = !getStudentSession();
@@ -148,7 +149,7 @@ function renderOptions() {
 
 function selectedPractice() {
   if (isSynthesis) {
-    return {key: synthesisPractice, questions: synthesisQuestions, lesson: null,
+    return {key: synthesisPractice, activityId: 'synthesis:' + synthesisUnit, questions: synthesisQuestions, lesson: null,
       mode: 'unit-review', limit: synthesisQuestions.length};
   }
   const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
@@ -167,13 +168,13 @@ function selectedPractice() {
   if (recallQuestions?.length) {
     $('#recall-count').textContent = `· ${Math.min(recallLength, recallQuestions.length)} questions · ungraded`;
     if (!assigned.practice || $('#recall-mode').checked) return {
-      key: assigned.id + ':recall', questions: recallQuestions, limit: recallLength, lesson: null, mode: 'recall'
+      key: assigned.id + ':recall', activityId: 'quick-recall:' + assigned.id, questions: recallQuestions, limit: recallLength, lesson: null, mode: 'recall'
     };
   }
   if (extras?.length) {
     $('#extended-count').textContent = `· ${extras.length} questions · ungraded`;
     if ($('#extended-mode').checked) return {
-      key: assigned.practice + ':extended', questions: extras, lesson: null, mode: 'extended'
+      key: assigned.practice + ':extended', activityId: 'extended:' + assigned.id, questions: extras, lesson: null, mode: 'extended'
     };
   }
   if (assigned || linkedPractice) {
@@ -183,6 +184,7 @@ function selectedPractice() {
   const practiceIds = [...new Set(selected.filter(lesson => lesson.practice && !units.includes(lesson.unit)).map(lesson => lesson.practice))];
   return {
     key: [...units, ...selected.map(lesson => lesson.id)].join(','),
+    activityId: units.length === 1 && !selected.length ? 'review:' + units[0] : 'review:mixed',
     limit: reviewLength,
     questions: [...bank.filter(question => units.includes(question.unit)), ...practiceIds.flatMap(id => [...practices[id], ...(extended[id] ?? [])])],
     lesson: null
@@ -265,7 +267,7 @@ async function updateAvailability() {
   const practice = selectedPractice();
   const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
   const quick = practice.mode === 'recall';
-  const guest = quick || isSynthesis || $('#guest-practice').checked;
+  const guest = $('#guest-practice').checked;
   $('#guest-practice').closest('label').hidden = quick || isSynthesis;
   const identity = useSharedCheckIn ? getStudentSession() : null;
   $('#student-fields').hidden = guest || Boolean(identity);
@@ -281,7 +283,7 @@ async function updateAvailability() {
   void renderProgress(guest ? '' : period, guest ? '' : name);
   const status = $('#recording-status');
   status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
-  status.textContent = quick || isSynthesis ? 'Ungraded. Your progress stays in this browser.' : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
+  status.textContent = quick || isSynthesis ? (guest ? 'Ungraded. Your progress stays in this browser.' : 'Ungraded. Only completion is recorded.') : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
     ? 'Score saving for this lesson is unavailable. Your work stays in this browser until you can retry saving.'
     : 'Your highest score for this lesson is kept for your teacher.';
   availability.textContent = !period ? useSharedCheckIn ? 'Sign in or choose guest practice.' : 'Choose your period to get started.'
@@ -291,7 +293,7 @@ async function updateAvailability() {
   if (starting || !count || !period || !name) return;
   availability.textContent = 'Checking for saved progress…';
   let saved;
-  try { saved = loadAttempt(await attemptKey(period, name, practice), practice, count); } catch {}
+  try { saved = loadAttempt(await attemptKey(period, !guest && practice.activityId && identity ? identity.token.split('.')[0] : name, practice), practice, count); } catch {}
   if (request !== availabilityRequest || starting) return;
   button.disabled = false;
   if (saved?.position === count) {
@@ -434,6 +436,11 @@ async function submitScore() {
 }
 
 function finish() {
+  if (selection.activityId && finishAccount && !reviewingRecall) {
+    const total = Math.min(selection.limit ?? Infinity, selection.questions.length);
+    const answered = session.order.filter(id => session.answers[id] !== undefined).length;
+    firstFinish(finishAccount, selection.activityId, answered, total);
+  }
   show('summary');
   const correct = session.order.filter(id => selection.questions[id].correct === session.answers[id]).length;
   $('#score-title').textContent = `${correct} of ${session.order.length} correct · ${Math.round(100 * correct / session.order.length)}%`;
@@ -443,7 +450,7 @@ function finish() {
   $('#retry-missed').hidden = selection.mode !== 'recall' || correct === session.order.length;
   $('#score-status').textContent = isSynthesis ? 'Ungraded. Your score stays on this device.' : selection.mode === 'recall' ? 'Quick Recall is ungraded.' : !student ? 'Guest practice · score stays on this device.' : selection.lesson
     ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
-    : 'Review score. This session is not sent to your teacher.';
+    : 'Ungraded. Only completion is recorded.';
   submitScore();
 }
 
@@ -478,7 +485,8 @@ $('#settings').addEventListener('submit', async event => {
   const period = identity?.period || $('#period').value;
   const name = identity?.display || $('#student').value;
   selection = selectedPractice();
-  const guest = isSynthesis || selection.mode === 'recall' || $('#guest-practice').checked;
+  const guest = $('#guest-practice').checked;
+  finishAccount = guest ? null : identity?.token.split('.')[0];
   if (!guest && !identity && !roster.find(entry => entry.id === period)?.students.includes(name)) {
     $('#student').focus();
     return;
@@ -492,7 +500,7 @@ $('#settings').addEventListener('submit', async event => {
   $('#error').hidden = true;
   student = guest ? null : {name, period, sessionKey: identity?.token.split('.')[0]};
   try {
-    sessionKey = await attemptKey(guest ? 'guest' : period, guest ? 'guest' : name, selection);
+    sessionKey = await attemptKey(guest ? 'guest' : period, guest ? 'guest' : selection.activityId && finishAccount ? finishAccount : name, selection);
     attemptProgress = null;
     if (!guest && identity && selection.lesson) {
       const id = 'pool-' + selection.lesson + ':' + student.sessionKey;
