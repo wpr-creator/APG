@@ -292,7 +292,7 @@
 .network-actor-heading h3 {font-size:clamp(17px,1.55vw,24px)}
 .network-actor-heading .actor-mark {height:55px;max-width:100%}
 .iron-network-hub {font-size:clamp(20px,2vw,30px)}
-.iron-network-map:has([aria-expanded=true]) li:not(:has([aria-expanded=true])) {opacity:.65}
+.iron-network-map:has([aria-expanded=true]) li:not(:has([aria-expanded=true])) .network-actor-heading {color:#52695e}
 #arrow-labels .iron-arrow-caption {font-size:clamp(14px,1.23vw,18px)}
 #iron-result p + button {margin-top:18px}
 #iron-result button:focus-visible,.actor:focus-visible {outline:3px solid #226d61}

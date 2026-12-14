@@ -207,8 +207,10 @@
       paper.append(graphic('path',{d:'M-14 -18H6L14 -10V18H-14Z M6 -18V-10H14 M-8 -4H8 M-8 2H8 M-8 8H3',fill:'#fff6db',stroke:'#93432e','stroke-width':2}));
       stamp.append(paper);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const travel = graphic('animateMotion',{path:direction.path,dur:'1.25s',begin:'indefinite'});
+        paper.removeAttribute('transform');
+        const travel = graphic('animateMotion',{path:direction.path,dur:'1.25s',begin:'indefinite',fill:'freeze'});
         paper.append(travel);
+        travel.addEventListener('endEvent', () => paper.remove(), {once:true});
         travel.beginElement();
       }
     }
