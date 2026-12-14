@@ -77,7 +77,17 @@
  .network-actor-heading .actor-badge {height:55px;width:55px}
 }
 @media screen and (min-width:950px) {
- .arrow-4 {left:42%}
- .arrow-5 {left:58%}
  #arrow-labels :is(.arrow-4,.arrow-5) .iron-arrow-caption {max-width:16vw}
+}
+@media screen and (min-width:950px) {
+ /* Keep both horizontal arrowheads clear of the exchange names. */
+ .arrow-4 {left:54%}
+ .arrow-5 {left:46%}
+ #arrow-labels .arrow-4 .iron-arrow-caption {right:calc(100% + 6px);left:auto;text-align:right}
+ #arrow-labels .arrow-5 .iron-arrow-caption {left:calc(100% + 6px);right:auto;text-align:left}
+}
+@media screen and (min-width:950px) {
+ .iron-map:has(#topic-caption:not(:empty)) .actor > span:not(.actor-mark) {display:none}
+ .actor-congress {width:40%}
+ .iron-map .actor-badge {width:60px;height:60px}
 }
