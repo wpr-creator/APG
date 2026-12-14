@@ -25,7 +25,7 @@ const eleventy = new Eleventy('planning/overhaul', output, {
 await eleventy.write();
 console.log('APG preview: ' + output);
 
-const lessonRoutes = layout.unitTwoLessons.map(page => page.route);
+const lessonRoutes = [...layout.unitTwoLessons, layout.unitTwoSynthesis].map(page => page.route);
 const readerRoutes = layout.readers.map(page => page.route);
 for (const route of [...lessonRoutes, ...readerRoutes, 'review.html', 'reflecting-pool.html']) {
   const html = await readFile(join(output, route), 'utf8');

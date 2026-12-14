@@ -114,7 +114,7 @@ assert(!unit1Page.includes('class="unit-practice"'));
 assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
 assert(unit1Page.includes('<h3>Foundations</h3><p>Unit 1 Synthesis</p>'));
 assert(!synthesis1.includes('Unit Study Map'));
-const synthesis2=fs.readFileSync(path.join(root,'planning','templates','lesson-2-6.html.template'),'utf8');
+const synthesis2=fs.readFileSync(path.join(root,'planning','templates','unit2-synthesis.html.template'),'utf8');
 for(const href of ['powers-in-motion.html','unit2-frq-self-score.html']) {
  assert(synthesis2.includes('href="'+href+'"'));
 }
@@ -128,16 +128,16 @@ for (const [i, page] of [synthesis1, synthesis2].entries()) {
     assert(page.includes('href="' + library + '.html#unit-' + (i + 1) + '"'));
   }
 }
-assert(!synthesis2.includes('u2-206-guided-notes'));
+assert(!synthesis2.includes('u2-syn-guided-notes'));
 assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href="iron-triangles.html"'));
 const SharedLayout = require('../planning/overhaul/pilot.11ty.js');
-const synthesisPage = SharedLayout.unitTwoLessons.find(page => page.route === 'lesson-2-6.html');
+const synthesisPage = SharedLayout.unitTwoSynthesis;
 assert.equal(fs.readFileSync(path.join(root, synthesisPage.route), 'utf8'),
   new SharedLayout().render({pilot: synthesisPage}, synthesis2));
-assert(unit2Page.includes('href="lesson-2-6.html"'));
+assert(unit2Page.includes('href="unit2-synthesis.html"'));
 assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit 2 Synthesis</p>'));
 assert(!unit2Page.includes('<template id="lesson-2-6-card">'));
-assert.match(synthesis2, /class="material notes"[^>]+href="https:\/\/drive\.google\.com\/file\/d\/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4\/view\?usp=drivesdk"[^>]*>.*?Unit Study Map/);
+assert.match(synthesis2, /class="material notes"[^>]+href="https:\/\/drive\.google\.com\/file\/d\/1W4VZjf-GaGB1XiIk7FfSyNre9wIMnEWi\/view\?usp=drivesdk"[^>]*>.*?Synthesis Study Map/);
 const archive=fs.readFileSync(path.join(root,'unit1-reference.html'),'utf8');
 for(const anchor of ['concepts','documents','amendments','examguide','frq'])assert(archive.includes('id="'+anchor+'"'));
 console.log('Unit 1 migration tests passed: all lesson resources, practice sets, archived references, and legacy lesson routes preserved.');

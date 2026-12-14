@@ -23,13 +23,18 @@ const readers = ['cases', 'docs'].flatMap(folder =>
   })
 );
 
-const unitTwoLessons = Array.from({length: 6}, (_, index) => ({
+const unitTwoLessons = Array.from({length: 5}, (_, index) => ({
   route: `lesson-2-${index + 1}.html`,
-  label: index === 5 ? 'Unit 2 Synthesis' : `Lesson 2.${index + 1}`,
+  label: `Lesson 2.${index + 1}`,
   trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
 }));
 
+const unitTwoSynthesis = {
+  route: 'unit2-synthesis.html', label: 'Unit 2 Synthesis',
+  trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
+};
 const pages = [
+  unitTwoSynthesis,
   ...unitTwoLessons,
   ...readers,
   { route: 'review.html', label: 'Review', trail: [] },
@@ -126,6 +131,7 @@ module.exports = class Pilot {
   }
 };
 
+module.exports.unitTwoSynthesis = unitTwoSynthesis;
 module.exports.unitTwoLessons = unitTwoLessons;
 
 module.exports.readers = readers;

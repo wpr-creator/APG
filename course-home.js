@@ -31,16 +31,17 @@
     const settings = await response.json();
     const unit = window.COURSE_DATA.units.find(item => item.id === settings.currentUnit);
     if (unit) {
-      const lesson = unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
+      const syn = settings.currentLesson === "SYN" && unit.synthesis;
+      const lesson = syn ? ["SYN",syn.title] : unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
       const card = document.getElementById('current-unit');
       const unitUrl = /^gov-[12]$/.test(unit.id) ? 'unit' + unit.id.at(-1) + '.html' : 'units.html';
-      const lessonUrl = lesson && /^[12]\.[1-6]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
-      document.getElementById('current-label').textContent = lessonUrl ? lesson[0].endsWith('.6') ? unit.number + ' Synthesis' : 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
+      const lessonUrl = syn ? syn.route : lesson && /^[12]\.[1-6]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
+      document.getElementById('current-label').textContent = lessonUrl ? (syn || lesson[0].endsWith('.6')) ? unit.number + ' Synthesis' : 'CURRENT LESSON · ' + lesson[0] : 'CURRENT UNIT';
       document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
       const focus = document.getElementById('current-focus');
       if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
       card.href = lessonUrl || unitUrl;
-      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? lesson[0].endsWith('.6') ? 'Open ' + unit.number + ' Synthesis' : 'Open lesson' : 'Open unit';
+      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? (syn || lesson[0].endsWith('.6')) ? 'Open ' + unit.number + ' Synthesis' : 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
     }

@@ -746,19 +746,18 @@
     "releaseControlled": true
   },
   {
-    "type": "Lesson",
+    "type": "Page",
     "title": "Unit 2 Synthesis · Among the Branches",
-    "url": "lesson-2-6.html",
+    "url": "unit2-synthesis.html",
     "detail": "How does the structure of American government help it act, limit overreach, and give people a say?"
   },
   {
     "type": "Resource",
-    "title": "Unit 2 Synthesis · UNIT STUDY MAP",
-    "url": "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk",
+    "title": "Unit 2 Synthesis · SYNTHESIS STUDY MAP",
+    "url": "https://drive.google.com/file/d/1W4VZjf-GaGB1XiIk7FfSyNre9wIMnEWi/view?usp=drivesdk",
     "detail": "Among the Branches · PDF",
-    "resourceId": "u2-206-study-map",
+    "resourceId": "u2-syn-study-map",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -766,9 +765,8 @@
     "title": "Unit 2 Synthesis · SYNTHESIS SLIDES",
     "url": "https://slides.com/westonrogers/apg-u2-syn-among-the-branches",
     "detail": "Among the Branches",
-    "resourceId": "u2-206-lesson-slides",
+    "resourceId": "u2-syn-lesson-slides",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -776,9 +774,8 @@
     "title": "Unit 2 Synthesis · POWERS IN MOTION",
     "url": "powers-in-motion.html",
     "detail": "Among the Branches",
-    "resourceId": "u2-206-powers-in-motion",
+    "resourceId": "u2-syn-powers-in-motion",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -788,7 +785,6 @@
     "detail": "Among the Branches",
     "resourceId": "u2-204-iron-triangles",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -796,9 +792,8 @@
     "title": "Unit 2 Synthesis · UNIT 2 FRQ RUBRIC",
     "url": "unit2-frq-self-score.html",
     "detail": "Among the Branches",
-    "resourceId": "u2-206-frq-rubric",
+    "resourceId": "u2-syn-frq-rubric",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -806,9 +801,8 @@
     "title": "Unit 2 Synthesis · Unit 2 Concept Practice",
     "url": "reflecting-pool.html?practice=unit2-synthesis-concept-practice",
     "detail": "Among the Branches · UNGRADED",
-    "resourceId": "u2-206-concept-practice",
+    "resourceId": "u2-syn-concept-practice",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -816,9 +810,8 @@
     "title": "Unit 2 Synthesis · Room for Discretion",
     "url": "room-for-discretion.html",
     "detail": "Among the Branches · LESSON 2.4 · LESSON REVIEW",
-    "resourceId": "u2-206-red-tape",
+    "resourceId": "u2-syn-red-tape",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {
@@ -826,9 +819,8 @@
     "title": "Unit 2 Synthesis · Beat the Bench",
     "url": "beat-the-bench.html",
     "detail": "Among the Branches · LESSON 2.5 · LESSON REVIEW",
-    "resourceId": "u2-206-beat-the-bench",
+    "resourceId": "u2-syn-beat-the-bench",
     "unitId": "gov-2",
-    "lesson": "2.6",
     "releaseControlled": false
   },
   {

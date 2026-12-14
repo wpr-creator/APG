@@ -11,14 +11,15 @@
     }
     const unit = window.COURSE_DATA.units.find(item => item.id === unitId);
     const current = document.getElementById('unit-current-lesson');
-    const active = settings.currentUnit === unitId &&
+    const syn = settings.currentUnit === unitId && settings.currentLesson === 'SYN' && unit.synthesis;
+    const active = syn ? ['SYN',syn.title] : settings.currentUnit === unitId &&
       unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
-    if (current && active && unit.lessonResources?.[active[0]]?.length) {
+    if (current && active && (syn || unit.lessonResources?.[active[0]]?.length)) {
       const [number, title] = active;
       const link = current.querySelector('#unit-current-link');
-      link.href = 'lesson-' + number.replace('.', '-') + '.html';
-      link.textContent = (number.endsWith('.6') ? unit.number + ' Synthesis' : number) + ' · ' + title;
-      if (number === '2.6') {
+      link.href = syn ? syn.route : 'lesson-' + number.replace('.', '-') + '.html';
+      link.textContent = (syn || number.endsWith('.6') ? unit.number + ' Synthesis' : number) + ' · ' + title;
+      if (syn) {
         current.querySelector('.label').textContent = 'Current focus';
         current.querySelector('nav').setAttribute('aria-label','Unit 2 Synthesis materials');
       }

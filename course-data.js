@@ -100,8 +100,7 @@ window.COURSE_DATA = {
         ["2.2", "Whose Congress?"],
         ["2.3", "The Energetic Executive"],
         ["2.4", "The Fourth Branch"],
-        ["2.5", "The Least Dangerous?"],
-        ["2.6", "Among the Branches"]
+        ["2.5", "The Least Dangerous?"]
       ],
       lessonResources: {
         "2.1": [
@@ -143,15 +142,16 @@ window.COURSE_DATA = {
           { id: "u2-205-federalist-78", title: "FEDERALIST NO. 78", url: "docs/federalist-78.html" },
           { id: "u2-205-beat-the-bench", title: "BEAT THE BENCH", note: "LESSON REVIEW", url: "beat-the-bench.html" },
           { id: "u2-205-concept-practice", title: "2.5 Concept Practice", url: "reflecting-pool.html?practice=unit2-judiciary-concept-practice", category: "concept-practice" }
-        ],
-        "2.6": [
-          { id: "u2-206-study-map", title: "UNIT STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk" },
-          { id: "u2-206-lesson-slides", title: "SYNTHESIS SLIDES", url: "https://slides.com/westonrogers/apg-u2-syn-among-the-branches" },
-          { id: "u2-206-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
-          { id: "u2-206-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
-          { id: "u2-206-concept-practice", title: "Unit 2 Concept Practice", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },
-          { id: "u2-206-red-tape", title: "Room for Discretion", note: "LESSON 2.4 · LESSON REVIEW", url: "room-for-discretion.html" },
-          { id: "u2-206-beat-the-bench", title: "Beat the Bench", note: "LESSON 2.5 · LESSON REVIEW", url: "beat-the-bench.html" }
+        ]
+      },
+      synthesis: {title: "Among the Branches", route: "unit2-synthesis.html", resources: [
+          { id: "u2-syn-study-map", title: "SYNTHESIS STUDY MAP", note: "PDF", url: "https://drive.google.com/file/d/1W4VZjf-GaGB1XiIk7FfSyNre9wIMnEWi/view?usp=drivesdk" },
+          { id: "u2-syn-lesson-slides", title: "SYNTHESIS SLIDES", url: "https://slides.com/westonrogers/apg-u2-syn-among-the-branches" },
+          { id: "u2-syn-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
+          { id: "u2-syn-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
+          { id: "u2-syn-concept-practice", title: "Unit 2 Concept Practice", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },
+          { id: "u2-syn-red-tape", title: "Room for Discretion", note: "LESSON 2.4 · LESSON REVIEW", url: "room-for-discretion.html" },
+          { id: "u2-syn-beat-the-bench", title: "Beat the Bench", note: "LESSON 2.5 · LESSON REVIEW", url: "beat-the-bench.html" }
         ]
       },
       lessons: [

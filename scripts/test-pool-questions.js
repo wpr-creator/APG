@@ -59,7 +59,7 @@ assert.equal(synthesis.length, 20);
 assert.equal(new Set(synthesis.map(q => q.prompt)).size, 20);
 assert(synthesis.every(q => !q.table && !q.source && !q.image && q.prompt.length <= 240));
 assert(synthesis.every(q => q.unit === 2 && q.choices.length === 4 && q.choices.includes(q.correct)));
-assert(fs.readFileSync('lesson-2-6.html','utf8').includes('href="reflecting-pool.html?practice=unit2-synthesis-concept-practice"'));
+assert(fs.readFileSync('unit2-synthesis.html','utf8').includes('href="reflecting-pool.html?practice=unit2-synthesis-concept-practice"'));
 
 const unitOneReview = JSON.parse(fs.readFileSync('pool-unit1-synthesis.json', 'utf8'));
 assert.equal(unitOneReview.length, 20);
