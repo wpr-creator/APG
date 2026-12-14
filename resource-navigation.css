@@ -1,11 +1,5 @@
 /* Editorial wayfinding: one clear route to the lesson and its materials. */
-.course-breadcrumb,.lesson-shortcuts{max-width:1310px;margin:0 auto;padding:22px 0 0;font:400 12px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
-.course-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;list-style:none;margin:0;padding:0}
-.course-breadcrumb li{display:inline-flex;align-items:center;gap:10px;min-width:0}
-.course-breadcrumb li+li::before{content:'/';color:#9ca99b;flex-shrink:0}
-.course-breadcrumb a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:#226d61}
-.course-breadcrumb a:hover{text-decoration:underline;text-underline-offset:4px}
-.course-breadcrumb [aria-current]{color:#183630}
+.lesson-shortcuts{max-width:1310px;margin:0 auto;padding:22px 0 0;font:400 12px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
 .lesson-shortcuts{display:flex;flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:0}
 .lesson-shortcuts a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #c0cbb8;color:#183630;background:transparent;text-decoration:none;font:500 12px/1.5 'Public Sans',Arial,sans-serif}
 .lesson-shortcuts a:is(:hover,:focus-visible){background:#e2e8d9;border-color:#9aad96}
@@ -29,10 +23,8 @@ body[data-lesson] :is(.material,.activity-links>a).resource-unavailable:is(:hove
 body[data-lesson] .resource-unavailable .apg-arrow{visibility:hidden}
 body[data-lesson] .resource-unavailable h3{text-decoration:none}
 .lesson-current-badge{display:block;width:fit-content;margin-bottom:14px;padding:5px 9px;background:#183630;color:#f3f0e8;font:500 9px/1.6 'IBM Plex Mono',monospace;letter-spacing:.06em}
-body[data-library-reader] .course-breadcrumb{margin:0;padding:0 0 24px;max-width:none}
-@media(max-width:1400px){.course-breadcrumb,.lesson-shortcuts{margin-inline:4.5%}}
+@media(max-width:1400px){.lesson-shortcuts{margin-inline:4.5%}}
 @media(max-width:650px){
- .course-breadcrumb{padding-top:14px;font-size:12px}
  .lesson-shortcuts{gap:8px;padding-top:6px}
  .lesson-shortcuts a{font-size:11px;min-height:40px;padding:8px 11px}
  body[data-lesson] .opening{padding-top:28px}
@@ -43,11 +35,9 @@ body[data-library-reader] .course-breadcrumb{margin:0;padding:0 0 24px;max-width
  body[data-lesson] .material{padding:17px;min-height:250px}
  body[data-lesson] .material-title{margin-block:22px}
 }
-@media print{.course-breadcrumb,.lesson-shortcuts{display:none!important}body[data-lesson] .activity-links>a{break-inside:avoid}}
+@media print{.lesson-shortcuts{display:none!important}body[data-lesson] .activity-links>a{break-inside:avoid}}
 body[data-lesson] .case-links a>.resource-destination{margin-left:0;font:400 11px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
 body[data-lesson] .case-links a>.apg-arrow{margin-left:auto}
-body[data-library-reader] .case-page>.course-breadcrumb{width:100%;max-width:76ch;margin-inline:auto;font:400 17px/1.8 'Public Sans',Arial,sans-serif}
-body[data-library-reader] .case-page>.course-breadcrumb ol{font:400 12px/1.6 'Public Sans',Arial,sans-serif}
 
 .resource-lesson-return {
   display: flex;

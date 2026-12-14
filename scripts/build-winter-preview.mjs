@@ -30,7 +30,7 @@ const readerRoutes = layout.readers.map(page => page.route);
 for (const route of [...lessonRoutes, ...readerRoutes, 'review.html', 'reflecting-pool.html']) {
   const html = await readFile(join(output, route), 'utf8');
   assert.equal((html.match(/data-static-course-header/g) || []).length, 1, route);
-  assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, route === 'reflecting-pool.html' ? 0 : 1, route);
+  assert.equal((html.match(/class="course-breadcrumb"/g) || []).length, 0, route);
   assert.ok(!html.includes('id="app-nav"'), route);
 }
 

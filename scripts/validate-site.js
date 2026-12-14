@@ -1578,7 +1578,7 @@ function validateSharedCourseExperience() {
   });
   ['declaration-of-independence.html', 'constitution-preamble.html', 'gettysburg-address.html'].forEach(function (file) {
     const page = fs.readFileSync(path.join(root, 'docs', file), 'utf8');
-    if (!page.includes('data-static-course-header') || !page.includes('aria-label="Breadcrumb"') ||
+    if (!page.includes('data-static-course-header') || page.includes('aria-label="Breadcrumb"') ||
         !page.includes('document-end') || page.includes('reader-header') || page.includes('reading-path')) {
       errors.push('Unit 1 reader is missing its course shell or retains redundant reader furniture: docs/' + file);
     }

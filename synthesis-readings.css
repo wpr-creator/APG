@@ -6,3 +6,9 @@
 @media(min-width:1150px){
  body[data-lesson] .across-branches {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media(min-width:761px){
+ body[data-unit-synthesis] .activity-links:has(>a:nth-child(2)):not(:has(>a:nth-child(3))),
+ body[data-unit-synthesis] .activity-links:has(>a:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-unit-synthesis] .activity-links:has(>a:nth-child(4)) > a:nth-child(even) {border-right:0}
+ body[data-unit-synthesis] .activity-links p {max-width:35ch}
+}

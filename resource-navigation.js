@@ -17,7 +17,7 @@
     }
   }
   async function addLessonReturns() {
-    if (reader && main.querySelector('.course-breadcrumb')) return;
+    if (reader || document.querySelector('.resource-lesson-return')) return;
     let lessons = document.body.dataset.resourceLessons?.split(' ') ?? [];
     if (filename === 'reflecting-pool.html' || filename === 'harrison-briefing.html') {
       const params = new URLSearchParams(location.search);
@@ -55,21 +55,6 @@
   addLessonReturns();
   if (!main) return;
 
-  if ((lessonMatch || reader || filename === 'units.html') && !main.querySelector('.course-breadcrumb')) {
-    const breadcrumb=document.createElement('nav');breadcrumb.className='course-breadcrumb';breadcrumb.setAttribute('aria-label','Breadcrumb');
-    const list=document.createElement('ol');
-    const add=(label,path)=>{const li=document.createElement('li');if(path){const a=document.createElement('a');a.href=new URL(path,root).href;a.textContent=label;li.append(a);}else{const span=document.createElement('span');span.textContent=label;span.setAttribute('aria-current','page');li.append(span);}list.append(li);};
-    add('Course','index.html');
-    if (lessonMatch) {
-      add('Units', 'units.html');
-      const unit = lessonMatch[1];
-      add('Unit ' + unit, 'unit' + unit + '.html' + (unit === '2' ? '?overview=1' : ''));
-      add(lessonMatch[2] === '6' ? 'Unit ' + unit + ' Synthesis' : 'Lesson ' + unit + '.' + lessonMatch[2]);
-    }
-    else if(reader){add('Library','course-tools.html#foundations');const title=main.querySelector('h1');add(title?.textContent.trim()||'Reading');}
-    else add('Units');
-    breadcrumb.append(list);main.prepend(breadcrumb);
-  }
   if (lessonMatch) {
     const primary = main.querySelector('.primary-materials');
     if (primary) primary.id ||= 'lesson-materials';

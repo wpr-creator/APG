@@ -14,11 +14,7 @@ const readers = ['cases', 'docs'].flatMap(folder =>
     const assigned = lessonSources.filter(lesson =>
       [...lesson.html.matchAll(/href="([^"#?]+)(?:[?#][^"]*)?"/g)].some(([, href]) => href === route)
     );
-    const library = folder === 'cases'
-      ? ['Landmark Cases', 'landmark-cases.html']
-      : ['Foundational Documents', 'foundational-documents.html'];
     return {route, label: html.match(/<title>(.*?) — /)[1],
-      trail: [library, ...(assigned.length === 1 ? [[assigned[0].label, assigned[0].file]] : [])],
       relatedLessons: assigned.length > 1 ? assigned : []};
   })
 );
@@ -26,18 +22,16 @@ const readers = ['cases', 'docs'].flatMap(folder =>
 const unitTwoLessons = Array.from({length: 5}, (_, index) => ({
   route: `lesson-2-${index + 1}.html`,
   label: `Lesson 2.${index + 1}`,
-  trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
 }));
 
 const unitTwoSynthesis = {
   route: 'unit2-synthesis.html', label: 'Unit 2 Synthesis',
-  trail: [['Units', 'units.html'], ['Unit 2', 'unit2.html?overview=1']]
 };
 const pages = [
   unitTwoSynthesis,
   ...unitTwoLessons,
   ...readers,
-  { route: 'review.html', label: 'Review', trail: [] },
+  { route: 'review.html', label: 'Review' },
   { route: 'reflecting-pool.html', label: 'Reflecting Pool' },
 ];
 const menus = [
@@ -70,13 +64,6 @@ function courseHeader(prefix) {
 </header>`;
 }
 
-function breadcrumb(page, prefix) {
-  const trail = [['Course', 'index.html'], ...page.trail].map(([label, route]) =>
-    `<li><a href="${prefix}${route}">${label}</a></li>`
-  ).join('');
-  return `<nav class="course-breadcrumb" aria-label="Breadcrumb"><ol>${trail}<li><span aria-current="page">${page.label}</span></li></ol></nav>`;
-}
-
 // The current public pages own their teaching copy. Generate only the pilot shell.
 function replaceOnce(html, pattern, replacement, route) {
   if (!pattern.test(html)) throw new Error('Expected layout marker missing from ' + route);
@@ -103,15 +90,14 @@ module.exports = class Pilot {
     if (pilot.route === 'reflecting-pool.html') {
       return replaceOnce(html, /<header class="pool-header">/, header + '\n<header class="pool-header">', pilot.route);
     }
-    const trail = breadcrumb(pilot, prefix);
     if (pilot.route === 'review.html') {
       return replaceOnce(html, /(<main class="review-main" id="main">)/,
-        header + '\n$1\n' + trail, pilot.route);
+        header + '\n$1', pilot.route);
     }
     if (!prefix) {
       // Legacy lesson pages already have a header. Released lessons can be rendered again.
-      html = replaceOnce(html, /(<a class="skip" href="#main">Skip to lesson<\/a>)\s*(?:<header class="preview-header"[^>]*>[\s\S]*?<\/header>\s*)?(<main id="main">)(?:\s*<nav class="course-breadcrumb"[\s\S]*?<\/nav>)?/,
-        `$1\n${header}\n$2\n${trail}`, pilot.route);
+      html = replaceOnce(html, /(<a class="skip" href="#main">Skip to (?:lesson|synthesis)<\/a>)\s*(?:<header class="preview-header"[^>]*>[\s\S]*?<\/header>\s*)?(<main id="main">)(?:\s*<nav class="course-breadcrumb"[\s\S]*?<\/nav>)?/,
+        `$1\n${header}\n$2`, pilot.route);
     } else {
       const returns = pilot.relatedLessons.length
         ? '<nav class="resource-lesson-return" aria-label="Back to lesson">' +
@@ -124,7 +110,7 @@ module.exports = class Pilot {
           const remaining = chrome.replace(/<a class="skip(?:-link)?"[^>]*>[^<]*<\/a>|<header\b[\s\S]*?<\/header>|<div class="stars-stripe"><\/div>|<nav>\s*<div class="nav-inner" id="app-nav"><\/div>\s*<\/nav>|<nav\b[^>]*(?:id="app-nav"|class="resource-lesson-return")[^>]*>[\s\S]*?<\/nav>|<script[^>]+src="[^"]*nav-render\.js[^"]*"[^>]*><\/script>|<script>renderNav\([\s\S]*?<\/script>/g, '');
           if (remaining.trim()) throw new Error('Unexpected reader markup before content in ' + pilot.route);
           const main = /\bid="/.test(opening) ? opening : opening.replace('>', ' id="main">');
-          return `${body}\n${skip}\n${header}\n${returns ? returns + '\n' : ''}${main}\n${trail}`;
+          return `${body}\n${skip}\n${header}\n${returns ? returns + '\n' : ''}${main}`;
         }, pilot.route);
     }
     return html;

@@ -48,6 +48,7 @@ function checkHeaders(directory) {
   if(entry.isDirectory())checkHeaders(filename);
   else if(filename.endsWith('.html')) {
    const html=fs.readFileSync(filename,'utf8');
+   assert(!html.includes('class="course-breadcrumb"'),filename+' still has a breadcrumb');
    const relativeGame=path.relative(root,filename).split(path.sep).join('/');
    if(relativeGame==='bill-to-regulation.html'){assert(html.includes('href="lesson-2-4.html"'),'Game entrance must return to lesson');assert(html.includes('room-for-discretion.html'),'Legacy school game entrance must route to the current main game');continue;}
    if(relativeGame==='room-for-discretion.html'){assert(html.includes('href="lesson-2-4.html"'),'Office adventure must return to lesson');assert(html.includes('games/room-for-discretion/game.css'),'Office adventure must use immersive game styles');continue;}
@@ -163,9 +164,20 @@ for (const number of [3,4,5]) {
  assert(published.includes('content="noindex"') && published.includes('url=units.html'));
  assert.equal((draft.match(/class="lesson-row"/g) || []).length,6);
  assert.equal((draft.match(/<div class="lesson-row"><span class="lesson-no">/g) || []).length,5);
- assert.match(draft,/data-unit-synthesis[^>]*>.*Syn\..*<h3>[^<]+<\/h3><p>Unit Synthesis<\/p>/);
+ assert.match(draft,/data-unit-synthesis[^>]*>.*SYN.*<h3>[^<]+<\/h3><p>Unit Synthesis<\/p>/);
  assert(!draft.includes('href="lesson-'));
  assert.equal(settings.unitUnlocks['gov-'+number],false);
  assert(!fs.existsSync(path.join(root,'lesson-'+number+'-6.html')));
  assert(fs.existsSync(path.join(root,'planning','templates','lesson-'+number+'-6.html.template')));
+}
+
+// Use the same section order for released synthesis pages and unpublished templates.
+for (let n=1; n<=5; n++) {
+ const page = n===1 ? synthesis1 : n===2 ? synthesis2 :
+  fs.readFileSync(path.join(root,'planning','templates','lesson-'+n+'-6.html.template'),'utf8');
+ assert.deepEqual([...page.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match=>match[1]),
+  ['Across Unit '+n,'Required Readings','Practice','Review Games']);
+ assert(page.includes('data-unit-synthesis="SYN"'));
+ assert(page.indexOf('Synthesis Study Map') >= 0 && page.indexOf('Synthesis Study Map') < page.indexOf('Synthesis Slides'));
+ assert(page.includes('foundational-documents.html#unit-'+n) && page.includes('landmark-cases.html#unit-'+n));
 }
