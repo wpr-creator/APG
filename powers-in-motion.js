@@ -43,6 +43,11 @@
       ['The Senate holds a trial','The Senate holds a trial. Two thirds of senators present must vote to convict.','congress'],
       ['Conviction removes the judge','Conviction removes the judge from office. Impeachment alone does not.','impeachment']
     ]},
+    'presidential-impeachment':{from:'congress',to:'president',path:'M54 339 Q29 149 217 115',label:'Impeach and|remove the president',labelPosition:.52,title:'Congress can remove the president',source:constitution+'article-1/',steps:[
+      ['The House impeaches','A majority of the House votes to impeach the president. That means bringing formal charges.','congress'],
+      ['The Senate holds a trial','The Senate holds a trial. Two thirds of senators present must vote to convict.','congress'],
+      ['The verdict','If the Senate convicts, the president leaves office and the vice president takes over. Otherwise, the president stays in office.','presidential-impeachment']
+    ]},
     funding:{from:'congress',to:'president',path:'M186 352 Q229 217 321 144',label:'Power of the|purse',labelPosition:.70,title:'Congress controls agency funding',source:constitution+'article-1/',steps:[
       ['The executive proposes a program','The president asks Congress to fund an agency.','request-funding'],
       ['Congress decides on appropriations','Congress uses the power of the purse to decide how much to provide.','funding'],
@@ -61,7 +66,8 @@
     {title:'Congress and the president', color:'#28685c', checks:{
       veto:'The president rejects a bill and explains why.',
       override:'Congress can override with a two-thirds vote in each chamber.',
-      funding:'Congress decides how much agencies can spend.'
+      funding:'Congress decides how much agencies can spend.',
+      'presidential-impeachment':'The House impeaches. Senate conviction removes the president.'
     }},
     {title:'The president and the courts', color:'#963f2d', checks:{
       nomination:'The president nominates federal judges.',
@@ -74,7 +80,7 @@
     }}
   ];
   // Order follows the corresponding arrows on the Unit 2 worksheet.
-  const checkNumbers = ['veto','override','funding','nomination','review-action','confirmation','impeachment','review-law'];
+  const checkNumbers = ['veto','override','funding','nomination','review-action','confirmation','impeachment','review-law','presidential-impeachment'];
   const groupByCheck = new Map();
   const reference = $('scenario-list');
   const legend = $('pair-legend');
@@ -191,6 +197,7 @@
     funding:['Budget request','Spending limit','Funds available'],
     nomination:['Open seat','Nomination sent','Appointment'],
     confirmation:['Nominee','Senate vote','If confirmed'],
+    'presidential-impeachment':['Charges','Senate trial','If convicted'],
     impeachment:['Charges','Senate trial','If convicted'],
     'review-law':['Lawsuit','Law challenged','Possible revision'],
     'review-action':['Lawsuit','Court order','Appeal or revise']
