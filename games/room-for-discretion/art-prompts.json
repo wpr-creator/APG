@@ -94,5 +94,12 @@
     ],
     "generator": "Built-in image_gen; optimized1600px WebP quality84. Original PNGs local-only.",
     "direction": "Tiny sharp-beaked, simply drawn figures dwarfed by distorted cabinets and paper architecture; black and white, not realistic faces or polished editorial portraits. Earlier sepia/rounded-face drafts were rejected and are not shipped."
-  }
+  },
+  "decemberOfficeScenes": {
+  "directory": "An office directory atrium of wildly branching blank signposts and impossible staircases. A tiny clerk on the right points up at four ministries on separate balconies.",
+  "retest": "A research evidence room. Huge magnifying lens on a flexible arm looms over a computer displaying blank packaging next to a real package. Tiny scientists on right compare the two.",
+  "press": "An enormous rotary printing press spitting out a curling stream of finished rules. Tiny printers at right catching giant flying sheets.",
+  "correction": "An inspection follow-up line. Tiny inspectors at right with absurdly oversized spectacles checking pairs of identical little boxes beside a monitor. A giant checkmark on the screen.",
+  "water": "A congressional inquiry about water quality. Panel of tiny committee clerks at right surrounded by gigantic water test tubes, an aquarium with a fish, a cascade of accounting ledgers and many microphones."
+}
 }

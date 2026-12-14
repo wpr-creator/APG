@@ -14,7 +14,7 @@ test('office art supports different speakers and locations',()=>{
 
 test('older doorway and approach saves resume the pending task in its current office',()=>{
  for(const phase of ['door','approach','ready']){
-  const initial=M.initial(8);
+  const initial={...M.initial(8),index:1};
   const completed=M.choose(initial,0).state;
   const restored=JSON.parse(JSON.stringify({...completed,roomVisit:{id:'staff:POLITICAL PATRONAGE',art:'president',phase}}));
   A.ok(M.validate(restored));

@@ -114,7 +114,7 @@ main{height:calc(100dvh - 58px - var(--route-height))}
 #routeRibbon::-webkit-scrollbar{display:none}
 .red-thread{position:absolute;left:0;top:0;width:max(100%,660px);height:44px;z-index:-1;overflow:visible}
 .red-thread path{fill:none;stroke-linecap:round}.thread-shadow{stroke:#4b282844;stroke-width:7;translate:0 1px}.thread-body{stroke:#a32b2a;stroke-width:4.5}.thread-fiber{stroke:#e57661;stroke-width:1.2;stroke-dasharray:3 4}
-#routeMarkers{min-width:660px;margin:0;padding:3px 9px 0;list-style:none;display:grid;grid-template-columns:repeat(11,1fr);gap:1px;height:42px}
+#routeMarkers{min-width:660px;margin:0;padding:3px 9px 0;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;height:42px}
 #routeMarkers li{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 10px/1.1 Newsreader,Georgia;color:#6b655c;white-space:nowrap}
 .route-knot{width:17px;height:17px;border:3px double #8e433b;border-radius:45% 55% 51% 49%;background:#f4efe3;box-shadow:1px 1px #201d1844;transform:rotate(-12deg)}
 .route-label{background:#f5f0e4dd;padding:1px 3px;transform:rotate(-1deg)}
@@ -125,7 +125,7 @@ main{height:calc(100dvh - 58px - var(--route-height))}
 .journey-long #pathLabel{text-transform:uppercase;letter-spacing:.02em;font-size:17px}
 @media(max-width:600px){main{height:calc(100dvh - 54px - var(--route-height))}}
 .thread-pin{position:absolute;top:8px;width:10px;height:10px;border:2px solid #7c4c16;background:#e5b64a;border-radius:50%;box-shadow:0 0 0 3px #ebbf5366;transform:translateX(-50%);transition:left .7s ease;pointer-events:none;z-index:1}
-#routeMarkers li{font-size:11px}
+#routeMarkers li{font-size:clamp(12px,1.15vw,16px)}
 @media(max-height:650px) and (min-width:750px){
  #certificate{padding:10px 18px}
  #certificate .big-title{font-size:43px;margin:0 0 4px}
@@ -150,4 +150,44 @@ main{height:calc(100dvh - 58px - var(--route-height))}
  .recheck-scene main{min-height:480px}
  .recheck-scene #responses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .recheck-scene #responses .travel-next{grid-column:1/-1}
+}
+
+/* Short ink-and-paper actions stay behind the dialogue. */
+#officeAction{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#officeAction span{position:absolute;left:74%;top:47%;width:clamp(48px,7vw,108px);aspect-ratio:1.45;opacity:0;animation:passNote 1.75s ease both}
+#officeAction span:after,#officeAction span:before{content:"";position:absolute}
+#officeAction .resume,#officeAction .sheet,#officeAction .folder,#officeAction .ledger{
+ background:repeating-linear-gradient(#fffaf0 0 7px,#46443d 7px 8px);
+ border:6px solid #fffaf0;outline:2px solid var(--ink);box-shadow:5px 6px #25272577}
+#officeAction .folder{background:#ead4a0;border-color:#ead4a0}
+#officeAction .folder:before{background:#ead4a0;left:-8px;top:-15px;width:48%;height:10px;border:2px solid;border-bottom:none}
+#officeAction .ledger{background:repeating-linear-gradient(90deg,transparent 0 16px,#8339 16px 17px),repeating-linear-gradient(#fffaf0 0 9px,#35332f 9px 10px);animation-name:printPage}
+#officeAction .sheet{animation-name:printPage;box-shadow:4px 4px #eed,6px 6px #222}
+#officeAction .parcel,#officeAction .letter{border:2px solid;background:#fffaf0;box-shadow:3px 4px #25272588}
+#officeAction .letter:after{inset:0;background:linear-gradient(35deg,transparent 48%,#222 49% 51%,transparent 52%) left top/51% 60% no-repeat,linear-gradient(-35deg,transparent 48%,#222 49% 51%,transparent 52%) right top/51% 60% no-repeat}
+#officeAction .parcel{background:linear-gradient(90deg,#ead7ab 41%,#857253 42% 58%,#ead7ab 59%);transform:rotate(-9deg)}
+#officeAction .parcel:after{inset:17% 7% 50% 62%;background:repeating-linear-gradient(90deg,#222 0 1px,#fff 1px 4px);border:3px solid white}
+#officeAction .lens{border-radius:50%;aspect-ratio:1;border:5px double #222;background:#fff9;animation-name:inspectCase}
+#officeAction .lens:after{top:90%;left:83%;width:12%;height:68%;transform:rotate(-36deg);transform-origin:top;background:#282622}
+#officeAction .mic{width:24px;aspect-ratio:.58;background:repeating-linear-gradient(#222 0 3px,#eee 3px 5px);border-radius:14px;border:3px solid;animation-name:printPage}
+#officeAction .mic:after{top:100%;left:45%;height:38px;border-left:4px solid}
+#officeAction .mic:before{bottom:-10px;left:-8px;right:-8px;height:70%;border:3px solid;border-top:0;border-radius:0 0 18px 18px}
+#officeAction .scanner{width:16%;height:3px;background:#982820;box-shadow:0 0 8px #fb6;animation-name:inspectCase}
+#officeAction .partners,#officeAction .network{background:#952a28;clip-path:polygon(50% 0,100% 100%,0 100%,50% 0,50% 8%,7% 96%,93% 96%,50% 8%);animation-name:connectPartners}
+#officeAction .network{width:15%;clip-path:none;background:radial-gradient(circle,#8e2424 0 25%,transparent 28%) center/33.33% 50%,linear-gradient(30deg,transparent 48%,#8e2424 49% 51%,transparent 52%) center/33.33% 100%;border-radius:50%}
+#officeAction .verdict{border:5px double #8d2721;border-radius:50%;aspect-ratio:1;background:#fff9;animation-name:approve}
+#officeAction .verdict:after{left:18%;top:20%;width:56%;height:30%;border:solid #8d2721;border-width:0 0 6px 6px;transform:rotate(-45deg)}
+@keyframes passNote{0%{translate:24vw -6vh;rotate:12deg}20%,76%{opacity:1}70%{translate:0 0;rotate:-8deg}100%{translate:-10vw 12vh;opacity:0}}
+@keyframes printPage{0%{translate:0 6vh;clip-path:inset(0 0 100%)}28%,75%{opacity:1;clip-path:inset(0)}100%{translate:0 -8vh;opacity:0}}
+@keyframes inspectCase{0%{translate:-6vw -9vh}20%,80%{opacity:1}50%{translate:4vw 0}100%{translate:-3vw 12vh;opacity:0}}
+@keyframes connectPartners{0%{scale:.25}40%,78%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes approve{0%{scale:1.7;rotate:20deg}12%,70%{opacity:1;scale:1;rotate:-12deg}100%{opacity:0}}
+#finalDesk .reflections{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){#officeAction{display:none}}
+@media(max-width:700px){
+ #officeAction span{left:69%;top:56%}
+ #routeMarkers{min-width:0;padding-inline:0}
+ #routeMarkers li{font-size:10px;white-space:normal;text-align:center}
+ .red-thread{width:100%}
+ header nav p[role=status]{max-width:100px;font-size:9px;line-height:1.1}
 }

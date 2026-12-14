@@ -1,6 +1,14 @@
 # Room for Discretion
 
-Main Lesson 2.4 / Unit 2 Synthesis practice, replacing the main Red Tape links. One FDA vape-packaging case travels through the building. 32 source-mapped encounters cover organization, career expertise/merit, delegation and discretion, research/proposal, evidence/comments/revision/renewed notice, final rule/dates/implementation, committee testimony, appropriations, presidential direction, inspection/correction, iron triangles, issue networks, court review and independent transfer.
+## December 14 classroom route
+
+The current route begins with the bill becoming law. Five red-string stages lead to 38 core questions covering 26 terms, the partner puzzle, a five-stage sort and one short response. The ribbon hides during the sort. The 12–18 minute pacing target awaits classroom timing. Twenty illustrated backgrounds support the route. Motion respects system preferences.
+
+Only missed terms qualify for extra scenarios. After two misses the speaker gives a clue. A missed follow-up can return as a simpler definition at a later eligible desk. Each host can ask one follow-up, with six maximum across the case. Older saves keep solved work and written responses. The shared student-session service handles signed-in checkpoints and guest saves stay local.
+
+## Earlier releases and source history
+
+Main Lesson 2.4 / Unit 2 Synthesis practice, replacing the main Red Tape links. One FDA vape-packaging case travels through the building. 29 case encounters and nine short definitions cover organization, career expertise/merit, delegation and discretion, research/proposal, evidence/comments/revision/renewed notice, final rule/dates/implementation, committee testimony, appropriations, presidential direction, inspection/correction, iron triangles, issue networks, court review and independent transfer.
 
 ## Sources and instructional limits
 
