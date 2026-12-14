@@ -45,3 +45,20 @@ test('misses come back later in a fresh scenario, including after reopening, at 
   assert.deepEqual(state.missed,errors);
  }
 });
+
+test('route milestones survive restarts and replays, including a final Basics review',()=>{
+ const b={...B.start(),index:17,missed:[2],answered:true};
+ assert.deepEqual(B.completedRoutes({basics:b}),{});
+ const pending=B.advance(b);
+ assert.equal(pending.review,2);
+ assert.deepEqual(B.completedRoutes({basics:pending}),{});
+ const basics=B.answer(pending,2);
+ const first=B.completedRoutes({basics},'first');
+ assert.deepEqual(first,{basics:{completedAt:'first'}});
+ const restart={...M.initial(),basics:B.start(),completedRoutes:first};
+ assert.deepEqual(B.completedRoutes(restart),first);
+ const both=B.completedRoutes({...restart,complete:true},'second');
+ assert.deepEqual(both,{...first,'full-case':{completedAt:'second'}});
+ assert.deepEqual(B.completedRoutes({basics,complete:true,completedRoutes:both},'later'),both);
+ assert.deepEqual(B.completedRoutes({complete:true}),{'full-case':{completedAt:null}});
+});

@@ -142,6 +142,19 @@ assert.equal(call({...game, action: 'save', revision: '', checkpoint: {round: 2}
 assert.equal(call({...game, action: 'save', revision: first.revision, checkpoint: {round: 2}}).result, 'success');
 assert.equal(call({...game, action: 'read', sessionToken: renewed.token + '0'}).result, 'error');
 assert.equal(call({...game, action: 'read', game: 'rotunda'}).checkpoint, null);
+// Exercise both routes against the in-memory Apps Script workbook only.
+const rfd = {...game, game:'room-for-discretion'};
+const B = require('../games/room-for-discretion/basics.js');
+const basics = {...B.start(), index:18};
+const completedRoutes = B.completedRoutes({basics}, '2026-12-14T12:00:00Z');
+const basicsSave = call({...rfd, action:'save', revision:'', checkpoint:{basics,completedRoutes}});
+assert.equal(basicsSave.result, 'success');
+const bothRoutes = B.completedRoutes({complete:true,completedRoutes}, '2026-12-14T13:00:00Z');
+const bothSave = {...rfd, action:'save', revision:basicsSave.revision, checkpoint:{completedRoutes:bothRoutes}};
+const savedRoutes = call(bothSave);
+assert.equal(savedRoutes.result,'success');
+assert.equal(call(bothSave).revision,savedRoutes.revision);
+assert.deepEqual(call({...rfd,action:'read'}).checkpoint.completedRoutes,bothRoutes);
 const sessionKey = 'apg_session_' + renewed.token.split('.')[0];
 properties.set(sessionKey, JSON.stringify({...JSON.parse(properties.get(sessionKey)), expires: 0}));
 assert.equal(submit(correct, {sessionToken: renewed.token}).result, 'error');

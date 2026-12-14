@@ -1,5 +1,9 @@
 # Room for Discretion
 
+## Route completion for Civic Collection
+
+Signed-in play uses the existing Game Progress checkpoint for room-for-discretion. Count distinct keys of completedRoutes (basics and full-case), never saves or attempts. Each value has completedAt (first completion, client UTC ISO string, null for a previously finished save with unknown time). Basics requires the last correct answer including any required review. Full Case requires successful filing. Replays retain both keys. Guest play remains local. These are practice milestones, not verified exam scores. The gallery preview still uses sample unlocks.
+
 ## December 14 classroom route
 
 Students order five steps and drag lesson terms onto the lines of an illustrated report answering the essential question. Presidential direction and congressional oversight can happen throughout. Older written answers remain saved.

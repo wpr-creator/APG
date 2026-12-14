@@ -95,7 +95,17 @@ function answer(state,id){
  if(id===target)return {...state,answered:true};
  return {...state,missed:[...new Set([...state.missed,target])]};
 }
-const api={cards,start,valid,choices,answer,advance,reviewArt};
+// Stable keys for the Civic Collection. Older finished saves have no known finish date.
+function completedRoutes(state,at=null){
+ const routes={...state.completedRoutes};
+ const b=state.basics;
+ const end=valid(b)&&b.answered?advance(b):b;
+ if(valid(end)&&end.index===cards.length&&end.review===undefined)
+  routes.basics??={completedAt:at};
+ if(state.complete===true)routes['full-case']??={completedAt:at};
+ return routes;
+}
+const api={completedRoutes,cards,start,valid,choices,answer,advance,reviewArt};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.DiscretionBasics=api;
 })(typeof window==='undefined'?globalThis:window);

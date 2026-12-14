@@ -10,7 +10,12 @@ const guest=!progress.account;
 let s=M.initial(),saved=null,correct=false,locked=false,triangleSelected=null;
 const key=()=>progress.account?'rfd-account-v1:'+progress.account:'rfd-guest-v1';
 function load(){if(M.validate(restored)){saved=M.restore(restored);return;}try{const v=JSON.parse(localStorage.getItem(key()));saved=M.restore(v);}catch{}}
-function save(){if(!s.started&&!s.basics)return;try{localStorage.setItem(key(),JSON.stringify(s));}catch{}progress.save(s,s.orderPassed===true);}
+function save(){
+ if(!s.started&&!s.basics)return;
+ const routes=B.completedRoutes(s,new Date().toISOString());
+ const earned=Object.keys(routes).some(route=>!s.completedRoutes?.[route]);
+ s.completedRoutes=routes;
+ try{localStorage.setItem(key(),JSON.stringify(s));}catch{}progress.save(s,earned||s.complete===true);}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const terms=['JUDICIAL REVIEW','AGENDA','CONGRESSIONAL OVERSIGHT','DISCRETIONARY AUTHORITY','DELEGATED AUTHORITY','COMPLIANCE MONITORING','FEDERAL BUREAUCRACY','POLITICAL PATRONAGE','POWER OF THE PURSE','PROPOSED RULE','PUBLIC COMMENTS','ISSUE NETWORK','IRON TRIANGLE','CIVIL SERVICE','MERIT SYSTEM','IMPLEMENTATION','APPROPRIATION','AUTHORIZATION','RULEMAKING','REGULATION','ENFORCEMENT','FINE'];
 const termPattern=new RegExp('\\b('+[...terms,'REGULATIONS','DEPARTMENTS','DEPARTMENT','AGENCIES','AGENCY','COMMISSIONS','COMMISSION','GOVERNMENT CORPORATIONS','GOVERNMENT CORPORATION'].sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
@@ -353,7 +358,7 @@ function renderOrder(){
  if(filled)cue(correctOrder?'right':'wrong');
  const bank=$('finalDesk').querySelector('.order-bank'),trays=$('finalDesk').querySelector('.order-trays');bank.replaceChildren();trays.replaceChildren();const ordered=[...M.stages.keys()].sort((a,b)=>M.stages[a].localeCompare(M.stages[b]));for(const id of ordered){const b=document.createElement('button');b.textContent=M.stages[id];b.disabled=s.order.includes(id);b.draggable=!b.disabled;b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));b.onclick=()=>placeOrder(id);bank.append(b);}for(let i=0;i<5;i++){const li=document.createElement('li'),id=s.order[i];li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(id)&&id>=0&&id<5)placeOrder(id,i);};if(id===undefined||id===null)li.append(document.createTextNode('Drop a stage here'));else{const text=document.createElement('span');text.textContent=M.stages[id];text.draggable=true;text.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));li.append(text);const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Return '+M.stages[id]+' to the slips');b.onclick=()=>{s.order[i]=null;s.orderPassed=false;save();renderOrder();};li.append(b);}trays.append(li);}}
 function placeOrder(id,index){startAudio();let old=s.order.indexOf(id),target=index??Array.from({length:5},(_,i)=>i).find(i=>s.order[i]==null);if(target===undefined)return;const displaced=s.order[target]??null;s.order[target]=id;if(old>=0&&old!==target)s.order[old]=displaced;s.orderPassed=false;save();cue('paper');renderOrder();}
-function renderCertificate(){$('certificate').classList.remove('just-filed');$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Case complete';picture('company');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">CASE COMPLETE</h2><p>You followed a law through the offices that put it into action.</p><div class="stamp">SHOW MR. ROGERS YOUR SCREEN</div><p class="certificate-route">'+M.stages.map(esc).join(' → ')+'</p><p>Congress passes laws and checks the work. The president sets priorities within the law.<br>The <strong>FEDERAL BUREAUCRACY</strong> writes rules, puts them into practice and enforces them.</p><button id="showAnswers">'+(M.reportCorrect(s)?'READ MY REPORT':'YOUR RESPONSE')+'</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="unit2-synthesis.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();if(M.reportCorrect(s)){
+function renderCertificate(){$('certificate').classList.remove('just-filed');$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Case complete';picture('company');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">CASE COMPLETE</h2><p>You followed a law through the offices that put it into action.</p><p class="certificate-route">'+M.stages.map(esc).join(' → ')+'</p><p>Congress passes laws and checks the work. The president sets priorities within the law.<br>The <strong>FEDERAL BUREAUCRACY</strong> writes rules, puts them into practice and enforces them.</p><button id="showAnswers">'+(M.reportCorrect(s)?'READ MY REPORT':'YOUR RESPONSE')+'</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="unit2-synthesis.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();if(M.reportCorrect(s)){
  const heading=document.createElement('h3');heading.textContent=M.essentialQuestion;e.append(heading);
  M.report.forEach((r,i)=>{const p=document.createElement('p');p.innerHTML=esc(r[1])+'<strong>'+esc(s.reportWords[i])+'</strong>'+esc(r[3]);e.append(p);});
  if(!e.hidden)e.scrollIntoView({block:'nearest'});
@@ -362,7 +367,7 @@ $('fileButton').onclick=()=>{startAudio();cue('paper');$('caseHistory').innerHTM
 const B=window.DiscretionBasics;
 function openCase(fresh){
  startAudio();
- if(fresh)s={...M.initial(crypto.getRandomValues(new Uint32Array(1))[0]),basics:s.basics};
+ if(fresh)s={...M.initial(crypto.getRandomValues(new Uint32Array(1))[0]),basics:s.basics,completedRoutes:s.completedRoutes};
  delete s.arrival;
  s.started=true;
  $('modes').hidden=false;
@@ -481,8 +486,20 @@ $('modes').onclick=returnToTitle;
 document.querySelector('.brand').onclick=event=>{event.preventDefault();returnToTitle();};
 document.querySelector('.brand').href=location.href;
 function showTitle(){
- if(saved)s=saved;
+ if(saved){
+  s=saved;
+  s.completedRoutes=B.completedRoutes(s);
+ }
  if(!B.valid(s.basics))delete s.basics;
+ for(const [id,route,title] of [['start','full-case','The Full Case'],['basics','basics','The Basics']]){
+  const description=$(id).nextElementSibling;
+  if(s.completedRoutes?.[route]&&!description.querySelector('strong')){
+   const mark=document.createElement('strong');
+   mark.textContent='✓ Completed · ';
+   mark.setAttribute('aria-label',title+' completed. ');
+   description.prepend(mark);
+  }
+ }
  $('start').disabled=$('basics').disabled=false;
  $('resume').hidden=!s.started;
  $('resumeBasics').hidden=!s.basics;
