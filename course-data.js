@@ -279,7 +279,8 @@ window.COURSE_DATA = {
 // Canonical Unit 1 lesson navigation; resource URLs remain in the unit resource list.
 (() => {
   const unit = window.COURSE_DATA.units.find(unit => unit.id === "gov-1");
-  unit.lessonTitles = [["1.1", "The Founding Promise"], ["1.2", "Democracy, Filtered"], ["1.3", "The History Lesson"], ["1.4", "Ambition Checks Ambition"], ["1.5", "…but a composition of both."], ["1.6", "Foundations"]];
+  unit.lessonTitles = [["1.1", "The Founding Promise"], ["1.2", "Democracy, Filtered"], ["1.3", "The History Lesson"], ["1.4", "Ambition Checks Ambition"], ["1.5", "…but a composition of both."]];
+  unit.synthesis = {title: "Foundations", route: "unit1-synthesis.html"};
   unit.lessonResources = Object.fromEntries(unit.lessonTitles.map(([number]) => [number, unit.resources.filter(resource => resource.lesson.startsWith(number + " —"))]));
 })();
 

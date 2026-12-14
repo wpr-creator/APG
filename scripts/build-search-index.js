@@ -28,14 +28,14 @@ const lessons = Object.entries(shortcuts).map(([id, refs]) => {
  return {id, unit, title, practice};
 });
 const entries = [];
-for (const file of fs.readdirSync(root).filter(name => name === 'unit2-synthesis.html' || /^lesson-[12]-\d\.html$/.test(name))) {
+for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.html$/.test(name) || /^lesson-[1-5]-[1-5]\.html$/.test(name))) {
  const html = fs.readFileSync(path.join(root,file),'utf8');
  if (/http-equiv=["']refresh/i.test(html)) continue;
- const syn = file === 'unit2-synthesis.html';
+ const syn = file.match(/^unit([1-5])-synthesis/);
  const number = syn ? 'SYN' : file.match(/lesson-(\d)-(\d)/).slice(1).join('.');
- const unit = course.units.find(unit => unit.id === 'gov-' + (syn ? 2 : number[0]));
- const displayNumber = syn || number.endsWith('.6') ? unit.number + ' Synthesis' : number;
- const title = syn ? unit.synthesis.title : unit.lessonTitles?.find(([id]) => id === number)?.[1];
+ const unit = course.units.find(unit => unit.id === 'gov-' + (syn ? syn[1] : number[0]));
+ const displayNumber = syn ? unit.number + ' Synthesis' : number;
+ const title = syn ? (unit.synthesis?.title || unit.title) : unit.lessonTitles?.find(([id]) => id === number)?.[1];
  if (!title) throw Error('Missing catalog title for ' + file);
  entries.push({type:syn ? 'Page' : 'Lesson',title:displayNumber+' · '+title,url:file,detail:decode(html.match(/<p class="eq">([\s\S]*?)<\/p>/)?.[1] || '')});
  const resources = [...(unit.synthesis?.resources || []), ...(unit.resources || []), ...Object.values(unit.lessonResources || {}).flat()];

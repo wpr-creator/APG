@@ -401,102 +401,6 @@
   },
   {
     "type": "Lesson",
-    "title": "Unit 1 Synthesis · Foundations",
-    "url": "lesson-1-6.html",
-    "detail": "How did the Constitution shape democracy and what did it leave unresolved?"
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · Synthesis Study Map",
-    "url": "https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view",
-    "detail": "Foundations · PDF",
-    "resourceId": "u1-synthesis-study-map",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · Synthesis Slides",
-    "url": "https://slides.com/westonrogers/apg-u1-syn-foundations",
-    "detail": "Foundations",
-    "resourceId": "u1-synthesis-slides",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · ARTICLE V EXPLAINED",
-    "url": "changing-the-constitution.html",
-    "detail": "Foundations · INTERACTIVE ACTIVITY",
-    "resourceId": "u1-104-changing-constitution",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · DIVISION OF POWERS",
-    "url": "division-of-powers.html",
-    "detail": "Foundations · TEXTBOOK DIAGRAM · NATIONAL · CONCURRENT · STATE",
-    "resourceId": "u1-105-division-of-powers",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · Concept Practice",
-    "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice",
-    "detail": "Foundations · 20 mixed questions · Ungraded",
-    "resourceId": "u1-synthesis-practice",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · CONSTITUTIONAL AMENDMENTS",
-    "url": "unit1-practice-frqs.html",
-    "detail": "Foundations · CONCEPT APPLICATION · WRITE & SELF-SCORE",
-    "resourceId": "u1-practice-frqs",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · THE FEDERAL ROLE IN EDUCATION",
-    "url": "unit1-education-frq.html",
-    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-education-frq",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · FEDERALISM'S DESIGN",
-    "url": "unit1-federalism-frq.html",
-    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
-    "resourceId": "u1-federalism-frq",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Resource",
-    "title": "Unit 1 Synthesis · Recall with President Harrison",
-    "url": "harrison-briefing.html?lesson=1",
-    "detail": "Foundations",
-    "resourceId": "u1-synthesis-recall",
-    "unitId": "gov-1",
-    "lesson": "1.6",
-    "releaseControlled": true
-  },
-  {
-    "type": "Lesson",
     "title": "2.1 · Two Houses, One Congress",
     "url": "lesson-2-1.html",
     "detail": "How does the structure of Congress shape the way national policy is made?"
@@ -753,6 +657,93 @@
     "resourceId": "u2-205-concept-practice",
     "unitId": "gov-2",
     "lesson": "2.5",
+    "releaseControlled": true
+  },
+  {
+    "type": "Page",
+    "title": "Unit 1 Synthesis · Foundations",
+    "url": "unit1-synthesis.html",
+    "detail": "How did the Constitution shape democracy and what did it leave unresolved?"
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · Synthesis Study Map",
+    "url": "https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view",
+    "detail": "Foundations · PDF",
+    "resourceId": "u1-synthesis-study-map",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · Synthesis Slides",
+    "url": "https://slides.com/westonrogers/apg-u1-syn-foundations",
+    "detail": "Foundations",
+    "resourceId": "u1-synthesis-slides",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · ARTICLE V EXPLAINED",
+    "url": "changing-the-constitution.html",
+    "detail": "Foundations · INTERACTIVE ACTIVITY",
+    "resourceId": "u1-104-changing-constitution",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · DIVISION OF POWERS",
+    "url": "division-of-powers.html",
+    "detail": "Foundations · TEXTBOOK DIAGRAM · NATIONAL · CONCURRENT · STATE",
+    "resourceId": "u1-105-division-of-powers",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · Concept Practice",
+    "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice",
+    "detail": "Foundations · 20 mixed questions · Ungraded",
+    "resourceId": "u1-synthesis-practice",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · CONSTITUTIONAL AMENDMENTS",
+    "url": "unit1-practice-frqs.html",
+    "detail": "Foundations · CONCEPT APPLICATION · WRITE & SELF-SCORE",
+    "resourceId": "u1-practice-frqs",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · THE FEDERAL ROLE IN EDUCATION",
+    "url": "unit1-education-frq.html",
+    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-education-frq",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · FEDERALISM'S DESIGN",
+    "url": "unit1-federalism-frq.html",
+    "detail": "Foundations · ARGUMENT ESSAY · WRITE & SELF-SCORE",
+    "resourceId": "u1-federalism-frq",
+    "unitId": "gov-1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Resource",
+    "title": "Unit 1 Synthesis · Recall with President Harrison",
+    "url": "harrison-briefing.html?lesson=1",
+    "detail": "Foundations",
+    "resourceId": "u1-synthesis-recall",
+    "unitId": "gov-1",
     "releaseControlled": true
   },
   {

@@ -135,7 +135,7 @@
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=clean-links',root).href;
+  searchScript.src = new URL('course-search.js?v=syn-routes',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
   resourceScript.src = new URL('resource-navigation.js?v=dropdown-navigation',root).href;
@@ -166,7 +166,7 @@
     }
     if (!nav) return;
     const units = window.COURSE_DATA?.units || [];
-    const openUnits = ['gov-1', 'gov-2'].flatMap(id => {
+    const openUnits = ['gov-1', 'gov-2', 'gov-3', 'gov-4', 'gov-5'].flatMap(id => {
       const unit = units.find(item => item.id === id);
       return unit && (id === settings.currentUnit || settings.unitUnlocks?.[id]) ? [unit] : [];
     });
@@ -188,7 +188,7 @@
         if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
         links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
       }
-      links.push(unitLink(unit.number + ' Synthesis', unit.synthesis?.route || 'lesson-' + unitNumber + '-6.html'));
+      links.push(unitLink(unit.number + ' Synthesis', unit.synthesis?.route || 'unit' + unitNumber + '-synthesis.html'));
       const dropdown = groupLinks(unit.number, links, null, 'Lesson');
       dropdown.classList.add('home-lesson-menu');
       nav.insertBefore(dropdown, exit);

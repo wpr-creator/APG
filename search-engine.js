@@ -19,7 +19,7 @@
       const title=normalize(entry.title),all=title+' '+normalize(entry.detail),words=title.split(' '),terms=[];let approximate=false;
       for(const token of tokens){if(all.includes(token)){terms.push(token);continue;}const correction=words.find(word=>near(token,word));if(!correction)return null;terms.push(correction);approximate=true;}
       const rankedQuery=approximate?terms.join(' '):query;
-      const score=(title===rankedQuery?100:title.startsWith(rankedQuery)&&rankedQuery?60:title.includes(rankedQuery)&&rankedQuery?40:10)-(approximate?8:0)+(entry.type==='Lesson'&&/^(?:\d\.\d|unit [12] synthesis)$/.test(query)&&title.startsWith(query+' ')?20:0);
+      const score=(title===rankedQuery?100:title.startsWith(rankedQuery)&&rankedQuery?60:title.includes(rankedQuery)&&rankedQuery?40:10)-(approximate?8:0)+(((entry.type==='Lesson'&&/^\d\.\d$/.test(query))||(entry.type==='Page'&&/^unit [1-5] synthesis$/.test(query)))&&title.startsWith(query+' ')?20:0);
       return {entry,score,approximate,terms};
     }).filter(Boolean).sort((a,b)=>b.score-a.score||a.entry.title.localeCompare(b.entry.title));
   }

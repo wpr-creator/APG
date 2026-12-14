@@ -101,7 +101,7 @@ for(const [number] of unit1.lessonTitles){
  assert(!html.includes('Your lesson materials, ready for class.'),'Remove lesson filler text.');
 }
 const unit1Page=fs.readFileSync(path.join(root,'unit1.html'),'utf8');
-const synthesis1=fs.readFileSync(path.join(root,'lesson-1-6.html'),'utf8');
+const synthesis1=fs.readFileSync(path.join(root,'unit1-synthesis.html'),'utf8');
 for (const resource of unit1.resources.filter(item => item.lesson === 'CONCEPT PRACTICE')) {
  assert(!unit1Page.includes(resource.id), resource.id + ' belongs outside the unit overview');
  if (resource.url.includes('frq')) assert(synthesis1.includes(resource.id));
@@ -112,7 +112,7 @@ for (const [index, resource] of unit1.resources.filter(item => item.lesson === '
  assert(lesson.includes('href="' + resource.url + '"'));
 }
 assert(!unit1Page.includes('class="unit-practice"'));
-assert(unit1Page.includes('data-unit-synthesis="1.6" href="lesson-1-6.html"'));
+assert(unit1Page.includes('data-unit-synthesis="SYN" href="unit1-synthesis.html"'));
 assert(unit1Page.includes('<h3>Foundations</h3><p>Unit 1 Synthesis</p>'));
 assert(synthesis1.includes('data-resource-id="u1-synthesis-study-map" href="https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view"'));
 assert.equal(settings.assignmentUnlocks['u1-synthesis-study-map'],true);
@@ -167,14 +167,15 @@ for (const number of [3,4,5]) {
  assert.match(draft,/data-unit-synthesis[^>]*>.*SYN.*<h3>[^<]+<\/h3><p>Unit Synthesis<\/p>/);
  assert(!draft.includes('href="lesson-'));
  assert.equal(settings.unitUnlocks['gov-'+number],false);
- assert(!fs.existsSync(path.join(root,'lesson-'+number+'-6.html')));
- assert(fs.existsSync(path.join(root,'planning','templates','lesson-'+number+'-6.html.template')));
+ assert(!fs.existsSync(path.join(root,'unit'+number+'-synthesis.html')));
+ assert(draft.includes('data-synthesis-route="unit'+number+'-synthesis.html"'));
+ assert(fs.existsSync(path.join(root,'planning','templates','unit'+number+'-synthesis.html.template')));
 }
 
 // Use the same section order for released synthesis pages and unpublished templates.
 for (let n=1; n<=5; n++) {
  const page = n===1 ? synthesis1 : n===2 ? synthesis2 :
-  fs.readFileSync(path.join(root,'planning','templates','lesson-'+n+'-6.html.template'),'utf8');
+  fs.readFileSync(path.join(root,'planning','templates','unit'+n+'-synthesis.html.template'),'utf8');
  assert.deepEqual([...page.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(match=>match[1]),
   ['Across Unit '+n,'Required Readings','Practice','Review Games']);
  assert(page.includes('data-unit-synthesis="SYN"'));

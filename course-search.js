@@ -22,7 +22,7 @@
   let engineRequest;
   function loadEngine(){
     if(window.APG_SEARCH)return Promise.resolve();
-    return engineRequest ||= new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('search-engine.js?v=20261113-resource-search',root);script.onload=resolve;script.onerror=reject;document.head.append(script);}).catch(error=>{engineRequest=null;throw error;});
+    return engineRequest ||= new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('search-engine.js?v=syn-routes',root);script.onload=resolve;script.onerror=reject;document.head.append(script);}).catch(error=>{engineRequest=null;throw error;});
   }
   function highlight(element,text,terms){
     if(!terms.length){element.textContent=text;return;}
