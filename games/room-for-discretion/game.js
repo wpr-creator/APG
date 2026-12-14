@@ -199,7 +199,7 @@ function updateRoute(){
  const room=M.rooms[s.index],fraction=room&&s.solved.includes(room.id)?1:0;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left='max('+window.DiscretionRoute.pinPercent(s,fraction)+'%, '+8.4*window.DiscretionRoute.pinPercent(s,fraction)+'px)';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
 }
 function updateProgress(){updateRoute();const pct=s.complete?100:Math.round(s.solved.length/(M.rooms.length+1)*100);$('progress').setAttribute('aria-valuenow',pct);$('progress').firstElementChild.style.width=pct+'%';}
-function renderFinal(){$('routeRibbon').hidden=true;document.documentElement.style.setProperty('--route-height','0px');picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">Put the five stages in order.</h2><p>Click the steps in order or drag them into the trays.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><p id="orderResult" class="order-feedback" role="status"></p><div class="finish-row"><button class="primary" id="openReport" hidden>Use these steps in my report</button></div>';
+function renderFinal(){$('routeRibbon').hidden=true;document.documentElement.style.setProperty('--route-height','0px');picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">From bill to enforcement</h2><p>Congress passes a bill. The president signs it into law. Click the steps in order or drag them into place.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><p id="orderResult" class="order-feedback" role="status"></p><div class="finish-row"><button class="primary" id="openReport" hidden>Use these steps in my report</button></div>';
  el.classList.remove('report-page');
  renderOrder();
  $('openReport').onclick=()=>{if(s.orderPassed){s.reportOpen=true;save();cue('paper');showReport();}};
@@ -292,13 +292,70 @@ function showReport(){
  };
 }
 function renderOrder(){
+ const wrong=M.misplaced(s.order);
  const filled=M.stages.every((_,i)=>s.order[i]!=null);
  const correctOrder=filled&&M.orderCorrect(s.order);
  if(s.orderPassed!==correctOrder){s.orderPassed=correctOrder;save();}
- $('orderResult').textContent=!filled?'':correctOrder?'The five steps are ready for your report.':'Check the order. Return a slip or drag it to another tray.';
+ const feedback=$('orderResult');
+ feedback.textContent=correctOrder?'All five steps are in order.':wrong.length?'Swap the marked steps. Click two or drag one onto another.':'';
  $('openReport').hidden=!correctOrder;
  if(filled)cue(correctOrder?'right':'wrong');
- const bank=$('finalDesk').querySelector('.order-bank'),trays=$('finalDesk').querySelector('.order-trays');bank.replaceChildren();trays.replaceChildren();const ordered=[...M.stages.keys()].sort((a,b)=>M.stages[a].localeCompare(M.stages[b]));for(const id of ordered){const b=document.createElement('button');b.innerHTML='<strong>'+esc(M.stages[id])+'</strong>';b.disabled=s.order.includes(id);b.draggable=!b.disabled;b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));b.onclick=()=>placeOrder(id);bank.append(b);}for(let i=0;i<5;i++){const li=document.createElement('li'),id=s.order[i];li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(id)&&id>=0&&id<5)placeOrder(id,i);};if(id===undefined||id===null)li.append(document.createTextNode('Drop a stage here'));else{const text=document.createElement('span');text.innerHTML='<strong>'+esc(M.stages[id])+'</strong>';text.draggable=true;text.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));li.append(text);const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Return '+M.stages[id]+' to the slips');b.onclick=()=>{s.order[i]=null;s.orderPassed=false;save();renderOrder();};li.append(b);}trays.append(li);}}
+ const bank=$('finalDesk').querySelector('.order-bank'),trays=$('finalDesk').querySelector('.order-trays');
+ bank.replaceChildren();trays.replaceChildren();
+ function slip(id){
+  const b=document.createElement('button');
+  b.className='order-slip';
+  b.innerHTML='<strong>'+esc(M.stages[id])+'</strong><small>'+esc(M.stageNotes[id])+'</small>';
+  b.draggable=true;
+  b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(id));
+  return b;
+ }
+ for(const id of [...M.stages.keys()].sort((a,b)=>M.stages[a].localeCompare(M.stages[b]))){
+  const b=slip(id);
+  b.disabled=s.order.includes(id);b.draggable=!b.disabled;
+  b.onclick=()=>placeOrder(id);bank.append(b);
+ }
+ let selected=null;
+ M.stages.forEach((_,i)=>{
+  const li=document.createElement('li'),id=s.order[i];
+  const marked=wrong.includes(i);
+  if(!filled||marked){
+   li.ondragover=e=>e.preventDefault();
+   li.ondrop=e=>{
+    e.preventDefault();
+    const raw=e.dataTransfer.getData('text/plain');
+    if(!/^[0-4]$/.test(raw))return;
+    const moving=Number(raw);
+    if(!filled||wrong.includes(s.order.indexOf(moving)))placeOrder(moving,i);
+   };
+  }
+  if(id==null)li.textContent='Drop a step here';
+  else{
+   const b=slip(id);
+   b.disabled=filled&&!marked;b.draggable=!b.disabled;
+   if(marked){
+    li.classList.add('misplaced');
+    b.setAttribute('aria-label','Misplaced step '+(i+1)+'. '+b.textContent);
+    b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{
+     if(selected!==null&&selected!==i){
+      placeOrder(s.order[selected],i);
+      ($('finalDesk').querySelector('.misplaced button')||$('openReport')).focus({preventScroll:true});
+      return;
+     }
+     selected=selected===i?null:i;
+     b.setAttribute('aria-pressed',String(selected!==null));
+     feedback.textContent=selected===null?'Click two marked steps to swap them.':'Choose another marked step to swap with '+(i+1)+'.';
+    };
+   }else if(!filled){
+    b.setAttribute('aria-label','Return '+M.stages[id]+' to the slips');
+    b.onclick=()=>{s.order[i]=null;s.orderPassed=false;save();renderOrder();};
+   }
+   li.append(b);
+  }
+  trays.append(li);
+ });
+}
 function placeOrder(id,index){startAudio();let old=s.order.indexOf(id),target=index??Array.from({length:5},(_,i)=>i).find(i=>s.order[i]==null);if(target===undefined)return;const displaced=s.order[target]??null;s.order[target]=id;if(old>=0&&old!==target)s.order[old]=displaced;s.orderPassed=false;save();cue('paper');renderOrder();}
 function renderCertificate(){$('certificate').classList.remove('just-filed');$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Route complete';picture('directory');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">FROM BILL TO RULE</h2><p>You completed all five steps.</p><p class="certificate-route">'+M.stages.map(term=>'<strong>'+esc(term)+'</strong>').join(' → ')+'</p><p>Congress passes laws and checks the work. The president sets priorities within the law. Courts can strike down unlawful rules.<br>The <strong>FEDERAL BUREAUCRACY</strong> writes rules, puts them into practice and enforces them.</p><button id="showAnswers">'+((s.legacyReport||M.reportCorrect(s))?'READ MY REPORT':'YOUR RESPONSE')+'</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="unit2-synthesis.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();if(s.legacyReport||M.reportCorrect(s)){
  const heading=document.createElement('h3');heading.textContent=M.essentialQuestion;e.append(heading);

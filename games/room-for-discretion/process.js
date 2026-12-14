@@ -3,6 +3,17 @@
 const previous=typeof module!=='undefined'?require('./case.js'):root.DiscretionCase;
 const opening='Congress passes a bill. The president signs it into law. The law gives your agency the job of writing the rules.';
 const stages=['DELEGATED AUTHORITY','PROPOSED RULE','PUBLIC COMMENTS','REGULATION & IMPLEMENTATION','ENFORCEMENT'];
+const stageNotes=[
+ 'The signed bill gives an agency a job.',
+ 'The agency shares a draft for feedback.',
+ 'People suggest changes. The agency weighs them.',
+ 'The agency publishes the rule and puts it to work.',
+ 'The agency acts when someone breaks the rule.'
+];
+function misplaced(order){
+ if(!stages.every((_,i)=>order[i]!=null))return [];
+ return stages.map((_,i)=>i).filter(i=>order[i]!==i);
+}
 const stageActions=['Congress assigns the job','Agency drafts a rule','Public gives feedback','Agency puts the rule into practice','Agency corrects violations'];
 function step(stage,id,art,speaker,line,answer,why,other,another,clue){
  return {stage,id,art,speaker,line,wing:stageActions[stage]||"Direction and oversight",term:answer,options:[{label:answer,ok:true,reply:why},...[other,another].map(label=>({label,ok:false,reply:clue}))]};
@@ -190,7 +201,7 @@ function placeWord(s,word,index){
  reportWords[index]=from===index?null:word;
  return {...s,reportWords};
 }
-const api={rooms,opening,stages,stageActions,concepts,report,initial,validate,restore,question,scene:question,options,choose,advance,reportCorrect,finish,
+const api={rooms,opening,stages,stageNotes,misplaced,stageActions,concepts,report,initial,validate,restore,question,scene:question,options,choose,advance,reportCorrect,finish,
  essentialQuestion:previous.essentialQuestion,orderCorrect:previous.orderCorrect,placeWord,legacyRows:previous.report,recheckPrompts:{...previous.recheckPrompts,
  'DISCRETIONARY AUTHORITY':'The law leaves the deadline open. What lets an agency choose a deadline?',
  'REGULATION':'What do we call a final rule an agency issues under a law?',

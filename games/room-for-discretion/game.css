@@ -345,3 +345,12 @@ main:has(.travel-next) .art-wrap{cursor:pointer}
 }
 
 #routeRibbon .red-thread{min-width:840px}
+
+#finalDesk .order-slip{font-size:clamp(12px,1vw,15px);line-height:1.13;padding:5px 8px;text-align:left;overflow-wrap:anywhere}
+.order-slip small{display:block;font:normal 13px/1.15 'Trebuchet MS',sans-serif;margin-top:2px}
+#finalDesk .order-trays .order-slip{flex:1;margin:0;background:transparent;color:var(--ink);border:none;box-shadow:none;opacity:1;transform:none;min-height:0;padding:2px}
+#finalDesk .order-trays .order-slip:disabled{cursor:default;filter:none}
+#finalDesk .order-trays .misplaced{background:#ffe2d8;border:3px solid #a32b2a}
+#finalDesk .misplaced:after{content:'↔';font-size:20px;color:#912525}
+#finalDesk .misplaced [aria-pressed=true]{outline:3px dashed #76251f;background:#fff7de}
+@media(max-height:720px){#finalDesk .order-trays li{padding:2px 6px}.order-slip small{font-size:12px}}

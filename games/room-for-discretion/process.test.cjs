@@ -95,3 +95,10 @@ test('the five outline terms appear in sequence after their rooms, with court re
  A.ok(M.finish(M.advance(M.choose(s,0).state)).ok);
  A.equal(M.restore({...old,complete:true}).index,M.rooms.length);
 });
+
+test('only misplaced slips are flagged and only after all five are placed',()=>{
+ A.equal(M.stageNotes.length,M.stages.length);
+ A.deepEqual(M.misplaced([2,1,null,3,4]),[]);
+ A.deepEqual(M.misplaced([2,1,0,3,4]),[0,2]);
+ A.deepEqual(M.misplaced([0,1,2,3,4]),[]);
+});
