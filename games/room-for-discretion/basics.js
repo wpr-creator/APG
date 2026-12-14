@@ -3,50 +3,50 @@
 // Lesson 2.4, The Fourth Branch, Parts 1–4. Each group supplies its own distractors.
 const groups=[
  [
-  ['Federal Bureaucracy','directory','What is the nickname “fourth branch” referring to?',
-   'The federal bureaucracy includes the departments and agencies that put laws into action.'],
-  ['Civil Service','personnel','What do we call the civilian government workforce?',
-   'The civil service includes scientists, inspectors and program staff. Many stay on after elections.'],
-  ['Merit System','personnel','What system bases hiring and promotion on qualifications and performance?',
-   'Under the merit system, a trained inspector can earn a promotion through good work.'],
-  ['Political Patronage','president','Someone gets a government job as a reward for campaign work. What is this called?',
-   'Political patronage rewards political loyalty or service with jobs. The merit system rewards qualifications.']
+  ['Federal Bureaucracy','directory','Which term describes all the federal departments and agencies that carry out laws?',
+   'People sometimes call these offices the “fourth branch.” They put federal laws into action.'],
+  ['Civil Service','personnel','What do we call the civilian workforce of the federal government?',
+   'Inspectors, scientists and other career employees often keep their jobs when presidents change.'],
+  ['Merit System','personnel','A hiring panel chooses the applicant with the strongest skills and test results. What system is it using?',
+   'Hiring and promotion depend on qualifications and performance.'],
+  ['Political Patronage','president','A federal official gives someone a government job as a reward for helping win the election. What is this called?',
+   'The person got the job for political loyalty. Under the merit system, qualifications matter.']
  ],
  [
-  ['Delegated Authority','legal','Congress gives GSA the power to ban a catchphrase in announcements. What is that power called?',
-   'Delegated authority is the power the law gives an agency to do a job. Congress assigned this job to GSA.'],
-  ['Discretionary Authority','broadcast','The law leaves the details to GSA. What power lets GSA choose how to detect the phrase?',
-   'Discretionary authority is the room a law leaves an agency to choose how to do its job.'],
-  ['Rulemaking','publication','GSA tests recordings, publishes a draft and revises it. What process develops the rule?',
-   'Rulemaking develops a regulation. A proposed rule is still a draft.'],
+  ['Delegated Authority','legal','In our example, Congress bans “six-seven” in federal announcements. What do we call the power Congress gives GSA to carry out the ban?',
+   'Congress gave the General Services Administration (GSA) a job and the legal power to do it.'],
+  ['Discretionary Authority','broadcast','Congress banned the catchphrase but left GSA free to choose how to detect it. What power lets GSA make that choice?',
+   'Congress set the goal. GSA can choose a method within the limits of the law.'],
+  ['Rulemaking','publication','GSA drafts a rule, asks for feedback, revises it and publishes the final version. What is this whole process called?',
+   'Rulemaking is the process. A regulation is the rule that comes out of it.'],
   ['Public Comments','public','GSA asks for feedback on a proposed rule. People send suggestions through Regulations.gov. What are those suggestions called?',
    'Before GSA makes the rule final, it considers what people sent in. One good example can lead to a change. It’s not a vote.']
  ],
  [
-  ['Regulation','press','GSA issues a final rule under the law. What do we call that rule?',
-   'A regulation sets a requirement under a law. Rulemaking is how the agency develops it.'],
-  ['Implementation','broadcast','Staff train coworkers and replace recordings. What do we call putting a policy into practice?',
-   'Implementation turns a law into action. Training staff is one way to make a rule work.'],
-  ['Compliance Monitoring','broadcast','An inspector compares an announcement with the final rule. What is the inspector doing?',
-   'Compliance monitoring checks what people actually do against a specific requirement.'],
-  ['Enforcement','broadcast','An announcement breaks the rule. GSA requires a correction. What is this response called?',
-   'Enforcement responds to a violation. Checking the replacement afterward is compliance monitoring.']
+  ['Regulation','press','GSA publishes a final rule that federal offices must follow. What do we call that binding rule?',
+   'A regulation sets a requirement under a law. A proposed rule is still a draft.'],
+  ['Implementation','broadcast','To put the new rule into practice, GSA trains staff and replaces old recordings. What stage is this?',
+   'Implementation is the work that makes a policy operate day to day.'],
+  ['Compliance Monitoring','broadcast','An inspector listens to announcements to check whether offices follow the rule. What is this check called?',
+   'The inspector is checking for a violation. Enforcement comes after a violation is confirmed.'],
+  ['Enforcement','broadcast','An inspector confirms an office used the banned phrase. GSA orders the office to replace the recording. What is that order an example of?',
+   'Checking the recording is compliance monitoring. Requiring the office to fix a violation is enforcement.']
  ],
  [
-  ['Congressional Oversight','hearing','A committee calls agency officials to explain a backlog of vehicle safety reviews. What check is this?',
-   'Congressional oversight checks how agencies carry out laws. Committees can request records or testimony.'],
-  ['Power of the Purse','budget','What power lets Congress provide, limit or withhold funding?',
-   'Congress uses the power of the purse to shape what agencies can do. The president can propose funding.'],
-  ['Authorization','legal','Congress establishes a vehicle safety program and spells out what it can do. What is this called?',
-   'An authorization creates or continues a program and defines its job.'],
-  ['Appropriation','budget','What gives the program money to hire engineers?',
-   'An appropriation gives spending authority. An authorization sets out what the program can do.']
+  ['Congressional Oversight','hearing','A committee in Congress asks federal officials to explain delays in vehicle safety reviews. What is Congress doing?',
+   'Congress can hold hearings and ask for records to check how agencies carry out laws.'],
+  ['Power of the Purse','budget','Which power lets Congress increase, cut or withhold funding for a federal agency?',
+   'Congress can shape an agency’s work by controlling how much money it gets.'],
+  ['Authorization','legal','Congress passes a law creating a vehicle safety program and defining its job. What type of law sets up the program?',
+   'An authorization defines what the program can do. Funding is a separate question.'],
+  ['Appropriation','budget','Congress passes a law letting an existing safety program spend money to hire engineers. What is that funding law called?',
+   'An appropriation provides spending authority. The power of the purse is Congress’s broader control over funding.']
  ],
  [
-  ['Iron Triangle','triangle','A congressional committee, the Department of Agriculture and a farm interest group work together regularly. What relationship is this?',
-   'An iron triangle has three regular partners. They share expertise, information and support.'],
-  ['Issue Network','meeting','Different groups join and leave a debate over water quality. Which term describes this changing group?',
-   'An issue network brings more people into a policy debate. Alliances can change from one proposal to the next.']
+  ['Iron Triangle','triangle','For years, a congressional committee, a farm agency and a farm lobby have traded information and support. What is this lasting partnership called?',
+   'The same three partners work together over time. Their close ties can make it harder for outsiders to be heard.'],
+  ['Issue Network','meeting','Farmers, scientists, residents and officials debate water rules. Their alliances change as new concerns arise. What is this pattern called?',
+   'An issue network has many participants. Who works with whom can change as the debate develops.']
  ]
 ];
 const cards=groups.flat();

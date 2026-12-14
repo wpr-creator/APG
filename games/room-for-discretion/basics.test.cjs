@@ -82,3 +82,18 @@ test('public feedback questions identify a proposal and an invitation to respond
  assert.match(basic,/Regulations\.gov/);
  assert.doesNotMatch(room.speaker,/comment/i);
 });
+
+test('examples distinguish the actor, the authority and the action',()=>{
+ const prompt=term=>B.cards.find(c=>c[0]===term)[2];
+ const room=id=>M.rooms.find(r=>r.id===id);
+ assert.match(prompt('Delegated Authority'),/Congress bans/);
+ assert.match(prompt('Discretionary Authority'),/GSA free to choose/);
+ assert.match(prompt('Appropriation'),/existing.*spend/);
+ assert.match(prompt('Authorization'),/creating.*program/);
+ assert.match(prompt('Power of the Purse'),/power.*Congress/i);
+ assert.match(prompt('Compliance Monitoring'),/check whether/);
+ assert.match(prompt('Enforcement'),/confirms.*orders/);
+ assert.match(room('staff').line,/reward/);
+ assert.equal(room('staff').term,'POLITICAL PATRONAGE');
+ for(const term of Object.keys(M.concepts))assert.ok(M.recheckPrompts[term]?.endsWith('?'),term);
+});
