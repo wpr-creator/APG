@@ -149,7 +149,7 @@ window.COURSE_DATA = {
           { id: "u2-syn-lesson-slides", title: "SYNTHESIS SLIDES", url: "https://slides.com/westonrogers/apg-u2-syn-among-the-branches" },
           { id: "u2-syn-powers-in-motion", title: "POWERS IN MOTION", url: "powers-in-motion.html" },
           { id: "u2-syn-frq-rubric", title: "UNIT 2 FRQ RUBRIC", url: "unit2-frq-self-score.html" },
-          { id: "u2-syn-concept-practice", title: "Unit 2 Concept Practice", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },
+          { id: "u2-syn-concept-practice", title: "Unit 2 Practice Test", url: "reflecting-pool.html?practice=unit2-synthesis-concept-practice", note: "UNGRADED" },
           { id: "u2-syn-red-tape", title: "Room for Discretion", note: "LESSON 2.4 · LESSON REVIEW", url: "room-for-discretion.html" },
           { id: "u2-syn-beat-the-bench", title: "Beat the Bench", note: "LESSON 2.5 · LESSON REVIEW", url: "beat-the-bench.html" }
         ]
