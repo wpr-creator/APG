@@ -172,7 +172,7 @@ window.COURSE_DATA = {
     },
     {
       id: "gov-3", number: "Unit 3", title: "Civil Liberties and Civil Rights",
-      question: "How free are we, and how equal are we?",
+      question: "Where does government power end and individual freedom begin?",
       standards: "AP Unit Weight · 13–18%",
       lessons: [
         ["First Amendment Freedoms", "When may government limit expression or religion?", "AP Topics 3.2–3.5", "Apply speech, press, assembly, establishment, and free-exercise doctrine.", "Use precedent to decide a rights claim"],

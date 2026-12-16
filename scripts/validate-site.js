@@ -555,7 +555,7 @@ function validateSharedCourseExperience() {
     'title: "Political Participation"',
     'question: "How did the Constitution shape democracy—and what did it leave unresolved?"',
     'question: "How do the branches shape and carry out policy?"',
-    'question: "How free are we, and how equal are we?"',
+    'question: "Where does government power end and individual freedom begin?"',
     'question: "How do political beliefs shape public policy?"',
     'question: "How can people influence government decisions?"'
   ].forEach(function (courseTerm) {
