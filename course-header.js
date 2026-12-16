@@ -1,6 +1,7 @@
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
+  import(new URL('assets/hamilton/visit.js', root)).catch(() => {});
   let header = document.querySelector('.preview-header');
   if (!header) {
     document.querySelectorAll('body > header, body > nav, body > .course-header').forEach(element => {
