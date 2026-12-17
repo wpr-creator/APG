@@ -27,7 +27,7 @@ Unit 0 · First Bell is shared across the courses. Keep its five lesson titles, 
 
 Set `currentUnit` and `currentLesson` in `site-content.json` when the class moves on. The homepage card reads both settings. The shared header uses the current course unit on every page. Lesson breadcrumbs still link to the lesson’s own unit. Lesson titles come from `course-data.js`, and Notes, Slides, and practice shortcuts come from `lesson-shortcuts.json`.
 
-The editor’s GitHub token remains in that browser only. Never commit a token to this repository.
+Publish only through authenticated Git. Never save publishing credentials in the site.
 
 ## Maintainer handoff
 

@@ -35,7 +35,7 @@
   <script src="federalism-map-data.js?v=20260730-apg" defer></script>
   <script src="founding-power-data.js" defer></script>
   <script src="data-required.js?v=lesson-cases" defer></script>
-  <script src="app.js?v=conditional-ticket" defer></script>
+  <script src="app.js?v=self-only" defer></script>
 <link rel="stylesheet" href="course-shell.css?v=20260926-editorial-typography">
 <script src="course-shell.js?v=20261102-universal" defer></script>
 <link rel="stylesheet" href="styles-design-system.css?v=20261113-complete">
@@ -468,26 +468,12 @@
           <p class="admin-foundation-note">ALL LEVELS OPEN BY DEFAULT. ADJUST ONLY IF THIS CLASS NEEDS A SMALLER START.</p>
           <div id="admin-foundation-unlocks"></div>
         </fieldset>
-        <fieldset>
-          <legend>GITHUB CONNECTION</legend>
-          <p class="admin-foundation-note">ENTER A FINE-GRAINED TOKEN ONCE. IT STAYS IN THIS BROWSER AND IS NOT ADDED TO THE SITE FILES.</p>
-          <a class="admin-token-help" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">CREATE A FINE-GRAINED TOKEN ↗</a>
-          <div class="admin-token-row">
-            <label>GITHUB TOKEN
-              <input id="admin-github-token" type="password" autocomplete="off" spellcheck="false" placeholder="PASTE TOKEN">
-            </label>
-            <button type="button" id="admin-token-save">SAVE TOKEN</button>
-            <button type="button" id="admin-token-remove">REMOVE TOKEN</button>
-          </div>
-          <p class="admin-connection-status" id="admin-connection-status"></p>
-        </fieldset>
       </div>
       <div class="admin-actions">
-        <p><strong>SAVE PREVIEW</strong> TESTS IN THIS BROWSER. <strong>SAVE &amp; PUBLISH</strong> UPDATES THE LIVE SITE WHEN GITHUB IS CONNECTED.</p>
+        <p>Preview locally. Publish through Git.</p>
         <button type="button" id="admin-reset">RESET TO LIVE</button>
         <button type="button" id="admin-copy">COPY JSON</button>
         <button type="button" id="admin-save-preview">SAVE PREVIEW</button>
-        <button type="button" id="admin-publish">SAVE &amp; PUBLISH</button>
       </div>
       <p class="admin-status" id="admin-status" role="status"></p>
     </div>

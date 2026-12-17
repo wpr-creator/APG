@@ -1,8 +1,7 @@
 import {milestone} from './achievement-events.js';
 import {firstFinish} from './activity-finishes.js';
 import {gameProgress} from './game-progress.js?v=shared-progress';
-import {fetchCourseRoster} from './course-roster.js?v=roster-initials';
-import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint, studentCheckInAvailable} from './student-check-in.js?v=activity';
+import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint} from './student-check-in.js?v=activity';
 const $ = selector => document.querySelector(selector);
 
 const panelToggle = $('#panel-toggle');
@@ -53,34 +52,14 @@ function canRecord(health, lesson) {
 let recording;
 let attemptProgress, finishAccount;
 const savedPracticeStores = new Map();
-let useSharedCheckIn = Boolean(getStudentSession());
+
 $('#guest-practice').checked = !getStudentSession();
-let roster = [];
 let starting = false;
 let questionsReady = false;
 const reviewLength = 20;
 const recallLength = 10;
 const unitTitles = ['Foundations', 'Branches'];
 let bank = [], practices, extended, recall = {}, lessons, synthesisQuestions, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
-
-function populateStudents() {
-  const period = roster.find(entry => entry.id === $('#period').value);
-  const names = period?.students ?? [];
-  const studentSelect = $('#student');
-  studentSelect.replaceChildren(new Option(period ? 'Choose your name' : 'Choose a period first', ''));
-  for (const name of names) studentSelect.add(new Option(name, name));
-  studentSelect.disabled = !names.length;
-}
-
-async function loadRoster() {
-  roster = await fetchCourseRoster();
-  const select = $('#period');
-  select.replaceChildren(new Option('Select period', ''));
-  for (const period of roster) select.add(new Option(period.label || period.id, period.id));
-  select.disabled = false;
-  populateStudents();
-  if (questionsReady) updateAvailability();
-}
 
 function shuffle(items) {
   const result = [...items];
@@ -270,15 +249,13 @@ async function updateAvailability() {
   const quick = practice.mode === 'recall';
   const guest = $('#guest-practice').checked;
   $('#guest-practice').closest('label').hidden = quick || isSynthesis;
-  const identity = useSharedCheckIn ? getStudentSession() : null;
-  $('#student-fields').hidden = guest || Boolean(identity);
-  $('#period').required = !guest && !identity;
-  $('#student').required = !guest && !identity;
-  $('#pool-check-in').hidden = guest || !useSharedCheckIn;
+  const identity = getStudentSession();
+
+  $('#pool-check-in').hidden = guest;
   $('#pool-sign-in').hidden = Boolean(identity);
   $('#pool-identity').textContent = identity ? identity.display + ' · ' + identity.period : '';
-  const period = guest ? 'guest' : identity?.period || $('#period').value;
-  const name = guest ? 'guest' : identity?.display || $('#student').value;
+  const period = guest ? 'guest' : identity?.period || '';
+  const name = guest ? 'guest' : identity?.display || '';
   const availability = $('#availability');
   const button = $('#begin');
   void renderProgress(guest ? '' : period, guest ? '' : name);
@@ -287,7 +264,7 @@ async function updateAvailability() {
   status.textContent = quick || isSynthesis ? (guest ? 'Ungraded. Your progress stays in this browser.' : 'Ungraded. Only completion is recorded.') : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
     ? 'Score saving for this lesson is unavailable. Your work stays in this browser until you can retry saving.'
     : 'Your highest score for this lesson is kept for your teacher.';
-  availability.textContent = !period ? useSharedCheckIn ? 'Sign in or choose guest practice.' : 'Choose your period to get started.'
+  availability.textContent = !period ? 'Sign in or choose guest practice.'
     : !name ? 'Choose your name.' : !count ? 'Choose at least one unit or lesson.' : `${count} questions`;
   button.firstChild.nodeValue = 'Start practice ';
   button.disabled = true;
@@ -403,14 +380,14 @@ async function submitScore() {
     recording = await recordingHealth();
     if (!canRecord(recording, selection.lesson)) throw Error('Score saving for this lesson is unavailable. Your work is saved in this browser.');
     const identity = student.sessionKey ? getStudentSession() : null;
-    if (student.sessionKey && identity?.token.split('.')[0] !== student.sessionKey) {
+    if (!identity || identity.token.split('.')[0] !== student.sessionKey) {
       openStudentCheckIn();
       throw Error('Sign in again as the student who started this practice, then retry saving.');
     }
     const response = await fetch(endpoint, {
       method: 'POST',
       body: JSON.stringify({type: 'pool-score',
-        ...(identity ? {sessionToken: identity.token} : {name: student.name, period: student.period}), lesson: selection.lesson,
+        sessionToken: identity.token, lesson: selection.lesson,
         answers: pending.answers}),
       signal: AbortSignal.timeout(20000)
     });
@@ -464,7 +441,6 @@ async function chooseAgain() {
 
 $('#settings').addEventListener('change', event => {
   if (['unit', 'lesson'].includes(event.target.name)) $('#core-mode').checked = true;
-  if (event.target.id === 'period') populateStudents();
   if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
     const selectedLesson = lessons.find(lesson => event.target.name === 'lesson' && lesson.id === event.target.value);
     for (const input of document.querySelectorAll('[name=unit]:checked, [name=lesson]:checked')) {
@@ -483,14 +459,14 @@ $('#settings').addEventListener('change', event => {
 $('#settings').addEventListener('submit', async event => {
   event.preventDefault();
   if (starting || !questionsReady) return;
-  const identity = useSharedCheckIn ? getStudentSession() : null;
-  const period = identity?.period || $('#period').value;
-  const name = identity?.display || $('#student').value;
+  const identity = getStudentSession();
+  const period = identity?.period || '';
+  const name = identity?.display || '';
   selection = selectedPractice();
   const guest = $('#guest-practice').checked;
   finishAccount = guest ? null : identity?.token.split('.')[0];
-  if (!guest && !identity && !roster.find(entry => entry.id === period)?.students.includes(name)) {
-    $('#student').focus();
+  if (!guest && !identity) {
+    openStudentCheckIn();
     return;
   }
   reviewingRecall = false;
@@ -666,27 +642,16 @@ async function loadQuestions() {
 }
 
 $('#pool-sign-in').addEventListener('click', openStudentCheckIn);
-function refreshCheckIn() { if (useSharedCheckIn && questionsReady && !$('#setup').hidden) updateAvailability(); }
+function refreshCheckIn() { if (questionsReady && !$('#setup').hidden) updateAvailability(); }
 window.addEventListener('apg-student-session', () => {
-  useSharedCheckIn = true;
+
   $('#guest-practice').checked = !getStudentSession();
   refreshCheckIn();
 });
 window.addEventListener('storage', refreshCheckIn);
 window.addEventListener('focus', refreshCheckIn);
 
-let checkInReady;
-function prepareCheckIn() {
-  checkInReady ??= studentCheckInAvailable().then(available => {
-    useSharedCheckIn = available || Boolean(getStudentSession());
-    refreshCheckIn();
-    return loadRoster();
-  }).catch(() => {
-    $('#period').replaceChildren(new Option('Unavailable', ''));
-    $('#roster-status').textContent = 'The class roster could not load. Refresh this page or see Mr. Rogers.';
-    $('#roster-status').hidden = false;
-  });
-}
+function prepareCheckIn() { refreshCheckIn(); }
 
 
 loadQuestions().catch(showQuestionError).then(() => {

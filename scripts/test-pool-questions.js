@@ -18,9 +18,9 @@ const poolHtml=fs.readFileSync('reflecting-pool.html','utf8');assert(!poolHtml.i
 
 assert(!/<input[^>]*\bchecked\b/.test(poolHtml), 'Review chooser starts with no selections');
 assert(!poolHtml.includes('name="category"'));
-for (const id of ['period', 'student']) {
-  assert(new RegExp('<select[^>]*id="' + id + '"[^>]*\\brequired\\b').test(poolHtml));
-}
+assert(!/<select[^>]*id="(?:student|period)"/.test(poolHtml));
+assert(poolHtml.includes('id="pool-sign-in"'));
+assert(fs.readFileSync('reflecting-pool.js','utf8').includes('sessionToken: identity.token'));
 const vm = require('node:vm');
 const lessons = JSON.parse(fs.readFileSync('pool-lessons.json', 'utf8'));
 

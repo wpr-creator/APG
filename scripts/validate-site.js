@@ -65,64 +65,12 @@ function validatePresidentialTerms() {
 }
 
 function validatePresidentialYearbookAssignments() {
-  const dataFile = path.join(root, 'presidential-yearbook-assignments.js');
-  const revealFile = path.join(root, 'presidential-yearbook-reveal.js');
-  const pageFile = path.join(root, 'presidential-yearbook.html');
-  if (!fs.existsSync(dataFile) || !fs.existsSync(revealFile)) {
-    errors.push('Presidential Yearbook reveal data or display logic is missing.');
-    return;
+  for (const file of ['presidential-yearbook-assignments.js','rotunda-first-names.json']) {
+    if (fs.existsSync(path.join(root,file))) errors.push('Private data file found in build: '+file);
   }
-  const dataCode = fs.readFileSync(dataFile, 'utf8');
-  const revealCode = fs.readFileSync(revealFile, 'utf8');
-  const page = fs.readFileSync(pageFile, 'utf8');
-  if (/Math\.random\s*\(/.test(dataCode + revealCode + page)) {
-    errors.push('Presidential Yearbook assignments must never be randomized in the browser.');
+  for (const file of ['ap-tools.html','course-tools.html','app.js','index-app.js']) {
+    if (/github-token|api[.]github[.]com|adminPublish|publishAdminContent/i.test(fs.readFileSync(path.join(root,file),'utf8').replaceAll('pad-github-token-v1',''))) errors.push('Browser publishing control in '+file);
   }
-  if (!page.includes('PRESIDENTIAL REVEAL') || !page.includes('REVEAL MY PRESIDENT') ||
-      !page.includes('presidential-yearbook-assignments.js') || !page.includes('presidential-yearbook-reveal.js')) {
-    errors.push('Presidential Yearbook reveal interface is incomplete.');
-  }
-  if (page.includes('<strong>ASSIGNED PRESIDENTS</strong>') || page.includes('<span>COMING SOON</span>')) {
-    errors.push('Presidential Yearbook placeholder is still present.');
-  }
-  const vm = require('vm');
-  const sandbox = { window: {} };
-  vm.runInNewContext(dataCode, sandbox);
-  const assignments = sandbox.window.PRESIDENTIAL_YEARBOOK_ASSIGNMENTS;
-  if (!Array.isArray(assignments) || assignments.length !== 79) {
-    errors.push('Presidential Yearbook must contain exactly 79 finalized AP assignments.');
-    return;
-  }
-  const requiredFields = ['period', 'student', 'presidentNumber', 'president', 'term', 'libraryUrl', 'status'];
-  assignments.forEach(function (assignment, index) {
-    requiredFields.forEach(function (field) {
-      if (assignment[field] === undefined || assignment[field] === null || assignment[field] === '') {
-        errors.push('Incomplete Presidential Yearbook assignment at record ' + (index + 1) + ': ' + field);
-      }
-    });
-    if (!['1A', '2B'].includes(assignment.period)) {
-      errors.push('Non-AP class period in Presidential Yearbook assignments: ' + assignment.period);
-    }
-    if (!/^\S+ [\p{L}]\.$/u.test(assignment.student)) errors.push('Yearbook student label must use a last initial.');
-    if (assignment.libraryUrl !== 'https://wpr-creator.github.io/APG/presidential-library.html') {
-      errors.push('Non-AP Presidential Library link for ' + assignment.student);
-    }
-  });
-  const keys = assignments.map(function (assignment) { return assignment.period + '|' + assignment.student; });
-  if (new Set(keys).size !== assignments.length) errors.push('Duplicate AP student assignment record detected.');
-  const counts = assignments.reduce(function (totals, assignment) {
-    totals[assignment.period] = (totals[assignment.period] || 0) + 1;
-    return totals;
-  }, {});
-  if (counts['1A'] !== 39 || counts['2B'] !== 40) errors.push('AP assignment class counts do not match the finalized workbook.');
-  ['1A', '2B'].forEach(function (period) {
-    const numbers = assignments.filter(function (assignment) { return assignment.period === period; })
-      .map(function (assignment) { return assignment.presidentNumber; });
-    if (new Set(numbers).size !== numbers.length) errors.push('Duplicate president number within AP period ' + period);
-    [22, 24, 45, 47].forEach(function (number) {
-      if (!numbers.includes(number)) errors.push('AP period ' + period + ' is missing separate presidency #' + number);
-    });
-  });
 }
 
 function validateLocalReferences() {
@@ -300,7 +248,7 @@ function validateSharedCourseExperience() {
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=lesson-cases',
     'election-2026-data.js?v=20261015-plain-propositions',
-    'app.js?v=conditional-ticket',
+    'app.js?v=self-only',
     'data-view-link="home"',
     'data-view-link="units"',
     'data-view-link="foundations"',
@@ -1252,7 +1200,7 @@ function validateSharedCourseExperience() {
   });
   const democracyScript = fs.readFileSync(path.join(root, 'democracy-filtered.js'), 'utf8');
   if (!democracyScript.includes('localStorage') ||
-      !democracyScript.includes('fetch("content.json", { cache: "no-store" })') ||
+      !democracyScript.includes('fetchCourseRoster') ||
       !democracyScript.includes('verifySubmission') || !democracyScript.includes('submissionId') ||
       !democracyScript.includes('model-summary-response') || !democracyScript.includes('type: "exit"') ||
       !democracyScript.includes('question: "Democracy, Filtered') || !democracyScript.includes('checks.length === 4')) {
@@ -1623,23 +1571,9 @@ function validateSharedCourseExperience() {
   if (/writeToTab\(ss, TABS\[|weeklyArchive|function testSubmission/.test(exitCollector)) {
     errors.push('Exit tickets must not write to permanent period tabs, auto-archive, or include a fake-submission helper.');
   }
-  ['Period 1A', 'Period 2B'].forEach(function (period) {
-    if (!rosterSources.includes(period)) errors.push('Course period changed or missing: ' + period);
-  });
   if (/Period 2A/.test(rosterSources)) errors.push('Retired Period 2A remains in roster or exit-ticket configuration.');
   const publishedContent = JSON.parse(fs.readFileSync(path.join(root, 'content.json'), 'utf8'));
-  const rosterByPeriod = Object.fromEntries(publishedContent.periods.map(function (period) {
-    return [period.id, period.students];
-  }));
-  if (rosterByPeriod['1A']?.length !== 40 || rosterByPeriod['2B']?.length !== 39) {
-    errors.push('Final AP rosters must contain 40 students in 1A and 39 students in 2B.');
-  }
-  Object.entries(rosterByPeriod).forEach(function ([period, students]) {
-    if (students.length !== new Set(students).size) errors.push('Duplicate student in Period ' + period + ' roster.');
-    if (students.some(function (name) { return name !== name.trim() || !/^\S+ [\p{L}]\.$/u.test(name); })) {
-      errors.push('Malformed student name in Period ' + period + ' roster.');
-    }
-  });
+  if (publishedContent.periods?.length) errors.push('Public period roster forbidden.');
   const dataCore = fs.readFileSync(path.join(root, 'data-core.js'), 'utf8');
   const fallbackMatch = dataCore.match(/const DEFAULT_CONTENT = (\{[\s\S]*?\n\});/);
   if (!fallbackMatch) {
@@ -1662,7 +1596,7 @@ function validateSharedCourseExperience() {
     errors.push('The homepage must use a conditional Exit Ticket bar linked to the dedicated Exit Ticket view.');
   }
   [
-    'fetch("content.json", { cache: "no-store" })',
+    'fetchCourseRoster',
     'EXIT_TICKET_URL', 'populateExitStudents', 'submitExitTicket',
     'navigator.sendBeacon', 'new Blob([body], { type: "text/plain;charset=utf-8" })',
     'mode: "no-cors"', 'submissionId',

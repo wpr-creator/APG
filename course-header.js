@@ -1,3 +1,4 @@
+try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('apgov_gh_token'); } catch {}
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);

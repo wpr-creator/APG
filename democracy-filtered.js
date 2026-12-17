@@ -133,7 +133,7 @@ const democracyfilteredFinish = import('./activity-finishes.js').then(m => m.bin
   function populatePeriods() {
     const periodField = $("#class-period");
     const savedPeriod = state.fields["class-period"] || "";
-    periodField.replaceChildren(new Option("Choose your period", ""));
+    periodField.replaceChildren(new Option(roster.length ? "Choose your period" : "Use Student check-in", ""));
     roster.forEach(period => periodField.add(new Option(period.label, period.id)));
     if (roster.some(period => period.id === savedPeriod)) periodField.value = savedPeriod;
     populateStudents();
@@ -150,12 +150,10 @@ const democracyfilteredFinish = import('./activity-finishes.js').then(m => m.bin
     else if (savedName) state.fields["student-name"] = "";
     updateReport();
   }
+  window.addEventListener('apg-student-session', loadRoster);
   async function loadRoster() {
     try {
-      const response = await fetch("content.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Roster unavailable");
-      const content = await response.json();
-      roster = Array.isArray(content.periods) ? content.periods : [];
+      roster = await (await import("./course-roster.js?v=self")).fetchCourseRoster();
       populatePeriods();
     } catch (error) {
       $("#report-status").textContent = "THE CLASS ROSTER IS TEMPORARILY UNAVAILABLE. SEE MR. ROGERS.";

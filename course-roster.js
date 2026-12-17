@@ -1,11 +1,9 @@
+import {getStudentSession} from './student-check-in.js?v=activity';
+
+// Only the signed-in student's own school service response belongs in selectors.
 export async function fetchCourseRoster() {
-  const response = await fetch('content.json', {cache: 'no-store'});
-  if (!response.ok) throw Error('Roster unavailable');
-  const content = await response.json();
-  const roster = Array.isArray(content.periods)
-    ? content.periods.filter(period => typeof period.id === 'string' && Array.isArray(period.students) &&
-        period.students.length > 0 && period.students.every(name => typeof name === 'string' && name.trim()))
+  const session = getStudentSession();
+  return session?.display && session.period
+    ? [{id: session.period, label: 'Period ' + session.period, students: [session.display]}]
     : [];
-  if (!roster.length) throw Error('Roster unavailable');
-  return roster;
 }

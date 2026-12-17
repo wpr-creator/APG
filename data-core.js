@@ -146,99 +146,7 @@ let caseFilter = 'all';
 const DEFAULT_CONTENT = {
   "current_unit": "Unit 3: Civil Liberties & Civil Rights",
   "week": "Week of June 23",
-  "periods": [
-    {
-      "id": "1A",
-      "label": "Period 1A",
-      "students": [
-        "Aaliyah A.",
-        "Abigail O.",
-        "Adrian T.",
-        "Adwoa H.",
-        "Aiden A.",
-        "Angel B.",
-        "Brandon Q.",
-        "Brianna C.",
-        "Byron C.",
-        "Christina N.",
-        "Clarence L.",
-        "Cyler R.",
-        "Daijana C.",
-        "Dania C.",
-        "Daniel O.",
-        "Delila K.",
-        "Emiliano P.",
-        "Emily H.",
-        "Erica B.",
-        "Glenn A.",
-        "Jayden H.",
-        "Jennifer G.",
-        "Jimena L.",
-        "Johnny B.",
-        "Joshie A.",
-        "Jyrehl M.",
-        "Leila G.",
-        "Malcolm C.",
-        "Mattiello V.",
-        "Miguel V.",
-        "Mila E.",
-        "Morgan L.",
-        "Natal W.",
-        "Renata P.",
-        "Robert L.",
-        "Rogelio V.",
-        "Samuel G.",
-        "Sophia R.",
-        "Sumayyah O.",
-        "Ytzel T."
-      ]
-    },
-    {
-      "id": "2B",
-      "label": "Period 2B",
-      "students": [
-        "Abraham G.",
-        "Adriana C.",
-        "Airam R.",
-        "Aiwa W.",
-        "Aizen W.",
-        "Aldo C.",
-        "Ana A.",
-        "Ava O.",
-        "Blanca Z.",
-        "Camila V.",
-        "Cassandra L.",
-        "Charlize B.",
-        "Diego L.",
-        "Frecia E.",
-        "Giovanny L.",
-        "Izel L.",
-        "Jaiden S.",
-        "Jan R.",
-        "Javier C.",
-        "Jeyron J.",
-        "Jirell R.",
-        "Julianne G.",
-        "Kathia B.",
-        "Kian V.",
-        "Liliana M.",
-        "Marco R.",
-        "Marquise S.",
-        "Michael T.",
-        "Noah A.",
-        "Nolan M.",
-        "Pia M.",
-        "Rebeca S.",
-        "Reuben M.",
-        "Samirah M.",
-        "Sarai M.",
-        "Sebastian M.",
-        "Stephanie M.",
-        "Tyler J.",
-        "Vicente V."
-      ]
-    }
-  ],
+  "periods": [],
   "exit_ticket": "In your own words, explain the significance of Tinker v. Des Moines. How does it affect students today?",
   "materials": [
     {
@@ -595,6 +503,7 @@ function updateDates() {
 // ══════════════════════════════════════════════════════════
 //  LOAD CONTENT.JSON
 // ══════════════════════════════════════════════════════════
+window.addEventListener('apg-student-session', () => location.reload());
 async function loadContent() {
   try {
     const res = await fetch('content.json', { cache: 'no-store' });
@@ -605,6 +514,7 @@ async function loadContent() {
     contentData = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
   }
 
+  contentData.periods = await (await import('./course-roster.js?v=self')).fetchCourseRoster();
   // Hero
   document.getElementById('hero-unit').textContent = contentData.current_unit.toUpperCase();
   document.getElementById('hero-week').textContent = contentData.week;

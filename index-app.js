@@ -1,3 +1,4 @@
+try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('apgov_gh_token'); } catch {}
   // Use a topic name for the presidential AP standard to avoid a lesson number.
   function displayStandard(code) {
     return code === '2.6' ? 'The Presidency' : (code || '');
@@ -621,24 +622,6 @@
     upList.innerHTML = '';
     (contentData.upcoming || []).forEach(function(u) { adminAddUpcoming(u); });
 
-    // Roster
-    var rosterDiv = document.getElementById('ad-roster-blocks');
-    rosterDiv.innerHTML = '';
-    (contentData.periods || []).forEach(function(p) {
-      var block = document.createElement('div');
-      block.className = 'admin-period-block';
-      block.dataset.period = p.id;
-      var studentRows = (p.students || []).map(function(s) {
-        return '<div class="admin-student-row"><input class="admin-input student-name-input" value="' +
-          s.replace(/"/g, '&quot;') + '" placeholder="First L." />' +
-          '<button class="admin-remove-btn" onclick="this.parentElement.remove()">✕</button></div>';
-      }).join('');
-      block.innerHTML = '<div class="admin-period-head"><span>Period ' + p.id +
-        '</span><button class="admin-add-btn" style="width:auto;padding:4px 12px;border-style:solid;" ' +
-        'onclick="adminAddStudent(this.parentElement.parentElement)">+ Add Student</button></div>' +
-        '<div class="admin-student-list" id="roster-' + p.id + '">' + studentRows + '</div>';
-      rosterDiv.appendChild(block);
-    });
 
     // Vocab
     var vocabList = document.getElementById('ad-vocab-list');
@@ -735,15 +718,6 @@
     document.getElementById('ad-upcoming-list').appendChild(row);
   }
 
-  function adminAddStudent(block) {
-    var list = block.querySelector('.admin-student-list');
-    var row = document.createElement('div');
-    row.className = 'admin-student-row';
-    row.innerHTML = '<input class="admin-input student-name-input" placeholder="First L." />' +
-      '<button class="admin-remove-btn" onclick="this.parentElement.remove()">✕</button>';
-    list.appendChild(row);
-    row.querySelector('input').focus();
-  }
 
   function adminAddVocab(v) {
     v = v || {};
@@ -775,17 +749,7 @@
     out.current_unit = document.getElementById('ad-current-unit').value.trim();
     out.week = document.getElementById('ad-week').value.trim();
 
-    // Periods / roster
     out.periods = [];
-    document.querySelectorAll('.admin-period-block').forEach(function(block) {
-      var id = block.dataset.period;
-      var students = [];
-      block.querySelectorAll('.student-name-input').forEach(function(inp) {
-        var v = inp.value.trim();
-        if (v) students.push(v);
-      });
-      out.periods.push({ id: id, label: 'Period ' + id, students: students });
-    });
 
     out.exit_ticket = document.getElementById('ad-exit-ticket').value.trim();
 
@@ -867,112 +831,6 @@
     w.document.title = 'content.json preview';
   }
 
-  // ── GitHub token persistence ──
-  var GH_TOKEN_KEY = 'apgov_gh_token';
-  function adminGetToken() {
-    var inp = document.getElementById('ad-github-token');
-    if (inp && inp.value.trim()) {
-      localStorage.setItem(GH_TOKEN_KEY, inp.value.trim());
-      return inp.value.trim();
-    }
-    return localStorage.getItem(GH_TOKEN_KEY) || '';
-  }
-
-  // Load saved token into field when admin opens
-  var _origOpenAdmin = openAdmin;
-  openAdmin = function() {
-    _origOpenAdmin();
-    var saved = localStorage.getItem(GH_TOKEN_KEY);
-    if (saved) {
-      var inp = document.getElementById('ad-github-token');
-      if (inp) inp.value = saved;
-    }
-  };
-
-  // ── Publish directly to GitHub ──
-  async function adminPublish() {
-    var token = adminGetToken();
-    if (!token) {
-      adminToast('Paste your GitHub token first — click "Generate token" link');
-      return;
-    }
-
-    var json = adminBuildJSON();
-    if (json.periods.some(function(period) {
-      return period.students.some(function(name) { return !/^\S+ [\p{L}]\.$/u.test(name); }) ||
-        new Set(period.students.map(function(name) { return name.toLowerCase(); })).size !== period.students.length;
-    })) {
-      adminToast('Use a unique first name and last initial in each period, like Alex R.');
-      return;
-    }
-    var jsonStr = JSON.stringify(json, null, 2);
-    var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-    // GitHub repo details — update if repo changes
-    var OWNER = 'wpr-creator';
-    var REPO  = 'APG';
-    var PATH  = 'content.json';
-    var API   = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
-
-    var publishBtn = document.querySelector('.admin-dl-btn[onclick="adminPublish()"]');
-    publishBtn.textContent = 'Publishing...';
-    publishBtn.disabled = true;
-
-    try {
-      // Get current file SHA (required by GitHub API to update a file)
-      var getRes = await fetch(API, {
-        headers: {
-          'Authorization': 'token ' + token,
-          'Accept': 'application/vnd.github.v3+json'
-        }
-      });
-      var getData = await getRes.json();
-      var sha = getData.sha;
-
-      if (!sha) {
-        adminToast('Could not get file SHA — check your token has repo access');
-        publishBtn.innerHTML = '<i class="ti ti-brand-github"></i> Publish to GitHub';
-        publishBtn.disabled = false;
-        return;
-      }
-
-      // Push the update
-      var putRes = await fetch(API, {
-        method: 'PUT',
-        headers: {
-          'Authorization': 'token ' + token,
-          'Accept': 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: 'Update content.json via admin panel',
-          content: b64,
-          sha: sha
-        })
-      });
-
-      if (putRes.ok) {
-        adminToast('✓ Published! Site will update in ~60 seconds');
-        publishBtn.innerHTML = '✓ Published!';
-        setTimeout(function() {
-          publishBtn.innerHTML = '<i class="ti ti-brand-github"></i> Publish to GitHub';
-          publishBtn.disabled = false;
-        }, 3000);
-        // Reload contentData so the site reflects changes immediately
-        contentData = json;
-        loadContent && typeof loadContent === 'function' && loadContent();
-      } else {
-        var err = await putRes.json();
-        adminToast('Error: ' + (err.message || 'Check token permissions'));
-        publishBtn.innerHTML = '<i class="ti ti-brand-github"></i> Publish to GitHub';
-        publishBtn.disabled = false;
-      }
-    } catch(e) {
-      adminToast('Network error — check connection');
-      publishBtn.innerHTML = '<i class="ti ti-brand-github"></i> Publish to GitHub';
-      publishBtn.disabled = false;
-    }
-  }
 
 
   // ══════════════════════════════════════════════════════════

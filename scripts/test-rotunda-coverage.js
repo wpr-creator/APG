@@ -66,4 +66,4 @@ const today=E.courseDeck(bank,curriculum,'2026-11-19');assert.deepEqual(today.ma
 
 assert.equal(find('executive-offices').answers.find(a=>a.id==='president').basePoints,20);assert.equal(find('executive-offices').answers.find(a=>a.id==='mayor').basePoints,40);
 
-const roster=require('../rotunda-first-names.json');assert.ok(roster.length>0);assert.equal(new Set(roster.map(n=>n.toLocaleLowerCase())).size,roster.length);assert.ok(roster.every(n=>typeof n==='string'&&!/[\s,@]/.test(n)),'Autocomplete data must contain only deduplicated first names.');
+assert.ok(!require('fs').existsSync(require('path').join(__dirname,'../rotunda-first-names.json')));
