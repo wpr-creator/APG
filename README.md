@@ -2,6 +2,18 @@
 
 Student site: `https://wpr-creator.github.io/APG/`
 
+## Repository map
+
+| Area | Start here |
+| --- | --- |
+| Student pages, course state and navigation | [Architecture and route guide](docs/ARCHITECTURE.md) |
+| Lesson templates and pilot | [Templates](planning/templates/) and [winter preview](planning/overhaul/) |
+| Interactive activities | [Games](games/) and [assets](assets/) |
+| School service examples | [Integration templates](integrations/). Keep deployment sources and data in the school systems. |
+| Checks and generators | [Scripts](scripts/) and [validation workflow](.github/workflows/validate-site.yml) |
+
+Everything tracked here can be public, including drafts, unlinked pages and files under faculty. Keep student records, assessment keys, private banks, local work and recovery copies outside this checkout.
+
 ## Current experience
 
 APG uses the same student-facing shell as the GOV course:
@@ -67,22 +79,22 @@ Dates, rosters, and assignments may remain preseason placeholders until school s
 
 ## Validation
 
-Run:
+Use Node 24. On a fresh clone check for existing hooks first. If no hooks are configured, enable the reviewed privacy hook once per clone with `git config --local core.hooksPath .githooks`. Keep existing custom hooks and integrate the check into them if needed.
+
+Stage only intended paths. Review `git diff --cached`, then run these checks from the repository root.
 
 ```sh
-node scripts/validate-site.js
+node scripts/verify-site.cjs
+npm ci --ignore-scripts && npm run preview:build
 ```
 
-The validator checks JavaScript, JSON, local references, social metadata, the GOV-style APG shell, protected Unit 0 content, shared assets, and the full politics calendar.
+The first command checks indexed paths and text for privacy risks, validates pages and generated catalogs, then runs the standalone site and game tests. Use a clean tree for release checks. The site tests read working files. The preview build uses tracked paths.
 
-The expected calendar result is 366 dates and 514 source-linked entries.
-
-GitHub Actions runs this validation automatically on pull requests and pushes
-to `main`.
+[Validation](.github/workflows/validate-site.yml) runs on pull requests, main and codex branch pushes, and manual runs. CI runs after upload. It cannot keep a private file out of Git history or block a separate Pages deployment by itself.
 
 ## Publishing
 
-Pull the latest `main`, make the requested change, run `node scripts/validate-site.js` and any relevant focused tests, then commit and push to `main`. Wait for GitHub Pages to deploy and verify the live page; check desktop and mobile when presentation changes.
+Start from clean, current main. Use a codex/ branch. Review the staged changes and checks before updating main. Verify the Pages deployment and affected live routes afterward.
 
 ## Course entry pages
 
@@ -182,7 +194,7 @@ The pilot appears only when the collector advertises support.
 1. Confirm the private AP Gov Aeries Grade Export workbook's Student ID Map
    matches the score collector's Rosters tab. Set `APG_CHECK_IN_ROSTER_ID`
    to that private workbook's ID in the collector’s Script Properties.
-2. Deploy the updated `exit-ticket-script.gs` in the existing collector. Set
+2. Compare the public template with the current private collector. Preserve all private additions when applying a reviewed change. Set
    `APG_STUDENT_CHECK_IN_SECRET` to a randomly generated secret of at least
    40 characters. This secret stays server-side and signs the browser session.
    Students enter their school student number.

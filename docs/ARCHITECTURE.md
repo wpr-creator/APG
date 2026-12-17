@@ -99,7 +99,7 @@ separate tabs for each ticket and period.
 
 ## Validation
 
-Run `node scripts/validate-site.js` before publishing code changes. GitHub
+Run [the full checks](../README.md#validation) before publishing. The shared runner includes `node scripts/validate-site.js`. GitHub
 Actions runs the same validator for every pull request and every push to
 `main`. The validator checks JavaScript and JSON syntax, local references,
 required shell content, compatibility redirects, calendar integrity, basic
@@ -112,9 +112,7 @@ student re-enters the same period and name. Whole-unit and mixed review runs
 use up to 20 questions and stay on the device. A single eligible lesson uses
 its Core Concepts set. The score collector reads the 20 graded questions per lesson from `pool-practices.json`. The remaining lesson questions in `pool-extended.json` are optional and stay on the device. The legacy combined 1.1–1.2 URL remains available for review.
 
-In the existing exit-ticket Apps Script project, update the source from
-`exit-ticket-script.gs` and release a new version of the same web app
-deployment. The project owner must authorize the URL Fetch scope for the
+Treat `exit-ticket-script.gs` as a public template. Compare changes against the live private source and preserve school-specific logic. Release only reviewed changes through the existing deployment. The project owner must authorize the URL Fetch scope for the
 server-side question bank. The endpoint responds with `poolScores: true` to
 `?type=pool-health` once the new version is active. The first accepted score
 creates the **Concept Practice Scores** tab on the existing collector
@@ -125,3 +123,12 @@ practice on the same device.
 
 The WebGPU light pass uses the same scene as the WebGL fallback, so the
 Memorial entrance and pool camera are available on either graphics path.
+
+
+## Privacy checks
+
+The local pre-commit hook reads the Git index, including forced additions. It flags private paths, symlinks, school email addresses, common credential formats and some student identifiers. Existing public script templates have explicit paths. The existing encrypted bank is pinned to its reviewed Git blob. Keep new banks and all keys off the public site.
+
+Review media, documents and free text manually for names, grades, keys and other sensitive information. Pattern checks cannot recognize every record or inspect image contents. A match stops the check. Use `git restore --staged -- <path>` to unstage an accidental addition, keep the original in restricted storage and rerun the check. For a previously pushed secret, restrict access and rotate it immediately. Removing a file in a later commit leaves earlier copies in history.
+
+Add standalone tests under `scripts/test-*` and game tests under `games/` using the `.test.cjs` suffix. Use synthetic fixtures only. Run browser and school integration checks separately with an authorized test identity.

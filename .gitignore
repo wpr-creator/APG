@@ -1,1 +1,27 @@
 node_modules/
+
+# Local work, private services and school exports
+.work
+/planning/unit2-drafts
+.DS_Store
+.env
+.env.*
+.clasp.json
+.clasprc.json
+.dev.vars*
+.wrangler/
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.csv
+*.tsv
+*.xls*
+*.sqlite*
+*.db
+*.zip
+*.bundle
+*.gs
+Question Bank/
+Recovery/

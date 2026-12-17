@@ -1,11 +1,12 @@
 name: Validate site
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches:
       - main
-      - codex/apg-winter-break-preview
+      - 'codex/**'
 
 permissions:
   contents: read
@@ -16,6 +17,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -23,86 +26,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
+      - name: Check privacy, site structure, catalogs, course and game tests
+        run: node scripts/verify-site.cjs
+
       - name: Build the winter pilot
-        run: npm ci && npm run preview:build
-
-      - name: Validate site
-        run: node scripts/validate-site.js
-
-      - name: Check lesson catalogs and search index
-        run: node scripts/build-search-index.js --check
-
-      - name: Test search aliases and spelling
-        run: node scripts/test-site-search.js
-
-      - name: Test canonical course entry
-        run: node scripts/test-course-entry.js
-
-      - name: Test glossary presentation
-        run: node scripts/test-glossary-presentation.js
-
-      - name: Test homepage Rotunda standings
-        run: node scripts/test-home-rotunda.js
-
-      - name: Test election tracker
-        run: node scripts/test-election-tracker.js
-
-      - name: Test library collections
-        run: node scripts/test-library-collections.js
-
-      - name: Check reader content coverage
-        run: node scripts/test-reader-coverage.js
-
-      - name: Test course navigation
-        run: node scripts/test-course-navigation.js
-
-      - name: Test header ticket availability
-        run: node scripts/test-header-ticket-state.js
-
-      - name: Test Article V activity
-        run: node scripts/test-article-v.js
-
-      - name: Test History Lesson teaching structure
-        run: node scripts/test-history-reader.js
-
-      - name: Test reading progress indicator
-        run: node scripts/test-reading-progress.js
-
-      - name: Test Concept Practice score saving and retries
-        run: node scripts/test-pool-scores.js
-
-      - name: Test Reflecting Pool question bank
-        run: node scripts/test-pool-questions.js
-
-      - name: Check Rotunda trivia generation
-        run: node scripts/build-rotunda-bank.js --check
-
-      - name: Test Rotunda answers and daily sets
-        run: node scripts/test-rotunda.js
-
-      - name: Test Rotunda answer coverage and restricted categories
-        run: node scripts/test-rotunda-coverage.js
-
-      - name: Test daily Rotunda difficulty pyramid
-        run: node scripts/test-rotunda-pyramid.js
-
-      - name: Test everyday wording across Rotunda questions
-        run: node scripts/test-rotunda-language.js
-
-      - name: Test rarity across the full Rotunda bank
-        run: node scripts/test-rotunda-rarity.js
-
-      - name: Test Rotunda pixel ascent
-        run: node scripts/test-rotunda-rendering.js
-
-      - name: Check Rotunda correction confirmation
-        run: node scripts/test-rotunda-confirmation.js
-
-      - name: Test Rotunda ascent sound and mute
-        run: node scripts/test-rotunda-audio.js
-
-      - name: Test executive branch organization and audited links
-        run: node scripts/test-executive-branch-diagram.js
-
-      - name: Test Room for Discretion and preserved bonus games
-        run: node --test games/room-for-discretion/*.test.cjs games/bill-to-regulation/*.test.cjs
+        run: npm ci --ignore-scripts && npm run preview:build
