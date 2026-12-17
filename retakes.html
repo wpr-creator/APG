@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Retakes · AP Government</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
+  <link rel="stylesheet" href="course-header.css?v=two-unit-menus">
+  <script src="course-data.js?v=20261102-unit1" defer></script>
+  <script src="course-header.js?v=retakes" defer></script>
+  <style>
+    .retakes{width:min(62rem,90%);margin:clamp(2rem,9vh,7rem) auto;color:var(--ink)}
+    .retakes h1{font:500 clamp(4rem,10vw,8rem)/1 'Newsreader',Georgia,serif;margin:1.5rem 0}
+    .retakes p{font:1.15rem/1.55 'Public Sans',sans-serif;max-width:44rem}
+    .retakes strong{font:600 clamp(1.4rem,3vw,2rem)/1.3 'Public Sans',sans-serif}
+    .retakes section{border-block:1px solid var(--line);padding:2rem 0;margin-bottom:2rem}
+    .retakes a{color:var(--teal);text-underline-offset:.25em}
+    .retakes #launch{display:inline-block;background:var(--ink);color:var(--paper);padding:1rem 1.4rem;text-decoration:none}
+    .retakes #launch[hidden]{display:none}
+    .retakes #launch:is(:hover,:focus-visible){background:var(--teal)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to retakes</a>
+  <main class="retakes" id="main">
+    <h1>Retakes</h1>
+    <section>
+      <strong id="message" role="status">Retakes are closed.</strong>
+      <p>Use your school Chromebook and sign in with your school Google account. Your teacher will tell you when to begin.</p>
+      <a id="launch" hidden>Enter the waiting room →</a>
+    </section>
+    <a href="review.html">← Back to Review</a>
+  </main>
+  <script>
+    // Only a school Apps Script deployment goes here. Never link a quiz directly.
+    const waitingRoom = '';
+    if (/^https:\/\/script\.google\.com\/(?:a\/macros\/ofarrellschool\.org|macros)\/s\/[\w-]+\/exec$/.test(waitingRoom)) {
+      const link = document.getElementById('launch');
+      link.href = waitingRoom;
+      document.getElementById('message').textContent = 'Your test will appear in the waiting room when it opens.';
+      link.hidden = false;
+    }
+  </script>
+</body>
+</html>

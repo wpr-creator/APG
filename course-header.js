@@ -88,7 +88,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
-    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
+    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html'], ['Retakes', 'retakes.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;
