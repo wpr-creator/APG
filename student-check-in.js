@@ -86,6 +86,48 @@ export function openStudentCheckIn({activity = false} = {}) {
   return dialog;
 }
 
+const schoolApp = 'https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbxe0PTlbUmknXmDPXtomBEqjmgMKTyNNequyUt--G22KtJXyZ7BjmLWe-oywSdR6eS0/exec';
+
+// Only the school app checks identity. This changes navigation, never permissions.
+function checkTeacherMenu(notify) {
+  if (location.origin !== 'https://wpr-creator.github.io' || self !== top) {
+    notify(null);
+    return;
+  }
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    byte => byte.toString(16).padStart(2,'0')).join('');
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.tabIndex = -1;
+  frame.title = 'School menu';
+  frame.setAttribute('aria-hidden','true');
+  frame.style.display = 'none';
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = schoolApp + '?headerRole=1&challenge=' + nonce;
+  function finish(label) {
+    clearTimeout(timeout);
+    window.removeEventListener('message', receive);
+    frame.remove();
+    notify(label);
+  }
+  function receive(event) {
+    const msg = event.data;
+    if (msg?.type !== 'apg-header' || msg.nonce !== nonce ||
+        !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
+    let source = event.source;
+    for (let i=0; source && i<5; i++) {
+      if (source === frame.contentWindow) {
+        finish(msg.teacher === true && typeof msg.label === 'string' ? msg.label : null);
+        return;
+      }
+      source = source.parent;
+    }
+  }
+  const timeout = setTimeout(() => finish(null), 9500);
+  window.addEventListener('message', receive);
+  document.body.append(frame);
+}
+
 export async function mountStudentCheckIn(nav) {
   if (!nav || nav.querySelector('.student-check-in, .student-account, .school-progress')) return;
   // My Progress verifies the school Google account independently of activity check-in.
@@ -100,7 +142,7 @@ export async function mountStudentCheckIn(nav) {
   const options = document.createElement('div');
   options.className = 'course-nav-options';
   const progress = document.createElement('a');
-  progress.href = 'https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbxe0PTlbUmknXmDPXtomBEqjmgMKTyNNequyUt--G22KtJXyZ7BjmLWe-oywSdR6eS0/exec?progress=1';
+  progress.href = schoolApp + '?progress=1';
   progress.textContent = 'My Progress';
   progress.referrerPolicy = 'no-referrer';
   const signOut = document.createElement('button');
@@ -111,11 +153,25 @@ export async function mountStudentCheckIn(nav) {
   direct.title = 'Open with your school Google account';
   options.append(progress, signOut);
   menu.append(summary, options);
+  const dashboard = progress.cloneNode(true);
+  dashboard.href = schoolApp + '?teacher=1';
+  dashboard.textContent = 'Teacher dashboard';
+  let teacher = null;
+  let checking = true;
+  let lastCheck = 0;
   let timer;
   let available = false;
   const refresh = () => {
     const session = getStudentSession();
     clearTimeout(timer);
+    if (teacher) {
+      summary.textContent = teacher;
+      if (!dashboard.isConnected) options.replaceChildren(progress, dashboard);
+      button.remove();
+      if (direct.isConnected) direct.replaceWith(menu);
+      return;
+    }
+    if (dashboard.isConnected) options.replaceChildren(progress, signOut);
     if (session) {
       summary.textContent = session.display + ' · ' + session.period;
       button.remove();
@@ -125,7 +181,7 @@ export async function mountStudentCheckIn(nav) {
       menu.open = false;
       summary.textContent = '';
       if (menu.isConnected) menu.replaceWith(direct);
-      if (available && !button.isConnected) direct.after(button);
+      if (!checking && available && !button.isConnected) direct.after(button);
     }
   };
   document.addEventListener('click', event => {
@@ -152,9 +208,23 @@ export async function mountStudentCheckIn(nav) {
   });
   window.addEventListener('apg-student-session', refresh);
   window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) refresh(); });
-  window.addEventListener('focus', refresh);
-  window.addEventListener('pageshow', refresh);
+  function verify() {
+    lastCheck = Date.now();
+    checking = true;
+    checkTeacherMenu(label => {
+      teacher = label;
+      checking = false;
+      refresh();
+    });
+  }
+  const revisit = () => {
+    if (!checking && Date.now() - lastCheck > 60000) verify();
+    refresh();
+  };
+  window.addEventListener('focus', revisit);
+  window.addEventListener('pageshow', revisit);
   nav.append(direct);
+  verify();
   refresh();
   available = await studentCheckInAvailable();
   refresh();
