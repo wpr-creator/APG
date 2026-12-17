@@ -664,7 +664,7 @@ loadQuestions().catch(showQuestionError).then(() => {
 
 async function loadScenery() {
   try {
-    const {createPoolScene} = await import('./pool-scene.js?v=20261128-great-hall');
+    const {createPoolScene} = await import('./pool-scene.js?v=mold1');
     scene = createPoolScene($('#world'));
     scene.setView(document.body.dataset.view);
     if (navigator.gpu) {

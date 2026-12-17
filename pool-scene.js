@@ -17,7 +17,18 @@ export function createPoolScene(canvas){
  const poolLength=110,poolWidth=poolLength*167/2029,monumentHeight=poolLength*555/2029;
  const baseWidth=monumentHeight*55/555,topWidth=baseWidth*.627,pyramidHeight=monumentHeight*55/555,shaftHeight=monumentHeight-pyramidHeight;
  box(230,.8,210,grass,0,-.7,-55);box(poolWidth+8.4,.15,130,path,0,-.18,-35);box(poolWidth+1,.22,112,stone,0,-.12,-36);
- const shader={uniforms:THREE.UniformsUtils.clone(Reflector.ReflectorShader.uniforms),vertexShader:Reflector.ReflectorShader.vertexShader.replace('varying vec4 vUv;','varying vec4 vUv; varying vec2 surfaceUv;').replace('vUv = textureMatrix','surfaceUv = uv; vUv = textureMatrix'),fragmentShader:Reflector.ReflectorShader.fragmentShader.replace('uniform vec3 color;','uniform vec3 color; uniform float time; varying vec2 surfaceUv;').replace('vec4 base = texture2DProj( tDiffuse, vUv );',`
+ const shader={uniforms:THREE.UniformsUtils.clone(Reflector.ReflectorShader.uniforms),vertexShader:Reflector.ReflectorShader.vertexShader.replace('varying vec4 vUv;','varying vec4 vUv; varying vec2 surfaceUv;').replace('vUv = textureMatrix','surfaceUv = uv; vUv = textureMatrix'),fragmentShader:Reflector.ReflectorShader.fragmentShader.replace('uniform vec3 color;',`uniform vec3 color; uniform float time; varying vec2 surfaceUv;
+  float speck(vec2 p) {
+    vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+    q+=dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  float moldNoise(vec2 p) {
+    vec2 cell=floor(p), f=fract(p);
+    f=f*f*(3.0-2.0*f);
+    return mix(mix(speck(cell),speck(cell+vec2(1,0)),f.x),
+               mix(speck(cell+vec2(0,1)),speck(cell+vec2(1,1)),f.x),f.y);
+  }`).replace('vec4 base = texture2DProj( tDiffuse, vUv );',`
   vec4 ripple=vUv;float nearWater=pow(1.0-surfaceUv.y,.75);
   float broad=sin(surfaceUv.x*15.0+surfaceUv.y*61.0-time*.42);
   float swell=sin(surfaceUv.x*7.0-surfaceUv.y*33.0+time*.24);
@@ -34,7 +45,11 @@ export function createPoolScene(canvas){
   float nearWater2=1.0-surfaceUv.y;
   float glint=pow(max(0.0,sin(surfaceUv.x*57.0+surfaceUv.y*341.0-time*.43)*sin(surfaceUv.y*199.0-surfaceUv.x*29.0+time*.31)),18.0);
   float edge=1.0-smoothstep(.0,.012,min(surfaceUv.x,1.0-surfaceUv.x));
-  reflected=mix(reflected,vec3(.10,.23,.29),.045+nearWater2*.20);
+  // Mossy film follows the ripples and collects along the sides.
+  float film=smoothstep(.36,.95,broad*.32+swell*.23+cross*.16+fine*.08
+    +.72*pow(abs(surfaceUv.x*2.0-1.0),4.0));
+  vec3 murk=mix(vec3(.074,.133,.019),vec3(.27,.35,.046),film);
+  reflected=mix(reflected*vec3(.61,.85,.24),murk,.39+.15*nearWater2+.24*film);
   float warmLight=exp(-pow((surfaceUv.x-.46)/.27,2.0));
   float lightStreak=sin(surfaceUv.y*188.0+sin(surfaceUv.x*17.0)*1.4-time*.54);
   float rim=smoothstep(.68,.93,lightStreak)*smoothstep(.10,.86,warmLight);
@@ -44,6 +59,15 @@ export function createPoolScene(canvas){
   float lightness=dot(reflected,vec3(.2126,.7152,.0722));
   float bands=(floor(lightness*7.0)+smoothstep(.28,.76,fract(lightness*7.0)))/7.0;
   reflected+=vec3(bands-lightness)*.17;
+  // Scale the colony pattern to world space so the long pool doesn't stretch it.
+  vec2 patchUV=surfaceUv*vec2(6.0,73.0)+vec2(.042*swell,.026*cross);
+  float textureDetail=moldNoise(patchUV*18.0);
+  float growth=.56*moldNoise(patchUV)+.25*moldNoise(patchUV*3.3)
+    +.13*moldNoise(patchUV*8.0)+.06*textureDetail+.11*film;
+  float softness=max(.012,fwidth(growth)*.66);
+  float cover=smoothstep(.60-softness,.60+softness,growth);
+  vec3 mold=mix(vec3(.38,.46,.09),vec3(.036,.082,.012),smoothstep(.60,.698,growth));
+  reflected=mix(reflected,mold*(.61+.8*textureDetail),cover*.91);
   reflected*=1.0-edge*.12;
   gl_FragColor=vec4(reflected,1.0);`)};shader.uniforms.time={value:0};
  const reflectionSize=innerWidth>1100?1280:768;
@@ -479,7 +503,7 @@ export function createPoolScene(canvas){
    camera.position.set(lookX*2,3.35+lookY,29);
    camera.lookAt(0,4.4,-75);
   }
-  const offset=insideMemorial?(narrow?.16:.09):(narrow?.17:.09);
+  const offset=insideMemorial?(narrow?.16:.09):(narrow?.19:.135);
   camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*offset,innerWidth,innerHeight);
   camera.updateProjectionMatrix();
  }

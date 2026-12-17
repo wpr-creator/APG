@@ -209,3 +209,17 @@ body[data-view="memorial"] .practice-panel:has(#setup:not([hidden])) { width:min
 @media (max-width: 560px) {
   #assigned-lessons { grid-template-columns: 1fr; }
 }
+
+.pool-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  border-left: 4px solid #66732b;
+  background: #e7e9cd;
+  color: #283e20;
+  font: 15px/1.4 var(--sans);
+}
+.pool-notice svg { flex: none; color: #596520; }
+.pool-notice span { display: block; font-size: 14px; }
