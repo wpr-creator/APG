@@ -27,6 +27,7 @@ function doPost(e) {
     const type = body.type || 'exit';
     if (type === 'rotunda-completion') return recordRotundaCompletion_(body);
     if (type === 'pool-score') return recordPoolScore(body);
+    if (type === 'madison-new' || type === 'madison-seen') return madisonReveal_(body);
     if (type === 'hamilton-new' || type === 'hamilton-seen') return hamiltonReveal_(body);
     if (type === 'student-sign-in') return startStudentSession_(body);
     if (type === 'student-sign-out') return endStudentSession_(body.sessionToken);
@@ -846,6 +847,40 @@ const MILESTONE_FACTS_=["retry:cleared","harrison:ten","term:precedent","term:st
   Object.keys(PROMPTS_).flatMap(u=>PROMPTS_[u].map(p=>'prompt:'+u+':'+p))
 );
 
+function madisonReveal_(body) {
+  const student = verifyStudentSession_(body.sessionToken);
+  const empty = () => studentJson_({result:'success', editions:[]});
+  const lock = LockService.getScriptLock();
+  lock.waitLock(8000);
+  try {
+    const sheet = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('APG_CHECK_IN_ROSTER_ID')).getSheetByName('Achievement Progress');
+    if (!sheet || sheet.getLastRow() < 2) return empty();
+    const index = sheet.getRange(2,1,sheet.getLastRow()-1,1).getValues().findIndex(r => r[0] === student.property);
+    if (index < 0) return empty();
+    const cell = sheet.getRange(index+2,5);
+    const state = JSON.parse(cell.getValue());
+    const [score,total] = state.mcqBest?.u1 || [];
+    if(total!==21 || !Number.isFinite(score) || score<=0 || score>total) return empty();
+    const ids = ['mcq-u1-base','mcq-u1-95','mcq-u1-85'];
+    const seen = new Set(state.madisonShown || []);
+    const pending = [1,2,0].filter(i => score*100>=total*[0,90,80][i] && state.earned.includes(ids[i]) && !seen.has(ids[i]));
+    if (!pending.length) return empty();
+    const lease = state.madisonOffer;
+    if (body.type === 'madison-seen') {
+      if (!lease || lease.key !== body.key) return empty();
+      for (const i of lease.editions) if (pending.includes(i)) seen.add(ids[i]);
+      state.madisonShown = Array.from(seen);
+      delete state.madisonOffer;
+    } else {
+      if (lease && lease.until > Date.now()) return empty();
+      state.madisonOffer = {key:Utilities.getUuid(), editions:pending, until:Date.now()+90000};
+    }
+    cell.setValue(JSON.stringify(state));
+    SpreadsheetApp.flush();
+    return state.madisonOffer ? studentJson_({result:'success', editions:pending, key:state.madisonOffer.key}) : empty();
+  } finally { lock.releaseLock(); }
+}
+
 function hamiltonReveal_(body) {
   const student = verifyStudentSession_(body.sessionToken);
   const empty = () => studentJson_({result:'success', editions:[]});
@@ -858,6 +893,7 @@ function hamiltonReveal_(body) {
     if (index < 0) return empty();
     const cell = sheet.getRange(index+2,5);
     const state = JSON.parse(cell.getValue());
+    if (!(state.unit2Final?.mcq > 0) || (student.period === '2B' && Date.now() < Date.parse('2026-12-17T12:45:00-08:00'))) return empty();
     const ids = ['hamilton-historical','hamilton-treasury-green','hamilton-lmm'];
     const seen = new Set(state.hamiltonShown || []);
     const pending = [1,2,0].filter(i => state.earned.includes(ids[i]) && !seen.has(ids[i]));

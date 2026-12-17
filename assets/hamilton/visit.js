@@ -1,5 +1,5 @@
 import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity'
-import {celebrate} from './reveal.js'
+import {celebrate} from './reveal.js?v=two'
 
 let popup, version=0
 async function visit(){
@@ -18,15 +18,21 @@ async function visit(){
     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}))
   }
   if(!current()||document.hidden)return
-  const offer=await send('hamilton-new')
+  for(const family of ['madison','hamilton']){
+  if(!current()||document.hidden)return
+  const offer=await send(family+'-new')
+  if(!offer?.key)continue
   if(!current()||!offer?.key||!offer.editions?.length||document.hidden)return
   let done=false
   const seen=()=>{
     if(done||!current())return
     done=true
-    send('hamilton-seen',offer.key).catch(()=>{done=false})
+    send(family+'-seen',offer.key).catch(()=>{done=false})
   }
-  popup=celebrate(offer.editions,seen)
+  popup=celebrate(offer.editions,seen,family==='madison')
+  if(!popup)return
+  await new Promise(resolve=>popup.addEventListener('close',resolve,{once:true}))
+  }
 }
 function start(){visit().catch(()=>{})}
 window.addEventListener('apg-student-session',start)
