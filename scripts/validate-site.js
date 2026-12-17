@@ -64,8 +64,8 @@ function validatePresidentialTerms() {
   if (renderedCardCount !== 47) errors.push('Presidential Library must render all 47 numbered presidencies.');
 }
 
-function validatePresidentialYearbookAssignments() {
-  for (const file of ['presidential-yearbook-assignments.js','rotunda-first-names.json']) {
+function validatePublicDataBoundaries() {
+  for (const file of ['presidential-yearbook-assignments.js','presidential-yearbook-reveal.js','presidential-yearbook.html','rotunda-first-names.json']) {
     if (fs.existsSync(path.join(root,file))) errors.push('Private data file found in build: '+file);
   }
   for (const file of ['ap-tools.html','course-tools.html','app.js','index-app.js']) {
@@ -154,8 +154,6 @@ function validateAccessibilityAndHygiene() {
 
   const assetBudgets = {
     'images/ap-government-social-card-2026.png': 1000000,
-    'assets/assignments/presidential-yearbook-color-example.png': 1900000,
-    'assets/assignments/presidential-yearbook-word-example.png': 1650000
   };
   Object.entries(assetBudgets).forEach(function ([name, maximum]) {
     const file = path.join(root, name);
@@ -174,13 +172,10 @@ function validateSharedCourseExperience() {
     'agenda.js',
     'presidential-library.html',
     'presidential-library.js',
-    'presidential-yearbook.html',
     'civic-selfie.html',
     'extensions.html',
     'assets/presidents/president-facts.json',
     'assets/assignments/civic-selfie-example.png',
-    'assets/assignments/presidential-yearbook-color-example.png',
-    'assets/assignments/presidential-yearbook-word-example.png'
   ];
   requiredFiles.forEach(function (file) {
     if (!fs.existsSync(path.join(root, file))) errors.push('Missing shared GOV/APG experience: ' + file);
@@ -682,7 +677,7 @@ function validateSharedCourseExperience() {
     '0.6 — The Court Is in Session',
     'Join Google Classroom, bookmark the course website, and join AP Classroom',
     'Complete the signed syllabus, Self-Guided Tour, and Civic Selfie',
-    'Complete The Presidential Yearbook',
+    'Explore the Presidential Library',
     'AP APPENDUM STUDY GUIDE',
     'AP ADDENDUM TEST',
     'CIVICS FIELD GUIDE TEST',
@@ -1817,7 +1812,7 @@ walk(root);
 validateJavaScript();
 validateJson();
 validatePresidentialTerms();
-validatePresidentialYearbookAssignments();
+validatePublicDataBoundaries();
 validateLocalReferences();
 validateSocialMetadata();
 validateAccessibilityAndHygiene();

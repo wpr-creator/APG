@@ -149,11 +149,6 @@ families as WOFF2 files from `assets/fonts/`, with `font-display:swap`. Original
 licenses and source details are included there. Main site styles no longer request
 these families from Google Fonts; exported slide decks retain their own styling.
 
-Three large illustration examples use WebP picture sources with original PNG
-fallbacks: 5,611,110 original bytes versus 1,315,200 WebP bytes (about 77% smaller).
-The yearbook examples reserve image dimensions and load lazily. Original asset
-URLs remain intact. This is an asset-size measurement, not a page-speed benchmark.
-
 `course-finish.css` coordinates older reference-page styling, search filters, and
 unit accents. `reader-editorial.css` adds small decorative document/case engravings
 on wide screens. All 30 readers load `reader-print.css` last for print layout;

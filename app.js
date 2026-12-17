@@ -2356,9 +2356,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       if (local) {
         const preview = JSON.parse(local);
         const previewAssignmentUrls = { ...(preview.assignmentUrls || {}) };
-        if (previewAssignmentUrls["presidential-yearbook"] === "#presidents") {
-          delete previewAssignmentUrls["presidential-yearbook"];
-        }
         siteContent = {
           ...siteContent,
           ...preview,

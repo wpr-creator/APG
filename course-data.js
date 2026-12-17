@@ -9,7 +9,7 @@ window.COURSE_DATA = {
         ["0.2 — Read the Fine Print", "How will this class work?", "Course launch", "Review the syllabus and classroom expectations, then learn how to navigate course resources.", "Complete the signed syllabus, Self-Guided Tour, and Civic Selfie"],
         ["0.3 — Pack Your Field Guides", "What do I already believe and know about government?", "Course launch", "Complete the PEW Political Typology, reflect on the result, and review the course outline.", "Complete Between the Lines"],
         ["0.4 — Government Takes the Stage", "How does American government look when it moves from the page to the screen?", "Course launch", "Complete the Civics Field Guide, then connect civic ideas to institutions, power, and participation through Mr. Smith Goes to Washington.", "Complete the Civics Field Guide and Mr. Smith Goes to Washington Extension"],
-        ["0.5 — Portrait Day", "What can presidents reveal about American government?", "Prepares for Gov 12.4.4", "Explore the presidency through research, art, and a shared classroom display.", "Complete The Presidential Yearbook"],
+        ["0.5 — Portrait Day", "What can presidents reveal about American government?", "Prepares for Gov 12.4.4", "Explore the presidency through research, art, and a shared classroom display.", "Explore the Presidential Library"],
         ["0.6 — The Court Is in Session", "How do AP Government students turn evidence into an argument?", "AP skills baseline", "Organize the AP course tools you will use throughout the year, then make a claim supported by specific evidence.", "Complete the AP Appendum Study Guide and Prove Your Case"]
       ],
       resources: [
@@ -27,7 +27,6 @@ window.COURSE_DATA = {
         { id: "civics-field-guide", lesson: "0.4 — GOVERNMENT TAKES THE STAGE", title: "CIVICS FIELD GUIDE", note: "WORKSHEET", url: "https://docs.google.com/document/d/1-xEhsGyKlaDogaCCvOtJV70IyeqFgpSwPo2H_wqkoOI/edit?tab=t.0", category: "assignment" },
         { id: "u0-04-slides", lesson: "0.4 — GOVERNMENT TAKES THE STAGE", title: "0.4 LESSON SLIDES", note: "SLIDE REVIEW", category: "guided-notes", url: "slides/unit-0/lesson-04/" },
         { id: "mr-smith-extension", lesson: "ASSESSMENTS", title: "MR. SMITH GOES TO WASHINGTON EXTENSION", status: "SEE MR. ROGERS", url: "" },
-        { id: "presidential-yearbook", lesson: "0.5 — PORTRAIT DAY", title: "THE PRESIDENTIAL YEARBOOK", url: "presidential-yearbook.html", category: "assignment" },
         { id: "presidential-library", lesson: "0.5 — PORTRAIT DAY", title: "PRESIDENTIAL LIBRARY", url: "#presidents" },
         { id: "u0-05-slides", lesson: "0.5 — PORTRAIT DAY", title: "0.5 LESSON SLIDES", note: "SLIDE REVIEW", category: "guided-notes", url: "slides/unit-0/lesson-05/" },
         { id: "civics-field-test", lesson: "ASSESSMENTS", title: "CIVICS FIELD GUIDE TEST", status: "SEE MR. ROGERS", url: "" },

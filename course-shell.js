@@ -30,7 +30,7 @@
     const existingBack = Array.from(document.querySelectorAll("a[href]")).find(a => /#gov-[0-5]/.test(a.href));
     const unitMatch = (existingBack?.href || location.pathname).match(/(?:#gov-|unit)([0-5])/);
     let unit = unitMatch ? "gov-" + unitMatch[1] : "";
-    if (!unit && /prove-your-case|presidential-yearbook|civic-selfie/.test(location.pathname)) unit = "gov-0";
+    if (!unit && /prove-your-case|civic-selfie/.test(location.pathname)) unit = "gov-0";
     if (!unit && /history-/.test(location.pathname)) unit = "gov-1";
     let lesson = "";
     try {
