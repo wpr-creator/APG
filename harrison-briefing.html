@@ -7,8 +7,8 @@
   <title>Recall with President Harrison · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete">
-  <link rel="stylesheet" href="harrison-briefing.css?v=woodcut-1">
-  <script type="module" src="harrison-briefing.js?v=woodcut-1"></script>
+  <link rel="stylesheet" href="harrison-briefing.css?v=topics1">
+  <script type="module" src="harrison-briefing.js?v=topics1"></script>
 <link rel="stylesheet" href="course-header.css?v=resource-lessons"><script defer src="course-data.js?v=unit-menu"></script><script defer src="course-header.js?v=resource-lessons"></script></head>
 <body>
   <a class="skip" href="#main">Skip to recall</a>
@@ -24,6 +24,15 @@
         <div id="unit-picker" aria-label="Units" role="group"></div>
         <div id="lesson-picker" aria-label="Lessons" role="group"></div>
       </dialog>
+      <dialog id="topic-progress" aria-labelledby="topic-title">
+        <form method="dialog"><button aria-label="Close topic progress">×</button></form>
+        <h2 id="topic-title"></h2>
+        <p></p>
+        <table>
+          <thead><tr><th>AP topic</th><th>Correct</th><th>Missed</th><th>Untried</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </dialog>
     </aside>
     <p id="recall-status" role="status">Loading practice…</p>
     <section class="scene" aria-label="Recall with President William Henry Harrison" hidden>
@@ -35,7 +44,7 @@
           <h2 id="question" tabindex="-1"></h2>
         </div>
         <div class="answers">
-          <div class="folio"><span>Your answer</span><span id="tally"></span></div>
+          <div class="folio"><button id="topics" aria-haspopup="dialog">AP topic progress ↗</button><span id="tally"></span></div>
           <div id="choices" role="group" aria-labelledby="question"></div>
           <div class="reply">
             <p id="feedback" role="status"></p>

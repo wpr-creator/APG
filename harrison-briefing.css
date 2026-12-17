@@ -91,3 +91,14 @@ body .resource-lesson-return a{min-height:32px}
  #next{padding:5px 0}
  .reply{min-height:19%;gap:2px}
 }
+
+#topics{padding:0;text-decoration:underline;text-underline-offset:3px}
+#topic-progress{margin:auto;width:min(620px,96vw);max-height:85dvh;padding:clamp(10px,3vw,24px);border:4px double #342314;background:#ffebbe;color:#24170e}
+#topic-progress::backdrop{background:#0d1814aa}
+#topic-progress form{float:right;font-size:26px}
+#topic-progress h2{font:600 26px/1.1 Newsreader,Georgia,serif}
+#topic-progress p{margin:8px 0 16px}
+#topic-progress table{width:100%;border-collapse:collapse;font-size:clamp(11px,2.9vw,14px)}
+#topic-progress :is(th,td){padding:8px 3px;text-align:center;border-bottom:1px solid #5224}
+#topic-progress th:first-child{text-align:left}
+#topic-progress thead{color:#11443b}

@@ -1,0 +1,2550 @@
+{
+  "topics": {
+    "1.1": "Democratic ideals",
+    "1.2": "Models of democracy",
+    "1.3": "Government power and individual rights",
+    "1.4": "Articles of Confederation",
+    "1.5": "Ratification",
+    "1.6": "Principles of American government",
+    "1.7": "State and federal relations",
+    "1.8": "Constitutional interpretations of federalism",
+    "1.9": "Federalism in action",
+    "2.1": "House and Senate",
+    "2.2": "Congressional structure and procedures",
+    "2.3": "Congressional behavior",
+    "2.4": "Presidential roles and powers",
+    "2.5": "Checks on the presidency",
+    "2.6": "Expansion of presidential power",
+    "2.7": "Presidential communication",
+    "2.8": "Judicial branch",
+    "2.9": "Role of the courts",
+    "2.10": "Court in action",
+    "2.11": "Checks on the courts",
+    "2.12": "Bureaucracy",
+    "2.13": "Rulemaking and discretion",
+    "2.14": "Bureaucratic accountability",
+    "2.15": "Policy and the branches"
+  },
+  "lessons": {
+    "1.1": {
+      "originalTopics": {
+        "10j8zf9": "1.1",
+        "1x0trlw": "1.1",
+        "wqxi1w": "1.1",
+        "1ltdl1k": "1.1",
+        "1s32ym3": "1.1",
+        "1sgzclz": "1.1",
+        "14oi31l": "1.1",
+        "f5h0ep": "1.1",
+        "2gx0ad": "1.1",
+        "xcd6sa": "1.1",
+        "1igqhtg": "1.1",
+        "11xunl8": "1.1",
+        "1mlkozj": "1.1",
+        "1sqs0lb": "1.1",
+        "1vowmqy": "1.1",
+        "1txyaps": "1.1"
+      },
+      "cards": [
+        {
+          "topic": "1.1",
+          "prompt": "Which idea says a person has liberty even before a government exists?",
+          "correct": "Natural rights",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "People accept common rules in exchange for protection. What agreement have they made?",
+          "correct": "Social contract",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "An unpopular ruler loses office when the people withdraw their support. Which principle puts final authority in their hands?",
+          "correct": "Popular sovereignty",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "A governor must follow legal limits even during a crisis. Which ideal is at work?",
+          "correct": "Limited government",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "A king says that liberty is a gift he can take back. Which idea challenges him?",
+          "correct": "Natural rights",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which theory explains why people give officials power in return for protection?",
+          "correct": "Social contract",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "A constitution begins with the people granting authority. Which principle explains the opening?",
+          "correct": "Popular sovereignty",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "A law blocks officials from punishing critics for lawful speech. What does it show about power?",
+          "correct": "Limited government",
+          "choices": [
+            "Natural rights",
+            "Social contract",
+            "Popular sovereignty",
+            "Limited government"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which text builds a case for independence by listing abuses by a king?",
+          "correct": "Declaration of Independence",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which text gives Congress specific powers in Article I?",
+          "correct": "Constitution",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which speech asked Americans to preserve government “of the people” during the Civil War?",
+          "correct": "Gettysburg Address",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which first national charter left most governing power with the states?",
+          "correct": "Articles of Confederation",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which document says people may alter or abolish a government that destroys their rights?",
+          "correct": "Declaration of Independence",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which text creates three national branches and sets limits on each?",
+          "correct": "Constitution",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which text ties the sacrifices at a battlefield to a new birth of freedom?",
+          "correct": "Gettysburg Address",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which founding document describes the pursuit of happiness as a right?",
+          "correct": "Declaration of Independence",
+          "choices": [
+            "Declaration of Independence",
+            "Constitution",
+            "Gettysburg Address",
+            "Articles of Confederation"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Citizens authorize a new charter by approving it. What gives the charter legitimacy?",
+          "correct": "Consent of the governed",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Voters send a council member to make decisions for their town. Which ideal does that illustrate?",
+          "correct": "Republicanism",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which ideal challenges the claim that some people are born with more human worth than others?",
+          "correct": "Equality",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "A mayor faces the same penalties as anyone else for breaking the law. Which principle applies?",
+          "correct": "Rule of law",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "What did the colonists say Britain lacked when it taxed them without representation?",
+          "correct": "Consent of the governed",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which ideal lets people govern through representatives across a large territory?",
+          "correct": "Republicanism",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Which ideal in the Declaration did slavery most directly contradict?",
+          "correct": "Equality",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        },
+        {
+          "topic": "1.1",
+          "prompt": "Officials must obey the laws they enforce. What principle says so?",
+          "correct": "Rule of law",
+          "choices": [
+            "Consent of the governed",
+            "Republicanism",
+            "Equality",
+            "Rule of law"
+          ]
+        }
+      ]
+    },
+    "1.2": {
+      "originalTopics": {
+        "c008db": "1.2",
+        "kh42eu": "1.2",
+        "uygozc": "1.2",
+        "1qe5btg": "1.2",
+        "3p92so": "1.2",
+        "z04rmh": "1.2",
+        "17a9ewy": "1.3",
+        "gtovtf": "1.3",
+        "1ijj0f2": "1.3",
+        "1d6dcbd": "1.3",
+        "1f78pe3": "1.3",
+        "1imu246": "1.3"
+      },
+      "cards": [
+        {
+          "topic": "1.2",
+          "prompt": "Thousands of residents speak at neighborhood meetings. Which democratic model stresses their direct involvement?",
+          "correct": "Participatory",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Competing unions and employers negotiate a wage proposal. Which model best explains who has influence?",
+          "correct": "Pluralist",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A handful of wealthy donors decide which plans get a hearing. Which model fits?",
+          "correct": "Elite",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Many residents gather signatures to demand a hearing. Which model stresses their involvement?",
+          "correct": "Participatory",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A farm coalition and a water district lobby for different drought rules. Which model fits?",
+          "correct": "Pluralist",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A few business executives set the agenda before public discussion begins. Which model fits?",
+          "correct": "Elite",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Many residents help draft a city budget. Which model emphasizes their involvement?",
+          "correct": "Participatory",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "No group gets everything it wants in a bargain among organized interests. Which model fits?",
+          "correct": "Pluralist",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Voters can choose candidates, but a tiny circle of donors shapes the field. Which model fits?",
+          "correct": "Elite",
+          "choices": [
+            "Participatory",
+            "Pluralist",
+            "Elite",
+            "Direct"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Voters make the final decision on a tax measure themselves. Which form of decision making is this?",
+          "correct": "Direct democracy",
+          "choices": [
+            "Direct democracy",
+            "Representative democracy",
+            "Monarchy",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Voters choose legislators who decide the tax rate. What type of democracy is this?",
+          "correct": "Representative democracy",
+          "choices": [
+            "Direct democracy",
+            "Representative democracy",
+            "Monarchy",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What system lets citizens replace lawmakers without voting on every bill?",
+          "correct": "Representative democracy",
+          "choices": [
+            "Direct democracy",
+            "Representative democracy",
+            "Monarchy",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A town meeting lets residents enact an ordinance themselves. What form of rule is that?",
+          "correct": "Direct democracy",
+          "choices": [
+            "Direct democracy",
+            "Representative democracy",
+            "Monarchy",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Residents gather signatures asking the council for a dog park. Which tool are they using?",
+          "correct": "A petition",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Which event lets voters hold their representative accountable by replacing her?",
+          "correct": "An election",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A trade association meets lawmakers to explain its preferred tax rule. What is it doing?",
+          "correct": "Lobbying",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A law goes to voters for a final yes or no. What is this called?",
+          "correct": "A referendum",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What can neighbors sign together to press an official for action?",
+          "correct": "A petition",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A group sends experts to persuade a senator’s staff. Which route to influence is this?",
+          "correct": "Lobbying",
+          "choices": [
+            "A petition",
+            "An election",
+            "Lobbying",
+            "A referendum"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Which feature matters most to a participatory democrat judging a public meeting?",
+          "correct": "Broad participation",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What feature of competing advocacy groups would a pluralist emphasize?",
+          "correct": "Organized competition",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What would elite theory predict when only a few families own the major news outlets?",
+          "correct": "Concentrated influence",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A town offers childcare and evening meetings so more residents can attend. What does that encourage?",
+          "correct": "Broad participation",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "Rival coalitions bring different proposals to a hearing. Which feature of pluralism is visible?",
+          "correct": "Organized competition",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A board hears only its largest donors. Which pattern would an elite theorist notice?",
+          "correct": "Concentrated influence",
+          "choices": [
+            "Broad participation",
+            "Organized competition",
+            "Concentrated influence",
+            "Equal state representation"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What resource does paid leave for civic meetings give workers?",
+          "correct": "Time to attend",
+          "choices": [
+            "Time to attend",
+            "Competition among groups",
+            "Power held by a few",
+            "Distance from voters"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "What makes it harder for a single lobby to dominate in the pluralist model?",
+          "correct": "Competition among groups",
+          "choices": [
+            "Time to attend",
+            "Competition among groups",
+            "Power held by a few",
+            "Distance from voters"
+          ]
+        },
+        {
+          "topic": "1.2",
+          "prompt": "A national official rarely visits remote towns. What problem of representation does this illustrate?",
+          "correct": "Distance from voters",
+          "choices": [
+            "Time to attend",
+            "Competition among groups",
+            "Power held by a few",
+            "Distance from voters"
+          ]
+        }
+      ]
+    },
+    "1.3": {
+      "originalTopics": {
+        "begrdm": "1.4",
+        "bszu24": "1.4",
+        "rhjh4m": "1.3",
+        "njgef9": "1.3",
+        "dvg1lz": "1.3",
+        "ezuq9c": "1.3",
+        "111w13g": "1.4",
+        "111edjp": "1.4",
+        "1eabjoe": "1.4",
+        "1tmui8a": "1.4",
+        "2pspbq": "1.4",
+        "1bvtt1y": "1.4"
+      },
+      "cards": [
+        {
+          "topic": "1.4",
+          "prompt": "Under the Articles, how could Congress seek help paying war debts?",
+          "correct": "Request money from states",
+          "choices": [
+            "Request money from states",
+            "Tax people directly",
+            "Veto state laws",
+            "Appoint a president"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "Which new revenue power gave Congress a more dependable way to pay national debts?",
+          "correct": "Tax people directly",
+          "choices": [
+            "Request money from states",
+            "Tax people directly",
+            "Veto state laws",
+            "Appoint a president"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "States ignore requests for money. What power under the Constitution lets Congress bypass that problem?",
+          "correct": "Tax people directly",
+          "choices": [
+            "Request money from states",
+            "Tax people directly",
+            "Veto state laws",
+            "Appoint a president"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "Which uprising over debt and taxes exposed the weakness of the Confederation?",
+          "correct": "Shays’ Rebellion",
+          "choices": [
+            "Shays’ Rebellion",
+            "The Great Compromise",
+            "Ratification",
+            "The Bill of Rights"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "Which event in Massachusetts helped convince leaders to strengthen the national government?",
+          "correct": "Shays’ Rebellion",
+          "choices": [
+            "Shays’ Rebellion",
+            "The Great Compromise",
+            "Ratification",
+            "The Bill of Rights"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "Independent states keep most power and delegate a few tasks to a common body. What have they formed?",
+          "correct": "A confederation",
+          "choices": [
+            "A confederation",
+            "A unitary system",
+            "A monarchy",
+            "A direct democracy"
+          ]
+        },
+        {
+          "topic": "1.4",
+          "prompt": "Which system under the Articles made national action depend heavily on state cooperation?",
+          "correct": "A confederation",
+          "choices": [
+            "A confederation",
+            "A unitary system",
+            "A monarchy",
+            "A direct democracy"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Under the Great Compromise, where did states with more people get more seats?",
+          "correct": "House of Representatives",
+          "choices": [
+            "House of Representatives",
+            "Senate",
+            "Both chambers equally",
+            "Neither chamber"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Where did small states secure equal representation at the Convention?",
+          "correct": "Senate",
+          "choices": [
+            "House of Representatives",
+            "Senate",
+            "Both chambers equally",
+            "Neither chamber"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which chamber’s seat totals were affected by the Three-Fifths Compromise?",
+          "correct": "House of Representatives",
+          "choices": [
+            "House of Representatives",
+            "Senate",
+            "Both chambers equally",
+            "Neither chamber"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which chamber gave Delaware the same number of votes as Virginia?",
+          "correct": "Senate",
+          "choices": [
+            "House of Representatives",
+            "Senate",
+            "Both chambers equally",
+            "Neither chamber"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which agreement combined population and state equality in one legislature?",
+          "correct": "Great Compromise",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which compromise increased slaveholding states’ representation without giving enslaved people a vote?",
+          "correct": "Three-Fifths Compromise",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "What addition helped satisfy demands for written protections of individual liberty?",
+          "correct": "Bill of Rights",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Where would you look for the procedure to change the Constitution?",
+          "correct": "Article V",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which compromise settled the conflict between large and small states over representation?",
+          "correct": "Great Compromise",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "Which set of amendments answered Anti-Federalist concerns about individual rights?",
+          "correct": "Bill of Rights",
+          "choices": [
+            "Great Compromise",
+            "Three-Fifths Compromise",
+            "Bill of Rights",
+            "Article V"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "How many state conventions had to agree for the Constitution to take effect among ratifying states?",
+          "correct": "Nine states",
+          "choices": [
+            "Nine states",
+            "All thirteen states",
+            "Two-thirds of each house",
+            "Three-fourths of states"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "What vote must Congress reach to propose an amendment under Article V?",
+          "correct": "Two-thirds of each house",
+          "choices": [
+            "Nine states",
+            "All thirteen states",
+            "Two-thirds of each house",
+            "Three-fourths of states"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "What share of states must ratify an amendment today?",
+          "correct": "Three-fourths of states",
+          "choices": [
+            "Nine states",
+            "All thirteen states",
+            "Two-thirds of each house",
+            "Three-fourths of states"
+          ]
+        },
+        {
+          "topic": "1.5",
+          "prompt": "How many states had to agree to amend the Articles when there were thirteen states?",
+          "correct": "All thirteen states",
+          "choices": [
+            "Nine states",
+            "All thirteen states",
+            "Two-thirds of each house",
+            "Three-fourths of states"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which essay argues that a large republic makes a majority faction harder to form?",
+          "correct": "Federalist No. 10",
+          "choices": [
+            "Federalist No. 10",
+            "Brutus No. 1",
+            "Federalist No. 51",
+            "Federalist No. 70"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which essay warns that a large republic puts representatives too far from the public?",
+          "correct": "Brutus No. 1",
+          "choices": [
+            "Federalist No. 10",
+            "Brutus No. 1",
+            "Federalist No. 51",
+            "Federalist No. 70"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which essay favors controlling the effects of factions while preserving liberty?",
+          "correct": "Federalist No. 10",
+          "choices": [
+            "Federalist No. 10",
+            "Brutus No. 1",
+            "Federalist No. 51",
+            "Federalist No. 70"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which essay worries that broad national powers could swallow state authority?",
+          "correct": "Brutus No. 1",
+          "choices": [
+            "Federalist No. 10",
+            "Brutus No. 1",
+            "Federalist No. 51",
+            "Federalist No. 70"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which group campaigned for ratification of the new Constitution?",
+          "correct": "Federalists",
+          "choices": [
+            "Federalists",
+            "Anti-Federalists",
+            "Loyalists",
+            "British ministers"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Which group demanded stronger safeguards against the proposed national government?",
+          "correct": "Anti-Federalists",
+          "choices": [
+            "Federalists",
+            "Anti-Federalists",
+            "Loyalists",
+            "British ministers"
+          ]
+        },
+        {
+          "topic": "1.3",
+          "prompt": "Who argued that a stronger national government could solve problems under the Articles?",
+          "correct": "Federalists",
+          "choices": [
+            "Federalists",
+            "Anti-Federalists",
+            "Loyalists",
+            "British ministers"
+          ]
+        }
+      ]
+    },
+    "1.4": {
+      "originalTopics": {
+        "b6rw6j": "1.6",
+        "kcst4i": "1.6",
+        "1cvwzd1": "1.6",
+        "1u0taxi": "1.6",
+        "1973vca": "1.6",
+        "b57avs": "1.6",
+        "1bkqdfe": "1.6",
+        "1ovtalx": "1.6",
+        "ipgv5e": "1.6",
+        "o3n9nw": "1.6",
+        "1uitudw": "1.6",
+        "c9sb09": "1.6"
+      },
+      "cards": [
+        {
+          "topic": "1.6",
+          "prompt": "Congress writes a law, the president carries it out, and courts interpret it. What divides those jobs?",
+          "correct": "Separation of powers",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "The Senate votes down a president’s choice for ambassador. Which principle is at work?",
+          "correct": "Checks and balances",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A state and the national government both collect taxes. What divides power between these levels?",
+          "correct": "Federalism",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Why do different branches have different primary jobs? Name the principle.",
+          "correct": "Separation of powers",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A president rejects a bill passed by Congress. What system lets one branch restrain another?",
+          "correct": "Checks and balances",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Congress overrides a veto. What constitutional principle does that demonstrate?",
+          "correct": "Checks and balances",
+          "choices": [
+            "Separation of powers",
+            "Checks and balances",
+            "Federalism",
+            "Popular sovereignty"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which federal branch can change the text of a statute after a court interprets it?",
+          "correct": "Legislative",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which branch usually directs agencies as they put laws into action?",
+          "correct": "Executive",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which branch resolves disputes over what a law means in a court case?",
+          "correct": "Judicial",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which branch can investigate whether a department spent money as directed?",
+          "correct": "Legislative",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which branch can negotiate a treaty before the Senate weighs in?",
+          "correct": "Executive",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which branch can set aside an executive action in a constitutional case?",
+          "correct": "Judicial",
+          "choices": [
+            "Legislative",
+            "Executive",
+            "Judicial",
+            "State"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which essay explains why “ambition must be made to counteract ambition”?",
+          "correct": "Federalist No. 51",
+          "choices": [
+            "Federalist No. 51",
+            "Federalist No. 10",
+            "Federalist No. 70",
+            "Brutus No. 1"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which essay asks why government would be needed if people were angels?",
+          "correct": "Federalist No. 51",
+          "choices": [
+            "Federalist No. 51",
+            "Federalist No. 10",
+            "Federalist No. 70",
+            "Brutus No. 1"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which essay focuses on competing factions within an extended republic?",
+          "correct": "Federalist No. 10",
+          "choices": [
+            "Federalist No. 51",
+            "Federalist No. 10",
+            "Federalist No. 70",
+            "Brutus No. 1"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "What can the president use to return an entire bill with objections?",
+          "correct": "Veto",
+          "choices": [
+            "Veto",
+            "Judicial review",
+            "Confirmation",
+            "Override"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "What allows a court to reject a statute that conflicts with the Constitution?",
+          "correct": "Judicial review",
+          "choices": [
+            "Veto",
+            "Judicial review",
+            "Confirmation",
+            "Override"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Which process gives the Senate a say in who serves on the Supreme Court?",
+          "correct": "Confirmation",
+          "choices": [
+            "Veto",
+            "Judicial review",
+            "Confirmation",
+            "Override"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "What can two-thirds of those voting in each chamber accomplish after a regular veto?",
+          "correct": "Override",
+          "choices": [
+            "Veto",
+            "Judicial review",
+            "Confirmation",
+            "Override"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "What step follows a president’s nomination before a new justice takes office?",
+          "correct": "Confirmation",
+          "choices": [
+            "Veto",
+            "Judicial review",
+            "Confirmation",
+            "Override"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Advocates who lose in Congress may challenge a law in court. What does divided authority give them?",
+          "correct": "More access points",
+          "choices": [
+            "More access points",
+            "Fewer veto points",
+            "One center of power",
+            "Automatic passage"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A group can petition lawmakers and also submit comments to an agency. What explains these options?",
+          "correct": "More access points",
+          "choices": [
+            "More access points",
+            "Fewer veto points",
+            "One center of power",
+            "Automatic passage"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A developer will pay more under a proposed building code. What is its role in the policy debate?",
+          "correct": "A stakeholder",
+          "choices": [
+            "A stakeholder",
+            "A hearing officer",
+            "A committee chair",
+            "A regulator"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "What do we call a person or group affected by a policy decision?",
+          "correct": "A stakeholder",
+          "choices": [
+            "A stakeholder",
+            "A hearing officer",
+            "A committee chair",
+            "A regulator"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Neither side will compromise, and the bill stalls indefinitely. What is that outcome called?",
+          "correct": "Gridlock",
+          "choices": [
+            "Gridlock",
+            "Ratification",
+            "Judicial review",
+            "Delegation"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "Congress assigns an agency the job of setting safety standards. Which action is this?",
+          "correct": "Delegation",
+          "choices": [
+            "Gridlock",
+            "Ratification",
+            "Judicial review",
+            "Delegation"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A president and Congress repeatedly block each other’s plans. What risk of divided power does this show?",
+          "correct": "Gridlock",
+          "choices": [
+            "Gridlock",
+            "Ratification",
+            "Judicial review",
+            "Delegation"
+          ]
+        },
+        {
+          "topic": "1.6",
+          "prompt": "A business asks a court to consider whether a law violates its rights. What power could the court use?",
+          "correct": "Judicial review",
+          "choices": [
+            "Gridlock",
+            "Ratification",
+            "Judicial review",
+            "Delegation"
+          ]
+        }
+      ]
+    },
+    "1.5": {
+      "originalTopics": {
+        "ckdy3e": "1.7",
+        "1qe09xi": "1.7",
+        "1c1l862": "1.7",
+        "13hq7ro": "1.8",
+        "8i11g5": "1.7",
+        "w7a6iv": "1.7",
+        "17w5nk3": "1.7",
+        "1mrlsyh": "1.7",
+        "5yz8zs": "1.8",
+        "lgd2j7": "1.8",
+        "1b2vher": "1.7",
+        "poqtxk": "1.9"
+      },
+      "cards": [
+        {
+          "topic": "1.7",
+          "prompt": "Congress has a written power to coin money. Which label describes a power listed in the Constitution?",
+          "correct": "Enumerated",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "Congress creates a bank to carry out its taxing and borrowing powers. What type of power supports the bank?",
+          "correct": "Implied",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "A state sets the rules for getting a driver’s license. What kind of state power is this?",
+          "correct": "Reserved",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "States and the national government can both borrow money. What kind of power is shared?",
+          "correct": "Concurrent",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "States organize their city governments. Which category usually covers that decision?",
+          "correct": "Reserved",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "Both levels can establish courts. What term means a power held by both?",
+          "correct": "Concurrent",
+          "choices": [
+            "Enumerated",
+            "Implied",
+            "Reserved",
+            "Concurrent"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "Which institution illustrates the federal feature of equal state votes in Congress?",
+          "correct": "Senate",
+          "choices": [
+            "Senate",
+            "House",
+            "President",
+            "Supreme Court"
+          ]
+        },
+        {
+          "topic": "1.7",
+          "prompt": "Which chamber illustrates the national feature of representation by population?",
+          "correct": "House",
+          "choices": [
+            "Senate",
+            "House",
+            "President",
+            "Supreme Court"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "In which case did the Court reject a state tax on a national bank?",
+          "correct": "McCulloch v. Maryland",
+          "choices": [
+            "McCulloch v. Maryland",
+            "United States v. Lopez",
+            "Marbury v. Madison",
+            "Baker v. Carr"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which case limited Congress’s attempt to ban guns near schools under its commerce power?",
+          "correct": "United States v. Lopez",
+          "choices": [
+            "McCulloch v. Maryland",
+            "United States v. Lopez",
+            "Marbury v. Madison",
+            "Baker v. Carr"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which decision allowed Congress to choose an appropriate means to carry out its listed powers?",
+          "correct": "McCulloch v. Maryland",
+          "choices": [
+            "McCulloch v. Maryland",
+            "United States v. Lopez",
+            "Marbury v. Madison",
+            "Baker v. Carr"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which decision rejected the argument that a local activity’s indirect economic effects were enough?",
+          "correct": "United States v. Lopez",
+          "choices": [
+            "McCulloch v. Maryland",
+            "United States v. Lopez",
+            "Marbury v. Madison",
+            "Baker v. Carr"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which clause gives Congress authority over trade between states?",
+          "correct": "Commerce Clause",
+          "choices": [
+            "Commerce Clause",
+            "Supremacy Clause",
+            "Necessary and Proper Clause",
+            "Tenth Amendment"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which clause resolved the conflict between Maryland’s tax and the national bank?",
+          "correct": "Supremacy Clause",
+          "choices": [
+            "Commerce Clause",
+            "Supremacy Clause",
+            "Necessary and Proper Clause",
+            "Tenth Amendment"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which clause supported creating the bank even though the Constitution never lists a bank?",
+          "correct": "Necessary and Proper Clause",
+          "choices": [
+            "Commerce Clause",
+            "Supremacy Clause",
+            "Necessary and Proper Clause",
+            "Tenth Amendment"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "Which amendment leaves undelegated powers to states or the people unless prohibited?",
+          "correct": "Tenth Amendment",
+          "choices": [
+            "Commerce Clause",
+            "Supremacy Clause",
+            "Necessary and Proper Clause",
+            "Tenth Amendment"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "A state takes away liberty without a fair hearing. Which Fourteenth Amendment protection is at issue?",
+          "correct": "Due process",
+          "choices": [
+            "Due process",
+            "Equal protection",
+            "Extradition",
+            "Full faith and credit"
+          ]
+        },
+        {
+          "topic": "1.8",
+          "prompt": "A state denies a group the same legal protection as other residents. Which guarantee applies?",
+          "correct": "Equal protection",
+          "choices": [
+            "Due process",
+            "Equal protection",
+            "Extradition",
+            "Full faith and credit"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "Washington offers money only for replacing lead pipes in schools. What kind of aid is this?",
+          "correct": "Categorical grant",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "A state can choose among several public health projects within one broad award. Which grant fits?",
+          "correct": "Block grant",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "Which approach distributes federal funds for general use with few restrictions?",
+          "correct": "Revenue sharing",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "A federal law requires states to meet an access standard even if no funds come with it. What is that requirement?",
+          "correct": "Mandate",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "Which grant gives national officials more control over the exact project funded?",
+          "correct": "Categorical grant",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "Which grant gives a state more room to design its own program within a policy area?",
+          "correct": "Block grant",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "What can require a state to act even without accepting grant money?",
+          "correct": "Mandate",
+          "choices": [
+            "Categorical grant",
+            "Block grant",
+            "Revenue sharing",
+            "Mandate"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "One state recognizes a valid court judgment issued in another. Which principle is at work?",
+          "correct": "Full faith and credit",
+          "choices": [
+            "Full faith and credit",
+            "Extradition",
+            "Privileges and immunities",
+            "Supremacy"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "A suspect flees to another state and is returned for trial. What is the process called?",
+          "correct": "Extradition",
+          "choices": [
+            "Full faith and credit",
+            "Extradition",
+            "Privileges and immunities",
+            "Supremacy"
+          ]
+        },
+        {
+          "topic": "1.9",
+          "prompt": "Which clause generally protects visiting citizens against discrimination in basic economic activities?",
+          "correct": "Privileges and immunities",
+          "choices": [
+            "Full faith and credit",
+            "Extradition",
+            "Privileges and immunities",
+            "Supremacy"
+          ]
+        }
+      ]
+    },
+    "2.1": {
+      "originalTopics": {
+        "wiu4sc": "2.1",
+        "5zx6he": "2.1",
+        "741h3q": "2.1",
+        "6j9rt8": "2.1",
+        "1q9ah1m": "2.1",
+        "jtipt3": "2.1",
+        "yv1k4w": "2.1",
+        "1o4xdkg": "2.1",
+        "mefejj": "2.1",
+        "axparx": "2.1",
+        "1prjmcd": "2.1",
+        "u25arq": "2.1",
+        "1tsyos4": "2.1",
+        "28zlru": "2.1",
+        "1ei7n54": "2.1",
+        "1ebxlwu": "2.1",
+        "1iw7gdj": "2.1",
+        "180nqck": "2.1",
+        "j7p1pu": "2.1",
+        "v39eyj": "2.1",
+        "1b4zs5w": "2.1",
+        "12pgxzv": "2.1",
+        "kbf5e9": "2.1",
+        "efkqws": "2.1",
+        "1eg0b69": "2.1",
+        "of86uj": "2.1",
+        "1aq1jm8": "2.2",
+        "161sfsj": "2.2",
+        "u2d0zt": "2.2",
+        "hgz8tc": "2.2",
+        "1srwcyl": "2.2",
+        "ucifid": "2.2",
+        "foyfnp": "2.2",
+        "4q9aee": "2.2",
+        "1ya7ji0": "2.2",
+        "h29jjm": "2.2",
+        "q3jq4": "2.2",
+        "j1hswu": "2.2",
+        "1lllg5i": "2.2",
+        "zyv5zd": "2.2",
+        "1tss2w8": "2.2",
+        "1qb8olz": "2.2",
+        "figa0j": "2.1",
+        "tny420": "2.1",
+        "17iyt7d": "2.2",
+        "c2wdgr": "2.2",
+        "4kszqr": "2.2",
+        "rucphd": "2.2",
+        "13qsc58": "2.2",
+        "32xz88": "2.2",
+        "jyl1s5": "2.2",
+        "14qjujz": "2.2",
+        "hzp2n3": "2.2",
+        "1nz9zkg": "2.2",
+        "uq6gbk": "2.2",
+        "hjaiua": "2.2",
+        "fn4byq": "2.1",
+        "y0woio": "2.1",
+        "1n9n2tw": "2.1",
+        "wh8jxx": "2.1",
+        "ymdgv5": "2.2",
+        "oeodfe": "2.1"
+      },
+      "cards": [
+        {
+          "topic": "2.2",
+          "prompt": "Which panel proposes a time limit for House debate on a farm bill?",
+          "correct": "House Rules Committee",
+          "choices": [
+            "House Rules Committee",
+            "Conference committee",
+            "Standing committee on agriculture",
+            "Senate majority leader"
+          ]
+        },
+        {
+          "topic": "2.2",
+          "prompt": "A House bill allows 30 days to appeal. The Senate version allows 60. Who can reconcile them?",
+          "correct": "Conference committee",
+          "choices": [
+            "House Rules Committee",
+            "Conference committee",
+            "Standing committee on agriculture",
+            "Senate majority leader"
+          ]
+        },
+        {
+          "topic": "2.2",
+          "prompt": "Which panel specializes in reviewing farm bills before they reach the House floor?",
+          "correct": "Standing committee on agriculture",
+          "choices": [
+            "House Rules Committee",
+            "Conference committee",
+            "Standing committee on agriculture",
+            "Senate majority leader"
+          ]
+        },
+        {
+          "topic": "2.2",
+          "prompt": "Which panel can propose a rule barring floor amendments to a House bill?",
+          "correct": "House Rules Committee",
+          "choices": [
+            "House Rules Committee",
+            "Conference committee",
+            "Standing committee on agriculture",
+            "Senate majority leader"
+          ]
+        },
+        {
+          "topic": "2.2",
+          "prompt": "Two chambers pass different versions of a bill. Which panel includes members from both to resolve differences?",
+          "correct": "Conference committee",
+          "choices": [
+            "House Rules Committee",
+            "Conference committee",
+            "Standing committee on agriculture",
+            "Senate majority leader"
+          ]
+        },
+        {
+          "topic": "2.2",
+          "prompt": "A conference committee proposes a final text. What must happen before it goes to the president?",
+          "correct": "Approval by both chambers",
+          "choices": [
+            "Approval by both chambers",
+            "A ruling by the Court",
+            "The president’s signature",
+            "A hearing in committee"
+          ]
+        }
+      ]
+    },
+    "2.2": {
+      "originalTopics": {
+        "1gwc9k8": "2.3",
+        "8jbp56": "2.3",
+        "1vw6ir8": "2.3",
+        "qfx3hd": "2.3",
+        "1ogf99w": "2.3",
+        "159q80g": "2.3",
+        "1a7ogai": "2.3",
+        "vci0t9": "2.3",
+        "i88pwd": "2.3",
+        "f73v5e": "2.3",
+        "1s4yapc": "2.3",
+        "1t5kkce": "2.3",
+        "w0ikif": "2.3",
+        "1npu5sf": "2.3",
+        "zofukw": "2.3",
+        "mg2f4z": "2.3",
+        "1l8rxfv": "2.3",
+        "edfkef": "2.3",
+        "1pmheq8": "2.3",
+        "5wxpvr": "2.3",
+        "kjt9nq": "2.3",
+        "1o444sp": "2.3",
+        "17wka0j": "2.3",
+        "1lhbfzl": "2.3",
+        "72agtk": "2.3",
+        "drjme8": "2.3",
+        "17xkw75": "2.3",
+        "15tjpjj": "2.3",
+        "120bi50": "2.3",
+        "fj5xzc": "2.3",
+        "zfy6kd": "2.3",
+        "1lt0dm6": "2.3",
+        "1ekt4qv": "2.3",
+        "15kejlo": "2.3",
+        "egrl3g": "2.3"
+      },
+      "cards": [
+        {
+          "topic": "2.3",
+          "prompt": "A congressional aide helps a veteran locate a missing payment. What service is this?",
+          "correct": "Casework",
+          "choices": [
+            "Casework",
+            "Logrolling",
+            "Oversight",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Lawmakers question an agency director about a pattern of late payments. Which function is this?",
+          "correct": "Oversight",
+          "choices": [
+            "Casework",
+            "Logrolling",
+            "Oversight",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A representative’s office helps a family correct a passport error. What is that help called?",
+          "correct": "Casework",
+          "choices": [
+            "Casework",
+            "Logrolling",
+            "Oversight",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Two representatives trade support for each other’s local projects. What is this bargain?",
+          "correct": "Logrolling",
+          "choices": [
+            "Casework",
+            "Logrolling",
+            "Oversight",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Staff spend all week tracing missing checks. What tradeoff could this create for legislative work?",
+          "correct": "Less time to draft bills",
+          "choices": [
+            "Less time to draft bills",
+            "More time for debate",
+            "A change to district lines",
+            "A smaller constituency"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A member assigns two policy aides to answer a flood of passport requests. What does the member give up?",
+          "correct": "Less time to draft bills",
+          "choices": [
+            "Less time to draft bills",
+            "More time for debate",
+            "A change to district lines",
+            "A smaller constituency"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Dozens of families report the same gap in a benefits law. How could a member address its cause through legislation?",
+          "correct": "Propose a change in law",
+          "choices": [
+            "Propose a change in law",
+            "Redraw the district",
+            "Override a veto",
+            "Change the House rules"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A map puts nearly all opposition voters in one district. Which tactic wastes their extra votes?",
+          "correct": "Packing",
+          "choices": [
+            "Packing",
+            "Cracking",
+            "Reapportionment",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Mapmakers split one neighborhood among five districts to dilute its vote. Which tactic is this?",
+          "correct": "Cracking",
+          "choices": [
+            "Packing",
+            "Cracking",
+            "Reapportionment",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A state gains a House seat after the census. What process assigned it that seat?",
+          "correct": "Reapportionment",
+          "choices": [
+            "Packing",
+            "Cracking",
+            "Reapportionment",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A state keeps its seat count but moves its district boundaries. What process did it use?",
+          "correct": "Redistricting",
+          "choices": [
+            "Packing",
+            "Cracking",
+            "Reapportionment",
+            "Redistricting"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Which case opened the courthouse door to equal protection challenges over unequal district populations?",
+          "correct": "Baker v. Carr",
+          "choices": [
+            "Baker v. Carr",
+            "Shaw v. Reno",
+            "United States v. Lopez",
+            "McCulloch v. Maryland"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "Which case involved a challenge to the use of race in drawing North Carolina districts?",
+          "correct": "Shaw v. Reno",
+          "choices": [
+            "Baker v. Carr",
+            "Shaw v. Reno",
+            "United States v. Lopez",
+            "McCulloch v. Maryland"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A legislator follows her own research despite a district poll favoring the opposite vote. Which model fits?",
+          "correct": "Trustee",
+          "choices": [
+            "Delegate",
+            "Trustee",
+            "Politico",
+            "Party whip"
+          ]
+        },
+        {
+          "topic": "2.3",
+          "prompt": "A member follows voters on taxes but uses independent judgment on defense. Which model combines both?",
+          "correct": "Politico",
+          "choices": [
+            "Delegate",
+            "Trustee",
+            "Politico",
+            "Party whip"
+          ]
+        }
+      ]
+    },
+    "2.3": {
+      "originalTopics": {
+        "65bfo5": "2.4",
+        "1yyi2ce": "2.4",
+        "tthv9g": "2.4",
+        "6422u2": "2.4",
+        "l3bec9": "2.4",
+        "1qyn7q3": "2.4",
+        "1bkx357": "2.4",
+        "1li37mz": "2.4",
+        "10fmucs": "2.4",
+        "hpk4gz": "2.4",
+        "146hrzf": "2.4",
+        "fl4ntv": "2.4",
+        "mgox5t": "2.4",
+        "1qasu6t": "2.4",
+        "1yb9q6r": "2.4",
+        "1bo8oss": "2.4",
+        "12i3jt8": "2.4",
+        "s1ddhq": "2.4",
+        "qkkdu2": "2.4",
+        "qv9g4d": "2.4",
+        "15zlec3": "2.4",
+        "1924ilt": "2.4",
+        "1khzuft": "2.4",
+        "1o0iz9k": "2.4",
+        "1anxxsr": "2.4",
+        "85ciox": "2.4",
+        "1589sbr": "2.4",
+        "2ca3zx": "2.4",
+        "pko309": "2.4",
+        "meyje3": "2.4",
+        "1j9ifws": "2.4",
+        "1kpzxwp": "2.4",
+        "1f0qdoq": "2.4",
+        "f2cqfk": "2.4",
+        "1g9xrdo": "2.4",
+        "1wyfjzy": "2.4",
+        "1ljxwoz": "2.4",
+        "zgpzt8": "2.4",
+        "1dlwyvi": "2.5",
+        "tbat2": "2.4",
+        "1ckgw55": "2.4",
+        "gzhhvr": "2.4",
+        "1xkp9ht": "2.4",
+        "18v1mj0": "2.4",
+        "1bylupx": "2.4",
+        "1mebu0e": "2.4",
+        "v07pji": "2.4",
+        "1dut9ku": "2.4",
+        "1qydukd": "2.7",
+        "lx3f8w": "2.5",
+        "gjz6ha": "2.5",
+        "1xcz89a": "2.5",
+        "xojaoj": "2.5",
+        "pzo9rm": "2.5",
+        "1mifdg0": "2.5",
+        "1nbqd0c": "2.5",
+        "qd6fkl": "2.5",
+        "1r5z9mk": "2.6",
+        "nq7m52": "2.6",
+        "ujy0ny": "2.6",
+        "1r55dy0": "2.6",
+        "1auztcc": "2.6",
+        "7sci26": "2.6",
+        "160y5rp": "2.6",
+        "16qs8kg": "2.6",
+        "1mqka4h": "2.6",
+        "1o4654d": "2.7",
+        "3f1w77": "2.7",
+        "1pw9z2w": "2.7",
+        "1ce5owy": "2.7",
+        "190w9eq": "2.7",
+        "17j8fd": "2.5",
+        "297sbf": "2.5",
+        "qifxmm": "2.5",
+        "d05c3z": "2.4",
+        "17nzvj1": "2.6",
+        "5s4lt1": "2.7"
+      },
+      "cards": [
+        {
+          "topic": "2.7",
+          "prompt": "A president visits swing districts to rally support for a bill. Which informal tool is this?",
+          "correct": "Bully pulpit",
+          "choices": [
+            "Bully pulpit",
+            "Signing statement",
+            "Executive order",
+            "Pocket veto"
+          ]
+        },
+        {
+          "topic": "2.4",
+          "prompt": "A president signs a bill and explains how the executive branch will interpret it. Which tool is this?",
+          "correct": "Signing statement",
+          "choices": [
+            "Bully pulpit",
+            "Signing statement",
+            "Executive order",
+            "Pocket veto"
+          ]
+        },
+        {
+          "topic": "2.7",
+          "prompt": "A speech wins public support for a bill. How might that support reach Congress?",
+          "correct": "Voters contact lawmakers",
+          "choices": [
+            "Voters contact lawmakers",
+            "The bill skips committee",
+            "Debate ends automatically",
+            "The president gains a vote"
+          ]
+        },
+        {
+          "topic": "2.7",
+          "prompt": "Voters call a senator after a presidential appeal. What electoral risk might change her vote?",
+          "correct": "Fear of losing votes",
+          "choices": [
+            "Fear of losing votes",
+            "Loss of the veto power",
+            "A shorter term in office",
+            "A court order to vote"
+          ]
+        },
+        {
+          "topic": "2.5",
+          "prompt": "A president wins backing from opposition lawmakers. How can that help a bill pass?",
+          "correct": "More votes from both parties",
+          "choices": [
+            "More votes from both parties",
+            "An automatic override",
+            "The end of Senate debate",
+            "A new executive power"
+          ]
+        },
+        {
+          "topic": "2.5",
+          "prompt": "The president’s party controls both chambers. Why might the president’s bills move more easily?",
+          "correct": "More lawmakers may share the president’s goals",
+          "choices": [
+            "More lawmakers may share the president’s goals",
+            "The president can skip a floor vote",
+            "The Senate no longer debates bills",
+            "The minority loses its voting rights"
+          ]
+        }
+      ]
+    },
+    "2.4": {
+      "originalTopics": {
+        "17kkh8t": "2.12",
+        "pabgzf": "2.12",
+        "1kxaezv": "2.13",
+        "lsqwux": "2.13",
+        "1wc2rpy": "2.13",
+        "18ggdh4": "2.13",
+        "1mrautc": "2.13",
+        "p2pjl": "2.13",
+        "o490jm": "2.12",
+        "xr0az3": "2.12",
+        "pc0hoy": "2.12",
+        "xuii17": "2.12",
+        "d0bqd0": "2.12",
+        "18y79mf": "2.12",
+        "zqjmea": "2.12",
+        "hds9ux": "2.12",
+        "9tui1o": "2.12",
+        "1knx3ml": "2.12",
+        "mxn63e": "2.12",
+        "1c4ec20": "2.12",
+        "ts3iyo": "2.14",
+        "1avz4vu": "2.14",
+        "tev4ox": "2.14",
+        "1d7llid": "2.14",
+        "1uweztp": "2.13",
+        "qh8yf7": "2.13",
+        "b12rdu": "2.14",
+        "qzerff": "2.14",
+        "1w3ejm8": "2.14",
+        "1mcifke": "2.14",
+        "xgdmwd": "2.14",
+        "10cm7ip": "2.14",
+        "wdwvgj": "2.12",
+        "gji89y": "2.13",
+        "1hu7gz7": "2.14",
+        "jpg35z": "2.12"
+      },
+      "cards": [
+        {
+          "topic": "2.13",
+          "prompt": "Congress gives an agency power to set noise limits. What has Congress given the agency?",
+          "correct": "Delegated authority",
+          "choices": [
+            "Delegated authority",
+            "Discretionary authority",
+            "Congressional oversight",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "The law permits several testing methods and the agency picks one. What kind of authority does it exercise?",
+          "correct": "Discretionary authority",
+          "choices": [
+            "Delegated authority",
+            "Discretionary authority",
+            "Congressional oversight",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "A statute assigns food labeling rules to an agency. What did the agency receive from Congress?",
+          "correct": "Delegated authority",
+          "choices": [
+            "Delegated authority",
+            "Discretionary authority",
+            "Congressional oversight",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency may choose a deadline within a range set by law. What gives it room to choose?",
+          "correct": "Discretionary authority",
+          "choices": [
+            "Delegated authority",
+            "Discretionary authority",
+            "Congressional oversight",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency publishes proposed standards and invites comments. Which process is underway?",
+          "correct": "Rulemaking",
+          "choices": [
+            "Rulemaking",
+            "Compliance monitoring",
+            "Enforcement",
+            "Appropriation"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "Inspectors compare factory records with the legal limit. What are they doing?",
+          "correct": "Compliance monitoring",
+          "choices": [
+            "Rulemaking",
+            "Compliance monitoring",
+            "Enforcement",
+            "Appropriation"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency orders a company to fix a confirmed violation. Which stage is this?",
+          "correct": "Enforcement",
+          "choices": [
+            "Rulemaking",
+            "Compliance monitoring",
+            "Enforcement",
+            "Appropriation"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "Engineers submit evidence and an agency revises its proposed rule. Which process does this illustrate?",
+          "correct": "Rulemaking",
+          "choices": [
+            "Rulemaking",
+            "Compliance monitoring",
+            "Enforcement",
+            "Appropriation"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency lowers the income limit for aid, excluding some current applicants. What is the likely effect?",
+          "correct": "Fewer approvals",
+          "choices": [
+            "Fewer approvals",
+            "More approvals",
+            "Payments automatically rise",
+            "The law expires sooner"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency accepts new proof from eligible families once turned away. What is the likely result?",
+          "correct": "More approvals",
+          "choices": [
+            "Fewer approvals",
+            "More approvals",
+            "Payments automatically rise",
+            "The law expires sooner"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "Funding cuts leave inspectors able to visit only half as many sites. What is a likely result?",
+          "correct": "Fewer violations detected",
+          "choices": [
+            "Fewer violations detected",
+            "More inspections completed",
+            "A higher legal limit",
+            "A new law takes effect"
+          ]
+        },
+        {
+          "topic": "2.14",
+          "prompt": "Congress establishes a program and defines its duties. Which step gives it legal authority to operate?",
+          "correct": "Authorization",
+          "choices": [
+            "Authorization",
+            "Appropriation",
+            "Oversight hearing",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.14",
+          "prompt": "Congress provides money for the agency to hire inspectors. Which step makes funds available?",
+          "correct": "Appropriation",
+          "choices": [
+            "Authorization",
+            "Appropriation",
+            "Oversight hearing",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.14",
+          "prompt": "A committee calls the director to explain missed inspection targets. What is this meeting?",
+          "correct": "Oversight hearing",
+          "choices": [
+            "Authorization",
+            "Appropriation",
+            "Oversight hearing",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.14",
+          "prompt": "A court checks whether a regulation goes beyond the law. Which power is it using?",
+          "correct": "Judicial review",
+          "choices": [
+            "Authorization",
+            "Appropriation",
+            "Oversight hearing",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.12",
+          "prompt": "The same committee, agency and trade group routinely exchange support. Which relationship is this?",
+          "correct": "Iron triangle",
+          "choices": [
+            "Iron triangle",
+            "Issue network",
+            "Conference committee",
+            "Cabinet"
+          ]
+        },
+        {
+          "topic": "2.12",
+          "prompt": "Scientists, officials, reporters and advocates join and leave a policy debate. Which model fits?",
+          "correct": "Issue network",
+          "choices": [
+            "Iron triangle",
+            "Issue network",
+            "Conference committee",
+            "Cabinet"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "An agency requires in-person signups at a distant office. How could that affect a rural job training program?",
+          "correct": "Fewer rural applicants may get training",
+          "choices": [
+            "Fewer rural applicants may get training",
+            "More training sites will open nearby",
+            "More workers will qualify by law",
+            "Training funds will increase automatically"
+          ]
+        },
+        {
+          "topic": "2.13",
+          "prompt": "A benefits office adds evening hours for workers. How could this help the program reach its goal?",
+          "correct": "More eligible families can apply",
+          "choices": [
+            "More eligible families can apply",
+            "Congress has raised the income limit",
+            "The agency has increased its budget",
+            "The benefit amount has doubled"
+          ]
+        }
+      ]
+    },
+    "2.5": {
+      "originalTopics": {
+        "a5witt": "2.8",
+        "iuqncz": "2.8",
+        "63s3lm": "2.8",
+        "yeas45": "2.8",
+        "1p1ay1l": "2.8",
+        "1evgis1": "2.8",
+        "1w8skdk": "2.9",
+        "d9v5tc": "2.9",
+        "eeh728": "2.9",
+        "1w18d2f": "2.11",
+        "a3agza": "2.11",
+        "1jjyqrd": "2.11",
+        "1mf7lq7": "2.9",
+        "17pg3ab": "2.9",
+        "1rsuh0d": "2.8",
+        "im7ykj": "2.8",
+        "1trykoj": "2.8",
+        "1l17m2": "2.8",
+        "rk3ay6": "2.8",
+        "yg0okw": "2.8",
+        "1pm8iru": "2.10",
+        "1tzqi2j": "2.10",
+        "1a1omu9": "2.10",
+        "ncoo9b": "2.10",
+        "1n39ht3": "2.10",
+        "1au7o9e": "2.10",
+        "w5c4wb": "2.10",
+        "1wwgpi4": "2.10",
+        "1cj1mx9": "2.10",
+        "6kud85": "2.10",
+        "13d4ddv": "2.9",
+        "1ul23o1": "2.9",
+        "1kr2k6m": "2.11",
+        "i9d7cg": "2.11",
+        "11qdpzf": "2.11",
+        "ew9n34": "2.11",
+        "5jltvy": "2.11",
+        "1fn9x63": "2.11",
+        "1n3z7dx": "2.9",
+        "1a5bllw": "2.11",
+        "up5qxk": "2.15"
+      },
+      "cards": [
+        {
+          "topic": "2.9",
+          "prompt": "What do we call an earlier decision that guides the outcome of a similar case?",
+          "correct": "Precedent",
+          "choices": [
+            "Precedent",
+            "Stare decisis",
+            "Jurisdiction",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.9",
+          "prompt": "What principle encourages judges to follow earlier decisions in similar cases?",
+          "correct": "Stare decisis",
+          "choices": [
+            "Precedent",
+            "Stare decisis",
+            "Jurisdiction",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.9",
+          "prompt": "A court must first have authority to hear a dispute. What is that authority called?",
+          "correct": "Jurisdiction",
+          "choices": [
+            "Precedent",
+            "Stare decisis",
+            "Jurisdiction",
+            "Judicial review"
+          ]
+        },
+        {
+          "topic": "2.10",
+          "prompt": "A judge defers to elected officials when a law falls within constitutional bounds. Which approach fits?",
+          "correct": "Judicial restraint",
+          "choices": [
+            "Judicial restraint",
+            "Judicial activism",
+            "Original jurisdiction",
+            "Senate confirmation"
+          ]
+        },
+        {
+          "topic": "2.10",
+          "prompt": "A judge readily overturns a long-standing policy to protect a newly recognized right. Which approach fits?",
+          "correct": "Judicial activism",
+          "choices": [
+            "Judicial restraint",
+            "Judicial activism",
+            "Original jurisdiction",
+            "Senate confirmation"
+          ]
+        },
+        {
+          "topic": "2.11",
+          "prompt": "Congress dislikes how a court read an unclear law. How can Congress clarify what the law means going forward?",
+          "correct": "Revise the statute",
+          "choices": [
+            "Revise the statute",
+            "Impeach a judge",
+            "Veto the ruling",
+            "Issue a pardon"
+          ]
+        },
+        {
+          "topic": "2.11",
+          "prompt": "A law violates the Constitution. Which option can change the constitutional rule itself?",
+          "correct": "A constitutional amendment",
+          "choices": [
+            "A constitutional amendment",
+            "A new committee report",
+            "A presidential veto",
+            "An identical law"
+          ]
+        },
+        {
+          "topic": "2.11",
+          "prompt": "A seat opens on the Supreme Court. How can the president shape its future direction?",
+          "correct": "Nominate a successor",
+          "choices": [
+            "Nominate a successor",
+            "Dismiss the justice",
+            "Cancel the ruling",
+            "Appoint without consent"
+          ]
+        },
+        {
+          "topic": "2.15",
+          "prompt": "A court orders new school rules, but officials delay updating them. What stage has stalled?",
+          "correct": "Implementation",
+          "choices": [
+            "Implementation",
+            "Confirmation",
+            "Ratification",
+            "Appeal"
+          ]
+        },
+        {
+          "topic": "2.15",
+          "prompt": "Agency staff revise their procedures to comply with a ruling. Which task are they performing?",
+          "correct": "Implementation",
+          "choices": [
+            "Implementation",
+            "Confirmation",
+            "Ratification",
+            "Appeal"
+          ]
+        },
+        {
+          "topic": "2.15",
+          "prompt": "A court orders faster benefit reviews. What could Congress provide to help the agency carry them out?",
+          "correct": "Funds for agency staff",
+          "choices": [
+            "Funds for agency staff",
+            "A new dissenting opinion",
+            "A longer court term",
+            "Fewer briefs filed"
+          ]
+        },
+        {
+          "topic": "2.15",
+          "prompt": "Who can change a program’s funding after a ruling requires new equipment?",
+          "correct": "Congress",
+          "choices": [
+            "Congress",
+            "The president",
+            "A federal court",
+            "An interest group"
+          ]
+        },
+        {
+          "topic": "2.15",
+          "prompt": "Who can invalidate an agency rule in a lawsuit if it exceeds the power Congress granted?",
+          "correct": "A federal court",
+          "choices": [
+            "Congress",
+            "The president",
+            "A federal court",
+            "An interest group"
+          ]
+        }
+      ]
+    }
+  }
+}

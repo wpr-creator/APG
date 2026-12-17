@@ -1,3 +1,4 @@
+import {lessonCards, restoreCards, revisit, topicRows} from './harrison-decks.js?v=topics1';
 import {milestone} from './achievement-events.js';
 // Content fingerprints keep the same prompt recognizable when shuffled or moved.
 function promptKey(text) {
@@ -29,13 +30,31 @@ const next = document.querySelector('#next');
 let practiceSets, deck, previous, answered = 0, correctCount = 0;
 const progress = gameProgress('harrison-recall', {label: document.querySelector('#recall-account')});
 
+const results = Object.create(null);
+let topics;
+const report = document.querySelector('#topic-progress');
+document.querySelector('#topics').onclick = () => {
+  report.querySelector('h2').textContent = setTitles.get(selectedSet);
+  report.querySelector('p').textContent = 'Latest answer per question' + (progress.account ? '' : ' · This visit only');
+  const rows = topicRows(practiceSets.get(selectedSet), results, topics);
+  report.querySelector('tbody').replaceChildren(...rows.map(row => {
+    const tr = document.createElement('tr');
+    for (const value of [row.topic + ' · ' + row.label, row.right, row.tried - row.right, row.total - row.tried]) {
+      const cell = document.createElement(tr.children.length ? 'td' : 'th');
+      cell.textContent = value;
+      tr.append(cell);
+    }
+    return tr;
+  }));
+  report.showModal();
+};
+
 function saveRecall(answeredCard = false) {
-  const bank = practiceSets.get(selectedSet);
   const remaining = answeredCard ? deck : [...deck, previous];
   if (remaining.some(card => !card)) return;
   progress.save({
     lesson: selectedSet, answered, correctCount,
-    remaining: remaining.map(card => [bank.indexOf(card), card.prompt.slice(0, 40)])
+    results: {...results}, remaining: remaining.map(card => card.key)
   }, answeredCard);
 }
 
@@ -67,7 +86,7 @@ function showCard(focus = true) {
   feedback.textContent = '';
   delete feedback.dataset.correct;
   next.hidden = true;
-  const buttons = shuffle([...card.choices, card.harrisonDistractor]).map((choice, index) => {
+  const buttons = shuffle(card.choices).map((choice, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.letter = 'ABCD'[index];
@@ -78,11 +97,15 @@ function showCard(focus = true) {
         if (option.textContent === card.correct) option.classList.add('correct');
       }
       const correct = choice === card.correct;
-      if (!correct) button.classList.add('missed');
+      results[card.key] = Number(correct);
+      if (!correct) {
+        button.classList.add('missed');
+        revisit(deck, card);
+      }
       answered++;
       if (correct) correctCount++;
       if (answered>=10) milestone(progress.account,'harrison:ten');
-      if (correct) milestone(progress.account,'prompt:'+selectedSet[0]+':'+promptKey(card.prompt));
+      if (correct && card.legacy) milestone(progress.account,'prompt:'+selectedSet[0]+':'+promptKey(card.prompt));
       saveRecall(true);
       tally.textContent = correctCount + ' / ' + answered + ' correct';
       const lines = harrisonLines[correct ? 'correct' : 'missed'];
@@ -110,7 +133,7 @@ function startDeck(focus = true, restored = null) {
   answered = correctCount = 0;
   if (restored?.lesson === selectedSet && Array.isArray(restored.remaining)) {
     const bank = practiceSets.get(selectedSet);
-    const priorDeck = restored.remaining.map(([index, prompt]) => bank[index]?.prompt.startsWith(prompt) ? bank[index] : null);
+    const priorDeck = restoreCards(bank, restored.remaining);
     if (priorDeck.every(Boolean)) {
       deck = priorDeck;
       answered = Number(restored.answered) || 0;
@@ -155,16 +178,18 @@ try {
     .catch(() => null);
   const responses = await Promise.all([
     fetch('pool-quick-recall.json?v=unit-two-extension'),
-    fetch('pool-lessons.json?v=unit-one-recall')
+    fetch('pool-lessons.json?v=unit-one-recall'),
+    fetch('harrison-recall.json?v=topics1')
   ]);
   if (responses.some(response => !response.ok)) throw Error('Questions unavailable');
-  const [bank, catalog] = await Promise.all(responses.map(response => response.json()));
+  const [bank, catalog, extra] = await Promise.all(responses.map(response => response.json()));
+  topics = extra.topics;
   practiceSets = new Map();
   for (const {id, unit, title} of catalog) {
     if (!bank[id]?.length) continue;
     const unitId = String(unit);
     const description = id + ' · ' + title;
-    practiceSets.set(id, bank[id]);
+    practiceSets.set(id, lessonCards(bank[id], extra.lessons[id], promptKey));
     setTitles.set(id, description);
     if (!entriesByUnit.has(unitId)) entriesByUnit.set(unitId, []);
     entriesByUnit.get(unitId).push([id, description]);
@@ -172,16 +197,20 @@ try {
   if (!entriesByUnit.size) throw Error('Questions unavailable');
   for (const [unit, entries] of entriesByUnit) {
     const cards = entries.flatMap(([id]) => practiceSets.get(id));
-    practiceSets.set(unit, [...new Map(cards.map(card => [card.prompt, card])).values()]);
+    practiceSets.set(unit, [...cards.filter(c => c.legacy), ...cards.filter(c => !c.legacy)]);
     setTitles.set(unit, 'Unit ' + unit + ' · Whole unit');
     unitPicker.append(pickerButton('Unit ' + unit, unit, false, () => chooseUnit(unit)));
+  }
+  const [configuration, restored] = await Promise.all([settings, progress.ready]);
+  for (const card of [...practiceSets.values()].flat()) {
+    const value = restored?.results?.[card.key];
+    if (value === 0 || value === 1) results[card.key] = value;
   }
   status.hidden = true;
   const requested = new URLSearchParams(location.search).get('lesson');
   const defaultUnit = entriesByUnit.keys().next().value;
   const directUnit = practiceSets.has(requested) ? requested.split('.')[0] : defaultUnit;
   chooseUnit(directUnit);
-  const [configuration, restored] = await Promise.all([settings, progress.ready]);
   if (!selectedSet) {
     const currentUnit = /^gov-(\d+)$/.exec(configuration?.currentUnit)?.[1];
     const initial = practiceSets.has(requested) ? requested : practiceSets.has(restored?.lesson) ? restored.lesson
