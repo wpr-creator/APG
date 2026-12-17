@@ -35,3 +35,15 @@ dialog.student-check-in-dialog {
 .student-check-in-dialog form div { display: flex; flex-wrap: wrap; gap: .6rem; }
 .student-check-in-dialog form button { width: auto; font: inherit; text-transform: none; }
 .student-check-in-dialog button[type=submit] { background: #183630; color: white; }
+
+.student-account .course-nav-options { left:auto; right:0; }
+.student-account .course-nav-options button {
+  display:block; width:100%; margin:0; min-height:44px; text-align:left;
+  padding:0 .75rem; color:inherit; background:none; border:0;
+  border-top:1px solid var(--line,#cbc9bc); cursor:pointer;
+  font:500 10px/1.4 'IBM Plex Mono',monospace;
+  text-transform:uppercase; letter-spacing:.035em;
+}
+.student-account .course-nav-options button:is(:hover,:focus-visible) {
+  text-decoration:underline; text-underline-offset:4px;
+}

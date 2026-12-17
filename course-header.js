@@ -16,7 +16,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=activity', root))
+  import(new URL('student-check-in.js?v=progress', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;

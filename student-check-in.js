@@ -34,7 +34,7 @@ function loadCheckInStyles() {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.dataset.studentCheckIn = '';
-  stylesheet.href = new URL('./student-check-in.css?v=activity', import.meta.url);
+  stylesheet.href = new URL('./student-check-in.css?v=progress', import.meta.url);
   document.head.append(stylesheet);
 }
 
@@ -87,25 +87,67 @@ export function openStudentCheckIn({activity = false} = {}) {
 }
 
 export async function mountStudentCheckIn(nav) {
-  if (!nav || nav.querySelector('.student-check-in') || !await studentCheckInAvailable()) return;
+  if (!nav || nav.querySelector('.student-check-in')) return;
+  if (!getStudentSession() && !await studentCheckInAvailable()) return;
   loadCheckInStyles();
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'student-check-in';
+  button.textContent = 'Student check-in';
+  const menu = document.createElement('details');
+  menu.className = 'course-nav-dropdown student-account';
+  const summary = document.createElement('summary');
+  const options = document.createElement('div');
+  options.className = 'course-nav-options';
+  const progress = document.createElement('a');
+  progress.href = 'https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbxe0PTlbUmknXmDPXtomBEqjmgMKTyNNequyUt--G22KtJXyZ7BjmLWe-oywSdR6eS0/exec?progress=1';
+  progress.textContent = 'My Progress';
+  progress.referrerPolicy = 'no-referrer';
+  const signOut = document.createElement('button');
+  signOut.type = 'button';
+  signOut.textContent = 'Sign out';
+  options.append(progress, signOut);
+  menu.append(summary, options);
+  let timer;
   const refresh = () => {
     const session = getStudentSession();
-    button.textContent = session ? session.display + ' · ' + session.period + ' · Sign out' : 'Student check-in';
+    clearTimeout(timer);
+    if (session) {
+      summary.textContent = session.display + ' · ' + session.period;
+      if (button.isConnected) button.replaceWith(menu);
+      timer = setTimeout(refresh, Math.min(2147483647, session.expires - Date.now() + 50));
+    } else {
+      menu.open = false;
+      summary.textContent = '';
+      if (menu.isConnected) menu.replaceWith(button);
+    }
   };
-  button.addEventListener('click', async () => {
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  button.addEventListener('click', () => openStudentCheckIn());
+  signOut.addEventListener('click', async () => {
     const session = getStudentSession();
-    if (!session) return openStudentCheckIn();
     localStorage.removeItem(storageKey);
     window.dispatchEvent(new Event('apg-student-session'));
-    try { await request({type: 'student-sign-out', sessionToken: session.token}); } catch {}
+    button.focus();
+    if (session) {
+      try { await request({type: 'student-sign-out', sessionToken: session.token}); } catch {}
+    }
   });
   window.addEventListener('apg-student-session', refresh);
-  window.addEventListener('storage', event => { if (event.key === storageKey) refresh(); });
+  window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) refresh(); });
   window.addEventListener('focus', refresh);
-  refresh();
+  window.addEventListener('pageshow', refresh);
   nav.append(button);
+  refresh();
 }
