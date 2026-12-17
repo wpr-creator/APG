@@ -34,7 +34,7 @@ function loadCheckInStyles() {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.dataset.studentCheckIn = '';
-  stylesheet.href = new URL('./student-check-in.css?v=progress', import.meta.url);
+  stylesheet.href = new URL('./student-check-in.css?v=school-progress', import.meta.url);
   document.head.append(stylesheet);
 }
 
@@ -87,8 +87,8 @@ export function openStudentCheckIn({activity = false} = {}) {
 }
 
 export async function mountStudentCheckIn(nav) {
-  if (!nav || nav.querySelector('.student-check-in')) return;
-  if (!getStudentSession() && !await studentCheckInAvailable()) return;
+  if (!nav || nav.querySelector('.student-check-in, .student-account, .school-progress')) return;
+  // My Progress verifies the school Google account independently of activity check-in.
   loadCheckInStyles();
   const button = document.createElement('button');
   button.type = 'button';
@@ -106,20 +106,26 @@ export async function mountStudentCheckIn(nav) {
   const signOut = document.createElement('button');
   signOut.type = 'button';
   signOut.textContent = 'Sign out';
+  const direct = progress.cloneNode(true);
+  direct.className = 'school-progress';
+  direct.title = 'Open with your school Google account';
   options.append(progress, signOut);
   menu.append(summary, options);
   let timer;
+  let available = false;
   const refresh = () => {
     const session = getStudentSession();
     clearTimeout(timer);
     if (session) {
       summary.textContent = session.display + ' · ' + session.period;
-      if (button.isConnected) button.replaceWith(menu);
+      button.remove();
+      if (direct.isConnected) direct.replaceWith(menu);
       timer = setTimeout(refresh, Math.min(2147483647, session.expires - Date.now() + 50));
     } else {
       menu.open = false;
       summary.textContent = '';
-      if (menu.isConnected) menu.replaceWith(button);
+      if (menu.isConnected) menu.replaceWith(direct);
+      if (available && !button.isConnected) direct.after(button);
     }
   };
   document.addEventListener('click', event => {
@@ -139,7 +145,7 @@ export async function mountStudentCheckIn(nav) {
     const session = getStudentSession();
     localStorage.removeItem(storageKey);
     window.dispatchEvent(new Event('apg-student-session'));
-    button.focus();
+    (button.isConnected ? button : direct).focus();
     if (session) {
       try { await request({type: 'student-sign-out', sessionToken: session.token}); } catch {}
     }
@@ -148,6 +154,8 @@ export async function mountStudentCheckIn(nav) {
   window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) refresh(); });
   window.addEventListener('focus', refresh);
   window.addEventListener('pageshow', refresh);
-  nav.append(button);
+  nav.append(direct);
+  refresh();
+  available = await studentCheckInAvailable();
   refresh();
 }

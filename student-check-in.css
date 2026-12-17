@@ -47,3 +47,11 @@ dialog.student-check-in-dialog {
 .student-account .course-nav-options button:is(:hover,:focus-visible) {
   text-decoration:underline; text-underline-offset:4px;
 }
+
+body .preview-header .preview-nav a.school-progress {
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+@media (min-width:651px) {
+  body .preview-header .preview-nav:has(.school-progress) { flex-wrap:wrap; row-gap:0; }
+}
