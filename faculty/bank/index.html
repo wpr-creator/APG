@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Question bank · AP Government</title>
+<link rel="stylesheet" href="../../styles-design-system.css">
+<style>
+@font-face{font-family:Newsreader;src:url(../../assets/fonts/newsreader-normal-latin-400-700.woff2)}
+@font-face{font-family:Public;src:url(../../assets/fonts/publicsans-normal-400-700.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#153b36;font:1rem/1.55 Public,sans-serif}
+main{width:min(90%,34rem);margin:14vh auto;border-top:3px solid;padding-top:2rem}
+svg{display:block;margin-bottom:2rem;color:#207263}
+small{color:#a23a21;letter-spacing:.12em;font-size:.78rem;font-weight:650}
+h1{font:550 clamp(2.5rem,9vw,4rem)/1 Newsreader,serif;letter-spacing:-.05em;margin:1rem 0}
+button{cursor:pointer;background:#163d36;color:white;padding:.8rem 1.3rem;border:0;font:600 1rem Public,sans-serif}button:focus-visible{outline:3px solid #bb4929;outline-offset:4px}
+button:disabled{opacity:.6}iframe{width:100%;height:calc(100dvh - 54px);border:none;display:block}
+header{height:54px;background:#163d36;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 1rem}
+header button{text-decoration:underline} [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<svg aria-hidden="true" width="62" height="58" viewBox="0 0 62 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 13h20l5 6h25v33H6zM13 13V5h36v14M6 26h50"/><rect x="25" y="36" width="12" height="10" stroke="#af4429"/><path d="M27 36v-3a4 4 0 0 1 8 0v3"/></svg>
+<small>AP GOVERNMENT · TEACHER ACCESS</small>
+<h1>Question bank</h1>
+<p>Choose your APG Bank Key.txt file to open the questions and build test forms. The key stays in this browser tab.</p>
+<input type="file" hidden id="keyfile" accept=".txt">
+<button id="choose">Choose key file →</button>
+<p role="status" id="notice"></p>
+</main>
+<div id="viewer" hidden><header>Teacher access <button id="lock">Lock bank</button></header></div>
+<script src="open.js"></script>
+</body></html>
