@@ -50,6 +50,18 @@ function checkHeaders(directory) {
    const html=fs.readFileSync(filename,'utf8');
    assert(!html.includes('class="course-breadcrumb"'),filename+' still has a breadcrumb');
    const relativeGame=path.relative(root,filename).split(path.sep).join('/');
+   if(relativeGame==='faculty/bank/index.html'){
+    // Isolate the key picker from all student navigation and session scripts.
+    assert(html.includes('content="noindex,nofollow,noarchive"') && html.includes('type="file"'));
+    assert.deepStrictEqual(html.match(/<script[^>]*>/gi),['<script src="open.js">']);
+    const unlock=fs.readFileSync(path.join(directory,'open.js'),'utf8');
+    assert(unlock.includes('crypto.subtle.decrypt') && unlock.includes('AES-GCM'));
+    assert(!html.includes('const bank=') && !unlock.includes('const bank='));
+    for(const file of ['course-header.js','index.html','review.html','search-index.json']){
+     assert(!fs.readFileSync(path.join(root,file),'utf8').includes('faculty/bank'),file+' must not list the teacher bank');
+    }
+    continue;
+   }
    if(relativeGame==='bill-to-regulation.html'){assert(html.includes('href="lesson-2-4.html"'),'Game entrance must return to lesson');assert(html.includes('room-for-discretion.html'),'Legacy school game entrance must route to the current main game');continue;}
    if(relativeGame==='room-for-discretion.html'){assert(html.includes('href="lesson-2-4.html"'),'Office adventure must return to lesson');assert(html.includes('games/room-for-discretion/game.css'),'Office adventure must use immersive game styles');continue;}
    if(relativeGame==='games/bill-to-regulation/index.html'){assert(html.includes('href="../../lesson-2-4.html"'),'Board game must retain lesson return');assert(/href="board\.css(?:\?[^"]*)?"/.test(html),'Board game must retain immersive styles');continue;}
