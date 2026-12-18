@@ -173,8 +173,7 @@ function chooseUnit(unit) {
 }
 
 try {
-  const settings = fetch('site-content.json', {cache:'no-store'})
-    .then(response => response.ok ? response.json() : null)
+  const settings = window.loadCourseSettings()
     .catch(() => null);
   const responses = await Promise.all([
     fetch('pool-quick-recall.json?v=unit-two-extension'),

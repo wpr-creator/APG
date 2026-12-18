@@ -107,7 +107,7 @@
     settings=null;results.replaceChildren();status.textContent='Loading search…';
     try {
       request ||= fetch(new URL('search-index.json?v=unit2-synthesis-label',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();});
-      [index,settings]=await Promise.all([request,fetch(new URL('site-content.json',root),{cache:'no-store'}).then(response=>{if(!response.ok)throw Error();return response.json();}),loadEngine(),loadShortcuts()]);shortcuts=await window.APG_LESSON_SHORTCUTS?.(settings) || [];render();
+      [index,settings]=await Promise.all([request,window.loadCourseSettings(),loadEngine(),loadShortcuts()]);shortcuts=await window.APG_LESSON_SHORTCUTS?.(settings) || [];render();
     } catch (_) {request=null;status.textContent='Search could not load. Close and reopen to retry, or use Units, Library, and Glossary in the navigation.';}
   }
   button.addEventListener('click',open);

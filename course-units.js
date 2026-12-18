@@ -2,9 +2,7 @@
   'use strict';
   const open = document.getElementById('open-units');
   try {
-    const response = await fetch('site-content.json', {cache:'no-cache'});
-    if (!response.ok) throw new Error('Course availability could not be loaded.');
-    const settings = await response.json();
+    const settings = await window.loadCourseSettings();
     const units = window.COURSE_DATA.units;
     open.replaceChildren();
     units.forEach(unit => {

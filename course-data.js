@@ -83,7 +83,7 @@ window.COURSE_DATA = {
         { id: "u1-102-brutus-1", lesson: "1.2 — DEMOCRACY, FILTERED", title: "BRUTUS NO. 1", note: "READ THE TEXT", category: "reading", visualType: "foundational-text", url: "docs/brutus-1.html" },
         { id: "u1-101-guided-notes", lesson: "1.1 — THE FOUNDING PROMISE", title: "1.1 GUIDED NOTES", note: "GUIDED NOTES", url: "https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit?usp=sharing" },
         { id: "u1-101-slides", lesson: "1.1 — THE FOUNDING PROMISE", title: "1.1 LESSON SLIDES", note: "SLIDE REVIEW", category: "guided-notes", url: "slides/unit-1/lesson-01/" },
-        { id: "u1-101-democratic-ideals-review", lesson: "1.1 — THE FOUNDING PROMISE", title: "DEMOCRATIC IDEALS REVIEW", note: "INTERACTIVE REVIEW", url: "https://wpr-creator.github.io/GOV/founding-ideals-review.html" },
+        { id: "u1-101-democratic-ideals-review", lesson: "1.1 — THE FOUNDING PROMISE", title: "DEMOCRATIC IDEALS REVIEW", note: "INTERACTIVE REVIEW", url: "founding-ideals-review.html" },
         { id: "u1-101-declaration", lesson: "1.1 — THE FOUNDING PROMISE", title: "DECLARATION OF INDEPENDENCE", note: "READ THE TEXT", visualType: "foundational-text", url: "docs/declaration-of-independence.html" },
         { id: "u1-101-preamble", lesson: "1.1 — THE FOUNDING PROMISE", title: "PREAMBLE TO THE CONSTITUTION", note: "READ THE TEXT", visualType: "foundational-text", url: "docs/constitution-preamble.html" },
         { id: "u1-101-gettysburg", lesson: "1.1 — THE FOUNDING PROMISE", title: "GETTYSBURG ADDRESS", note: "READ THE TEXT", visualType: "foundational-text", url: "docs/gettysburg-address.html" },
@@ -295,3 +295,14 @@ window.COURSE_DATA.lessonShortcutIds = {
   "2.4": {"Guided Notes": "u2-204-guided-notes", "Slides": "u2-204-lesson-slides", "Concept Practice": "u2-204-concept-practice"},
   "2.5": {"Guided Notes": "u2-205-guided-notes", "Slides": "u2-205-lesson-slides", "Concept Practice": "u2-205-concept-practice"}
 };
+
+// A single fresh request per navigation. Never persist lesson locks or exit tickets.
+if (typeof document !== 'undefined' && document.currentScript?.src) {
+  const settingsURL = new URL('site-content.json', document.currentScript.src);
+  let pending;
+  window.loadCourseSettings = () => pending ??= fetch(settingsURL, {cache:'no-store'})
+    .then(response => {
+      if (!response.ok) throw Error('Course availability could not be loaded.');
+      return response.json();
+    }).catch(error => { pending = undefined; throw error; });
+}

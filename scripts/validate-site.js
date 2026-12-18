@@ -198,7 +198,7 @@ function validateSharedCourseExperience() {
     if (/http-equiv=["']refresh/i.test(html)) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
-    const isEditorialPage = ['index.html','review.html','retakes.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
+    const isEditorialPage = ['index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
     const isNewShell = ['index.html', 'course-tools.html'].includes(relative(file)) && html.includes('href="styles.css');
     const isUnitZeroRedirect = relative(file) === 'unit0.html' && html.includes('url=./#gov-0');
     const isAgendaRedirect = relative(file) === 'agenda.html' && html.includes('url=./#home');
@@ -227,7 +227,7 @@ function validateSharedCourseExperience() {
     if (relative(file) === 'games/bill-to-regulation/index.html' && /href="board\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../lesson-2-4.html"')) return;
     if (relative(file) === 'games/bill-to-regulation/bureaucratic-simulator.html' && /href="desk\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../room-for-discretion.html"')) return;
     if (['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'].includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'))) return;
-    if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','retakes.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
+    if (/http-equiv=["']refresh/i.test(html) || (['index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css'))) return;
     const stylesheet = path.relative(path.dirname(file), path.join(root, 'styles-design-system.css')).split(path.sep).join('/');
     if (!html.includes('href="' + stylesheet + '?v=') && !html.includes('href="' + stylesheet + '"')) {
       errors.push('Page is missing the shared typography system: ' + relative(file));
@@ -238,12 +238,12 @@ function validateSharedCourseExperience() {
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
     'voter-guide.css?v=20261103-ballot-moved',
-    'course-data.js?v=20261128-practice-titles',
+    'course-data.js?v=shared-1218',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=lesson-cases',
     'election-2026-data.js?v=20261015-plain-propositions',
-    'app.js?v=self-only',
+    'app.js?v=shared-1218',
     'data-view-link="home"',
     'data-view-link="units"',
     'data-view-link="foundations"',
@@ -839,14 +839,14 @@ function validateSharedCourseExperience() {
     'u1-101-gettysburg': 'docs/gettysburg-address.html',
     'u1-101-declaration-annotation': 'https://docs.google.com/document/d/1mo5aAq_GjYzHbtitMIpRZPDsaUxx3Fvbg-jzP_i5JEU/edit?tab=t.0',
     'u1-101-guided-notes': 'https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit?usp=sharing',
-    'u1-101-democratic-ideals-review': 'https://wpr-creator.github.io/GOV/founding-ideals-review.html'
+    'u1-101-democratic-ideals-review': 'founding-ideals-review.html'
   };
   Object.entries(unit101Resources).forEach(function ([resourceId, url]) {
     if (parsedSiteContent.assignmentUnlocks[resourceId] !== true || parsedSiteContent.assignmentUrls[resourceId] !== url) {
       errors.push('Unit 1.1 resource must be open with its assigned URL: ' + resourceId);
     }
   });
-  if (!courseData.includes('id: "u1-101-democratic-ideals-review", lesson: "1.1 — THE FOUNDING PROMISE", title: "DEMOCRATIC IDEALS REVIEW", note: "INTERACTIVE REVIEW", url: "https://wpr-creator.github.io/GOV/founding-ideals-review.html"')) {
+  if (!courseData.includes('id: "u1-101-democratic-ideals-review", lesson: "1.1 — THE FOUNDING PROMISE", title: "DEMOCRATIC IDEALS REVIEW", note: "INTERACTIVE REVIEW", url: "founding-ideals-review.html"')) {
     errors.push('The Democratic Ideals Review card is missing from Unit 1.1.');
   }
   const unit102Resources = {

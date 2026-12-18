@@ -1,4 +1,4 @@
-import {getStudentSession} from './student-check-in.js?v=number-only';
+import {getStudentSession} from './student-check-in.js?v=activity';
 // Public score service. Students choose a first-name display; no sign-in or surname is collected.
 const base='https://apg-rotunda-scores.endearingbuffalo5.chatgpt.site';
 let clientId;

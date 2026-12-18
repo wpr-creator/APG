@@ -7,17 +7,34 @@
 <link rel="stylesheet" href="course-shell.css?v=20260926-editorial-typography">
 <script src="course-shell.js?v=20261102-universal" defer></script>
 <link rel="stylesheet" href="styles-design-system.css?v=20261113-complete">
-<script src="course-data.js?v=20261102-unit1" defer></script><link rel="stylesheet" href="course-header.css?v=nav-icons"><script src="course-header.js?v=current-unit-menu" defer></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="course-arrows.css?v=20261103"><script src="course-arrows.js?v=20261103" defer></script></head>
+<script src="course-data.js?v=shared-1218" defer></script><link rel="stylesheet" href="course-header.css?v=shared-1218"><script src="course-header.js?v=shared-1218" defer></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="course-arrows.css?v=20261103"><script src="course-arrows.js?v=20261103" defer></script></head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a><div class="stars-stripe"></div>
-  <header><div class="header-inner"><a class="header-brand" href="/APG/"><span class="header-seal" aria-hidden="true">45</span><span class="header-text"><h1>Mr. Rogers — AP Government &amp; Politics</h1><p>Presidential Library</p></span></a></div></header>
-  <nav aria-label="Course navigation"><div id="app-nav"></div></nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="preview-header" data-static-course-header>
+  <div class="preview-header-inner">
+    <a class="preview-brand" href="index.html"><img src="assets/capitol-mark.svg" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a>
+    <nav class="preview-nav" id="course-primary-navigation" aria-label="Course navigation">
+    <details class="course-nav-dropdown">
+      <summary><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14"></path></svg>Resources</summary>
+      <div class="course-nav-options"><a href="units.html">Units</a><a href="foundational-documents.html">Foundational Documents</a><a href="landmark-cases.html">Landmark Cases</a><a href="index.html#words">Glossary</a></div>
+    </details>
+    <details class="course-nav-dropdown">
+      <summary><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14"></path></svg>Review</summary>
+      <div class="course-nav-options"><a href="review.html">Review home</a><a href="reflecting-pool.html">Concept Practice</a><a href="harrison-briefing.html">Recall</a><a href="retakes.html">Retakes</a></div>
+    </details>
+    <a href="rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>ROTUNDA</a>
+    </nav>
+  </div>
+</header>
+<div class="stars-stripe"></div>
+
+
   <main class="course-page-shell" id="main-content">
     <section class="course-page-intro"><h1>Presidential Library</h1><p>Profiles of U.S. presidents, elections, and major events from each administration.</p></section>
     <div class="president-tools"><label for="president-search">Find a president</label><input id="president-search" type="search" autocomplete="off" placeholder="TYPE A NAME"><p id="president-status" role="status"></p></div>
     <div class="president-grid" id="president-grid"></div>
   </main>
-  <script src="data-required.js"></script><script src="nav-render.js?v=20260913-exit-page"></script><script src="presidential-library.js"></script>
-  <script>renderNav({currentFile:"presidential-library.html"});</script>
+  <script src="data-required.js"></script><script src="presidential-library.js"></script>
+
 </body>
 </html>

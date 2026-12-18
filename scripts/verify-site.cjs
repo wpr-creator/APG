@@ -8,6 +8,7 @@ function run(...args) {
   execFileSync(process.execPath,args,{stdio:'inherit'});
 }
 run('scripts/check-privacy.cjs');
+run('scripts/sync-course-header.cjs');
 run('scripts/validate-site.js');
 run('scripts/build-search-index.js','--check');
 run('scripts/build-rotunda-bank.js','--check');

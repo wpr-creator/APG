@@ -37,6 +37,22 @@ async function run(settings, ok = true) {
     assert.deepEqual(await run({exitQuestion,exitQuestionDraft:'Unpublished draft'}), []);
   }
   assert.deepEqual(await run({},false), []);
+  // Concurrent consumers share one settings read. A failed read must be retryable.
+  let requests = 0;
+  const context = {window:{}, URL, document:{currentScript:{src:'https://example.test/APG/course-data.js?v=1'}},
+    fetch:async (url, options) => {
+      assert.equal(url.href,'https://example.test/APG/site-content.json');
+      assert.equal(options.cache,'no-store');
+      requests++;
+      return {ok:requests > 1,json:async()=>({currentUnit:'gov-2'})};
+    }};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../course-data.js'),'utf8'),context);
+  const load = context.window.loadCourseSettings;
+  await assert.rejects(load(), /availability/);
+  const pair = await Promise.all([load(), load()]);
+  assert.equal(pair[0].currentUnit,'gov-2');
+  assert.equal(pair[0],pair[1]);
+  assert.equal(requests,2);
   const [open] = await run({exitQuestion:'Explain your choice.'});
   assert.equal(open.href,'https://example.test/APG/exit-ticket.html');
   assert.equal(open.dataset.ticketState,'open');

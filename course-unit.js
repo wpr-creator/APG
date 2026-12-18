@@ -1,9 +1,7 @@
 (async () => {
   'use strict';
   try {
-    const response = await fetch('site-content.json', {cache:'no-store'});
-    if (!response.ok) return;
-    const settings = await response.json();
+    const settings = await window.loadCourseSettings();
     const unitId = document.body.dataset.unit || 'gov-2';
     if (settings.currentUnit !== unitId && !settings.unitUnlocks?.[unitId]) { location.replace('units.html'); return; }
     if (unitId === 'gov-1') {

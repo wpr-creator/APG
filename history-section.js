@@ -64,3 +64,16 @@
     fragment.append(document.createTextNode(node.data.slice(cursor))); node.replaceWith(fragment);
   });
 })();
+
+// The absolute pseudo-element starts at the first inline fragment.
+function placeHistoryDefinition(event) {
+  const term = event.target.closest?.('.glossary-term');
+  if (!term) return;
+  const viewport = document.documentElement.clientWidth;
+  const left = term.getClientRects()[0]?.left ?? 0;
+  const width = Math.min(330, viewport * .78);
+  const x = Math.max(12, Math.min(left, viewport - width - 16));
+  term.style.setProperty('--definition-left', (x - left) + 'px');
+}
+document.addEventListener('pointerover', placeHistoryDefinition);
+document.addEventListener('focusin', placeHistoryDefinition);

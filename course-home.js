@@ -26,9 +26,7 @@
 (async () => {
   'use strict';
   try {
-    const response = await fetch('site-content.json', {cache:'no-cache'});
-    if (!response.ok) return;
-    const settings = await response.json();
+    const settings = await window.loadCourseSettings();
     const unit = window.COURSE_DATA.units.find(item => item.id === settings.currentUnit);
     if (unit) {
       const syn = settings.currentLesson === "SYN" && unit.synthesis;

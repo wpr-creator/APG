@@ -2349,9 +2349,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
   async function loadConfig() {
     try {
-      const response = await fetch("site-content.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Site content unavailable");
-      siteContent = await response.json();
+      siteContent = structuredClone(await window.loadCourseSettings());
       const local = localStorage.getItem(CONTENT_STORAGE_KEY);
       if (local) {
         const preview = JSON.parse(local);

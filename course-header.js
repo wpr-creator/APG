@@ -16,7 +16,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=google-menu', root))
+  import(new URL('student-check-in.js?v=activity', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
@@ -146,10 +146,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=syn-history',root).href;
+  searchScript.src = new URL('course-search.js?v=shared-1218',root).href;
   document.head.appendChild(searchScript);
   const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=syn-history',root).href;
+  resourceScript.src = new URL('resource-navigation.js?v=shared-1218',root).href;
   document.head.appendChild(resourceScript);
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
@@ -157,10 +157,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if ((routes[filename] === 'Units' || /^lesson-[12]-\d\.html$/.test(filename)) && new URL(link.href,location.href).pathname.endsWith('/units.html')) link.setAttribute('aria-current','page');
   });
   try {
-    if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
-    const response = await fetch(new URL('site-content.json',root), {cache:'no-store'});
-    if (!response.ok) return;
-    const settings = await response.json();
+    const settings = await window.loadCourseSettings();
     const ticketOpen = typeof settings.exitQuestion === 'string' && settings.exitQuestion.trim().length > 0;
     let exit = null;
     if (ticketOpen && nav) {

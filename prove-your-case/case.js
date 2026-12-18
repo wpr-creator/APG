@@ -118,9 +118,7 @@
   }
   async function loadUnlock() {
     try {
-      const response = await fetch("../site-content.json", {cache:"no-store"});
-      if (!response.ok) throw new Error();
-      let config = await response.json();
+      const config = {...await window.loadCourseSettings()};
       const preview = JSON.parse(localStorage.getItem("apg-site-content-v1") || "null");
       if (preview?.proveCaseUnlocks) config.proveCaseUnlocks = {...(config.proveCaseUnlocks || {}), ...preview.proveCaseUnlocks};
       isUnlocked = Boolean(config.proveCaseUnlocks?.[id]);

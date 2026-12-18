@@ -32,7 +32,7 @@
     }
     const referrer = document.referrer ? new URL(document.referrer) : null;
     const links = lessons.flatMap(lesson => {
-      if (!/^[012]\.[1-6]$/.test(lesson) || lesson === '2.5') return [];
+      if (!/^[012]\.[1-6]$/.test(lesson)) return [];
       if (/^[12]\.6$/.test(lesson)) {
         const link = document.createElement('a');
         link.href = new URL('unit' + lesson[0] + '-synthesis.html', root);

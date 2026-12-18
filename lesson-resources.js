@@ -12,10 +12,8 @@
 })();
 (async () => {
   try {
-    if (document.readyState !== 'complete') await new Promise(resolve => document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-    const response = await fetch('site-content.json', {cache:'no-store'});
-    if (!response.ok) return;
-    const settings = await response.json();
+    if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+    const settings = await window.loadCourseSettings();
     const lessonNumber = document.body.dataset.lesson || '2.2';
     const unitId = document.body.dataset.unit || 'gov-2';
     if (settings.currentUnit !== unitId && !settings.unitUnlocks?.[unitId]) { location.replace('units.html'); return; }

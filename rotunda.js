@@ -1,7 +1,7 @@
 import {verifiedClimb} from './achievement-events.js';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
-import {online,recordCompletion} from './rotunda-online.js?v=shared-progress';
+import {online,recordCompletion} from './rotunda-online.js?v=shared-1218';
 import {getStudentSession} from './student-check-in.js?v=activity';
 import {gameProgress} from './game-progress.js?v=shared-progress';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
