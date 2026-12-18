@@ -196,6 +196,7 @@ function validateSharedCourseExperience() {
   rootPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
     if (/http-equiv=["']refresh/i.test(html)) return;
+    if (/^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
     const isEditorialPage = ['index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
@@ -208,9 +209,10 @@ function validateSharedCourseExperience() {
     const isHistoryHub = relative(file) === 'history-lesson.html' && html.includes('history-hub.css');
     const isHistoryReader = relative(file) === 'history-reader.html' && html.includes('history-reader-theme.css');
     const isHistoryPresenter = relative(file) === 'history-presenter.html' && html.includes('history-presenter.css');
+    const isNotebookMap = /^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css');
     const immersivePages = ['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'];
     const isPoolGame = immersivePages.includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'));
-    if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !html.includes('styles-gov-theme.css')) {
+    if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !isNotebookMap && !html.includes('styles-gov-theme.css')) {
       errors.push('Root page is missing the shared visual theme: ' + relative(file));
     }
   });
@@ -222,6 +224,7 @@ function validateSharedCourseExperience() {
   });
   typographyPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
+    if (/^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
     if (relative(file) === 'games/bill-to-regulation/index.html' && /href="board\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../lesson-2-4.html"')) return;
@@ -777,7 +780,7 @@ function validateSharedCourseExperience() {
       !courseData.includes('id: "u2-21-22-concept-practice", title: "2.1 Two Houses, One Congress Concept Practice"') ||
       !courseData.includes('group: "Practice"') ||
       !courseData.includes('"2.2": [') ||
-      !courseData.includes('id: "u2-202-guided-notes", title: "2.2 GUIDED NOTES · WHOSE CONGRESS?"') ||
+      !courseData.includes('id: "u2-202-guided-notes", title: "2.2 COURSE NOTES · WHOSE CONGRESS?"') ||
       !courseData.includes('https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv') ||
       !courseData.includes('https://slides.com/westonrogers/apg-22-whose-congress') ||
       !courseData.includes('id: "u2-202-gerrymander-game", title: "GERRYMANDER", note: "A Voting District Puzzle Game"') ||
@@ -798,7 +801,7 @@ function validateSharedCourseExperience() {
   });
   if (!courseData.includes('id: "u2-201-congress-key", title: "CONGRESS IN FOUR FRAMES"') ||
       !courseData.includes('url: "unit2-congress-in-four-frames.html", category: "guided-notes"') ||
-      !courseData.includes('id: "u2-201-guided-notes", title: "2.1 GUIDED NOTES"') ||
+      !courseData.includes('id: "u2-201-guided-notes", title: "2.1 COURSE NOTES"') ||
       !courseData.includes('https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit?tab=t.0#heading=h.ysjymt4wwmxa') ||
       !courseData.includes('id: "u2-201-lesson-slides", title: "2.1 LESSON SLIDES"') ||
       !courseData.includes('https://slides.com/westonrogers/apg-21-two-houses-one-congress') ||
@@ -860,7 +863,7 @@ function validateSharedCourseExperience() {
       errors.push('Unit 1.2 resource must remain open with its assigned URL: ' + resourceId);
     }
   });
-  if (!courseData.includes('id: "u1-102-guided-notes", lesson: "1.2 — DEMOCRACY, FILTERED", title: "1.2 GUIDED NOTES", note: "GUIDED NOTES", url: "' + unit102Resources['u1-102-guided-notes'] + '"')) {
+  if (!courseData.includes('id: "u1-102-guided-notes", lesson: "1.2 — DEMOCRACY, FILTERED", title: "1.2 COURSE NOTES", note: "COURSE NOTES", url: "' + unit102Resources['u1-102-guided-notes'] + '"')) {
     errors.push('Unit 1.2 Guided Notes card is missing or has the wrong URL.');
   }
   for (const [id, practice] of [
@@ -887,7 +890,7 @@ function validateSharedCourseExperience() {
   });
   [
     'id: "u1-103-history-lesson", lesson: "1.3 — THE HISTORY LESSON"',
-    'id: "u1-103-guided-notes", lesson: "1.3 — THE HISTORY LESSON", title: "1.3 GUIDED NOTES"',
+    'id: "u1-103-guided-notes", lesson: "1.3 — THE HISTORY LESSON", title: "1.3 COURSE NOTES"',
     'id: "u1-103-articles", lesson: "1.3 — THE HISTORY LESSON"',
     'id: "u1-103-constitution", lesson: "1.3 — THE HISTORY LESSON"',
     'id: "u1-102-federalist-10", lesson: "1.2 — DEMOCRACY, FILTERED"',
@@ -903,7 +906,7 @@ function validateSharedCourseExperience() {
   if (!courseData.includes('id: "u1-104-changing-constitution", lesson: "1.4 — AMBITION CHECKS AMBITION", title: "ARTICLE V EXPLAINED", note: "INTERACTIVE ACTIVITY", category: "guided-notes", url: "changing-the-constitution.html"') ||
       parsedSiteContent.assignmentUnlocks['u1-104-changing-constitution'] !== true ||
       parsedSiteContent.assignmentUrls['u1-104-changing-constitution'] !== 'changing-the-constitution.html' ||
-      !courseData.includes('id: "u1-104-guided-notes", lesson: "1.4 — AMBITION CHECKS AMBITION", title: "1.4 GUIDED NOTES", note: "GUIDED NOTES", category: "guided-notes", url: "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c"') ||
+      !courseData.includes('id: "u1-104-guided-notes", lesson: "1.4 — AMBITION CHECKS AMBITION", title: "1.4 COURSE NOTES", note: "COURSE NOTES", category: "guided-notes", url: "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c"') ||
       parsedSiteContent.assignmentUnlocks['u1-104-guided-notes'] !== true ||
       parsedSiteContent.assignmentUrls['u1-104-guided-notes'] !== 'https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c' ||
       !courseData.includes('id: "u1-104-federalist-51", lesson: "1.4 — AMBITION CHECKS AMBITION", title: "FEDERALIST NO. 51", note: "READ THE TEXT", category: "reading", visualType: "foundational-text", url: "docs/federalist-51.html"') ||
@@ -1119,7 +1122,7 @@ function validateSharedCourseExperience() {
     errors.push('Topics 1.7–1.9 Concept Practice must keep all 37 assessment-aligned, randomized questions and remain open.');
   }
   const unit105GuidedNotesUrl = 'https://docs.google.com/document/d/1IY5uFpgcX44exOioGEW4v9htJZGOkj87WntMy735lwY/edit?usp=sharing';
-  if (!courseData.includes('id: "u1-105-guided-notes", lesson: "1.5 — ...BUT A COMPOSITION OF BOTH.", title: "1.5 GUIDED NOTES", note: "GUIDED NOTES", category: "guided-notes", url: "' + unit105GuidedNotesUrl + '"') ||
+  if (!courseData.includes('id: "u1-105-guided-notes", lesson: "1.5 — ...BUT A COMPOSITION OF BOTH.", title: "1.5 COURSE NOTES", note: "COURSE NOTES", category: "guided-notes", url: "' + unit105GuidedNotesUrl + '"') ||
       parsedSiteContent.assignmentUnlocks['u1-105-guided-notes'] !== true ||
       parsedSiteContent.assignmentUrls['u1-105-guided-notes'] !== unit105GuidedNotesUrl) {
     errors.push('Topic 1.5 Guided Notes must remain open with its assigned Google Doc URL.');

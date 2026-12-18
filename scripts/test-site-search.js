@@ -21,7 +21,7 @@ const settings=require('../site-content.json');
 const available=availableEntries(index,settings);
 for(const [query,id] of [
  ['2.2 slides','u2-202-lesson-slides'],['2.2 notes','u2-202-guided-notes'],
- ['guided notes','u2-202-guided-notes'],['presidential toolbox','u2-203-presidential-tools'],
+ ['course notes','u2-202-guided-notes'],['2.2 notebook map','u2-202-notebook-map'],['presidential toolbox','u2-203-presidential-tools'],
  ['GerryMander','u2-202-gerrymander-game'],['2.2 concept practice','u2-203-concept-practice']
 ]) assert(search(available,query).some(x=>x.entry.resourceId===id),`Missing resource search: ${query}`);
 assert(search(available,'concept practice','Resource').length>0);
