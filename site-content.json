@@ -112,12 +112,7 @@
     "california-ballot-2026": true,
     "u5-who-is-heard": true,
     "u2-203-concept-practice": true,
-    "u2-203-executive-practice": true,
-    "u1-101-notebook-map": true,
-    "u1-102-notebook-map": true,
-    "u1-103-notebook-map": true,
-    "u1-104-notebook-map": true,
-    "u1-105-notebook-map": true
+    "u2-203-executive-practice": true
   },
   "assignmentUrls": {
     "classroom": "https://classroom.google.com/",
@@ -190,12 +185,7 @@
     "ap-u5-overview": "unit5.html",
     "ap-u5-cases": "unit5-cases.html",
     "california-ballot-2026": "#election-2026",
-    "u5-who-is-heard": "who-is-trying-to-be-heard.html",
-    "u1-101-notebook-map": "notebook-map-1-1.html",
-    "u1-102-notebook-map": "notebook-map-1-2.html",
-    "u1-103-notebook-map": "notebook-map-1-3.html",
-    "u1-104-notebook-map": "notebook-map-1-4.html",
-    "u1-105-notebook-map": "notebook-map-1-5.html"
+    "u5-who-is-heard": "who-is-trying-to-be-heard.html"
   },
   "assignmentUnlockAt": {},
   "proveCaseUnlocks": {

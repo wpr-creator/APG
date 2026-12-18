@@ -196,7 +196,6 @@ function validateSharedCourseExperience() {
   rootPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
     if (/http-equiv=["']refresh/i.test(html)) return;
-    if (/^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
     const isEditorialPage = ['index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','teacher-diagrams.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
@@ -209,10 +208,9 @@ function validateSharedCourseExperience() {
     const isHistoryHub = relative(file) === 'history-lesson.html' && html.includes('history-hub.css');
     const isHistoryReader = relative(file) === 'history-reader.html' && html.includes('history-reader-theme.css');
     const isHistoryPresenter = relative(file) === 'history-presenter.html' && html.includes('history-presenter.css');
-    const isNotebookMap = /^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css');
     const immersivePages = ['reflecting-pool.html', 'rotunda.html', 'harrison-briefing.html', 'beat-the-bench.html'];
     const isPoolGame = immersivePages.includes(relative(file)) && html.includes('course-fonts.css') && html.includes(relative(file).replace('.html', '.css'));
-    if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !isNotebookMap && !html.includes('styles-gov-theme.css')) {
+    if (!isPoolGame && !isEditorialPage && !isNewShell && !isUnitZeroRedirect && !isAgendaRedirect && !isDemocracyFiltered && !isHeardExplorer && !isArticleVActivity && !isHistoryHub && !isHistoryReader && !isHistoryPresenter && !html.includes('styles-gov-theme.css')) {
       errors.push('Root page is missing the shared visual theme: ' + relative(file));
     }
   });
@@ -224,7 +222,6 @@ function validateSharedCourseExperience() {
   });
   typographyPages.forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
-    if (/^notebook-maps?(?:-[12]-[1-5])?\.html$/.test(relative(file)) && html.includes('notebook-maps.css')) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
     if (relative(file) === 'games/bill-to-regulation/index.html' && /href="board\.css(?:\?[^"]*)?"/.test(html) && html.includes('href="../../lesson-2-4.html"')) return;
