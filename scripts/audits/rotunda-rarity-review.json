@@ -573,7 +573,7 @@
     },
     {
       "id": "trivia-declaration-rights",
-      "prompt": "Name a right listed in the Declaration of Independence.",
+      "prompt": "The Declaration of Independence names three unalienable rights. Give just one.",
       "rationale": "Life, liberty and the pursuit of happiness form one widely memorized phrase; none needs an artificial rarity bonus.",
       "answers": [
         {
@@ -5345,7 +5345,7 @@
     },
     {
       "id": "trivia-notes-amendment-proposals",
-      "prompt": "Name an Article V proposal route, including who must reach the two-thirds threshold.",
+      "prompt": "Who can propose an amendment or request a convention to propose one? Give one route with the fraction needed.",
       "rationale": "For this question, Two-thirds of both houses of Congress are the familiar entry points. A convention called by Congress at the request of two-thirds of state legislatures require more specialized vocabulary or a less immediate example. Equally familiar alternatives share a tier; answer order does not set points.",
       "answers": [
         {
@@ -5362,7 +5362,7 @@
     },
     {
       "id": "trivia-notes-amendment-ratification",
-      "prompt": "Name a way states can ratify a constitutional amendment.",
+      "prompt": "Which group in each state can vote to ratify an amendment? Name one of the two groups.",
       "rationale": "For this question, State legislatures are the familiar entry points. State ratifying conventions require more specialized vocabulary or a less immediate example. Equally familiar alternatives share a tier; answer order does not set points.",
       "answers": [
         {
@@ -5379,7 +5379,7 @@
     },
     {
       "id": "trivia-notes-federalist-39-national",
-      "prompt": "Name a national feature of the Constitution discussed in Federalist No. 39.",
+      "prompt": "In Federalist No. 39, what makes the Constitution national? Give one example of how it represents or governs people directly.",
       "rationale": "For this question, Population-based House representation are the familiar entry points. Authority over national responsibilities require more specialized vocabulary or a less immediate example. Equally familiar alternatives share a tier; answer order does not set points.",
       "answers": [
         {
@@ -5401,7 +5401,7 @@
     },
     {
       "id": "trivia-notes-federalist-39-federal",
-      "prompt": "Name a federal feature of the Constitution discussed in Federalist No. 39.",
+      "prompt": "In Federalist No. 39, what makes the Constitution federal? Name one way it gives states a role or protects their power.",
       "rationale": "Equal Senate representation is the most familiar federal feature, followed by reserved powers; state ratifying conventions require closer document knowledge.",
       "answers": [
         {
@@ -6086,7 +6086,7 @@
     },
     {
       "id": "trivia-numbered-congress-control-executive",
-      "prompt": "Name a way Congress can limit what a president wants to do.",
+      "prompt": "Name one way Congress can check the president’s power.",
       "rationale": "The most familiar classroom answer starts at 20 points. Less familiar terms and procedural details earn higher starting points.",
       "answers": [
         {
@@ -6113,6 +6113,11 @@
           "id": "4",
           "label": "Conduct oversight",
           "basePoints": 80
+        },
+        {
+          "id": "5",
+          "label": "Impeachment",
+          "basePoints": 40
         }
       ]
     },

@@ -33,7 +33,7 @@ assert.equal(E.match(archive.find(p=>p.id==='budget-categories'),'not interest')
 const presidents=bank.find(p=>p.id==='trivia-presidents');assert.equal(presidents.answers.length,45);assert.equal(E.match(presidents,'Bush').type,'choice');assert.equal(E.match(presidents,'Bush').answers.length,2);assert.equal(E.match(presidents,'John Adams').answer.label,'John Adams');assert.equal(E.match(presidents,'Garfeild').answer.label,'James A. Garfield');
 const rare=E.match(presidents,'Fillmore').answer,common=E.match(presidents,'Lincoln').answer;assert.equal(E.answerPoints(presidents,rare.id,1,1),100);assert.equal(E.answerPoints(presidents,common.id,1,1),20);
 const districts=bank.find(p=>p.id==='trivia-course-cases');assert.equal(E.match(districts,'Shwa').answer.label,'Shaw v. Reno');assert.equal(E.match(districts,'Bkaer').answer.label,'Baker v. Carr');
-assert.equal(bank.filter(p=>p.kind==='letter-category').length,17);assert.equal(bank.reduce((n,p)=>n+p.answers.length,0),1077);
+assert.equal(bank.filter(p=>p.kind==='letter-category').length,17);assert.equal(bank.reduce((n,p)=>n+p.answers.length,0),1078);
 console.log('New bank: canonical names, ambiguous presidents, typo tolerance, baseline rarity, difficulty ramp, and preservation of the retired deck passed.');
 
 for(const p of bank)assert.ok(!/\bnotes\b/i.test(p.prompt+' '+p.hint),'No notes references in student prompts: '+p.id);

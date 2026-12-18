@@ -1,0 +1,258 @@
+{
+  "trivia-notes-amendment-proposals": {
+    "prompt": "Who can propose an amendment or request a convention to propose one? Give one route with the fraction needed.",
+    "aliases": {
+      "0": [
+        "two thirds of each chamber",
+        "a two thirds vote in each chamber",
+        "two thirds vote in each chamber",
+        "two thirds in each chamber",
+        "two thirds of both chambers",
+        "a two thirds vote in both chambers",
+        "two thirds vote in both chambers",
+        "two thirds in both chambers",
+        "a two thirds vote in each house",
+        "two thirds vote in each house",
+        "two thirds in each house",
+        "two thirds of both houses",
+        "a two thirds vote in both houses",
+        "two thirds vote in both houses",
+        "two thirds in both houses",
+        "two thirds of each chamber of Congress",
+        "a two thirds vote in each chamber of Congress",
+        "two thirds vote in each chamber of Congress",
+        "two thirds in each chamber of Congress",
+        "two thirds of both chambers of Congress",
+        "a two thirds vote in both chambers of Congress",
+        "two thirds vote in both chambers of Congress",
+        "two thirds in both chambers of Congress",
+        "a two thirds vote in both houses of Congress",
+        "two thirds vote in both houses of Congress",
+        "two thirds in both houses of Congress",
+        "a two thirds vote in the House and Senate",
+        "two thirds vote in the House and Senate",
+        "two thirds in the House and Senate",
+        "a two thirds vote in the House and the Senate",
+        "two thirds vote in the House and the Senate",
+        "two thirds in the House and the Senate",
+        "two thirds of the Senate and the House",
+        "a two thirds vote in the Senate and the House",
+        "two thirds vote in the Senate and the House",
+        "two thirds in the Senate and the House",
+        "a two thirds vote in House and Senate",
+        "two thirds vote in House and Senate",
+        "two thirds in House and Senate",
+        "two thirds of the House and two thirds of the Senate",
+        "two thirds House and two thirds Senate",
+        "2/3 of each chamber",
+        "a 2/3 vote in each chamber",
+        "2/3 vote in each chamber",
+        "2/3 in each chamber",
+        "2/3 of both chambers",
+        "a 2/3 vote in both chambers",
+        "2/3 vote in both chambers",
+        "2/3 in both chambers",
+        "2/3 of each house",
+        "a 2/3 vote in each house",
+        "2/3 vote in each house",
+        "2/3 in each house",
+        "a 2/3 vote in both houses",
+        "2/3 vote in both houses",
+        "2/3 in both houses",
+        "2/3 of each chamber of Congress",
+        "a 2/3 vote in each chamber of Congress",
+        "2/3 vote in each chamber of Congress",
+        "2/3 in each chamber of Congress",
+        "2/3 of both chambers of Congress",
+        "a 2/3 vote in both chambers of Congress",
+        "2/3 vote in both chambers of Congress",
+        "2/3 in both chambers of Congress",
+        "a 2/3 vote in both houses of Congress",
+        "2/3 vote in both houses of Congress",
+        "2/3 in both houses of Congress",
+        "2/3 of the House and Senate",
+        "a 2/3 vote in the House and Senate",
+        "2/3 vote in the House and Senate",
+        "2/3 in the House and Senate",
+        "2/3 of the House and the Senate",
+        "a 2/3 vote in the House and the Senate",
+        "2/3 vote in the House and the Senate",
+        "2/3 in the House and the Senate",
+        "2/3 of the Senate and the House",
+        "a 2/3 vote in the Senate and the House",
+        "2/3 vote in the Senate and the House",
+        "2/3 in the Senate and the House",
+        "2/3 of House and Senate",
+        "a 2/3 vote in House and Senate",
+        "2/3 vote in House and Senate",
+        "2/3 in House and Senate",
+        "2/3 of the House and 2/3 of the Senate",
+        "2/3 House and 2/3 Senate"
+      ],
+      "1": [
+        "two thirds of state legislatures call for a convention",
+        "two thirds of the state legislatures call for a convention",
+        "two thirds of state legislatures apply for a convention",
+        "two thirds of the state legislatures apply for a convention",
+        "two thirds of state legislatures",
+        "two thirds of the state legislatures",
+        "2/3 of state legislatures request a convention",
+        "2/3 of the state legislatures request a convention",
+        "2/3 of state legislatures call for a convention",
+        "2/3 of the state legislatures call for a convention",
+        "2/3 of state legislatures apply for a convention",
+        "2/3 of the state legislatures apply for a convention",
+        "a convention requested by 2/3 of state legislatures",
+        "2/3 of state legislatures",
+        "2/3 of the state legislatures"
+      ]
+    }
+  },
+  "trivia-notes-amendment-ratification": {
+    "prompt": "Which group in each state can vote to ratify an amendment? Name one of the two groups.",
+    "aliases": {
+      "0": [
+        "state legislature",
+        "a state legislature",
+        "legislature",
+        "votes by state legislatures",
+        "3/4 of state legislatures",
+        "3/4 of the state legislatures",
+        "legislatures in 3/4 of the states",
+        "three fourths of state legislatures",
+        "three fourths of the state legislatures",
+        "legislatures in three fourths of the states",
+        "three quarters of state legislatures",
+        "three quarters of the state legislatures",
+        "legislatures in three quarters of the states"
+      ],
+      "1": [
+        "state convention",
+        "a state convention",
+        "ratifying convention",
+        "state ratifying convention",
+        "state ratification conventions",
+        "special state conventions",
+        "3/4 of state conventions",
+        "3/4 of the state conventions",
+        "conventions in 3/4 of the states",
+        "three fourths of state conventions",
+        "three fourths of the state conventions",
+        "conventions in three fourths of the states",
+        "three quarters of state conventions",
+        "three quarters of the state conventions",
+        "conventions in three quarters of the states"
+      ]
+    }
+  },
+  "trivia-notes-federalist-39-national": {
+    "prompt": "In Federalist No. 39, what makes the Constitution national? Give one example of how it represents or governs people directly.",
+    "aliases": {
+      "0": [
+        "representation based on population",
+        "proportional representation",
+        "popular election of representatives",
+        "people elect the House",
+        "direct election of the House",
+        "the House is based on population",
+        "House based on population",
+        "representation by population"
+      ],
+      "1": [
+        "federal laws apply directly to people",
+        "federal laws apply to individuals",
+        "laws apply directly to individuals",
+        "national laws apply directly to citizens",
+        "direct power over individuals"
+      ],
+      "2": [
+        "national government handles national issues"
+      ]
+    }
+  },
+  "trivia-notes-federalist-39-federal": {
+    "prompt": "In Federalist No. 39, what makes the Constitution federal? Name one way it gives states a role or protects their power.",
+    "aliases": {
+      "0": [
+        "state by state ratification",
+        "ratification by state conventions",
+        "states ratify the Constitution"
+      ],
+      "1": [
+        "two senators per state",
+        "two senators from each state",
+        "2 senators per state",
+        "each state gets two senators",
+        "equal representation of states",
+        "equal representation in the Senate for each state"
+      ],
+      "2": [
+        "powers reserved to the states",
+        "powers reserved for the states",
+        "states retain power",
+        "states keep reserved powers",
+        "state powers",
+        "reserved powers of the states"
+      ]
+    }
+  },
+  "trivia-declaration-rights": {
+    "prompt": "The Declaration of Independence names three unalienable rights. Give just one.",
+    "aliases": {
+      "0": [],
+      "1": [],
+      "2": [
+        "right to the pursuit of happiness",
+        "the right to the pursuit of happiness"
+      ]
+    }
+  },
+  "trivia-numbered-congress-control-executive": {
+    "prompt": "Name one way Congress can check the president’s power.",
+    "aliases": {
+      "0": [
+        "deny funding",
+        "withhold funding",
+        "refuse funding",
+        "defund a program",
+        "control the budget",
+        "control spending",
+        "control the purse",
+        "cut the budget",
+        "refuse to fund a program"
+      ],
+      "1": [],
+      "2": [
+        "block appointments",
+        "reject nominations",
+        "reject presidential appointments",
+        "refuse to confirm a nominee",
+        "block a nomination",
+        "reject a nomination"
+      ],
+      "3": [
+        "reject treaties",
+        "block a treaty",
+        "refuse to ratify a treaty",
+        "deny consent to a treaty"
+      ],
+      "4": [
+        "oversight hearings",
+        "congressional hearings",
+        "hold hearings",
+        "investigations",
+        "investigate the president",
+        "congressional investigations",
+        "hold oversight hearings"
+      ],
+      "5": [
+        "impeach",
+        "impeach the president",
+        "impeaching the president",
+        "impeach and remove",
+        "impeachment and removal",
+        "House impeachment"
+      ]
+    }
+  }
+}

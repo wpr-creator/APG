@@ -1796,7 +1796,7 @@
     "apTopics": [
       "1.1"
     ],
-    "prompt": "Name a right listed in the Declaration of Independence.",
+    "prompt": "The Declaration of Independence names three unalienable rights. Give just one.",
     "hint": "Name one thing that fits.",
     "href": "lesson-1-1.html",
     "answers": [
@@ -1828,7 +1828,9 @@
           "the pursuit of happiness",
           "right to pursue happiness",
           "pursue happiness",
-          "pursuing happiness"
+          "pursuing happiness",
+          "right to the pursuit of happiness",
+          "the right to the pursuit of happiness"
         ],
         "explanation": "The Declaration names the pursuit of happiness; it does not promise that government will make everyone happy.",
         "basePoints": 20
@@ -25675,7 +25677,7 @@
     "apTopics": [
       "1.6"
     ],
-    "prompt": "Name an Article V proposal route, including who must reach the two-thirds threshold.",
+    "prompt": "Who can propose an amendment or request a convention to propose one? Give one route with the fraction needed.",
     "hint": "There is a congressional route and a convention route.",
     "href": "lesson-1-4.html",
     "answers": [
@@ -25689,7 +25691,92 @@
           "2/3 of both houses of Congress",
           "two thirds congressional vote",
           "2/3 of both houses",
-          "two thirds of each house"
+          "two thirds of each house",
+          "two thirds of each chamber",
+          "a two thirds vote in each chamber",
+          "two thirds vote in each chamber",
+          "two thirds in each chamber",
+          "two thirds of both chambers",
+          "a two thirds vote in both chambers",
+          "two thirds vote in both chambers",
+          "two thirds in both chambers",
+          "a two thirds vote in each house",
+          "two thirds vote in each house",
+          "two thirds in each house",
+          "two thirds of both houses",
+          "a two thirds vote in both houses",
+          "two thirds vote in both houses",
+          "two thirds in both houses",
+          "two thirds of each chamber of Congress",
+          "a two thirds vote in each chamber of Congress",
+          "two thirds vote in each chamber of Congress",
+          "two thirds in each chamber of Congress",
+          "two thirds of both chambers of Congress",
+          "a two thirds vote in both chambers of Congress",
+          "two thirds vote in both chambers of Congress",
+          "two thirds in both chambers of Congress",
+          "a two thirds vote in both houses of Congress",
+          "two thirds vote in both houses of Congress",
+          "two thirds in both houses of Congress",
+          "a two thirds vote in the House and Senate",
+          "two thirds vote in the House and Senate",
+          "two thirds in the House and Senate",
+          "a two thirds vote in the House and the Senate",
+          "two thirds vote in the House and the Senate",
+          "two thirds in the House and the Senate",
+          "two thirds of the Senate and the House",
+          "a two thirds vote in the Senate and the House",
+          "two thirds vote in the Senate and the House",
+          "two thirds in the Senate and the House",
+          "a two thirds vote in House and Senate",
+          "two thirds vote in House and Senate",
+          "two thirds in House and Senate",
+          "two thirds of the House and two thirds of the Senate",
+          "two thirds House and two thirds Senate",
+          "2/3 of each chamber",
+          "a 2/3 vote in each chamber",
+          "2/3 vote in each chamber",
+          "2/3 in each chamber",
+          "2/3 of both chambers",
+          "a 2/3 vote in both chambers",
+          "2/3 vote in both chambers",
+          "2/3 in both chambers",
+          "2/3 of each house",
+          "a 2/3 vote in each house",
+          "2/3 vote in each house",
+          "2/3 in each house",
+          "a 2/3 vote in both houses",
+          "2/3 vote in both houses",
+          "2/3 in both houses",
+          "2/3 of each chamber of Congress",
+          "a 2/3 vote in each chamber of Congress",
+          "2/3 vote in each chamber of Congress",
+          "2/3 in each chamber of Congress",
+          "2/3 of both chambers of Congress",
+          "a 2/3 vote in both chambers of Congress",
+          "2/3 vote in both chambers of Congress",
+          "2/3 in both chambers of Congress",
+          "a 2/3 vote in both houses of Congress",
+          "2/3 vote in both houses of Congress",
+          "2/3 in both houses of Congress",
+          "2/3 of the House and Senate",
+          "a 2/3 vote in the House and Senate",
+          "2/3 vote in the House and Senate",
+          "2/3 in the House and Senate",
+          "2/3 of the House and the Senate",
+          "a 2/3 vote in the House and the Senate",
+          "2/3 vote in the House and the Senate",
+          "2/3 in the House and the Senate",
+          "2/3 of the Senate and the House",
+          "a 2/3 vote in the Senate and the House",
+          "2/3 vote in the Senate and the House",
+          "2/3 in the Senate and the House",
+          "2/3 of House and Senate",
+          "a 2/3 vote in House and Senate",
+          "2/3 vote in House and Senate",
+          "2/3 in House and Senate",
+          "2/3 of the House and 2/3 of the Senate",
+          "2/3 House and 2/3 Senate"
         ],
         "explanation": "Two-thirds of each chamber of Congress can propose an amendment.",
         "basePoints": 20
@@ -25701,7 +25788,22 @@
           "two thirds of state legislatures request a convention",
           "convention requested by two thirds of state legislatures",
           "national convention requested by two thirds of states",
-          "2/3 of state legislatures call a convention"
+          "2/3 of state legislatures call a convention",
+          "two thirds of state legislatures call for a convention",
+          "two thirds of the state legislatures call for a convention",
+          "two thirds of state legislatures apply for a convention",
+          "two thirds of the state legislatures apply for a convention",
+          "two thirds of state legislatures",
+          "two thirds of the state legislatures",
+          "2/3 of state legislatures request a convention",
+          "2/3 of the state legislatures request a convention",
+          "2/3 of state legislatures call for a convention",
+          "2/3 of the state legislatures call for a convention",
+          "2/3 of state legislatures apply for a convention",
+          "2/3 of the state legislatures apply for a convention",
+          "a convention requested by 2/3 of state legislatures",
+          "2/3 of state legislatures",
+          "2/3 of the state legislatures"
         ],
         "explanation": "Congress calls a proposing convention when two-thirds of state legislatures apply for one.",
         "basePoints": 80
@@ -25724,7 +25826,7 @@
     "apTopics": [
       "1.6"
     ],
-    "prompt": "Name a way states can ratify a constitutional amendment.",
+    "prompt": "Which group in each state can vote to ratify an amendment? Name one of the two groups.",
     "hint": "Both routes require three-fourths of the states.",
     "href": "lesson-1-4.html",
     "answers": [
@@ -25734,7 +25836,20 @@
         "aliases": [
           "legislatures",
           "three fourths state legislatures",
-          "3/4 state legislatures"
+          "3/4 state legislatures",
+          "state legislature",
+          "a state legislature",
+          "legislature",
+          "votes by state legislatures",
+          "3/4 of state legislatures",
+          "3/4 of the state legislatures",
+          "legislatures in 3/4 of the states",
+          "three fourths of state legislatures",
+          "three fourths of the state legislatures",
+          "legislatures in three fourths of the states",
+          "three quarters of state legislatures",
+          "three quarters of the state legislatures",
+          "legislatures in three quarters of the states"
         ],
         "explanation": "Three-fourths of state legislatures can ratify an amendment when Congress selects this route.",
         "basePoints": 20
@@ -25746,7 +25861,22 @@
           "state conventions",
           "ratifying conventions",
           "conventions",
-          "ratification conventions"
+          "ratification conventions",
+          "state convention",
+          "a state convention",
+          "ratifying convention",
+          "state ratifying convention",
+          "state ratification conventions",
+          "special state conventions",
+          "3/4 of state conventions",
+          "3/4 of the state conventions",
+          "conventions in 3/4 of the states",
+          "three fourths of state conventions",
+          "three fourths of the state conventions",
+          "conventions in three fourths of the states",
+          "three quarters of state conventions",
+          "three quarters of the state conventions",
+          "conventions in three quarters of the states"
         ],
         "explanation": "Conventions in three-fourths of the states can ratify an amendment when Congress selects this route.",
         "basePoints": 80
@@ -25769,7 +25899,7 @@
     "apTopics": [
       "1.7"
     ],
-    "prompt": "Name a national feature of the Constitution discussed in Federalist No. 39.",
+    "prompt": "In Federalist No. 39, what makes the Constitution national? Give one example of how it represents or governs people directly.",
     "hint": "Use the terms and examples from Lesson 1.5.",
     "href": "lesson-1-5.html",
     "source": {
@@ -25784,7 +25914,15 @@
           "house representation",
           "population",
           "House seats based on population",
-          "House representation based on population"
+          "House representation based on population",
+          "representation based on population",
+          "proportional representation",
+          "popular election of representatives",
+          "people elect the House",
+          "direct election of the House",
+          "the House is based on population",
+          "House based on population",
+          "representation by population"
         ],
         "explanation": "House representation is apportioned by population.",
         "basePoints": 20
@@ -25794,7 +25932,12 @@
         "label": "National laws act directly on individuals",
         "aliases": [
           "laws act on individuals",
-          "direct authority over individuals"
+          "direct authority over individuals",
+          "federal laws apply directly to people",
+          "federal laws apply to individuals",
+          "laws apply directly to individuals",
+          "national laws apply directly to citizens",
+          "direct power over individuals"
         ],
         "explanation": "The new government acts on people, not only through requests to state governments.",
         "basePoints": 60
@@ -25804,7 +25947,8 @@
         "label": "Authority over national responsibilities",
         "aliases": [
           "national responsibilities",
-          "national powers"
+          "national powers",
+          "national government handles national issues"
         ],
         "explanation": "The government receives responsibilities assigned to the whole country.",
         "basePoints": 80
@@ -25823,7 +25967,7 @@
     "apTopics": [
       "1.7"
     ],
-    "prompt": "Name a federal feature of the Constitution discussed in Federalist No. 39.",
+    "prompt": "In Federalist No. 39, what makes the Constitution federal? Name one way it gives states a role or protects their power.",
     "hint": "Use the terms and examples from Lesson 1.5.",
     "href": "lesson-1-5.html",
     "source": {
@@ -25837,7 +25981,10 @@
         "aliases": [
           "ratification by states",
           "state conventions",
-          "ratification conventions"
+          "ratification conventions",
+          "state by state ratification",
+          "ratification by state conventions",
+          "states ratify the Constitution"
         ],
         "explanation": "People approved the Constitution through separate state conventions.",
         "basePoints": 60
@@ -25848,7 +25995,13 @@
         "aliases": [
           "equal senate representation",
           "equal representation of states in the Senate",
-          "equal state representation"
+          "equal state representation",
+          "two senators per state",
+          "two senators from each state",
+          "2 senators per state",
+          "each state gets two senators",
+          "equal representation of states",
+          "equal representation in the Senate for each state"
         ],
         "explanation": "Every state receives two senators.",
         "basePoints": 20
@@ -25858,7 +26011,13 @@
         "label": "Reserved state powers",
         "aliases": [
           "reserved powers",
-          "state governments"
+          "state governments",
+          "powers reserved to the states",
+          "powers reserved for the states",
+          "states retain power",
+          "states keep reserved powers",
+          "state powers",
+          "reserved powers of the states"
         ],
         "explanation": "States keep their own governments and important powers.",
         "basePoints": 40
@@ -28479,7 +28638,7 @@
     "difficulty": 6,
     "family": "checks",
     "kind": "trivia-category",
-    "prompt": "Name a way Congress can limit what a president wants to do.",
+    "prompt": "Name one way Congress can check the president’s power.",
     "hint": "Name one thing that fits.",
     "href": "lesson-2-3.html",
     "answers": [
@@ -28489,7 +28648,16 @@
         "aliases": [
           "Power of the purse",
           "Appropriations",
-          "Cut funding"
+          "Cut funding",
+          "deny funding",
+          "withhold funding",
+          "refuse funding",
+          "defund a program",
+          "control the budget",
+          "control spending",
+          "control the purse",
+          "cut the budget",
+          "refuse to fund a program"
         ],
         "explanation": "Congress controls appropriations.",
         "basePoints": 20
@@ -28517,7 +28685,13 @@
         "aliases": [
           "Deny confirmation",
           "Senate confirmation",
-          "Reject appointments"
+          "Reject appointments",
+          "block appointments",
+          "reject nominations",
+          "reject presidential appointments",
+          "refuse to confirm a nominee",
+          "block a nomination",
+          "reject a nomination"
         ],
         "explanation": "The Senate can decline to confirm nominees for offices requiring its consent.",
         "basePoints": 60
@@ -28527,7 +28701,11 @@
         "label": "Reject a treaty",
         "aliases": [
           "Treaty consent",
-          "Refuse treaty consent"
+          "Refuse treaty consent",
+          "reject treaties",
+          "block a treaty",
+          "refuse to ratify a treaty",
+          "deny consent to a treaty"
         ],
         "explanation": "A treaty requires consent from two-thirds of senators present.",
         "basePoints": 60
@@ -28538,10 +28716,31 @@
         "aliases": [
           "Oversight",
           "Hearings",
-          "Investigate"
+          "Investigate",
+          "oversight hearings",
+          "congressional hearings",
+          "hold hearings",
+          "investigations",
+          "investigate the president",
+          "congressional investigations",
+          "hold oversight hearings"
         ],
         "explanation": "Congress can investigate executive actions and hold oversight hearings.",
         "basePoints": 80
+      },
+      {
+        "id": "5",
+        "label": "Impeachment",
+        "aliases": [
+          "impeach",
+          "impeach the president",
+          "impeaching the president",
+          "impeach and remove",
+          "impeachment and removal",
+          "House impeachment"
+        ],
+        "explanation": "The House can impeach the president. The Senate can convict and remove the president with a two-thirds vote of senators present.",
+        "basePoints": 40
       }
     ]
   },

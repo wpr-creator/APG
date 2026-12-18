@@ -16,6 +16,18 @@ for(const letter of letters){const matched=all.filter(t=>t.term[0].toUpperCase()
 const selection=read('rotunda-category-selection.json'),trivia=read('rotunda-government-trivia.json');
 const bank=[...base.filter(p=>selection.courseCategoryIds.includes(p.id)),...trivia,...read('rotunda-pyramid-categories.json'),...letterPrompts.filter(p=>selection.glossaryLetters.includes(p.letter))];
 require('./rotunda-language.js').applyAnswerLanguage(bank,read('rotunda-answer-language.json'));
+// Only teacher-reviewed wording goes into the shared bank. Never import raw attempts.
+for (const [id,review] of Object.entries(read('rotunda-reviewed.json'))) {
+ const q=bank.find(p=>p.id===id);
+ if (!q) throw Error('Unknown reviewed prompt '+id);
+ q.prompt=review.prompt;
+ if(id==='trivia-numbered-congress-control-executive') q.answers.push({id:'5',label:'Impeachment',aliases:[],explanation:'The House can impeach the president. The Senate can convict and remove the president with a two-thirds vote of senators present.',basePoints:40});
+ for(const [key,variants] of Object.entries(review.aliases)){
+  const answer=q.answers.find(a=>a.id===key);
+  if(!answer) throw Error('Unknown answer '+id+' '+key);
+  answer.aliases.push(...variants);
+ }
+}
 // Keep broad issues distinct from more specific Shaw answers for rarity scoring.
 for(const p of bank)if(p.id==='trivia-notes-strict-scrutiny-elements'){const authored=read('rotunda-pyramid-categories.json').find(q=>q.id===p.id);for(const a of p.answers)a.aliases=authored.answers.find(v=>v.id===a.id).aliases;}
 for(const p of letterPrompts){const labels=new Map(p.answers.map(a=>[E.normalize(a.label),a.id])),claims=new Map();for(const a of p.answers)for(const value of a.aliases){const n=E.normalize(value);if(!claims.has(n))claims.set(n,new Set());claims.get(n).add(a.id);}for(const a of p.answers)a.aliases=a.aliases.filter(v=>{const n=E.normalize(v);return(!labels.has(n)||labels.get(n)===a.id)&&claims.get(n).size===1;});}
