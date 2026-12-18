@@ -1,6 +1,6 @@
 const menus = [
   ['Resources', [
-    ['Units', 'units.html'], ['Foundational Documents', 'foundational-documents.html'],
+    ['Units', 'units.html'], ['Notebook Maps', 'notebook-maps.html'], ['Foundational Documents', 'foundational-documents.html'],
     ['Landmark Cases', 'landmark-cases.html'], ['Glossary', 'index.html#words']
   ]],
   ['Review', [
