@@ -12,6 +12,10 @@ for (const folder of ['', 'cases', 'docs', 'prove-your-case']) {
     const target = path.join(root,route);
     const html = fs.readFileSync(target,'utf8');
     if (!html.includes('course-header.js')) continue;
+    const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["'][^"']*course-(data|header)\.js\b/gi)];
+    if (scripts.map(match => match[1]).join(',') !== 'data,header') {
+      throw Error('Load course-data.js once before course-header.js in '+route);
+    }
     const block = /<header class="preview-header"[^>]*>[\s\S]*?<\/header>/g;
     if ((html.match(block)||[]).length > 1) throw Error('Duplicate header in '+route);
     const header = courseHeader(folder ? '../' : '');
