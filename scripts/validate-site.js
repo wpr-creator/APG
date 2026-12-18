@@ -1276,14 +1276,15 @@ function validateSharedCourseExperience() {
     });
   });
   const unitOneSlideDecks = {
-    'u1-101-slides': ['slides/unit-1/lesson-01/', '1.1 — THE FOUNDING PROMISE'],
-    'u1-102-slides': ['slides/unit-1/lesson-02/', '1.2 — DEMOCRACY, FILTERED'],
-    'u1-103-slides': ['slides/unit-1/lesson-03/', '1.3 — THE HISTORY LESSON'],
-    'u1-104-slides': ['slides/unit-1/lesson-04/', '1.4 — AMBITION CHECKS AMBITION'],
-    'u1-105-slides': ['slides/unit-1/lesson-05/', '1.5 — ...BUT A COMPOSITION OF BOTH.']
+    'u1-101-slides': ['https://slides.com/westonrogers/apg-11-the-founding-promise', '1.1 — THE FOUNDING PROMISE'],
+    'u1-102-slides': ['https://slides.com/westonrogers/apg-12-democracy-filtered', '1.2 — DEMOCRACY, FILTERED'],
+    'u1-103-slides': ['https://slides.com/westonrogers/apg-13-the-history-lesson', '1.3 — THE HISTORY LESSON'],
+    'u1-104-slides': ['https://slides.com/westonrogers/apg-14-ambition-checks-ambition', '1.4 — AMBITION CHECKS AMBITION'],
+    'u1-105-slides': ['https://slides.com/westonrogers/apg-15-but-a-composition-of-both', '1.5 — ...BUT A COMPOSITION OF BOTH.']
   };
   Object.entries(unitOneSlideDecks).forEach(function ([resourceId, [url, lesson]]) {
-    const deckRoot = path.join(root, url);
+    // Preserve the offline archive separately from the live lesson link.
+    const deckRoot = path.join(root, 'slides/unit-1/lesson-' + resourceId.slice(4, 6));
     if (!courseData.includes('id: "' + resourceId + '", lesson: "' + lesson + '"') ||
         parsedSiteContent.assignmentUnlocks[resourceId] !== true ||
         parsedSiteContent.assignmentUrls[resourceId] !== url) {
