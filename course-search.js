@@ -82,15 +82,30 @@
     const query=input.value.trim();
     if(!query&&category==='All'){status.textContent='';renderSuggestions(settings.currentLesson==='SYN'?'Current synthesis':'Current lesson',shortcuts);renderSuggestions('Recently opened',readRecent().filter(item=>!shortcuts.some(row=>row.url===item.url)));return;}
     const matches=window.APG_SEARCH.search(window.APG_SEARCH.availableEntries(index,settings),query,category);
-    status.textContent = matches.length ? `${matches.length} result${matches.length===1?'':'s'}${matches.length>30?' · showing the first 30':''}${matches.some(item=>item.approximate)?' · includes close spelling matches':''}` : 'No matches. Try a shorter title or another concept.';
-    for (const {entry,terms} of matches.slice(0,30)) {
-      const link = document.createElement('a'); link.href = new URL(entry.url,root).href;
-      const type = document.createElement('span'); type.className='search-type'; type.textContent=entry.type==='Resource' ? (/guided notes/i.test(entry.title)?'Guided Notes':/slides/i.test(entry.title)?'Slides':/concept practice/i.test(entry.title)?'Practice':'Material') : entry.type;
-      const title=document.createElement('strong');highlight(title,entry.title,terms);
-      const detail=document.createElement('span');detail.className='search-detail';highlight(detail,entry.detail,terms);
-      if(new URL(link.href).origin!==location.origin){link.target='_blank';link.rel='noopener';}
-      link.append(type,title,detail);results.append(link);
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'search-more';
+    more.textContent = 'Show more results';
+    const approximate = matches.some(item=>item.approximate);
+    function appendBatch() {
+      more.remove();
+      const start = results.childElementCount;
+      for (const {entry,terms} of matches.slice(start,start+30)) {
+        const link = document.createElement('a'); link.href = new URL(entry.url,root).href;
+        const type = document.createElement('span'); type.className='search-type'; type.textContent=entry.type==='Resource' ? (/guided notes/i.test(entry.title)?'Guided Notes':/slides/i.test(entry.title)?'Slides':/concept practice/i.test(entry.title)?'Practice':'Material') : entry.type;
+        const title=document.createElement('strong');highlight(title,entry.title,terms);
+        const detail=document.createElement('span');detail.className='search-detail';highlight(detail,entry.detail,terms);
+        if(new URL(link.href).origin!==location.origin){link.target='_blank';link.rel='noopener';}
+        link.append(type,title,detail);results.append(link);
+      }
+      const shown = results.childElementCount;
+      const count = shown < matches.length ? `Showing ${shown} of ${matches.length} results` : `${shown} result${shown===1?'':'s'}`;
+      status.textContent = shown ? count + (approximate ? ' · includes close spelling matches' : '') : 'No matches. Try a shorter title or another concept.';
+      if (shown < matches.length) results.append(more);
+      if (start) results.children[start].focus();
     }
+    more.addEventListener('click', appendBatch);
+    appendBatch();
   }
   function loadShortcuts() {
     if (window.APG_LESSON_SHORTCUTS) return Promise.resolve();
@@ -118,7 +133,7 @@
   dialog.addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.preventDefault();dialog.close();return;}
     if (!['ArrowDown','ArrowUp','Enter'].includes(event.key))return;
-    const links=[...results.querySelectorAll('a')];
+    const links=[...results.querySelectorAll('a,button')];
     if(event.key==='Enter') {
       if(document.activeElement===input && links.length){event.preventDefault();links[0].click();} return;
     }

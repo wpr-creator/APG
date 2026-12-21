@@ -172,3 +172,10 @@ body.course-slide-deck {
   min-height: 0;
 }
 .preview-nav > a[href$="/rotunda.html"] { gap:.4em; }
+
+body #course-search .search-more {
+  width:100%; min-height:48px; margin-top:8px; cursor:pointer;
+  border:1px solid #226d61; background:#e2e8d9; color:#183630;
+  font:600 14px 'Public Sans',sans-serif;
+}
+body #course-search .search-more:is(:hover,:focus-visible) { background:#183630; color:#fff; }

@@ -30,7 +30,19 @@
         const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
         const action = document.createElement('span'); action.textContent = syn ? 'Open Unit 2 Synthesis' : activeLesson ? 'OPEN LESSON ' + activeLesson : 'OPEN UNIT';
         const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden','true');
-        bottom.append(action,arrow); link.append(top,artwork,title,bottom); open.appendChild(link);
+        bottom.append(action,arrow); link.append(top,artwork,title,bottom);
+        if ((syn || activeLesson) && ['gov-1', 'gov-2'].includes(unit.id)) {
+          const group = document.createElement('div');
+          group.className = 'unit-with-lessons';
+          const browse = document.createElement('a');
+          browse.href = unit.id === 'gov-1' ? 'unit1.html' : 'unit2.html';
+          browse.textContent = 'Browse all lessons';
+          browse.setAttribute('aria-label', 'Browse all lessons in Unit ' + number);
+          group.append(link, browse);
+          open.appendChild(group);
+        } else {
+          open.appendChild(link);
+        }
       } else if (unit.id === 'gov-0') {
         const row = document.createElement('div'); row.className = 'launch-row';
         const title = document.createElement('strong'); title.textContent = 'UNIT 0 / ' + unit.title;
