@@ -82,7 +82,17 @@
   width: clamp(54px, 6vw, 96px);
   margin: 0;
 }
-.current-unit .current-action { margin: 0; }
+.current-unit .current-action {
+  margin: 0;
+  align-items: center;
+  border: 0;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 16px/1.35 var(--type-reading);
+  letter-spacing: normal;
+}
+.home-title .all-units { font: 500 15px/1.4 var(--type-reading); letter-spacing: normal; }
 .current-focus {
   grid-column: 1 / -1;
   max-width: 45ch;
@@ -129,4 +139,10 @@
     gap: 20px;
   }
   .home-title h1 { font-size: clamp(48px, 11.5vw, 78px); }
+}
+
+@media (max-width: 700px) {
+  .home-opening { padding-block: 20px; gap: 18px; }
+  .home-title > .label, .home-title h1 { margin-bottom: 12px; }
+  .home-opening .class-panel .current-unit { row-gap: 12px; padding: 18px; }
 }

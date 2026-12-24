@@ -24,13 +24,30 @@
         link.href = syn ? syn.route : activeLesson ? 'lesson-' + activeLesson.replace('.', '-') + '.html' : unit.id === 'gov-1' ? 'unit1.html' : unit.id === 'gov-2' ? 'unit2.html' : 'index.html#' + unit.id;
         const top = document.createElement('div'); top.className = 'unit-card-top';
         const label = document.createElement('span'); label.className = 'unit-number'; label.textContent = 'UNIT ' + number;
-        const state = document.createElement('span'); state.className = 'unit-status'; state.textContent = current ? 'CURRENT UNIT' : 'OPEN';
-        top.append(label,state);
+        top.append(label);
+        const arrow = document.createElement('span');
+        arrow.textContent = '↗';
+        arrow.setAttribute('aria-hidden','true');
+        if (current) {
+          const state = document.createElement('span');
+          state.className = 'unit-status';
+          state.textContent = 'Current unit';
+          top.append(state);
+        } else {
+          top.append(arrow);
+        }
         const title = document.createElement('h3'); title.textContent = unit.title;
-        const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
-        const action = document.createElement('span'); action.textContent = syn ? 'Open Unit 2 Synthesis' : activeLesson ? 'OPEN LESSON ' + activeLesson : 'OPEN UNIT';
-        const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden','true');
-        bottom.append(action,arrow); link.append(top,artwork,title,bottom);
+        link.append(top,artwork,title);
+        if (current) {
+          const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
+          if (syn || activeLesson) {
+            const action = document.createElement('span');
+            action.textContent = syn ? 'Open synthesis' : 'Open lesson ' + activeLesson;
+            bottom.append(action);
+          }
+          bottom.append(arrow);
+          link.append(bottom);
+        }
         if ((syn || activeLesson) && ['gov-1', 'gov-2'].includes(unit.id)) {
           const group = document.createElement('div');
           group.className = 'unit-with-lessons';
