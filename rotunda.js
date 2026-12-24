@@ -2,27 +2,27 @@ import {verifiedClimb} from './achievement-events.js';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound';
 import {online,recordCompletion} from './rotunda-online.js?v=shared-1218';
-import {getStudentSession} from './student-check-in.js?v=activity';
-import {gameProgress} from './game-progress.js?v=shared-progress';
+import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
-const menu = $('#course-menu');
-document.addEventListener('keydown', e => {
- if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-});
-document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch{storageOK=false;return null;}}
 function writeStorage(k,value){try{localStorage.setItem(k,JSON.stringify(value));}catch{storageOK=false;}}
 let climbStudent = null;
 const signedIn = getStudentSession();
-const progress = gameProgress('rotunda', {label: $('#rotunda-identity')});
-const userKey = progress.account ? key + ':' + progress.account : key;
-if (!signedIn) {
- $('#start').hidden = true;
- $('#guest-climb').className = 'primary';
- $('#guest-climb').textContent = 'Start guest climb';
+// Load the shared progress module, which includes the activity picker,
+// only for a student whose existing AP Gov session has already been checked.
+const progress = signedIn
+ ? (await import('./game-progress.js?v=shared-progress')).gameProgress('rotunda', {label: $('#rotunda-identity')})
+ : null;
+const userKey = progress ? key + ':' + progress.account : null;
+function refreshIdentity() {
+ if (getStudentSession()?.token !== signedIn?.token) location.reload();
 }
+window.addEventListener('apg-student-session', refreshIdentity);
+window.addEventListener('storage', e => { if (!e.key || e.key === 'apg-student-session-v1') refreshIdentity(); });
+window.addEventListener('pageshow', refreshIdentity);
+window.addEventListener('focus', refreshIdentity);
 async function accountClientId(account) {
  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rotunda:' + account));
  const bytes = new Uint8Array(digest).slice(0, 16);
@@ -33,13 +33,17 @@ async function accountClientId(account) {
 }
 function currentClimbStudent() {
  const session = getStudentSession();
- return session && session.token.split('.')[0] === progress.account
+ return session && session.token.split('.')[0] === progress?.account
    ? {period: session.period, name: session.display, account: progress.account} : null;
 }
 function enteredName() {
  return currentClimbStudent()?.name.replace(/ [\p{L}]\.$/u, '') ?? null;
 }
 function updateStartAvailability() {
+ if (!signedIn) {
+  $('#start').disabled = false;
+  return;
+ }
  const day = schedule();
  $('#start').disabled = busy || !bank.length || !curriculum ||
   (!day.open && !(canResume() && save.done)) || !enteredName();
@@ -74,10 +78,10 @@ function canResume(){return !!save&&save.mode==='daily'&&save.curriculumId===cur
 const current=()=>bank.find(p=>p.id===state.ids[state.index]);const record=()=>state.responses[state.index];const correctCount=()=>state.responses.filter(r=>r?.correct).length;
 function persist(){if(state.mode!=='daily')return;state.updated=Date.now();save=state;writeStorage(userKey,state);progress.save({state, clientId:online.client()},state.done);}
 function stopTimer(){clearInterval(timer);timer=null;}
-function view(which){menu.open=false;stopTimer();document.body.dataset.stage=which;scene?.setStage(which);for(const name of ['welcome','round','finish'])$('#'+name).hidden=name!==which;}
-function welcome(){view('welcome');$('#guest-climb').disabled=!bank.length||!curriculum;scene?.setProgress(0);$('#level-name').textContent='Intern';$('#climb-label').textContent='0 points';const resume=canResume(),done=resume&&save.done,day=schedule();updateStartAvailability();$('#unit-status').textContent=day.open?gameTitle(day.activeDate, day.number):day.nextDate
+function view(which){stopTimer();document.body.dataset.stage=which;scene?.setStage(which);for(const name of ['welcome','round','finish'])$('#'+name).hidden=name!==which;}
+function welcome(){view('welcome');scene?.setProgress(0);$('#level-name').textContent='Intern';$('#climb-label').textContent='0 points';const resume=canResume(),done=resume&&save.done,day=schedule();updateStartAvailability();$('#unit-status').textContent=day.open?gameTitle(day.activeDate, day.number):day.nextDate
  ? 'Next: '+gameTitle(day.nextDate, day.nextNumber)+' · '+displayDate(day.nextDate)
- : 'The numbered season is complete.';$('#mode-description').textContent='7 levels · 25 seconds each · rarer answers climb higher';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=done?'VIEW RESULTS':!day.open?'CLIMB CLOSED':resume?'CONTINUE':'START';$('#connection-retry').hidden=true;}
+ : 'The numbered season is complete.';$('#mode-description').textContent='7 levels · 25 seconds each · rarer answers climb higher';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=!signedIn?'SIGN IN':done?'VIEW RESULTS':!day.open?'CLIMB CLOSED':resume?'CONTINUE':'START CLIMB';$('#connection-retry').hidden=true;}
 const tiers={0:['No points','miss'],20:['Familiar','bronze'],40:['Less common','teal'],60:['Uncommon','blue'],80:['Rare','gold'],100:['Exceptional','star']};
 function totalPoints(){return state.responses.reduce((n,r)=>n+(r?.points||0),0);}
 function levelFor(points){return E.rankFor(points).title;}
@@ -88,34 +92,14 @@ function feedback(title,message,kind=''){const box=$('#feedback');box.replaceChi
 function clearFeedback(){$('#feedback').replaceChildren();$('#feedback').className='feedback';$('#suggestion').hidden=true;$('#connection-retry').hidden=true;suggestion=null;retry=null;}
 function showAnswers(){const list=$('#answer-list');list.replaceChildren();for(const a of current().answers){const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=a.label;li.append(strong,document.createTextNode(a.explanation));list.append(li);}$('#other-answers').hidden=false;$('#explore').hidden=true;}
 async function completed(animate=false){stopTimer();const result=record();if(animate&&result.points>0){if(!reduced)await climbAnimation(result.points);else audio.play('rise',result.points);}else if(animate)audio.play('miss');revealResult(record());const p=current(),r=record();$('#answer-form').hidden=true;$('#help-actions').hidden=true;$('#suggestion').hidden=true;$('#round-complete').hidden=false;$('#next').textContent=state.index===state.ids.length-1?'Finish the climb ↑':'Next prompt ↑';$('#reading-link').href=p.href;$('#round-timer').hidden=true;if(r.correct){const a=p.answers.find(a=>a.id===r.answer);feedback(a.label,'','success');}else{feedback(r.timeout?'Time’s up.':'No points.','');showAnswers();}}
-function tick(){if(!state||record()||busy||retry)return;const remaining=Math.max(0,Math.ceil((state.deadline-(Date.now()+(state.serverOffset||0)))/1000));$('#round-timer').textContent=remaining+'s';$('#round-timer').setAttribute('aria-label',remaining+' seconds remaining');$('#round-timer').classList.toggle('low-time',remaining<=5);if(!remaining){stopTimer();if(state.mode==='guest')submitAnswer('',true);else submitDaily('',true);}}
+function tick(){if(!state||record()||busy||retry)return;const remaining=Math.max(0,Math.ceil((state.deadline-(Date.now()+(state.serverOffset||0)))/1000));$('#round-timer').textContent=remaining+'s';$('#round-timer').setAttribute('aria-label',remaining+' seconds remaining');$('#round-timer').classList.toggle('low-time',remaining<=5);if(!remaining){stopTimer();submitDaily('',true);}}
 function startTimer(){stopTimer();if(record()||retry)return;$('#round-timer').hidden=false;timer=setInterval(tick,200);tick();}
-function render(){view('round');$('#hud-score-label').textContent=state.mode==='guest'?'SCORE':'PROVISIONAL';if(state.mode==='guest'&&!record())state.deadline=Date.now()+curriculum.secondsPerPrompt*1000;const p=current();const pyramid=state.ids.every((id,i)=>bank.find(q=>q.id===id)?.difficulty===i+1);$('#round-meta').textContent=pyramid?'LEVEL '+(state.index+1)+' · '+curriculum.levelLabels[state.index].toUpperCase():state.mode==='guest'?'GUEST CLIMB':'DAILY CLIMB';$('#prompt-counter').textContent='PROMPT '+(state.index+1)+' / '+state.ids.length;$('#prompt').textContent=p.prompt;$('#answer').value='';$('#answer-form').hidden=false;$('#help-actions').hidden=false;$('#reveal').textContent='Pass';$('#round-complete').hidden=true;$('#other-answers').hidden=true;$('#explore').hidden=false;$('#round-timer').hidden=true;$('#answer-result').hidden=true;clearFeedback();updateClimb();if(record())completed();else startTimer();persist();requestAnimationFrame(()=>{$('#prompt').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant',block:'start'});});}
+function render(){view('round');$('#hud-score-label').textContent='PROVISIONAL';const p=current();const pyramid=state.ids.every((id,i)=>bank.find(q=>q.id===id)?.difficulty===i+1);$('#round-meta').textContent=pyramid?'LEVEL '+(state.index+1)+' · '+curriculum.levelLabels[state.index].toUpperCase():'DAILY CLIMB';$('#prompt-counter').textContent='PROMPT '+(state.index+1)+' / '+state.ids.length;$('#prompt').textContent=p.prompt;$('#answer').value='';$('#answer-form').hidden=false;$('#help-actions').hidden=false;$('#reveal').textContent='Pass';$('#round-complete').hidden=true;$('#other-answers').hidden=true;$('#explore').hidden=false;$('#round-timer').hidden=true;$('#answer-result').hidden=true;clearFeedback();updateClimb();if(record())completed();else startTimer();persist();requestAnimationFrame(()=>{$('#prompt').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant',block:'start'});});}
 function sync(server){bank=E.selectBank(activeBank,previousBank,curriculum,server.date);state={leaderboardResetId:server.leaderboardResetId||null,gameNumber:server.gameNumber,version:1,mode:'daily',curriculumId:server.curriculumId,units:server.units,date:server.date,ids:server.ids,index:server.index,deadline:server.deadline,serverOffset:server.serverTime-Date.now(),sessionId:server.sessionId,student:save?.sessionId===server.sessionId ? save.student || climbStudent : climbStudent,completionRecorded:save?.sessionId===server.sessionId && save.completionRecorded,nickname:server.nickname,done:server.done,responses:[]};for(const r of server.responses)state.responses[r.position]={correct:r.correct,answer:r.answer,points:r.points||0};persist();}
 function networkError(action,error){const message=error?.message||'';if(/competition has been updated/.test(message)){feedback('The competition has been updated.','Reload Rotunda to get the current course questions.','miss');retry=()=>location.reload();$('#connection-retry').textContent='Reload Rotunda';}else if(/available on school days|Monday–Friday/.test(message)){feedback('The daily competition is closed.',message,'miss');retry=()=>location.reload();$('#connection-retry').textContent='Back to Rotunda';}else{feedback('Connection interrupted.','Your daily climb is saved. Reconnect to continue.','miss');retry=action;$('#connection-retry').textContent='Reconnect';}$('#connection-retry').hidden=false;}
 function nextFocus(){$('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest',behavior:'instant'});}
 async function submitDaily(answer,timeout=false){if(busy||record())return;busy=true;stopTimer();$('#submit-answer').disabled=true;$('#reveal').disabled=true;try{const server=await online.submit(state,answer);sync(server);if(timeout&&record())record().timeout=true;clearFeedback();if(server.retry&&!record()){feedback('Not recognized.','Try another answer.','miss');$('#answer').select();return;}await completed(true);updateClimb();persist();nextFocus();}catch(error){networkError(()=>submitDaily(answer,timeout),error);}finally{busy=false;$('#submit-answer').disabled=false;$('#reveal').disabled=false;if(state&&!state.done&&!record())startTimer();}}
-async function submitAnswer(answer, timeout=false) {
- if (state.mode === 'daily') return submitDaily(answer);
- if (busy || record()) return;
- const result = E.match(current(),answer);
- if (answer && result.type !== 'correct') {
-  feedback('Not recognized.','Try another answer or pass.','miss');
-  return;
- }
- busy = true;
- try {
-  clearFeedback();
-  const correct = result.type === 'correct';
-  state.responses[state.index] = {correct,timeout,answer:correct ? result.answer.id : null,
-   points:correct ? E.answerPoints(current(),result.answer.id,1,1) : 0};
-  await completed(true);
-  updateClimb();
-  nextFocus();
- } finally {
-  busy = false;
- }
-}
+const submitAnswer = submitDaily;
 function accept(answer){if(record()||busy)return;$('#answer').value=answer.label;clearFeedback();feedback('Answer corrected.',' Submit '+answer.label+' to confirm.');$('#answer').focus({preventScroll:true});}
 const equalClausePrompts = new Set([
  'trivia-baker-concepts', 'trivia-shaw-legal-concepts',
@@ -141,7 +125,7 @@ async function climbAnimation(points){
 }
 $('#skip-ascent').addEventListener('click',()=>scene?.skipAscent());
 document.addEventListener('keydown',e=>{if(ascending&&e.key==='Escape'){e.preventDefault();scene?.skipAscent();}});
-function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.mode==='guest'?'Guest · score is not posted':state.nickname+' · '+gameTitle(state.date, state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?' · '+scene.locationFor(points).name:'';}
+function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.nickname+' · '+gameTitle(state.date, state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?' · '+scene.locationFor(points).name:'';}
 
 function renderScoreComparison(board) {
  const svg = $('#finish-chart');
@@ -149,7 +133,7 @@ function renderScoreComparison(board) {
  svg.replaceChildren();
  svg.hidden = true;
  if (!board) {
-  status.textContent = state.mode === 'guest' ? 'Guest climbs are outside the daily standings.' : 'Loading today’s scores…';
+  status.textContent = 'Loading today’s scores…';
   return;
  }
 
@@ -200,7 +184,7 @@ function renderScoreComparison(board) {
 }
 
 function renderFinishScores(){
- finishSummary();$('#finish-title').textContent=levelFor(totalPoints());const unit=document.createElement('small');unit.textContent=' points';$('#finish-score').replaceChildren(String(totalPoints()),unit);$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':state.mode==='guest'?'PRACTICE SCORE':'Checking leaderboard…';
+ finishSummary();$('#finish-title').textContent=levelFor(totalPoints());const unit=document.createElement('small');unit.textContent=' points';$('#finish-score').replaceChildren(String(totalPoints()),unit);$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':'Checking leaderboard…';
  const awards = Array.from({length:state.ids.length}, (_, i) => state.responses[i]?.points || 0);
  const rounds=$('#finish-rounds');
  rounds.replaceChildren();
@@ -304,24 +288,14 @@ async function finish(){
  if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'){if(board.own&&applyOwnScore(board.own))renderScoreComparison(board);else throw Error();}}catch{if(state?.sessionId===id&&document.body.dataset.stage==='finish')$('#finish-chart-status').textContent='Today’s score comparison is unavailable.';}}
 }
 async function advance(){if(!record()||busy)return;
- if(state.mode==='guest'){
-  if(state.index===state.ids.length-1)finish();
-  else{state.index++;render();}
-  return;
- }
  busy=true;$('#next').disabled=true;const climbScore=totalPoints();try{sync(await online.next(state));if(state.done){state.climbScore=climbScore;finish();}else render();}catch(error){networkError(advance,error);}finally{busy=false;$('#next').disabled=false;if(state&&!state.done&&!record())startTimer();}}
 $('#next').addEventListener('click',advance);
-async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;climbStudent=currentClimbStudent();const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,student:save.student||climbStudent,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='START';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
-$('#guest-climb').addEventListener('click',()=>{
- if(busy||!curriculum)return;
- const date=schedule().activeDate||schedule().today;
- bank=E.selectBank(activeBank,previousBank,curriculum,date);
- const deck=E.guestDeck(bank,curriculum,date);
- if(deck.length!==curriculum.promptsPerDay)return;
- state={mode:'guest',nickname:'Guest',date,ids:deck.map(prompt=>prompt.id),index:0,responses:[]};
- render();
+async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;climbStudent=currentClimbStudent();const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,student:save.student||climbStudent,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='START CLIMB';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
+$('#start').addEventListener('click', () => {
+ if (!getStudentSession()) { openStudentCheckIn(); return; }
+ if (!currentClimbStudent()) { location.reload(); return; }
+ begin();
 });
-$('#start').addEventListener('click',begin);
 $('#leave').addEventListener('click',()=>{if(busy)return;persist();welcome();$('#start').focus({preventScroll:true});});$('#again').addEventListener('click',()=>{welcome();$('#start').focus({preventScroll:true});});
 // Public daily class board; first-name display, device-based score ownership.
 function boardScope(){return document.body.dataset.stage==='finish'&&state?.mode==='daily'?{date:state.date,player:state.nickname}:{date:schedule().activeDate||schedule().today,player:state?.nickname||''};}
@@ -343,9 +317,9 @@ async function loadBoard(){
 }
 for(const button of document.querySelectorAll('[data-board-period]'))button.addEventListener('click',()=>{boardPeriod=button.dataset.boardPeriod;for(const b of document.querySelectorAll('[data-board-period]'))b.setAttribute('aria-pressed',String(b===button));loadBoard();});
 function openBoard(){$('#board-dialog').showModal();loadBoard();clearInterval(boardTimer);boardTimer=setInterval(()=>{if(!document.hidden)loadBoard();},20000);}
-$('#copy-result').addEventListener('click',async()=>{const text=(state.mode==='guest'?'Rotunda · Guest':gameTitle(state.date, state.gameNumber))+' · '+state.date+'\n'+levelFor(totalPoints())+' · '+totalPoints()+' points\n'+state.responses.map(r=>r?.correct?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(text);$('#copy-result').textContent='Copied';}catch{$('#copy-result').textContent='Copy unavailable';}});
+$('#copy-result').addEventListener('click',async()=>{const text=(gameTitle(state.date, state.gameNumber))+' · '+state.date+'\n'+levelFor(totalPoints())+' · '+totalPoints()+' points\n'+state.responses.map(r=>r?.correct?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(text);$('#copy-result').textContent='Copied';}catch{$('#copy-result').textContent='Copy unavailable';}});
 $('#board-toggle').addEventListener('click',openBoard);$('#finish-board').addEventListener('click',openBoard);$('#board-refresh').addEventListener('click',loadBoard);$('#board-dialog').addEventListener('close',()=>clearInterval(boardTimer));$('#rules-toggle').addEventListener('click',()=>$('#rules-dialog').showModal());document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
 const canvas=$('#rotunda-world');function fallback(){canvas.hidden=true;$('#scene-status').textContent='The animated view is unavailable. The full game still works.';}canvas.addEventListener('scene-unavailable',fallback);canvas.addEventListener('rotunda-ascent',event=>{const d=event.detail;if(!ascending)return;const landing=scene?.locationFor(d.points).name||'';if($('#ascent-landing').textContent!==landing)$('#ascent-landing').textContent=landing;const text=(id,value)=>{const node=$(id),next=String(value);if(node.textContent!==next)node.textContent=next;};text('#hud-score',Math.round(d.points));text('#hud-level',d.rank.short);text('#ascent-rank',d.rank.title);if(d.crossed){$('#ascent-crossing').textContent='RANK '+(E.ranks.indexOf(d.rank)+1)+' / '+E.ranks.length;audio.play('rank');}});
 (async()=>{try{const {createRotundaScene}=await import('./rotunda-scene.js?v=arcade-1');scene=createRotundaScene(canvas,{reduced});scene.setStage(document.body.dataset.stage);if(state&&document.body.dataset.stage!=='welcome'){updateClimb();if(state.done){scene.setFinish?.(totalPoints());$('#finish-landing').textContent=' · '+scene.locationFor(totalPoints()).name;}}}catch{fallback();}})();
 $('#start').disabled=true;
-try{const responses=await Promise.all([fetch('rotunda-data.json?v=review-1218'),fetch('rotunda-archive.json?v=20261120-sound')]);if(responses.some(r=>!r.ok))throw Error();[activeBank,previousBank]=await Promise.all(responses.map(r=>r.json()));curriculum=await online.curriculum();bank=E.selectBank(activeBank,previousBank,curriculum,schedule().activeDate);const checkpoint=await progress.ready;if(checkpoint?.clientId)online.restoreClient(checkpoint.clientId);else if(progress.account){const prior=readStorage(key);if(prior?.student?.period===signedIn.period&&prior.student.name===signedIn.display){writeStorage(userKey,{...prior,student:currentClimbStudent()});}else{online.restoreClient(await accountClientId(progress.account));}}let saved=checkpoint?.state??readStorage(userKey);if(saved&&curriculum.leaderboardReset&&saved.leaderboardResetId!==curriculum.leaderboardReset.id&&(curriculum.leaderboardReset.all||(saved.done&&saved.date===curriculum.leaderboardReset.day))){saved=null;try{localStorage.removeItem(userKey);}catch{}}if(saved?.version===1&&Array.isArray(saved.ids)&&saved.ids.length>0&&saved.ids.length<=7&&new Set(saved.ids).size===saved.ids.length&&saved.ids.every(id=>bank.some(p=>p.id===id))&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<saved.ids.length&&Array.isArray(saved.responses)&&saved.responses.every((r,i)=>!r||(typeof r.correct==='boolean'&&(!r.correct||bank.find(p=>p.id===saved.ids[i])?.answers.some(a=>a.id===r.answer))))){save=saved;void updateSenateFloor(save);}$('#load-status').hidden=true;welcome();}catch{$('#load-status').textContent='The competition could not load. Refresh to try again.';}
+try{const responses=await Promise.all([fetch('rotunda-data.json?v=review-1218'),fetch('rotunda-archive.json?v=20261120-sound')]);if(responses.some(r=>!r.ok))throw Error();[activeBank,previousBank]=await Promise.all(responses.map(r=>r.json()));curriculum=await online.curriculum();bank=E.selectBank(activeBank,previousBank,curriculum,schedule().activeDate);const checkpoint=await progress?.ready;if(checkpoint?.clientId)online.restoreClient(checkpoint.clientId);else if(progress?.account){const prior=readStorage(key);if(prior?.student?.period===signedIn.period&&prior.student.name===signedIn.display){writeStorage(userKey,{...prior,student:currentClimbStudent()});}else{online.restoreClient(await accountClientId(progress.account));}}let saved=userKey ? checkpoint?.state??readStorage(userKey) : null;if(saved&&curriculum.leaderboardReset&&saved.leaderboardResetId!==curriculum.leaderboardReset.id&&(curriculum.leaderboardReset.all||(saved.done&&saved.date===curriculum.leaderboardReset.day))){saved=null;try{localStorage.removeItem(userKey);}catch{}}if(saved?.version===1&&Array.isArray(saved.ids)&&saved.ids.length>0&&saved.ids.length<=7&&new Set(saved.ids).size===saved.ids.length&&saved.ids.every(id=>bank.some(p=>p.id===id))&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<saved.ids.length&&Array.isArray(saved.responses)&&saved.responses.every((r,i)=>!r||(typeof r.correct==='boolean'&&(!r.correct||bank.find(p=>p.id===saved.ids[i])?.answers.some(a=>a.id===r.answer))))){save=saved;void updateSenateFloor(save);}$('#load-status').hidden=true;welcome();}catch{$('#load-status').textContent='The competition could not load. Refresh to try again.';}
