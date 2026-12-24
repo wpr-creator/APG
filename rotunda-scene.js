@@ -97,20 +97,20 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  westFront.onload=()=>{
   if(disposed)return;
   try{
-   art.front=capitolPhoto(westFront);
+   art.front=westFront;
    canvas.dataset.exterior='capitol-west-front';
   }catch{}
  };
- westFront.src=new URL('./assets/rotunda/capitol-west-front.jpg',import.meta.url).href;
+ westFront.src=new URL('./assets/rotunda/climb-front.webp',import.meta.url).href;
  const interior=new Image();
  interior.onload=()=>{
   if(disposed)return;
   try{
-   art.interior=capitolPhoto(interior,520);
+   art.interior=interior;
    canvas.dataset.interior='capitol-rotunda';
   }catch{}
  };
- interior.src=new URL('./assets/rotunda/capitol-rotunda-interior.jpg',import.meta.url).href;
+ interior.src=new URL('./assets/rotunda/climb-gallery.webp',import.meta.url).href;
  const ceiling=new Image();
  ceiling.onload=()=>{
   if(disposed)return;
@@ -121,35 +121,31 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  };
  ceiling.src=new URL('./assets/rotunda/capitol-rotunda-dome.jpg',import.meta.url).href;
  const painting=new Image();painting.onload=()=>{if(disposed)return;try{art.canopy=paintedCanopy(painting);art.dome=dome();art.room=room();canvas.dataset.fresco='apotheosis-palette';}catch{canvas.dataset.fresco='sprite-fallback';}};painting.onerror=()=>{canvas.dataset.fresco='sprite-fallback';};painting.src=new URL('./assets/rotunda/apotheosis.webp',import.meta.url).href;
- function exteriorView(image){
-  const frame=exteriorFrame(width,height,image.width,image.height);
-  const {x,y,w,h}=frame;
-  // Continue the sky and grounds beyond the illustrated plate on wide and tall screens.
-  if(y>0)ctx.drawImage(image,0,0,1,1,0,0,width,y);
-  if(x>0){
-   ctx.drawImage(image,0,0,1,image.height,0,y,x,h);
-   ctx.drawImage(image,image.width-1,0,1,image.height,x+w,y,width-x-w,h);
+ function exteriorView(image,time){
+  // Keep the statue in the same vertical band, even on a short projector.
+  const w=Math.max(width,height*image.width/image.height);
+  ctx.drawImage(image,(width-w)/2,0,w,height);
+  if(reduced)return;
+  // Small glints over the reflecting pool, leaving the building still.
+  for(let i=0;i<36;i++){
+   const depth=(i*17%37)/37;
+   const x=width/2+((i*23%41)/41-.5)*w*(.38+.48*depth);
+   ctx.globalAlpha=.14*(1+Math.sin(time*.002+i));
+   box(ctx,x,height*(.755+depth*.24),4+i%13,2,'#fff2be');
   }
-  if(y+h<height){
-   ctx.drawImage(image,0,image.height-1,image.width,1,x,y+h,w,height-y-h);
-   if(x>0){
-    ctx.drawImage(image,0,image.height-1,1,1,0,y+h,x,height-y-h);
-    ctx.drawImage(image,image.width-1,image.height-1,1,1,x+w,y+h,width-x-w,height-y-h);
-   }
-  }
-  ctx.drawImage(image,x,y,w,h);
+  ctx.globalAlpha=1;
  }
  function roomView(time,quiet){
   if(!art.room)return;
   const image=art.interior||art.room,look=progress*700,pose=cameraPose(look);
-  const scale=Math.max(width/image.width,height/(image.height*pose.span));
+  const scale=Math.max(width/image.width,height/(image.height*(art.interior ? .66+.26*pose.gallery : pose.span)));
   const viewH=height/scale,w=image.width*scale;
-  const sy=Math.max(0,Math.min(image.height-viewH,image.height*pose.center-viewH/2));
+  const sy=Math.max(0,Math.min(image.height-viewH,art.interior ? (image.height-viewH)*(1-pose.wall) : image.height*pose.center-viewH/2));
   ctx.drawImage(image,0,sy,image.width,viewH,Math.floor((width-w)/2),0,Math.ceil(w),height);
 
   // Nearby masonry moves faster than the photograph behind it.
   const columnOpacity=(1-pose.dome)*(.36+pose.gallery*.14);
-  if(art.foreground&&columnOpacity>0){
+  if(!art.interior&&art.foreground&&columnOpacity>0){
    const cw=Math.max(76,width*.14),ch=height*1.65;
    const cy=height*(.04+pose.wall*1.36);
    ctx.save();ctx.globalAlpha=columnOpacity;
@@ -158,7 +154,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
    ctx.drawImage(art.foreground,-cw*.24,cy-ch*.18,cw,ch);
    ctx.restore();
   }
-  if(pose.gallery>0)galleryRail(pose);
+  if(!art.interior&&pose.gallery>0)galleryRail(pose);
 
   // The full upward-facing photograph is earned only at the summit.
   if(summitReveal>0){
@@ -177,7 +173,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   // Restrained warm window light, with sharp pixel motes at different depths.
   ctx.save();ctx.globalAlpha=.045;polygon(ctx,[[width*.07,0],[width*.14,0],[width*.56,height],[width*.29,height]],'#ffdfac');ctx.restore();
   if(!quiet)for(let i=0;i<26;i++){const depth=.4+(i%5)*.18;ctx.globalAlpha=.10+(i%4)*.03;box(ctx,(i*137+73)%width,(i*83+time*.006*depth+progress*750*depth)%height,i%5===0?2:1,i%5===0?2:1,C.light);}ctx.globalAlpha=1;
-  if(stage!=='finish')markers();if(flight&&!quiet)ascentTrail(time);if(summitReveal<.97)eagle(time,quiet);
+  if(flight)markers();if(flight&&!quiet)ascentTrail(time);if(summitReveal<.97){if(flight || stage==='finish')eagle(time,quiet);else if(width>760)eagle(time,quiet,.84-Number(document.body.dataset.climbStep||0)*.11,.075);}
   const age=(time-rewardAt)/1000;if(stage!=='finish'&&!quiet&&age<2.1&&rewardPoints){ctx.font='18px "Pixelify Sans",monospace';ctx.textAlign='center';ctx.fillStyle=C.light;ctx.fillText('+'+rewardPoints,width*eagleX,height*.43-42-age*9);}
  }
  function galleryRail(pose){
@@ -201,7 +197,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   const x=width-18,y=height*.43,dy=(f.to-f.from)*height*2.3;ctx.save();ctx.strokeStyle=f.color;ctx.lineWidth=2;ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,Math.min(height-90,y+dy));ctx.stroke();box(ctx,x-4,y-2,8,4,f.color);ctx.restore();
  }
  function markers(){ctx.font='13px "Pixelify Sans",monospace';ctx.textAlign='right';let previous=-100;for(const rank of [...window.RotundaEngine.ranks].reverse()){const y=height*.43+(progress-rank.points/700)*height*2.3;if(y<156||y>height-80||y-previous<38)continue;previous=y;const current=window.RotundaEngine.rankFor(progress*700).title===rank.title,text=rank.short.toUpperCase(),w=ctx.measureText(text).width;box(ctx,width-w-36,y-14,w+26,22,'#102635c9');ctx.fillStyle=current?'#ffe3a5':'#d3d8c9';ctx.fillText(text,width-24,y);box(ctx,width-17,y-4,10,2,current?C.gold:C.cream);}}
- function eagle(time,quiet,anchor=.43){const lift=flight&&!quiet?Math.sin(Math.PI*Math.min(1,(time-flight.started)/flight.duration))*height*.09*flight.power:0;const x=width*eagleX,y=height*anchor-lift+(quiet?0:Math.sin(time*.0025)*3),s=Math.max(1.35,Math.min(2.1,width/700)),flap=quiet?0:flight?Math.sin(time*.015)*7:(Math.sin(time*.00043)>.25?Math.sin(time*.006)*4:1.2),bankAngle=quiet?0:flight?Math.sin(Math.min(1,(time-flight.started)/flight.duration)*Math.PI)*-.13:Math.sin(time*.0007)*.035;canvas.dataset.eagleFlight=flight?'climbing':Math.sin(time*.00043)>.25?'flapping':'gliding';ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(bankAngle);ctx.scale(s,s);polygon(ctx,[[-25,-4-flap],[-16,-10-flap],[-4,-3],[5,0],[-3,5],[-16,1],[-26,4-flap]],'#594639');for(let i=0;i<6;i++)box(ctx,-27+i*3,-2-flap+i*.55,3,8-i*.6,i%2?'#7b6250':'#4d4037');polygon(ctx,[[1,0],[13,-9-flap*.7],[26,-14-flap],[25,-5-flap],[17,1],[4,7]],'#6d5441');for(let i=0;i<4;i++)box(ctx,15+i*3,-10-flap+i,2,8,'#9b7a56');ellipse(ctx,0,3,10,7,'#69503c');polygon(ctx,[[-8,5],[-18,11],[-11,14],[-3,9]],'#f1ecd9');box(ctx,4,-7,12,10,'#f7f0df');box(ctx,7,-9,6,3,'#fff9eb');box(ctx,14,-4,8,3,'#e9b94e');polygon(ctx,[[19,-1],[16,3],[16,-2]],'#d39a39');box(ctx,12,-6,2,2,'#172b3b');box(ctx,2,9,2,5,'#d5a43e');box(ctx,5,12,4,2,'#d5a43e');if(flight){box(ctx,0,15,16,6,C.cream);box(ctx,-2,14,4,8,C.light);box(ctx,14,14,4,8,C.light);box(ctx,7,15,2,6,'#ad7653');}ctx.restore();}
+ function eagle(time,quiet,anchor=.43,horizontal=eagleX){const lift=flight&&!quiet?Math.sin(Math.PI*Math.min(1,(time-flight.started)/flight.duration))*height*.09*flight.power:0;const x=width*horizontal,y=height*anchor-lift+(quiet?0:Math.sin(time*.0025)*3),s=Math.max(1.35,Math.min(2.1,width/700)),flap=quiet?0:flight?Math.sin(time*.015)*7:(Math.sin(time*.00043)>.25?Math.sin(time*.006)*4:1.2),bankAngle=quiet?0:flight?Math.sin(Math.min(1,(time-flight.started)/flight.duration)*Math.PI)*-.13:Math.sin(time*.0007)*.035;canvas.dataset.eagleFlight=flight?'climbing':Math.sin(time*.00043)>.25?'flapping':'gliding';ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(bankAngle);ctx.scale(s,s);polygon(ctx,[[-25,-4-flap],[-16,-10-flap],[-4,-3],[5,0],[-3,5],[-16,1],[-26,4-flap]],'#594639');for(let i=0;i<6;i++)box(ctx,-27+i*3,-2-flap+i*.55,3,8-i*.6,i%2?'#7b6250':'#4d4037');polygon(ctx,[[1,0],[13,-9-flap*.7],[26,-14-flap],[25,-5-flap],[17,1],[4,7]],'#6d5441');for(let i=0;i<4;i++)box(ctx,15+i*3,-10-flap+i,2,8,'#9b7a56');ellipse(ctx,0,3,10,7,'#69503c');polygon(ctx,[[-8,5],[-18,11],[-11,14],[-3,9]],'#f1ecd9');box(ctx,4,-7,12,10,'#f7f0df');box(ctx,7,-9,6,3,'#fff9eb');box(ctx,14,-4,8,3,'#e9b94e');polygon(ctx,[[19,-1],[16,3],[16,-2]],'#d39a39');box(ctx,12,-6,2,2,'#172b3b');box(ctx,2,9,2,5,'#d5a43e');box(ctx,5,12,4,2,'#d5a43e');if(flight){box(ctx,0,15,16,6,C.cream);box(ctx,-2,14,4,8,C.light);box(ctx,14,14,4,8,C.light);box(ctx,7,15,2,6,'#ad7653');}ctx.restore();}
 
  function resize(){const rect=canvas.getBoundingClientRect();width=Math.max(320,Math.round(rect.width));height=Math.max(320,Math.round(rect.height));dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);canvas.dataset.resolution=width+'x'+height;}
  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
@@ -212,7 +208,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   summitReveal=reduced?summitTarget:summitReveal+(summitTarget-summitReveal)*(1-Math.exp(-dt/.22));
   if(Math.abs(summitTarget-summitReveal)<.004)summitReveal=summitTarget;
   eagleX=reduced?.18:eagleX+((flight?.20+flight.power*.30:.18)-eagleX)*(1-Math.exp(-dt/.22));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;box(ctx,0,0,width,height,'#102635');
-  if(stage==='welcome'){if(art.front){exteriorView(art.front);eagle(time,reduced,.78);}}else roomView(time,reduced);
+  if(stage==='welcome'){if(art.front){exteriorView(art.front,time);}}else roomView(time,reduced);
   budget.sample(performance.now()-begin);canvas.dataset.renderFps=String(budget.fps);canvas.dataset.eagleX=eagleX.toFixed(3);canvas.dataset.cameraProgress=progress.toFixed(3);
  }
  frame=requestAnimationFrame(draw);const visibility=()=>{active=!document.hidden;};document.addEventListener('visibilitychange',visibility);
