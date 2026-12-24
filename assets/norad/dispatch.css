@@ -1,0 +1,17 @@
+.polar-post,.polar-view {color:#fff3da;background:radial-gradient(ellipse at 15% 0%,#16554f,transparent 65%),#072638;border:1px solid #d9b878;box-shadow:inset 0 0 0 4px #082c35,inset 0 0 0 5px #d9b87877}
+.polar-post {display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:22px clamp(20px,4vw,56px);margin:16px auto;border-radius:8px;position:relative;overflow:hidden;isolation:isolate}
+.polar-post:before,.polar-view>div:before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#ffefba77 1px,transparent 1.6px) 0 0/73px 51px,radial-gradient(circle,#fff6 1px,transparent 1.5px) 18px 5px/99px 79px;z-index:-1}
+.polar-post>div {flex:1 1 330px}
+.polar-post small,.polar-view small {color:#ffd58d;font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.13em}
+.polar-post strong {display:block;color:#fff5dd;font:normal clamp(20px,2vw,27px)/1.2 Georgia,serif;margin-top:5px}
+.polar-post button,.polar-view button {background:#a62c40;color:white;border:1px solid #ffd58d;border-radius:24px;font:700 15px system-ui;padding:11px 22px;cursor:pointer}
+.polar-post a {font:600 14px system-ui;color:#fff2ce;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.polar-post :focus-visible,.polar-view button:focus-visible {outline:3px solid white;outline-offset:3px}
+.polar-post.keepsake {padding-block:14px}
+.polar-view {width:min(1200px,96vw);height:94dvh;max-width:100vw;max-height:100dvh;padding:0;margin:auto;border-radius:14px;overflow:hidden}
+.polar-view::backdrop {background:#041424e8}
+.polar-view>div {position:absolute;inset:0;text-align:center;padding:25vh 18px 0;isolation:isolate}
+.polar-view h2 {font:normal clamp(40px,7vw,80px)/1 Georgia,serif;color:#ffedd0;margin:20px 0}
+.polar-view p {font:16px/1.5 system-ui;color:white;margin-bottom:24px}
+.polar-view iframe {display:block;border:0;width:100%;height:100%}
+@media(max-width:640px){.polar-view {width:100vw;height:100dvh;border-radius:0}.polar-post{gap:10px 15px}.polar-post button{padding-inline:15px}}

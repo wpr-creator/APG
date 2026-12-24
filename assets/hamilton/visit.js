@@ -1,12 +1,13 @@
 import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity'
 import {celebrate} from './reveal.js?v=two'
 
-let popup, version=0
+let cancelHoliday, popup, version=0
 async function visit(){
   const ticket=++version
+  cancelHoliday?.()
   popup?.close()
   const token=getStudentSession()?.token
-  if(!token||window!==top)return
+  if(window!==top)return
   const current=()=>ticket===version && token===getStudentSession()?.token
   async function send(type,key){
     const response=await fetch(scoreEndpoint,{method:'POST',body:JSON.stringify({type,sessionToken:token,key}),
@@ -18,6 +19,14 @@ async function visit(){
     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}))
   }
   if(!current()||document.hidden)return
+  try {
+    const {dispatch}=await import('../norad/dispatch.js')
+    if(!current())return
+    const holiday=dispatch(token,send,current,start)
+    cancelHoliday=holiday.cancel
+    await holiday.ready
+  } catch {}
+  if(!current()||!token)return
   for(const family of ['madison','hamilton']){
   if(!current()||document.hidden)return
   const offer=await send(family+'-new')
@@ -37,6 +46,6 @@ async function visit(){
 function start(){visit().catch(()=>{})}
 window.addEventListener('apg-student-session',start)
 window.addEventListener('storage',e=>{if(e.key===null||e.key==='apg-student-session-v1')start()})
-window.addEventListener('pagehide',()=>{version++;popup?.close()})
+window.addEventListener('pagehide',()=>{version++;cancelHoliday?.();popup?.close()})
 window.addEventListener('pageshow',e=>{if(e.persisted)start()})
 start()
