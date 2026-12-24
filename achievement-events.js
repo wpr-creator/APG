@@ -3,10 +3,10 @@ import {getStudentSession,scoreEndpoint} from './student-check-in.js?v=activity'
 const active = () => getStudentSession()?.token.split('.')[0];
 const prefix = 'apg-milestones:';
 const queued = new Map(), seen = new Set();
-let timer, busy = false;
+let timer, busy = false, retries = 0;
 function key(account,event) {return prefix + account + ':' + event;}
-function schedule() {
-  if (!timer) timer = setTimeout(flush, 2500);
+function schedule(delay = 2500) {
+  if (!timer) timer = setTimeout(flush, delay);
 }
 export function milestone(account,event) {
   if (!account || account !== active() || !event) return;
@@ -30,6 +30,7 @@ async function flush() {
   const batch=[...queued].filter(([k])=>k.startsWith(prefix+account+':')).slice(0,40);
   if (!batch.length) return;
   busy=true;
+  let saved=false;
   try {
     const r=await fetch(scoreEndpoint,{method:'POST',keepalive:true,signal:AbortSignal.timeout(20000),
       body:JSON.stringify({type:'milestones',sessionToken,events:batch.map(([,event])=>event)})});
@@ -43,11 +44,20 @@ async function flush() {
         try {localStorage.setItem(k,'done');} catch {}
       } else {try {localStorage.removeItem(k);} catch {}}
     }
-    if (queued.size) schedule();
+    saved=true;
   } catch { /* Retry on reconnect, a new event, or the next signed-in visit. */ }
-  finally {busy=false;}
+  finally {
+    busy=false;
+    const next=active();
+    if(saved || next!==account) retries=0;
+    if(next && [...queued.keys()].some(k=>k.startsWith(prefix+next+':'))) {
+      if(saved || next!==account) schedule();
+      else if(retries<3) schedule(5000 * 2**retries++);
+    }
+  }
 }
 function recover() {
+  retries=0;
   const account=active();
   if (!account) return;
   const start=prefix+account+':';
@@ -57,6 +67,7 @@ function recover() {
   if(queued.size) schedule();
 }
 window.addEventListener('online',recover);
+window.addEventListener('storage',e=>{if(!e.key||e.key==='apg-student-session-v1') recover();});
 window.addEventListener('apg-student-session',recover);
 window.addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',()=>{if(document.hidden) void flush();else recover();});
@@ -84,5 +95,6 @@ async function settle() {
     }
   }catch{}
 }
+window.addEventListener('online',settle);
 window.addEventListener('apg-student-session',settle);
 void settle();

@@ -2,7 +2,13 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  import(new URL('assets/hamilton/visit.js?v=north', root)).catch(() => {});
+  import(new URL('assets/hamilton/visit.js?v=receipts', root)).catch(() => {});
+  // Recover interrupted student work even when the next page isn't a game.
+  if(window===window.top){
+    for(const file of ['activity-finishes.js','achievement-events.js']){
+      import(new URL(file,root)).catch(()=>{})
+    }
+  }
   let header = document.querySelector('.preview-header');
   if (!header) {
     document.querySelectorAll('body > header, body > nav, body > .course-header').forEach(element => {

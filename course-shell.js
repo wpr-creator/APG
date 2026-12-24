@@ -69,3 +69,19 @@
     if (skip) document.body.prepend(skip);
   });
 })();
+
+// Inline definitions on the history reader and Democracy, Filtered.
+(() => {
+  function positionDefinition(event) {
+    const term = event.target.closest?.('.glossary-link[data-definition], .key-term[data-definition]');
+    if (!term) return;
+    const viewport = document.documentElement.clientWidth;
+    const width = parseFloat(getComputedStyle(term,'::after').width);
+    const first = term.getClientRects()[0];
+    if (!first || !width) return;
+    const left = Math.max(12, Math.min(first.left + (first.width - width) / 2, viewport - width - 16));
+    term.style.setProperty('--definition-left', (left - first.left) + 'px');
+  }
+  document.addEventListener('pointerover', positionDefinition);
+  document.addEventListener('focusin', positionDefinition);
+})();

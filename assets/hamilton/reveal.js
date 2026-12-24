@@ -17,25 +17,38 @@ export function celebrate(earned, acknowledge, madison=false){
  nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}p{font:13px system-ui;margin:0 0 12px}i{position:absolute;pointer-events:none;top:0;width:7px;height:13px;background:#ffd894;animation:fall 2s ease-in both}i:nth-child(odd){background:#ade0c7}
  @keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(95vh) rotate(550deg);opacity:0}}
  @media(max-width:550px){button{font-size:12px;padding:7px}small{font-size:10px}}
- </style><section><small>✦ NEW COLLECTIBLE ✦</small><h2 aria-live="polite"></h2><iframe title="Rotate collectible"></iframe><div><p>Drag to rotate · Scroll to zoom · Arrow keys to turn</p></div><button id=x aria-label="Close" autofocus>×</button></section>`
+ </style><section><small>✦ NEW COLLECTIBLE ✦</small><h2 aria-live="polite"></h2><iframe title="Rotate collectible"></iframe><div><p role="status">Loading your collectible…</p></div><button id=x aria-label="Close" autofocus>×</button></section>`
  const style=document.createElement('style')
  style.textContent='.apg-reveal::backdrop{background:#071917b8;backdrop-filter:blur(4px)}'
  d.append(style)
  const frame=ui.querySelector('iframe')
  function select(n){
  ui.querySelector('h2').textContent=(madison?['Historical Madison','Treasury Green Madison','Convention Madison']:['Historical Hamilton','Treasury Green','Lin-Manuel Miranda as Hamilton'])[n]
- frame.srcdoc=`<!doctype html><base href="${new URL("./",import.meta.url)}"><style>html,body{background:transparent!important;margin:0;overflow:hidden}main,img{padding:0;max-width:none;position:absolute;inset:0;height:100%;width:100%;object-fit:contain}canvas{cursor:grab}canvas:active{cursor:grabbing}</style><img alt="Collectible"><main id=stage></main><div hidden><nav><button></button><button></button><button></button></nav><button id=front></button><button id=back></button><button id=side></button><button id=plus></button><button id=minus></button><span id=status></span></div><script>const n=${n};window.modelFolder=${madison?"'../madison/'":"''"};const poster=document.querySelector('img');const ready=()=>parent.postMessage('award-ready',new URL(document.baseURI).origin);poster.onload=ready;poster.src=${madison?"'../madison/'":"''"}+n+'.png';addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close-award','*')});</script><script src="three-viewer.js?v=two"></script>`
+ frame.srcdoc=`<!doctype html><base href="${new URL("./",import.meta.url)}"><style>html,body{background:transparent!important;margin:0;overflow:hidden}main,img{padding:0;max-width:none;position:absolute;inset:0;height:100%;width:100%;object-fit:contain}canvas{cursor:grab}canvas:active{cursor:grabbing}</style><img alt="Collectible"><main id=stage></main><div hidden><nav><button></button><button></button><button></button></nav><button id=front></button><button id=back></button><button id=side></button><button id=plus></button><button id=minus></button><span id=status></span></div><script>const n=${n};window.modelFolder=${madison?"'../madison/'":"''"};const poster=document.querySelector('img');const report=type=>parent.postMessage(type,new URL(document.baseURI).origin);const ready=()=>report('award-ready');poster.onload=()=>report('award-poster');poster.onerror=()=>report('award-missing');poster.src=${madison?"'../madison/'":"''"}+n+'.png';addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close-award',new URL(document.baseURI).origin)});</script><script>if(document.createElement('canvas').getContext('webgl2')){const viewer=document.createElement('script');viewer.src='three-viewer.js?v=two';document.body.append(viewer)}</script>`
  }
  document.body.append(d)
  d.showModal()
  select(order[0])
- const dismiss=()=>d.close('seen')
+ const dismiss=()=>d.close()
  ui.querySelector('#x').onclick=dismiss
  d.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation()})
  d.oncancel=e=>{e.preventDefault();dismiss()}
- const msg=e=>{if(e.source!==frame.contentWindow)return; if(e.data==='close-award')dismiss(); if(e.data==='award-ready'&&d.open)acknowledge()}
+ let ready=false
+ const confirm=()=>{if(ready&&d.open&&!document.hidden)acknowledge()}
+ document.addEventListener('visibilitychange',confirm)
+ const status=ui.querySelector('[role=status]')
+ const msg=e=>{
+   if(e.source!==frame.contentWindow||e.origin!==location.origin||!d.open)return
+   if(e.data==='close-award')dismiss()
+   if(e.data==='award-missing'&&!ready)status.textContent='Your award is saved. Waiting for the 3D view…'
+   if(e.data==='award-poster'||e.data==='award-ready'){
+     status.textContent=e.data==='award-ready'?'Drag to rotate · Scroll to zoom · Arrow keys to turn':'Still view · Your collectible is saved'
+     ready=true
+     confirm()
+   }
+ }
  window.addEventListener('message',msg)
- d.onclose=()=>{window.removeEventListener('message',msg);d.remove();if(d.returnValue==='seen')acknowledge()}
+ d.onclose=()=>{document.removeEventListener('visibilitychange',confirm);window.removeEventListener('message',msg);d.remove()}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  d.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})
  for(let j=0;j<42;j++){const dot=document.createElement('i');dot.style.left=Math.random()*99+'%';dot.style.animationDelay=Math.random()*.6+'s';ui.append(dot)}

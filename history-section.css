@@ -2,3 +2,16 @@
 /* Keep the definition next to its term, including near either viewport edge. */
 .glossary-term::after{box-sizing:border-box;left:var(--definition-left,0);display:none}
 .glossary-term:is(:hover,:focus)::after{display:block}
+
+/* Let long section titles fit their grid column at narrow widths. */
+.section-hero-copy,.section-hero figure{min-width:0}
+.section-hero-copy{grid-template-columns:minmax(0,1fr)}
+.section-hero h1{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .section-hero{grid-template-columns:minmax(0,1fr)}
+  .section-hero-copy{padding:clamp(16px,5vw,32px)}
+  .section-hero h1{font-size:clamp(24px,8.3vw,48px);line-height:1.02}
+  .section-meta{flex-wrap:wrap}
+  .section-nav{flex-wrap:wrap;gap:.5rem}
+  .section-nav a{flex:1 1 9rem}
+}

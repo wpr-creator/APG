@@ -46,3 +46,7 @@ h1{margin:0;font-size:clamp(2.8rem,7vw,6rem);line-height:.9;letter-spacing:-.045
 .glossary-link:hover::after,.glossary-link:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 @media(max-width:720px){.page-header strong{display:none}.section-hero,.reader-sections{grid-template-columns:1fr}.section-hero figure{grid-row:1}.vocabulary dl,.teach-it ul{grid-template-columns:1fr}.section-nav{grid-template-columns:1fr}.reader-card{padding:1.15rem}}
 @media(prefers-reduced-motion:reduce){.glossary-link::after{transition:none}}
+
+.glossary-link[data-definition]::after{display:none;box-sizing:border-box;left:var(--definition-left,0);transform:none}
+.glossary-link[data-definition]:is(:hover,:focus-visible)::after{display:block}
+@media(max-width:374px){.section-hero h1{font-size:11vw}}

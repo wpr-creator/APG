@@ -49,16 +49,24 @@ export function dispatch(token,send,current,retry){
     const loading=dialog.firstElementChild
     loading.lastElementChild.onclick=()=>dialog.close()
     const abort=new AbortController()
+    let ready=false
+    function confirm(){
+      if(!ready||seen||!current()||!dialog.open||document.hidden)return
+      seen=true
+      send('norad-seen').then(result=>{if(!result?.owned)seen=false}).catch(()=>{seen=false})
+    }
+    document.addEventListener('visibilitychange',confirm)
     function message(e){
       if(e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.item!=='norad-santa')return
       if(e.data.type==='apg-collectible-close'||!current())dialog.close()
       else if(e.data.type==='apg-collectible-ready'&&!seen&&dialog.open){
-        seen=true
-        send('norad-seen').catch(()=>{seen=false})
+        ready=true
+        confirm()
       }
     }
     window.addEventListener('message',message)
     const closed=new Promise(resolve=>dialog.onclose=()=>{
+      document.removeEventListener('visibilitychange',confirm)
       abort.abort()
       window.removeEventListener('message',message)
       dialog.remove()
@@ -69,8 +77,9 @@ export function dispatch(token,send,current,retry){
     async function load(){
       const again=loading.querySelector('button')
       again.hidden=true
+      loading.querySelector('p').textContent='Saved to your collection. Tuning in to the North Pole…'
       try{
-        const res=await fetch(new URL('santa.html.gz',import.meta.url),{signal:abort.signal})
+        const res=await fetch(new URL('santa.html.gz',import.meta.url),{signal:AbortSignal.any([abort.signal,AbortSignal.timeout(45000)])})
         if(!res.ok)throw Error()
         const bytes=await res.arrayBuffer()
         const body=new Response(bytes).body
@@ -115,7 +124,7 @@ export function dispatch(token,send,current,retry){
     try{result=await send('norad-visit')}catch{}
     if(!current())return
     if(!result){
-      if(inSeason())showCard('Santa couldn’t confirm your check-in.','Try again',retry)
+      if(home)showCard('Couldn’t reach the collection.','Try again',retry)
       return
     }
     if(!result.owned)return

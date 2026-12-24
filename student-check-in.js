@@ -6,7 +6,11 @@ export function studentCheckInAvailable() {
   availability ??= fetch(scoreEndpoint + '?type=student-check-in-health', {
     cache: 'no-store', signal: AbortSignal.timeout(8000)
   }).then(response => response.ok ? response.json() : null)
-    .then(result => result?.studentCheckIn === true).catch(() => false);
+    .then(result => result?.studentCheckIn === true).catch(() => false)
+    .then(ok => {
+      if (!ok) availability = undefined;
+      return ok;
+    });
   return availability;
 }
 
@@ -217,7 +221,13 @@ export async function mountStudentCheckIn(nav) {
       refresh();
     });
   }
+  async function checkAvailability() {
+    if (!available) available = await studentCheckInAvailable();
+    refresh();
+  }
+  window.addEventListener('online', checkAvailability);
   const revisit = () => {
+    if (!available) void checkAvailability();
     if (!checking && Date.now() - lastCheck > 60000) verify();
     refresh();
   };
@@ -226,6 +236,5 @@ export async function mountStudentCheckIn(nav) {
   nav.append(direct);
   verify();
   refresh();
-  available = await studentCheckInAvailable();
-  refresh();
+  await checkAvailability();
 }

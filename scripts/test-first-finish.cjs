@@ -2,12 +2,13 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const source = fs.readFileSync('activity-finishes.js','utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'');
+const timers = [];
 const callbacks = {}, calls = [], localStorage = Object.create({
   setItem(k,v){this[k]=v}, getItem(k){return this[k]}
 });
 let account, online = false;
 const context = {
-  localStorage, AbortSignal, scoreEndpoint:'mock',
+  setTimeout(fn,delay){timers.push({fn,delay})}, localStorage, AbortSignal, scoreEndpoint:'mock',
   window:{addEventListener:(event,fn)=>{callbacks[event]=fn}},
   getStudentSession:()=> account && {token:account+'.mock'},
   fetch:async (_,options)=>{
@@ -30,6 +31,8 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
   assert.equal(calls.length,1);
   assert(!JSON.stringify(localStorage).includes('.mock'));
   account='two';
+  assert.equal(timers[0].delay,5000);
+  timers.shift().fn();
   finish('beat-the-bench');
   online=true;
   callbacks.online();

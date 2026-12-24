@@ -6,7 +6,7 @@ const pending = new Set();
 const acknowledged = new Set();
 const activeAccount = () => getStudentSession()?.token.split('.')[0];
 
-async function send(account, id, total) {
+async function send(account, id, total, attempt = 0) {
   const key = prefix + account + ':' + id;
   if (pending.has(key) || acknowledged.has(key) || activeAccount() !== account) return;
   pending.add(key);
@@ -22,7 +22,15 @@ async function send(account, id, total) {
     acknowledged.add(key);
     localStorage.setItem(key, 'recorded');
   } catch { /* Retry when this student next opens an activity or reconnects. */ }
-  finally { pending.delete(key); }
+  finally {
+    pending.delete(key);
+    if (!acknowledged.has(key) && activeAccount() === account && attempt < 2) {
+      setTimeout(() => {
+        try { if (localStorage.getItem(key) === 'recorded') return; } catch {}
+        void send(account, id, total, attempt + 1);
+      }, 5000 * 2 ** attempt);
+    }
+  }
 }
 
 export function firstFinish(account, id, finished = 1, total = 1) {
@@ -48,6 +56,7 @@ function retry() {
   } catch {}
 }
 window.addEventListener('online', retry);
+window.addEventListener('storage', e => { if (!e.key || e.key === 'apg-student-session-v1') retry(); });
 window.addEventListener('apg-student-session', retry);
 retry();
 

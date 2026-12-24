@@ -1,12 +1,12 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync('achievement-events.js','utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'');
 const storage=Object.create({getItem(k){return this[k]},setItem(k,v){this[k]=v},removeItem(k){delete this[k]}});
-const calls=[],listeners={};
+const calls=[],listeners={},delays=[];
 let user,online=false;
 const ctx={
  window:{addEventListener:(event,fn)=>listeners[event]=fn},document:{addEventListener(){}},
  localStorage:storage,getStudentSession:()=>user&&{token:user+'.stub'},scoreEndpoint:'mock',
- Intl,AbortSignal,setTimeout:()=>1,clearTimeout(){},
+ Intl,AbortSignal,setTimeout:(_,ms)=>delays.push(ms),clearTimeout(){},
  fetch:async (_,req)=>{
    const body=JSON.parse(req.body);
    calls.push(body);
@@ -22,6 +22,7 @@ vm.runInNewContext(src,ctx);
  const send=ctx.bindMilestone();
  send('proposal:states');send('proposal:states');
  await ctx.flush();
+ assert.equal(delays.at(-1),5000);
  assert.deepEqual(calls[0].events,['proposal:states']);
  user='two';online=true;
  send('check:funding');
