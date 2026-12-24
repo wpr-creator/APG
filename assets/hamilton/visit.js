@@ -1,5 +1,4 @@
 import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity'
-import {celebrate} from './reveal.js?v=receipts'
 
 let cancelHoliday, popup, expiry, version=0
 function stop(){
@@ -34,6 +33,7 @@ async function visit(){
     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}))
   }
   if(!current()||document.hidden)return
+  if(!token&&!document.querySelector('.home-opening'))return
   try {
     const {dispatch}=await import('../norad/dispatch.js?v=receipts')
     if(!current())return
@@ -49,6 +49,8 @@ async function visit(){
     try{
       const offer=await send(family+'-new')
       if(!offer?.key||!offer.editions?.length)continue
+      if(!available())return
+      const {celebrate}=await import('./reveal.js?v=receipts')
       if(!available())return
       let done=false
       const seen=()=>{

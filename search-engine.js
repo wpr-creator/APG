@@ -9,6 +9,17 @@
     if(a.length>b.length)[a,b]=[b,a];
     let i=0,j=0,skipped=false;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(skipped)return false;skipped=true;j++;}}return true;
   }
+  // Cache text only. Availability and destination overrides stay live.
+  const prepared = new WeakMap();
+  function prepare(entry) {
+    let data=prepared.get(entry);
+    if (!data || data.rawTitle!==entry.title || data.rawDetail!==entry.detail) {
+      const title=normalize(entry.title);
+      data={rawTitle:entry.title,rawDetail:entry.detail,title,all:title+' '+normalize(entry.detail),words:title.split(' ')};
+      prepared.set(entry,data);
+    }
+    return data;
+  }
   function search(entries,raw,type='All') {
     let query=normalize(raw),scope=null;
     if(/\bscotus\b/.test(query)){scope='Case';query=query.replace(/\bscotus\b/g,'').trim();}
@@ -16,7 +27,7 @@
     const tokens=query.split(' ').filter(Boolean);
     if(!tokens.length&&!scope&&type==='All')return [];
     return entries.filter(entry=>(type==='All'||entry.type===type)&&(!scope||entry.type===scope)).map(entry=>{
-      const title=normalize(entry.title),all=title+' '+normalize(entry.detail),words=title.split(' '),terms=[];let approximate=false;
+      const {title,all,words}=prepare(entry),terms=[];let approximate=false;
       for(const token of tokens){if(all.includes(token)){terms.push(token);continue;}const correction=words.find(word=>near(token,word));if(!correction)return null;terms.push(correction);approximate=true;}
       const rankedQuery=approximate?terms.join(' '):query;
       const score=(title===rankedQuery?100:title.startsWith(rankedQuery)&&rankedQuery?60:title.includes(rankedQuery)&&rankedQuery?40:10)-(approximate?8:0)+(((entry.type==='Lesson'&&/^\d\.\d$/.test(query))||(entry.type==='Page'&&/^unit [1-5] synthesis$/.test(query)))&&title.startsWith(query+' ')?20:0);
@@ -31,7 +42,7 @@
       const scheduled=Date.parse(settings.assignmentUnlockAt?.[entry.resourceId]||'');
       if(entry.releaseControlled&&!settings.assignmentUnlocks?.[entry.resourceId]&&!(Number.isFinite(scheduled)&&scheduled<=now))return [];
       const url=settings.assignmentUrls?.[entry.resourceId]??entry.url;
-      return url?[{...entry,url}]:[];
+      return url ? [url===entry.url ? entry : {...entry,url}] : [];
     });
   }
   root.APG_SEARCH={search,normalize,availableEntries};

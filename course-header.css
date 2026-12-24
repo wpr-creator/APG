@@ -33,7 +33,6 @@ body #course-search .search-heading{display:flex;align-items:start;justify-conte
 body #course-search h2{margin:0;font:500 34px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.035em;color:#183630}
 body #course-search .search-close{min-height:44px;padding:6px;border:0;background:transparent;color:#183630;font:500 11px 'IBM Plex Mono',monospace;cursor:pointer;white-space:nowrap}
 body #course-search kbd{font:inherit;color:#56665f}
-body #course-search label{display:block;margin-bottom:10px;font:400 13px/1.5 'Public Sans',Arial,sans-serif;color:#56665f}
 body #course-search input{box-sizing:border-box;width:100%;min-height:52px;padding:12px;border:1px solid #9ca99b;border-radius:0;background:#fffcf5;color:#183630;font:400 17px/1.5 'Public Sans',Arial,sans-serif}
 body #course-search .search-status,body #course-search .search-help{margin:16px 0;font:400 12px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
 body #course-search .search-results a{display:grid;gap:5px;padding:16px 10px;border-top:1px solid #cbc9bc;text-decoration:none;color:#183630}

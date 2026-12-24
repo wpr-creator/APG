@@ -50,3 +50,13 @@ for (const n of [1,2]) {
     assert(!/\bLesson [12]\.6\b/i.test(entry.title+' '+entry.detail));
   }
 }
+
+// Preparing text must never snapshot a release decision or a destination.
+const example={...notes,title:'Reading',detail:'Congress'};
+assert.equal(search([example],'Congress').length,1);
+example.detail='Federalism';
+assert.equal(search([example],'Congress').length,0);
+assert.equal(search([example],'Federalism').length,1);
+const override={...locked,assignmentUrls:{[notes.resourceId]:'https://example.org/revised'}};
+assert.equal(search(availableEntries([example],override),'Reading')[0].entry.url,'https://example.org/revised');
+assert.equal(search(availableEntries([example],{currentUnit:'gov-1'}),'Reading').length,0);

@@ -12,6 +12,7 @@ const santa=gunzipSync(fs.readFileSync('assets/norad/santa.html.gz')).toString()
 for(const text of ['id=model','id=exit','https://www.noradsanta.org/','apg-collectible-','norad-santa'])assert(santa.includes(text))
 const src=fs.readFileSync('assets/hamilton/visit.js','utf8')
   .replace(/^import .*$/gm,'').replace(/await import\('[^']+'\)/,'holiday')
+  .replace("await import('./reveal.js?v=receipts')",'{celebrate:globalThis.celebrate}')
   .replace(/\nstart\(\)\s*$/,'')
 async function check(mode){
   const calls=[]
