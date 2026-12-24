@@ -4,36 +4,6 @@ import {gameProgress} from './game-progress.js?v=shared-progress';
 import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint} from './student-check-in.js?v=activity';
 const $ = selector => document.querySelector(selector);
 
-const panelToggle = $('#panel-toggle');
-panelToggle.addEventListener('click', () => {
-  const panel = $('#practice-panel');
-  panel.hidden = !panel.hidden;
-  const label = panel.hidden ? 'Show practice panel' : 'Hide practice panel';
-  panelToggle.setAttribute('aria-expanded', String(!panel.hidden));
-  panelToggle.setAttribute('aria-label', label);
-  panelToggle.title = label;
-});
-// Natural park ambience defaults on; an explicit mute is remembered.
-const fieldAudio = new Audio();
-fieldAudio.loop = true;
-fieldAudio.preload = 'none';
-fieldAudio.volume = .45;
-let ambienceStarted = false;
-let soundEnabled=true;try{soundEnabled=localStorage.getItem('apg-pool-sound')!=='false';}catch{}
-function soundState(){const button=$('#ambient-sound');button.setAttribute('aria-pressed',String(soundEnabled));button.setAttribute('aria-label',soundEnabled?'Mute ambience':'Turn ambience on');button.title=soundEnabled?'Turn sound off':'Turn sound on';}
-async function updateSound(){fieldAudio.volume=soundEnabled?.45:0;if(!soundEnabled||document.hidden){fieldAudio.pause();return;}if(!ambienceStarted)return;try{await fieldAudio.play();document.removeEventListener('pointerdown',unlockAmbience);document.removeEventListener('keydown',unlockAmbience);}catch{/* Autoplay may wait for the next trusted gesture; keep the selected preference. */}}
-function startAmbience() {
-  if (!soundEnabled) return;
-  if (!ambienceStarted) {
-    fieldAudio.src = 'assets/reflecting-pool/park-ambience.m4a';
-    ambienceStarted = true;
-  }
-  updateSound();
-}
-function unlockAmbience(event){if(!event.target.closest?.('#ambient-sound'))startAmbience();}
-document.addEventListener('pointerdown',unlockAmbience);document.addEventListener('keydown',unlockAmbience);
-$('#ambient-sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('apg-pool-sound',String(soundEnabled));}catch{}soundState();if(soundEnabled)startAmbience();else updateSound();});document.addEventListener('visibilitychange',updateSound);soundState();
-
 function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
 
 const query = new URLSearchParams(location.search);
@@ -59,7 +29,7 @@ let questionsReady = false;
 const reviewLength = 20;
 const recallLength = 10;
 const unitTitles = ['Foundations', 'Branches'];
-let bank = [], practices, extended, recall = {}, lessons, synthesisQuestions, linkedPractice, scene, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
+let bank = [], practices, extended, recall = {}, lessons, synthesisQuestions, linkedPractice, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
 
 function shuffle(items) {
   const result = [...items];
@@ -296,7 +266,56 @@ function persist() {
   }
 }
 
+// An optional scan holds the unchanged page. split is exhibit height / page width.
+function showScan(question) {
+  const scan = question.scan;
+  const split = scan?.split || 0;
+  $('#original').hidden = $('#scan').hidden = !scan;
+  $('#exhibit').hidden = !split;
+  if (!scan) return;
+  for (const id of ['scan', 'exhibit']) {
+    const img = $('#' + id + ' img');
+    if (id === 'exhibit' && scan.set && img.dataset.set === scan.set) continue;
+    img.dataset.set = scan.set || '';
+    img.src = scan.src;
+    img.alt = id === 'exhibit' ? scan.description : scan.alt;
+    img.style.marginTop = id === 'scan' ? (-100 * split) + '%' : '';
+  }
+  $('#exhibit').style.aspectRatio = '1 / ' + split;
+  $('#zoom img').src = scan.src;
+  $('#zoom img').alt = [scan.description, scan.alt].filter(Boolean).join(' ');
+}
+for (const id of ['original','scan','exhibit']) {
+  $('#' + id).onclick = () => {
+    $('#zoom').showModal();
+    $('#zoom').scrollTop = 0;
+  };
+}
+
+// Shuffle blocks, keeping linked pages in bank order. Never split a set at a review limit.
+function questionOrder(questions, indices, limit = indices.length) {
+  limit = Math.min(limit, indices.length);
+  if (!indices.some(i => questions[i].scan?.set)) return shuffle(indices).slice(0, limit);
+  const groups = new Map();
+  for (const i of [...indices].sort((a,b) => a-b)) {
+    const key = questions[i].scan?.set || i;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(i);
+  }
+  const blocks = shuffle([...groups.values()]);
+  const picks = new Map([[0, []]]);
+  for (const block of blocks) {
+    for (const [size, ids] of [...picks]) {
+      const total = size + block.length;
+      if (total <= limit && !picks.has(total)) picks.set(total, ids.concat(block));
+    }
+    if (picks.has(limit)) return picks.get(limit);
+  }
+  throw Error('The review length must accommodate complete question sets.');
+}
+
 function choicesFor(question) {
+  if (question.scan) return [...question.choices];
   if (question.choices) return shuffle([...new Set(question.choices)]);
   const peers = bank.filter(peer => peer.category === question.category && peer.correct !== question.correct);
   const local = shuffle(peers.filter(peer => peer.unit === question.unit && peer.group === question.group));
@@ -307,10 +326,10 @@ function choicesFor(question) {
 
 function show(view) {
   for (const id of ['setup', 'practice', 'summary']) $(`#${id}`).hidden = id !== view;
-  document.body.dataset.view = view === 'setup' ? 'memorial' : 'pool';
+  document.body.dataset.view = view;
   document.body.dataset.playing = String(view !== 'setup');
-  scene?.setView(document.body.dataset.view);
   $('#answer-review').hidden = true;
+  if (view !== 'practice') window.scrollTo(0, 0);
 }
 
 function renderQuestion() {
@@ -320,13 +339,17 @@ function renderQuestion() {
   const response = session.answers[id];
   $('#topic').textContent = question.lesson || `Unit ${question.unit} · ${question.category}`;
   $('#question').textContent = question.prompt;
+  $('#practice').classList.toggle('scanned', Boolean(question.scan));
   $('#progress').textContent = `Question ${session.position + 1} of ${session.order.length}`;
   renderStimulus(question);
+  showScan(question);
   $('#choices').replaceChildren();
   for (const choice of session.choices[id]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = choice;
+    button.dataset.letter = String.fromCharCode(65 + $('#choices').childElementCount);
+    button.setAttribute('aria-label', choice);
     if (response !== undefined) {
       button.disabled = true;
       if (choice === question.correct) button.classList.add('correct');
@@ -346,14 +369,17 @@ function renderQuestion() {
   $('#explanation').hidden = !question.why;
   $('#reading').hidden = !question.href;
   if (question.href) $('#reading').href = question.href;
-  $('#next').firstChild.nodeValue = session.position === session.order.length - 1 ? 'See results ' : 'Next question ';
-  $('#question').focus();
+  $('#next').firstChild.nodeValue = session.position === session.order.length - 1 ? 'See results ' : 'Turn page ';
+  if (response === undefined) {
+    $('#question').focus({preventScroll:true});
+    window.scrollTo(0, Math.max(0, $('.pool-header').offsetTop));
+  }
 }
 
 function newAttempt(missed = null) {
   reviewingRecall = Boolean(missed);
   const indices = selection.questions.map((_, index) => index);
-  const order = shuffle(missed ?? indices).slice(0, selection.limit);
+  const order = questionOrder(selection.questions, missed ?? indices, missed ? missed.length : selection.limit);
   session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
   for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
   persist();
@@ -509,7 +535,23 @@ $('#next').addEventListener('click', () => {
   session.position++;
   persist();
   if (session.position === session.order.length) finish();
-  else renderQuestion();
+  else {
+    const leaf = $('#leaf');
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && leaf.animate) {
+      const copy = leaf.cloneNode(true);
+      copy.inert = true;
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      copy.classList.add('turn');
+      copy.style.top = leaf.offsetTop + 'px';
+      copy.style.height = leaf.offsetHeight + 'px';
+      leaf.after(copy);
+      const flip = copy.animate([{transform:'rotateY(0)'},{transform:'rotateY(-108deg)'}],
+        {duration:490, easing:'ease-in-out'});
+      flip.finished.then(() => copy.remove(), () => copy.remove());
+    }
+    renderQuestion();
+  }
 });
 $('#change').addEventListener('click', chooseAgain);
 $('#summary-change').addEventListener('click', chooseAgain);
@@ -654,24 +696,4 @@ window.addEventListener('focus', refreshCheckIn);
 function prepareCheckIn() { refreshCheckIn(); }
 
 
-loadQuestions().catch(showQuestionError).then(() => {
-  // Let the assignment UI paint before starting the optional scenery renderer.
-  window.setTimeout(() => {
-    if ('requestIdleCallback' in window) requestIdleCallback(loadScenery, {timeout: 2500});
-    else loadScenery();
-  }, 1500);
-});
-
-async function loadScenery() {
-  try {
-    const {createPoolScene} = await import('./pool-scene.js?v=mold1');
-    scene = createPoolScene($('#world'));
-    scene.setView(document.body.dataset.view);
-    if (navigator.gpu) {
-      const {enablePoolGPU} = await import('./pool-webgpu.js?v=20261128-seated-lincoln');
-      await enablePoolGPU($('#world'), $('#pool-gpu'));
-    }
-  } catch {
-    // Practice stays available if either graphics backend is unsupported.
-  }
-}
+loadQuestions().catch(showQuestionError);
