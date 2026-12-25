@@ -1,161 +1,89 @@
-const assert = require('node:assert/strict');
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const practices = require('../pool-practices.json');
-const extended = require('../pool-extended.json');
-const base = process.env.APG_BASE_URL || 'https://blue.test/';
-const scoreEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?|$)/;
-
-async function run() {
-  const browser = await chromium.launch({
-    executablePath: process.env.BROWSER_EXECUTABLE || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-  });
-  try {
-    const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
-    const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    const submitted = [];
-    let recording = false;
-    page.setDefaultTimeout(5000);
-    await context.addInitScript(() => localStorage.setItem('apg-student-session-v1', JSON.stringify({
-      token:'practice.synthetic', display:'Practice T.', period:'1A', expires: Date.now()+3600000
-    })));
-    await context.route('**/*', route => {
-      const url = new URL(route.request().url());
-      if (url.origin !== new URL(base).origin) return route.abort();
-      const file = require('node:path').join(__dirname, '..', url.pathname);
-      return require('node:fs').existsSync(file) ? route.fulfill({path:file}) : route.abort();
-    });
-    await context.route(scoreEndpoint, async route => {
-      if (route.request().method() === 'POST') {
-        const body = route.request().postDataJSON();
-        if (body.type === 'pool-score') submitted.push(body);
-        return route.fulfill({json: {result: 'success'}});
-      }
-      return route.fulfill({json: {studentCheckIn:true, poolScores: recording}});
-    });
-
-    await context.route('**/content.json', route => route.fulfill({json: {periods: [
-      {id: '1A', students: ['Practice T.', 'Another S.']},
-      {id: '2B', students: ['Jordan E.']}
-    ]}}));
-
-    async function signIn() {
-      assert(await page.locator('#pool-sign-in').isHidden());
-      await page.locator('#begin').click();
-    }
-
-    async function finish(choose) {
-      while (await page.locator('#practice').isVisible()) {
-        const label = await choose(await page.locator('#question').textContent());
-        await page.getByRole('button', {name: label, exact: true}).click();
-        await page.locator('#next').click();
-      }
-    }
-
-    const id = 'unit2-topic-23-concept-practice';
-    const bank = practices[id];
-    const direct = new URL('unit2-topic-23-concept-practice.html', base).href;
-    await page.goto(direct);
-    await page.waitForURL('**/reflecting-pool.html?practice=' + id);
-    await page.locator('#linked-practice').waitFor();
-    assert.match(await page.locator('#linked-practice').textContent(), /Lesson 2.2/);
-    assert(await page.locator('#practice').isHidden());
-    assert.match(await page.locator('#pool-identity').textContent(), /Practice T/);
-    await signIn();
-    await page.locator('#question').waitFor();
-    assert.equal(await page.locator('body').getAttribute('data-view'), 'practice');
-    assert(await page.locator('.cover').isHidden());
-    const first = await page.locator('#question').textContent();
-    const choices = await page.locator('#choices button').allTextContents();
-    const correct = prompt => bank.find(question => question.prompt === prompt).correct;
-    await page.getByRole('button', {name: correct(first), exact: true}).click();
-    await page.reload();
-    await page.locator('#linked-practice').waitFor();
-
-    await signIn();
-    await page.locator('#feedback').waitFor();
-    assert.equal(await page.locator('#question').textContent(), first);
-    assert.deepEqual(await page.locator('#choices button').allTextContents(), choices);
-    await page.locator('#next').click();
-    await finish(correct);
-    assert.match(await page.locator('#score-title').textContent(), new RegExp(`^${bank.length} of ${bank.length} correct.*100%`));
-    await page.locator('#retry-score').waitFor();
-    assert.equal(submitted.length, 0);
-
-    recording = true;
-    await page.locator('#retake').click();
-    const deck = [];
-    await finish(prompt => {
-      deck.push(prompt);
-      return bank.find(question => question.prompt === prompt).choices.find(choice => choice !== correct(prompt));
-    });
-    assert.equal(deck.length, bank.length);
-    assert.equal(new Set(deck).size, bank.length);
-    await page.waitForFunction(() => document.querySelector('#score-status').textContent.includes('highest'));
-    assert.equal(submitted.length, 1);
-    assert.equal(submitted[0].lesson, '2.2');
-    assert.equal(submitted[0].sessionToken, 'practice.synthetic');
-    assert.deepEqual(submitted[0].answers, bank.map(question => question.correct), 'Retry sends the better pending score');
-
-    await page.locator('#summary-change').click();
-    await page.getByRole('radio', {name: /Extended Practice/}).check();
-    await signIn();
-    await finish(prompt => extended[id].find(question => question.prompt === prompt).correct);
-    assert.match(await page.locator('#score-title').textContent(), /^5 of 5 correct/);
-    assert.match(await page.locator('#score-status').textContent(), /Ungraded/);
-    assert.equal(submitted.length, 1);
-
-    await page.goto(new URL('reflecting-pool.html', base).href);
-    await page.locator('#mixed-review summary').click();
-    await page.locator('[name=unit][value="1"]').check();
-    await page.locator('[name=unit][value="2"]').check();
-
-    await signIn();
-    for (const width of [390, 820, 1440]) {
-      await page.setViewportSize({width, height: 900});
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    }
-    await finish(async () => page.locator('#choices button').first().textContent());
-    assert.match(await page.locator('#score-status').textContent(), /Ungraded/);
-    assert.equal(submitted.length, 1);
-    const recallBanks = require('../pool-quick-recall.json');
-    for (const [lesson, questions] of Object.entries(recallBanks)) {
-      await page.goto(new URL('reflecting-pool.html?recall=' + lesson, base).href);
-      await page.locator('#begin').waitFor();
-      await page.waitForFunction(() => !document.querySelector('#begin').disabled);
-      assert(await page.locator('#guest-practice').isHidden());
-      assert.match(await page.locator('#availability').textContent(), new RegExp(Math.min(10, questions.length) + ' questions'));
-    }
-    const recall = recallBanks['2.5'];
-    await page.locator('#begin').click();
-    await page.locator('#question').waitFor();
-    const recallFirst = await page.locator('#question').textContent();
-    const wrong = recall.find(q => q.prompt === recallFirst).choices.find(value => value !== recall.find(q => q.prompt === recallFirst).correct);
-    await page.getByRole('button', {name: wrong, exact: true}).click();
-    await page.reload();
-    await page.locator('#begin').click();
-    assert.equal(await page.locator('#question').textContent(), recallFirst);
-    await page.locator('#next').click();
-    const seen = new Set([recallFirst]);
-    await finish(prompt => {
-      seen.add(prompt);
-      return recall.find(question => question.prompt === prompt).correct;
-    });
-    assert.equal(seen.size, Math.min(10, recall.length), 'Each Quick Recall round samples unique lesson questions');
-    assert.match(await page.locator('#score-status').textContent(), /ungraded/);
-    await page.locator('#retry-missed').click();
-    assert.equal(await page.locator('#question').textContent(), recallFirst);
-    assert.match(await page.locator('#progress').textContent(), /1 of 1/);
-    await finish(prompt => recall.find(question => question.prompt === prompt).correct);
-    await page.locator('#retake').click();
-    assert.match(await page.locator('#progress').textContent(), /1 of 10$/);
-    assert.equal(submitted.length, 1, 'Quick Recall never posts a grade');
-    assert.deepEqual(errors, []);
-    console.log('Blue Book browser checks passed: sign-in, resume, results, pending best score, mix-and-match review, and responsive layouts.');
-  } finally {
-    await browser.close();
-  }
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const assert=require('node:assert/strict'),fs=require('node:fs')
+;(async()=>{
+ const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined})
+try {
+const path=require('node:path'),crypto=require('node:crypto')
+const root=path.resolve(__dirname,'..'),live=process.argv[2]==='live',base=live?'https://wpr-creator.github.io/APG/':'https://blue.test/APG/'
+const data=JSON.parse(fs.readFileSync(root+'/blue-book-data.js','utf8').slice(15).trim().slice(0,-1))
+const errors=[],posts=[],seen=[]
+const ctx=await b.newContext({viewport:{width:1280,height:860},reducedMotion:'reduce'})
+await ctx.route('**/*',async r=>{
+ const req=r.request(),url=req.url()
+ if(url.startsWith(base)){
+  const file=path.join(root,new URL(url).pathname.slice(5))
+  if(url.includes('assets/blue-book/'))seen.push(url)
+  if(live&&req.method()==='GET')return r.continue()
+  if(file.startsWith(root+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})
+  return r.abort()
+ }
+ if(req.method()==='POST'){
+  const x=req.postDataJSON();posts.push(x)
+  return r.fulfill({json:{result:'success',revision:'1',checkpoint:{session:{saved:true,position:20},attemptKey:'old'}}})
+ }
+ return r.fulfill({json:{studentCheckIn:true}})
+})
+const p=await ctx.newPage()
+p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)})
+p.setDefaultTimeout(6500)
+const click=s=>p.click(s),photo=name=>process.env.APG_CAPTURE_DIR&&p.screenshot({path:path.join(process.env.APG_CAPTURE_DIR,name+'.png'),fullPage:true})
+const guest=async()=>{await p.getByText('Continue as guest',{exact:true}).click()}
+const scan=async id=>{await p.waitForSelector('#scan[data-id="'+id+'"]');await p.evaluate(()=>document.querySelector('#scan').decode())}
+await p.goto(base+'reflecting-pool.html?practice=unit1-founding-promise-concept-practice')
+await guest();await scan(data.decks['1.1'][0]);await photo('guest')
+await click('#answers button:nth-child(2)');await click('#next');await scan(data.decks['1.1'][1]);await click('#prev')
+assert.equal(await p.textContent('#answers button[aria-pressed=true]'),'B')
+await click('#zoom');await p.waitForSelector('#enlarged[open]');await p.keyboard.press('Escape')
+await click('#return');await p.waitForSelector('#lessons a');await photo('index')
+await click('#home a[href="#catalog"]');await p.waitForSelector('.match')
+let ids=[]
+do{
+ ids.push(...await p.locator('.match small:first-child').allTextContents())
+ if(await p.isDisabled('#later'))break
+ await click('#later')
+}while(ids.length<500)
+assert.deepEqual(ids,Object.values(data.decks).flat())
+await p.fill('#search','U1-MCQ08');await p.locator('.match').first().click()
+await scan('U1-MCQ08');await click('#next');await scan('U1-MCQ09')
+for(const width of [390,320,768,1440]){
+ await p.setViewportSize({width,height:810})
+ if(width===390)await photo('mobile')
+ const sw=await p.evaluate(()=>document.documentElement.scrollWidth)
+ console.log('layout',width,sw);assert(sw<=width)
 }
-
-run().catch(error => {console.error(error);process.exitCode = 1;});
+assert.equal(posts.length,0)
+console.log('guest checked',ids.length,'index entries',seen.length,'image requests')
+for(let u=1;u<=5;u++){
+ await p.evaluate(u=>{location.hash=u+'-mix'},u)
+ await p.waitForFunction(u=>document.querySelector('#title').textContent.startsWith('Unit '+u+' · Mixed'),u)
+ assert.equal(await p.locator('#pick option').count(),20)
+}
+await p.goto(base+'unit1-concept-practice.html')
+await guest();await p.waitForSelector('#reader:not([hidden])')
+assert.equal(await p.locator('#pick option').count(),26)
+if(!live){
+ for(const [key,deck] of Object.entries(data.decks)){
+  await p.evaluate(key=>{location.hash=key},key+'/'+deck[0])
+  await scan(deck[0])
+  assert.equal(await p.locator('#pick option').count(),deck.length)
+ }
+ await p.setViewportSize({width:1280,height:860})
+ await p.evaluate(()=>localStorage.setItem('apg-student-session-v1',JSON.stringify({token:'fictional.fake',display:'Example',period:'1A',expires:Date.now()+300000})))
+ await p.goto(base+'reflecting-pool.html?practice=unit1-founding-promise-concept-practice')
+ await scan(data.decks['1.1'][0]);await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Completed'))
+ assert.equal(await p.locator('#answers [aria-pressed=true]').count(),0)
+ for(let j=0;j<data.decks['1.1'].length;j++){
+  if(j)await click('#next')
+  await click('#answers button:first-child')
+ }
+ await p.waitForFunction(()=>document.querySelector('#sync').textContent==='Progress saved')
+ const end=posts.at(-1)
+ assert.equal(end.checkpoint.attemptKey,'old');assert.equal(end.checkpoint.session.saved,true)
+ assert.equal(end.checkpoint.blueBook.completed,true)
+ assert.equal(Object.keys(end.checkpoint.blueBook.marks).length,7)
+ console.log(posts.map(x=>x.type));assert(!posts.some(x=>x.type==='pool-score'||x.type==='activity-finish'))
+ console.log('27 lessons, signed checkpoint and isolation OK')
+}
+assert.deepEqual(errors,[])
+}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

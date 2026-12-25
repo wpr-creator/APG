@@ -1,699 +1,321 @@
-import {milestone} from './achievement-events.js';
-import {firstFinish} from './activity-finishes.js';
-import {gameProgress} from './game-progress.js?v=shared-progress';
-import {getStudentSession, openStudentCheckIn, scoreEndpoint as endpoint} from './student-check-in.js?v=activity';
-const $ = selector => document.querySelector(selector);
-
-function renderStimulus(q){const el=$('#stimulus');el.replaceChildren();el.hidden=!(q.source||q.table);if(q.source){const p=document.createElement('p');p.textContent=typeof q.source==='string'?q.source:q.source.text||'';el.append(p);}if(q.table){const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=q.table.caption||'Comparison';table.append(caption);const head=document.createElement('thead'),hr=document.createElement('tr');for(const h of q.table.headers){const th=document.createElement('th');th.scope='col';th.textContent=h;hr.append(th);}head.append(hr);table.append(head);const body=document.createElement('tbody');for(const row of q.table.rows){const tr=document.createElement('tr');for(const c of row){const td=document.createElement('td');td.textContent=c;tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);el.append(wrap);}}
-
-const query = new URLSearchParams(location.search);
-const synthesisUnit = query.get('practice') === 'unit1-synthesis-concept-practice' ? 1 : 2;
-const synthesisPractice = 'unit' + synthesisUnit + '-synthesis-concept-practice';
-const isSynthesis = query.get('practice') === synthesisPractice;
-async function recordingHealth() {
-  const response = await fetch(endpoint + '?type=pool-health', {
-    cache: 'no-store', signal: AbortSignal.timeout(8000)
-  });
-  return response.ok ? await response.json() : null;
-}
-function canRecord(health, lesson) {
-  return Boolean(health?.poolScores) && (!['2.4', '2.5'].includes(lesson) || health.poolLessons?.includes(lesson));
-}
-let recording;
-let attemptProgress, finishAccount;
-const savedPracticeStores = new Map();
-
-$('#guest-practice').checked = !getStudentSession();
-let starting = false;
-let questionsReady = false;
-const reviewLength = 20;
-const recallLength = 10;
-const unitTitles = ['Foundations', 'Branches'];
-let bank = [], practices, extended, recall = {}, lessons, synthesisQuestions, linkedPractice, session, sessionKey, selection, student, saving = false, reviewingRecall = false;
-
-function shuffle(items) {
-  const result = [...items];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [result[index], result[other]] = [result[other], result[index]];
+import {firstFinish} from './activity-finishes.js'
+import bank from './blue-book-data.js?v=452'
+import {getStudentSession,openStudentCheckIn,scoreEndpoint} from './student-check-in.js?v=activity'
+import {activityGuest} from './activity-entry.js'
+const {titles,decks,rows,links}=bank
+const $=id=>document.getElementById(id),dialog=$('enlarged'),regular={},at={},units=['','Foundations of American Democracy','Interactions Among Branches of Government','Civil Liberties and Civil Rights','American Political Ideologies and Beliefs','Political Participation']
+const records=Object.values(decks).flat().map(id=>rows[id])
+let unit=1,lesson,items,i=0,marks=regular,review=null
+// Review is independent from each assigned lesson. Select whole stimulus groups.
+function reviewSet(key){
+ const match=/^([1-5])-mix$/.exec(key)
+ const combined=key==='1-pair'
+ if(!match&&!combined)return null
+ if(review?.key===key)return review
+ const u=key[0]
+ const all=Object.entries(decks).filter(([name])=>combined?['1.1','1.2'].includes(name):name[0]===u)
+ let ids=all.flatMap(([,deck])=>deck)
+ if(!combined){
+  const groups=[]
+  for(const id of ids){
+   if(rows[id].step===1)groups.push([])
+   groups.at(-1).push(id)
   }
-  return result;
+  for(let n=groups.length-1;n>0;n--){
+   const m=Math.floor(Math.random()*(n+1))
+   ;[groups[m],groups[n]]=[groups[n],groups[m]]
+  }
+  const ways=[[]]
+  for(const group of groups){
+   for(let n=20;n>=group.length;n--){
+    if(!ways[n]&&ways[n-group.length])ways[n]=ways[n-group.length].concat(group)
+   }
+   if(ways[20])break
+  }
+  ids=ways[20]
+ }
+ const synthesis=practice==='unit'+u+'-synthesis-concept-practice'
+ const activity=combined||+u>2?null:(synthesis?'synthesis:':'review:')+u
+ review={key,ids,answers:{},activity,title:combined?'Lessons 1.1–1.2 · Combined review':'Unit '+u+' · Mixed review'}
+ return review
+}
+function node(tag,str){const el=document.createElement(tag);el.textContent=str;return el}
+function directory(){
+ $('lessons').replaceChildren()
+ $('unitTitle').textContent=units[unit]
+ for(const b of $('units').children)b.setAttribute('aria-pressed',String(+b.dataset.unit===unit))
+ let total=0,sections=0
+ for(const [key,ids] of Object.entries(decks)){
+  if(+key[0]!==unit)continue
+  total+=ids.length;sections++
+  const link=node('a','');link.href='#'+key
+  if(completed.has(key))link.className='done'
+  const seen=ids.filter(x=>regular[x]).length
+  link.append(node('b',key),node('span',titles[key]),node('small',completed.has(key)?'✓ Completed':seen?seen+' / '+ids.length:ids.length+' items'));$('lessons').append(link)
+ }
+ $('mix').href='#'+unit+'-mix'
+ $('mix').textContent='Mixed review · 20 questions'
+ $('unitCount').textContent='Unit '+unit+' · '+sections+' lessons · '+total+' questions'
+ $('tally').textContent=identityLabel()+' · '+completed.size+' of '+Object.keys(decks).length+' lessons completed'
+}
+for(let u=1;u<=5;u++){const b=node('button','Unit '+u);b.dataset.unit=u;b.onclick=()=>location.hash='unit'+u;$('units').append(b)}
+let pageIndex=0, searchText, matches, breaks, lastSearch, lastFilter
+function catalog(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value
+ if(q!==lastSearch||f!==lastFilter){
+  if(q&&!searchText)searchText=records.map(x=>[x.id,x.focus,x.group,x.label,'AP '+x.topic,x.lesson,titles[x.lesson]].join(' ').toLowerCase())
+  const checks={all:x=>true,groups:x=>x.group,}
+  matches=records.filter((x,k)=>checks[f](x)&&(!q||searchText[k].includes(q)))
+  breaks=[0]
+  for(let j=20;j<matches.length;j++){
+   if(!matches[j].group||matches[j].group!==matches[j-1].group){breaks.push(j);j+=19}
+  }
+  lastSearch=q;lastFilter=f
+ }
+ const a=matches,starts=breaks
+ pageIndex=Math.min(pageIndex,starts.length-1)
+ const start=starts[pageIndex],end=starts[pageIndex+1]??a.length
+ $('pages').hidden=starts.length<2
+ if($('page').length!==starts.length)$('page').replaceChildren(...starts.map((_,k)=>new Option('Page '+(k+1)+' of '+starts.length,k)))
+ $('page').value=pageIndex
+ $('earlier').disabled=!pageIndex
+ $('later').disabled=end===a.length
+ $('found').textContent=a.length?'Questions '+(start+1)+'–'+end+' of '+a.length:'No matches. Change the search or filter.'
+ $('results').scrollTop=0
+ $('results').replaceChildren(...a.slice(start,end).map(x=>{
+ const link=node('a','');link.className='match';link.href='#'+x.lesson+'/'+x.id
+ link.append(node('small',x.id),node('span',x.focus),node('small','AP '+x.topic+' · Lesson '+x.lesson));return link}))
+}
+$('search').oninput=$('filter').onchange=()=>{pageIndex=0;catalog()}
+function turnIndex(n,control){
+ pageIndex=n;catalog()
+ if(control.disabled)$('page').focus()
+}
+$('earlier').onclick=e=>turnIndex(pageIndex-1,e.currentTarget)
+$('later').onclick=e=>turnIndex(pageIndex+1,e.currentTarget)
+$('pages').onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const last=$('page').options.length-1
+ const jump={Home:0,End:last,PageUp:Math.max(0,pageIndex-1),PageDown:Math.min(last,pageIndex+1)}
+ if(Object.hasOwn(jump,e.key)){e.preventDefault();turnIndex(jump[e.key],e.target)}
+}
+$('page').onchange=e=>turnIndex(Number(e.target.value),e.target)
+function route(){
+ if(items&&marks===regular)flush(lesson)
+ const [key,id]=location.hash.slice(1).split('/')
+ if(/^unit[1-5]$/.test(key))unit=+key.slice(-1)
+ lesson=key
+ const round=reviewSet(key)
+ items=round?.ids||(Object.hasOwn(decks,key)?decks[key]:null)
+ marks=round?.answers||regular
+ $('home').hidden=!!items||key==='catalog';$('reader').hidden=!items;$('catalog').hidden=key!=='catalog';scrollTo(0,0)
+ if(key==='catalog'){$('catalogHome').href='#unit'+unit;return catalog()}
+ if(!items){
+  directory()
+  restoreUnit(unit)
+  return
+ }
+ unit=+lesson[0];$('return').href='#unit'+unit
+ i=items.includes(id)?items.indexOf(id):at[lesson]??Math.max(0,items.findIndex(q=>!marks[q]))
+ $('title').textContent=round?.title||lesson+' · '+titles[lesson]
+ $('pick').replaceChildren(...items.map((id,j)=>new Option('Question '+(j+1)+' of '+items.length,j)))
+ show()
+ if(!round)restoreLesson(lesson)
 }
 
-function checkbox(labelText, name, value) {
-  const label = document.createElement('label');
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.name = name;
-  input.value = value;
-  label.append(input, document.createTextNode(labelText));
-  return label;
+// The previous edition's signed receipts use the original, normalized identity.
+const student=activityGuest?null:getStudentSession()
+const account=student?.token.split('.')[0]
+const completed=new Set(), touched=new Set(), stores=new Map()
+const prefix='blue-book:scans-v1:'+(account||'guest')+':'
+let canSave=true
+function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{canSave=false}}
+function owner(){return getStudentSession()?.token.split('.')[0]===account}
+function identityLabel(){return !canSave?'This tab only':account?'Signed in':'Guest · This device only'}
+function repaint(){
+ if(items)return update()
+ if($('home').hidden)return
+ for(const link of $('lessons').children){
+  const key=link.hash.slice(1),ids=decks[key]
+  const count=ids.filter(id=>regular[id]).length
+  link.classList.toggle('done',completed.has(key))
+  link.lastChild.textContent=completed.has(key)?'✓ Completed':count?count+' / '+ids.length:ids.length+' items'
+ }
+ $('tally').textContent=identityLabel()+' · '+completed.size+' of '+Object.keys(decks).length+' lessons completed'
 }
-
-function renderLessonDirectory() {
-  for (const [index, title] of unitTitles.entries()) {
-    const unit = index + 1;
-    const column = document.createElement('section');
-    const heading = document.createElement('h4');
-    heading.textContent = `Unit ${unit} · ${title}`;
-    const list = document.createElement('ul');
-    for (const lesson of lessons.filter(item => item.unit === unit && item.practice)) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = '?' + new URLSearchParams({practice: lesson.practice});
-      link.textContent = `${lesson.id} · ${lesson.title}`;
-      item.append(link);
-      list.append(item);
-    }
-    column.append(heading, list);
-    $('#assigned-lessons').append(column);
-  }
-  const mixed = $('#mixed-review');
-  mixed.append($('#settings'));
-  mixed.hidden = false;
-  $('#lesson-directory').hidden = false;
+function apply(key,state){
+ const ids=decks[key]
+ for(const id of ids){
+  const a=state?.marks?.[id]
+  if(!touched.has(id)&&typeof a==='string'&&a.length===1&&rows[id].options.includes(a))regular[id]=a
+ }
+ if(state?.completed===true||ids.every(id=>regular[id]))completed.add(key)
 }
-
-function renderOptions() {
-  unitTitles.forEach((title, index) => {
-    const unit = index + 1;
-    const section = document.createElement('div');
-    section.className = 'practice-unit';
-    section.append(checkbox(`Unit ${unit} · ${title}`, 'unit', unit));
-    const entries = lessons.filter(lesson => lesson.unit === unit);
-    if (entries.length) {
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = 'Individual lessons';
-      const list = document.createElement('div');
-      list.className = 'lesson-choices';
-      for (const lesson of entries) {
-        list.append(checkbox(`${lesson.id} · ${lesson.title}`, 'lesson', lesson.id));
-      }
-      details.append(summary, list);
-      section.append(details);
-    }
-    $('#lesson-options').append(section);
-  });
+function snapshot(key){
+ const saved={}
+ for(const id of decks[key])if(regular[id])saved[id]=regular[id]
+ return {marks:saved,completed:completed.has(key)}
 }
-
-function selectedPractice() {
-  if (isSynthesis) {
-    return {key: synthesisPractice, activityId: 'synthesis:' + synthesisUnit, questions: synthesisQuestions, lesson: null,
-      mode: 'unit-review', limit: synthesisQuestions.length};
-  }
-  const units = [...document.querySelectorAll('[name=unit]:checked')].map(input => Number(input.value));
-  const selected = lessons.filter(lesson => document.querySelector(`[name=lesson][value="${lesson.id}"]`)?.checked);
-  const single = linkedPractice
-    ? lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice)
-    : !units.length && selected.length === 1 ? selected : [];
-  const assigned = single.length === 1 ? single[0] : null;
-  const extras = assigned ? extended[assigned.practice] : null;
-  const recallQuestions = assigned && (query.has('recall') || query.get('mode') === 'recall') ? recall[assigned.id] : null;
-  $('#practice-mode').hidden = !assigned?.practice && !recallQuestions?.length;
-  $('#recall-option').hidden = !recallQuestions?.length;
-  $('#extended-mode').closest('label').hidden = !extras?.length;
-  $('#core-mode').closest('label').hidden = !!assigned && !assigned.practice;
-  if (assigned?.practice) $('#core-count').textContent = `· ${practices[assigned.practice].length} questions · submitted when signed in`;
-  if (recallQuestions?.length) {
-    $('#recall-count').textContent = `· ${Math.min(recallLength, recallQuestions.length)} questions · ungraded`;
-    if (!assigned.practice || $('#recall-mode').checked) return {
-      key: assigned.id + ':recall', activityId: 'quick-recall:' + assigned.id, questions: recallQuestions, limit: recallLength, lesson: null, mode: 'recall'
-    };
-  }
-  if (extras?.length) {
-    $('#extended-count').textContent = `· ${extras.length} questions · ungraded`;
-    if ($('#extended-mode').checked) return {
-      key: assigned.practice + ':extended', activityId: 'extended:' + assigned.id, questions: extras, lesson: null, mode: 'extended'
-    };
-  }
-  if (assigned || linkedPractice) {
-    const key = assigned?.practice ?? linkedPractice;
-    return {key, questions: practices[key], lesson: assigned?.id ?? null};
-  }
-  const practiceIds = [...new Set(selected.filter(lesson => lesson.practice && !units.includes(lesson.unit)).map(lesson => lesson.practice))];
-  return {
-    key: [...units, ...selected.map(lesson => lesson.id)].join(','),
-    activityId: units.length === 1 && !selected.length ? 'review:' + units[0] : 'review:mixed',
-    limit: reviewLength,
-    questions: [...bank.filter(question => units.includes(question.unit)), ...practiceIds.flatMap(id => [...practices[id], ...(extended[id] ?? [])])],
-    lesson: null
-  };
+async function oldReceipt(key){
+ const fingerprint=JSON.stringify([student.period,student.display.trim().replace(/\s+/g,' ').toLowerCase(),'completed',key,[]])
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(fingerprint))
+ const id='apg-pool-practice:2026-11-28:'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+ const cached=read('apg-game-progress:pool-'+key+':'+account)?.checkpoint
+ if(read(id)===1||cached?.session?.saved===true){
+  completed.add(key)
+  save(prefix+key,snapshot(key));repaint()
+ }
 }
-
-async function attemptKey(period, name, practice) {
-  const fingerprint = JSON.stringify([period, name.trim().replace(/\s+/g, ' ').toLowerCase(), practice.key, practice.lesson,
-    practice.questions.map(question => [question.prompt, question.correct, question.choices])]);
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fingerprint));
-  return 'apg-pool-practice:2026-11-28:' + [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+for(const key of Object.keys(decks)){
+ apply(key,read(prefix+key))
+ if(account&&Number(key[0])<=2)oldReceipt(key).catch(()=>{})
 }
-
-function loadAttempt(key, practice, count) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (!Array.isArray(saved?.order) || saved.order.length !== count || new Set(saved.order).size !== count ||
-        !Number.isInteger(saved.position) || saved.position < 0 || saved.position > count ||
-        !saved.answers || !saved.choices ||
-        !saved.order.every(id => Number.isInteger(id) && practice.questions[id] &&
-          Array.isArray(saved.choices[id]) && saved.choices[id].includes(practice.questions[id].correct))) return null;
-    return saved;
-  } catch {
-    return null;
-  }
+async function request(key,action,fields={}){
+ const identity=getStudentSession()
+ if(!account||!identity||!owner())throw Error('Check in to sync')
+ const r=await fetch(scoreEndpoint,{method:'POST',keepalive:action==='save',signal:AbortSignal.timeout(18000),
+  body:JSON.stringify({type:'game-progress',game:'pool-'+key,action,sessionToken: identity.token,...fields})})
+ const response=await r.json()
+ if(!r.ok||response.result!=='success')throw Error('Progress not synchronized')
+ return response
 }
-
-let progressRequest = 0;
-let unitProgress = [];
-
-function completionKey(period, name, lesson) {
-  return attemptKey(period, name, {key: 'completed', lesson, questions: []});
+// Read only the open unit, one request at a time. A return visit never
+// requires reopening each finished lesson to recover its receipt.
+async function restoreUnit(number){
+ if(!account||number>2)return
+ for(const key of Object.keys(decks)){
+  if(unit!==number||$('home').hidden||!owner())return
+  if(+key[0]===number&&!completed.has(key))await restoreLesson(key)
+ }
 }
-
-async function renderProgress(period, name) {
-  const request = ++progressRequest;
-  const panel = $('#my-progress');
-  panel.hidden = true;
-  if (!period || !name || $('#guest-practice').checked) return;
-  try {
-    const rows = await Promise.all(unitProgress.map(async lesson => {
-      const questions = practices[lesson.practice];
-      if (!questions?.length) return [lesson, 'Not open yet'];
-      const receipt = await completionKey(period, name, lesson.id);
-      const key = await attemptKey(period, name, {key: lesson.practice, lesson: lesson.id, questions});
-      const attempt = loadAttempt(key, {questions}, questions.length);
-      if (attempt?.saved) localStorage.setItem(receipt, '1');
-      const status = localStorage.getItem(receipt) === '1' ? 'Completed' :
-        attempt?.position === questions.length ? 'Save pending' :
-        attempt ? 'Resume here' : 'No local receipt';
-      return [lesson, status];
-    }));
-    if (request !== progressRequest) return;
-    $('#progress-tally').textContent = rows.filter(([, status]) => status === 'Completed').length + ' saved here';
-    $('#progress-lessons').replaceChildren(...rows.map(([lesson, status]) => {
-      const item = document.createElement('li');
-      const title = document.createElement(status === 'Not open yet' ? 'span' : 'a');
-      if (title.tagName === 'A') {
-        title.href = '?practice=' + encodeURIComponent(lesson.practice);
-      }
-      title.textContent = lesson.id + ' · ' + lesson.title;
-      const state = document.createElement('span');
-      state.textContent = status;
-      if (status === 'Completed') state.className = 'progress-complete';
-      item.append(title, state);
-      return item;
-    }));
-    panel.hidden = false;
-  } catch {
-    if (request !== progressRequest) return;
-    $('#progress-tally').textContent = 'Unavailable in this browser';
-    $('#progress-lessons').replaceChildren();
-    panel.hidden = false;
+// Add the new marks alongside the existing checkpoint. Never replace an
+// unseen revision, submit scan letters to the old grader or invent a score.
+async function restoreLesson(key){
+ if(!account||Number(key[0])>2||stores.has(key)||!owner())return
+ const store={pending:false,loading:true}
+ stores.set(key,store)
+ try{
+  const {revision,checkpoint}=await request(key,'read')
+  if(!owner()||typeof revision!=='string')throw Error()
+  store.revision=revision;store.previous=checkpoint||{}
+  if(checkpoint?.session?.saved===true)completed.add(key)
+  apply(key,checkpoint?.blueBook)
+  if(lesson===key&&items&&marks===regular&&!location.hash.includes('/')&&!i&&!decks[key].some(id=>touched.has(id))){
+   const next=items.findIndex(id=>!regular[id])
+   if(next>0)go(next)
   }
+  if(decks[key].some(id=>regular[id]&&!checkpoint?.blueBook?.marks?.[id]))store.pending=true
+  save(prefix+key,snapshot(key))
+  store.loading=false
+  if(store.pending)flush(key)
+  repaint()
+ }catch{
+  stores.delete(key)
+  if(key===lesson)$('sync').textContent='Saved on this device. Reopen this lesson to retry sync.'
+ }
 }
-
-let availabilityRequest = 0;
-async function updateAvailability() {
-  const request = ++availabilityRequest;
-  const practice = selectedPractice();
-  const count = Math.min(practice.limit ?? Infinity, practice.questions.length);
-  const quick = practice.mode === 'recall';
-  const guest = $('#guest-practice').checked;
-  $('#guest-practice').closest('label').hidden = quick || isSynthesis;
-  const identity = getStudentSession();
-
-  $('#pool-check-in').hidden = guest;
-  $('#pool-sign-in').hidden = Boolean(identity);
-  $('#pool-identity').textContent = identity ? identity.display + ' · ' + identity.period : '';
-  const period = guest ? 'guest' : identity?.period || '';
-  const name = guest ? 'guest' : identity?.display || '';
-  const availability = $('#availability');
-  const button = $('#begin');
-  void renderProgress(guest ? '' : period, guest ? '' : name);
-  const status = $('#recording-status');
-  status.hidden = !guest && !practice.lesson && practice.mode !== 'extended';
-  status.textContent = quick || isSynthesis ? (guest ? 'Ungraded. Your progress stays in this browser.' : 'Ungraded. Only completion is recorded.') : guest ? 'Guest scores stay on this device.' : practice.mode === 'extended' ? 'Optional practice. Your score stays on this device.' : recording !== undefined && !canRecord(recording, practice.lesson)
-    ? 'Score saving for this lesson is unavailable. Your work stays in this browser until you can retry saving.'
-    : 'Your highest score for this lesson is kept for your teacher.';
-  availability.textContent = !period ? 'Sign in or choose guest practice.'
-    : !name ? 'Choose your name.' : !count ? 'Choose at least one unit or lesson.' : `${count} questions`;
-  button.firstChild.nodeValue = 'Start practice ';
-  button.disabled = true;
-  if (starting || !count || !period || !name) return;
-  availability.textContent = 'Checking for saved progress…';
-  let saved;
-  try { saved = loadAttempt(await attemptKey(period, !guest && practice.activityId && identity ? identity.token.split('.')[0] : name, practice), practice, count); } catch {}
-  if (request !== availabilityRequest || starting) return;
-  button.disabled = false;
-  if (saved?.position === count) {
-    button.firstChild.nodeValue = 'View results ';
-    availability.textContent = saved.saved ? 'Saved for your teacher' : practice.lesson && !guest ? 'Finished on this device · score still needs to be saved' : 'Finished on this device';
-  } else if (saved) {
-    button.firstChild.nodeValue = 'Resume practice ';
-    availability.textContent = `Saved on this device · question ${saved.position + 1} of ${count}`;
-  } else {
-    availability.textContent = `${count} questions`;
-  }
+async function flush(key){
+ const store=stores.get(key)
+ if(!store||!owner()||store.loading||store.writing||!store.pending)return
+ clearTimeout(store.timer)
+ store.pending=false;store.writing=true
+ const checkpoint={...store.previous,blueBook:snapshot(key)}
+ try{
+  const result=await request(key,'save',{revision:store.revision,checkpoint})
+  store.revision=result.revision
+  if(lesson===key)$('sync').textContent='Progress saved'
+ }catch{
+  stores.delete(key)
+  if(lesson===key)$('sync').textContent='Saved on this device. Reopen this lesson to retry sync.'
+ }finally{
+  store.writing=false
+  if(store.pending&&stores.has(key))flush(key)
+ }
 }
-
-function persist() {
-  if (reviewingRecall) return;
-  try {
-    localStorage.setItem(sessionKey, JSON.stringify(session));
-    attemptProgress?.save({attemptKey: sessionKey, session}, session.position === session.order.length);
-  } catch {
-    $('#error').textContent = 'This browser could not save your progress for later.';
-    $('#error').hidden = false;
-  }
+function record(key){
+ if(decks[key].every(id=>marks[id]))completed.add(key)
+ save(prefix+key,snapshot(key))
+ if(!account||Number(key[0])>2)return
+ if(!stores.has(key))restoreLesson(key)
+ const store=stores.get(key)
+ if(!store)return
+ store.pending=true
+ clearTimeout(store.timer)
+ $('sync').textContent='Saving progress…'
+ if(decks[key].every(id=>marks[id]))flush(key)
+ else store.timer=setTimeout(()=>flush(key),900)
 }
-
-// An optional scan holds the unchanged page. split is exhibit height / page width.
-function showScan(question) {
-  const scan = question.scan;
-  const split = scan?.split || 0;
-  $('#original').hidden = $('#scan').hidden = !scan;
-  $('#exhibit').hidden = !split;
-  if (!scan) return;
-  for (const id of ['scan', 'exhibit']) {
-    const img = $('#' + id + ' img');
-    if (id === 'exhibit' && scan.set && img.dataset.set === scan.set) continue;
-    img.dataset.set = scan.set || '';
-    img.src = scan.src;
-    img.alt = id === 'exhibit' ? scan.description : scan.alt;
-    img.style.marginTop = id === 'scan' ? (-100 * split) + '%' : '';
-  }
-  $('#exhibit').style.aspectRatio = '1 / ' + split;
-  $('#zoom img').src = scan.src;
-  $('#zoom img').alt = [scan.description, scan.alt].filter(Boolean).join(' ');
+window.addEventListener('pagehide',()=>stores.forEach((_,k)=>flush(k)))
+function update(){
+ const id=items[i],count=items.filter(q=>marks[q]).length
+ for(const b of $('answers').children)b.setAttribute('aria-pressed',String(marks[id]===b.textContent))
+ const label=marks!==regular?'Review · Ungraded':account&&Number(lesson[0])>2?'Signed in · This device only':identityLabel()+' · Ungraded'
+ $('status').textContent=label+' · '+count+' of '+items.length+' marked'+(completed.has(lesson)||count===items.length?' · ✓ Completed':'')
+ $('next').textContent=i+1<items.length?'Turn page →':count<items.length?'First unanswered →':'Lesson index'
 }
-for (const id of ['original','scan','exhibit']) {
-  $('#' + id).onclick = () => {
-    $('#zoom').showModal();
-    $('#zoom').scrollTop = 0;
-  };
+function show(){
+ const id=items[i],x=rows[id];at[lesson]=i
+ $('sync').textContent=''
+ $('pick').value=i
+ $('source').textContent=(x.group?'Set question '+x.step+' of '+x.length+' · ':'')+'Select one answer'
+ const scan=$('scan')
+ $('paper').hidden=false;$('loadError').hidden=true
+ scan.alt='Question '+(i+1)+' · '+x.focus
+ function available(ok){
+  $('zoom').disabled=!ok;$('paper').disabled=!ok
+  for(const b of $('answers').children)b.disabled=!ok
+ }
+ $('answers').replaceChildren(...Array.from(x.options,a=>{
+  const b=node('button',a)
+  b.onclick=()=>{
+   if(!owner()){location.reload();return}
+   marks[id]=a
+   if(marks===regular){touched.add(id);record(lesson)}
+   else if(account&&review.activity&&items.every(q=>marks[q]))firstFinish(account,review.activity,items.length,items.length)
+   update()
+  }
+  return b
+ }))
+ available(false)
+ scan.onload=()=>{if(scan.dataset.id===id){$('paper').style.setProperty('--width',Math.min(1050,scan.naturalWidth)+'px');available(true)}}
+ scan.onerror=()=>{$('loadError').hidden=false;$('paper').hidden=true;available(false)}
+ scan.dataset.id=id
+ scan.src='assets/blue-book/'+x.image
+ $('prev').disabled=i===0
+ update();scrollTo(0,0)
 }
-
-// Shuffle blocks, keeping linked pages in bank order. Never split a set at a review limit.
-function questionOrder(questions, indices, limit = indices.length) {
-  limit = Math.min(limit, indices.length);
-  if (!indices.some(i => questions[i].scan?.set)) return shuffle(indices).slice(0, limit);
-  const groups = new Map();
-  for (const i of [...indices].sort((a,b) => a-b)) {
-    const key = questions[i].scan?.set || i;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(i);
-  }
-  const blocks = shuffle([...groups.values()]);
-  const picks = new Map([[0, []]]);
-  for (const block of blocks) {
-    for (const [size, ids] of [...picks]) {
-      const total = size + block.length;
-      if (total <= limit && !picks.has(total)) picks.set(total, ids.concat(block));
-    }
-    if (picks.has(limit)) return picks.get(limit);
-  }
-  throw Error('The review length must accommodate complete question sets.');
+function go(j){
+ i=j;show()
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('paper').animate([{transform:'perspective(1200px) rotateY(45deg)',opacity:.45},{transform:'none',opacity:1}],{duration:340})
 }
-
-function choicesFor(question) {
-  if (question.scan) return [...question.choices];
-  if (question.choices) return shuffle([...new Set(question.choices)]);
-  const peers = bank.filter(peer => peer.category === question.category && peer.correct !== question.correct);
-  const local = shuffle(peers.filter(peer => peer.unit === question.unit && peer.group === question.group));
-  const sameUnit = shuffle(peers.filter(peer => peer.unit === question.unit));
-  const distractors = [...new Set([...local, ...sameUnit, ...shuffle(peers)].map(peer => peer.correct))];
-  return shuffle([question.correct, ...distractors.slice(0, 3)]);
+$('reload').onclick=show
+$('pick').onchange=e=>go(Number(e.target.value))
+$('next').onclick=()=>{
+ if(i+1<items.length)return go(i+1)
+ const missing=items.findIndex(id=>!marks[id])
+ if(missing>=0)return go(missing)
+ location.hash='unit'+unit
 }
-
-function show(view) {
-  for (const id of ['setup', 'practice', 'summary']) $(`#${id}`).hidden = id !== view;
-  document.body.dataset.view = view;
-  document.body.dataset.playing = String(view !== 'setup');
-  $('#answer-review').hidden = true;
-  if (view !== 'practice') window.scrollTo(0, 0);
+$('prev').onclick=()=>go(i-1)
+$('zoom').onclick=$('paper').onclick=()=>{
+ const img=dialog.querySelector('img');img.src=$('scan').src;img.alt=$('scan').alt
+ img.style.minWidth=Math.max(1000,$('scan').naturalWidth)+'px'
+ dialog.showModal();dialog.scrollTo(0,0)
 }
-
-function renderQuestion() {
-  show('practice');
-  const id = session.order[session.position];
-  const question = selection.questions[id];
-  const response = session.answers[id];
-  $('#topic').textContent = question.lesson || `Unit ${question.unit} · ${question.category}`;
-  $('#question').textContent = question.prompt;
-  $('#practice').classList.toggle('scanned', Boolean(question.scan));
-  $('#progress').textContent = `Question ${session.position + 1} of ${session.order.length}`;
-  renderStimulus(question);
-  showScan(question);
-  $('#choices').replaceChildren();
-  for (const choice of session.choices[id]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = choice;
-    button.dataset.letter = String.fromCharCode(65 + $('#choices').childElementCount);
-    button.setAttribute('aria-label', choice);
-    if (response !== undefined) {
-      button.disabled = true;
-      if (choice === question.correct) button.classList.add('correct');
-      else if (choice === response) button.classList.add('missed');
-    }
-    button.addEventListener('click', () => {
-      session.answers[id] = choice;
-      persist();
-      renderQuestion();
-      $('#next').focus();
-    });
-    $('#choices').append(button);
-  }
-  $('#feedback').hidden = $('#next').hidden = response === undefined;
-  $('#result').textContent = response === question.correct ? 'That’s right.' : `The answer is ${question.correct}.`;
-  $('#explanation').textContent = question.why;
-  $('#explanation').hidden = !question.why;
-  $('#reading').hidden = !question.href;
-  if (question.href) $('#reading').href = question.href;
-  $('#next').firstChild.nodeValue = session.position === session.order.length - 1 ? 'See results ' : 'Turn page ';
-  if (response === undefined) {
-    $('#question').focus({preventScroll:true});
-    window.scrollTo(0, Math.max(0, $('.pool-header').offsetTop));
-  }
+$('close').onclick=()=>dialog.close()
+$('pool-sign-in').hidden=!!account
+$('pool-sign-in').onclick=()=>openStudentCheckIn()
+function changed(){if(!owner())location.reload()}
+window.addEventListener('apg-student-session',changed)
+window.addEventListener('storage',e=>{if(!e.key||e.key==='apg-student-session-v1')changed()})
+window.addEventListener('pageshow',changed)
+const query=new URLSearchParams(location.search)
+const practice=query.get('practice')
+const target=links[practice]||query.get('lesson')||query.get('recall')||practice
+if(!location.hash){
+ const initial=practice==='unit1-concept-practice'?'1-pair':Object.hasOwn(decks,target)?target:/^unit[12]-synthesis-concept-practice$/.test(practice)?practice[4]+'-mix':''
+ if(initial)history.replaceState(null,'','#'+initial)
 }
-
-function newAttempt(missed = null) {
-  reviewingRecall = Boolean(missed);
-  const indices = selection.questions.map((_, index) => index);
-  const order = questionOrder(selection.questions, missed ?? indices, missed ? missed.length : selection.limit);
-  session = {id: crypto.randomUUID(), order, position: 0, answers: {}, choices: {}};
-  for (const id of order) session.choices[id] = choicesFor(selection.questions[id]);
-  persist();
-  renderQuestion();
-}
-
-async function submitScore() {
-  if (saving || !student || !selection.lesson || session.saved) return;
-  const answers = selection.questions.map((_, index) => session.answers[index]);
-  const points = answers.filter((answer, index) => answer === selection.questions[index].correct).length;
-  saving = true;
-  $('#retry-score').hidden = true;
-  $('#retake').disabled = true;
-  $('#summary-change').disabled = true;
-  $('#score-status').textContent = 'Saving your score…';
-  try {
-    const pendingKey = sessionKey + ':pending';
-    let pending = {points, answers};
-    try {
-      const earlier = JSON.parse(localStorage.getItem(pendingKey));
-      if (earlier?.points > points) pending = earlier;
-      localStorage.setItem(pendingKey, JSON.stringify(pending));
-    } catch { /* The current attempt can still be sent. */ }
-    recording = await recordingHealth();
-    if (!canRecord(recording, selection.lesson)) throw Error('Score saving for this lesson is unavailable. Your work is saved in this browser.');
-    const identity = student.sessionKey ? getStudentSession() : null;
-    if (!identity || identity.token.split('.')[0] !== student.sessionKey) {
-      openStudentCheckIn();
-      throw Error('Sign in again as the student who started this practice, then retry saving.');
-    }
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      body: JSON.stringify({type: 'pool-score',
-        sessionToken: identity.token, lesson: selection.lesson,
-        answers: pending.answers}),
-      signal: AbortSignal.timeout(20000)
-    });
-    const result = await response.json();
-    if (!response.ok || result.result !== 'success') throw Error(result.message || 'Your score could not be saved.');
-    session.saved = true;
-    try {
-      const receipt = await completionKey(student.period, student.name, selection.lesson);
-      localStorage.setItem(receipt, '1');
-      localStorage.removeItem(pendingKey);
-    } catch {}
-    persist();
-    $('#score-status').textContent = 'Saved for your teacher. Your highest score for this lesson is kept.';
-  } catch (error) {
-    $('#score-status').textContent = error.message === 'Failed to fetch'
-      ? 'Could not reach the score sheet. Your result is still on this device.'
-      : error.message;
-    $('#retry-score').hidden = false;
-  } finally {
-    saving = false;
-    $('#retake').disabled = false;
-    $('#summary-change').disabled = false;
-  }
-}
-
-function finish() {
-  if (selection.activityId && finishAccount && !reviewingRecall) {
-    const total = Math.min(selection.limit ?? Infinity, selection.questions.length);
-    const answered = session.order.filter(id => session.answers[id] !== undefined).length;
-    firstFinish(finishAccount, selection.activityId, answered, total);
-  }
-  show('summary');
-  const correct = session.order.filter(id => selection.questions[id].correct === session.answers[id]).length;
-  if (reviewingRecall && session.order.length && correct===session.order.length) milestone(finishAccount,'retry:cleared');
-  $('#score-title').textContent = `${correct} of ${session.order.length} correct · ${Math.round(100 * correct / session.order.length)}%`;
-  $('#score-title').focus();
-  $('#retry-score').hidden = true;
-  $('#retake').disabled = false;
-  $('#retry-missed').hidden = selection.mode !== 'recall' || correct === session.order.length;
-  $('#score-status').textContent = isSynthesis ? 'Ungraded. Your score stays on this device.' : selection.mode === 'recall' ? 'Quick Recall is ungraded.' : !student ? 'Guest practice · score stays on this device.' : selection.lesson
-    ? session.saved ? 'Saved for your teacher. Your highest score for this lesson is kept.' : ''
-    : 'Ungraded. Only completion is recorded.';
-  submitScore();
-}
-
-async function chooseAgain() {
-  show('setup');
-  await updateAvailability();
-  if (!$('#setup').hidden && !$('#begin').disabled) $('#begin').focus();
-}
-
-$('#settings').addEventListener('change', event => {
-  if (['unit', 'lesson'].includes(event.target.name)) $('#core-mode').checked = true;
-  if (event.target.checked && ['unit', 'lesson'].includes(event.target.name)) {
-    const selectedLesson = lessons.find(lesson => event.target.name === 'lesson' && lesson.id === event.target.value);
-    for (const input of document.querySelectorAll('[name=unit]:checked, [name=lesson]:checked')) {
-      if (input === event.target) continue;
-      if ((selectedLesson && !selectedLesson.practice) ||
-          (input.name === 'lesson' && lessons.some(lesson => lesson.id === input.value && !lesson.practice))) {
-        input.checked = false;
-      }
-    }
-    const opposite = event.target.name === 'unit' ? 'lesson' : 'unit';
-    for (const input of event.target.closest('.practice-unit').querySelectorAll(`[name=${opposite}]`)) input.checked = false;
-  }
-  if (questionsReady) updateAvailability();
-});
-
-$('#settings').addEventListener('submit', async event => {
-  event.preventDefault();
-  if (starting || !questionsReady) return;
-  const identity = getStudentSession();
-  const period = identity?.period || '';
-  const name = identity?.display || '';
-  selection = selectedPractice();
-  const guest = $('#guest-practice').checked;
-  finishAccount = guest ? null : identity?.token.split('.')[0];
-  if (!guest && !identity) {
-    openStudentCheckIn();
-    return;
-  }
-  reviewingRecall = false;
-  if (!selection.questions.length) return;
-  starting = true;
-  $('#begin').disabled = true;
-  ++availabilityRequest;
-  $('#begin').firstChild.nodeValue = 'Opening practice… ';
-  $('#error').hidden = true;
-  student = guest ? null : {name, period, sessionKey: identity?.token.split('.')[0]};
-  try {
-    sessionKey = await attemptKey(guest ? 'guest' : period, guest ? 'guest' : selection.activityId && finishAccount ? finishAccount : name, selection);
-    attemptProgress = null;
-    if (!guest && identity && selection.lesson) {
-      const id = 'pool-' + selection.lesson + ':' + student.sessionKey;
-      if (!savedPracticeStores.has(id)) savedPracticeStores.set(id, gameProgress('pool-' + selection.lesson));
-      attemptProgress = savedPracticeStores.get(id);
-    }
-    const count = Math.min(selection.limit ?? Infinity, selection.questions.length);
-    session = loadAttempt(sessionKey, selection, count);
-    const stored = session ? null : await attemptProgress?.ready;
-    if (!session && stored?.attemptKey === sessionKey) {
-      localStorage.setItem(sessionKey, JSON.stringify(stored.session));
-      session = loadAttempt(sessionKey, selection, count);
-    }
-    if (!session) newAttempt();
-    else if (session.position >= session.order.length) finish();
-    else renderQuestion();
-  } catch {
-    $('#error').textContent = 'Practice could not start. Refresh this page and try again.';
-    $('#error').hidden = false;
-  } finally {
-    starting = false;
-    updateAvailability();
-  }
-});
-
-$('#next').addEventListener('click', () => {
-  if (session.answers[session.order[session.position]] === undefined) return;
-  session.position++;
-  persist();
-  if (session.position === session.order.length) finish();
-  else {
-    const leaf = $('#leaf');
-    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && leaf.animate) {
-      const copy = leaf.cloneNode(true);
-      copy.inert = true;
-      copy.removeAttribute('id');
-      copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-      copy.classList.add('turn');
-      copy.style.top = leaf.offsetTop + 'px';
-      copy.style.height = leaf.offsetHeight + 'px';
-      leaf.after(copy);
-      const flip = copy.animate([{transform:'rotateY(0)'},{transform:'rotateY(-108deg)'}],
-        {duration:490, easing:'ease-in-out'});
-      flip.finished.then(() => copy.remove(), () => copy.remove());
-    }
-    renderQuestion();
-  }
-});
-$('#change').addEventListener('click', chooseAgain);
-$('#summary-change').addEventListener('click', chooseAgain);
-$('#retake').addEventListener('click', () => newAttempt());
-$('#retry-missed').addEventListener('click', () => {
-  const missed = session.order.filter(id => session.answers[id] !== selection.questions[id].correct);
-  if (missed.length) newAttempt(missed);
-});
-$('#retry-score').addEventListener('click', submitScore);
-$('#review').addEventListener('click', () => {
-  $('#review-list').replaceChildren();
-  const answered = session.order.filter(id => session.answers[id] !== undefined);
-  if (!answered.length) $('#review-list').textContent = 'Your explanations will appear here after you answer.';
-  for (const id of answered.slice(-15).reverse()) {
-    const question = selection.questions[id];
-    const entry = document.createElement('p');
-    const title = document.createElement('strong');
-    title.textContent = question.correct;
-    entry.append(title);
-    if (question.why) entry.append(document.createElement('br'), document.createTextNode(question.why));
-    $('#review-list').append(entry);
-  }
-  $('#answer-review').hidden = false;
-  $('#close-review').focus();
-});
-$('#close-review').addEventListener('click', () => {
-  $('#answer-review').hidden = true;
-  $('#review').focus();
-});
-
-async function loadBank(file) {
-  const version = file === 'pool-synthesis.json' ? 'unit2-ap-synthesis' : 'unit2-synthesis';
-  const response = await fetch(file + '?v=' + version, {cache: 'no-cache'});
-  if (!response.ok) throw Error('Question bank unavailable');
-  return response.json();
-}
-
-const showQuestionError = () => {
-  $('#error').textContent = 'The questions could not load. Please refresh to try again.';
-  $('#error').hidden = false;
-};
-
-async function loadMixedReview() {
-  [bank, practices, extended] = await Promise.all([
-    loadBank('pool-questions.json'), loadBank('pool-practices.json'), loadBank('pool-extended.json')
-  ]);
-  lessons = lessons.filter(lesson => practices[lesson.practice]?.length);
-  renderOptions();
-  questionsReady = true;
-  updateAvailability();
-}
-
-function showLessonDirectory() {
-  renderLessonDirectory();
-  const mixed = $('#mixed-review');
-  let loading = false;
-  mixed.addEventListener('toggle', async () => {
-    if (!mixed.open || loading || questionsReady) return;
-    loading = true;
-    prepareCheckIn();
-    $('#error').hidden = true;
-    try {
-      await loadMixedReview();
-    } catch {
-      showQuestionError();
-    } finally {
-      loading = false;
-    }
-  });
-}
-
-async function loadQuestions() {
-  $('#core-mode').checked = true;
-  if (isSynthesis) {
-    synthesisQuestions = await loadBank(synthesisUnit === 1 ? 'pool-unit1-synthesis.json' : 'pool-synthesis.json');
-    $('#practice-options').hidden = true;
-    $('#linked-practice').hidden = false;
-    $('#linked-practice').textContent = 'Unit ' + synthesisUnit + ' Synthesis · Concept Practice · Ungraded';
-    questionsReady = true;
-    updateAvailability();
-    return;
-  }
-  const practiceQuery = query.get('practice');
-  const wantsRecall = query.has('recall') || query.get('mode') === 'recall';
-  if (!practiceQuery && !wantsRecall) {
-    lessons = await loadBank('pool-lessons.json');
-    unitProgress = lessons.filter(lesson => lesson.unit === 2);
-    showLessonDirectory();
-    return;
-  }
-  prepareCheckIn();
-  [lessons, practices, extended, recall] = await Promise.all([
-    loadBank('pool-lessons.json'), loadBank('pool-practices.json'), loadBank('pool-extended.json'),
-    wantsRecall ? loadBank('pool-quick-recall.json') : {}
-  ]);
-  unitProgress = lessons.filter(lesson => lesson.unit === 2);
-  lessons = lessons.flatMap(lesson => {
-    if (practices[lesson.practice]?.length) return [lesson];
-    if (lesson.id === query.get('recall')) return [{...lesson, practice: null}];
-    return [];
-  });
-  const directRecall = lessons.find(lesson => lesson.id === query.get('recall') && recall[lesson.id]?.length);
-  linkedPractice = Object.hasOwn(practices, query.get('practice')) ? query.get('practice') : null;
-  if (directRecall) {
-    linkedPractice = directRecall.practice ?? directRecall.id;
-    $('#recall-mode').checked = true;
-  }
-  if (linkedPractice) {
-    $('#practice-options').hidden = true;
-    $('#linked-practice').hidden = false;
-    const matching = lessons.filter(lesson => (lesson.practice ?? lesson.id) === linkedPractice);
-    if (query.get('mode') === 'recall' && matching.length === 1 && recall[matching[0].id]?.length) {
-      $('#recall-mode').checked = true;
-    }
-    $('#linked-practice').textContent = matching.length === 1
-      ? `Lesson ${matching[0].id} · ${matching[0].title}`
-      : 'Lessons 1.1–1.2 · Combined review';
-    if (query.get('mode') === 'extended' && extended[linkedPractice]?.length) {
-      $('#extended-mode').checked = true;
-    }
-  } else {
-    showLessonDirectory();
-    if (query.has('practice') || query.has('recall')) {
-      $('#lesson-directory-title').textContent = 'Practice link unavailable. Choose your lesson.';
-    }
-    return;
-  }
-  questionsReady = true;
-  updateAvailability();
-}
-
-$('#pool-sign-in').addEventListener('click', openStudentCheckIn);
-function refreshCheckIn() { if (questionsReady && !$('#setup').hidden) updateAvailability(); }
-window.addEventListener('apg-student-session', () => {
-
-  $('#guest-practice').checked = !getStudentSession();
-  refreshCheckIn();
-});
-window.addEventListener('storage', refreshCheckIn);
-window.addEventListener('focus', refreshCheckIn);
-
-function prepareCheckIn() { refreshCheckIn(); }
-
-
-loadQuestions().catch(showQuestionError);
+$('loading').hidden=true
+window.addEventListener('hashchange',route);route()

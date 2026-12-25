@@ -20,16 +20,35 @@ assert(!poolHtml.includes('name="category"'));
 assert(!/<select[^>]*id="(?:student|period)"/.test(poolHtml));
 assert(poolHtml.includes('id="pool-sign-in"'));
 assert(fs.readFileSync('reflecting-pool.js','utf8').includes('sessionToken: identity.token'));
-const vm = require('node:vm');
+// Legacy JSON is retained for historical submissions and shared consumers only.
 const lessons = JSON.parse(fs.readFileSync('pool-lessons.json', 'utf8'));
-
-const orderCode = game.slice(game.indexOf('function questionOrder'),game.indexOf('function choicesFor'));
-const ordered = vm.runInNewContext(orderCode+';questionOrder', {shuffle: blocks => blocks.reverse()});
-const sample = [{scan:{set:'a'}}, {scan:{set:'a'}}, {}, {}];
-assert.deepEqual([...ordered(sample,[0,1,2,3],3)], [3,0,1]);
-assert.deepEqual([...ordered(sample,[1,0])], [0,1]);
-console.log('Blue Book linked page order and mixed review limits passed.');
-
+const scans=JSON.parse(fs.readFileSync('blue-book-data.js','utf8').slice('export default '.length).trim().slice(0,-1))
+const ids=Object.values(scans.decks).flat()
+assert.equal(ids.length,452)
+assert.equal(new Set(ids).size,452)
+assert.equal(Object.keys(scans.decks).length,27)
+assert.deepEqual([...ids].sort(),Object.keys(scans.rows).sort())
+assert(!/pool-.*json|pool-score/.test(game))
+for(const l of lessons) assert.equal(scans.links[l.practice],l.id)
+for(const [key,deck] of Object.entries(scans.decks)){
+ assert(deck.length)
+ deck.forEach((id,index)=>{
+  const x=scans.rows[id]
+  assert.equal(x.lesson,key)
+  assert.match(x.options,/^ABCD[E]?$/)
+  assert(!Object.keys(x).some(k=>/answer|correct|key|solution/i.test(k)))
+  assert.match(x.image,/^[a-f0-9]{20}\.png$/)
+  const image=fs.readFileSync('assets/blue-book/'+x.image)
+  assert.equal(require('node:crypto').createHash('sha256').update(image).digest('hex').slice(0,20)+'.png',x.image)
+  if(x.step>1){
+    const prior=scans.rows[deck[index-1]]
+    assert.equal(x.group,prior.group)
+    assert.equal(prior.step,x.step-1)
+  }
+  if(x.step<x.length)assert.equal(scans.rows[deck[index+1]].group,x.group)
+ })
+}
+console.log('Blue Book scans, lesson routes, answer-free manifest and linked order passed.')
 assert.equal(bank.filter(q=>q.category==='Cases'&&q.href?.startsWith('cases/')).length,14,'All required case descriptions are included');for(const [unit,title] of [[1,'McCulloch v. Maryland'],[1,'United States v. Lopez'],[2,'Baker v. Carr'],[2,'Shaw v. Reno']])assert(bank.some(q=>q.category==='Cases'&&q.unit===unit&&q.correct===title));
 
 for (const lesson of lessons) {
