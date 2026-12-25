@@ -52,10 +52,11 @@ document.querySelector('#topics').onclick = () => {
 function saveRecall(answeredCard = false) {
   const remaining = answeredCard ? deck : [...deck, previous];
   if (remaining.some(card => !card)) return;
-  progress.save({
+  checkpoint = {
     lesson: selectedSet, answered, correctCount,
     results: {...results}, remaining: remaining.map(card => card.key)
-  }, answeredCard);
+  };
+  progress.save(checkpoint, answeredCard);
 }
 
 function shuffle(values) {
@@ -67,10 +68,24 @@ function shuffle(values) {
   return result;
 }
 
-const harrisonLines = {
-  correct: ['Splendid!', 'My compliments!', 'A fine answer, indeed.'],
-  missed: ['Ah, a tricky one.', 'Not quite.', 'A close call.']
-};
+import {flashcards} from './rapid-recall.js?v=rbg1';
+const flash = flashcards();
+const quiz = document.querySelector('.response');
+const mode = document.querySelector('#quiz');
+const cards = document.querySelector('#cards');
+const credit = document.querySelector('#credit');
+let checkpoint;
+function toggleQuiz(on) {
+  quiz.hidden = !on;
+  document.querySelector('#flash').hidden = credit.hidden = on;
+  mode.setAttribute('aria-pressed', String(on));
+  cards.setAttribute('aria-pressed', String(!on));
+  if (on && !previous) startQuiz(checkpoint);
+  else if (on) question.focus();
+  else flash.focus();
+}
+mode.onclick = () => toggleQuiz(true);
+cards.onclick = () => toggleQuiz(false);
 
 function showCard(focus = true) {
   if (!deck.length) {
@@ -108,10 +123,8 @@ function showCard(focus = true) {
       if (correct && card.legacy) milestone(progress.account,'prompt:'+selectedSet[0]+':'+promptKey(card.prompt));
       saveRecall(true);
       tally.textContent = correctCount + ' / ' + answered + ' correct';
-      const lines = harrisonLines[correct ? 'correct' : 'missed'];
-      const line = lines[(answered - 1) % lines.length];
       feedback.dataset.correct = String(correct);
-      feedback.textContent = '“' + line + (correct ? '' : ' I was looking for ' + card.correct + '.') + '”';
+      feedback.textContent = correct ? 'Correct!' : 'Answer · ' + card.correct;
       next.hidden = false;
       next.focus();
     });
@@ -123,11 +136,19 @@ function showCard(focus = true) {
 }
 
 next.addEventListener('click', () => showCard());
-function startDeck(focus = true, restored = null) {
+function startDeck(focus = true) {
   if (!practiceSets.has(selectedSet)) return;
   deckLabel.textContent = setTitles.get(selectedSet);
   document.querySelector('.scene').hidden = false;
-  document.querySelector('.response').hidden = false;
+  document.querySelector('.controls').hidden = false;
+  document.querySelector('#pick').disabled = false;
+  previous = null;
+  credit.textContent = progress.account ? 'Self-check · Quiz earns collectible credit' : 'Self-check';
+  flash.start(practiceSets.get(selectedSet), selectedSet, progress.account, focus);
+  if (!quiz.hidden) startQuiz(checkpoint);
+}
+
+function startQuiz(restored) {
   deck = [];
   previous = null;
   answered = correctCount = 0;
@@ -140,7 +161,7 @@ function startDeck(focus = true, restored = null) {
       correctCount = Number(restored.correctCount) || 0;
     }
   }
-  showCard(focus);
+  showCard();
 }
 function pickerButton(text, value, pressed, onClick) {
   const button = document.createElement('button');
@@ -167,7 +188,9 @@ function chooseUnit(unit) {
         button.setAttribute('aria-pressed', String(button.dataset.value === id));
       }
       startDeck();
-      question.scrollIntoView({block: 'nearest'});
+      const url = new URL(location.href);
+      url.searchParams.set('lesson', id);
+      history.replaceState(null, '', url);
     })
   ));
 }
@@ -223,7 +246,8 @@ try {
         button.setAttribute('aria-pressed', String(button.dataset.value === initial));
       }
     }
-    startDeck(false, restored);
+    checkpoint = restored;
+    startDeck(false);
   }
 } catch {
   status.textContent = 'Questions could not load. Refresh to try again.';
