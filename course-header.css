@@ -178,3 +178,15 @@ body #course-search .search-more {
   font:600 14px 'Public Sans',sans-serif;
 }
 body #course-search .search-more:is(:hover,:focus-visible) { background:#183630; color:#fff; }
+
+/* Mobile glossary results need room for the complete definition. */
+@media (max-width: 650px) {
+  body #course-search a[href*="?glossary="] .search-detail {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
