@@ -12,11 +12,12 @@
   nav.closest('.preview-header')?.dispatchEvent(new CustomEvent('course-search-ready', {detail:button}));
   const dialog = document.createElement('dialog'); dialog.id = 'course-search';
   dialog.setAttribute('aria-labelledby','course-search-title');
-  dialog.innerHTML = `<div class="search-heading"><h2 id="course-search-title">Course search</h2><button type="button" class="search-close" aria-label="Close search">Close <kbd>Esc</kbd></button></div><input aria-labelledby="course-search-title" id="course-search-input" type="search" autocomplete="off" placeholder="Try 2.2, Federalist, or federalism"><div class="search-filters" role="group" aria-label="Search category"><button type="button" data-search-type="All" aria-pressed="true">All</button><button type="button" data-search-type="Lesson" aria-pressed="false">Lessons</button><button type="button" data-search-type="Resource" aria-pressed="false">Materials</button><button type="button" data-search-type="Case" aria-pressed="false">Cases</button><button type="button" data-search-type="Document" aria-pressed="false">Documents</button><button type="button" data-search-type="Term" aria-pressed="false">Terms</button></div><p class="search-status" role="status" aria-live="polite"></p><div class="search-results"></div><p class="search-help">Use ↑ and ↓ to move through results. Press Enter to open.</p>`;
+  dialog.innerHTML = `<div class="search-heading"><h2 id="course-search-title">Course search</h2><button type="button" class="search-close" aria-label="Close search">Close <kbd>Esc</kbd></button></div><input aria-labelledby="course-search-title" id="course-search-input" type="search" autocomplete="off" placeholder="Try 2.2, Federalist, or federalism"><div class="search-filters" role="group" aria-label="Search category"><button type="button" data-search-type="All" aria-pressed="true">All</button><button type="button" data-search-type="Lesson" aria-pressed="false">Lessons</button><button type="button" data-search-type="Resource" aria-pressed="false">Materials</button><button type="button" data-search-type="Case" aria-pressed="false">Cases</button><button type="button" data-search-type="Document" aria-pressed="false">Documents</button><button type="button" data-search-type="Term" aria-pressed="false">Terms</button></div><p class="search-status" role="status" aria-live="polite"></p><div class="search-results"></div><p class="search-help" hidden>↑ ↓ to move, Enter to open.</p>`;
   document.body.append(dialog);
   const input = dialog.querySelector('input');
   const results = dialog.querySelector('.search-results');
   const status = dialog.querySelector('.search-status');
+  const help = dialog.querySelector('.search-help');
   let request, opener, revision = 0;
   let category='All';
   let engineRequest, shortcutRequest;
@@ -90,6 +91,7 @@
     const query = input.value.trim();
     const suggestions = !query && category === 'All';
     results.replaceChildren();
+    help.hidden = true;
     status.textContent = 'Loading search…';
     let entries;
     try {
@@ -103,6 +105,7 @@
         const title = shortcuts[0]?.heading || 'Current lesson ' + config.currentLesson;
         renderSuggestions(title,shortcuts);
         renderSuggestions('Recently opened',readRecent().filter(item=>!shortcuts.some(row=>row.url===item.url)));
+        help.hidden = !results.querySelector('a');
         return;
       }
       request ||= fetch(new URL('search-index.json?v=unit2-synthesis-label',root),{cache:'no-store'})
@@ -145,6 +148,7 @@
         results.append(link);
       }
       const shown = results.childElementCount;
+      help.hidden = !shown;
       const count = shown < matches.length ? `Showing ${shown} of ${matches.length} results` : `${shown} result${shown===1?'':'s'}`;
       status.textContent = shown ? count + (approximate ? ' including close spelling matches' : '') : 'No matches. Try a shorter title or another concept.';
       if (shown < matches.length) results.append(more);

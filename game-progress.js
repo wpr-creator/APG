@@ -75,7 +75,15 @@ export function gameProgress(game, options = {}) {
       firstFinish(account, 'recall:' + state.lesson);
     }
   }
-  function saveLocal(record) { try { if (key) localStorage.setItem(key, JSON.stringify(record)); } catch {} }
+  let savedLocally = false;
+  function saveLocal(record) {
+    try {
+      localStorage.setItem(key, JSON.stringify(record));
+      savedLocally = true;
+    } catch {
+      savedLocally = false;
+    }
+  }
   function schedule(delay = 900) {
     if (timer === undefined) timer = setTimeout(flush, delay);
   }
@@ -92,7 +100,9 @@ export function gameProgress(game, options = {}) {
     status(result.checkpoint ? 'Saved progress loaded' : 'Signed in');
     return result.checkpoint;
   }).catch(() => {
-    status('Progress saved on this device');
+    status(local?.checkpoint != null
+      ? 'Couldn’t sync. Using progress from this device.'
+      : 'Couldn’t load saved progress. Reload to try again.');
     return local?.checkpoint ?? null;
   }) : Promise.resolve(null);
 
@@ -120,7 +130,7 @@ export function gameProgress(game, options = {}) {
         schedule();
       }
     } catch {
-      status('Progress saved on this device');
+      status(savedLocally ? 'Progress saved on this device only.' : 'Couldn’t save progress. Keep this page open.');
     } finally {
       writing = false;
     }

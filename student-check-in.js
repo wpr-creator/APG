@@ -23,13 +23,19 @@ export function getStudentSession() {
   return null;
 }
 
+class CheckInError extends Error {}
+
 async function request(data) {
   const response = await fetch(scoreEndpoint, {
     method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(12000)
   });
-  if (!response.ok) throw new Error('Check-in is unavailable right now.');
+  const unavailable = 'Check-in is unavailable. Try again later.';
+  if (!response.ok) throw new CheckInError(unavailable);
   const result = await response.json();
-  if (result.result !== 'success') throw new Error(result.message || 'Check-in is unavailable right now.');
+  if (result?.result !== 'success') {
+    const validation = 'Check your student number or ask your teacher.';
+    throw new CheckInError(result?.message === validation ? validation : unavailable);
+  }
   return result;
 }
 
@@ -71,11 +77,18 @@ export function openStudentCheckIn({activity = false} = {}) {
         const {token, period, display, expires} = await request({
           type: 'student-sign-in', studentNumber: fields.get('studentNumber')
         });
-        localStorage.setItem(storageKey, JSON.stringify({token, period, display, expires}));
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({token, period, display, expires}));
+        } catch {
+          throw new CheckInError('This browser couldn’t save your sign-in. Try another browser.');
+        }
         window.dispatchEvent(new Event('apg-student-session'));
         dialog.close();
       } catch (error) {
-        status.textContent = error.message;
+        if (error instanceof CheckInError) status.textContent = error.message;
+        else if (error instanceof TypeError || ['TimeoutError', 'AbortError'].includes(error.name)) {
+          status.textContent = 'Couldn’t connect. Check your connection and try again.';
+        } else status.textContent = 'Check-in is unavailable. Try again later.';
       } finally {
         alternate.disabled = false;
         submit.disabled = false;
