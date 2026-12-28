@@ -68,7 +68,7 @@ function shuffle(values) {
   return result;
 }
 
-import {flashcards} from './rapid-recall.js?v=rbg1';
+import {flashcards} from './rapid-recall.js?v=clock1';
 const flash = flashcards();
 const quiz = document.querySelector('.response');
 const mode = document.querySelector('#quiz');

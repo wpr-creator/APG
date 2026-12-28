@@ -98,6 +98,7 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   if(disposed)return;
   try{
    art.front=westFront;
+   requestDraw();
    canvas.dataset.exterior='capitol-west-front';
   }catch{}
  };
@@ -199,9 +200,20 @@ export function createRotundaScene(canvas,{reduced=false}={}){
  function markers(){ctx.font='13px "Pixelify Sans",monospace';ctx.textAlign='right';let previous=-100;for(const rank of [...window.RotundaEngine.ranks].reverse()){const y=height*.43+(progress-rank.points/700)*height*2.3;if(y<156||y>height-80||y-previous<38)continue;previous=y;const current=window.RotundaEngine.rankFor(progress*700).title===rank.title,text=rank.short.toUpperCase(),w=ctx.measureText(text).width;box(ctx,width-w-36,y-14,w+26,22,'#102635c9');ctx.fillStyle=current?'#ffe3a5':'#d3d8c9';ctx.fillText(text,width-24,y);box(ctx,width-17,y-4,10,2,current?C.gold:C.cream);}}
  function eagle(time,quiet,anchor=.43,horizontal=eagleX){const lift=flight&&!quiet?Math.sin(Math.PI*Math.min(1,(time-flight.started)/flight.duration))*height*.09*flight.power:0;const x=width*horizontal,y=height*anchor-lift+(quiet?0:Math.sin(time*.0025)*3),s=Math.max(1.35,Math.min(2.1,width/700)),flap=quiet?0:flight?Math.sin(time*.015)*7:(Math.sin(time*.00043)>.25?Math.sin(time*.006)*4:1.2),bankAngle=quiet?0:flight?Math.sin(Math.min(1,(time-flight.started)/flight.duration)*Math.PI)*-.13:Math.sin(time*.0007)*.035;canvas.dataset.eagleFlight=flight?'climbing':Math.sin(time*.00043)>.25?'flapping':'gliding';ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(bankAngle);ctx.scale(s,s);polygon(ctx,[[-25,-4-flap],[-16,-10-flap],[-4,-3],[5,0],[-3,5],[-16,1],[-26,4-flap]],'#594639');for(let i=0;i<6;i++)box(ctx,-27+i*3,-2-flap+i*.55,3,8-i*.6,i%2?'#7b6250':'#4d4037');polygon(ctx,[[1,0],[13,-9-flap*.7],[26,-14-flap],[25,-5-flap],[17,1],[4,7]],'#6d5441');for(let i=0;i<4;i++)box(ctx,15+i*3,-10-flap+i,2,8,'#9b7a56');ellipse(ctx,0,3,10,7,'#69503c');polygon(ctx,[[-8,5],[-18,11],[-11,14],[-3,9]],'#f1ecd9');box(ctx,4,-7,12,10,'#f7f0df');box(ctx,7,-9,6,3,'#fff9eb');box(ctx,14,-4,8,3,'#e9b94e');polygon(ctx,[[19,-1],[16,3],[16,-2]],'#d39a39');box(ctx,12,-6,2,2,'#172b3b');box(ctx,2,9,2,5,'#d5a43e');box(ctx,5,12,4,2,'#d5a43e');if(flight){box(ctx,0,15,16,6,C.cream);box(ctx,-2,14,4,8,C.light);box(ctx,14,14,4,8,C.light);box(ctx,7,15,2,6,'#ad7653');}ctx.restore();}
 
- function resize(){const rect=canvas.getBoundingClientRect();width=Math.max(320,Math.round(rect.width));height=Math.max(320,Math.round(rect.height));dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);canvas.dataset.resolution=width+'x'+height;}
+ function resize(){const rect=canvas.getBoundingClientRect();width=Math.max(320,Math.round(rect.width));height=Math.max(320,Math.round(rect.height));dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);canvas.dataset.resolution=width+'x'+height;requestDraw();}
  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
- function draw(time){frame=requestAnimationFrame(draw);if(!active||time-last<1000/budget.fps-1)return;const begin=performance.now(),dt=Math.min((time-last)/1000,.25);last=time;
+ function requestDraw(){
+  if(active&&!disposed&&frame==null)frame=requestAnimationFrame(draw);
+ }
+ function draw(time){
+  frame=null;
+  if(!active||disposed)return;
+  // The reduced-motion exterior is static until the image, viewport or stage changes.
+  if(!reduced||stage!=='welcome'||flight){
+   requestDraw();
+   if(time-last<1000/budget.fps-1)return;
+  }
+  const begin=performance.now(),dt=Math.min((time-last)/1000,.25);last=time;
   if(flight){const f=flight,t=reduced?1:Math.min(1,(time-f.started)/f.duration),e=t*t*(3-2*t);progress=f.from+(f.to-f.from)*e;canvas.dataset.ascent=String(Math.round(t*100));const rank=window.RotundaEngine.rankFor(progress*700+.01),crossed=rank.points>f.lastRank;if(crossed)f.lastRank=rank.points;canvas.dispatchEvent(new CustomEvent('rotunda-ascent',{detail:{points:progress*700,rank,crossed,done:t===1}}));if(t===1){progress=f.to;flight=null;f.resolve();}}
   else progress=reduced?target:progress+(target-progress)*(1-Math.exp(-dt/.35));
   const summitTarget=stage==='finish'&&finishPoints===700?1:0;
@@ -211,8 +223,8 @@ export function createRotundaScene(canvas,{reduced=false}={}){
   if(stage==='welcome'){if(art.front){exteriorView(art.front,time);}}else roomView(time,reduced);
   budget.sample(performance.now()-begin);canvas.dataset.renderFps=String(budget.fps);canvas.dataset.eagleX=eagleX.toFixed(3);canvas.dataset.cameraProgress=progress.toFixed(3);
  }
- frame=requestAnimationFrame(draw);const visibility=()=>{active=!document.hidden;};document.addEventListener('visibilitychange',visibility);
- return{locationFor,ascend(from,to,points){if(flight)flight.resolve();progress=Math.max(0,from/700);target=Math.min(1,to/700);rewardPoints=points;rewardAt=performance.now();return new Promise(resolve=>{flight={from:progress,to:target,started:performance.now(),...ascentProfile(points),lastRank:window.RotundaEngine.rankFor(from).points,resolve};});},skipAscent(){if(flight){progress=target=flight.to;flight.resolve();flight=null;}},reward(points){rewardPoints=points;rewardAt=performance.now();},setProgress(p){target=Math.max(0,Math.min(1,p));},setStage(s){stage=s;canvas.dataset.scene=s;},setFinish(points){finishPoints=Math.max(0,Math.min(700,points));canvas.dataset.finishTier=finishPoints>=700?'summit':finishPoints>=580?'gold':finishPoints>=400?'silver':'bronze';},setReduced(value){reduced=value;},dispose(){disposed=true;if(flight)flight.resolve();cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener('visibilitychange',visibility);}};
+ const visibility=()=>{active=!document.hidden;if(active)requestDraw();};document.addEventListener('visibilitychange',visibility);
+ return{locationFor,ascend(from,to,points){if(flight)flight.resolve();progress=Math.max(0,from/700);target=Math.min(1,to/700);rewardPoints=points;rewardAt=performance.now();return new Promise(resolve=>{requestDraw();flight={from:progress,to:target,started:performance.now(),...ascentProfile(points),lastRank:window.RotundaEngine.rankFor(from).points,resolve};});},skipAscent(){if(flight){progress=target=flight.to;flight.resolve();flight=null;}},reward(points){rewardPoints=points;rewardAt=performance.now();},setProgress(p){target=Math.max(0,Math.min(1,p));},setStage(s){requestDraw();stage=s;canvas.dataset.scene=s;},setFinish(points){finishPoints=Math.max(0,Math.min(700,points));canvas.dataset.finishTier=finishPoints>=700?'summit':finishPoints>=580?'gold':finishPoints>=400?'silver':'bronze';},setReduced(value){requestDraw();reduced=value;},dispose(){disposed=true;if(flight)flight.resolve();cancelAnimationFrame(frame);observer.disconnect();document.removeEventListener('visibilitychange',visibility);}};
 }
 export function createFrameBudget(){let fps=60,average=0,slow=0,fast=0;return{get fps(){return fps;},sample(ms){average=average*.9+Math.max(0,ms)*.1;if(fps===60){slow=average>10?slow+1:Math.max(0,slow-2);if(slow>=30){fps=30;fast=0;}}else{fast=average<6?fast+1:0;if(fast>=180){fps=60;slow=0;}}return fps;}};}
 

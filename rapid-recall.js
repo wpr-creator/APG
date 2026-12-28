@@ -3,7 +3,7 @@ export function flashcards() {
   const get = id => document.getElementById(id);
   const face = document.querySelector('.face');
   const timer = get('timer');
-  let bank, storageKey, state, timed = true, seconds, last;
+  let bank, storageKey, state, timed = true, seconds, deadline, tick;
   const current = () => bank.get(state.keys[state.ratings.length]);
   const visible = () => state && !get('flash').hidden && !document.hidden && !document.querySelector('dialog[open]');
   function save() {
@@ -37,28 +37,46 @@ export function flashcards() {
     timer.title = timed ? 'Turn timer off' : 'Start ten-second timer';
   }
   timer.onclick = () => {
+    clearTimeout(tick);
+    tick = undefined;
     timed = !timed;
     seconds = 10;
-    last = performance.now();
     clock();
+    syncClock();
     face.focus();
   };
-  setInterval(() => {
-    const now = performance.now();
-    const elapsed = (now-last)/1000;
-    last = now;
-    if (!visible() || !timed || !current() || state.back) return;
-    const before = Math.ceil(seconds);
-    seconds -= elapsed;
-    if (seconds <= 0) get('flip').click();
-    else if (Math.ceil(seconds) !== before) clock();
-  }, 100);
+  // A paused card keeps the fractional time remaining. No timer runs between prompts.
+  function syncClock() {
+    if (tick !== undefined) {
+      clearTimeout(tick);
+      tick = undefined;
+      seconds = Math.max(0, (deadline - performance.now()) / 1000);
+    }
+    if (!state || !timed || state.back || !current() || !visible()) return;
+    if (seconds <= 0) {
+      const inCard = get('flash').contains(document.activeElement);
+      state.back = true;
+      save();
+      render(inCard);
+      return;
+    }
+    clock();
+    deadline = performance.now() + seconds * 1000;
+    tick = setTimeout(syncClock, Math.ceil((seconds - Math.ceil(seconds) + 1) * 1000));
+  }
+  const changes = new MutationObserver(syncClock);
+  changes.observe(get('flash'), {attributes:true, attributeFilter:['hidden']});
+  changes.observe(document.body, {subtree:true, attributes:true, attributeFilter:['open']});
+  document.addEventListener('close', syncClock, true);
+  document.addEventListener('visibilitychange', syncClock);
   document.addEventListener('keydown', e => {
     if (e.code !== 'Space' || !visible() || e.target.closest('button,a,input,select,summary,textarea,[contenteditable]')) return;
     e.preventDefault();
     if (!e.repeat) get('flip')?.click();
   });
   function render(focus = true) {
+    clearTimeout(tick);
+    tick = undefined;
     const card = current();
     const {ratings, keys, back} = state;
     const title = get('front'), note = get('note');
@@ -91,7 +109,6 @@ export function flashcards() {
     } else {
       title.textContent = card.prompt;
       seconds = 10;
-      last = performance.now();
       clock();
       const flip = button('Flip card', 'primary', () => { state.back = true; });
       flip.id = 'flip';
@@ -99,6 +116,7 @@ export function flashcards() {
       key.textContent = 'Space';
       flip.append(key);
     }
+    syncClock();
     if (focus && !get('flash').hidden) face.focus({preventScroll:true});
   }
   return {
