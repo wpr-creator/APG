@@ -123,6 +123,16 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     nav.before(menu);
     header.setAttribute('data-menu-ready', '');
     const mobile = matchMedia('(max-width:650px)');
+    // Let an open submenu handle the first Escape, including the account menu.
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !mobile.matches || !header.hasAttribute('data-menu-open')) return;
+      if (event.target !== menu && !nav.contains(event.target)) return;
+      if (event.target.closest('details[open]')) return;
+      event.preventDefault();
+      header.removeAttribute('data-menu-open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }, true);
     const placeSearch = button => {
       const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.home-lesson-menu, .preview-exit'));
       mobile.addEventListener('change', place);

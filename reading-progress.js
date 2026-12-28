@@ -48,5 +48,11 @@ function calculateReadingProgress(scrollY, maxScroll) {
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate, { passive: true });
   window.addEventListener("load", scheduleUpdate, { once: true });
+  // Feedback and late-loading content can change the scroll range at rest.
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(scheduleUpdate).observe(document.body);
+  } else {
+    readingPage.addEventListener?.("toggle", scheduleUpdate, true);
+  }
   updateProgress();
 })();
