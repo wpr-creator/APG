@@ -23,7 +23,7 @@
   let engineRequest, shortcutRequest;
   function loadEngine(){
     if(window.APG_SEARCH)return Promise.resolve();
-    return engineRequest ||= new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('search-engine.js?v=prepared',root);script.onload=resolve;script.onerror=reject;document.head.append(script);}).catch(error=>{engineRequest=null;throw error;});
+    return engineRequest ||= new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('search-engine.js?v=prepared-r45b4a7322b2b',root);script.onload=resolve;script.onerror=reject;document.head.append(script);}).catch(error=>{engineRequest=null;throw error;});
   }
   function highlight(element,text,terms){
     if(!terms.length){element.textContent=text;return;}
@@ -161,7 +161,7 @@
     if (window.APG_LESSON_SHORTCUTS) return Promise.resolve();
     return shortcutRequest ||= new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = new URL('lesson-shortcuts.js?v=20261127',root);
+      script.src = new URL('lesson-shortcuts.js?v=r3dd78c965a26',root);
       script.onload = resolve;
       script.onerror = () => {shortcutRequest=null;resolve();};
       document.head.append(script);

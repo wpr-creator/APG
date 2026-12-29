@@ -24,7 +24,7 @@
       const assigned = params.get('lesson') || params.get('practice');
       if (!assigned) return;
       try {
-        const response = await fetch(new URL('pool-lessons.json', root));
+        const response = await fetch(new URL('pool-lessons.json?v=rcce07ab8ac40', root));
         const catalog = await response.json();
         lessons = catalog.filter(entry => entry.id === assigned || entry.practice === assigned)
           .map(entry => entry.id);

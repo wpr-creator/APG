@@ -1,7 +1,7 @@
-import {firstFinish} from './activity-finishes.js'
-import bank from './blue-book-data.js?v=452'
-import {getStudentSession,openStudentCheckIn,scoreEndpoint} from './student-check-in.js?v=activity'
-import {activityGuest} from './activity-entry.js'
+import {firstFinish} from './activity-finishes.js?v=rb360098e00fd'
+import bank from './blue-book-data.js?v=452-r82bafeca1e2f'
+import {getStudentSession,openStudentCheckIn,scoreEndpoint} from './student-check-in.js?v=activity-r2abfee17c3fd'
+import {activityGuest} from './activity-entry.js?v=r5efb5a21ce92'
 const {titles,decks,rows,links}=bank
 const $=id=>document.getElementById(id),dialog=$('enlarged'),regular={},at={},units=['','Foundations of American Democracy','Interactions Among Branches of Government','Civil Liberties and Civil Rights','American Political Ideologies and Beliefs','Political Participation']
 const records=Object.values(decks).flat().map(id=>rows[id])

@@ -1,4 +1,4 @@
-import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity'
+import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity-r2abfee17c3fd'
 
 let cancelHoliday, popup, expiry, version=0
 function stop(){
@@ -35,7 +35,7 @@ async function visit(){
   if(!current()||document.hidden)return
   if(!token&&!document.querySelector('.home-opening'))return
   try {
-    const {dispatch}=await import('../norad/dispatch.js?v=receipts')
+    const {dispatch}=await import('../norad/dispatch.js?v=receipts-rcac8bb2eefa5')
     if(!current())return
     const holiday=dispatch(token,send,current,start)
     cancelHoliday=holiday.cancel
@@ -50,7 +50,7 @@ async function visit(){
       const offer=await send(family+'-new')
       if(!offer?.key||!offer.editions?.length)continue
       if(!available())return
-      const {celebrate}=await import('./reveal.js?v=receipts')
+      const {celebrate}=await import('./reveal.js?v=receipts-rec965245d70a')
       if(!available())return
       let done=false
       const seen=()=>{

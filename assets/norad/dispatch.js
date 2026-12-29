@@ -1,11 +1,11 @@
-import {openStudentCheckIn} from '../../student-check-in.js?v=activity'
+import {openStudentCheckIn} from '../../student-check-in.js?v=activity-r2abfee17c3fd'
 
 const end=Date.parse('2026-12-26T00:00:00-08:00')
 const inSeason=()=>Date.now()>=Date.parse('2026-12-24T00:00:00-08:00') && Date.now()<end
 const home=document.querySelector('.home-opening')?.parentElement
 const sheet=document.createElement('link')
 sheet.rel='stylesheet'
-sheet.href=new URL('dispatch.css',import.meta.url)
+sheet.href=new URL('dispatch.css?v=r40e41b7ce8cf',import.meta.url)
 document.head.append(sheet)
 
 export function dispatch(token,send,current,retry){

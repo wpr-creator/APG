@@ -3,7 +3,7 @@ const M=window.DiscretionProcess,$=id=>document.getElementById(id);
 const label=document.createElement('p');
 label.setAttribute('role','status');
 $('fileButton').before(label);
-const {gameProgress}=await import('../../game-progress.js?v=shared-progress');
+const {gameProgress}=await import('../../game-progress.js?v=shared-progress-reb94e5f5903e');
 const progress=gameProgress('room-for-discretion',{guest:new URLSearchParams(location.search).get('guest')==='1',label});
 const restored=await progress.ready;
 const guest=!progress.account;

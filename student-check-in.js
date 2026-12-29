@@ -44,7 +44,7 @@ function loadCheckInStyles() {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.dataset.studentCheckIn = '';
-  stylesheet.href = new URL('./student-check-in.css?v=school-progress', import.meta.url);
+  stylesheet.href = new URL('./student-check-in.css?v=school-progress-r10049a654a34', import.meta.url);
   document.head.append(stylesheet);
 }
 

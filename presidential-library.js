@@ -75,7 +75,7 @@
     });
   };
 
-  fetch("assets/presidents/president-facts.json")
+  fetch("assets/presidents/president-facts.json?v=r498824bbdade")
     .then(response => {
       if (!response.ok) throw new Error("President data unavailable");
       return response.json();

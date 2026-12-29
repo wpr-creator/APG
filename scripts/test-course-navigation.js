@@ -64,13 +64,11 @@ assert.equal(runShell({ saved: { destination: "/APG/other.html", unit: "gov-0", 
 runShell({ homepage: true });
 runShell({ readingPage: true });
 const html = fs.readFileSync(path.join(root, "course-tools.html"), "utf8");
-const cards = ["election-tracker-card", "history-card", "course-links-card", "test-corrections-card"].map(c => html.indexOf(c));
-assert(cards.every((position, i) => position >= 0 && (!i || position > cards[i - 1])), "Reading order must match visual priority");
-const homeLinks = html.slice(html.indexOf('<section class="course-links-card"'), html.indexOf('<section class="view agenda-view"'));
-assert.equal((homeLinks.match(/course-link-tile/g) || []).length, 3);
-assert(!/JOIN CODE|VYJN37|9RN33E|wxe36xms/.test(homeLinks));
-assert(homeLinks.indexOf("TEST CORRECTIONS") < homeLinks.indexOf("GOOGLE CLASSROOM"));
-assert(homeLinks.indexOf("GOOGLE CLASSROOM") < homeLinks.indexOf("AP CLASSROOM"));
+const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+assert(!/home-dashboard|home-exit-ticket|data-view="agenda"/.test(html));
+assert(!/JOIN CODE|VYJN37|9RN33E|wxe36xms/.test(home));
+const tiles = ["Test Corrections", "Google Classroom", "AP Classroom"].map(text => home.indexOf(text));
+assert(tiles.every((position, i) => position >= 0 && (!i || position > tiles[i - 1])));
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 assert(!html.includes('id="current-lesson-action"'));
 assert(!html.includes('data-view="home"'));
@@ -92,5 +90,16 @@ for (const [hash, target] of [["#semester-notice", "index.html#semester-notice"]
     replace(url) { destination = new URL(url, this.href); } };
   vm.runInNewContext(routeSource + "\nroute();", { URL, location, data: {units: []} });
   assert.equal(destination.href, "https://example.org/APG/" + target);
+}
+for (const unit of ['1','2']) for (let n = 1; n<=6; n++) {
+  const expected = n===6 ? 'unit'+unit+'-synthesis.html' : 'lesson-'+unit+'-'+n+'.html';
+  for (const lesson of ['lesson-'+unit+'.0'+n,'lesson-'+unit+'.'+n,...(n===6 ? [] : ['lesson-u'+unit+'-'+unit+'0'+n+'-guided-notes'])]) {
+    const suffix='?lesson='+lesson+'#gov-'+unit;
+    assert.equal(entry(suffix),'https://example.org/APG/'+expected);
+    let dest;
+    const location={hash:'#gov-'+unit,href:'https://example.org/APG/course-tools.html'+suffix,replace(url){dest=url}};
+    vm.runInNewContext(routeSource+'\nroute();',{URL,location});
+    assert.equal(dest,expected);
+  }
 }
 console.log("Course navigation tests passed: shared headers, menu toggle/Escape, no redundant return buttons, tab behavior, course links, and homepage routing.");

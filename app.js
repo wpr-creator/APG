@@ -25,8 +25,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   let currentUnitId = "gov-0";
   let lastFocused = null;
   let siteContent = { currentUnit: "gov-0", unitUnlocks: {}, exitQuestion: "", upcoming: [], classroomUrl: "", agendaTitle: "AGENDA", agendaText: "COMING SOON.", assignmentUnlocks: {}, assignmentUrls: {}, assignmentUnlockAt: {} };
-  let historyEvents = [];
-  let historyIndex = 0;
   let amendmentFilter = "all";
   let glossaryFilter = "all";
   let glossaryBranchFilter = "all";
@@ -153,6 +151,18 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     interbranch: ["Separation of Powers and Checks and Balances"]
   };
 
+  // Build a tool only on first use. Keep its DOM and work across hash navigation.
+  const initialized = new Set();
+  const setup = new Map([
+    ["words", renderWords], ["skills", renderSkills],
+    ["foundations", () => { renderDocuments(); renderRequiredCases(); renderAmendments(); }],
+    ["presidents", loadPresidentFacts], ["madison", renderMadison],
+    ["constitution-explorer", renderExplorer], ["rights-referee", renderRightsReferee],
+    ["presidential-power", renderPresidentialPower], ["bill-journey", renderBillJourney],
+    ["federalism-map", renderFederalismMap], ["founding-power", renderFoundingPower],
+    ["election-2026", renderElection2026]
+  ]);
+
   function showView(name) {
     const isUnit = data.units.some(unit => unit.id === name);
     const viewName = isUnit ? "unit-detail" : name;
@@ -167,16 +177,26 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     menuButton.setAttribute("aria-expanded", "false");
     window.scrollTo(0, 0);
     if (isUnit) renderUnitDetail(name);
+    if (setup.has(name) && !initialized.has(name)) {
+      setup.get(name)();
+      initialized.add(name);
+    }
   }
 
   function route() {
     const routeName = location.hash.slice(1) || "home";
     const requestedLesson = new URL(location.href).searchParams.get("lesson");
-    if (routeName === "gov-1") {
-      const number = requestedLesson?.match(/^lesson-1\.0?([1-5])$/)?.[1] || requestedLesson?.match(/^lesson-u1-10([1-5])-/)?.[1];
-      if (number || !requestedLesson) { location.replace(number ? `lesson-1-${number}.html` : "unit1.html"); return; }
+    if (/^gov-[12]$/.test(routeName)) {
+      const unit = routeName.at(-1);
+      const match = requestedLesson?.match(/^lesson-([12])\.0?([1-6])$/) || requestedLesson?.match(/^lesson-u([12])-\1[0]([1-5])-/);
+      const number = match?.[1] === unit ? match[2] : unit === "2" && requestedLesson === "unit2-concept-practice" ? "1" : null;
+      if (!requestedLesson) { location.replace(`unit${unit}.html`); return; }
+      if (number) {
+        location.replace(number === "6" ? `unit${unit}-synthesis.html` : `lesson-${unit}-${number}.html`);
+        return;
+      }
     }
-    const canonical = routeName === "home" ? "index.html" : routeName === "units" ? "units.html" : routeName === "gov-2" && ["unit2-concept-practice","lesson-2.1","lesson-2.01"].includes(requestedLesson) ? "lesson-2-1.html" : routeName === "gov-2" && ["lesson-2.2","lesson-2.02"].includes(requestedLesson) ? "lesson-2-2.html" : routeName === "gov-2" && !requestedLesson ? "unit2.html" : null;
+    const canonical = routeName === "home" ? "index.html" : routeName === "units" ? "units.html" : null;
     if (canonical) { location.replace(canonical); return; }
     if (["agenda", "help"].includes(routeName)) {
       location.hash = "home";
@@ -988,7 +1008,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
   async function loadPresidentFacts() {
     try {
-      const response = await fetch("assets/presidents/president-facts.json");
+      const response = await fetch("assets/presidents/president-facts.json?v=r498824bbdade");
       if (!response.ok) throw new Error("President facts unavailable");
       const payload = await response.json();
       presidentFacts = (payload.presidents || [])
@@ -997,6 +1017,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
         .sort((a, b) => Number(a.order) - Number(b.order));
       renderPresidents();
     } catch (error) {
+      initialized.delete("presidents");
       document.getElementById("president-status").textContent = "PRESIDENT FACT CARDS ARE TEMPORARILY UNAVAILABLE.";
       console.warn(error);
     }
@@ -2174,7 +2195,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     document.getElementById("exit-question").innerHTML = question ? formatExitQuestion(question) : "NO EXIT TICKET TODAY.";
     form.hidden = !question;
     form.closest(".exit-card").classList.toggle("is-empty", !question);
-    document.getElementById("home-exit-ticket").hidden = !question;
     const shortcut = document.querySelector('[data-view-link="exit-ticket"]');
     if (shortcut) {
       shortcut.hidden = !question;
@@ -2234,7 +2254,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
   async function loadExitRoster() {
     try {
-      exitRoster = await (await import("./course-roster.js?v=self")).fetchCourseRoster();
+      exitRoster = await (await import("./course-roster.js?v=self-r5b5f4d4f9542")).fetchCourseRoster();
     } catch (error) {
       console.warn("Exit-ticket roster could not be loaded.", error);
       document.getElementById("exit-status").textContent = "THE EXIT TICKET IS TEMPORARILY UNAVAILABLE. SEE MR. ROGERS.";
@@ -2295,67 +2315,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     }
   }
 
-  function renderSiteContent() {
-    renderExitTicket();
-    const classroom = document.getElementById("classroom-link");
-    classroom.href = siteContent.classroomUrl || "https://classroom.google.com/";
-    const agendaTitle = (siteContent.agendaTitle || "AGENDA").trim();
-    document.getElementById("agenda-page-title").textContent = agendaTitle;
-    document.getElementById("agenda-page-text").textContent = siteContent.agendaText || "";
-    const list = document.getElementById("upcoming-list");
-    if (!list) return;
-    list.replaceChildren();
-    const items = Array.isArray(siteContent.upcoming) ? siteContent.upcoming : [];
-    if (!items.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = "NO UPCOMING ASSIGNMENTS POSTED.";
-      list.appendChild(empty);
-    } else {
-      items.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "upcoming-row";
-        const title = document.createElement("strong");
-        title.textContent = item.title;
-        const date = document.createElement("span");
-        date.textContent = item.date;
-        row.append(title, date);
-        list.appendChild(row);
-      });
-    }
-  }
-
-  function renderAgendaDate() {
-    const nowParts = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Los_Angeles",
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    }).formatToParts(new Date());
-    const part = type => nowParts.find(item => item.type === type)?.value || "";
-    const year = Number(part("year"));
-    const monthName = part("month");
-    const monthIndex = new Date(`${monthName} 1, 2000`).getMonth();
-    const day = Number(part("day"));
-    const weekday = part("weekday");
-    const todayUtc = Date.UTC(year, monthIndex, day);
-    const electionUtc = Date.UTC(2026, 10, 3);
-    const daysUntil = Math.max(0, Math.round((electionUtc - todayUtc) / 86400000));
-    document.getElementById("agenda-weekday").textContent = weekday;
-    const dateElement = document.getElementById("agenda-date");
-    dateElement.textContent = `${monthName} ${day}`;
-    dateElement.dateTime = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    document.getElementById("election-count").textContent = daysUntil;
-    const label = document.getElementById("election-count-label");
-    label.textContent = todayUtc === electionUtc ? "ELECTION DAY" : todayUtc > electionUtc ? "THE 2026 MIDTERM ELECTIONS HAVE PASSED" : `DAY${daysUntil === 1 ? "" : "S"} UNTIL THE MIDTERM ELECTIONS`;
-    const progress = Math.max(0, Math.min(100, 100 - daysUntil));
-    const progressElement = document.getElementById("election-progress");
-    progressElement.setAttribute("aria-valuenow", String(progress));
-    progressElement.setAttribute("aria-valuetext", `${daysUntil} days until the 2026 midterm elections`);
-    document.getElementById("election-progress-fill").style.width = `${progress}%`;
-  }
-
   async function loadConfig() {
     try {
       siteContent = structuredClone(await window.loadCourseSettings());
@@ -2383,43 +2342,13 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     }
     const requestedGlossaryUnit = new URLSearchParams(window.location.search).get("unit");
     if (/^[1-5]$/.test(requestedGlossaryUnit || "")) glossaryFilter = `gov-${requestedGlossaryUnit}`;
-    renderSiteContent();
+    renderExitTicket();
     scheduleAssignmentRefresh();
-    renderAgendaDate();
     renderUnits();
-    renderWords();
-    renderAmendments();
-    renderSkills();
+    // Rebuild settings-dependent views after a teacher preview changes.
+    for (const key of ["words", "foundations", "skills"]) initialized.delete(key);
     route();
     openLinkedGlossaryEntry();
-  }
-
-  function renderHistory() {
-    const event = historyEvents[historyIndex];
-    if (!event) {
-      document.getElementById("history-year").textContent = "—";
-      document.getElementById("history-text").textContent = "NO POLITICAL HISTORY ENTRY IS AVAILABLE.";
-      return;
-    }
-    document.getElementById("history-year").textContent = String(event.year || "CIVIC MOMENT");
-    document.getElementById("history-text").textContent = event.text || "";
-  }
-
-  async function loadHistory() {
-    const today = new Date();
-    const key = `${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-    document.getElementById("history-date").textContent = today.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
-    try {
-      const response = await fetch("us-politics-events.json");
-      if (!response.ok) throw new Error("History database unavailable");
-      const database = await response.json();
-      historyEvents = database[key] || [];
-      historyIndex = 0;
-      renderHistory();
-    } catch (error) {
-      console.warn("Could not load political history.", error);
-      renderHistory();
-    }
   }
 
   function addAdminUpcoming(item = {}) {
@@ -2637,26 +2566,12 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     }
   });
   window.addEventListener("hashchange", route);
-  window.setInterval(renderAgendaDate, 60000);
   document.getElementById("exit-period").addEventListener("change", populateExitStudents);
   document.getElementById("exit-student").addEventListener("change", validateExitTicket);
   document.getElementById("exit-response").addEventListener("input", validateExitTicket);
   document.getElementById("exit-ticket-form").addEventListener("submit", submitExitTicket);
 
-  renderWords();
-  renderDocuments();
-  renderRequiredCases();
-  renderMadison();
-  renderExplorer();
-  renderRightsReferee();
-  renderPresidentialPower();
-  renderBillJourney();
-  renderFederalismMap();
-  renderFoundingPower();
-  renderElection2026();
   window.addEventListener("apg-student-session", loadExitRoster);
   loadExitRoster();
   loadConfig();
-  loadHistory();
-  loadPresidentFacts();
 })();

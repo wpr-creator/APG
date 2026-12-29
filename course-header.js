@@ -2,10 +2,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  import(new URL('assets/hamilton/visit.js?v=quick', root)).catch(() => {});
+  import(new URL('assets/hamilton/visit.js?v=r663fed2047b6', root)).catch(() => {});
   // Recover interrupted student work even when the next page isn't a game.
   if(window===window.top){
-    for(const file of ['activity-finishes.js','achievement-events.js']){
+    for(const file of ['activity-finishes.js?v=rb360098e00fd','achievement-events.js?v=r4b8202193b76']){
       import(new URL(file,root)).catch(()=>{})
     }
   }
@@ -22,7 +22,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=activity', root))
+  import(new URL('student-check-in.js?v=activity-r2abfee17c3fd', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
@@ -162,11 +162,14 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=quick',root).href;
+  searchScript.src = new URL('course-search.js?v=quick-ra9e31e68b1ae',root).href;
   document.head.appendChild(searchScript);
-  const resourceScript = document.createElement('script');
-  resourceScript.src = new URL('resource-navigation.js?v=shared-1218',root).href;
-  document.head.appendChild(resourceScript);
+  // The landing page has no resource tiles, lesson returns or reading navigation.
+  if (!document.querySelector('.home-opening')) {
+    const resourceScript = document.createElement('script');
+    resourceScript.src = new URL('resource-navigation.js?v=shared-1218-re22f7144f555',root).href;
+    document.head.appendChild(resourceScript);
+  }
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.preview-nav a').forEach(link => {

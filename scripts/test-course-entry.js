@@ -148,7 +148,7 @@ assert(fs.readFileSync(path.join(root,'lesson-2-4.html'),'utf8').includes('href=
 const SharedLayout = require('../planning/overhaul/pilot.11ty.js');
 const synthesisPage = SharedLayout.unitTwoSynthesis;
 assert.equal(fs.readFileSync(path.join(root, synthesisPage.route), 'utf8'),
-  new SharedLayout().render({pilot: synthesisPage}, synthesis2));
+  require('./stamp-course.cjs')(synthesisPage.route, new SharedLayout().render({pilot: synthesisPage}, synthesis2)));
 assert(unit2Page.includes('href="unit2-synthesis.html"'));
 assert(unit2Page.includes('<h3>Among the Branches</h3><p>Unit 2 Synthesis</p>'));
 assert(!unit2Page.includes('<template id="lesson-2-6-card">'));

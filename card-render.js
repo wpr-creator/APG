@@ -14,7 +14,7 @@
 // USAGE (once wired into a page):
 //   <div id="hero"></div>
 //   <div id="card-grid"></div>
-//   <script src="data-required.js"></script>
+//   <script src="data-required.js?v=rab51e4ad871e"></script>
 //   <script src="card-render.js"></script>
 //   <script>
 //     renderDocsPage({ unit: 2, heroId: "hero", gridId: "card-grid",

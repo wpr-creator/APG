@@ -10,7 +10,7 @@ function calculateReadingProgress(scrollY, maxScroll) {
   if (!readingPage) return;
   const resource=window.location?.pathname.match(/\/(docs|cases)\/([a-z0-9-]+)\.html$/);
   if (resource) {
-    const marker=import('./achievement-events.js').then(m=>m.bindMilestone()).catch(()=>()=>{});
+    const marker=import('./achievement-events.js?v=r4b8202193b76').then(m=>m.bindMilestone()).catch(()=>()=>{});
     for (const feedback of readingPage.querySelectorAll('.reader-study-feedback')) {
       feedback.addEventListener('toggle',()=>{
         if (feedback.open) void marker.then(mark=>mark(resource[1]+':'+resource[2]));

@@ -1,12 +1,12 @@
-import {lessonCards, restoreCards, revisit, topicRows} from './harrison-decks.js?v=topics1';
-import {milestone} from './achievement-events.js';
+import {lessonCards, restoreCards, revisit, topicRows} from './harrison-decks.js?v=topics1-r7c174cf8c839';
+import {milestone} from './achievement-events.js?v=r4b8202193b76';
 // Content fingerprints keep the same prompt recognizable when shuffled or moved.
 function promptKey(text) {
   let n=2166136261;
   for (const c of text.trim()) n=Math.imul(n^c.codePointAt(0),16777619);
   return (n>>>0).toString(36);
 }
-import {gameProgress} from './game-progress.js?v=shared-progress';
+import {gameProgress} from './game-progress.js?v=shared-progress-reb94e5f5903e';
 const unitPicker = document.querySelector('#unit-picker');
 const lessonPicker = document.querySelector('#lesson-picker');
 const status = document.querySelector('#recall-status');
@@ -68,7 +68,7 @@ function shuffle(values) {
   return result;
 }
 
-import {flashcards} from './rapid-recall.js?v=clock1';
+import {flashcards} from './rapid-recall.js?v=clock1-r6a938c8e94d0';
 const flash = flashcards();
 const quiz = document.querySelector('.response');
 const mode = document.querySelector('#quiz');
@@ -199,9 +199,9 @@ try {
   const settings = window.loadCourseSettings()
     .catch(() => null);
   const responses = await Promise.all([
-    fetch('pool-quick-recall.json?v=unit-two-extension'),
-    fetch('pool-lessons.json?v=unit-one-recall'),
-    fetch('harrison-recall.json?v=topics1')
+    fetch('pool-quick-recall.json?v=ra9117872c2eb'),
+    fetch('pool-lessons.json?v=rcce07ab8ac40'),
+    fetch('harrison-recall.json?v=r46c94769b406')
   ]);
   if (responses.some(response => !response.ok)) throw Error('Questions unavailable');
   const [bank, catalog, extra] = await Promise.all(responses.map(response => response.json()));

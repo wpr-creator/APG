@@ -1,5 +1,5 @@
 // Private ungraded milestones. No raw answers, search terms, names or page-view logs.
-import {getStudentSession,scoreEndpoint} from './student-check-in.js?v=activity';
+import {getStudentSession,scoreEndpoint} from './student-check-in.js?v=activity-r2abfee17c3fd';
 const active = () => getStudentSession()?.token.split('.')[0];
 const prefix = 'apg-milestones:';
 const queued = new Map(), seen = new Set();

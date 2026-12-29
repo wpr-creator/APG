@@ -1,7 +1,7 @@
-import {milestone} from '../../achievement-events.js';
-import {gameProgress} from '../../game-progress.js?v=shared-progress';
-import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil';
-import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil';
+import {milestone} from '../../achievement-events.js?v=r4b8202193b76';
+import {gameProgress} from '../../game-progress.js?v=shared-progress-reb94e5f5903e';
+import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil-r252fea2275d4';
+import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil-r7ed1a376b470';
 
 const terms = {
   precedent: 'Precedent',

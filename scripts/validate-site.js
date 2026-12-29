@@ -238,7 +238,7 @@ function validateSharedCourseExperience() {
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
     'voter-guide.css?v=20261103-ballot-moved',
-    'course-data.js?v=shared-1218',
+    'course-data.js?v=r',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=lesson-cases',
@@ -249,14 +249,7 @@ function validateSharedCourseExperience() {
     'data-view-link="foundations"',
     'data-view-link="words"',
     'data-view-link="exit-ticket"',
-    'id="home-exit-ticket"',
-    'data-view="exit-ticket"',
-    'https://classroom.google.com/',
-    '<h2>GOOGLE CLASSROOM</h2>',
-    'href="https://myap.collegeboard.org/"',
-    '<h2>AP CLASSROOM</h2>',
-    '<h2>TEST CORRECTIONS</h2>',
-    'class="course-links-card"'
+    'data-view="exit-ticket"'
   ].forEach(function (content) {
     if (!homepage.includes(content)) errors.push('New APG shell is missing: ' + content);
   });
@@ -282,15 +275,12 @@ function validateSharedCourseExperience() {
   if (homepage.includes('href="#help"') || homepage.includes('data-view="help"')) {
     errors.push('Retired assignment-help content must not return to the student site.');
   }
-  if (homepage.includes('history-connection') || fs.readFileSync(path.join(root, 'app.js'), 'utf8').includes('plainHistoryConnection')) {
-    errors.push('This Day in Politics must not render the retired connection tags.');
+  if (homepage.includes('class="home-dashboard"') || homepageApp.includes('us-politics-events.json') ||
+      homepageApp.includes('renderAgendaDate')) errors.push('Do not initialize the retired tools dashboard.');
+  const landing = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const link of ['https://classroom.google.com/', 'https://myap.collegeboard.org/', 'Test Corrections']) {
+    if (!landing.includes(link)) errors.push('Missing student desk link: '+link);
   }
-  if (homepage.includes('id="history-source"') || fs.readFileSync(path.join(root, 'app.js'), 'utf8').includes('history-source')) {
-    errors.push('This Day in Politics must not render the removed research/source link.');
-  }
-  ['MIDTERM ELECTION TRACKER', 'href="#election-2026"', 'id="election-count"'].forEach(function (content) {
-    if (!homepage.includes(content)) errors.push('Home election tracker is missing: ' + content);
-  });
   const electionCode = fs.readFileSync(path.join(root, 'election-2026-data.js'), 'utf8');
   const electionSandbox = { window: {} };
   require('vm').runInNewContext(electionCode, electionSandbox);
@@ -1572,10 +1562,8 @@ function validateSharedCourseExperience() {
   ].forEach(function (content) {
     if (!homepage.includes(content)) errors.push('Exit-ticket form control changed or missing: ' + content);
   });
-  if (!(homepage.indexOf('id="home-exit-ticket"') > homepage.indexOf('class="now-panel"') &&
-        homepage.indexOf('id="home-exit-ticket"') < homepage.indexOf('class="home-dashboard"') &&
-        homepage.indexOf('class="view exit-ticket-view"') > homepage.indexOf('class="home-dashboard"'))) {
-    errors.push('The homepage must use a conditional Exit Ticket bar linked to the dedicated Exit Ticket view.');
+  if (!homepage.includes('id="exit-ticket"') || !fs.readFileSync(path.join(root,'course-header.js'),'utf8').includes('exit-ticket.html')) {
+    errors.push('Keep the shared conditional exit ticket and its dedicated form.');
   }
   [
     'fetchCourseRoster',

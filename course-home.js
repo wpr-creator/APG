@@ -49,7 +49,7 @@
     }
     const focus = document.getElementById('current-focus');
     if (focus?.hidden && settings.currentLesson) {
-      const response = await fetch('lesson-essential-questions.json?v=lesson-preview');
+      const response = await fetch('lesson-essential-questions.json?v=r6bda0da5cda9');
       if (!response.ok) return;
       const {question} = (await response.json())[settings.currentLesson] || {};
       if (question) {
