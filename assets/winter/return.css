@@ -1,7 +1,17 @@
-#semester-notice{background:#f1e6c6;color:#1b1915;border:2px solid currentColor;font:500 16px/1.45 'Public Sans',sans-serif}
-#semester-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding:6px 18px;max-width:1310px;margin:18px auto}
-#semester-notice a,#semester-notice button{display:inline-flex;align-items:center;color:inherit;min-height:44px;border:none;background:transparent;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#semester-notice a{font-weight:700}
+#semester-notice{position:relative;isolation:isolate}
+#semester-notice h2,#semester-notice .current-unit-art{grid-row:1}
+#semester-notice h2{ text-wrap:balance }
+#semester-notice .current-focus{margin:0}
+#semester-notice .reflection-actions{grid-column:1/-1;display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+#semester-notice .current-action{text-decoration:none;min-height:44px;box-sizing:border-box;gap:12px}
+#semester-notice .current-action:after{content:"";position:absolute;inset:0}
+#semester-notice button{position:relative;z-index:1;border:0;background:transparent;color:inherit;font:500 15px/1.4 var(--type-reading);min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#semester-notice [role=status]:not(:empty){order:3;flex-basis:100%;font:400 15px/1.4 var(--type-reading)}
+#semester-notice[data-earned] .current-action{display:none}
+#semester-notice[data-earned] button{background:var(--ink);color:var(--paper);padding:12px 16px;font-weight:600;text-decoration:none;position:static}
+#semester-notice[data-earned] button:after{content:"";position:absolute;inset:0}
+#semester-notice[data-earned] .current-unit-art{display:none}
+#semester-notice[data-earned] h2{grid-column:1/-1}
 #semester-welcome::backdrop{background:#141412ba}
 #semester-welcome.globe{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:transparent;box-shadow:none}
 #semester-welcome iframe{display:block;width:100%;height:100%;border:0}

@@ -9,12 +9,21 @@
   action.type = 'button';
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
-  notice.append(status, action);
+  notice.querySelector('.reflection-actions').append(status, action);
+  const title = notice.querySelector('h2');
+  const question = notice.querySelector('.current-focus');
+  const original = [title.textContent, question.textContent];
   let owner, active, checking, requested = false;
   const token = () => getStudentSession()?.token;
   function render() {
-    action.textContent = owner ? 'Open my snow globe' : checking ? 'Checking reward…' :
-      active ? 'Check snow globe reward' : 'Sign in for your snow globe';
+    if (notice.hasAttribute('data-earned') !== Boolean(owner)) {
+      const moveFocus = owner && document.activeElement === link;
+      notice.toggleAttribute('data-earned', Boolean(owner));
+      title.textContent = owner ? 'Reflection complete' : original[0];
+      question.textContent = owner ? 'Thanks for the honest feedback. See you in class!' : original[1];
+      if (moveFocus) action.focus({preventScroll:true});
+    }
+    action.textContent = owner ? 'Open my reward' : checking && requested ? 'Checking…' : 'Already submitted?';
     action.setAttribute('aria-disabled', String(Boolean(checking)));
   }
   async function refresh(explicit = false) {
@@ -47,12 +56,12 @@
       }
       if (data.owned) {
         owner = session;
-        status.textContent = 'Snow globe earned!';
+        status.textContent = '';
       } else if (explicit || requested) {
         status.textContent = 'No match yet. If you submitted, check again in a minute or ask Mr. Rogers.';
       }
     } catch {
-      if (checking === controller && session === token()) status.textContent = 'Couldn’t check your reward. Try again.';
+      if (checking === controller && session === token()) status.textContent = 'Couldn’t check your reflection. Try again.';
     } finally {
       clearTimeout(timer);
       if (checking === controller) { checking = null; render(); }
@@ -61,7 +70,7 @@
   function watchSurvey() { requested = true; }
   link.addEventListener('click', watchSurvey);
   async function redeem() {
-    if (checking) return;
+    if (checking) { requested = true; render(); return; }
     if (!token()) {
       requested = true;
       openStudentCheckIn();
@@ -75,17 +84,17 @@
   const modal = document.createElement('dialog');
   modal.id = 'semester-welcome';
   modal.className = 'globe';
-  modal.setAttribute('aria-label', 'Winter on the Mall');
+  modal.setAttribute('aria-label', 'Your reward');
   document.body.append(modal);
   let frame, timeout;
   function unavailable() {
-    status.textContent = 'Your snow globe is saved. Try opening it again.';
+    status.textContent = 'Your reward is saved. Try opening it again.';
     modal.close();
   }
   async function show() {
     if (!owner || owner !== token() || document.querySelector('dialog[open]')) return;
     frame = document.createElement('iframe');
-    frame.title = 'Winter on the Mall';
+    frame.title = 'Your reward';
     const current = frame;
     modal.append(frame);
     modal.showModal();
@@ -101,7 +110,7 @@
     if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
     if (event.data?.type === 'winter-open') {
       clearTimeout(timeout);
-      status.textContent = 'Snow globe earned!';
+      status.textContent = '';
     }
     if (event.data?.type === 'apg-collectible-close' && event.data.item === 'winter-on-the-mall') modal.close();
   });

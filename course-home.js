@@ -28,7 +28,7 @@
   try {
     const settings = await window.loadCourseSettings();
     const unit = window.COURSE_DATA.units.find(item => item.id === settings.currentUnit);
-    if (unit) {
+    if (unit && document.getElementById('current-unit')) {
       const syn = settings.currentLesson === "SYN" && unit.synthesis;
       const lesson = syn ? ["SYN",syn.title] : unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
       const card = document.getElementById('current-unit');
