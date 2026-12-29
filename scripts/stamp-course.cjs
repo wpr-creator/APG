@@ -27,6 +27,8 @@ function stamp(file, source) {
       if (!/^(?:rotunda-(?:data|archive)|harrison-recall|pool-(?:lessons|quick-recall)|lesson-essential-questions|assets\/presidents\/president-facts)\.json$/.test(target)) return url;
       return parts[1]+'?v=r'+hash(fs.readFileSync(target));
     }
+    // Keep direct links and nested imports on one cache key.
+    if (target==='course-fonts.css') return parts[1]+'?v=20261113-complete-r'+stamp(target);
     const tag = shared.has(target) ? '' : (parts[2]||'').replace(/(?:^|-)r[a-f0-9]{12}$/, '');
     return parts[1]+'?v='+(tag ? tag+'-' : '')+'r'+stamp(target);
   }
