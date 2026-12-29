@@ -4,23 +4,23 @@
   const opens = Date.parse('2027-01-05T00:00:00-08:00');
   const closes = Date.parse('2027-07-01T00:00:00-07:00');
   const key = 'apg.semester-reflection.2027.seen';
-  const url = 'https://docs.google.com/forms/d/e/1FAIpQLSfPYyLHdrMtsVsbxWqycX5WVw0sKvZZlGK0a6aljUHm6XtWVA/viewform';
+  const notice = document.getElementById('semester-notice');
+  const link = notice?.querySelector('a');
+  if (!link) return;
   let wake;
   function start() {
     clearTimeout(wake);
     const now = Date.now();
-    if (now >= closes || document.getElementById('semester-notice')) return;
+    if (now >= closes) { notice.remove(); return; }
+    if (document.getElementById('semester-welcome')) return;
     if (now < opens) {
       wake = setTimeout(start, Math.min(86400000, opens - now));
       return;
     }
-    const main = document.getElementById('main');
-    const notice = document.createElement('div');
-    notice.id = 'semester-notice';
-    notice.innerHTML = '<a target="_blank" rel="noopener">Semester 1 reflection ↗</a><button type="button">Replay snow globe</button>';
-    const link = notice.querySelector('a');
-    link.href = url;
-    main.prepend(notice);
+    const replay = document.createElement('button');
+    replay.type = 'button';
+    replay.textContent = 'Replay snow globe';
+    notice.append(replay);
     const modal = document.createElement('dialog');
     modal.id = 'semester-welcome';
     modal.setAttribute('aria-labelledby','semester-heading');
@@ -70,10 +70,10 @@
     modal.addEventListener('cancel', event => {
       if (frame) { event.preventDefault(); finish(); }
     });
-    modal.querySelector('a').href = url;
+    modal.querySelector('a').href = link.href;
     modal.querySelector('a').onclick = modal.querySelector('button').onclick = () => modal.close();
     modal.onclose = () => { finish(); link.focus({preventScroll:true}); };
-    notice.querySelector('button').onclick = show;
+    replay.onclick = show;
     if (location.hash || location.search || window !== window.top) return;
     try { if (localStorage.getItem(key)) return; } catch {}
     show();
