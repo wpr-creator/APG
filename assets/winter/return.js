@@ -100,7 +100,7 @@
     modal.showModal();
     timeout = setTimeout(unavailable, 12000);
     try {
-      const scene = await import('./globe.js?v=earned');
+      const scene = await import('./globe.js?v=shake1');
       if (frame === current && modal.open) frame.srcdoc = scene.default;
     } catch {
       if (frame === current) unavailable();
