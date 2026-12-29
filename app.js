@@ -199,7 +199,16 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       location.hash = "units";
       return;
     }
-    showView(valid ? routeName : "home");
+    if (!valid) {
+      const home = new URL("index.html", location.href);
+      if (routeName === "semester-notice") {
+        home.search = location.search;
+        home.hash = routeName;
+      }
+      location.replace(home.href);
+      return;
+    }
+    showView(routeName);
   }
 
   function unitState(unit) {
@@ -2374,16 +2383,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     }
     const requestedGlossaryUnit = new URLSearchParams(window.location.search).get("unit");
     if (/^[1-5]$/.test(requestedGlossaryUnit || "")) glossaryFilter = `gov-${requestedGlossaryUnit}`;
-    const current = data.units.find(unit => unit.id === currentUnitId);
-    document.getElementById("current-unit-number").textContent = current.number;
-    document.getElementById("now-title").textContent = current.title.toUpperCase();
-    document.getElementById("current-question").textContent = current.question;
-    document.getElementById("current-action").href = `#${current.id}`;
-    document.getElementById("current-action").firstChild.textContent = `OPEN ${current.number.toUpperCase()} `;
-    const lessonAction = document.getElementById("current-lesson-action");
-    lessonAction.hidden = true;
-    lessonAction.removeAttribute("href");
-    lessonAction.textContent = "";
     renderSiteContent();
     scheduleAssignmentRefresh();
     renderAgendaDate();

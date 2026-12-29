@@ -72,12 +72,25 @@ assert(!/JOIN CODE|VYJN37|9RN33E|wxe36xms/.test(homeLinks));
 assert(homeLinks.indexOf("TEST CORRECTIONS") < homeLinks.indexOf("GOOGLE CLASSROOM"));
 assert(homeLinks.indexOf("GOOGLE CLASSROOM") < homeLinks.indexOf("AP CLASSROOM"));
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-const start = app.indexOf('    const lessonAction = document.getElementById("current-lesson-action");');
-const end = app.indexOf("    renderSiteContent();", start);
-const lessonAction = { href: "history-lesson.html", hidden: false, textContent: "OPEN 1.3", removeAttribute(name) { delete this[name]; } };
-const elements = { "current-lesson-action": lessonAction };
-vm.runInNewContext(app.slice(start, end), { document: { getElementById: id => elements[id] } });
-assert.equal(elements["current-lesson-action"].hidden, true);
-assert.equal(elements["current-lesson-action"].href, undefined);
-assert.equal(elements["current-lesson-action"].textContent, "");
-console.log("Course navigation tests passed: shared headers, menu toggle/Escape, no redundant return buttons, tab behavior, homepage order, and Unit-only homepage action.");
+assert(!html.includes('id="current-lesson-action"'));
+assert(!html.includes('data-view="home"'));
+const router = fs.readFileSync(path.join(root, "entry-router.js"), "utf8");
+function entry(hash) {
+  let destination, onChange;
+  const location = { href: "https://example.org/APG/" + hash, hash,
+    replace(url) { destination = url; }, reload() { throw Error("Unexpected reload"); } };
+  vm.runInNewContext(router, { URL, location, addEventListener(_, callback) { onChange = callback; } });
+  if (!destination) onChange();
+  return destination;
+}
+assert.equal(entry("#semester-notice"), undefined);
+assert.equal(entry("#words"), "https://example.org/APG/course-tools.html#words");
+const routeSource = app.slice(app.indexOf("  function route()"), app.indexOf("  function unitState("));
+for (const [hash, target] of [["#semester-notice", "index.html#semester-notice"], ["#obsolete", "index.html"], ["#home", "index.html"]]) {
+  let destination;
+  const location = { hash, search: "", href: "https://example.org/APG/course-tools.html" + hash,
+    replace(url) { destination = new URL(url, this.href); } };
+  vm.runInNewContext(routeSource + "\nroute();", { URL, location, data: {units: []} });
+  assert.equal(destination.href, "https://example.org/APG/" + target);
+}
+console.log("Course navigation tests passed: shared headers, menu toggle/Escape, no redundant return buttons, tab behavior, course links, and homepage routing.");

@@ -260,27 +260,13 @@ function validateSharedCourseExperience() {
   ].forEach(function (content) {
     if (!homepage.includes(content)) errors.push('New APG shell is missing: ' + content);
   });
-  if (!homepage.includes('class="hero home-hero"') ||
-      !homepage.includes('<h1 id="home-hero-title"><span>AP Government</span><span>&amp; Politics</span></h1>') ||
-      homepage.includes('class="hero-intro"') ||
-      !homepage.includes('class="hero-current now-panel"') ||
-      !homepage.includes('<span><strong>MR. ROGERS</strong><small>THE O’FARRELL HIGH SCHOOL</small></span>') ||
-      homepage.includes('AP UNITED STATES GOVERNMENT</strong>') ||
-      !homepageApp.includes('document.getElementById("current-unit-number").textContent = current.number;') ||
-      homepage.includes('AP UNITED STATES GOVERNMENT &amp; POLITICS · THE O’FARRELL HIGH SCHOOL') ||
-      !homepage.includes('class="featured-documents"') ||
-      !homepage.includes('id="featured-documents-title"') ||
-      !homepage.includes('class="featured-document" href="docs/declaration-of-independence.html"') ||
-      !homepage.includes('class="featured-document" href="docs/constitution.html"') ||
-      !homepage.includes('class="featured-document" href="docs/letter-birmingham-jail.html"') ||
-      !homepage.includes('href="#foundations">ALL 14') ||
-      !homepage.includes('id="current-question"') ||
-      !homepage.includes('class="home-dynamic-background"')) {
-    errors.push('The homepage must use the civic-magazine hero with its current-unit question and featured primary-source documents.');
+  if (homepage.includes('data-view="home"') || homepage.includes('id="home-hero-title"') ||
+      homepage.includes('id="featured-documents-title"') || homepageApp.includes('showView(valid ? routeName : "home")')) {
+    errors.push('Course tools must route home requests to the course homepage without a second homepage layout.');
   }
-  if (homepage.includes('featured-document-previous') || homepage.includes('featured-document-next') ||
-      homepage.includes('featured-document-toggle') || homepageApp.includes('function initFoundingDocumentCarousel()')) {
-    errors.push('The homepage should use static featured document links, not the old rotating document carousel.');
+  if (!homepage.includes('<span><strong>MR. ROGERS</strong><small>THE O’FARRELL HIGH SCHOOL</small></span>') ||
+      homepage.includes('AP UNITED STATES GOVERNMENT</strong>')) {
+    errors.push('Check the course tools header branding.');
   }
   ['id="exit-ticket-success" hidden', 'assets/exit-ticket-submitted.png', 'alt="Ticket submitted"'].forEach(function (content) {
     if (!homepage.includes(content)) errors.push('Exit-ticket confirmation art is missing: ' + content);
@@ -914,8 +900,8 @@ function validateSharedCourseExperience() {
   }
   if (!courseData.includes('id: "u1-103-history-lesson"') ||
       courseData.includes('homepageAction: true, url: "history-lesson.html"') ||
-      !fs.readFileSync(path.join(root, 'app.js'), 'utf8').includes('lessonAction.hidden = true')) {
-    errors.push('The homepage must show only the current Unit 1 button, not a History Lesson shortcut.');
+      homepage.includes('id="current-lesson-action"')) {
+    errors.push('Keep the History Lesson in Unit 1 without restoring the retired homepage shortcut.');
   }
   const articleVHtml = fs.readFileSync(path.join(root, 'changing-the-constitution.html'), 'utf8');
   const articleVCss = fs.readFileSync(path.join(root, 'changing-the-constitution.css'), 'utf8');
