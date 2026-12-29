@@ -79,6 +79,7 @@ export function openStudentCheckIn({activity = false} = {}) {
         });
         try {
           localStorage.setItem(storageKey, JSON.stringify({token, period, display, expires}));
+          localStorage.removeItem(signedOutKey);
         } catch {
           throw new CheckInError('This browser couldn’t save your sign-in. Try another browser.');
         }
@@ -98,51 +99,122 @@ export function openStudentCheckIn({activity = false} = {}) {
   if (dialog.open) return dialog;
   dialog.dataset.activity = String(activity);
   dialog.querySelector('[type="button"]').textContent = activity ? 'Continue as guest' : 'Close';
-  dialog.showModal();
-  dialog.querySelector('input').focus();
+  const input = dialog.querySelector('input');
+  const status = dialog.querySelector('[role="status"]');
+  const submit = dialog.querySelector('[type="submit"]');
+  const field = dialog.querySelector('label');
+  function showNumber() {
+    field.style.display = '';
+    status.textContent = '';
+    submit.disabled = false;
+    if (dialog.open) input.focus();
+  }
+  if (activity && mayConnect()) {
+    field.style.display = 'none';
+    submit.disabled = true;
+    status.textContent = 'Checking your school account…';
+    dialog.showModal();
+    const cancel = () => { manual = true; stopLookup?.(); };
+    dialog.addEventListener('close', cancel, {once:true});
+    schoolCheck().then(() => {
+      dialog.removeEventListener('close', cancel);
+      showNumber();
+      if (dialog.open && getStudentSession()) dialog.close();
+    });
+  } else {
+    manual = true;
+    stopLookup?.();
+    dialog.showModal();
+    showNumber();
+  }
   return dialog;
 }
 
 const schoolApp = 'https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbxe0PTlbUmknXmDPXtomBEqjmgMKTyNNequyUt--G22KtJXyZ7BjmLWe-oywSdR6eS0/exec';
 
-// Only the school app checks identity. This changes navigation, never permissions.
-function checkTeacherMenu(notify) {
-  if (location.origin !== 'https://wpr-creator.github.io' || self !== top) {
-    notify(null);
-    return;
-  }
-  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)),
-    byte => byte.toString(16).padStart(2,'0')).join('');
-  const frame = document.createElement('iframe');
-  frame.hidden = true;
-  frame.tabIndex = -1;
-  frame.title = 'School menu';
-  frame.setAttribute('aria-hidden','true');
-  frame.style.display = 'none';
-  frame.referrerPolicy = 'no-referrer';
-  frame.src = schoolApp + '?headerRole=1&challenge=' + nonce;
-  function finish(label) {
-    clearTimeout(timeout);
-    window.removeEventListener('message', receive);
-    frame.remove();
-    notify(label);
-  }
-  function receive(event) {
-    const msg = event.data;
-    if (msg?.type !== 'apg-header' || msg.nonce !== nonce ||
-        !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
-    let source = event.source;
-    for (let i=0; source && i<5; i++) {
-      if (source === frame.contentWindow) {
-        finish(msg.teacher === true && typeof msg.label === 'string' ? msg.label : null);
+// The school frame can start an activity session. It never authorizes My Progress.
+const signedOutKey = 'apg-student-signed-out';
+let lookup, stopLookup, manual = false;
+// Read before activity-entry consumes the single-use guest navigation.
+try {
+  manual = sessionStorage.getItem('apg-guest-destination') === location.href
+    && document.referrer.startsWith(location.origin + '/');
+} catch {}
+function mayConnect() {
+  try {
+    return !manual && !getStudentSession() && !localStorage.getItem(signedOutKey);
+  } catch { return false; }
+}
+
+function schoolCheck() {
+  if (location.origin !== 'https://wpr-creator.github.io' || self !== top ||
+      !location.pathname.startsWith('/APG/')) return Promise.resolve(null);
+  if (lookup) return lookup;
+  const run = () => new Promise(resolve => {
+    const connect = mayConnect();
+    const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2,'0')).join('');
+    const frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.tabIndex = -1;
+    frame.title = 'School account';
+    frame.setAttribute('aria-hidden','true');
+    frame.style.display = 'none';
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = schoolApp + (connect ? '?apgCheck=1' : '?headerRole=1') + '&challenge=' + nonce;
+    let sender;
+    function finish(label = null) {
+      clearTimeout(timer);
+      window.removeEventListener('message', receive);
+      window.removeEventListener('pagehide', cancel);
+      frame.remove();
+      stopLookup = null;
+      resolve(label);
+    }
+    function cancel() { finish(); }
+    function receive(event) {
+      const msg = event.data;
+      if (msg?.nonce !== nonce ||
+          !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
+      let source = event.source;
+      for (let i=0; source && i<5; i++, source=source.parent) {
+        if (source !== frame.contentWindow) continue;
+        if (msg.type === 'apg-header') {
+          finish(msg.teacher === true && typeof msg.label === 'string' ? msg.label : null);
+          return;
+        }
+        if (!connect || !mayConnect()) return finish();
+        if (msg.type === 'apg-ready' && !sender) {
+          sender = event.source;
+          clearTimeout(timer);
+          timer = setTimeout(cancel, 12500);
+          sender.postMessage({type:'apg-connect', nonce}, event.origin);
+        } else if (msg.type === 'apg-session' && sender === event.source) {
+          const {token, period, display, expires} = msg;
+          if (typeof token === 'string' && /^[A-Za-z0-9_-]{43}\.[a-f0-9-]{72}$/i.test(token)
+              && typeof display === 'string' && display && typeof period === 'string' && period
+              && Number.isFinite(expires) && expires > Date.now()) {
+            try {
+              localStorage.setItem(storageKey, JSON.stringify({token, period, display, expires}));
+              window.dispatchEvent(new Event('apg-student-session'));
+            } catch {}
+          }
+          finish();
+        }
         return;
       }
-      source = source.parent;
     }
-  }
-  const timeout = setTimeout(() => finish(null), 9500);
-  window.addEventListener('message', receive);
-  document.body.append(frame);
+    let timer = setTimeout(cancel, connect ? 5500 : 9500);
+    stopLookup = cancel;
+    window.addEventListener('message', receive);
+    window.addEventListener('pagehide', cancel);
+    document.body.append(frame);
+  });
+  // A second tab must not replace a session being created in the first.
+  lookup = (navigator.locks && mayConnect()
+    ? navigator.locks.request('apg-school-check', {ifAvailable:true}, lock => lock ? run() : null)
+    : run()).catch(() => null).finally(() => { lookup = null; });
+  return lookup;
 }
 
 export async function mountStudentCheckIn(nav) {
@@ -216,6 +288,9 @@ export async function mountStudentCheckIn(nav) {
   button.addEventListener('click', () => openStudentCheckIn());
   signOut.addEventListener('click', async () => {
     const session = getStudentSession();
+    manual = true;
+    stopLookup?.();
+    localStorage.setItem(signedOutKey, "1");
     localStorage.removeItem(storageKey);
     window.dispatchEvent(new Event('apg-student-session'));
     (button.isConnected ? button : direct).focus();
@@ -228,7 +303,7 @@ export async function mountStudentCheckIn(nav) {
   function verify() {
     lastCheck = Date.now();
     checking = true;
-    checkTeacherMenu(label => {
+    schoolCheck().then(label => {
       teacher = label;
       checking = false;
       refresh();
