@@ -1,6 +1,6 @@
 import {verifiedClimb} from './achievement-events.js?v=rf85c5909055d';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound-r0da39bfa0cf4';
-import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound-rbbc388a38937';
+import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound-rc2295ead7060';
 import {online,recordCompletion} from './rotunda-online.js?v=shared-1218-r9fc7613a568d';
 import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity-rc2e312ced905';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
@@ -57,16 +57,16 @@ function applyMotion() {
 applyMotion();
 motionPreference.addEventListener('change', applyMotion);
 
-// Unlock audio after a user gesture, honoring an existing mute preference.
-if (readStorage(settingsKey)?.sound !== false) {
-  const unlock = () => {
-    audio.setEnabled(true);
-    document.removeEventListener('pointerdown', unlock);
-    document.removeEventListener('keydown', unlock);
-  };
-  document.addEventListener('pointerdown', unlock);
-  document.addEventListener('keydown', unlock);
-}
+// Start on ordinary play. Honor existing browser preferences.
+let soundReady=false;
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('button');
+ if(!button)return;
+ if(!soundReady&&readStorage(settingsKey)?.sound!==false)soundReady=audio.setEnabled(true);
+ if(button.matches('#start,#flight-toggle,.flight-links button,.dialog-close,#menu-return,#again,#next,#copy-result,#finish-board,#see-dome,#back-results,#explore,#skip-ascent,#quick-rules,#quick-board,#finish-rounds button,#review-nav button'))audio.play('click');
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.silence();});
+window.addEventListener('pagehide',()=>audio.silence());
 
 function schedule(){return curriculum?.schedule||E.schoolSchedule();}
 function displayDate(date) {
@@ -78,29 +78,121 @@ function canResume(){return !!save&&save.mode==='daily'&&save.curriculumId===cur
 const current=()=>bank.find(p=>p.id===state.ids[state.index]);const record=()=>state.responses[state.index];const correctCount=()=>state.responses.filter(r=>r?.correct).length;
 function persist(){if(state.mode!=='daily')return;state.updated=Date.now();save=state;writeStorage(userKey,state);progress.save({state, clientId:online.client()},state.done);}
 function stopTimer(){clearInterval(timer);timer=null;}
-function view(which){stopTimer();document.body.dataset.stage=which;scene?.setStage(which);for(const name of ['welcome','round','finish'])$('#'+name).hidden=name!==which;}
+// Keep the input inside the visible area when the keyboard overlays the page.
+function fitRound(){
+ const viewport=window.visualViewport, game=$('#game');
+ if(viewport&&viewport.scale===1&&document.body.dataset.stage==='round'&&viewport.height+80<innerHeight){
+  game.style.setProperty('--visible-height',Math.round(viewport.height)+'px');
+  game.style.setProperty('--visible-top',Math.round(viewport.offsetTop)+'px');
+  game.classList.add('typing');
+ }else{
+  game.classList.remove('typing');
+  game.style.removeProperty('--visible-height');game.style.removeProperty('--visible-top');
+ }
+}
+window.visualViewport?.addEventListener('resize',fitRound);
+window.visualViewport?.addEventListener('scroll',fitRound);
+function view(which){
+
+ stopTimer();document.body.dataset.stage=which;fitRound();scene?.setStage(which);for(const name of ['welcome','round','finish'])$('#'+name).hidden=name!==which;}
 function welcome(){view('welcome');scene?.setProgress(0);$('#level-name').textContent='Intern';$('#climb-label').textContent='0 points';const resume=canResume(),done=resume&&save.done,day=schedule();updateStartAvailability();$('#unit-status').textContent=day.open?gameTitle(day.activeDate, day.number):day.nextDate
  ? 'Next: '+gameTitle(day.nextDate, day.nextNumber)+' · '+displayDate(day.nextDate)
- : 'The numbered season is complete.';$('#mode-description').textContent='7 levels · 25 seconds each · rarer answers climb higher';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=!signedIn?'SIGN IN':done?'VIEW RESULTS':!day.open?'CLIMB CLOSED':resume?'CONTINUE':'START CLIMB';$('#connection-retry').hidden=true;}
+ : 'The numbered season is complete.';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=!signedIn?'SIGN IN':done?'VIEW RESULTS':!day.open?'CLIMB CLOSED':resume?'CONTINUE':'START CLIMB';$('#connection-retry').hidden=true;}
 const tiers={0:['No points','miss'],20:['Familiar','bronze'],40:['Less common','teal'],60:['Uncommon','blue'],80:['Rare','gold'],100:['Exceptional','star']};
 function totalPoints(){return state.responses.reduce((n,r)=>n+(r?.points||0),0);}
 function levelFor(points){return E.rankFor(points).title;}
-function updateClimb(moveScene=true){const points=totalPoints(),total=state.ids.length,level=levelFor(points);if(moveScene)scene?.setProgress(Math.min(1,points/(total*100)));$('#climb-track').setAttribute('aria-valuemax',String(total*100));$('#climb-track').setAttribute('aria-valuenow',String(points));$('#climb-track').setAttribute('aria-label','Points in this climb');$('#climb-track span').style.width=Math.min(100,points/(total*100)*100)+'%';$('#level-name').textContent=level;$('#climb-label').textContent=points+' points · '+correctCount()+' correct answers';$('#hud-level').textContent=E.rankFor(points).short;$('#hud-score').textContent=points;$('#hud-prompt').textContent='PROMPT '+(state.index+1)+' / '+total;document.body.dataset.climbStep=state.index;const markers=$('#prompt-markers');markers.replaceChildren();for(let i=0;i<total;i++){const r=state.responses[i],chip=document.createElement('span');chip.className=r?(tiers[r.points||0]||tiers[0])[1]:i===state.index?'current':'';chip.setAttribute('aria-label','Prompt '+(i+1)+(r?': '+(r.points||0)+' points':i===state.index?': current':': upcoming'));markers.append(chip);}}
-function drawEmblem(points,selector='#answer-emblem'){const c=$(selector),x=c.getContext('2d');x.clearRect(0,0,64,48);const colors={20:'#e6b36c',40:'#8ccec0',60:'#95cbdc',80:'#f3d89c',100:'#fff0b4',0:'#a7b5b5'},color=colors[points]||colors[0];x.fillStyle=color;const star=(cx,cy,s)=>{x.fillRect(cx-s,cy-s,2*s+1,2*s+1);x.fillRect(cx-1,cy-2*s,3,4*s+1);x.fillRect(cx-2*s,cy-1,4*s+1,3);};star(32,23,points>=80?7:4);if(points>=40){star(12,17,2);star(52,17,2);}if(points>=80){for(let i=0;i<5;i++){x.fillRect(9-i,27-i*3,5,3);x.fillRect(50+i,27-i*3,5,3);}x.fillRect(18,35,28,3);}if(!points){x.clearRect(0,0,64,48);x.strokeStyle=color;x.lineWidth=3;x.strokeRect(21,12,23,23);}}
-function revealResult(r){const points=r.points||0,[name,tier]=tiers[points]||tiers[0];$('#answer-result').hidden=false;$('#answer-result').dataset.tier=tier;$('#answer-tier').textContent=name;$('#earned-points').textContent='+'+points+' POINTS';const total=totalPoints(),before=levelFor(Math.max(0,total-points)),rank=levelFor(total);$('#level-advance').textContent=points?(rank!==before?'PROMOTED · ':'')+rank+' · '+total+' total points':'Your position stays the same';$('#answer-result').dataset.promoted=String(points>0&&rank!==before);drawEmblem(points);document.body.dataset.stage='reveal';scene?.reward?.(points,E.rankFor(total).short);}
+function updateClimb(moveScene=true){const points=totalPoints(),total=state.ids.length,level=levelFor(points);if(moveScene)scene?.setProgress(Math.min(1,points/(total*100)));$('#climb-track').setAttribute('aria-valuemax',String(total*100));$('#climb-track').setAttribute('aria-valuenow',String(points));$('#climb-track').setAttribute('aria-label','Points in this climb');$('#level-name').textContent=level;$('#climb-label').textContent=points+' points · '+correctCount()+' correct answers';$('#hud-level').textContent=E.rankFor(points).short;if(moveScene)showLanding(points);$('#hud-score').textContent=points;updateMeter(points);$('#hud-prompt').textContent='PROMPT '+(state.index+1)+' / '+total;document.body.dataset.climbStep=state.index;const markers=$('#prompt-markers');markers.replaceChildren();for(let i=0;i<total;i++){const r=state.responses[i],chip=document.createElement('span');chip.className=r?(tiers[r.points||0]||tiers[0])[1]:i===state.index?'current':'';chip.setAttribute('aria-label','Prompt '+(i+1)+(r?': '+(r.points||0)+' points':i===state.index?': current':': upcoming'));markers.append(chip);}}
+// Small illuminated emblems from the desks and galleries of the Capitol.
+const flights={
+ 0:['Grounded',['......w......','.....wcw.....','....wcccw....','...wcccccw...','..wcccccccw..','.....wcw.....','.....wcw.....','.............','..ccccccccc..']],
+ 20:['Quill',['..........wwww','........wwccw.','.......wcccw..','......wcwccw..','.....wcwccw...','....wccwww....','....wcwccw....','...wcwwww.....','...wwccw......','..gwwww.......','..g...........','.g............','g.............']],
+ 40:['Scroll',['..wwwwwwwwww..','.wcccccccccww.','.wgggggggggwg.','..wcccccccw...','..wcgggggcw...','..wcccccccw...','..wcgggcccw...','..wcccccccw...','..wcccwrrrw...','.wwcccwryrw...','wccwwwgrrrgg..','wwwwwwgr.rgg..','.......r.r....']],
+ 60:['Gavel',['.....ww......','....wygg.....','...ggyygg....','..ggggyygg...','.wgggggyyg...','wywggggwg....','.wywggg......','..gyggyg.....','...gg.gyg....','.......gyg...','........gyg..','.wwwwwww.gyg.','ggggggggg.gg.']],
+ 80:['Torch',['......w......','.....wr...r..','....wry..rr..','..r.wryrrwr..','..rrrywrywr..','..wrywwwywr..','...wyyyyyw...','....wwwww....','..ccccccccc..','...wwwwwww...','....gcccg....','.....wcg.....','.....wcg.....','.....gcg.....','.....ggg.....']],
+ 100:['Golden eagle',['..........y..........','...y.....yyy.....y...','..yyy.....y.....yyy..','...y.............y...','ww.......www.......ww','wyww....wwwgy....wwyw','.gyyww..wwwy...wwyyg.','.wgyyywwwww..wwyyygw.','..wggyyrwwwrryygggw..','...wwgycccccccygww...','.....ggwrrrrrwgg.....','.......wryryw........','........wrrw.........','.......yywwyy........','.......g.ww.g........','........wwww.........']]
+};
+function drawEmblem(points){
+ const canvas=$('#answer-emblem'),ctx=canvas.getContext('2d'),rows=flights[points][1];
+ ctx.clearRect(0,0,64,48);
+ const ink={w:'#fff4d6',c:({0:'#a6b5cb',20:'#f0b486',40:'#69decf',60:'#93d3ff',80:'#ff91c6',100:'#528acb'})[points],r:'#ff675c',y:'#ffdc69',g:'#ad7033'};
+ const px=Math.min(3,Math.floor(48/rows.length)),left=Math.floor(32-rows[0].length*px/2),top=Math.floor(24-rows.length*px/2);
+ rows.forEach((row,y)=>[...row].forEach((key,x)=>{if(ink[key]){ctx.fillStyle=ink[key];ctx.fillRect(left+x*px,top+y*px,px,px);}}));
+}
+function revealResult(r){
+ const points=r.points||0,[name,tier]=tiers[points]||tiers[0],total=totalPoints();
+ const prior=levelFor(total-points),rank=levelFor(total);
+ $('#answer-result').hidden=false;
+ $('#answer-result').dataset.tier=tier;
+ $('#answer-tier').textContent=points?flights[points][0]:r.timeout?'Time’s up':'Unanswered';
+ $('#earned-points').textContent=points?name+'  ·  +'+points+' pts':'No points this round';
+ $('#level-advance').textContent=points?(prior!==rank?'Promoted to '+rank:rank):'';
+ drawEmblem(points);
+ document.body.dataset.stage='reveal';fitRound();scene?.setStage('reveal');
+}
+
 function feedback(title,message,kind=''){const box=$('#feedback');box.replaceChildren();const strong=document.createElement('strong');strong.textContent=title;box.append(strong,document.createTextNode(message));box.className='feedback '+kind;}
 function clearFeedback(){$('#feedback').replaceChildren();$('#feedback').className='feedback';$('#suggestion').hidden=true;$('#connection-retry').hidden=true;suggestion=null;retry=null;}
-function showAnswers(){const list=$('#answer-list');list.replaceChildren();for(const a of current().answers){const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=a.label;li.append(strong,document.createTextNode(a.explanation));list.append(li);}$('#other-answers').hidden=false;$('#explore').hidden=true;}
-async function completed(animate=false){stopTimer();const result=record();if(animate&&result.points>0){if(!reduced)await climbAnimation(result.points);else audio.play('rise',result.points);}else if(animate)audio.play('miss');revealResult(record());const p=current(),r=record();$('#answer-form').hidden=true;$('#help-actions').hidden=true;$('#suggestion').hidden=true;$('#round-complete').hidden=false;$('#next').textContent=state.index===state.ids.length-1?'Finish the climb ↑':'Next prompt ↑';$('#reading-link').href=p.href;$('#round-timer').hidden=true;if(r.correct){const a=p.answers.find(a=>a.id===r.answer);feedback(a.label,'','success');}else{feedback(r.timeout?'Time’s up.':'No points.','');showAnswers();}}
-function tick(){if(!state||record()||busy||retry)return;const remaining=Math.max(0,Math.ceil((state.deadline-(Date.now()+(state.serverOffset||0)))/1000));$('#round-timer').textContent=remaining+'s';$('#round-timer').setAttribute('aria-label',remaining+' seconds remaining');$('#round-timer').classList.toggle('low-time',remaining<=5);if(!remaining){stopTimer();submitDaily('',true);}}
+// Review only rounds this player has already completed.
+const review=$('#other-answers');
+let reviewIndex=0;
+function showAnswers(i=state.index){
+ const result=state?.responses[i],prompt=bank.find(p=>p.id===state?.ids[i]);
+ if(!result||!prompt||(!state.done&&i!==state.index))return;
+ reviewIndex=i;
+ const value=result.points||0;
+ $('#review-index').textContent='Round '+(i+1)+' of '+state.ids.length+' · '+value+' pts';
+ $('#other-title').textContent=value?flights[value][0]:result.timeout?'Time’s up':'Unanswered';
+ $('#review-prompt').textContent=prompt.prompt;
+ const list=$('#answer-list');list.replaceChildren();
+ for(const a of prompt.answers){
+  const li=document.createElement('li'),strong=document.createElement('strong');
+  strong.textContent=a.label;
+  if(a.id===result.answer&&result.correct){
+   const flag=document.createElement('small');flag.textContent='Your answer';strong.append(flag);li.className='chosen';
+  }
+  li.append(strong,document.createTextNode(a.explanation||''));list.append(li);
+ }
+ $('#review-nav').hidden=!state.done;
+ if(!review.open)review.showModal();
+ $('#review-live').textContent=$('#review-index').textContent+'. '+prompt.prompt;
+ review.scrollTop=0;
+}
+function stepReview(step){showAnswers((reviewIndex+step+state.ids.length)%state.ids.length)}
+$('#review-prev').onclick=()=>stepReview(-1);
+$('#review-next').onclick=()=>stepReview(1);
+review.addEventListener('keydown',e=>{
+ if(!state.done||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepReview(e.key==='ArrowRight'?1:-1);}
+});
+async function completed(animate=false){
+ stopTimer();const result=record();
+ if(animate&&result.points>0){if(!reduced)await climbAnimation(result.points);else audio.play('rise',result.points);}
+ else if(animate)audio.play('miss');
+ clearFeedback();revealResult(result);
+ const p=current(),choice=p.answers.find(a=>a.id===result.answer);
+ $('#answer-form').hidden=true;$('#help-actions').hidden=true;$('#round-complete').hidden=false;
+ $('#next').textContent=state.index===state.ids.length-1?'See results ↑':'Next prompt ↑';
+ $('#reading-link').hidden=!p.href;
+ if(p.href)$('#reading-link').href=p.href==='course-tools.html#glossary'?'course-tools.html#words':p.href;
+ $('#round-timer').hidden=true;
+ $('#what-flew').textContent=result.correct?choice?.label||'Correct':'One answer: '+p.answers[0].label;
+ $('#explore').textContent=result.correct?'Other answers':'Review answers';
+ $('#explore').hidden=p.answers.length===1&&!p.answers[0].explanation;
+ $('.scene-center').scrollTop=0;
+}
+
+function tick(){if(!state||record()||busy||retry)return;const remaining=Math.max(0,Math.ceil((state.deadline-(Date.now()+(state.serverOffset||0)))/1000));const display=String(remaining);
+ if($('#round-timer').textContent===display&&remaining)return;
+ if(remaining>0&&remaining<=3)audio.play('tick');
+ $('#answer-form').style.setProperty('--time',Math.min(1,remaining/25));$('#round-timer').textContent=display;$('#round-timer').setAttribute('aria-label',remaining+' seconds remaining');$('#round-timer').classList.toggle('low-time',remaining<=5);if(!remaining){stopTimer();submitDaily('',true);}}
 function startTimer(){stopTimer();if(record()||retry)return;$('#round-timer').hidden=false;timer=setInterval(tick,200);tick();}
-function render(){view('round');$('#hud-score-label').textContent='PROVISIONAL';const p=current();const pyramid=state.ids.every((id,i)=>bank.find(q=>q.id===id)?.difficulty===i+1);$('#round-meta').textContent=pyramid?'LEVEL '+(state.index+1)+' · '+curriculum.levelLabels[state.index].toUpperCase():'DAILY CLIMB';$('#prompt-counter').textContent='PROMPT '+(state.index+1)+' / '+state.ids.length;$('#prompt').textContent=p.prompt;$('#answer').value='';$('#answer-form').hidden=false;$('#help-actions').hidden=false;$('#reveal').textContent='Pass';$('#round-complete').hidden=true;$('#other-answers').hidden=true;$('#explore').hidden=false;$('#round-timer').hidden=true;$('#answer-result').hidden=true;clearFeedback();updateClimb();if(record())completed();else startTimer();persist();requestAnimationFrame(()=>{$('#prompt').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant',block:'start'});});}
+function render(){view('round');$('#hud-score-label').textContent='Climb score';const p=current();const pyramid=state.ids.every((id,i)=>bank.find(q=>q.id===id)?.difficulty===i+1);$('.rule-hint').hidden=state.index!==0;$('#round-meta').textContent=pyramid?curriculum.levelLabels[state.index].toUpperCase():'DAILY CLIMB';$('#prompt-counter').textContent='PROMPT '+(state.index+1)+' / '+state.ids.length;$('#prompt').textContent=p.prompt;$('#answer').value='';$('#answer-form').hidden=false;$('#help-actions').hidden=false;$('#reveal').textContent='Pass';$('#round-complete').hidden=true;$('.scene-center').scrollTop=0;$('#explore').hidden=false;$('#round-timer').hidden=true;$('#answer-result').hidden=true;clearFeedback();updateClimb();if(record())completed();else startTimer();persist();if(!record())$('#answer').focus({preventScroll:true});else nextFocus();}
 function sync(server){bank=E.selectBank(activeBank,previousBank,curriculum,server.date);state={leaderboardResetId:server.leaderboardResetId||null,gameNumber:server.gameNumber,version:1,mode:'daily',curriculumId:server.curriculumId,units:server.units,date:server.date,ids:server.ids,index:server.index,deadline:server.deadline,serverOffset:server.serverTime-Date.now(),sessionId:server.sessionId,student:save?.sessionId===server.sessionId ? save.student || climbStudent : climbStudent,completionRecorded:save?.sessionId===server.sessionId && save.completionRecorded,nickname:server.nickname,done:server.done,responses:[]};for(const r of server.responses)state.responses[r.position]={correct:r.correct,answer:r.answer,points:r.points||0};persist();}
 function networkError(action,error){const message=error?.message||'';if(/competition has been updated/.test(message)){feedback('The competition has been updated.','Reload Rotunda to get the current course questions.','miss');retry=()=>location.reload();$('#connection-retry').textContent='Reload Rotunda';}else if(/available on school days|Monday–Friday/.test(message)){feedback('The daily competition is closed.',message,'miss');retry=()=>location.reload();$('#connection-retry').textContent='Back to Rotunda';}else{feedback('Connection interrupted.','Your daily climb is saved. Reconnect to continue.','miss');retry=action;$('#connection-retry').textContent='Reconnect';}$('#connection-retry').hidden=false;}
 function nextFocus(){$('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest',behavior:'instant'});}
-async function submitDaily(answer,timeout=false){if(busy||record())return;busy=true;stopTimer();$('#submit-answer').disabled=true;$('#reveal').disabled=true;try{const server=await online.submit(state,answer);sync(server);if(timeout&&record())record().timeout=true;clearFeedback();if(server.retry&&!record()){feedback('Not recognized.','Try another answer.','miss');$('#answer').select();return;}await completed(true);updateClimb();persist();nextFocus();}catch(error){networkError(()=>submitDaily(answer,timeout),error);}finally{busy=false;$('#submit-answer').disabled=false;$('#reveal').disabled=false;if(state&&!state.done&&!record())startTimer();}}
+async function submitDaily(answer,timeout=false){if(busy||record())return;busy=true;stopTimer();$('#submit-answer').disabled=true;$('#reveal').disabled=true;try{const server=await online.submit(state,answer);sync(server);if(timeout&&record())record().timeout=true;clearFeedback();if(server.retry&&!record()){feedback('Try a different answer.','','miss');$('#answer').focus({preventScroll:true});$('#answer').select();return;}await completed(true);updateClimb();persist();nextFocus();}catch(error){networkError(()=>submitDaily(answer,timeout),error);}finally{busy=false;$('#submit-answer').disabled=false;$('#reveal').disabled=false;if(state&&!state.done&&!record())startTimer();}}
 const submitAnswer = submitDaily;
-function accept(answer){if(record()||busy)return;$('#answer').value=answer.label;clearFeedback();feedback('Answer corrected.',' Submit '+answer.label+' to confirm.');$('#answer').focus({preventScroll:true});}
+function accept(answer){if(record()||busy)return;$('#answer').value=answer.label;clearFeedback();feedback('Did you mean '+answer.label+'?',' Press Fly to confirm.');$('#answer').focus({preventScroll:true});}
 const equalClausePrompts = new Set([
  'trivia-baker-concepts', 'trivia-shaw-legal-concepts',
  'trivia-summit-baker-logic', 'trivia-notes-fourteenth-protections'
@@ -114,24 +206,40 @@ function matchTypedAnswer(prompt,text){
   : result;
 }
 function previewAnswer(){if(record()||busy)return;const text=$('#answer').value,result=matchTypedAnswer(current(),text);suggestion=null;$('#suggestion').hidden=true;if(result.type==='correct'&&E.normalize(text)!==E.normalize(result.answer.label)){suggestion=result.answer;$('#suggestion').textContent='Did you mean '+result.answer.label+'?';$('#suggestion').hidden=false;}}
-$('#answer').addEventListener('input',previewAnswer);
+$('#answer').addEventListener('input',()=>{if(!retry&&$('#feedback').classList.contains('miss'))clearFeedback();previewAnswer();});
 $('#answer-form').addEventListener('submit',event=>{event.preventDefault();if(record()||busy)return;const input=$('#answer'),result=matchTypedAnswer(current(),input.value);$('#suggestion').hidden=true;suggestion=null;if(result.type==='choice'){feedback('Be more specific.',' Enter one complete answer.','miss');return;}if(result.type==='correct'){if(result.spellingAdjusted){accept(result.answer);return;}submitAnswer(input.value);return;}if(result.type==='empty'){feedback('Enter an answer.','','miss');return;}submitAnswer(input.value);});
 $('#suggestion').addEventListener('click',()=>{if(suggestion)accept(suggestion);});$('#connection-retry').addEventListener('click',()=>{if(retry){const action=retry;clearFeedback();action();}});
-$('#reveal').addEventListener('click',()=>{if(!record()&&!busy)submitAnswer('');});$('#explore').addEventListener('click',showAnswers);
+$('#reveal').addEventListener('click',()=>{if(!record()&&!busy)submitAnswer('');});$('#explore').addEventListener('click',()=>showAnswers());
 
 async function climbAnimation(points){
- ascending=true;const to=totalPoints(),from=Math.max(0,to-points);document.body.dataset.stage='ascent';$('#game').setAttribute('aria-busy','true');$('#game').inert=true;$('#ascent-overlay').hidden=false;$('#skip-ascent').focus({preventScroll:true});document.body.dataset.ascentTier=tiers[points][1];$('#ascent-award').textContent=tiers[points][0].toUpperCase();$('#ascent-gain').textContent='+'+points;$('#ascent-answer').textContent=current().answers.find(a=>a.id===record().answer)?.label||'';$('#ascent-rank').textContent=levelFor(from);$('#ascent-crossing').textContent='';$('#ascent-landing').textContent=scene?.locationFor(from).name||'';$('#ascent-status').textContent='Ascending the Rotunda.';updateClimb(false);audio.play('rise',points);
+ $('#round-timer').hidden=true;ascending=true;const to=totalPoints(),from=Math.max(0,to-points);document.body.dataset.stage='ascent';$('#game').setAttribute('aria-busy','true');$('#game').inert=true;$('#ascent-overlay').hidden=false;$('#skip-ascent').focus({preventScroll:true});document.body.dataset.ascentTier=tiers[points][1];$('#ascent-gain').textContent='+'+points+' pts';$('#ascent-rank').textContent=levelFor(from);$('#ascent-crossing').textContent='';$('#ascent-status').textContent='Ascending the Rotunda.';updateClimb(false);audio.play('rise',points);
  try{if(scene?.ascend)await scene.ascend(from,to,points);}finally{ascending=false;$('#ascent-overlay').hidden=true;$('#game').removeAttribute('aria-busy');$('#game').inert=false;$('#ascent-status').textContent=levelFor(to)+' · '+to+' points.';}
 }
 $('#skip-ascent').addEventListener('click',()=>scene?.skipAscent());
 document.addEventListener('keydown',e=>{if(ascending&&e.key==='Escape'){e.preventDefault();scene?.skipAscent();}});
-function finishSummary(){const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.nickname+' · '+gameTitle(state.date, state.gameNumber);drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?' · '+scene.locationFor(points).name:'';}
+
+function viewDome(show) {
+ const panel=$('#game');
+ const back=$('#back-results');
+ panel.inert=show;
+ back.hidden=!show;
+ document.body.toggleAttribute('data-view-dome',show);
+ (show?back:$('#see-dome')).focus({preventScroll:true});
+}
+$('#see-dome').addEventListener('click',()=>viewDome(true));
+$('#back-results').addEventListener('click',()=>viewDome(false));
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!$('#back-results').hidden)viewDome(false);
+});
+function finishSummary(){
+ $('#see-dome').hidden=totalPoints()!==700;
+const points=totalPoints(),best=Math.max(0,...state.responses.map(r=>r?.points||0));$('#finish-correct').textContent=correctCount()+'/'+state.ids.length;$('#finish-best').textContent=best+' pts';$('#finish-ranks').textContent=(E.ranks.indexOf(E.rankFor(points))+1)+'/'+E.ranks.length;$('#finish-player').textContent=state.nickname+gameTitle(state.date, state.gameNumber).replace(/^Rotunda( #.*)?$/,(_,day)=>day?' · Climb'+day:'');drawRankEmblem($('#finish-emblem'),points,{leader:document.body.dataset.dailyLeader==='true'});const honor=$('#finish-honor');honor.hidden=points<700&&document.body.dataset.dailyLeader!=='true';honor.textContent=points>=700?'SUMMIT REACHED':'DAILY LEADER';document.body.dataset.finishTier=points>=700?'summit':points>=580?'gold':points>=400?'silver':'bronze';scene?.setFinish?.(points);$('#finish-landing').textContent=scene?scene.locationFor(points).name:'';}
 
 function renderScoreComparison(board) {
  const svg = $('#finish-chart');
  const status = $('#finish-chart-status');
  svg.replaceChildren();
- svg.hidden = true;
+ svg.setAttribute('hidden','');
  if (!board) {
   status.textContent = 'Loading today’s scores…';
   return;
@@ -149,18 +257,18 @@ function renderScoreComparison(board) {
  const below = scores.filter(score => score < own).length;
  const others = scores.length - 1;
  const comparison = others
-  ? 'You scored higher than ' + Math.floor(100 * below / others) + '% of other players.'
+  ? 'Higher than ' + Math.floor(100 * below / others) + '% of other players.'
   : 'You’re the first player to finish.';
  status.textContent = comparison;
  svg.setAttribute('aria-label', 'Smoothed distribution of ' + scores.length + ' completed climbs. Your score: ' + own + ' points. ' + comparison);
- svg.hidden = false;
+ svg.removeAttribute('hidden');
 
  // Each completed climb contributes a bump centered on its actual score.
  const density = points => scores.reduce((sum, score) => sum + Math.exp(-0.5 * ((points - score) / 45) ** 2), 0);
  const samples = Array.from({length:maximum / 5 + 1}, (_, i) => density(i * 5));
  const peak = Math.max(...samples);
- const x = points => 28 + points * 306 / maximum;
- const y = value => 104 - value * 73 / peak;
+ const x = points => 18 + points * 324 / maximum;
+ const y = value => 78 - value * 55 / peak;
  const draw = (tag, attributes, value = '', parent = svg) => {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, data] of Object.entries(attributes)) node.setAttribute(key, data);
@@ -169,32 +277,43 @@ function renderScoreComparison(board) {
   return node;
  };
 
- draw('line', {x1:x(0), x2:x(maximum), y1:104, y2:104, class:'climb-grid'});
+ draw('line', {x1:x(0), x2:x(maximum), y1:78, y2:78, class:'climb-grid'});
  const curve = samples.map((value, i) => x(i * 5).toFixed(2) + ',' + y(value).toFixed(2)).join(' ');
- draw('polygon', {points:x(0)+',104 '+curve+' '+x(maximum)+',104', class:'distribution-area'});
+ draw('polygon', {points:x(0)+',78 '+curve+' '+x(maximum)+',78', class:'distribution-area'});
  draw('polyline', {points:curve, class:'distribution-curve'});
  for (const points of [0, 200, 400, 600, maximum].filter((points, i, ticks) => points <= maximum && ticks.indexOf(points) === i)) {
-  draw('text', {x:x(points), y:123, 'text-anchor':'middle'}, points);
+  draw('text', {x:x(points), y:95, 'text-anchor':'middle'}, points);
  }
  const marker = x(own);
  const markerY = y(density(own));
- draw('line', {x1:marker, x2:marker, y1:markerY, y2:104, class:'distribution-marker'});
+ draw('line', {x1:marker, x2:marker, y1:markerY, y2:78, class:'distribution-marker'});
  draw('circle', {cx:marker, cy:markerY, r:4, class:'distribution-dot'});
- draw('text', {x:Math.max(49, Math.min(313, marker)), y:14, 'text-anchor':'middle', class:'distribution-you'}, 'You · ' + own);
+ draw('text', {x:marker, y:markerY-10, 'text-anchor':'middle', class:'distribution-you'}, 'YOU');
 }
 
 function renderFinishScores(){
- finishSummary();$('#finish-title').textContent=levelFor(totalPoints());const unit=document.createElement('small');unit.textContent=' points';$('#finish-score').replaceChildren(String(totalPoints()),unit);$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'OF '+state.maximumScore+' POSSIBLE':'Checking leaderboard…';
+ finishSummary();$('#finish-title').textContent=levelFor(totalPoints());$('#finish-title').setAttribute('aria-label',levelFor(totalPoints())+', '+totalPoints()+' points');const unit=document.createElement('small');unit.textContent=' pts';$('#finish-score').replaceChildren(String(totalPoints()),unit);$('#finish-possible').textContent=Number.isInteger(state.maximumScore)?'of '+state.maximumScore+' possible':(document.body.dataset.dailyLeader?'':'Checking leaderboard…');
  const awards = Array.from({length:state.ids.length}, (_, i) => state.responses[i]?.points || 0);
  const rounds=$('#finish-rounds');
+ const key=awards.join(',');
+ if(rounds.dataset.awards===key)return;
+ rounds.dataset.awards=key;
  rounds.replaceChildren();
  for(let i=0;i<state.ids.length;i++){
   const points=awards[i];
   const item=document.createElement('li'),value=document.createElement('strong'),label=document.createElement('span');
   item.dataset.tier=tiers[points][1];
   item.style.setProperty('--round-score',points+'%');
-  value.textContent='+'+points;label.textContent='Round '+(i+1);
-  item.append(label,value);rounds.append(item);
+  const stem=document.createElement('i');
+  stem.setAttribute('aria-hidden','true');
+  item.style.setProperty('--step',i);
+  value.textContent='+'+points;
+  label.textContent=i+1;
+  const action=document.createElement('button');
+  action.type='button';action.setAttribute('aria-haspopup','dialog');
+  action.setAttribute('aria-label','Review round '+(i+1)+', '+points+' points, '+tiers[points][0]);
+  action.addEventListener('click',()=>showAnswers(i));
+  action.append(stem,value,label);item.append(action);rounds.append(item);
  }
 }
 function applyOwnScore(own){
@@ -202,7 +321,7 @@ function applyOwnScore(own){
  const rows=own.responses;if(!Array.isArray(rows)||rows.length!==state.ids.length)return false;
  const ordered=[...rows].sort((a,b)=>a.position-b.position);if(ordered.some((r,i)=>r.position!==i||r.promptId!==state.ids[i]||typeof r.correct!=='boolean'||!Number.isFinite(r.points)||![0,20,40,60,80,100].includes(r.points)||r.correct&&!bank.find(p=>p.id===state.ids[i]).answers.some(a=>a.id===r.answer)))return false;
  if(ordered.reduce((n,r)=>n+r.points,0)!==own.score)return false;
- if(Number.isInteger(own.maximumScore)&&own.maximumScore>=own.score&&own.maximumScore<=state.ids.length*100)state.maximumScore=own.maximumScore;else delete state.maximumScore;document.body.dataset.dailyLeader=String(own.rank===1);state.responses=ordered.map((r,i)=>({...state.responses[i],correct:r.correct,answer:r.answer,points:r.points}));delete state.liveScore;updateClimb();renderFinishScores();$('#finish-placement').textContent='Daily place: #'+own.rank;
+ if(Number.isInteger(own.maximumScore)&&own.maximumScore>=own.score&&own.maximumScore<=state.ids.length*100)state.maximumScore=own.maximumScore;else delete state.maximumScore;document.body.dataset.dailyLeader=String(own.rank===1);state.responses=ordered.map((r,i)=>({...state.responses[i],correct:r.correct,answer:r.answer,points:r.points}));delete state.liveScore;updateClimb();renderFinishScores();$('#finish-placement').textContent='Daily #'+own.rank;
  const change=Number.isInteger(state.climbScore)?own.score-state.climbScore:0;
  $('#finish-score-note').textContent=change
   ? 'Leaderboard score adjusted '+(change>0?'+':'')+change+' from your climb based on how often classmates picked the same answers.'
@@ -233,7 +352,7 @@ async function enableSchoolSignIn() {
         sessionStorage.setItem(proofKey, proof);
         signIn.hidden = true;
         teacher.hidden = false;
-        if (returning) $('#rules-toggle').focus();
+        if (returning) $('#flight-toggle').focus();
         setTimeout(() => { teacher.hidden = true; signIn.hidden = false; }, remaining);
       }
     }
@@ -283,9 +402,13 @@ window.addEventListener('online',()=>updateSenateFloor(save));
 
 async function finish(){
  $('#finish-classroom-status').textContent='';
- audio.play('finish');delete document.body.dataset.dailyLeader;view('finish');state.done=true;updateClimb();renderFinishScores();renderScoreComparison();$('#finish-score-note').textContent=state.mode==='daily'?'Climb points are provisional until checked against the leaderboard.':'';$('#copy-result').textContent='Copy result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
+ audio.play('finish',totalPoints(),state.responses.map(r=>r?.points||0));delete document.body.dataset.dailyLeader;view('finish');delete $('#finish-rounds').dataset.awards;$('#game').scrollTop=0;state.done=true;updateClimb();renderFinishScores();renderScoreComparison();$('#finish-score-note').textContent=state.mode==='daily'?'Climb points are provisional until checked against the leaderboard.':'';$('#copy-result').textContent='Copy result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
  void updateSenateFloor(state);
- if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'){if(board.own&&applyOwnScore(board.own))renderScoreComparison(board);else throw Error();}}catch{if(state?.sessionId===id&&document.body.dataset.stage==='finish')$('#finish-chart-status').textContent='Today’s score comparison is unavailable.';}}
+ if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'){if(board.own&&applyOwnScore(board.own))renderScoreComparison(board);else throw Error();}}catch{if(state?.sessionId===id&&document.body.dataset.stage==='finish'){
+  $('#finish-chart-status').textContent='Today’s score comparison is unavailable.';
+  $('#finish-possible').textContent='Provisional';
+  $('#finish-score-note').textContent='Open the daily leaderboard to try again.';
+ }}}
 }
 async function advance(){if(!record()||busy)return;
  busy=true;$('#next').disabled=true;const climbScore=totalPoints();try{sync(await online.next(state));if(state.done){state.climbScore=climbScore;finish();}else render();}catch(error){networkError(advance,error);}finally{busy=false;$('#next').disabled=false;if(state&&!state.done&&!record())startTimer();}}
@@ -318,8 +441,40 @@ async function loadBoard(){
 for(const button of document.querySelectorAll('[data-board-period]'))button.addEventListener('click',()=>{boardPeriod=button.dataset.boardPeriod;for(const b of document.querySelectorAll('[data-board-period]'))b.setAttribute('aria-pressed',String(b===button));loadBoard();});
 function openBoard(){$('#board-dialog').showModal();loadBoard();clearInterval(boardTimer);boardTimer=setInterval(()=>{if(!document.hidden)loadBoard();},20000);}
 $('#copy-result').addEventListener('click',async()=>{const text=(gameTitle(state.date, state.gameNumber))+' · '+state.date+'\n'+levelFor(totalPoints())+' · '+totalPoints()+' points\n'+state.responses.map(r=>r?.correct?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(text);$('#copy-result').textContent='Copied';}catch{$('#copy-result').textContent='Copy unavailable';}});
+
+// The marks on the right are points, independent of physical building height.
+for(let pts=0;pts<=700;pts+=100){
+ const tick=document.createElement('span');tick.style.bottom=pts/7+'%';tick.textContent=pts;
+ $('#alt-scale').append(tick);
+}
+function updateMeter(points){$('#alt-eagle').style.bottom=Math.min(100,points/7)+'%';}
+function showLanding(points){
+ const place=scene?.locationFor(points).name;
+ if(place && $('#flight-place').textContent!==place)$('#flight-place').textContent=place;
+}
+$('#quick-rules').addEventListener('click',()=>$('#rules-dialog').showModal());
+$('#quick-board').addEventListener('click',openBoard);
+const menu=$('#flight-menu');
+$('#flight-toggle').addEventListener('click',()=>menu.showModal());
+$('#menu-return').addEventListener('click',()=>menu.close());
+function fillSteps(list,items){
+ list.replaceChildren(...items.map(item=>{
+   const row=document.createElement('li'),value=document.createElement('strong');
+   value.textContent=item.points+' pts';
+   row.append(item.name||item.title,value);
+   return row;
+ }));
+}
+$('#route-toggle').addEventListener('click',()=>{
+ fillSteps($('.route-list'),[0,220,460,700].map((points,i)=>scene?.locationFor(points)||{points,name:['Rotunda floor','Upper gallery','Dome windows','Beneath the fresco'][i]}));
+ $('#route-dialog').showModal();
+});
+$('#ranks-toggle').addEventListener('click',()=>{
+ fillSteps($('.rank-list'),E.ranks);
+ $('#ranks-dialog').showModal();
+});
 $('#board-toggle').addEventListener('click',openBoard);$('#finish-board').addEventListener('click',openBoard);$('#board-refresh').addEventListener('click',loadBoard);$('#board-dialog').addEventListener('close',()=>clearInterval(boardTimer));$('#rules-toggle').addEventListener('click',()=>$('#rules-dialog').showModal());document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
-const canvas=$('#rotunda-world');function fallback(){canvas.hidden=true;$('#scene-status').textContent='The animated view is unavailable. The full game still works.';}canvas.addEventListener('scene-unavailable',fallback);canvas.addEventListener('rotunda-ascent',event=>{const d=event.detail;if(!ascending)return;const landing=scene?.locationFor(d.points).name||'';if($('#ascent-landing').textContent!==landing)$('#ascent-landing').textContent=landing;const text=(id,value)=>{const node=$(id),next=String(value);if(node.textContent!==next)node.textContent=next;};text('#hud-score',Math.round(d.points));text('#hud-level',d.rank.short);text('#ascent-rank',d.rank.title);if(d.crossed){$('#ascent-crossing').textContent='RANK '+(E.ranks.indexOf(d.rank)+1)+' / '+E.ranks.length;audio.play('rank');}});
-(async()=>{try{const {createRotundaScene}=await import('./rotunda-scene.js?v=arcade-2-rd91607aee4f0');scene=createRotundaScene(canvas,{reduced});scene.setStage(document.body.dataset.stage);if(state&&document.body.dataset.stage!=='welcome'){updateClimb();if(state.done){scene.setFinish?.(totalPoints());$('#finish-landing').textContent=' · '+scene.locationFor(totalPoints()).name;}}}catch{fallback();}})();
+const canvas=$('#rotunda-world');function fallback(){canvas.hidden=true;$('#scene-status').textContent='The animated view is unavailable. The full game still works.';}canvas.addEventListener('scene-unavailable',fallback);canvas.addEventListener('rotunda-ascent',event=>{const d=event.detail;if(!ascending)return;updateMeter(d.points);const text=(id,value)=>{const node=$(id),next=String(value);if(node.textContent!==next)node.textContent=next;};text('#hud-score',Math.round(d.points));text('#hud-level',d.rank.short);showLanding(d.points);text('#ascent-rank',d.rank.title);if(d.crossed){$('#ascent-crossing').textContent='RANK '+(E.ranks.indexOf(d.rank)+1)+' / '+E.ranks.length;audio.play('rank');}});
+(async()=>{try{const {createRotundaScene}=await import('./rotunda-scene.js?v=arcade-2-rd1c7b20bd387');scene=createRotundaScene(canvas,{reduced});if(state)showLanding(totalPoints());scene.setStage(document.body.dataset.stage);if(state&&document.body.dataset.stage!=='welcome'){updateClimb();if(state.done){scene.setFinish?.(totalPoints());$('#finish-landing').textContent=scene.locationFor(totalPoints()).name;}}}catch{fallback();}})();
 $('#start').disabled=true;
 try{const responses=await Promise.all([fetch('rotunda-data.json?v=r2be25d4a5f90'),fetch('rotunda-archive.json?v=r9f8dbcab199f')]);if(responses.some(r=>!r.ok))throw Error();[activeBank,previousBank]=await Promise.all(responses.map(r=>r.json()));curriculum=await online.curriculum();bank=E.selectBank(activeBank,previousBank,curriculum,schedule().activeDate);const checkpoint=await progress?.ready;if(checkpoint?.clientId)online.restoreClient(checkpoint.clientId);else if(progress?.account){const prior=readStorage(key);if(prior?.student?.period===signedIn.period&&prior.student.name===signedIn.display){writeStorage(userKey,{...prior,student:currentClimbStudent()});}else{online.restoreClient(await accountClientId(progress.account));}}let saved=userKey ? checkpoint?.state??readStorage(userKey) : null;if(saved&&curriculum.leaderboardReset&&saved.leaderboardResetId!==curriculum.leaderboardReset.id&&(curriculum.leaderboardReset.all||(saved.done&&saved.date===curriculum.leaderboardReset.day))){saved=null;try{localStorage.removeItem(userKey);}catch{}}if(saved?.version===1&&Array.isArray(saved.ids)&&saved.ids.length>0&&saved.ids.length<=7&&new Set(saved.ids).size===saved.ids.length&&saved.ids.every(id=>bank.some(p=>p.id===id))&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<saved.ids.length&&Array.isArray(saved.responses)&&saved.responses.every((r,i)=>!r||(typeof r.correct==='boolean'&&(!r.correct||bank.find(p=>p.id===saved.ids[i])?.answers.some(a=>a.id===r.answer))))){save=saved;void updateSenateFloor(save);}$('#load-status').hidden=true;welcome();}catch{$('#load-status').textContent='The competition could not load. Refresh to try again.';}
