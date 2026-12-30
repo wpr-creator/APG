@@ -68,7 +68,7 @@ function shuffle(values) {
   return result;
 }
 
-import {flashcards} from './rapid-recall.js?v=clock1-r6a938c8e94d0';
+import {flashcards} from './rapid-recall.js?v=rbg3-clock1-r486146b0a5eb';
 const flash = flashcards();
 const quiz = document.querySelector('.response');
 const mode = document.querySelector('#quiz');
@@ -77,7 +77,8 @@ const credit = document.querySelector('#credit');
 let checkpoint;
 function toggleQuiz(on) {
   quiz.hidden = !on;
-  document.querySelector('#flash').hidden = credit.hidden = on;
+  document.querySelector('#flash').hidden = on;
+  credit.hidden = on || !progress.account;
   mode.setAttribute('aria-pressed', String(on));
   cards.setAttribute('aria-pressed', String(!on));
   if (on && !previous) startQuiz(checkpoint);
@@ -95,7 +96,7 @@ function showCard(focus = true) {
   const card = deck.pop();
   previous = card;
   question.textContent = card.prompt;
-  tally.textContent = correctCount + ' / ' + answered + ' correct';
+  tally.textContent = answered ? correctCount + ' of ' + answered + ' correct' : '';
   question.dataset.mobileLong = String(card.prompt.length > 50);
   question.dataset.long = String(card.prompt.length > 110);
   feedback.textContent = '';
@@ -122,7 +123,7 @@ function showCard(focus = true) {
       if (answered>=10) milestone(progress.account,'harrison:ten');
       if (correct && card.legacy) milestone(progress.account,'prompt:'+selectedSet[0]+':'+promptKey(card.prompt));
       saveRecall(true);
-      tally.textContent = correctCount + ' / ' + answered + ' correct';
+      tally.textContent = answered ? correctCount + ' of ' + answered + ' correct' : '';
       feedback.dataset.correct = String(correct);
       feedback.textContent = correct ? 'Correct!' : 'Answer · ' + card.correct;
       next.hidden = false;
@@ -143,7 +144,7 @@ function startDeck(focus = true) {
   document.querySelector('.controls').hidden = false;
   document.querySelector('#pick').disabled = false;
   previous = null;
-  credit.textContent = progress.account ? 'Self-check · Quiz earns collectible credit' : 'Self-check';
+  credit.hidden = !quiz.hidden || !progress.account;
   flash.start(practiceSets.get(selectedSet), selectedSet, progress.account, focus);
   if (!quiz.hidden) startQuiz(checkpoint);
 }
@@ -250,6 +251,6 @@ try {
     startDeck(false);
   }
 } catch {
-  status.textContent = 'Questions could not load. Refresh to try again.';
+  status.textContent = 'Refresh to reload the questions.';
   status.hidden = false;
 }

@@ -3,6 +3,25 @@ export function flashcards() {
   const get = id => document.getElementById(id);
   const face = document.querySelector('.face');
   const timer = get('timer');
+  const inspect = get('inspect');
+  const review = get('retry-list');
+  inspect.onclick = () => {
+    const list = review.querySelector('ol');
+    list.replaceChildren();
+    state.keys.forEach((key, i) => {
+      if (state.ratings[i] === 2) return;
+      const card = bank.get(key);
+      const row = document.createElement('li');
+      const label = document.createElement('small');
+      label.textContent = 'Card ' + (i + 1) + ' · ' + (state.ratings[i] ? 'Almost' : 'Missed');
+      const answer = document.createElement('strong');
+      answer.textContent = card.correct;
+      row.append(label, card.prompt, answer);
+      list.append(row);
+    });
+    review.showModal();
+    list.scrollTop = 0;
+  };
   let bank, storageKey, state, timed = true, seconds, deadline, tick;
   const current = () => bank.get(state.keys[state.ratings.length]);
   const visible = () => state && !get('flash').hidden && !document.hidden && !document.querySelector('dialog[open]');
@@ -32,9 +51,8 @@ export function flashcards() {
     return el;
   }
   function clock() {
-    timer.textContent = timed ? '0:' + String(Math.ceil(seconds)).padStart(2,'0') : 'Timer off';
-    timer.setAttribute('aria-pressed', String(timed));
-    timer.title = timed ? 'Turn timer off' : 'Start ten-second timer';
+    timer.textContent = timed ? '0:' + String(Math.ceil(seconds)).padStart(2,'0') + ' · Stop timer' : 'Start timer';
+    timer.setAttribute('aria-label', timed ? 'Stop timer' : 'Start timer for ten seconds');
   }
   timer.onclick = () => {
     clearTimeout(tick);
@@ -82,6 +100,7 @@ export function flashcards() {
     const title = get('front'), note = get('note');
     get('actions').replaceChildren();
     note.replaceChildren();
+    inspect.hidden = true;
     get('number').textContent = card ? 'Card ' + (ratings.length + 1) + ' of ' + keys.length : '';
     timer.hidden = !card || back;
     face.dataset.side = !card ? 'results' : back ? 'answer' : 'prompt';
@@ -96,9 +115,13 @@ export function flashcards() {
         segment.style.flex = count(n);
         bar.append(segment);
       }
-      note.append(bar, count(1) + ' almost · ' + count(0) + ' missed');
-      if (retry.length) button('Review ' + retry.length + (retry.length === 1 ? ' card' : ' cards'), 'primary', () => round(retry));
-      button('Play again', retry.length ? 'outline' : 'primary', deal);
+      const breakdown = [];
+      if (count(1)) breakdown.push(count(1) + ' almost');
+      if (count(0)) breakdown.push(count(0) + ' missed');
+      note.append(bar, breakdown.join(' · '));
+      inspect.hidden = !retry.length;
+      if (retry.length) button('Retry ' + retry.length + (retry.length === 1 ? ' card' : ' cards'), 'primary', () => round(retry));
+      button('New round', retry.length ? 'outline' : 'primary', deal);
     } else if (back) {
       title.textContent = card.correct;
       note.textContent = card.correct === 'Judicial review' ? 'Marbury v. Madison' : card.prompt;

@@ -22,7 +22,6 @@ body .resource-lesson-return{padding-block:4px}
 .face{align-self:center;padding:3dvh 1%;overflow-wrap:anywhere}
 .briefing h2{font-size:clamp(26px,min(4.1vw,6.4dvh),68px);font-weight:800;line-height:1.16;text-wrap:balance;letter-spacing:-.035em}
 .face:not([data-side=prompt]) h2{font-size:clamp(32px,min(5vw,8dvh),86px)}
-.face[data-side=results]:before{content:'Round complete';display:block;color:var(--purple);font-size:clamp(20px,2vw,32px);margin-bottom:2dvh}
 #note:not(:empty){margin:2dvh auto 0;font-size:clamp(17px,2vw,30px);max-width:90%}
 .face[data-side=answer] #note{font-style:italic;font-weight:500}
 .bar{display:flex;overflow:hidden;border-radius:14px;height:16px;margin:3dvh auto;width:76%;background:#ff757d}
@@ -70,10 +69,22 @@ kbd{font:600 .65em 'Public Sans',Arial,sans-serif;margin-left:12px;border:2px so
  #actions #flip{flex:none;padding-inline:36px;font-size:21px}
  kbd{display:none}
  .briefing .controls{padding:8px 0;gap:4px;justify-content:space-around}
- #credit{display:none;font-size:13px;text-align:center}
+ #timer{font-size:14px;padding-inline:2px}
+ #timer:before{display:none}
+ #credit{font-size:13px;text-align:center}
  #choices{grid-template-columns:1fr}
  #choices button{padding:10px}
  .reply{flex-wrap:wrap;justify-content:center}
  #topics{padding:6px}
  .briefing table{font-size:12px}
 }
+
+#inspect{margin-top:8px;color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+#retry-list[open]{display:flex;flex-direction:column;overflow:hidden;padding:16px}
+#retry-list form{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+#retry-list button{color:var(--purple)}
+#retry-list ol{list-style:none;overflow:auto;overscroll-behavior:contain;margin:6px;padding:0 4px;overflow-wrap:anywhere}
+#retry-list li{border-top:1px solid #dad9ef;padding:16px 0;font-weight:500}
+#retry-list small,#retry-list strong{display:block;font-weight:750}
+#retry-list small{margin-bottom:6px;color:#55486c}
+#retry-list strong{margin-top:6px;color:var(--purple)}
