@@ -17,6 +17,11 @@ try {
   writeFileSync(join(cwd,'index.html'),'Public course');
   git('add','index.html');
   scan(0);
+  // Local rehearsals are ignored by the page validator but cannot enter a release.
+  git('update-index','--add','--cacheinfo','100644',git('rev-parse',':index.html').toString().trim(),'.work/rehearsal.js');
+  scan(1);
+  git('update-index','--force-remove','.work/rehearsal.js');
+  scan(0);
   for (const [file,data] of [
     ['export.csv','fake'],['.env','fake'],['Code.gs','fake'],['questions.bin','fake'],
     ['school.json','{"studentId":' + 12345678 + '}'],['account.txt','fictional@'+'ofarrellschool.org'],
