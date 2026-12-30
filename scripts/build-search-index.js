@@ -18,13 +18,12 @@ const shortcuts = Object.fromEntries(Object.entries(course.lessonShortcutIds).ma
   return {label, id, url: resource.url};
  })
 ]));
-const book = JSON.parse(fs.readFileSync(path.join(root,'blue-book-data.js'),'utf8').trim().slice('export default '.length,-1));
 const lessons = Object.entries(shortcuts).map(([id, refs]) => {
  const unit = Number(id.split('.')[0]);
  const title = course.units.find(item => item.id === 'gov-' + unit)?.lessonTitles?.find(([number]) => number === id)?.[1];
  const url = refs.find(ref => ref.label === 'Concept Practice')?.url;
  const practice = url && (new URL(url, 'https://apg.invalid/').searchParams.get('practice') ?? url.match(/^([\w-]+)\.html$/)?.[1]);
- if (!title || book.links[practice] !== id || !book.decks[id]?.length) throw Error('Missing practice catalog entry for lesson ' + id);
+ if (!title || !/^[a-z0-9-]+-concept-practice$/.test(practice || '')) throw Error('Missing practice catalog entry for lesson ' + id);
  return {id, unit, title, practice};
 });
 const entries = [];

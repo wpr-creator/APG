@@ -1,4 +1,4 @@
-import {getStudentSession, scoreEndpoint} from './student-check-in.js?v=activity-r2abfee17c3fd';
+import {getStudentSession, scoreEndpoint} from './student-check-in.js?v=activity-rc2e312ced905';
 
 // Keep pending finishes separate from game saves. Never persist the login token here.
 const prefix = 'apg-first-finish:';

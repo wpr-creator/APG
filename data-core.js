@@ -514,7 +514,7 @@ async function loadContent() {
     contentData = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
   }
 
-  contentData.periods = await (await import('./course-roster.js?v=self-r5b5f4d4f9542')).fetchCourseRoster();
+  contentData.periods = await (await import('./course-roster.js?v=self-r272090780616')).fetchCourseRoster();
   // Hero
   document.getElementById('hero-unit').textContent = contentData.current_unit.toUpperCase();
   document.getElementById('hero-week').textContent = contentData.week;

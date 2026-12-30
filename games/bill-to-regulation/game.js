@@ -1,7 +1,7 @@
 (async()=>{'use strict';
 const C=window.BureauCase,$=id=>document.getElementById(id);
 const label=document.createElement('p');label.setAttribute('role','status');$('start').before(label);
-const {gameProgress}=await import('../../game-progress.js?v=shared-progress-reb94e5f5903e');
+const {gameProgress}=await import('../../game-progress.js?v=shared-progress-ra98072bca5b0');
 const progress=gameProgress('260-days-at-work',{guest:new URLSearchParams(location.search).get('guest')==='1',label});
 const restored=await progress.ready;
 const KEY=progress.account?'apg-260-days:'+progress.account:'fourth-branch-agency-workflow-4';let s=C.initial(),live=false,activePaper=null,audio=null,master=null,phonePage=0,eventNow=null,eventDue=0,receiptTimer,visibleStage=0,nextOffice=0,rigInMotion=false;

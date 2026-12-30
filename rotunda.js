@@ -1,8 +1,8 @@
-import {verifiedClimb} from './achievement-events.js?v=r4b8202193b76';
+import {verifiedClimb} from './achievement-events.js?v=rf85c5909055d';
 import {drawRankEmblem} from './rotunda-rank-art.js?v=20261120-sound-r0da39bfa0cf4';
 import {createRotundaAudio} from './rotunda-audio.js?v=20261120-sound-rbbc388a38937';
-import {online,recordCompletion} from './rotunda-online.js?v=shared-1218-r09071eaa2525';
-import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity-r2abfee17c3fd';
+import {online,recordCompletion} from './rotunda-online.js?v=shared-1218-r9fc7613a568d';
+import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity-rc2e312ced905';
 const $=s=>document.querySelector(s),E=window.RotundaEngine,key='apg-rotunda-v1',settingsKey='apg-rotunda-settings-v1';
 const audio=createRotundaAudio();let ascending=false;
 let activeBank=[],previousBank=[],bank=[],curriculum=null,state=null,save=null,scene=null,suggestion=null,busy=false,timer=null,boardTimer=null,retry=null,storageOK=true,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +13,7 @@ const signedIn = getStudentSession();
 // Load the shared progress module, which includes the activity picker,
 // only for a student whose existing AP Gov session has already been checked.
 const progress = signedIn
- ? (await import('./game-progress.js?v=shared-progress-reb94e5f5903e')).gameProgress('rotunda', {label: $('#rotunda-identity')})
+ ? (await import('./game-progress.js?v=shared-progress-ra98072bca5b0')).gameProgress('rotunda', {label: $('#rotunda-identity')})
  : null;
 const userKey = progress ? key + ':' + progress.account : null;
 function refreshIdentity() {

@@ -1,89 +1,86 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
-const assert=require('node:assert/strict'),fs=require('node:fs')
-;(async()=>{
- const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined})
-try {
-const path=require('node:path'),crypto=require('node:crypto')
-const root=path.resolve(__dirname,'..'),live=process.argv[2]==='live',base=live?'https://wpr-creator.github.io/APG/':'https://blue.test/APG/'
-const data=JSON.parse(fs.readFileSync(root+'/blue-book-data.js','utf8').slice(15).trim().slice(0,-1))
-const errors=[],posts=[],seen=[]
-const ctx=await b.newContext({viewport:{width:1280,height:860},reducedMotion:'reduce'})
-await ctx.route('**/*',async r=>{
- const req=r.request(),url=req.url()
- if(url.startsWith(base)){
-  const file=path.join(root,new URL(url).pathname.slice(5))
-  if(url.includes('assets/blue-book/'))seen.push(url)
-  if(live&&req.method()==='GET')return r.continue()
-  if(file.startsWith(root+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})
-  return r.abort()
- }
- if(req.method()==='POST'){
-  const x=req.postDataJSON();posts.push(x)
-  return r.fulfill({json:{result:'success',revision:'1',checkpoint:{session:{saved:true,position:20},attemptKey:'old'}}})
- }
- return r.fulfill({json:{studentCheckIn:true}})
-})
-const p=await ctx.newPage()
-p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)})
-p.setDefaultTimeout(6500)
-const click=s=>p.click(s),photo=name=>process.env.APG_CAPTURE_DIR&&p.screenshot({path:path.join(process.env.APG_CAPTURE_DIR,name+'.png'),fullPage:true})
-const guest=async()=>{await p.getByText('Continue as guest',{exact:true}).click()}
-const scan=async id=>{await p.waitForSelector('#scan[data-id="'+id+'"]');await p.evaluate(()=>document.querySelector('#scan').decode())}
-await p.goto(base+'reflecting-pool.html?practice=unit1-founding-promise-concept-practice')
-await guest();await scan(data.decks['1.1'][0]);await photo('guest')
-await click('#answers button:nth-child(2)');await click('#next');await scan(data.decks['1.1'][1]);await click('#prev')
-assert.equal(await p.textContent('#answers button[aria-pressed=true]'),'B')
-await click('#zoom');await p.waitForSelector('#enlarged[open]');await p.keyboard.press('Escape')
-await click('#return');await p.waitForSelector('#lessons a');await photo('index')
-await click('#home a[href="#catalog"]');await p.waitForSelector('.match')
-let ids=[]
-do{
- ids.push(...await p.locator('.match small:first-child').allTextContents())
- if(await p.isDisabled('#later'))break
- await click('#later')
-}while(ids.length<500)
-assert.deepEqual(ids,Object.values(data.decks).flat())
-await p.fill('#search','U1-MCQ08');await p.locator('.match').first().click()
-await scan('U1-MCQ08');await click('#next');await scan('U1-MCQ09')
-for(const width of [390,320,768,1440]){
- await p.setViewportSize({width,height:810})
- if(width===390)await photo('mobile')
- const sw=await p.evaluate(()=>document.documentElement.scrollWidth)
- console.log('layout',width,sw);assert(sw<=width)
-}
-assert.equal(posts.length,0)
-console.log('guest checked',ids.length,'index entries',seen.length,'image requests')
+// Offline browser exercise. No external calls, real student identities, private manifest or scans.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const base='https://blue.test/APG/',root=path.resolve(__dirname,'..')
+const bank={titles:{},links:{'unit1-founding-promise-concept-practice':'1.1'},decks:{},rows:{}}
 for(let u=1;u<=5;u++){
- await p.evaluate(u=>{location.hash=u+'-mix'},u)
- await p.waitForFunction(u=>document.querySelector('#title').textContent.startsWith('Unit '+u+' · Mixed'),u)
- assert.equal(await p.locator('#pick option').count(),20)
-}
-await p.goto(base+'unit1-concept-practice.html')
-await guest();await p.waitForSelector('#reader:not([hidden])')
-assert.equal(await p.locator('#pick option').count(),26)
-if(!live){
- for(const [key,deck] of Object.entries(data.decks)){
-  await p.evaluate(key=>{location.hash=key},key+'/'+deck[0])
-  await scan(deck[0])
-  assert.equal(await p.locator('#pick option').count(),deck.length)
+ for(let l=1;l<=(u===3?7:5);l++){
+  const lesson=u+'.'+l,list=bank.decks[lesson]=[]
+  bank.titles[lesson]='Practice '+lesson
+  for(let j=1;j<=(lesson==='1.2'?19:7);j++){
+   const id='demo-'+u+'-'+l+'-'+j
+   list.push(id)
+   bank.rows[id]={id,lesson,step:1,length:1,group:'',topic:lesson,focus:'Example '+id,options:'ABCD'}
+  }
  }
- await p.setViewportSize({width:1280,height:860})
- await p.evaluate(()=>localStorage.setItem('apg-student-session-v1',JSON.stringify({token:'fictional.fake',display:'Example',period:'1A',expires:Date.now()+300000})))
- await p.goto(base+'reflecting-pool.html?practice=unit1-founding-promise-concept-practice')
- await scan(data.decks['1.1'][0]);await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Completed'))
- assert.equal(await p.locator('#answers [aria-pressed=true]').count(),0)
- for(let j=0;j<data.decks['1.1'].length;j++){
-  if(j)await click('#next')
-  await click('#answers button:first-child')
- }
- await p.waitForFunction(()=>document.querySelector('#sync').textContent==='Progress saved')
- const end=posts.at(-1)
- assert.equal(end.checkpoint.attemptKey,'old');assert.equal(end.checkpoint.session.saved,true)
- assert.equal(end.checkpoint.blueBook.completed,true)
- assert.equal(Object.keys(end.checkpoint.blueBook.marks).length,7)
- console.log(posts.map(x=>x.type));assert(!posts.some(x=>x.type==='pool-score'||x.type==='activity-finish'))
- console.log('27 lessons, signed checkpoint and isolation OK')
 }
-assert.deepEqual(errors,[])
-}finally{await b.close()}
+const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='
+;(async()=>{
+ const b=await chromium.launch(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{channel:process.env.CHROME_CHANNEL||undefined})
+ try{
+  const c=await b.newContext({serviceWorkers:'block',reducedMotion:'reduce'})
+  const calls=[],errors=[]
+  await c.route('**/*',async r=>{
+    const req=r.request(),url=req.url()
+    if(url.startsWith(base)){
+     const file=path.resolve(root,new URL(url).pathname.slice(5))
+     assert(!url.includes('blue-book-data')&&!url.includes('assets/blue-book'))
+     if(file.startsWith(root+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})
+     return r.abort()
+    }
+    if(req.method()!=='POST')return r.fulfill({json:{studentCheckIn:true}})
+    const body=req.postDataJSON()
+    calls.push(body)
+    if(body.sessionToken!=='fixture.fake')return r.fulfill({json:{result:'denied'}})
+    if(body.type==='book-read')return r.fulfill({json:{result:'success',role:'student',expires:Date.now()+120000,...(body.part==='index'?{bank}:{png})}})
+    return r.fulfill({json:{result:'success',revision:'1',checkpoint:{session:{saved:true},attemptKey:'old'}}})
+  })
+  const p=await c.newPage()
+  p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message))
+  const scan=async id=>p.waitForFunction(id=>document.querySelector('#scan')?.dataset.id===id&&document.querySelector('#scan').naturalWidth>0&&!document.querySelector('#paper').disabled,id)
+  await p.goto(base+'reflecting-pool.html#catalog');await p.waitForSelector('#pool-sign-in')
+  assert.equal(await p.locator('#scan,#catalog,#home').count(),0);assert.equal(calls.length,0)
+  await p.click('#pool-sign-in');await p.keyboard.press('Escape')
+  assert(!await p.getByText('Continue as guest').count())
+  await p.evaluate(()=>localStorage.setItem('apg-student-session-v1',JSON.stringify({token:'fixture.fake',display:'Example',period:'Example',expires:Date.now()+120000})))
+  await p.goto(base+'unit1-concept-practice.html');await scan(bank.decks['1.1'][0])
+  assert.equal(await p.locator('#pick option').count(),26)
+  await p.click('#zoom');await p.keyboard.press('Escape')
+  await p.click('#reader a[href="#catalog"]')
+  await p.waitForSelector('.match')
+  let ids=[]
+  do{
+    ids.push(...await p.locator('.match small:first-child').allTextContents())
+    if(await p.isDisabled('#later'))break
+    await p.click('#later')
+  }while(ids.length<500)
+  assert.deepEqual(ids,Object.keys(bank.rows))
+  await p.fill('#search','demo-1-1-1');await p.locator('.match').first().click();await scan(bank.decks['1.1'][0])
+  for(const w of [320,390,768,1440]){
+    await p.setViewportSize({width:w,height:820})
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth)<=w)
+  }
+  for(let u=1;u<=5;u++){
+    await p.evaluate(u=>{location.hash=u+'-mix'},u)
+    await p.waitForFunction(n=>document.querySelector('#title').textContent.startsWith('Unit '+n+' · Mixed'),u)
+    assert.equal(await p.locator('#pick option').count(),20)
+  }
+  for(const [key,deck] of Object.entries(bank.decks)){
+    await p.evaluate(x=>{location.hash=x},key);await scan(deck[0])
+    assert.equal(await p.locator('#pick option').count(),deck.length)
+  }
+  await p.goto(base+'reflecting-pool.html?practice=unit1-founding-promise-concept-practice')
+  await scan(bank.decks['1.1'][0])
+  for(const [i,id] of bank.decks['1.1'].entries()){
+    if(i)await p.click('#next')
+    await scan(id);await p.click('#answers button:first-child')
+  }
+  await p.waitForFunction(()=>document.querySelector('#sync').textContent==='Progress saved')
+  const last=calls.filter(x=>x.action==='save').at(-1).checkpoint
+  assert(last.blueBook.completed&&last.session.saved&&last.attemptKey==='old')
+  assert.equal(Object.keys(last.blueBook.marks).length,7)
+  assert(!calls.some(x=>x.type==='pool-score'||x.type==='activity-finish'))
+  assert.deepEqual(errors,[])
+  console.log('Protected entry, 27 sample lessons, 5 mixes, search, zoom, completed checkpoint and score isolation passed.')
+ }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

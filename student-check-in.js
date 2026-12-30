@@ -140,13 +140,25 @@ try {
   manual = sessionStorage.getItem('apg-guest-destination') === location.href
     && document.referrer.startsWith(location.origin + '/');
 } catch {}
+// A private Blue Book visit may reuse a session, but never creates one implicitly.
+const privateBook = document.documentElement?.hasAttribute?.('data-private-book');
+let teacherPass;
+export async function bookTeacherPass(popup=false) {
+  if (!privateBook) return null;
+  if (popup) {
+    const label = await schoolCheck(true);
+    if (label && teacherPass) window.dispatchEvent(new CustomEvent('apg-book-owner',{detail:label}));
+  } else if (!teacherPass) await schoolCheck();
+  return teacherPass || null;
+}
 function mayConnect() {
+  if (privateBook) return false;
   try {
     return !manual && !getStudentSession() && !localStorage.getItem(signedOutKey);
   } catch { return false; }
 }
 
-function schoolCheck() {
+function schoolCheck(popup=false) {
   if (location.origin !== 'https://wpr-creator.github.io' || self !== top ||
       !location.pathname.startsWith('/APG/')) return Promise.resolve(null);
   if (lookup) return lookup;
@@ -161,10 +173,14 @@ function schoolCheck() {
     frame.setAttribute('aria-hidden','true');
     frame.style.display = 'none';
     frame.referrerPolicy = 'no-referrer';
-    frame.src = schoolApp + (connect ? '?apgCheck=1' : '?headerRole=1') + '&challenge=' + nonce;
-    let sender;
+    frame.src = schoolApp + (privateBook ? '?bookCheck=1' : connect ? '?apgCheck=1' : '?headerRole=1') + '&challenge=' + nonce;
+    const windowRef = popup ? window.open(frame.src+'&popup=1','_blank','popup,width=540,height=640') : null;
+    if (popup && !windowRef) return resolve(null);
+    let sender, poll;
     function finish(label = null) {
       clearTimeout(timer);
+      clearInterval(poll);
+      if (windowRef && !windowRef.closed) windowRef.close();
       window.removeEventListener('message', receive);
       window.removeEventListener('pagehide', cancel);
       frame.remove();
@@ -178,8 +194,13 @@ function schoolCheck() {
           !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
       let source = event.source;
       for (let i=0; source && i<5; i++, source=source.parent) {
-        if (source !== frame.contentWindow) continue;
+        if (source !== (windowRef || frame.contentWindow)) continue;
         if (msg.type === 'apg-header') {
+          if (privateBook) {
+            // Never trust the label as authorization. The book service verifies the signed pass.
+            teacherPass = msg.teacher === true && typeof msg.bookPass === 'string'
+              && msg.bookPass.split('.')[2] === nonce ? msg.bookPass : null;
+          }
           finish(msg.teacher === true && typeof msg.label === 'string' ? msg.label : null);
           return;
         }
@@ -204,11 +225,15 @@ function schoolCheck() {
         return;
       }
     }
-    let timer = setTimeout(cancel, connect ? 5500 : 9500);
+    let timer = setTimeout(cancel, popup ? 90000 : privateBook ? 6500 : connect ? 5500 : 9500);
     stopLookup = cancel;
     window.addEventListener('message', receive);
     window.addEventListener('pagehide', cancel);
-    document.body.append(frame);
+    if (windowRef) poll = setInterval(()=>{if (windowRef.closed) cancel()},400);
+    else {
+      if (privateBook) frame.addEventListener('error',cancel,{once:true});
+      document.body.append(frame);
+    }
   });
   // A second tab must not replace a session being created in the first.
   lookup = (navigator.locks && mayConnect()
@@ -270,7 +295,7 @@ export async function mountStudentCheckIn(nav) {
       menu.open = false;
       summary.textContent = '';
       if (menu.isConnected) menu.replaceWith(direct);
-      if (!checking && available && !button.isConnected) direct.after(button);
+      if (!privateBook && !checking && available && !button.isConnected) direct.after(button);
     }
   };
   document.addEventListener('click', event => {
@@ -298,6 +323,9 @@ export async function mountStudentCheckIn(nav) {
       try { await request({type: 'student-sign-out', sessionToken: session.token}); } catch {}
     }
   });
+  if (privateBook) window.addEventListener('apg-book-owner',event=>{
+    if (teacherPass) { teacher=event.detail; refresh(); }
+  });
   window.addEventListener('apg-student-session', refresh);
   window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) refresh(); });
   function verify() {
@@ -316,7 +344,7 @@ export async function mountStudentCheckIn(nav) {
   window.addEventListener('online', checkAvailability);
   const revisit = () => {
     if (!available) void checkAvailability();
-    if (!checking && Date.now() - lastCheck > 60000) verify();
+    if (!privateBook && !checking && Date.now() - lastCheck > 60000) verify();
     refresh();
   };
   window.addEventListener('focus', revisit);

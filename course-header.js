@@ -2,10 +2,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  import(new URL('assets/hamilton/visit.js?v=r663fed2047b6', root)).catch(() => {});
+  if (!document.documentElement?.hasAttribute?.('data-private-book')) import(new URL('assets/hamilton/visit.js?v=r0f14ec59941e', root)).catch(() => {});
   // Recover interrupted student work even when the next page isn't a game.
-  if(window===window.top){
-    for(const file of ['activity-finishes.js?v=rb360098e00fd','achievement-events.js?v=r4b8202193b76']){
+  if(window===window.top && !document.documentElement?.hasAttribute?.('data-private-book')){
+    for(const file of ['activity-finishes.js?v=ra4a9489f1f44','achievement-events.js?v=rf85c5909055d']){
       import(new URL(file,root)).catch(()=>{})
     }
   }
@@ -22,7 +22,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=activity-r2abfee17c3fd', root))
+  import(new URL('student-check-in.js?v=activity-rc2e312ced905', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;

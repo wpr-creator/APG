@@ -1,7 +1,134 @@
-import {firstFinish} from './activity-finishes.js?v=rb360098e00fd'
-import bank from './blue-book-data.js?v=452-r82bafeca1e2f'
-import {getStudentSession,openStudentCheckIn,scoreEndpoint} from './student-check-in.js?v=activity-r2abfee17c3fd'
-import {activityGuest} from './activity-entry.js?v=r5efb5a21ce92'
+import {getStudentSession,openStudentCheckIn,scoreEndpoint,bookTeacherPass} from './student-check-in.js?v=activity-rc2e312ced905'
+
+const gate = document.getElementById('book-gate')
+const statusLine = document.getElementById('loading')
+const login = document.getElementById('pool-sign-in')
+const retry = document.getElementById('book-retry')
+let active = null, stopped = false, expiryTimer, version = 0
+const denied = new Error('Sign-in required')
+function promptLogin(message=''){
+ gate.hidden = false
+ login.hidden = false
+ retry.hidden = false
+ statusLine.textContent = message
+}
+function closeBook(message){
+ stopped = true
+ retry.textContent='Try again'
+ version++
+ clearTimeout(expiryTimer)
+ active?.cancelScan()
+ active = null
+ const zoom = document.getElementById('enlarged')
+ zoom.close()
+ zoom.querySelector('img').removeAttribute('src')
+ for(const id of ['reader','home','catalog'])document.getElementById(id)?.remove()
+ promptLogin(message)
+}
+function refreshSession(){
+ closeBook('Checking your account…')
+ location.reload()
+}
+retry.onclick = async()=>{
+ if(stopped)return refreshSession()
+ retry.disabled=true
+ statusLine.textContent='Checking your school account…'
+ try{
+   const proof=await bookTeacherPass(true)
+   if(stopped)return
+   if(proof){retry.hidden=true;await enter()}
+   else statusLine.textContent='Couldn’t verify the teacher account. Allow the sign-in window and use your school account.'
+ }catch{statusLine.textContent='Couldn’t check the school account. Try again.'}
+ finally{retry.disabled=false}
+}
+login.onclick = ()=>openStudentCheckIn()
+window.addEventListener('apg-student-session',refreshSession)
+window.addEventListener('storage',e=>{if(!e.key||e.key==='apg-student-session-v1')refreshSession()})
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshSession()})
+window.addEventListener('pagehide',()=>{
+ // Let the existing checkpoint handler start its signed write, then clear the page before history restoration.
+ active?.flushPending?.()
+ closeBook('')
+})
+async function enter(){
+ if(self!==top){
+   statusLine.textContent='Open Concept Practice in its own tab to sign in.'
+   const link=document.createElement('a')
+   link.href=location.href;link.target='_blank';link.rel='noopener';link.textContent='Open Concept Practice'
+   gate.append(link)
+   return
+ }
+ // Resolve the school owner before considering a student session on a shared computer.
+ const showManual=setTimeout(()=>{if(!stopped&&!active&&!getStudentSession())login.hidden=false},900)
+ const bookPass=await bookTeacherPass()
+ clearTimeout(showManual)
+ if(stopped)return
+ const student = bookPass ? null : getStudentSession()
+ if(!student&&!bookPass)return promptLogin()
+ login.hidden=true
+ statusLine.textContent='Opening The Blue Book…'
+ const credentials=bookPass?{bookPass}:{sessionToken:student.token}
+ const role=bookPass?'teacher':'student'
+ let expires=Infinity, controller, lastCheck=Date.now()
+ const current=()=>!stopped && Date.now()<expires && (!student || getStudentSession()?.token===student.token)
+ async function readPart(part,id,signal){
+   if(!current())throw denied
+   const response=await fetch(scoreEndpoint,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+     body:JSON.stringify({type:'book-read',part,id,...credentials}),signal:signal||AbortSignal.timeout(18000)})
+   if(!response.ok)throw Error()
+   const result=await response.json()
+   if(result.result==='denied'||!current())throw denied
+   if(result.result!=='success'||result.role!==role||!Number.isFinite(result.expires))throw Error()
+   expires=Math.min(expires,result.expires,student?.expires??Infinity)
+   if(!current())throw denied
+   lastCheck=Date.now()
+   return result
+ }
+ const expired=()=>closeBook('Your session ended. Sign in again.')
+ function cancelScan(){version++;controller?.abort();controller=null}
+ async function scan(id,image,error){
+   cancelScan()
+   const ticket=version
+   controller=new AbortController()
+   const abort=controller
+   const timer=setTimeout(()=>abort.abort(),18000)
+   try{
+     const result=await readPart('scan',id,abort.signal)
+     if(ticket!==version||stopped)return
+     if(!result.png)throw Error()
+     image.src='data:image/png;base64,'+result.png
+   }catch(err){
+     if(ticket!==version||stopped)return
+     if(err===denied)return expired()
+     error()
+   }finally{clearTimeout(timer)}
+ }
+ try{
+   const {bank}=await readPart('index')
+   if(!bank?.rows||!bank?.links||!bank?.decks||!bank?.titles)throw Error()
+   const firstFinish=student?(await import('./activity-finishes.js?v=ra4a9489f1f44')).firstFinish:null
+   if(!current())throw denied
+   active={student,scan,current,cancelScan}
+   expiryTimer=setTimeout(expired,Math.max(0,expires-Date.now()))
+   document.addEventListener('visibilitychange',async()=>{
+     if(stopped||document.hidden)return
+     if(!current())return expired()
+     if(Date.now()-lastCheck<60000)return
+     const main=document.querySelector('main'),zoom=document.getElementById('enlarged')
+     main.hidden=true;zoom.close()
+     try{await readPart('check')}
+     catch{if(!stopped)expired()}
+     finally{main.hidden=false}
+   })
+   const pages=document.getElementById('book-pages')
+   pages.replaceWith(pages.content)
+   openBook(bank,active,firstFinish)
+ }catch(err){
+   if(!stopped)closeBook(err===denied?'Sign in again to open Concept Practice.':'The Blue Book couldn’t open. Check your connection and try again.')
+ }
+}
+enter().catch(()=>closeBook('Couldn’t check your account. Try again.'))
+function openBook(bank,access,firstFinish){
 const {titles,decks,rows,links}=bank
 const $=id=>document.getElementById(id),dialog=$('enlarged'),regular={},at={},units=['','Foundations of American Democracy','Interactions Among Branches of Government','Civil Liberties and Civil Rights','American Political Ideologies and Beliefs','Political Participation']
 const records=Object.values(decks).flat().map(id=>rows[id])
@@ -56,7 +183,7 @@ function directory(){
  $('mix').href='#'+unit+'-mix'
  $('mix').textContent='Mixed review · 20 questions'
  $('unitCount').textContent='Unit '+unit+' · '+sections+' lessons · '+total+' questions'
- $('tally').textContent=identityLabel()+' · '+completed.size+' of '+Object.keys(decks).length+' lessons completed'
+ $('tally').textContent=account?identityLabel()+' · '+completed.size+' of '+Object.keys(decks).length+' lessons completed':'Teacher preview. Answers won’t be saved.'
 }
 for(let u=1;u<=5;u++){const b=node('button','Unit '+u);b.dataset.unit=u;b.onclick=()=>location.hash='unit'+u;$('units').append(b)}
 let pageIndex=0, searchText, matches, breaks, lastSearch, lastFilter
@@ -101,6 +228,8 @@ $('pages').onkeydown=e=>{
 }
 $('page').onchange=e=>turnIndex(Number(e.target.value),e.target)
 function route(){
+ if(!owner())return
+ access.cancelScan()
  if(items&&marks===regular)flush(lesson)
  const [key,id]=location.hash.slice(1).split('/')
  if(/^unit[1-5]$/.test(key))unit=+key.slice(-1)
@@ -124,16 +253,17 @@ function route(){
 }
 
 // The previous edition's signed receipts use the original, normalized identity.
-const student=activityGuest?null:getStudentSession()
+const student=access.student
 const account=student?.token.split('.')[0]
 const completed=new Set(), touched=new Set(), stores=new Map()
-const prefix='blue-book:scans-v1:'+(account||'guest')+':'
+const prefix='blue-book:scans-v1:' + account + ':'
 let canSave=true
-function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
-function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{canSave=false}}
-function owner(){return getStudentSession()?.token.split('.')[0]===account}
-function identityLabel(){return !canSave?'This tab only':account?'Signed in':'Guest · This device only'}
+function read(key){if(!account)return null;try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function save(key,value){if(!account)return;try{localStorage.setItem(key,JSON.stringify(value))}catch{canSave=false}}
+function owner(){return access.current()}
+function identityLabel(){return !account?'Teacher preview':canSave?'Signed in':'This tab only'}
 function repaint(){
+ if(!owner())return
  if(items)return update()
  if($('home').hidden)return
  for(const link of $('lessons').children){
@@ -212,6 +342,7 @@ async function restoreLesson(key){
   repaint()
  }catch{
   stores.delete(key)
+  if(!owner())return
   if(key===lesson)$('sync').textContent='Saved on this device. Reopen this lesson to retry sync.'
  }
 }
@@ -224,13 +355,13 @@ async function flush(key){
  try{
   const result=await request(key,'save',{revision:store.revision,checkpoint})
   store.revision=result.revision
-  if(lesson===key)$('sync').textContent='Progress saved'
+  if(owner()&&lesson===key)$('sync').textContent='Progress saved'
  }catch{
   stores.delete(key)
-  if(lesson===key)$('sync').textContent='Saved on this device. Reopen this lesson to retry sync.'
+  if(owner()&&lesson===key)$('sync').textContent='Saved on this device. Reopen this lesson to retry sync.'
  }finally{
   store.writing=false
-  if(store.pending&&stores.has(key))flush(key)
+  if(owner()&&store.pending&&stores.has(key))flush(key)
  }
 }
 function record(key){
@@ -246,15 +377,16 @@ function record(key){
  if(decks[key].every(id=>marks[id]))flush(key)
  else store.timer=setTimeout(()=>flush(key),900)
 }
-window.addEventListener('pagehide',()=>stores.forEach((_,k)=>flush(k)))
+access.flushPending=()=>stores.forEach((_,k)=>flush(k))
 function update(){
  const id=items[i],count=items.filter(q=>marks[q]).length
  for(const b of $('answers').children)b.setAttribute('aria-pressed',String(marks[id]===b.textContent))
- const label=marks!==regular?'Review · Ungraded':account&&Number(lesson[0])>2?'Signed in · This device only':identityLabel()+' · Ungraded'
+ const label=!account?'Teacher preview':marks!==regular?'Review · Ungraded':account&&Number(lesson[0])>2?'Signed in · This device only':identityLabel()+' · Ungraded'
  $('status').textContent=label+' · '+count+' of '+items.length+' marked'+(completed.has(lesson)||count===items.length?' · ✓ Completed':'')
  $('next').textContent=i+1<items.length?'Turn page →':count<items.length?'First unanswered →':'Lesson index'
 }
 function show(){
+ if(!owner())return
  const id=items[i],x=rows[id];at[lesson]=i
  $('sync').textContent=''
  $('pick').value=i
@@ -269,7 +401,7 @@ function show(){
  $('answers').replaceChildren(...Array.from(x.options,a=>{
   const b=node('button',a)
   b.onclick=()=>{
-   if(!owner()){location.reload();return}
+   if(!owner()){refreshSession();return}
    marks[id]=a
    if(marks===regular){touched.add(id);record(lesson)}
    else if(account&&review.activity&&items.every(q=>marks[q]))firstFinish(account,review.activity,items.length,items.length)
@@ -278,16 +410,19 @@ function show(){
   return b
  }))
  available(false)
- scan.onload=()=>{if(scan.dataset.id===id){$('paper').style.setProperty('--width',Math.min(1050,scan.naturalWidth)+'px');available(true)}}
- scan.onerror=()=>{$('loadError').hidden=false;$('paper').hidden=true;available(false)}
+ scan.onload=()=>{if(owner()&&scan.dataset.id===id){$('scan-loading').hidden=true;$('paper').hidden=false;$('paper').style.setProperty('--width',Math.min(1050,scan.naturalWidth)+'px');available(true)}}
+ scan.onerror=()=>{if(!owner())return;$('scan-loading').hidden=true;$('loadError').hidden=false;$('paper').hidden=true;available(false)}
  scan.dataset.id=id
- scan.src='assets/blue-book/'+x.image
+ scan.removeAttribute('src')
+ $('scan-loading').hidden=false
+ $('paper').hidden=true
+ access.scan(id,scan,()=>{if(owner()&&scan.dataset.id===id)scan.onerror()})
  $('prev').disabled=i===0
  update();scrollTo(0,0)
 }
 function go(j){
  i=j;show()
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('paper').animate([{transform:'perspective(1200px) rotateY(45deg)',opacity:.45},{transform:'none',opacity:1}],{duration:340})
+ if(owner()&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('paper').animate([{transform:'perspective(1200px) rotateY(45deg)',opacity:.45},{transform:'none',opacity:1}],{duration:340})
 }
 $('reload').onclick=show
 $('pick').onchange=e=>go(Number(e.target.value))
@@ -304,12 +439,6 @@ $('zoom').onclick=$('paper').onclick=()=>{
  dialog.showModal();dialog.scrollTo(0,0)
 }
 $('close').onclick=()=>dialog.close()
-$('pool-sign-in').hidden=!!account
-$('pool-sign-in').onclick=()=>openStudentCheckIn()
-function changed(){if(!owner())location.reload()}
-window.addEventListener('apg-student-session',changed)
-window.addEventListener('storage',e=>{if(!e.key||e.key==='apg-student-session-v1')changed()})
-window.addEventListener('pageshow',changed)
 const query=new URLSearchParams(location.search)
 const practice=query.get('practice')
 const target=links[practice]||query.get('lesson')||query.get('recall')||practice
@@ -317,5 +446,7 @@ if(!location.hash){
  const initial=practice==='unit1-concept-practice'?'1-pair':Object.hasOwn(decks,target)?target:/^unit[12]-synthesis-concept-practice$/.test(practice)?practice[4]+'-mix':''
  if(initial)history.replaceState(null,'','#'+initial)
 }
-$('loading').hidden=true
-window.addEventListener('hashchange',route);route()
+$('book-gate').hidden=true
+window.addEventListener('hashchange',()=>{if(owner())route()});route()
+
+}

@@ -22,33 +22,12 @@ assert(poolHtml.includes('id="pool-sign-in"'));
 assert(fs.readFileSync('reflecting-pool.js','utf8').includes('sessionToken: identity.token'));
 // Legacy JSON is retained for historical submissions and shared consumers only.
 const lessons = JSON.parse(fs.readFileSync('pool-lessons.json', 'utf8'));
-const scans=JSON.parse(fs.readFileSync('blue-book-data.js','utf8').slice('export default '.length).trim().slice(0,-1))
-const ids=Object.values(scans.decks).flat()
-assert.equal(ids.length,452)
-assert.equal(new Set(ids).size,452)
-assert.equal(Object.keys(scans.decks).length,27)
-assert.deepEqual([...ids].sort(),Object.keys(scans.rows).sort())
-assert(!/pool-.*json|pool-score/.test(game))
-for(const l of lessons) assert.equal(scans.links[l.practice],l.id)
-for(const [key,deck] of Object.entries(scans.decks)){
- assert(deck.length)
- deck.forEach((id,index)=>{
-  const x=scans.rows[id]
-  assert.equal(x.lesson,key)
-  assert.match(x.options,/^ABCD[E]?$/)
-  assert(!Object.keys(x).some(k=>/answer|correct|key|solution/i.test(k)))
-  assert.match(x.image,/^[a-f0-9]{20}\.png$/)
-  const image=fs.readFileSync('assets/blue-book/'+x.image)
-  assert.equal(require('node:crypto').createHash('sha256').update(image).digest('hex').slice(0,20)+'.png',x.image)
-  if(x.step>1){
-    const prior=scans.rows[deck[index-1]]
-    assert.equal(x.group,prior.group)
-    assert.equal(prior.step,x.step-1)
-  }
-  if(x.step<x.length)assert.equal(scans.rows[deck[index+1]].group,x.group)
- })
-}
-console.log('Blue Book scans, lesson routes, answer-free manifest and linked order passed.')
+// Only lesson links belong in the site. The private packer validates the complete scans and group order.
+assert(!/pool-.*json|pool-score|blue-book-data|assets\/blue-book|activityGuest/.test(game))
+assert(game.includes("type:'book-read'") && poolHtml.includes('data-private-book'))
+assert(!fs.existsSync('blue-book-data.js') && !fs.existsSync('assets/blue-book'))
+assert.equal(require('node:child_process').execFileSync('git',['ls-files','--','*blue-book-data*','*assets/blue-book/*','*vault/*']).length,0)
+assert.equal(fs.readdirSync('.').filter(f=>/^unit.*-concept-practice\.html$/.test(f)).filter(f=>fs.readFileSync(f,'utf8').includes('reflecting-pool.html?practice=')).length,7)
 assert.equal(bank.filter(q=>q.category==='Cases'&&q.href?.startsWith('cases/')).length,14,'All required case descriptions are included');for(const [unit,title] of [[1,'McCulloch v. Maryland'],[1,'United States v. Lopez'],[2,'Baker v. Carr'],[2,'Shaw v. Reno']])assert(bank.some(q=>q.category==='Cases'&&q.unit===unit&&q.correct===title));
 
 for (const lesson of lessons) {

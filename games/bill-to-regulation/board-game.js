@@ -1,8 +1,8 @@
 (async()=>{'use strict';const B=window.ProcessBoard,L=window.VapeStory,J=window.VapeCase,D=window.DocketData,C=window.SectionCards,$=id=>document.getElementById(id),BONUS=new URLSearchParams(location.search).get('bonus')==='1',APG=window.parent===window;
 const label=document.createElement('p');label.setAttribute('role','status');$('playMode').after(label);
-const {activityGuest}=await import('../../activity-entry.js?v=r5efb5a21ce92');
+const {activityGuest}=await import('../../activity-entry.js?v=rbcd73d52f12e');
 const GUEST=activityGuest||new URLSearchParams(location.search).get('guest')==='1';
-const {gameProgress}=await import('../../game-progress.js?v=shared-progress-reb94e5f5903e');
+const {gameProgress}=await import('../../game-progress.js?v=shared-progress-ra98072bca5b0');
 const progress=gameProgress('red-tape',{guest:!APG||GUEST,label:APG?label:null});
 const restored=await progress.ready;
 const KEY=progress.account?'red-tape-account-v1:'+progress.account:GUEST?'fourth-branch-vape-board-guest-v1':'fourth-branch-vape-board-v1';let s={...B.initial(undefined,2),officeEdition:1,oneSorter:true,variedRun:true},rolling=false,heldPaper=null,stampHeld=false,last=0,started=false,noticeTimer,lastScroll=0,lastScrollTop=0,dirty=false,metricsSignature='',lastPulseLit=false,lastClockSecond=-1,redTapeSignature='';let sessionActive=false,resumeSave=null;try{const url=new URL(location.href),newLaunch=url.searchParams.get('launch')==='1',saved=restored??JSON.parse(localStorage.getItem(KEY)),choice=window.GameLaunch.choose(saved,sessionStorage.getItem(KEY+':active')==='1',newLaunch);if(choice.resumeNow){s=choice.saved;sessionActive=true;}else resumeSave=choice.saved;if(newLaunch){url.searchParams.delete('launch');history.replaceState(null,'',url);sessionStorage.removeItem(KEY+':active');}if(s.story.node==='problem'&&s.pendingRecap)s=s.pendingRecap.nextState;}catch{}if(s.edition!==2)s.nextEdition=2;else{s.readingVersion=1;s.cardsVersion=1;}if(s.mode==='travel'){s.pos=s.target;s.mode='gate';}if(s.queue?.after==='travel')s.queue.after='gate';

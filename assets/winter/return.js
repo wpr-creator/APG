@@ -4,7 +4,7 @@
   const link = notice?.querySelector('a');
   if (!link) return;
   if (window !== top) return;
-  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-r2abfee17c3fd');
+  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-rc2e312ced905');
   const action = document.createElement('button');
   action.type = 'button';
   const status = document.createElement('span');

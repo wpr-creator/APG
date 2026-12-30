@@ -36,3 +36,14 @@ main{max-width:1320px;margin:16px auto;width:96%;padding:13px 15px 18px;backgrou
 #source{font: bold 14px/1.5 'Courier New',monospace}
 @media(max-width:700px){#reader #paper img{max-height:none}#lessons a{display:grid;grid-template-columns:auto 1fr}#lessons small{grid-column:2;margin:0}#home .cover p{margin-bottom:6px}}
 main{box-sizing:border-box}#answers{max-width:100%}@media(max-width:360px){#answers{gap:4px}#answers button{width:37px;height:37px}main .sheet{padding:12px}}
+
+main:has(#book-gate:not([hidden])){max-width:41rem;margin-top:clamp(24px,10vh,120px)}
+#book-gate{padding:clamp(20px,5vw,48px);text-align:left}
+#book-gate h1{line-height:1.05;font-size:clamp(1.7rem,6.4vw,3rem);margin:1.2rem 0 .5rem;text-wrap:balance}
+#book-gate #loading{background:none;padding:0;margin:.5rem 0 1rem}
+#book-gate #loading:empty{display:none}
+#book-gate button{min-height:44px;margin:.4rem .5rem .25rem 0;max-width:100%}
+#book-gate #book-retry{border:0;padding-inline:0;text-decoration:underline;text-underline-offset:.2em}
+#scan-loading{display:block;padding:1rem;text-align:center}
+#book-gate #pool-sign-in{font:700 1rem/1.35 Georgia,serif;letter-spacing:normal;text-transform:none;padding:.75rem 1rem}
+#book-gate #book-retry{margin-inline-start:.25rem}
