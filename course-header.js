@@ -134,7 +134,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       menu.focus();
     }, true);
     const placeSearch = button => {
-      const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.home-lesson-menu, .preview-exit'));
+      const place = () => mobile.matches ? menu.before(button) : nav.insertBefore(button, nav.querySelector('.home-lesson-menu, .preview-exit, .school-progress, .student-account'));
       mobile.addEventListener('change', place);
       place();
     };
@@ -178,6 +178,8 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   try {
     const settings = await window.loadCourseSettings();
     const ticketOpen = typeof settings.exitQuestion === 'string' && settings.exitQuestion.trim().length > 0;
+    // The account module and course settings can finish in either order.
+    const account = nav?.querySelector('.school-progress, .student-account');
     let exit = null;
     if (ticketOpen && nav) {
       exit = document.createElement('a');
@@ -189,7 +191,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       arrow.textContent = '→';
       arrow.setAttribute('aria-hidden','true');
       exit.appendChild(arrow);
-      nav.appendChild(exit);
+      nav.insertBefore(exit, account);
     }
     if (!nav) return;
     const units = window.COURSE_DATA?.units || [];
@@ -217,7 +219,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       if (unit.synthesis?.route) links.push(unitLink(unit.number + ' Synthesis', unit.synthesis.route));
       const dropdown = groupLinks(unit.number, links, null, 'Lesson');
       dropdown.classList.add('home-lesson-menu');
-      nav.insertBefore(dropdown, exit);
+      nav.insertBefore(dropdown, exit || account);
     }
     header.querySelector('.preview-current')?.remove();
   } catch (_) { /* Static navigation remains available. */ }

@@ -4,10 +4,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 const code = fs.readFileSync(path.join(__dirname,'../course-header.js'),'utf8');
 
-async function run(settings, ok = true) {
-  const links = [];
+async function run(settings, ok = true, account = null) {
+  const links = account ? [account] : [];
   const nav = {
-    querySelector() { return null; },
+    querySelector(selector) {
+      return account && selector.includes('.' + account.className) ? account : null;
+    },
     querySelectorAll() { return []; },
     before() {},
     appendChild(link) { links.push(link); },
@@ -66,5 +68,15 @@ async function run(settings, ok = true) {
     assert.equal(options.at(-1).textContent,'Unit '+(index+1)+' Synthesis');
   }
   assert.equal(nav.at(-1).className,'preview-exit');
+  // Student check-in can finish before the shared settings request.
+  for (const className of ['school-progress', 'student-account']) {
+    const account = {className};
+    for (const exitQuestion of ['', 'Explain your choice.']) {
+      const links = await run({currentUnit:'gov-3', exitQuestion}, true, account);
+      assert.equal(links.at(-1), account);
+      assert.equal(links[0].children[0].children.at(-1), 'Unit 3');
+      if (exitQuestion) assert.equal(links[1].className, 'preview-exit');
+    }
+  }
   console.log('Exit Ticket links appear only for an open question. Closed, draft-only, and failed settings stay hidden.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
