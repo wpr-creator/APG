@@ -5,7 +5,7 @@
   const filename = location.pathname.split('/').pop() || 'index.html';
   if((/^unit[3-5]\.html$/.test(filename)&&!document.body.hasAttribute('data-unit-overview'))||/^unit[12]-reference\.html$/.test(filename)||['agenda.html','extensions.html','presidential-library.html'].includes(filename)) document.body.classList.add('course-reference-page');
   const main = document.querySelector('main,.doc-page');
-  const lessonMatch = filename.match(/^lesson-([12])-(\d)\.html$/);
+  const lessonMatch = filename.match(/^lesson-([1-5])-(\d)\.html$/);
   const reader = document.body.hasAttribute('data-library-reader');
   if(reader){const source=document.createElement('p');source.className='reader-print-source';source.textContent='Mr. Rogers · AP Government & Politics · '+new URL(location.pathname,location.origin).href;main.append(source);}
 
@@ -26,13 +26,13 @@
       try {
         const response = await fetch(new URL('pool-lessons.json?v=rcce07ab8ac40', root));
         const catalog = await response.json();
-        lessons = catalog.filter(entry => entry.id === assigned || entry.practice === assigned)
+        lessons = /^3\.[1-7]$/.test(assigned) ? [assigned] : catalog.filter(entry => entry.id === assigned || entry.practice === assigned)
           .map(entry => entry.id);
       } catch (_) { return; }
     }
     const referrer = document.referrer ? new URL(document.referrer) : null;
     const links = lessons.flatMap(lesson => {
-      if (!/^[012]\.[1-6]$/.test(lesson)) return [];
+      if (!/^(?:[012]\.[1-6]|3\.[1-7])$/.test(lesson)) return [];
       if (/^[12]\.6$/.test(lesson)) {
         const link = document.createElement('a');
         link.href = new URL('unit' + lesson[0] + '-synthesis.html', root);

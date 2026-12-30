@@ -5,7 +5,7 @@ const menus = [
   ]],
   ['Review', [
     ['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'],
-    ['Recall', 'harrison-briefing.html'], ['Retakes', 'retakes.html']
+    ['Recall', 'harrison-briefing.html']
   ]]
 ];
 const icons = {

@@ -571,7 +571,9 @@ function studentIdMap_() {
 function studentGameProgress_(body) {
   const student = verifyStudentSession_(body.sessionToken);
   const games = ['red-tape', 'room-for-discretion', 'beat-the-bench', 'rotunda', '260-days-at-work', 'harrison-recall',
-    ...Object.keys(POOL_PRACTICES).map(lesson => 'pool-' + lesson)];
+    ...Object.keys(POOL_PRACTICES).map(lesson => 'pool-' + lesson),
+    // Scan checkpoints only. No grade, completion or award rules are registered here.
+    ...['3.1','3.2','3.3','3.4','3.5','3.6','3.7','4.1','4.2','4.3','4.4','4.5','5.1','5.2','5.3','5.4','5.5'].map(lesson => 'pool-' + lesson)];
   if (!games.includes(body.game) || !['read', 'save'].includes(body.action)) {
     throw new Error('Unknown game progress request.');
   }

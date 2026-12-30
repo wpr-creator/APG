@@ -1,10 +1,10 @@
 {
-  "currentUnit": "gov-2",
+  "currentUnit": "gov-3",
   "unitUnlocks": {
     "gov-0": false,
     "gov-1": true,
     "gov-2": true,
-    "gov-3": false,
+    "gov-3": true,
     "gov-4": false,
     "gov-5": false
   },
@@ -100,19 +100,24 @@
     "bill-journey": false,
     "presidential-power": false,
     "presidential-library-u2": false,
-    "ap-u3-overview": false,
+    "ap-u3-overview": true,
     "ap-u3-documents": false,
     "ap-u3-cases": false,
     "rights-referee": false,
     "ap-u4-overview": false,
     "ap-u4-documents": false,
-    "ap-polling": false,
     "ap-u5-overview": false,
     "ap-u5-cases": false,
-    "california-ballot-2026": true,
     "u5-who-is-heard": true,
     "u2-203-concept-practice": true,
-    "u2-203-executive-practice": true
+    "u2-203-executive-practice": true,
+    "u3-301-concept-practice": true,
+    "u3-302-concept-practice": true,
+    "u3-303-concept-practice": true,
+    "u3-304-concept-practice": true,
+    "u3-305-concept-practice": true,
+    "u3-306-concept-practice": true,
+    "u3-307-concept-practice": true
   },
   "assignmentUrls": {
     "classroom": "https://classroom.google.com/",
@@ -181,11 +186,16 @@
     "rights-referee": "#rights-referee",
     "ap-u4-overview": "unit4.html",
     "ap-u4-documents": "unit4-docs.html",
-    "ap-polling": "#skills",
     "ap-u5-overview": "unit5.html",
     "ap-u5-cases": "unit5-cases.html",
-    "california-ballot-2026": "#election-2026",
-    "u5-who-is-heard": "who-is-trying-to-be-heard.html"
+    "u5-who-is-heard": "who-is-trying-to-be-heard.html",
+    "u3-301-concept-practice": "reflecting-pool.html?lesson=3.1",
+    "u3-302-concept-practice": "reflecting-pool.html?lesson=3.2",
+    "u3-303-concept-practice": "reflecting-pool.html?lesson=3.3",
+    "u3-304-concept-practice": "reflecting-pool.html?lesson=3.4",
+    "u3-305-concept-practice": "reflecting-pool.html?lesson=3.5",
+    "u3-306-concept-practice": "reflecting-pool.html?lesson=3.6",
+    "u3-307-concept-practice": "reflecting-pool.html?lesson=3.7"
   },
   "assignmentUnlockAt": {},
   "proveCaseUnlocks": {
@@ -196,10 +206,5 @@
     "earls": true,
     "miller": true
   },
-  "foundationUnlocks": {
-    "source": 3,
-    "argument": 3,
-    "language": 3
-  },
-  "currentLesson": "SYN"
+  "currentLesson": "3.1"
 }

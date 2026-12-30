@@ -197,31 +197,5 @@ window.FOUNDATIONS_DATA = {
       prompt:"Was the Constitution safe enough without a Bill of Rights, or were the Anti-Federalists right to demand one? Use one detail from the debate.",
       standards:"AP Topics 1.3 and 1.5"
     }
-  ],
-  skills: [
-    {
-      id:"source", title:"READ THE SOURCE", summary:"Find the speaker, claim, and useful evidence.",
-      levels:[
-        {title:"FIND THE CLAIM",prompt:"“Ambition must be made to counteract ambition.” What is Madison arguing?",options:["Officials should have tools to check one another.","Ambitious people should be banned from office.","Congress should control every branch."],answer:0,explain:"Madison expects ambition, so the structure channels it into checks and balances."},
-        {title:"TRANSLATE THE SENTENCE",prompt:"“The causes of faction cannot be removed.” Which translation is best?",options:["Government can eliminate disagreement.","People will continue forming competing groups.","Only political parties create conflict."],answer:1,explain:"Madison treats disagreement and group formation as unavoidable in a free society."},
-        {title:"CHOOSE THE EVIDENCE",prompt:"Which excerpt best supports the claim that government receives authority from the people?",options:["“We the People…”","“Energy in the executive…”","“Each state retains its sovereignty…”"],answer:0,explain:"“We the People” identifies the people as the source that establishes the Constitution."}
-      ]
-    },
-    {
-      id:"argument", title:"BUILD THE ARGUMENT", summary:"Make a claim, choose evidence, and explain the link.",
-      levels:[
-        {title:"CLAIM OR FACT?",prompt:"Which sentence is a defensible claim?",options:["The Constitution was signed in 1787.","Checks and balances make abuse of power less likely.","The Senate has one hundred members."],answer:1,explain:"A claim takes a position that can be supported or challenged with evidence."},
-        {title:"MATCH THE EVIDENCE",prompt:"Claim: Passing laws is intentionally difficult. Which evidence fits best?",options:["A bill must pass both chambers and survive presidential review.","The president lives in the White House.","Federal judges have life tenure."],answer:0,explain:"The multiple required steps directly demonstrate intentional difficulty."},
-        {title:"EXPLAIN THE LINK",prompt:"Evidence: The House and Senate must pass the same bill. Which reasoning is strongest?",options:["This shows bicameral agreement slows lawmaking and requires broader support.","This shows Congress has two chambers.","This proves every bill is good."],answer:0,explain:"Strong reasoning explains how the evidence supports the claim without overstating it."}
-      ]
-    },
-    {
-      id:"language", title:"USE THE LANGUAGE", summary:"Practice government vocabulary in context.",
-      levels:[
-        {title:"FEDERALISM",prompt:"Which example shows federalism?",options:["A court overturns a law.","California and the national government exercise different powers.","The president vetoes a bill."],answer:1,explain:"Federalism divides authority between national and state governments."},
-        {title:"LEGITIMACY",prompt:"Which situation most strengthens legitimacy?",options:["Officials follow a trusted constitutional process.","One leader cancels every election.","Government hides every decision."],answer:0,explain:"Legitimacy grows when people view authority and procedures as valid."},
-        {title:"DUE PROCESS",prompt:"Which example best shows due process?",options:["Government punishes someone without a hearing.","An accused person receives notice and a fair opportunity to respond.","A candidate wins an election."],answer:1,explain:"Due process requires fair procedures before government takes life, liberty, or property."}
-      ]
-    }
   ]
 };

@@ -163,6 +163,19 @@ assert.equal(call({...game, action: 'save', revision: '', checkpoint: {round: 2}
 assert.equal(call({...game, action: 'save', revision: first.revision, checkpoint: {round: 2}}).result, 'success');
 assert.equal(call({...game, action: 'read', sessionToken: renewed.token + '0'}).result, 'error');
 assert.equal(call({...game, action: 'read', game: 'rotunda'}).checkpoint, null);
+// Exercise only checkpoint storage. These additional scan sets do not grant scores.
+for (const [unit,count] of [[3,7],[4,5],[5,5]]) {
+  for(let n=1;n<=count;n++){
+    const payload={...game,game:'pool-'+unit+'.'+n};
+    const checkpoint={blueBook:{marks:{fiction:'B'}}};
+    assert.equal(call({...payload,action:'read'}).checkpoint,null);
+    const saved=call({...payload,action:'save',revision:'',checkpoint});
+    assert.equal(saved.result,'success');
+    assert.equal(call({...payload,action:'read'}).checkpoint.blueBook.marks.fiction,'B');
+    assert.equal(call({...payload,action:'save',revision:'',checkpoint:{other:true}}).result,'conflict');
+  }
+  assert.equal(call({...game,game:'pool-'+unit+'.'+(count+1),action:'read'}).result,'error');
+}
 // Exercise both routes against the in-memory Apps Script workbook only.
 const rfd = {...game, game:'room-for-discretion'};
 const B = require('../games/room-for-discretion/basics.js');

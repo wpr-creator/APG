@@ -1,5 +1,5 @@
-const amendmentEarned = import('./achievement-events.js?v=rf85c5909055d').then(m=>m.bindMilestone()).catch(()=>()=>{});
-const articlevFinish = import('./activity-finishes.js?v=ra4a9489f1f44').then(m => m.bindFinish()).catch(() => null);
+const amendmentEarned = import('./achievement-events.js?v=rae25800325e3').then(m=>m.bindMilestone()).catch(()=>()=>{});
+const articlevFinish = import('./activity-finishes.js?v=r1db4d55aad94').then(m => m.bindFinish()).catch(() => null);
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);

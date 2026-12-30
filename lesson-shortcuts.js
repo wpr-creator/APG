@@ -1,7 +1,7 @@
 (() => {
   const root = new URL('./', document.currentScript.src);
   let catalog;
-  const loadCatalog = () => catalog ??= fetch(new URL('lesson-shortcuts.json', root), {cache: 'no-cache'}).then(response => {
+  const loadCatalog = () => catalog ??= fetch(new URL('lesson-shortcuts.json?v=r31d50719c2ce', root), {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw Error('Lesson shortcuts unavailable');
     return response.json();
   }).catch(() => ({}));

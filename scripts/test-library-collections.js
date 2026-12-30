@@ -42,7 +42,7 @@ for (const id of ['amendment-filters', 'amendment-grid', 'amendment-status']) gr
 context.data = { units: [] };
 context.amendmentFilter = 'all';
 Element.prototype.addEventListener = function () {};
-vm.runInContext(source.slice(source.indexOf('  function amendmentMatches('), source.indexOf('  function renderSkills()')), context);
+vm.runInContext(source.slice(source.indexOf('  function amendmentMatches('), source.indexOf('  function renderMadison(')), context);
 for (const [filter, expected] of [['all', 27], ['rights', 10], ['voting', 7]]) {
   context.amendmentFilter = filter;
   context.renderAmendments();

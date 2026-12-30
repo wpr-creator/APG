@@ -2,10 +2,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  if (!document.documentElement?.hasAttribute?.('data-private-book')) import(new URL('assets/hamilton/visit.js?v=r0f14ec59941e', root)).catch(() => {});
+  if (!document.documentElement?.hasAttribute?.('data-private-book')) import(new URL('assets/hamilton/visit.js?v=r380b779bcdc0', root)).catch(() => {});
   // Recover interrupted student work even when the next page isn't a game.
   if(window===window.top && !document.documentElement?.hasAttribute?.('data-private-book')){
-    for(const file of ['activity-finishes.js?v=ra4a9489f1f44','achievement-events.js?v=rf85c5909055d']){
+    for(const file of ['activity-finishes.js?v=r1db4d55aad94','achievement-events.js?v=rae25800325e3']){
       import(new URL(file,root)).catch(()=>{})
     }
   }
@@ -22,7 +22,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=activity-rc2e312ced905', root))
+  import(new URL('student-check-in.js?v=activity-rc5bd3b7dec85', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
@@ -94,7 +94,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
-    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html'], ['Retakes', 'retakes.html']].map(([label, file]) => {
+    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;
@@ -162,18 +162,18 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=quick-ra9e31e68b1ae',root).href;
+  searchScript.src = new URL('course-search.js?v=quick-r736a835bb559',root).href;
   document.head.appendChild(searchScript);
   // The landing page has no resource tiles, lesson returns or reading navigation.
   if (!document.querySelector('.home-opening')) {
     const resourceScript = document.createElement('script');
-    resourceScript.src = new URL('resource-navigation.js?v=shared-1218-re22f7144f555',root).href;
+    resourceScript.src = new URL('resource-navigation.js?v=shared-1218-r9260e09a9c97',root).href;
     document.head.appendChild(resourceScript);
   }
   const routes = {'index.html':'Home','units.html':'Units','unit1.html':'Units','unit2.html':'Units','lesson-2-2.html':'Current lesson','lesson-2-1.html':'Lesson'};
   const filename = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.preview-nav a').forEach(link => {
-    if ((routes[filename] === 'Units' || /^lesson-[12]-\d\.html$/.test(filename)) && new URL(link.href,location.href).pathname.endsWith('/units.html')) link.setAttribute('aria-current','page');
+    if ((routes[filename] === 'Units' || /^(?:lesson-[1-5]-\d+|unit[1-5](?:-synthesis)?)\.html$/.test(filename)) && new URL(link.href,location.href).pathname.endsWith('/units.html')) link.setAttribute('aria-current','page');
   });
   try {
     const settings = await window.loadCourseSettings();
@@ -209,13 +209,12 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
     for (const unit of openUnits) {
       const unitNumber = unit.id.split('-').at(-1);
-      const synthesisId = unitNumber + '.6';
       const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
       for (const [id, title] of unit.lessonTitles ?? []) {
-        if (id === synthesisId || !unit.lessonResources?.[id]?.length) continue;
+        if (!unit.lessonResources?.[id]?.length) continue;
         links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));
       }
-      links.push(unitLink(unit.number + ' Synthesis', unit.synthesis?.route || 'unit' + unitNumber + '-synthesis.html'));
+      if (unit.synthesis?.route) links.push(unitLink(unit.number + ' Synthesis', unit.synthesis.route));
       const dropdown = groupLinks(unit.number, links, null, 'Lesson');
       dropdown.classList.add('home-lesson-menu');
       nav.insertBefore(dropdown, exit);

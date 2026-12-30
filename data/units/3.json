@@ -1,0 +1,265 @@
+{
+  "id": "gov-3",
+  "number": "Unit 3",
+  "title": "Civil Liberties and Civil Rights",
+  "question": "Where does government power end and individual freedom begin?",
+  "standards": "AP Unit Weight · 13–18%",
+  "synthesis": {
+    "title": "Liberty and Justice for All?",
+    "route": "unit3-synthesis.html"
+  },
+  "resources": [
+    {
+      "id": "ap-u3-overview",
+      "lesson": "UNIT 3 COURSE HUB",
+      "title": "UNIT 3 OVERVIEW",
+      "url": "unit3.html"
+    },
+    {
+      "id": "ap-u3-documents",
+      "lesson": "FOUNDATIONAL DOCUMENTS",
+      "title": "UNIT 3 DOCUMENTS",
+      "url": "unit3-docs.html"
+    },
+    {
+      "id": "ap-u3-cases",
+      "lesson": "SUPREME COURT CASES",
+      "title": "UNIT 3 CASES",
+      "url": "unit3-cases.html"
+    },
+    {
+      "id": "rights-referee",
+      "lesson": "UNIT 3 EXTENSION",
+      "title": "RIGHTS REFEREE",
+      "url": "#rights-referee"
+    }
+  ],
+  "catalog": [
+    {
+      "number": "3.1",
+      "title": "We the People, Protected",
+      "materials": [
+        {
+          "id": "u3-301-reading-1",
+          "title": "U.S. Constitution",
+          "url": "docs/constitution.html"
+        },
+        {
+          "id": "u3-301-reading-2",
+          "title": "Bill of Rights",
+          "url": "docs/bill-of-rights.html"
+        },
+        {
+          "id": "u3-301-reading-3",
+          "title": "Fourteenth Amendment",
+          "url": "docs/constitution.html#amendments"
+        },
+        {
+          "id": "u3-301-reading-4",
+          "title": "McDonald v. Chicago",
+          "url": "cases/mcdonald-v-chicago.html"
+        },
+        {
+          "id": "u3-301-concept-practice",
+          "title": "We the People, Protected Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.1"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-301-concept-practice"
+      },
+      "topics": "We the People, Protected",
+      "focus": "Civil liberties, civil rights, the Bill of Rights, and selective incorporation"
+    },
+    {
+      "number": "3.2",
+      "title": "A Wall of Separation?",
+      "materials": [
+        {
+          "id": "u3-302-reading-1",
+          "title": "Engel v. Vitale",
+          "url": "cases/engel-v-vitale.html"
+        },
+        {
+          "id": "u3-302-reading-2",
+          "title": "Wisconsin v. Yoder",
+          "url": "cases/wisconsin-v-yoder.html"
+        },
+        {
+          "id": "u3-302-concept-practice",
+          "title": "A Wall of Separation? Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.2"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-302-concept-practice"
+      },
+      "topics": "A Wall of Separation?",
+      "focus": "Establishment and free exercise of religion"
+    },
+    {
+      "number": "3.3",
+      "title": "The Price of Free Speech",
+      "materials": [
+        {
+          "id": "u3-303-reading-1",
+          "title": "Schenck v. United States",
+          "url": "cases/schenck-v-us.html"
+        },
+        {
+          "id": "u3-303-reading-2",
+          "title": "Tinker v. Des Moines",
+          "url": "cases/tinker-v-des-moines.html"
+        },
+        {
+          "id": "u3-303-reading-3",
+          "title": "New York Times Co. v. United States",
+          "url": "cases/nyt-v-us.html"
+        },
+        {
+          "id": "u3-303-concept-practice",
+          "title": "The Price of Free Speech Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.3"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-303-concept-practice"
+      },
+      "topics": "The Price of Free Speech",
+      "focus": "Freedom of speech, press, assembly, and petition"
+    },
+    {
+      "number": "3.4",
+      "title": "The Right to Bear Arms",
+      "materials": [
+        {
+          "id": "u3-304-reading-1",
+          "title": "Second Amendment",
+          "url": "docs/bill-of-rights.html"
+        },
+        {
+          "id": "u3-304-reading-2",
+          "title": "Fourteenth Amendment",
+          "url": "docs/constitution.html#amendments"
+        },
+        {
+          "id": "u3-304-reading-3",
+          "title": "McDonald v. Chicago",
+          "url": "cases/mcdonald-v-chicago.html"
+        },
+        {
+          "id": "u3-304-concept-practice",
+          "title": "The Right to Bear Arms Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.4"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-304-concept-practice"
+      },
+      "topics": "The Right to Bear Arms",
+      "focus": "The Second Amendment, public safety, and selective incorporation"
+    },
+    {
+      "number": "3.5",
+      "title": "Innocent Until Proven Guilty",
+      "materials": [
+        {
+          "id": "u3-305-reading-1",
+          "title": "Bill of Rights",
+          "url": "docs/bill-of-rights.html"
+        },
+        {
+          "id": "u3-305-reading-2",
+          "title": "Fourteenth Amendment",
+          "url": "docs/constitution.html#amendments"
+        },
+        {
+          "id": "u3-305-reading-3",
+          "title": "Gideon v. Wainwright",
+          "url": "cases/gideon-v-wainwright.html"
+        },
+        {
+          "id": "u3-305-concept-practice",
+          "title": "Innocent Until Proven Guilty Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.5"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-305-concept-practice"
+      },
+      "topics": "Innocent Until Proven Guilty",
+      "focus": "The Fourth, Fifth, Sixth, and Eighth Amendments and procedural due process"
+    },
+    {
+      "number": "3.6",
+      "title": "The Right to Be Left Alone",
+      "materials": [
+        {
+          "id": "u3-306-reading-1",
+          "title": "Bill of Rights",
+          "url": "docs/bill-of-rights.html"
+        },
+        {
+          "id": "u3-306-reading-2",
+          "title": "Fourteenth Amendment",
+          "url": "docs/constitution.html#amendments"
+        },
+        {
+          "id": "u3-306-concept-practice",
+          "title": "The Right to Be Left Alone Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.6"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-306-concept-practice"
+      },
+      "topics": "The Right to Be Left Alone",
+      "focus": "Privacy and substantive due process"
+    },
+    {
+      "number": "3.7",
+      "title": "Equal Justice Under Law",
+      "materials": [
+        {
+          "id": "u3-307-reading-1",
+          "title": "Fourteenth Amendment",
+          "url": "docs/constitution.html#amendments"
+        },
+        {
+          "id": "u3-307-reading-2",
+          "title": "Brown v. Board of Education",
+          "url": "cases/brown-v-board.html"
+        },
+        {
+          "id": "u3-307-reading-3",
+          "title": "Letter from Birmingham Jail",
+          "url": "docs/letter-birmingham-jail.html"
+        },
+        {
+          "id": "u3-307-concept-practice",
+          "title": "Equal Justice Under Law Concept Practice",
+          "category": "concept-practice",
+          "group": "Practice",
+          "url": "reflecting-pool.html?lesson=3.7"
+        }
+      ],
+      "shortcuts": {
+        "Concept Practice": "u3-307-concept-practice"
+      },
+      "topics": "Equal Justice Under Law",
+      "focus": "Equal protection, social movements, government responses, and affirmative action"
+    }
+  ]
+}

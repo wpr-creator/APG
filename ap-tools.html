@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>if (/^#(?:tab-)?skills$/i.test(location.hash)) location.replace('review.html');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AP Exam Lab — Mr. Rogers</title>
@@ -24,13 +25,12 @@
   <meta name="twitter:image:alt" content="Mr. Rogers AP Government & Politics at The O’Farrell High School, illustrated with the U.S. Capitol." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <link rel="stylesheet" href="styles-base.css?v=20261102-shared-layout-r24ead842676e">
-  <link rel="stylesheet" href="styles-skills.css?v=20260926-editorial-typography-ra75c991b4207">
   <link rel="stylesheet" href="styles-gov-theme.css?v=20261102-shared-layout-r2d68a8e6e243">
 <link rel="stylesheet" href="course-shell.css?v=20260926-editorial-typography-rb0ddae0de7df">
 <script src="course-shell.js?v=20261102-universal-r47cefd1e9fbc" defer></script>
-<link rel="stylesheet" href="styles-design-system.css?v=20261113-complete-rc4e791b7b723">
-<script src="course-data.js?v=rfc32c1ad4c8f" defer></script><link rel="stylesheet" href="course-header.css?v=r62e06e1eb9b1"><script src="course-header.js?v=rd701047a9c0f" defer></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="course-arrows.css?v=rfae563380420"><script src="course-arrows.js?v=r8d39f54c70de" defer></script><script defer data-apg-revision="0c2aec2d281a" src="page-update.js?v=r81ac9c1273e9"></script></head>
-<body>
+<link rel="stylesheet" href="styles-design-system.css?v=20261113-complete-r6f9b5967e160">
+<script src="course-data.js?v=r69b1b8e6ec44" defer></script><link rel="stylesheet" href="course-header.css?v=r09963e3d5a3d"><script src="course-header.js?v=rb180fb2e3f7e" defer></script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=20261102" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="course-arrows.css?v=rfae563380420"><script src="course-arrows.js?v=r8d39f54c70de" defer></script><link rel="stylesheet" href="handbill.css?v=r6538ee76896f"><script defer src="assets/illustrations/compose.js?v=r34ddb884c370"></script><script defer data-apg-revision="1cdad9f88cae" src="page-update.js?v=r81ac9c1273e9"></script></head>
+<body data-handbill="course">
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="preview-header" data-static-course-header>
@@ -43,7 +43,7 @@
     </details>
     <details class="course-nav-dropdown">
       <summary><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14"></path></svg>Review</summary>
-      <div class="course-nav-options"><a href="review.html">Review home</a><a href="reflecting-pool.html">Concept Practice</a><a href="harrison-briefing.html">Recall</a><a href="retakes.html">Retakes</a></div>
+      <div class="course-nav-options"><a href="review.html">Review home</a><a href="reflecting-pool.html">Concept Practice</a><a href="harrison-briefing.html">Recall</a></div>
     </details>
     <a href="rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>ROTUNDA</a>
     </nav>
@@ -61,6 +61,8 @@
 
     <!-- ═══════════════════ HOME TAB ═══════════════════ -->
     <div id="tab-home">
+      <div class="papers"><h1>AP Exam Lab</h1><div class="studyLinks"><a href="unit1-reference.html#examguide">Exam guide</a><a href="unit2-frq-self-score.html">Free-response practice</a><a href="landmark-cases.html">Landmark cases</a><a href="foundational-documents.html">Foundational documents</a></div></div>
+      <div hidden inert>
 
       <!-- Hero Banner -->
       <div class="hero card">
@@ -184,6 +186,7 @@
         </div>
       </div>
 
+    </div>
     </div>
     <!-- end home tab -->
 
@@ -786,220 +789,6 @@
       </div>
     </div>
 
-    <!-- ═══════════════════ SKILL BUILDERS TAB ═══════════════════ -->
-    <div id="tab-skills">
-      <div class="skills-zone">
-
-        <!-- Student ID Gate -->
-        <div class="skills-id-gate" id="skills-id-gate">
-          <div class="skills-id-gate-icon">👋</div>
-          <div class="skills-id-gate-title">FIRST, WHO ARE YOU?</div>
-          <div class="skills-id-gate-sub">Select your period and name so your teacher can see your progress.</div>
-          <div class="skills-id-row">
-            <select class="skills-id-select" id="skills-period-select">
-              <option value="">Select your period...</option>
-            </select>
-            <select class="skills-id-select" id="skills-name-select" disabled>
-              <option value="">Select your name...</option>
-            </select>
-          </div>
-          <button class="skills-id-btn" id="skills-id-btn" disabled onclick="skillsConfirmIdentity()">
-            LET'S GO →
-          </button>
-          <div style="margin-top:14px;">
-            <button onclick="skillsTeacherPreview()" style="background:none;border:none;color:var(--skill-teal);font-size:12px;cursor:pointer;text-decoration:underline;">
-              I'm the teacher — preview mode
-            </button>
-          </div>
-        </div>
-
-        <!-- Welcome bar (shown after ID confirmed) -->
-        <div class="skills-id-welcome" id="skills-id-welcome">
-          <span id="skills-id-welcome-text"></span>
-          <button class="skills-id-change-btn" onclick="skillsChangeIdentity()">change</button>
-        </div>
-
-        <!-- Activity grid (hidden until ID confirmed) -->
-        <div id="skills-content-area" style="display:none">
-
-        <div class="skills-hero">
-          <div class="skills-hero-label">FOUNDATIONAL SKILLS</div>
-          <div class="skills-hero-title">SKILL BUILDERS</div>
-          <div class="skills-hero-sub">Practice the reading, analysis, and writing skills used throughout the course.</div>
-        </div>
-
-        <!-- Activity selection menu -->
-        <div class="skills-activity-grid" id="skills-menu">
-          <div class="skills-activity-card cer" id="skills-card-cer" onclick="skillsOpenActivity('cer')">
-            <span class="skills-activity-icon">🔍</span>
-            <div class="skills-activity-title">CLAIM, EVIDENCE &amp; REASONING</div>
-            <div class="skills-activity-desc">Tell the difference between facts, opinions, claims, and evidence using real Gov content.</div>
-            <div class="skills-activity-levels" id="skills-dots-cer">
-              <div class="skills-level-dot l1">1</div>
-              <div class="skills-level-dot l2">2</div>
-              <div class="skills-level-dot l3">3</div>
-            </div>
-          </div>
-
-          <div class="skills-activity-card vocab" id="skills-card-vocab" onclick="skillsOpenActivity('vocab')">
-            <span class="skills-activity-icon">📖</span>
-            <div class="skills-activity-title">ACADEMIC VOCABULARY IN CONTEXT</div>
-            <div class="skills-activity-desc">Figure out what challenging academic words mean using only the sentences around them — no dictionary.</div>
-            <div class="skills-activity-levels" id="skills-dots-vocab">
-              <div class="skills-level-dot l1">1</div>
-              <div class="skills-level-dot l2">2</div>
-              <div class="skills-level-dot l3">3</div>
-            </div>
-          </div>
-
-          <div class="skills-activity-card closereading" id="skills-card-closereading" onclick="skillsOpenActivity('closereading')">
-            <span class="skills-activity-icon">📄</span>
-            <div class="skills-activity-title">CLOSE READING (AVID)</div>
-            <div class="skills-activity-desc">Read real political documents, speeches, and legal texts the way AVID teaches — three passes, margin notes, and markup.</div>
-            <div class="skills-activity-levels" id="skills-dots-closereading">
-              <div class="skills-level-dot l1">1</div>
-              <div class="skills-level-dot l2">2</div>
-              <div class="skills-level-dot l3">3</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Activity detail area -->
-        <div class="skills-detail-area" id="skills-detail-area">
-          <button class="skills-back-btn" onclick="skillsBackToMenu()">← Back to Activities</button>
-
-          <div class="skills-level-tabs" id="skills-level-tabs"></div>
-
-          <!-- LEARN IT -->
-          <div class="skills-learn-panel" id="skills-learn-panel">
-            <div class="skills-learn-header">
-              <span class="skills-learn-header-icon">💡</span>
-              <span class="skills-learn-header-text" id="skills-learn-title">Learn It</span>
-            </div>
-            <div class="skills-learn-body" id="skills-learn-body"></div>
-          </div>
-
-          <!-- TRY IT TOGETHER -->
-          <div class="skills-guided-panel" id="skills-guided-panel">
-            <div class="skills-guided-header">
-              <span class="skills-learn-header-icon">🤝</span>
-              <span class="skills-guided-header-text">Guided Practice</span>
-            </div>
-            <div class="skills-guided-body" id="skills-guided-body"></div>
-          </div>
-
-          <!-- YOUR TURN -->
-          <div class="skills-practice-panel" id="skills-practice-panel">
-            <div class="skills-practice-header">
-              <span class="skills-practice-header-text">Your Turn</span>
-              <span class="skills-score-badge" id="skills-score-badge">0 / 0</span>
-            </div>
-            <div class="skills-practice-body">
-              <div class="skills-progress-bar"><div class="skills-progress-fill" id="skills-progress-fill" style="width:0%"></div></div>
-              <div class="skills-q-counter" id="skills-q-counter">Question 1 of 10</div>
-              <div class="skills-q-instruction" id="skills-q-instruction"></div>
-              <div class="skills-q-passage" id="skills-q-passage"></div>
-              <div class="skills-choice-row" id="skills-choice-row"></div>
-              <div class="skills-feedback" id="skills-feedback"></div>
-              <button class="skills-next-btn" id="skills-next-btn" onclick="skillsNextQuestion()">NEXT →</button>
-              <div class="skills-next-lock-bar" id="skills-next-lock-bar">
-                <div class="skills-next-lock-fill" id="skills-next-lock-fill"></div>
-              </div>
-
-              <div class="skills-apply-panel" id="skills-apply-panel">
-                <div class="skills-apply-header">
-                  <span class="skills-learn-header-icon">✍️</span>
-                  <span class="skills-apply-header-text">APPLY IT</span>
-                </div>
-                <div class="skills-apply-body" id="skills-apply-body"></div>
-              </div>
-
-              <div class="skills-results" id="skills-results">
-                <div class="skills-results-emoji" id="skills-results-emoji">🎉</div>
-                <div class="skills-results-score" id="skills-results-score">8 / 10</div>
-                <div class="skills-results-msg" id="skills-results-msg"></div>
-                <div class="skills-results-btns">
-                  <button class="skills-results-btn retry" onclick="skillsRetryLevel()">Try Again</button>
-                  <button class="skills-results-btn next-level" id="skills-next-level-btn" onclick="skillsNextLevel()">Next Level →</button>
-                  <button class="skills-results-btn menu" onclick="skillsBackToMenu()">Back to Menu</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CLOSE READING (AVID) -->
-        <div class="skills-closereading-panel" id="skills-closereading-panel">
-          <div class="cr-passage-header">
-            <div class="cr-passage-counter" id="cr-passage-counter">Passage 1 of 5</div>
-            <div class="cr-passage-title" id="cr-passage-title"></div>
-            <div class="cr-passage-source" id="cr-passage-source"></div>
-          </div>
-
-          <div class="cr-pass-tabs" id="cr-pass-tabs">
-            <div class="cr-pass-tab" id="cr-pass-tab-1" onclick="closeReadingSetPass(1)">
-              <span class="cr-pass-num">1</span> FIRST READ <span class="cr-pass-sub">— gist</span>
-            </div>
-            <div class="cr-pass-tab" id="cr-pass-tab-2" onclick="closeReadingSetPass(2)">
-              <span class="cr-pass-num">2</span> SECOND READ <span class="cr-pass-sub">— structure</span>
-            </div>
-            <div class="cr-pass-tab" id="cr-pass-tab-3" onclick="closeReadingSetPass(3)">
-              <span class="cr-pass-num">3</span> THIRD READ <span class="cr-pass-sub">— craft</span>
-            </div>
-          </div>
-
-          <div class="cr-pass-instruction" id="cr-pass-instruction"></div>
-
-          <div class="cr-legend" id="cr-legend">
-            <span class="cr-legend-item"><span class="cr-swatch yellow"></span> Key ideas (Read 1)</span>
-            <span class="cr-legend-item"><span class="cr-swatch blue"></span> Structure (Read 2)</span>
-            <span class="cr-legend-item"><span class="cr-swatch pink"></span> Craft (Read 3)</span>
-            <button class="cr-simplify-btn" id="cr-simplify-btn" onclick="closeReadingToggleSimplify()">🔍 SIMPLIFY TEXT</button>
-          </div>
-
-          <div class="cr-simplify-box" id="cr-simplify-box">
-            <div class="cr-simplify-label">PLAIN ENGLISH — for reference while you read the real passage below</div>
-            <div class="cr-simplify-body" id="cr-simplify-body"></div>
-          </div>
-
-          <div class="cr-passage-text" id="cr-passage-text"></div>
-
-          <div class="cr-chunk-notes-panel" id="cr-chunk-notes-panel"></div>
-
-          <div class="cr-note-box">
-            <label class="cr-note-label" id="cr-note-label">Reflection</label>
-            <textarea class="cr-note-input" id="cr-note-input" rows="3" placeholder="Type your response here..." oninput="closeReadingSaveNote(this.value)"></textarea>
-          </div>
-
-          <div class="cr-nav-row">
-            <button class="cr-nav-btn secondary" id="cr-back-pass-btn" onclick="closeReadingBackPass()" style="display:none">← Back</button>
-            <button class="cr-nav-btn primary" id="cr-next-pass-btn" onclick="closeReadingNextPass()">NEXT →</button>
-          </div>
-
-          <div class="cr-model-panel" id="cr-model-panel">
-            <div class="cr-model-header">📋 MODEL ANNOTATION — compare to your own</div>
-            <div class="cr-model-body" id="cr-model-body"></div>
-            <button class="cr-nav-btn primary" id="cr-continue-after-model-btn" onclick="closeReadingContinueAfterModel()">CONTINUE →</button>
-          </div>
-
-          <div class="cr-results" id="cr-results">
-            <div class="skills-results-emoji">📚</div>
-            <div class="skills-results-score" id="cr-results-score">5 / 5 passages complete</div>
-            <div class="skills-results-msg" id="cr-results-msg">Nice work close reading this level.</div>
-            <div class="skills-results-btns">
-              <button class="skills-results-btn retry" onclick="closeReadingRetryLevel()">Try Again</button>
-              <button class="skills-results-btn next-level" id="cr-next-level-btn" onclick="closeReadingNextLevel()">Next Level →</button>
-              <button class="skills-results-btn menu" onclick="skillsBackToMenu()">Back to Menu</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-        </div><!-- /skills-content-area -->
-
-      </div><!-- /skills-zone -->
-    </div>
-
     <!-- ═══════════════════ EXIT TICKET TAB ═══════════════════ -->
     <div id="tab-exit">
       <div class="exit-page">
@@ -1208,10 +997,8 @@
 
 
   <script src="glossary-data.js?v=20261119-executive-terms-rc413c8642083"></script>
-  <script src="data-core.js?v=self-only-r082b43b150f1"></script>
+  <script src="data-core.js?v=self-only-rdd1f9ad6cf0c"></script>
   <script src="data-content.js?v=r56b03b51b264"></script>
-  <script src="data-skills.js?v=20261113-copy-cleanup-ra155b545620f"></script>
-  <script src="app-skills.js?v=r016077a5cbf1"></script>
   <script src="data-extra.js?v=r5c389a13cbbb"></script>
   <script src="index-app.js?v=self-only-r80291621dd85"></script>
 
@@ -1310,5 +1097,6 @@
   </script>
   <script src="calendar-engine.js?v=r47924b7ad709"></script>
 
-</body>
+
+<template data-story="0" data-route="" data-title="AP Exam Lab"><div class="hb-story" data-id="0" data-layout="center"><div class="folio"><h1 class="heading" style="aspect-ratio:1000/218"><span class="plain-name">AP Exam Lab</span><svg aria-hidden="true" class="woodcut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 218" width="1000" height="218" stroke-linejoin="round" stroke-linecap="round"><defs><pattern width="5" height="5" patternUnits="userSpaceOnUse" id="c0-h"><path d="M-1 1L1-1M0 5L5 0M4 6L6 4" stroke="#191917" stroke-width="1.25"/></pattern><pattern width="4" height="4" patternUnits="userSpaceOnUse" id="c0-d"><path d="M0 1H4" stroke="#191917" stroke-width=".95"/></pattern><pattern width="5" height="5" patternUnits="userSpaceOnUse" id="c0-w"><path d="M0 0L5 5" stroke="#fff" stroke-width="1.3"/></pattern><pattern width="5" height="5" patternUnits="userSpaceOnUse" id="c0-f"><circle cx="1" cy="1" r=".75" fill="#191917"/></pattern></defs><defs></defs><text x="0" y="0" font-size="100" font-family="Press" font-weight="400" font-style="normal" font-kerning="none" letter-spacing="0" style="font-variant-ligatures:none;text-transform:none" transform="translate(6.987041036717063 181) scale(2.0086393088552916 1.827706635622817)" fill="#191917">AP</text><text x="0" y="0" font-size="100" font-family="Press" font-weight="400" font-style="normal" font-kerning="none" letter-spacing="0" style="font-variant-ligatures:none;text-transform:none" transform="translate(219.69965870307166 180) scale(2.1843003412969284 1.7694994179278232)" fill="#191917">EXAM</text><g transform="translate(362.55290102389074 134) rotate(0) scale(0.62 0.62)"><path d="M-30-98Q-30-68-4-53Q-31-27-28-7H28Q30-27 5-53Q31-71 30-98Z" fill="#fcfaf4" stroke="#191917" stroke-width="2.5"/><path d="M-21-81H21L0-55ZM-23-11L0-30L23-11Z" fill="#af211c" stroke="none" stroke-width="1.6"/><path d="M0-58V-25" fill="none" stroke="#af211c" stroke-width="1.3"/><path d="M-39 -104h78v7h-78Z" fill="#191917" stroke="none" stroke-width="1.6"/><path d="M-39 -8h78v8h-78Z" fill="#191917" stroke="none" stroke-width="1.6"/><path d="M-34-99V-5M34-99V-5" fill="none" stroke="#191917" stroke-width="3"/></g><text x="0" y="0" font-size="100" font-family="Book" font-weight="620" font-style="italic" font-kerning="none" letter-spacing="0" style="font-variant-ligatures:none;text-transform:none" transform="translate(720.5992260917634 149) scale(1.4040906578220012 1.5104895104895104)" fill="#af211c">Lab</text></svg></h1><span class="detail">An hourglass sits exactly in the space occupied by the X in Exam.</span></div></div></template></body>
 </html>

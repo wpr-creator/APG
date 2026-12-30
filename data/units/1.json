@@ -1,0 +1,690 @@
+{
+  "id": "gov-1",
+  "number": "Unit 1",
+  "title": "Foundations of American Democracy",
+  "question": "How did the Constitution shape democracy—and what did it leave unresolved?",
+  "standards": "AP Unit Weight · 15–22%",
+  "lessons": [
+    [
+      "Principles of American Democracy",
+      "Where does legitimate power come from?",
+      "AP Topic 1.1",
+      "Connect natural rights, popular sovereignty, republicanism, and the social contract.",
+      "Use a founding principle to explain a government action"
+    ],
+    [
+      "Articles and the Convention",
+      "Why did the first national government fail?",
+      "AP Topics 1.2–1.5",
+      "Compare the Articles of Confederation with the Constitution and the compromises made in Philadelphia.",
+      "Explain how one constitutional compromise solved a political problem"
+    ],
+    [
+      "Federalism",
+      "Who should decide: the nation or the states?",
+      "AP Topics 1.7–1.9",
+      "Trace the constitutional basis and changing balance of national and state power.",
+      "Apply federalism to a contemporary policy dispute"
+    ],
+    [
+      "Separation of Powers",
+      "How can government control itself?",
+      "AP Topic 1.6",
+      "Use checks and balances to examine conflict and cooperation among institutions.",
+      "Identify and explain one constitutional check"
+    ],
+    [
+      "Political Culture",
+      "Which values shape American government?",
+      "AP Topic 1.1",
+      "Examine liberty, equality, individualism, democracy, and rule of law.",
+      "Connect a political value to a constitutional choice"
+    ]
+  ],
+  "resources": [
+    {
+      "id": "u1-101-concept-practice",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "1.1 The Founding Promise Concept Practice",
+      "note": "PRACTICE · IMMEDIATE FEEDBACK",
+      "category": "guided-notes",
+      "url": "reflecting-pool.html?practice=unit1-founding-promise-concept-practice"
+    },
+    {
+      "id": "u1-102-concept-practice",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "1.2 Democracy, Filtered Concept Practice",
+      "note": "PRACTICE · IMMEDIATE FEEDBACK",
+      "category": "guided-notes",
+      "url": "reflecting-pool.html?practice=unit1-democracy-filtered-concept-practice"
+    },
+    {
+      "id": "u1-103-105-concept-practice",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "1.3 The History Lesson Concept Practice",
+      "note": "PRACTICE · IMMEDIATE FEEDBACK",
+      "category": "guided-notes",
+      "url": "unit1-history-concept-practice.html"
+    },
+    {
+      "id": "u1-16-concept-practice",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "1.4 Ambition Checks Ambition Concept Practice",
+      "note": "PRACTICE · IMMEDIATE FEEDBACK",
+      "category": "guided-notes",
+      "url": "unit1-topic-16-concept-practice.html"
+    },
+    {
+      "id": "u1-17-19-concept-practice",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "1.5 …but a composition of both. Concept Practice",
+      "note": "PRACTICE · IMMEDIATE FEEDBACK",
+      "category": "guided-notes",
+      "url": "unit1-topic-17-19-concept-practice.html"
+    },
+    {
+      "id": "u1-synthesis-study-map",
+      "lesson": "Unit 1 Synthesis",
+      "title": "Synthesis Study Map",
+      "note": "PDF",
+      "category": "reading",
+      "url": "https://drive.google.com/file/d/1hvNm5tbLl3n02iNv78DmRnDSBnue7IMX/view"
+    },
+    {
+      "id": "u1-synthesis-slides",
+      "lesson": "Unit 1 Synthesis",
+      "title": "Synthesis Slides",
+      "category": "slides",
+      "url": "https://slides.com/westonrogers/apg-u1-syn-foundations"
+    },
+    {
+      "id": "u1-synthesis-practice",
+      "lesson": "Unit 1 Synthesis",
+      "title": "Concept Practice",
+      "note": "20 mixed questions · Ungraded",
+      "category": "concept-practice",
+      "url": "reflecting-pool.html?practice=unit1-synthesis-concept-practice"
+    },
+    {
+      "id": "u1-syn-frq-rubric",
+      "lesson": "Unit 1 Synthesis",
+      "title": "Unit 1 FRQ Rubric",
+      "note": "Constitutional amendments · Education · Federalism",
+      "category": "reading",
+      "url": "unit1-frq-self-score.html"
+    },
+    {
+      "id": "u1-practice-frqs",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "CONSTITUTIONAL AMENDMENTS",
+      "note": "CONCEPT APPLICATION · SELF-SCORING",
+      "category": "guided-notes",
+      "url": "unit1-frq-self-score.html#amendments"
+    },
+    {
+      "id": "u1-education-frq",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "THE FEDERAL ROLE IN EDUCATION",
+      "note": "ARGUMENT ESSAY · SELF-SCORING",
+      "category": "guided-notes",
+      "url": "unit1-frq-self-score.html#education"
+    },
+    {
+      "id": "u1-federalism-frq",
+      "lesson": "CONCEPT PRACTICE",
+      "title": "FEDERALISM'S DESIGN",
+      "note": "ARGUMENT ESSAY · SELF-SCORING",
+      "category": "guided-notes",
+      "url": "unit1-frq-self-score.html#federalism"
+    },
+    {
+      "id": "u1-105-guided-notes",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "1.5 COURSE NOTES",
+      "note": "COURSE NOTES",
+      "category": "guided-notes",
+      "url": "https://docs.google.com/document/d/1IY5uFpgcX44exOioGEW4v9htJZGOkj87WntMy735lwY/edit?usp=sharing"
+    },
+    {
+      "id": "u1-105-slides",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "1.5 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "https://slides.com/westonrogers/apg-15-but-a-composition-of-both"
+    },
+    {
+      "id": "u1-105-federalist-39",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "FEDERALIST NO. 39",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/federalist-39.html"
+    },
+    {
+      "id": "u1-105-federalism-clauses",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "THE CONSTITUTIONAL BOUNDARY",
+      "note": "ARTICLE I · ARTICLE VI · TENTH AMENDMENT",
+      "category": "reading",
+      "url": "docs/federalism-clauses.html"
+    },
+    {
+      "id": "u1-105-division-of-powers",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "DIVISION OF POWERS",
+      "note": "TEXTBOOK DIAGRAM · NATIONAL · CONCURRENT · STATE",
+      "category": "reading",
+      "url": "division-of-powers.html"
+    },
+    {
+      "id": "u1-105-mcculloch",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "MCCULLOCH v. MARYLAND",
+      "note": "REQUIRED CASE · NATIONAL POWER",
+      "category": "reading",
+      "visualType": "scotus-case",
+      "url": "cases/mcculloch-v-maryland.html"
+    },
+    {
+      "id": "u1-105-lopez",
+      "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+      "title": "UNITED STATES v. LOPEZ",
+      "note": "REQUIRED CASE · LIMITS ON NATIONAL POWER",
+      "category": "reading",
+      "visualType": "scotus-case",
+      "url": "cases/us-v-lopez.html"
+    },
+    {
+      "id": "u1-104-guided-notes",
+      "lesson": "1.4 — AMBITION CHECKS AMBITION",
+      "title": "1.4 COURSE NOTES",
+      "note": "COURSE NOTES",
+      "category": "guided-notes",
+      "url": "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c"
+    },
+    {
+      "id": "u1-104-slides",
+      "lesson": "1.4 — AMBITION CHECKS AMBITION",
+      "title": "1.4 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "https://slides.com/westonrogers/apg-14-ambition-checks-ambition"
+    },
+    {
+      "id": "u1-104-changing-constitution",
+      "lesson": "1.4 — AMBITION CHECKS AMBITION",
+      "title": "ARTICLE V EXPLAINED",
+      "note": "INTERACTIVE ACTIVITY",
+      "category": "guided-notes",
+      "url": "changing-the-constitution.html"
+    },
+    {
+      "id": "u1-104-federalist-51",
+      "lesson": "1.4 — AMBITION CHECKS AMBITION",
+      "title": "FEDERALIST NO. 51",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/federalist-51.html"
+    },
+    {
+      "id": "u1-103-history-lesson",
+      "lesson": "1.3 — THE HISTORY LESSON",
+      "title": "THE HISTORY LESSON",
+      "note": "INTERACTIVE LESSON",
+      "category": "assignment",
+      "url": "history-lesson.html"
+    },
+    {
+      "id": "u1-103-guided-notes",
+      "lesson": "1.3 — THE HISTORY LESSON",
+      "title": "1.3 COURSE NOTES",
+      "note": "COURSE NOTES",
+      "category": "guided-notes",
+      "url": "https://docs.google.com/document/d/1zQTQgg852JUmoB1uvhUK9JC4G8Z-wM90IRSutxl4QUs/edit?tab=t.0#heading=h.5rj5ikozzn3j"
+    },
+    {
+      "id": "u1-103-slides",
+      "lesson": "1.3 — THE HISTORY LESSON",
+      "title": "1.3 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "https://slides.com/westonrogers/apg-13-the-history-lesson"
+    },
+    {
+      "id": "u1-103-articles",
+      "lesson": "1.3 — THE HISTORY LESSON",
+      "title": "ARTICLES OF CONFEDERATION",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/articles-of-confederation.html"
+    },
+    {
+      "id": "u1-103-constitution",
+      "lesson": "1.3 — THE HISTORY LESSON",
+      "title": "UNITED STATES CONSTITUTION",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/constitution.html"
+    },
+    {
+      "id": "u1-102-democracy-filtered",
+      "lesson": "1.2 — DEMOCRACY, FILTERED",
+      "title": "DEMOCRACY, FILTERED",
+      "note": "ASSIGNMENT · INTERACTIVE LESSON",
+      "url": "democracy-filtered.html"
+    },
+    {
+      "id": "u1-102-guided-notes",
+      "lesson": "1.2 — DEMOCRACY, FILTERED",
+      "title": "1.2 COURSE NOTES",
+      "note": "COURSE NOTES",
+      "url": "https://docs.google.com/document/d/1Aq_lAJypODHhX0IUcOTzjL4Olp8jVyIF95c-evf_6vs/edit?usp=sharing"
+    },
+    {
+      "id": "u1-102-slides",
+      "lesson": "1.2 — DEMOCRACY, FILTERED",
+      "title": "1.2 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "https://slides.com/westonrogers/apg-12-democracy-filtered"
+    },
+    {
+      "id": "u1-102-federalist-10",
+      "lesson": "1.2 — DEMOCRACY, FILTERED",
+      "title": "FEDERALIST NO. 10",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/federalist-10.html"
+    },
+    {
+      "id": "u1-102-brutus-1",
+      "lesson": "1.2 — DEMOCRACY, FILTERED",
+      "title": "BRUTUS NO. 1",
+      "note": "READ THE TEXT",
+      "category": "reading",
+      "visualType": "foundational-text",
+      "url": "docs/brutus-1.html"
+    },
+    {
+      "id": "u1-101-guided-notes",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "1.1 COURSE NOTES",
+      "note": "COURSE NOTES",
+      "url": "https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit?usp=sharing"
+    },
+    {
+      "id": "u1-101-slides",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "1.1 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "https://slides.com/westonrogers/apg-11-the-founding-promise"
+    },
+    {
+      "id": "u1-101-democratic-ideals-review",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "DEMOCRATIC IDEALS REVIEW",
+      "note": "INTERACTIVE REVIEW",
+      "url": "founding-ideals-review.html"
+    },
+    {
+      "id": "u1-101-declaration",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "DECLARATION OF INDEPENDENCE",
+      "note": "READ THE TEXT",
+      "visualType": "foundational-text",
+      "url": "docs/declaration-of-independence.html"
+    },
+    {
+      "id": "u1-101-preamble",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "PREAMBLE TO THE CONSTITUTION",
+      "note": "READ THE TEXT",
+      "visualType": "foundational-text",
+      "url": "docs/constitution-preamble.html"
+    },
+    {
+      "id": "u1-101-gettysburg",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "GETTYSBURG ADDRESS",
+      "note": "READ THE TEXT",
+      "visualType": "foundational-text",
+      "url": "docs/gettysburg-address.html"
+    },
+    {
+      "id": "u1-101-declaration-annotation",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "DECLARATION ANNOTATION",
+      "note": "ASSIGNMENT",
+      "url": "https://docs.google.com/document/d/1mo5aAq_GjYzHbtitMIpRZPDsaUxx3Fvbg-jzP_i5JEU/edit?tab=t.0"
+    },
+    {
+      "id": "u1-101-gettysburg-redux",
+      "lesson": "1.1 — THE FOUNDING PROMISE",
+      "title": "GETTYSBURG REDUX",
+      "note": "PROJECT",
+      "url": "https://docs.google.com/document/d/124osPO5NyPwIFD2SI5m4Lf9iAJffpMUndl-8gOKrUug/edit?tab=t.0"
+    }
+  ],
+  "synthesis": {
+    "title": "Foundations",
+    "route": "unit1-synthesis.html"
+  },
+  "catalog": [
+    {
+      "number": "1.1",
+      "title": "The Founding Promise",
+      "materials": [
+        {
+          "id": "u1-101-guided-notes",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "1.1 COURSE NOTES",
+          "note": "COURSE NOTES",
+          "url": "https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit?usp=sharing"
+        },
+        {
+          "id": "u1-101-slides",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "1.1 LESSON SLIDES",
+          "note": "SLIDE REVIEW",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-11-the-founding-promise"
+        },
+        {
+          "id": "u1-101-democratic-ideals-review",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "DEMOCRATIC IDEALS REVIEW",
+          "note": "INTERACTIVE REVIEW",
+          "url": "founding-ideals-review.html"
+        },
+        {
+          "id": "u1-101-declaration",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "DECLARATION OF INDEPENDENCE",
+          "note": "READ THE TEXT",
+          "visualType": "foundational-text",
+          "url": "docs/declaration-of-independence.html"
+        },
+        {
+          "id": "u1-101-preamble",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "PREAMBLE TO THE CONSTITUTION",
+          "note": "READ THE TEXT",
+          "visualType": "foundational-text",
+          "url": "docs/constitution-preamble.html"
+        },
+        {
+          "id": "u1-101-gettysburg",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "GETTYSBURG ADDRESS",
+          "note": "READ THE TEXT",
+          "visualType": "foundational-text",
+          "url": "docs/gettysburg-address.html"
+        },
+        {
+          "id": "u1-101-declaration-annotation",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "DECLARATION ANNOTATION",
+          "note": "ASSIGNMENT",
+          "url": "https://docs.google.com/document/d/1mo5aAq_GjYzHbtitMIpRZPDsaUxx3Fvbg-jzP_i5JEU/edit?tab=t.0"
+        },
+        {
+          "id": "u1-101-gettysburg-redux",
+          "lesson": "1.1 — THE FOUNDING PROMISE",
+          "title": "GETTYSBURG REDUX",
+          "note": "PROJECT",
+          "url": "https://docs.google.com/document/d/124osPO5NyPwIFD2SI5m4Lf9iAJffpMUndl-8gOKrUug/edit?tab=t.0"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u1-101-guided-notes",
+        "Slides": "u1-101-slides",
+        "Concept Practice": "u1-101-concept-practice"
+      },
+      "essential": {
+        "question": "How do founding texts express democratic ideals?",
+        "source": "https://docs.google.com/document/d/1miD29ZfEz4ag8IvzqMLRSo9DRrfT2ItyPBD5pFr3AR0/edit"
+      }
+    },
+    {
+      "number": "1.2",
+      "title": "Democracy, Filtered",
+      "materials": [
+        {
+          "id": "u1-102-democracy-filtered",
+          "lesson": "1.2 — DEMOCRACY, FILTERED",
+          "title": "DEMOCRACY, FILTERED",
+          "note": "ASSIGNMENT · INTERACTIVE LESSON",
+          "url": "democracy-filtered.html"
+        },
+        {
+          "id": "u1-102-guided-notes",
+          "lesson": "1.2 — DEMOCRACY, FILTERED",
+          "title": "1.2 COURSE NOTES",
+          "note": "COURSE NOTES",
+          "url": "https://docs.google.com/document/d/1Aq_lAJypODHhX0IUcOTzjL4Olp8jVyIF95c-evf_6vs/edit?usp=sharing"
+        },
+        {
+          "id": "u1-102-slides",
+          "lesson": "1.2 — DEMOCRACY, FILTERED",
+          "title": "1.2 LESSON SLIDES",
+          "note": "SLIDE REVIEW",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-12-democracy-filtered"
+        },
+        {
+          "id": "u1-102-federalist-10",
+          "lesson": "1.2 — DEMOCRACY, FILTERED",
+          "title": "FEDERALIST NO. 10",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/federalist-10.html"
+        },
+        {
+          "id": "u1-102-brutus-1",
+          "lesson": "1.2 — DEMOCRACY, FILTERED",
+          "title": "BRUTUS NO. 1",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/brutus-1.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u1-102-guided-notes",
+        "Slides": "u1-102-slides",
+        "Concept Practice": "u1-102-concept-practice"
+      },
+      "essential": {
+        "question": "How does representative democracy decide whose voices matter?",
+        "source": "https://docs.google.com/document/d/1Aq_lAJypODHhX0IUcOTzjL4Olp8jVyIF95c-evf_6vs/edit"
+      }
+    },
+    {
+      "number": "1.3",
+      "title": "The History Lesson",
+      "materials": [
+        {
+          "id": "u1-103-history-lesson",
+          "lesson": "1.3 — THE HISTORY LESSON",
+          "title": "THE HISTORY LESSON",
+          "note": "INTERACTIVE LESSON",
+          "category": "assignment",
+          "url": "history-lesson.html"
+        },
+        {
+          "id": "u1-103-guided-notes",
+          "lesson": "1.3 — THE HISTORY LESSON",
+          "title": "1.3 COURSE NOTES",
+          "note": "COURSE NOTES",
+          "category": "guided-notes",
+          "url": "https://docs.google.com/document/d/1zQTQgg852JUmoB1uvhUK9JC4G8Z-wM90IRSutxl4QUs/edit?tab=t.0#heading=h.5rj5ikozzn3j"
+        },
+        {
+          "id": "u1-103-slides",
+          "lesson": "1.3 — THE HISTORY LESSON",
+          "title": "1.3 LESSON SLIDES",
+          "note": "SLIDE REVIEW",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-13-the-history-lesson"
+        },
+        {
+          "id": "u1-103-articles",
+          "lesson": "1.3 — THE HISTORY LESSON",
+          "title": "ARTICLES OF CONFEDERATION",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/articles-of-confederation.html"
+        },
+        {
+          "id": "u1-103-constitution",
+          "lesson": "1.3 — THE HISTORY LESSON",
+          "title": "UNITED STATES CONSTITUTION",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/constitution.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u1-103-guided-notes",
+        "Slides": "u1-103-slides",
+        "Concept Practice": "u1-103-105-concept-practice"
+      },
+      "essential": {
+        "question": "How did the United States replace a weak national government without creating another tyranny?",
+        "source": "https://docs.google.com/document/d/1zQTQgg852JUmoB1uvhUK9JC4G8Z-wM90IRSutxl4QUs/edit"
+      }
+    },
+    {
+      "number": "1.4",
+      "title": "Ambition Checks Ambition",
+      "materials": [
+        {
+          "id": "u1-104-guided-notes",
+          "lesson": "1.4 — AMBITION CHECKS AMBITION",
+          "title": "1.4 COURSE NOTES",
+          "note": "COURSE NOTES",
+          "category": "guided-notes",
+          "url": "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit?tab=t.0#heading=h.9ydiq983ft3c"
+        },
+        {
+          "id": "u1-104-slides",
+          "lesson": "1.4 — AMBITION CHECKS AMBITION",
+          "title": "1.4 LESSON SLIDES",
+          "note": "SLIDE REVIEW",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-14-ambition-checks-ambition"
+        },
+        {
+          "id": "u1-104-changing-constitution",
+          "lesson": "1.4 — AMBITION CHECKS AMBITION",
+          "title": "ARTICLE V EXPLAINED",
+          "note": "INTERACTIVE ACTIVITY",
+          "category": "guided-notes",
+          "url": "changing-the-constitution.html"
+        },
+        {
+          "id": "u1-104-federalist-51",
+          "lesson": "1.4 — AMBITION CHECKS AMBITION",
+          "title": "FEDERALIST NO. 51",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/federalist-51.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u1-104-guided-notes",
+        "Slides": "u1-104-slides",
+        "Concept Practice": "u1-16-concept-practice"
+      },
+      "essential": {
+        "question": "How does constitutional friction prevent tyranny?",
+        "source": "https://docs.google.com/document/d/1CVG72iOlvr0ruEF0qR5exUA79S7AkepZXXi6xkloRpI/edit"
+      }
+    },
+    {
+      "number": "1.5",
+      "title": "…but a composition of both.",
+      "materials": [
+        {
+          "id": "u1-105-guided-notes",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "1.5 COURSE NOTES",
+          "note": "COURSE NOTES",
+          "category": "guided-notes",
+          "url": "https://docs.google.com/document/d/1IY5uFpgcX44exOioGEW4v9htJZGOkj87WntMy735lwY/edit?usp=sharing"
+        },
+        {
+          "id": "u1-105-slides",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "1.5 LESSON SLIDES",
+          "note": "SLIDE REVIEW",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-15-but-a-composition-of-both"
+        },
+        {
+          "id": "u1-105-federalist-39",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "FEDERALIST NO. 39",
+          "note": "READ THE TEXT",
+          "category": "reading",
+          "visualType": "foundational-text",
+          "url": "docs/federalist-39.html"
+        },
+        {
+          "id": "u1-105-federalism-clauses",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "THE CONSTITUTIONAL BOUNDARY",
+          "note": "ARTICLE I · ARTICLE VI · TENTH AMENDMENT",
+          "category": "reading",
+          "url": "docs/federalism-clauses.html"
+        },
+        {
+          "id": "u1-105-division-of-powers",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "DIVISION OF POWERS",
+          "note": "TEXTBOOK DIAGRAM · NATIONAL · CONCURRENT · STATE",
+          "category": "reading",
+          "url": "division-of-powers.html"
+        },
+        {
+          "id": "u1-105-mcculloch",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "MCCULLOCH v. MARYLAND",
+          "note": "REQUIRED CASE · NATIONAL POWER",
+          "category": "reading",
+          "visualType": "scotus-case",
+          "url": "cases/mcculloch-v-maryland.html"
+        },
+        {
+          "id": "u1-105-lopez",
+          "lesson": "1.5 — ...BUT A COMPOSITION OF BOTH.",
+          "title": "UNITED STATES v. LOPEZ",
+          "note": "REQUIRED CASE · LIMITS ON NATIONAL POWER",
+          "category": "reading",
+          "visualType": "scotus-case",
+          "url": "cases/us-v-lopez.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u1-105-guided-notes",
+        "Slides": "u1-105-slides",
+        "Concept Practice": "u1-17-19-concept-practice"
+      },
+      "essential": {
+        "question": "What is federalism, and how is government power divided?",
+        "source": "https://docs.google.com/document/d/1IY5uFpgcX44exOioGEW4v9htJZGOkj87WntMy735lwY/edit"
+      }
+    }
+  ]
+}

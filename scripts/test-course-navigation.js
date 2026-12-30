@@ -66,7 +66,7 @@ runShell({ readingPage: true });
 const html = fs.readFileSync(path.join(root, "course-tools.html"), "utf8");
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert(!/home-dashboard|home-exit-ticket|data-view="agenda"/.test(html));
-assert(!/JOIN CODE|VYJN37|9RN33E|wxe36xms/.test(home));
+assert(!/JOIN CODE|\b[1-9][AB]:\s*[A-Z0-9]{6,10}\b/i.test(home));
 const tiles = ["Test Corrections", "Google Classroom", "AP Classroom"].map(text => home.indexOf(text));
 assert(tiles.every((position, i) => position >= 0 && (!i || position > tiles[i - 1])));
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
@@ -83,7 +83,7 @@ function entry(hash) {
 }
 assert.equal(entry("#semester-notice"), undefined);
 assert.equal(entry("#words"), "https://example.org/APG/course-tools.html#words");
-const routeSource = app.slice(app.indexOf("  function route()"), app.indexOf("  function unitState("));
+const routeSource = 'const document={getElementById:()=>null};\n' + app.slice(app.indexOf("  const activityData ="), app.indexOf("  function unitState("));
 for (const [hash, target] of [["#semester-notice", "index.html#semester-notice"], ["#obsolete", "index.html"], ["#home", "index.html"]]) {
   let destination;
   const location = { hash, search: "", href: "https://example.org/APG/course-tools.html" + hash,
@@ -91,8 +91,8 @@ for (const [hash, target] of [["#semester-notice", "index.html#semester-notice"]
   vm.runInNewContext(routeSource + "\nroute();", { URL, location, data: {units: []} });
   assert.equal(destination.href, "https://example.org/APG/" + target);
 }
-for (const unit of ['1','2']) for (let n = 1; n<=6; n++) {
-  const expected = n===6 ? 'unit'+unit+'-synthesis.html' : 'lesson-'+unit+'-'+n+'.html';
+for (const unit of ['1','2','3']) for (let n = 1; n<=(unit==='3'?7:6); n++) {
+  const expected = unit!=='3' && n===6 ? 'unit'+unit+'-synthesis.html' : 'lesson-'+unit+'-'+n+'.html';
   for (const lesson of ['lesson-'+unit+'.0'+n,'lesson-'+unit+'.'+n,...(n===6 ? [] : ['lesson-u'+unit+'-'+unit+'0'+n+'-guided-notes'])]) {
     const suffix='?lesson='+lesson+'#gov-'+unit;
     assert.equal(entry(suffix),'https://example.org/APG/'+expected);

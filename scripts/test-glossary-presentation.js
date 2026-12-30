@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
-const render=app.slice(app.indexOf('  function renderWords() {'),app.indexOf('  function renderElection2026() {'));
+const render=app.slice(app.indexOf('  function renderWords() {'),app.indexOf('  function renderPresidents() {'));
 const definition=app.slice(app.indexOf('  function glossaryDefinition(word) {'),app.indexOf('  const unit2BranchGroups'));
 class Element {
  constructor(){this.children=[];this.attrs={};this.textContent='';this.parts={h3:{textContent:''},p:{textContent:''}};}

@@ -1,4 +1,4 @@
-import {getStudentSession,openStudentCheckIn,scoreEndpoint,bookTeacherPass} from './student-check-in.js?v=activity-rc2e312ced905'
+import {getStudentSession,openStudentCheckIn,scoreEndpoint,bookTeacherPass} from './student-check-in.js?v=activity-rc5bd3b7dec85'
 
 const gate = document.getElementById('book-gate')
 const statusLine = document.getElementById('loading')
@@ -106,7 +106,7 @@ async function enter(){
  try{
    const {bank}=await readPart('index')
    if(!bank?.rows||!bank?.links||!bank?.decks||!bank?.titles)throw Error()
-   const firstFinish=student?(await import('./activity-finishes.js?v=ra4a9489f1f44')).firstFinish:null
+   const firstFinish=student?(await import('./activity-finishes.js?v=r1db4d55aad94')).firstFinish:null
    if(!current())throw denied
    active={student,scan,current,cancelScan}
    expiryTimer=setTimeout(expired,Math.max(0,expires-Date.now()))
@@ -313,7 +313,7 @@ async function request(key,action,fields={}){
 // Read only the open unit, one request at a time. A return visit never
 // requires reopening each finished lesson to recover its receipt.
 async function restoreUnit(number){
- if(!account||number>2)return
+ if(!account)return
  for(const key of Object.keys(decks)){
   if(unit!==number||$('home').hidden||!owner())return
   if(+key[0]===number&&!completed.has(key))await restoreLesson(key)
@@ -322,7 +322,7 @@ async function restoreUnit(number){
 // Add the new marks alongside the existing checkpoint. Never replace an
 // unseen revision, submit scan letters to the old grader or invent a score.
 async function restoreLesson(key){
- if(!account||Number(key[0])>2||stores.has(key)||!owner())return
+ if(!account||stores.has(key)||!owner())return
  const store={pending:false,loading:true}
  stores.set(key,store)
  try{
@@ -367,7 +367,7 @@ async function flush(key){
 function record(key){
  if(decks[key].every(id=>marks[id]))completed.add(key)
  save(prefix+key,snapshot(key))
- if(!account||Number(key[0])>2)return
+ if(!account)return
  if(!stores.has(key))restoreLesson(key)
  const store=stores.get(key)
  if(!store)return
@@ -381,7 +381,7 @@ access.flushPending=()=>stores.forEach((_,k)=>flush(k))
 function update(){
  const id=items[i],count=items.filter(q=>marks[q]).length
  for(const b of $('answers').children)b.setAttribute('aria-pressed',String(marks[id]===b.textContent))
- const label=!account?'Teacher preview':marks!==regular?'Review · Ungraded':account&&Number(lesson[0])>2?'Signed in · This device only':identityLabel()+' · Ungraded'
+ const label=!account?'Teacher preview':marks!==regular?'Review · Ungraded':identityLabel()+' · Ungraded'
  $('status').textContent=label+' · '+count+' of '+items.length+' marked'+(completed.has(lesson)||count===items.length?' · ✓ Completed':'')
  $('next').textContent=i+1<items.length?'Turn page →':count<items.length?'First unanswered →':'Lesson index'
 }

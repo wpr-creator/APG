@@ -4,7 +4,7 @@
   const link = notice?.querySelector('a');
   if (!link) return;
   if (window !== top) return;
-  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-rc2e312ced905');
+  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-rc5bd3b7dec85');
   const action = document.createElement('button');
   action.type = 'button';
   const status = document.createElement('span');
@@ -100,7 +100,7 @@
     modal.showModal();
     timeout = setTimeout(unavailable, 12000);
     try {
-      const scene = await import('./globe.js?v=shake1-r3b822d370854');
+      const scene = await import('./globe.js?v=shake1-r182d8eee36a9');
       if (frame === current && modal.open) frame.srcdoc = scene.default;
     } catch {
       if (frame === current) unavailable();

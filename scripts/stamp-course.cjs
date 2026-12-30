@@ -24,7 +24,7 @@ function stamp(file, source) {
     if (!tracked.has(target) || target===file) return url;
     if (target.endsWith('.json')) {
       // Only immutable public catalogs. Leave settings and live data on their existing freshness policy.
-      if (!/^(?:rotunda-(?:data|archive)|harrison-recall|pool-(?:lessons|quick-recall)|lesson-essential-questions|assets\/presidents\/president-facts)\.json$/.test(target)) return url;
+      if (!/^(?:rotunda-(?:data|archive)|harrison-recall|pool-(?:lessons|quick-recall)|lesson-essential-questions|search-index|lesson-shortcuts|assets\/presidents\/president-facts)\.json$/.test(target)) return url;
       return parts[1]+'?v=r'+hash(fs.readFileSync(target));
     }
     // Keep direct links and nested imports on one cache key.

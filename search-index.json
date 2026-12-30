@@ -660,6 +660,318 @@
     "releaseControlled": true
   },
   {
+    "type": "Lesson",
+    "title": "3.1 · We the People, Protected",
+    "url": "lesson-3-1.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.1 · Bill of Rights",
+    "url": "docs/bill-of-rights.html",
+    "detail": "We the People, Protected",
+    "resourceId": "u3-301-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.1",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.1 · U.S. Constitution",
+    "url": "docs/constitution.html",
+    "detail": "We the People, Protected",
+    "resourceId": "u3-301-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.1",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.1 · Fourteenth Amendment",
+    "url": "docs/constitution.html#amendments",
+    "detail": "We the People, Protected",
+    "resourceId": "u3-301-reading-3",
+    "unitId": "gov-3",
+    "lesson": "3.1",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.1 · McDonald v. Chicago",
+    "url": "cases/mcdonald-v-chicago.html",
+    "detail": "We the People, Protected",
+    "resourceId": "u3-301-reading-4",
+    "unitId": "gov-3",
+    "lesson": "3.1",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.1 · We the People, Protected Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.1",
+    "detail": "We the People, Protected · Practice",
+    "resourceId": "u3-301-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.1",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.2 · A Wall of Separation?",
+    "url": "lesson-3-2.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.2 · Engel v. Vitale",
+    "url": "cases/engel-v-vitale.html",
+    "detail": "A Wall of Separation?",
+    "resourceId": "u3-302-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.2",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.2 · Wisconsin v. Yoder",
+    "url": "cases/wisconsin-v-yoder.html",
+    "detail": "A Wall of Separation?",
+    "resourceId": "u3-302-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.2",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.2 · A Wall of Separation? Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.2",
+    "detail": "A Wall of Separation? · Practice",
+    "resourceId": "u3-302-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.2",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.3 · The Price of Free Speech",
+    "url": "lesson-3-3.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.3 · Schenck v. United States",
+    "url": "cases/schenck-v-us.html",
+    "detail": "The Price of Free Speech",
+    "resourceId": "u3-303-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.3",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.3 · Tinker v. Des Moines",
+    "url": "cases/tinker-v-des-moines.html",
+    "detail": "The Price of Free Speech",
+    "resourceId": "u3-303-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.3",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.3 · New York Times Co. v. United States",
+    "url": "cases/nyt-v-us.html",
+    "detail": "The Price of Free Speech",
+    "resourceId": "u3-303-reading-3",
+    "unitId": "gov-3",
+    "lesson": "3.3",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.3 · The Price of Free Speech Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.3",
+    "detail": "The Price of Free Speech · Practice",
+    "resourceId": "u3-303-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.3",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.4 · The Right to Bear Arms",
+    "url": "lesson-3-4.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.4 · Second Amendment",
+    "url": "docs/bill-of-rights.html",
+    "detail": "The Right to Bear Arms",
+    "resourceId": "u3-304-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.4",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.4 · Fourteenth Amendment",
+    "url": "docs/constitution.html#amendments",
+    "detail": "The Right to Bear Arms",
+    "resourceId": "u3-304-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.4",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.4 · McDonald v. Chicago",
+    "url": "cases/mcdonald-v-chicago.html",
+    "detail": "The Right to Bear Arms",
+    "resourceId": "u3-304-reading-3",
+    "unitId": "gov-3",
+    "lesson": "3.4",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.4 · The Right to Bear Arms Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.4",
+    "detail": "The Right to Bear Arms · Practice",
+    "resourceId": "u3-304-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.4",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.5 · Innocent Until Proven Guilty",
+    "url": "lesson-3-5.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.5 · Bill of Rights",
+    "url": "docs/bill-of-rights.html",
+    "detail": "Innocent Until Proven Guilty",
+    "resourceId": "u3-305-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.5",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.5 · Fourteenth Amendment",
+    "url": "docs/constitution.html#amendments",
+    "detail": "Innocent Until Proven Guilty",
+    "resourceId": "u3-305-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.5",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.5 · Gideon v. Wainwright",
+    "url": "cases/gideon-v-wainwright.html",
+    "detail": "Innocent Until Proven Guilty",
+    "resourceId": "u3-305-reading-3",
+    "unitId": "gov-3",
+    "lesson": "3.5",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.5 · Innocent Until Proven Guilty Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.5",
+    "detail": "Innocent Until Proven Guilty · Practice",
+    "resourceId": "u3-305-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.5",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.6 · The Right to Be Left Alone",
+    "url": "lesson-3-6.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.6 · Bill of Rights",
+    "url": "docs/bill-of-rights.html",
+    "detail": "The Right to Be Left Alone",
+    "resourceId": "u3-306-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.6 · Fourteenth Amendment",
+    "url": "docs/constitution.html#amendments",
+    "detail": "The Right to Be Left Alone",
+    "resourceId": "u3-306-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.6",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.6 · The Right to Be Left Alone Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.6",
+    "detail": "The Right to Be Left Alone · Practice",
+    "resourceId": "u3-306-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.6",
+    "releaseControlled": true
+  },
+  {
+    "type": "Lesson",
+    "title": "3.7 · Equal Justice Under Law",
+    "url": "lesson-3-7.html",
+    "detail": ""
+  },
+  {
+    "type": "Resource",
+    "title": "3.7 · Fourteenth Amendment",
+    "url": "docs/constitution.html#amendments",
+    "detail": "Equal Justice Under Law",
+    "resourceId": "u3-307-reading-1",
+    "unitId": "gov-3",
+    "lesson": "3.7",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.7 · Brown v. Board of Education",
+    "url": "cases/brown-v-board.html",
+    "detail": "Equal Justice Under Law",
+    "resourceId": "u3-307-reading-2",
+    "unitId": "gov-3",
+    "lesson": "3.7",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.7 · Letter from Birmingham Jail",
+    "url": "docs/letter-birmingham-jail.html",
+    "detail": "Equal Justice Under Law",
+    "resourceId": "u3-307-reading-3",
+    "unitId": "gov-3",
+    "lesson": "3.7",
+    "releaseControlled": false
+  },
+  {
+    "type": "Resource",
+    "title": "3.7 · Equal Justice Under Law Concept Practice",
+    "url": "reflecting-pool.html?lesson=3.7",
+    "detail": "Equal Justice Under Law · Practice",
+    "resourceId": "u3-307-concept-practice",
+    "unitId": "gov-3",
+    "lesson": "3.7",
+    "releaseControlled": true
+  },
+  {
     "type": "Page",
     "title": "Unit 1 Synthesis · Foundations",
     "url": "unit1-synthesis.html",
@@ -796,6 +1108,12 @@
     "resourceId": "u2-syn-beat-the-bench",
     "unitId": "gov-2",
     "releaseControlled": false
+  },
+  {
+    "type": "Page",
+    "title": "Unit 3 Synthesis · Liberty and Justice for All?",
+    "url": "unit3-synthesis.html",
+    "detail": "Where does government power end and individual freedom begin?"
   },
   {
     "type": "Case",

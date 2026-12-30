@@ -344,9 +344,10 @@ export async function mountStudentCheckIn(nav) {
   window.addEventListener('online', checkAvailability);
   const revisit = () => {
     if (!available) void checkAvailability();
-    if (!privateBook && !checking && Date.now() - lastCheck > 60000) verify();
+    if (!document.hidden && !privateBook && !checking && !getStudentSession() && Date.now() - lastCheck > 60000) verify();
     refresh();
   };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) revisit(); });
   window.addEventListener('focus', revisit);
   window.addEventListener('pageshow', revisit);
   nav.append(direct);

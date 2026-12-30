@@ -1,4 +1,4 @@
-import {getStudentSession} from './student-check-in.js?v=activity-rc2e312ced905';
+import {getStudentSession} from './student-check-in.js?v=activity-rc5bd3b7dec85';
 
 // Only the signed-in student's own school service response belongs in selectors.
 export async function fetchCourseRoster() {

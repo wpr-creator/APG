@@ -12,7 +12,7 @@ import layout from '../planning/overhaul/pilot.11ty.js';
 const output = await mkdtemp(join(tmpdir(), 'apg-winter-preview-'));
 const files = execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean);
 const internal = /^(?:\.|scripts\/|planning\/|integrations\/|package(?:-lock)?\.json$)/;
-const privateSource = /\.(?:md|gs|template|test\.cjs)$/i;
+const privateSource = /\.(?:md|gs|inc|template|test\.cjs)$/i;
 for (const file of files) {
   if (internal.test(file) || privateSource.test(file)) continue;
   const target = join(output, file);

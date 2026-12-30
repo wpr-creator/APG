@@ -1,4 +1,4 @@
-import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity-rc2e312ced905'
+import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity-rc5bd3b7dec85'
 
 let cancelHoliday, popup, expiry, version=0
 function stop(){
@@ -33,9 +33,12 @@ async function visit(){
     await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}))
   }
   if(!current()||document.hidden)return
-  if(!token&&!document.querySelector('.home-opening'))return
-  try {
-    const {dispatch}=await import('../norad/dispatch.js?v=receipts-ra880595fa2ec')
+  const home = Boolean(document.querySelector('.home-opening'))
+  const seasonal = Date.now() >= Date.parse('2026-12-24T00:00:00-08:00') && Date.now() < Date.parse('2026-12-26T00:00:00-08:00')
+  if(!token && !(home && seasonal))return
+  // Returning owners can still open Santa at home all year.
+  if(home || seasonal) try {
+    const {dispatch}=await import('../norad/dispatch.js?v=receipts-r50a961d12e65')
     if(!current())return
     const holiday=dispatch(token,send,current,start)
     cancelHoliday=holiday.cancel
@@ -47,8 +50,14 @@ async function visit(){
   for(const family of ['madison','hamilton']){
     if(!available())return
     try{
+      // Only cache a confirmed empty response, per account and tab. Home always refreshes.
+      const cooldown='apg-empty:'+family+':'+token.split('.')[0]
+      if(!home)try{if(Date.now()-Number(sessionStorage.getItem(cooldown))<60000)continue}catch{}
       const offer=await send(family+'-new')
-      if(!offer?.key||!offer.editions?.length)continue
+      if(!offer?.key||!offer.editions?.length){
+        if(offer && !offer.key)try{sessionStorage.setItem(cooldown,String(Date.now()))}catch{}
+        continue
+      }
       if(!available())return
       const {celebrate}=await import('./reveal.js?v=receipts-rec965245d70a')
       if(!available())return

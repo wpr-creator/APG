@@ -1,4 +1,4 @@
-const checksEarned = import('./achievement-events.js?v=rf85c5909055d').then(m=>m.bindMilestone()).catch(()=>()=>{});
+const checksEarned = import('./achievement-events.js?v=rae25800325e3').then(m=>m.bindMilestone()).catch(()=>()=>{});
 (() => {
   const $ = id => document.getElementById(id);
   const branches = {

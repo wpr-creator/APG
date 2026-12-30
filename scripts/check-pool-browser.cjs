@@ -79,6 +79,16 @@ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCA
   const last=calls.filter(x=>x.action==='save').at(-1).checkpoint
   assert(last.blueBook.completed&&last.session.saved&&last.attemptKey==='old')
   assert.equal(Object.keys(last.blueBook.marks).length,7)
+  for(const key of ['3.1','3.6','3.7','4.5','5.5']){
+    const start=calls.length
+    await p.goto(base+'reflecting-pool.html?lesson='+key)
+    await scan(bank.decks[key][0])
+    await p.click('#answers button:first-child')
+    await p.waitForFunction(()=>document.querySelector('#sync').textContent==='Progress saved')
+    const actions=calls.slice(start).filter(x=>x.game==='pool-'+key)
+    assert(actions.some(x=>x.action==='read'))
+    assert(actions.some(x=>x.action==='save'&&x.checkpoint.blueBook.marks[bank.decks[key][0]]))
+  }
   assert(!calls.some(x=>x.type==='pool-score'||x.type==='activity-finish'))
   assert.deepEqual(errors,[])
   console.log('Protected entry, 27 sample lessons, 5 mixes, search, zoom, completed checkpoint and score isolation passed.')

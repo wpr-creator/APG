@@ -1,0 +1,58 @@
+{
+  "id": "gov-4",
+  "number": "Unit 4",
+  "title": "American Political Ideologies and Beliefs",
+  "question": "How do political beliefs shape public policy?",
+  "standards": "AP Unit Weight · 10–15%",
+  "lessons": [
+    [
+      "American Political Culture",
+      "Which values do Americans share and contest?",
+      "AP Topics 4.1–4.2",
+      "Examine core values and tensions within American political culture.",
+      "Use evidence to describe a political-value conflict"
+    ],
+    [
+      "Political Socialization",
+      "How do people develop political beliefs?",
+      "AP Topics 4.3–4.4",
+      "Analyze the influence of family, school, peers, events, and media.",
+      "Explain one source of a political attitude"
+    ],
+    [
+      "Public Opinion and Polling",
+      "How can we know what the public believes?",
+      "AP Topics 4.5–4.6",
+      "Evaluate samples, question wording, margins of error, and polling claims.",
+      "Judge whether a poll supports its headline"
+    ],
+    [
+      "Ideology",
+      "How do liberals and conservatives view government differently?",
+      "AP Topics 4.7–4.9",
+      "Compare ideological approaches to economic and social policy.",
+      "Predict a policy position using ideological reasoning"
+    ],
+    [
+      "Economic Policy",
+      "How do beliefs shape fiscal and monetary choices?",
+      "AP Topics 4.10–4.13",
+      "Connect ideology to taxation, spending, regulation, and the Federal Reserve.",
+      "Defend a policy choice using an ideological principle"
+    ]
+  ],
+  "resources": [
+    {
+      "id": "ap-u4-overview",
+      "lesson": "UNIT 4 COURSE HUB",
+      "title": "UNIT 4 OVERVIEW",
+      "url": "unit4.html"
+    },
+    {
+      "id": "ap-u4-documents",
+      "lesson": "FOUNDATIONAL DOCUMENTS",
+      "title": "UNIT 4 DOCUMENTS",
+      "url": "unit4-docs.html"
+    }
+  ]
+}

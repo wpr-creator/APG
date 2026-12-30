@@ -1,0 +1,47 @@
+{
+  "app.js": [
+    "shared/navigation/bootstrap.js.inc",
+    "shared/search/terms.js.inc",
+    "shared/navigation/routes.js.inc",
+    "units/overview.js.inc",
+    "shared/search/glossary.js.inc",
+    "documents/library.js.inc",
+    "activities/debates.js.inc",
+    "activities/rights.js.inc",
+    "activities/branches.js.inc",
+    "activities/founding.js.inc",
+    "shared/search/dialog.js.inc",
+    "activities/exit-ticket.js.inc",
+    "shared/navigation/settings-panel.js.inc",
+    "shared/navigation/events.js.inc"
+  ],
+  "course-tools.html": [
+    "shared/navigation/tools-start.html.inc",
+    "activities/exit-ticket.html.inc",
+    "activities/units.html.inc",
+    "activities/unit-detail.html.inc",
+    "activities/foundations.html.inc",
+    "activities/presidents.html.inc",
+    "activities/words.html.inc",
+    "activities/madison.html.inc",
+    "activities/constitution-explorer.html.inc",
+    "activities/founding-power.html.inc",
+    "activities/rights-referee.html.inc",
+    "activities/presidential-power.html.inc",
+    "activities/bill-journey.html.inc",
+    "activities/federalism-map.html.inc",
+    "shared/navigation/tools-end.html.inc"
+  ],
+  "styles.css": [
+    "shared/styles/base.css.inc",
+    "shared/styles/cover.css.inc",
+    "shared/styles/resources.css.inc",
+    "shared/styles/lessons.css.inc"
+  ],
+  "student-check-in.js": [
+    "shared/accounts/session.js.inc",
+    "shared/accounts/sign-in.js.inc",
+    "shared/accounts/google.js.inc",
+    "shared/accounts/menu.js.inc"
+  ]
+}

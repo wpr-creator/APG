@@ -4,13 +4,12 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   const data = window.COURSE_DATA;
   const glossaryUnits = window.APG_GLOSSARY_UNITS || [];
   const foundations = window.FOUNDATIONS_DATA;
-  const explorerSituations = window.CONSTITUTION_EXPLORER_DATA;
-  const rightsCases = window.RIGHTS_REFEREE_DATA;
-  const electionData = window.ELECTION_2026_DATA;
-  const presidentialPowerCases = window.PRESIDENTIAL_POWER_DATA;
-  const billJourneyData = window.BILL_JOURNEY_DATA;
-  const federalismMapData = window.FEDERALISM_MAP_DATA;
-  const foundingPowerIdeas = window.FOUNDING_POWER_DATA;
+  let explorerSituations;
+  let rightsCases;
+  let presidentialPowerCases;
+  let billJourneyData;
+  let federalismMapData;
+  let foundingPowerIdeas;
   const views = Array.from(document.querySelectorAll("[data-view]"));
   const nav = document.getElementById("site-nav");
   const menuButton = document.querySelector(".menu-button");
@@ -152,15 +151,15 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   };
 
   // Build a tool only on first use. Keep its DOM and work across hash navigation.
+
   const initialized = new Set();
   const setup = new Map([
-    ["words", renderWords], ["skills", renderSkills],
+    ["words", renderWords],
     ["foundations", () => { renderDocuments(); renderRequiredCases(); renderAmendments(); }],
     ["presidents", loadPresidentFacts], ["madison", renderMadison],
     ["constitution-explorer", renderExplorer], ["rights-referee", renderRightsReferee],
     ["presidential-power", renderPresidentialPower], ["bill-journey", renderBillJourney],
     ["federalism-map", renderFederalismMap], ["founding-power", renderFoundingPower],
-    ["election-2026", renderElection2026]
   ]);
 
   function showView(name) {
@@ -183,16 +182,28 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     }
   }
 
-  function route() {
+  const activityData = {
+    "constitution-explorer": async () => { await import("./constitution-explorer-data.js?v=r9f3945401388"); explorerSituations = window.CONSTITUTION_EXPLORER_DATA; },
+    "rights-referee": async () => { await import("./rights-referee-data.js?v=r4c3e19b6d890"); rightsCases = window.RIGHTS_REFEREE_DATA; },
+    "presidential-power": async () => { await import("./presidential-power-data.js?v=r9251557b563a"); presidentialPowerCases = window.PRESIDENTIAL_POWER_DATA; },
+    "bill-journey": async () => { await import("./bill-journey-data.js?v=r373558ae06d1"); billJourneyData = window.BILL_JOURNEY_DATA; },
+    "federalism-map": async () => { await import("./federalism-map-data.js?v=r5a836bedd115"); federalismMapData = window.FEDERALISM_MAP_DATA; },
+    "founding-power": async () => { await import("./founding-power-data.js?v=r93506d55f701"); foundingPowerIdeas = window.FOUNDING_POWER_DATA; },
+  };
+  let routeRevision = 0;
+  async function route() {
+    const revision = ++routeRevision;
+    document.getElementById('activity-error')?.remove();
     const routeName = location.hash.slice(1) || "home";
+    if (routeName === "skills" || routeName === "election-2026") { location.replace(routeName === "skills" ? "review.html" : "election-results-2026.html"); return; }
     const requestedLesson = new URL(location.href).searchParams.get("lesson");
-    if (/^gov-[12]$/.test(routeName)) {
+    if (/^gov-[123]$/.test(routeName)) {
       const unit = routeName.at(-1);
-      const match = requestedLesson?.match(/^lesson-([12])\.0?([1-6])$/) || requestedLesson?.match(/^lesson-u([12])-\1[0]([1-5])-/);
+      const match = requestedLesson?.match(/^lesson-([123])\.0?([1-7])$/) || requestedLesson?.match(/^lesson-u([123])-\1[0]([1-7])-/);
       const number = match?.[1] === unit ? match[2] : unit === "2" && requestedLesson === "unit2-concept-practice" ? "1" : null;
       if (!requestedLesson) { location.replace(`unit${unit}.html`); return; }
-      if (number) {
-        location.replace(number === "6" ? `unit${unit}-synthesis.html` : `lesson-${unit}-${number}.html`);
+      if (number && (unit === '3' || number !== '7')) {
+        location.replace(["1.6","2.6"].includes(unit+"."+number) ? `unit${unit}-synthesis.html` : `lesson-${unit}-${number}.html`);
         return;
       }
     }
@@ -202,7 +213,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       location.hash = "home";
       return;
     }
-    const valid = ["home", "units", "foundations", "words", "skills", "exit-ticket", "madison", "constitution-explorer", "rights-referee", "election-2026", "presidential-power", "bill-journey", "federalism-map", "founding-power", "presidents"].includes(routeName) || data.units.some(unit => unit.id === routeName);
+    const valid = ["home", "units", "foundations", "words", "exit-ticket", "madison", "constitution-explorer", "rights-referee", "presidential-power", "bill-journey", "federalism-map", "founding-power", "presidents"].includes(routeName) || data.units.some(unit => unit.id === routeName);
     if (routeName === "founding-power" && unitState(data.units.find(unit => unit.id === "gov-1")) === "locked") {
       location.hash = "units";
       return;
@@ -227,6 +238,24 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       }
       location.replace(home.href);
       return;
+    }
+    if (Object.hasOwn(activityData, routeName) && !initialized.has(routeName)) {
+      try {
+        await activityData[routeName]();
+      } catch {
+        if (revision !== routeRevision) return;
+        const message = document.createElement("p");
+        message.id = "activity-error";
+        message.setAttribute("role", "alert");
+        message.textContent = "Activity couldn’t load. ";
+        const retry = document.createElement("button");
+        retry.textContent = "Try again";
+        retry.onclick = () => location.reload();
+        message.append(retry);
+        document.getElementById("main").prepend(message);
+        return;
+      }
+      if (revision !== routeRevision) return;
     }
     showView(routeName);
   }
@@ -624,6 +653,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   }
 
   function restoreRequestedLesson() {
+    if (routeName === "skills" || routeName === "election-2026") { location.replace(routeName === "skills" ? "review.html" : "election-results-2026.html"); return; }
     const requestedLesson = new URL(location.href).searchParams.get("lesson");
     if (requestedLesson) {
       const target = document.getElementById(requestedLesson);
@@ -738,162 +768,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       empty.textContent = "No matching terms. Try a shorter search or choose another unit.";
       wordGrid.appendChild(empty);
     }
-  }
-
-  function renderElection2026() {
-    const container = document.getElementById("election-2026-content");
-    container.replaceChildren();
-
-    const makeQuizSection = (step, eyebrow, title, choices) => {
-      const section = document.createElement("section");
-      section.className = "guide-actions";
-      section.setAttribute("aria-labelledby", `guide-actions-title-${step}`);
-      section.innerHTML = `<p class="eyebrow">Step ${step} · ${eyebrow}</p><h2 id="guide-actions-title-${step}">${title}</h2>`;
-      const buttonGrid = document.createElement("div");
-      buttonGrid.className = "guide-action-grid";
-      choices.forEach(([siteName, logo, label, url]) => {
-        const link = document.createElement("a");
-        link.className = "guide-action-button";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `${label} at ${siteName}`);
-        const image = document.createElement("img");
-        image.className = `guide-action-logo ${siteName === "CalMatters" ? "calmatters-logo" : ""}`.trim();
-        image.src = logo;
-        image.alt = siteName;
-        image.loading = "lazy";
-        const linkLabel = document.createElement("span");
-        linkLabel.textContent = `${label} ↗`;
-        link.append(image, linkLabel);
-        buttonGrid.appendChild(link);
-      });
-      section.appendChild(buttonGrid);
-      return section;
-    };
-    const quizLinks = makeQuizSection(1, "Prepare for the election", "See where your views fall", [
-      ["iSideWith", "assets/isidewith-logo.svg", "TAKE THE 2026 ELECTION QUIZ", "https://www.isidewith.com/2026-election-quiz"]
-    ]);
-    const races = document.createElement("section");
-    races.className = "guide-section";
-    races.innerHTML = `<div class="guide-section-heading"><p class="eyebrow">Step 2 · Candidate races</p><h2>Meet the candidates</h2></div>`;
-    const raceGrid = document.createElement("div");
-    raceGrid.className = "race-grid";
-    const raceOrder = ["CONGRESS", "STATE", "LOCAL"];
-    electionData.races
-      .filter(race => !race.regionalOnly)
-      .sort((left, right) => raceOrder.indexOf(left.category) - raceOrder.indexOf(right.category))
-      .forEach(race => {
-      const article = document.createElement("article");
-      article.className = `race-card race-card-${race.category.toLowerCase()}`;
-      article.innerHTML = `<div class="race-card-kicker"><span class="race-category">${race.category}</span><span class="race-office">${race.office}</span></div><h3>${race.question}</h3><p class="race-description">${race.note}</p>`;
-      const candidateList = document.createElement("div");
-      candidateList.className = "candidate-list";
-      race.candidates.forEach(candidate => {
-        const candidateCard = document.createElement("section");
-        const profile = document.createElement("div");
-        profile.className = "candidate-profile";
-        if (candidate.photo) {
-          const portrait = document.createElement("img");
-          portrait.className = "candidate-portrait";
-          portrait.src = candidate.photo;
-          portrait.alt = `Portrait of ${candidate.name}`;
-          portrait.width = 160;
-          portrait.height = 192;
-          portrait.loading = "lazy";
-          portrait.decoding = "async";
-          if (candidate.photoSource) portrait.title = `Photo from ${candidate.photoSource}`;
-          portrait.addEventListener("error", () => portrait.remove(), { once: true });
-          profile.appendChild(portrait);
-        }
-        const identity = document.createElement("div");
-        identity.className = "candidate-identity";
-        identity.innerHTML = `<h4>${candidate.name}</h4><strong>${candidate.party}</strong><p>${candidate.fact}</p>`;
-        profile.appendChild(identity);
-        candidateCard.appendChild(profile);
-        if (candidate.priorities?.length) {
-          const priorities = document.createElement("div");
-          priorities.className = "candidate-detail";
-          priorities.innerHTML = `<h5>${race.priorityLabel || "Priorities"}</h5><ul>${candidate.priorities.map(item => `<li>${item}</li>`).join("")}</ul>`;
-          candidateCard.appendChild(priorities);
-        }
-        if (candidate.endorsements?.length || candidate.endorsementNote) {
-          const endorsements = document.createElement("div");
-          endorsements.className = "candidate-detail";
-          endorsements.innerHTML = `<h5>ENDORSEMENTS · PUBLIC SUPPORT</h5>${candidate.endorsements?.length ? `<ul>${candidate.endorsements.map(item => `<li>${item}</li>`).join("")}</ul>` : `<p>${candidate.endorsementNote}</p>`}`;
-          candidateCard.appendChild(endorsements);
-        }
-        if (candidate.website) {
-          const website = document.createElement("a");
-          website.className = "candidate-website";
-          website.href = candidate.website;
-          website.target = "_blank";
-          website.rel = "noopener";
-          website.textContent = "Candidate website ↗";
-          candidateCard.appendChild(website);
-        }
-        candidateList.appendChild(candidateCard);
-      });
-      article.appendChild(candidateList);
-      if (race.issues?.length) {
-        const comparison = document.createElement("section");
-        comparison.className = "race-issues";
-        comparison.setAttribute("aria-label", "Candidate issue comparison");
-        comparison.innerHTML = `<h4>What the candidates say</h4>`;
-        race.issues.forEach(issue => {
-          const row = document.createElement("div");
-          row.className = "race-issue-row";
-          row.innerHTML = `<h5>${issue.title}</h5><div><section><strong>${race.candidates[0].name}</strong><p>${issue.responses[0]}</p></section><section><strong>${race.candidates[1].name}</strong><p>${issue.responses[1]}</p></section></div>`;
-          comparison.appendChild(row);
-        });
-        article.appendChild(comparison);
-      }
-      const source = document.createElement("a");
-      source.href = race.source;
-      source.target = "_blank";
-      source.rel = "noopener";
-      source.textContent = `${race.sourceLabel || "CANDIDATE INFORMATION"} ↗`;
-      article.appendChild(source);
-      if (race.sources?.length) {
-        const sourceList = document.createElement("details");
-        sourceList.className = "race-source-list";
-        sourceList.innerHTML = `<summary>MORE SOURCES</summary>`;
-        race.sources.forEach(item => {
-          const link = document.createElement("a");
-          link.href = item.url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = `${item.label} ↗`;
-          sourceList.appendChild(link);
-        });
-        article.appendChild(sourceList);
-      }
-      raceGrid.appendChild(article);
-    });
-    races.appendChild(raceGrid);
-
-    const propositionQuizLinks = makeQuizSection(3, "Explore California propositions", "Compare your views on statewide measures", [
-      ["CalMatters", "assets/calmatters-logo.jpg", "TAKE THE PROPOSITIONS QUIZ", "https://calmatters.org/california-voter-guide-2026/propositions/quizzes/"]
-    ]);
-
-    const sources = document.createElement("footer");
-    sources.className = "guide-sources";
-    sources.innerHTML = `<p><strong>CHECKED ${electionData.updated}</strong> · BALLOT INFORMATION CAN CHANGE BEFORE ELECTION DAY.</p>`;
-    [
-      ["CALIFORNIA SECRETARY OF STATE · PROPOSITIONS", electionData.sources.officialMeasures],
-      ["OFFICIAL VOTER GUIDE", electionData.sources.voterGuide],
-      ["CERTIFIED CANDIDATES", electionData.sources.candidates],
-      ["ELECTION DATES", electionData.sources.dates]
-    ].forEach(([label, url]) => {
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = `${label} ↗`;
-      sources.appendChild(link);
-    });
-
-    container.append(quizLinks, races, propositionQuizLinks, sources);
   }
 
   function renderPresidents() {
@@ -1216,66 +1090,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     const mod100 = number % 100;
     if (mod100 >= 11 && mod100 <= 13) return `${number}TH`;
     return `${number}${number % 10 === 1 ? "ST" : number % 10 === 2 ? "ND" : number % 10 === 3 ? "RD" : "TH"}`;
-  }
-
-  function renderSkills() {
-    const grid = document.getElementById("skills-grid");
-    grid.replaceChildren();
-    foundations.skills.forEach(skill => {
-      const card = document.createElement("article");
-      card.className = "skill-card";
-      const title = document.createElement("h2");
-      title.textContent = skill.title;
-      const summary = document.createElement("p");
-      summary.textContent = skill.summary;
-      const levels = document.createElement("div");
-      levels.className = "skill-levels";
-      const unlockedThrough = Number(siteContent.foundationUnlocks?.[skill.id] || 3);
-      skill.levels.forEach((level, index) => {
-        const levelNumber = index + 1;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.disabled = levelNumber > unlockedThrough;
-        button.textContent = button.disabled ? `◇ LEVEL ${levelNumber} · LOCKED` : `LEVEL ${levelNumber} · ${level.title}`;
-        if (!button.disabled) button.addEventListener("click", () => openSkill(skill, index));
-        levels.appendChild(button);
-      });
-      card.append(title, summary, levels);
-      grid.appendChild(card);
-    });
-  }
-
-  function openSkill(skill, levelIndex) {
-    const level = skill.levels[levelIndex];
-    const workspace = document.getElementById("skill-workspace");
-    workspace.replaceChildren();
-    workspace.hidden = false;
-    const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = `${skill.title} · LEVEL ${levelIndex + 1}`;
-    const title = document.createElement("h2");
-    title.textContent = level.title;
-    const prompt = document.createElement("p");
-    prompt.className = "skill-prompt";
-    prompt.textContent = level.prompt;
-    const options = document.createElement("div");
-    options.className = "skill-options";
-    const feedback = document.createElement("p");
-    feedback.className = "skill-feedback";
-    feedback.setAttribute("role", "status");
-    level.options.forEach((optionText, optionIndex) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = optionText;
-      button.addEventListener("click", () => {
-        options.querySelectorAll("button").forEach(item => { item.disabled = true; });
-        button.dataset.result = optionIndex === level.answer ? "correct" : "incorrect";
-        feedback.textContent = `${optionIndex === level.answer ? "CORRECT." : "NOT YET."} ${level.explain}`;
-      });
-      options.appendChild(button);
-    });
-    workspace.append(eyebrow, title, prompt, options, feedback);
-    workspace.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function renderMadison(selectedId = foundations.debates[0].id) {
@@ -2160,6 +1974,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     document.getElementById("dialog-definition").textContent = glossaryDefinition(word);
     document.getElementById("dialog-example").textContent = word[3];
     dialog.hidden = false;
+    dialog.querySelector(".word-content").scrollTop = 0;
     document.body.style.overflow = "hidden";
     dialog.querySelector(".dialog-close").focus();
   }
@@ -2167,7 +1982,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   function closeWord() {
     dialog.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocused) lastFocused.focus();
+    if (lastFocused) {
+      const bounds = lastFocused.getBoundingClientRect();
+      lastFocused.focus({ preventScroll: bounds.bottom > 0 && bounds.top < innerHeight });
+    }
   }
 
   function openLinkedGlossaryEntry() {
@@ -2254,7 +2072,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
   async function loadExitRoster() {
     try {
-      exitRoster = await (await import("./course-roster.js?v=self-r272090780616")).fetchCourseRoster();
+      exitRoster = await (await import("./course-roster.js?v=self-raf50df911a15")).fetchCourseRoster();
     } catch (error) {
       console.warn("Exit-ticket roster could not be loaded.", error);
       document.getElementById("exit-status").textContent = "THE EXIT TICKET IS TEMPORARILY UNAVAILABLE. SEE MR. ROGERS.";
@@ -2325,13 +2143,11 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
         siteContent = {
           ...siteContent,
           ...preview,
-          foundationUnlocks: { ...(siteContent.foundationUnlocks || {}), ...(preview.foundationUnlocks || {}) },
           assignmentUnlocks: { ...(siteContent.assignmentUnlocks || {}), ...(preview.assignmentUnlocks || {}) },
           assignmentUrls: { ...(siteContent.assignmentUrls || {}), ...previewAssignmentUrls },
           unitUnlocks: { ...(siteContent.unitUnlocks || {}), ...(preview.unitUnlocks || {}) }
         };
       }
-      siteContent.foundationUnlocks = siteContent.foundationUnlocks || { source: 3, argument: 3, language: 3 };
       siteContent.assignmentUnlocks = siteContent.assignmentUnlocks || {};
       siteContent.assignmentUrls = siteContent.assignmentUrls || {};
       siteContent.assignmentUnlockAt = siteContent.assignmentUnlockAt || {};
@@ -2346,7 +2162,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     scheduleAssignmentRefresh();
     renderUnits();
     // Rebuild settings-dependent views after a teacher preview changes.
-    for (const key of ["words", "foundations", "skills"]) initialized.delete(key);
+    for (const key of ["words", "foundations"]) initialized.delete(key);
     route();
     openLinkedGlossaryEntry();
   }
@@ -2437,24 +2253,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       row.append(checkbox, labelText, urlInput);
       assignmentUnlockContainer.appendChild(row);
     });
-    const unlockContainer = document.getElementById("admin-foundation-unlocks");
-    unlockContainer.replaceChildren();
-    foundations.skills.forEach(skill => {
-      const row = document.createElement("label");
-      row.className = "admin-unlock-row";
-      row.textContent = skill.title;
-      const select = document.createElement("select");
-      select.dataset.skillUnlock = skill.id;
-      [1, 2, 3].forEach(level => {
-        const option = document.createElement("option");
-        option.value = level;
-        option.textContent = `LEVELS 1–${level} OPEN`;
-        option.selected = level === Number(siteContent.foundationUnlocks?.[skill.id] || 3);
-        select.appendChild(option);
-      });
-      row.appendChild(select);
-      unlockContainer.appendChild(row);
-    });
     adminOverlay.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("admin-close").focus();
@@ -2470,8 +2268,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       title: row.querySelector('[data-field="title"]').value.trim().toUpperCase(),
       date: row.querySelector('[data-field="date"]').value.trim().toUpperCase()
     })).filter(item => item.title);
-    const foundationUnlocks = {};
-    document.querySelectorAll("[data-skill-unlock]").forEach(select => { foundationUnlocks[select.dataset.skillUnlock] = Number(select.value); });
     const assignmentUnlocks = {};
     document.querySelectorAll("[data-assignment-unlock]").forEach(checkbox => {
       assignmentUnlocks[checkbox.dataset.assignmentUnlock] = checkbox.checked && !checkbox.disabled;
@@ -2496,7 +2292,6 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       assignmentUnlocks,
       assignmentUrls,
       assignmentUnlockAt: { ...(siteContent.assignmentUnlockAt || {}) },
-      foundationUnlocks
     };
   }
 
@@ -2558,7 +2353,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     if (event.key === "Escape" && !adminOverlay.hidden) closeAdmin();
     if (event.key === "Tab" && !dialog.hidden) {
       event.preventDefault();
-      dialog.querySelector(".dialog-close").focus();
+      const close = dialog.querySelector(".dialog-close");
+      const content = dialog.querySelector(".word-content");
+      if (document.activeElement === close && content.scrollHeight > content.clientHeight) content.focus();
+      else close.focus();
     }
     if (event.key === "Tab" && !foundationDialog.hidden) {
       event.preventDefault();

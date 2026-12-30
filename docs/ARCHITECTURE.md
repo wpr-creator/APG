@@ -10,7 +10,7 @@ are the files students receive.
 | --- | --- |
 | Homepage and shared navigation | `index.html`, `course-home.*`, `course-header.*`, `course-data.js` |
 | Unit and lesson presentation | Published root HTML routes, `editorial-base.css`, and the shared styles linked from that page |
-| Lesson titles and resource links | `course-data.js` and the relevant lesson HTML, with runtime overrides in `site-content.json` and shortcut mappings in `lesson-shortcuts.json` |
+| Lesson titles and resource links | `data/units/` and the relevant lesson HTML, with runtime overrides in `site-content.json` and shortcut mappings in `lesson-shortcuts.json` |
 | Daily agenda, availability, and active lesson | `site-content.json` |
 | Documents and cases | `docs/` and `cases/` |
 | Interactive games | `games/<game>/` for game-specific code, with established public launch routes at the root and shared asset collections under `assets/` |
@@ -77,8 +77,7 @@ navigation and student sign-in use the site type system.
 ## Legacy application files
 
 Files including `index-app.js`, `data-core.js`, `data-content.js`,
-`data-extra.js`, `data-skills.js`, `styles-base.css`, `styles-pages.css`, and
-`styles-skills.css` support preserved standalone pages and earlier tools. They
+`data-extra.js`, `styles-base.css` and `styles-pages.css` support preserved standalone pages and earlier tools. They
 are not the implementation of the current `index.html` shell. Confirm which
 HTML page loads a legacy file before modifying or removing it.
 

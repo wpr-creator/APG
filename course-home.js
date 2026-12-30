@@ -10,6 +10,8 @@
     }).formatToParts(new Date()).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
     const today = Date.parse(`${parts.year}-${parts.month}-${parts.day}`);
     const days = (target - today) / day;
+    const bar = document.getElementById('election-countdown')?.closest?.('.election-bar');
+    if (bar && days < 0) { bar.hidden = true; clearInterval(timer); return; }
     const remaining = `${days} ${days === 1 ? 'day' : 'days'}`;
     const message = days > 0
       ? `${remaining} until the 120th Congress begins`
@@ -20,8 +22,8 @@
     progress.setAttribute('aria-valuetext', days > 0 ? `${remaining} remaining` : message);
   }
 
+  const timer = setInterval(updateCongressCountdown, 60000);
   updateCongressCountdown();
-  setInterval(updateCongressCountdown, 60000);
 })();
 (async () => {
   'use strict';
@@ -32,14 +34,14 @@
       const syn = settings.currentLesson === "SYN" && unit.synthesis;
       const lesson = syn ? ["SYN",syn.title] : unit.lessonTitles?.find(([number]) => number === settings.currentLesson);
       const card = document.getElementById('current-unit');
-      const unitUrl = /^gov-[12]$/.test(unit.id) ? 'unit' + unit.id.at(-1) + '.html' : 'units.html';
-      const lessonUrl = syn ? syn.route : lesson && /^[12]\.[1-6]$/.test(lesson[0]) ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
-      document.getElementById('current-label').textContent = lessonUrl ? (syn || lesson[0].endsWith('.6')) ? unit.number + ' Synthesis' : 'Current lesson ' + lesson[0] : 'Current unit';
+      const unitUrl = /^gov-[1-5]$/.test(unit.id) ? 'unit' + unit.id.at(-1) + '.html' : 'units.html';
+      const lessonUrl = syn ? syn.route : lesson && unit.lessonResources?.[lesson[0]]?.length ? 'lesson-' + lesson[0].replace('.', '-') + '.html' : null;
+      document.getElementById('current-label').textContent = lessonUrl ? syn ? unit.number + ' Synthesis' : 'Current lesson ' + lesson[0] : 'Current unit';
       document.getElementById('current-title').textContent = lessonUrl ? lesson[1] : unit.title;
       const focus = document.getElementById('current-focus');
       if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
       card.href = lessonUrl || unitUrl;
-      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? (syn || lesson[0].endsWith('.6')) ? 'Open synthesis' : 'Open lesson' : 'Open unit';
+      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? syn ? 'Open synthesis' : 'Open lesson' : 'Open unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
     }

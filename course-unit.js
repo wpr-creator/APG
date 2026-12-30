@@ -16,10 +16,10 @@
       const [number, title] = active;
       const link = current.querySelector('#unit-current-link');
       link.href = syn ? syn.route : 'lesson-' + number.replace('.', '-') + '.html';
-      link.textContent = (syn || number.endsWith('.6') ? unit.number + ' Synthesis' : number) + ' · ' + title;
+      link.textContent = (syn ? unit.number + ' Synthesis' : number) + ' · ' + title;
       if (syn) {
         current.querySelector('.label').textContent = 'Current focus';
-        current.querySelector('nav').setAttribute('aria-label','Unit 2 Synthesis materials');
+        current.querySelector('nav').setAttribute('aria-label',unit.number + ' Synthesis materials');
       }
       current.hidden = false;
       if (window.APG_RENDER_LESSON_SHORTCUTS) {
@@ -43,9 +43,9 @@
     const synthesis = index.querySelector('[data-unit-synthesis]');
     index.querySelectorAll('.lesson-row:not([data-unit-synthesis]),.upcoming').forEach(item => item.remove());
     const upcoming = [];
-    const orderedLessons = unitId === 'gov-2' ? unit.lessonTitles : [...unit.lessonTitles].sort(([a],[b]) => Number(settings.currentUnit === unitId && b === settings.currentLesson) - Number(settings.currentUnit === unitId && a === settings.currentLesson));
+    const orderedLessons = unitId !== 'gov-1' ? unit.lessonTitles : [...unit.lessonTitles].sort(([a],[b]) => Number(settings.currentUnit === unitId && b === settings.currentLesson) - Number(settings.currentUnit === unitId && a === settings.currentLesson));
     orderedLessons.forEach(([number,title]) => {
-      if (/^[12]\.6$/.test(number) || number === synthesis?.dataset.unitSynthesis) return;
+      if (number === synthesis?.dataset.unitSynthesis) return;
       const resources = unit.lessonResources?.[number] || [];
       if (!resources.length) { upcoming.push([number,title]); return; }
       const link = document.createElement('a');

@@ -19,9 +19,9 @@
         link.dataset.unit = unit.id;
         link.className = 'unit-card' + (current ? ' current' : '');
         const syn = current && settings.currentLesson === "SYN" && unit.synthesis;
-        const activeLesson = current && unit.id === 'gov-2' &&
+        const activeLesson = current &&
           unit.lessonResources?.[settings.currentLesson]?.length ? settings.currentLesson : null;
-        link.href = syn ? syn.route : activeLesson ? 'lesson-' + activeLesson.replace('.', '-') + '.html' : unit.id === 'gov-1' ? 'unit1.html' : unit.id === 'gov-2' ? 'unit2.html' : 'index.html#' + unit.id;
+        link.href = syn ? syn.route : activeLesson ? 'lesson-' + activeLesson.replace('.', '-') + '.html' : unit.lessonTitles ? 'unit' + number + '.html' : 'index.html#' + unit.id;
         const top = document.createElement('div'); top.className = 'unit-card-top';
         const label = document.createElement('span'); label.className = 'unit-number'; label.textContent = 'UNIT ' + number;
         top.append(label);
@@ -48,11 +48,11 @@
           bottom.append(arrow);
           link.append(bottom);
         }
-        if ((syn || activeLesson) && ['gov-1', 'gov-2'].includes(unit.id)) {
+        if ((syn || activeLesson) && unit.lessonTitles?.length) {
           const group = document.createElement('div');
           group.className = 'unit-with-lessons';
           const browse = document.createElement('a');
-          browse.href = unit.id === 'gov-1' ? 'unit1.html' : 'unit2.html';
+          browse.href = 'unit' + number + '.html';
           browse.textContent = 'Browse all lessons';
           browse.setAttribute('aria-label', 'Browse all lessons in Unit ' + number);
           group.append(link, browse);

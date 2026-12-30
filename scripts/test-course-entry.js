@@ -10,9 +10,11 @@ function redirect(suffix) {
   return destination;
 }
 assert.equal(redirect(''), null);
+for(let n=1;n<=7;n++)assert.equal(redirect('index.html?lesson=lesson-3.'+n+'#gov-3'), 'https://example.test/APG/lesson-3-'+n+'.html');
+for(const n of [1,2])assert.equal(redirect('index.html?lesson=lesson-'+n+'.6#gov-'+n),'https://example.test/APG/unit'+n+'-synthesis.html');
 assert.equal(redirect('index.html#home'), null);
 assert.equal(redirect('index.html#main'), null);
-for (const route of ['exit-ticket','election-2026','foundations','presidents']) {
+for (const route of ['exit-ticket','foundations','presidents']) {
   assert.equal(redirect('index.html#'+route), 'https://example.test/APG/course-tools.html#'+route);
 }
 assert.equal(redirect('index.html?unit=2#words'), 'https://example.test/APG/course-tools.html?unit=2#words');
@@ -169,7 +171,11 @@ console.log('All lesson pages show source-verified essential questions beneath t
 assert(!fs.readFileSync(path.join(root,'app.js'),'utf8').includes('guide-ballot-cta'),'Move the ballot rather than duplicating it in the guide.');
 
 
-for (const number of [3,4,5]) {
+const unit3Page=fs.readFileSync(path.join(root,'unit3.html'),'utf8');
+assert.equal((unit3Page.match(/class="lesson-row"/g)||[]).length,8);
+assert(unit3Page.includes('href="unit3-synthesis.html"'));
+for(let i=1;i<=7;i++)assert(unit3Page.includes('href="lesson-3-'+i+'.html"'));
+for (const number of [4,5]) {
  const route = 'unit'+number+'.html';
  const published = fs.readFileSync(path.join(root,route),'utf8');
  const draft = fs.readFileSync(path.join(root,'planning','templates',route+'.template'),'utf8');
@@ -223,3 +229,6 @@ for(const name of ['lesson','unit2-synthesis','unit3-synthesis','unit4-synthesis
  checkResourceLayout('planning/templates/'+name+'.html.template',true);
 }
 console.log('Lesson and synthesis layouts checked, including future templates.');
+
+assert.equal(redirect('index.html#skills'),'https://example.test/APG/review.html');
+assert.equal(redirect('index.html#election-2026'),'https://example.test/APG/election-results-2026.html');

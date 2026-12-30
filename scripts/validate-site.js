@@ -198,7 +198,7 @@ function validateSharedCourseExperience() {
     if (/http-equiv=["']refresh/i.test(html)) return;
     if (relative(file) === 'room-for-discretion.html' && html.includes('games/room-for-discretion/game.css') && html.includes('href="lesson-2-4.html"')) return;
     if (relative(file) === 'bill-to-regulation.html' && html.includes('href="lesson-2-4.html"') && html.includes('room-for-discretion.html')) return;
-    const isEditorialPage = ['index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
+    const isEditorialPage = ['unit3.html','unit3-synthesis.html',...Array.from({length:7},(_,i)=>'lesson-3-'+(i+1)+'.html'),'index.html','review.html','retakes.html','founding-ideals-review.html','foundational-documents.html','landmark-cases.html','harrison-briefing.html','units.html','unit1.html','unit2.html','powers-in-motion.html','iron-triangles.html','lesson-1-1.html','lesson-1-2.html','lesson-1-3.html','lesson-1-4.html','lesson-1-5.html','unit1-synthesis.html','lesson-2-1.html','lesson-2-2.html','election-results-2026.html','unit2-districting-frq-scoring.html','unit1-frq-self-score.html','unit2-frq-self-score.html','presidential-tools.html','presidential-roles.html','executive-branch-diagram.html','docs/federalist-70.html','lesson-2-3.html','lesson-2-4.html','lesson-2-5.html','unit2-synthesis.html','unit2-executive-concept-practice.html'].includes(relative(file)) && html.includes('editorial-base.css');
     const isNewShell = ['index.html', 'course-tools.html'].includes(relative(file)) && html.includes('href="styles.css');
     const isUnitZeroRedirect = relative(file) === 'unit0.html' && html.includes('url=./#gov-0');
     const isAgendaRedirect = relative(file) === 'agenda.html' && html.includes('url=./#home');
@@ -237,12 +237,10 @@ function validateSharedCourseExperience() {
     'styles.css?v=20261102-lesson-navigation',
     'course-shell.css?v=20260926-editorial-typography',
     'styles-design-system.css',
-    'voter-guide.css?v=20261103-ballot-moved',
     'course-data.js?v=r',
     'glossary-data.js?v=20261119-executive-terms',
     'foundations-data.js?v=20260909-madison-brutus',
     'data-required.js?v=lesson-cases',
-    'election-2026-data.js?v=20261015-plain-propositions',
     'app.js?v=shared-1218',
     'data-view-link="home"',
     'data-view-link="units"',
@@ -281,104 +279,10 @@ function validateSharedCourseExperience() {
   for (const link of ['https://classroom.google.com/', 'https://myap.collegeboard.org/', 'Test Corrections']) {
     if (!landing.includes(link)) errors.push('Missing student desk link: '+link);
   }
-  const electionCode = fs.readFileSync(path.join(root, 'election-2026-data.js'), 'utf8');
-  const electionSandbox = { window: {} };
-  require('vm').runInNewContext(electionCode, electionSandbox);
-  const electionData = electionSandbox.window.ELECTION_2026_DATA;
-  if (electionData.location?.schoolZip !== '92114' || electionData.location?.schoolName !== 'The O’Farrell High School' || electionData.location?.district !== 'CALIFORNIA DISTRICT 52' ||
-      electionData.location?.lookupSource !== 'https://www.sdvote.com/content/rov/en/sample-ballot-info-lookup.html') {
-    errors.push('Election tracker must default to The O’Farrell High School ZIP and link to the official San Diego County ballot lookup.');
+  for (const retired of ['data-skills.js','app-skills.js','styles-skills.css','voter-guide.css','election-2026-data.js','pool-webgpu.js']) {
+    if (fs.existsSync(path.join(root,retired)) || homepage.includes(retired)) errors.push('Retired dependency: '+retired);
   }
-  if (!Array.isArray(electionData.races) || electionData.races.length !== 7 || electionData.races.some(function (race) { return race.candidates?.length !== 2; })) {
-    errors.push('Election tracker candidate races are incomplete.');
-  }
-  const regionalHouseRaces = electionData.races.filter(function (race) { return race.regionalOnly; });
-  const expectedSanDiegoHouseRaces = {
-    'U.S. HOUSE · DISTRICT 48': ['MARNI VON WILPERT', 'JIM DESMOND'],
-    'U.S. HOUSE · DISTRICT 49': ['MIKE LEVIN', 'ARMEN KURDIAN'],
-    'U.S. HOUSE · DISTRICT 50': ['SCOTT PETERS', 'STEVE COHEN'],
-    'U.S. HOUSE · DISTRICT 51': ['SARA JACOBS', 'RICARDO CABRERA']
-  };
-  if (regionalHouseRaces.length !== 4 || Object.keys(expectedSanDiegoHouseRaces).some(function (office) {
-    const race = regionalHouseRaces.find(function (item) { return item.office === office; });
-    return !race?.candidates?.every(function (candidate, index) {
-      return candidate.name === expectedSanDiegoHouseRaces[office][index] && candidate.website;
-    }) || !race?.sources?.some(function (source) { return source.url.includes('cert-list-candidates.pdf'); });
-  })) {
-    errors.push('Regional San Diego congressional examples must include sourced candidate pairs for Districts 48–51.');
-  }
-  if (!homepageApp.includes('.filter(race => !race.regionalOnly)') ||
-      homepageApp.includes('regionalHouseCards') || homepageApp.includes('REGIONAL EXAMPLES FOR ZIP CODE') ||
-      homepageApp.includes('election-zip-form') || homepageApp.includes('CHANGE TO MY ZIP')) {
-    errors.push('Other congressional districts must remain hidden and the student ballot must stay fixed to the school ZIP.');
-  }
-  const district52 = electionData.races.find(function (race) { return race.category === 'CONGRESS'; });
-  const cityDistrict4 = electionData.races.find(function (race) { return race.category === 'LOCAL'; });
-  if (!district52?.candidates?.every(function (candidate) { return candidate.priorities?.length === 3 && candidate.website; }) ||
-      !cityDistrict4?.local || !cityDistrict4?.issues?.length || !cityDistrict4.sources?.some(function (source) { return source.url.includes('sandiego.gov'); })) {
-    errors.push('District 52 profiles and sourced San Diego City Council District 4 comparison are incomplete.');
-  }
-  if (!Array.isArray(electionData.propositions) || electionData.propositions.length !== 14) {
-    errors.push('Election tracker must include all 14 statewide propositions.');
-  } else {
-    electionData.propositions.forEach(function (proposition) {
-      ['number', 'title', 'short', 'explanation', 'yes', 'no', 'source'].forEach(function (field) {
-        if (!proposition[field]) errors.push('Proposition ' + proposition.number + ' is missing ' + field + '.');
-      });
-      if (Object.hasOwn(proposition, 'money')) errors.push('Proposition ' + proposition.number + ' still includes the removed cost/savings section data.');
-      if (!/^https:\/\/voterguide\.sos\.ca\.gov\/propositions\//.test(proposition.source || '')) {
-        errors.push('Proposition ' + proposition.number + ' must link to its official California voter-guide page.');
-      }
-    });
-  }
-  [
-    'https://www.isidewith.com/2026-election-quiz',
-    'https://calmatters.org/california-voter-guide-2026/propositions/quizzes/',
-    'assets/isidewith-logo.svg', 'assets/calmatters-logo.jpg',
-    'Prepare for the election', 'See where your views fall',
-    'Meet the candidates', 'Step 2 · Candidate races',
-    'Explore California propositions', 'guide-action-button',
-    'race-category', 'What the candidates say',
-    'const raceOrder = ["CONGRESS", "STATE", "LOCAL"]',
-    'container.append(quizLinks, races, propositionQuizLinks, sources)',
-    'guide-sources'
-  ].forEach(function (content) {
-    if (!homepageApp.includes(content)) errors.push('Updated election tracker is missing: ' + content);
-  });
-  const prepareStepIndex = homepageApp.indexOf('makeQuizSection(1, "Prepare for the election"');
-  const candidateStepIndex = homepageApp.indexOf('Step 2 · Candidate races');
-  const propositionStepIndex = homepageApp.indexOf('makeQuizSection(3, "Explore California propositions"');
-  if (prepareStepIndex < 0 || candidateStepIndex < 0 || propositionStepIndex < 0 ||
-      !(prepareStepIndex < candidateStepIndex && candidateStepIndex < propositionStepIndex)) {
-    errors.push('Election guide sections must appear in order: prepare, meet the candidates, propositions.');
-  }
-  if (homepageApp.includes('COST OR SAVINGS') || homepageApp.includes('proposition-money')) {
-    errors.push('Removed proposition cost/savings content remains in the election renderer.');
-  }
-  ['annotateElectionTerms', 'ballot-concept', 'WHAT THIS MEASURE DOES', 'ALL 14 PROPOSITIONS'].forEach(function (content) {
-    if (homepageApp.includes(content) || fs.readFileSync(path.join(root, 'voter-guide.css'), 'utf8').includes(content)) {
-      errors.push('Removed election-guide highlighting or proposition content remains: ' + content);
-    }
-  });
-  ['ballot-location', 'BALLOT FOR ZIP CODE', 'FIND MY EXACT BALLOT'].forEach(function (content) {
-    if (homepageApp.includes(content)) errors.push('Election tracker must not render the removed ZIP-code callout: ' + content);
-  });
-  ['class="voter-guide"', 'class="voter-guide-masthead"', '<h1>Student Voter Guide</h1>', '2026 Midterm Election · November 3, 2026'].forEach(function (content) {
-    if (!homepage.includes(content)) errors.push('Open student voter guide is missing: ' + content);
-  });
-  ['DISTRICT 52 EXAMPLE', '92114 LOCAL EXAMPLE', 'ballot-paper', 'ballot-stock-line'].forEach(function (content) {
-    if (homepage.includes(content) || homepageApp.includes(content) || electionCode.includes(content) || fs.readFileSync(path.join(root, 'styles.css'), 'utf8').includes(content)) {
-      errors.push('Retired ballot-specific label or styling remains: ' + content);
-    }
-  });
-  [
-    'These short backgrounds describe public experience. They do not tell you whom to support.',
-    'Open a card. Read the question, then compare Yes and No.',
-    'MORE PROPOSITIONS',
-    'These are more technical. Here is the shortest version.'
-  ].forEach(function (content) {
-    if (homepageApp.includes(content)) errors.push('Retired election tracker instruction is still present: ' + content);
-  });
+  if (/renderSkills|renderElection2026/.test(homepageApp) || /data-view="(?:skills|election-2026)"/.test(homepage) || fs.readFileSync(path.join(root,'ap-tools.html'),'utf8').includes('id="tab-skills"')) errors.push('Retired activity is still available.');
   const agendaRedirect = fs.readFileSync(path.join(root, 'agenda.html'), 'utf8');
   ['content="0; url=./#home"', 'window.location.replace("./#home");'].forEach(function (content) {
     if (!agendaRedirect.includes(content)) errors.push('Disabled Agenda redirect changed or missing: ' + content);
@@ -663,10 +567,10 @@ function validateSharedCourseExperience() {
     if (!courseData.includes(content)) errors.push('Primary Unit 0 content changed or missing: ' + content);
   });
   [
-    'title: "JOIN GOOGLE CLASSROOM", note: "JOIN CODE: wxe36xms", url: "https://classroom.google.com/"',
+    'title: "JOIN GOOGLE CLASSROOM", note: "Use your school account.", url: "https://classroom.google.com/"',
     'title: "BOOKMARK COURSE WEBSITE"',
     'title: "SELF-GUIDED TOUR", url: "https://docs.google.com/document/d/1tPuBKdMDAK3NZwmKKrHXx-ALRhSJ53r2d0G-RaPkDFc/edit?tab=t.0"',
-    'title: "AP CLASSROOM CHECK-IN", note: "1A: VYJN37 · 2B: 9RN33E", url: "https://myap.collegeboard.org/"'
+    'title: "AP CLASSROOM CHECK-IN", note: "Use your school account.", url: "https://myap.collegeboard.org/"'
   ].forEach(function (content) {
     if (!courseData.includes(content)) errors.push('Primary Unit 0 launch link changed or missing: ' + content);
   });
@@ -695,7 +599,7 @@ function validateSharedCourseExperience() {
   if (JSON.stringify(parsedSiteContent.upcoming) !== JSON.stringify(expectedUpcoming)) {
     errors.push('Upcoming Assignments must reflect the three Unit 1.1 assignments.');
   }
-  const expectedUnitUnlocks = { 'gov-0': false, 'gov-1': true, 'gov-2': true, 'gov-3': false, 'gov-4': false, 'gov-5': false };
+  const expectedUnitUnlocks = { 'gov-0': false, 'gov-1': true, 'gov-2': true, 'gov-3': true, 'gov-4': false, 'gov-5': false };
   if (JSON.stringify(parsedSiteContent.unitUnlocks) !== JSON.stringify(expectedUnitUnlocks)) {
     errors.push('Unit 0 must be closed, Unit 1 must remain open, Unit 2 current, and later units locked.');
   }
@@ -705,14 +609,14 @@ function validateSharedCourseExperience() {
   }
   [
     'ap-u2-overview', 'ap-u2-documents', 'ap-u2-cases', 'bill-journey', 'presidential-power', 'presidential-library-u2',
-    'ap-u3-overview', 'ap-u3-documents', 'ap-u3-cases', 'rights-referee',
-    'ap-u4-overview', 'ap-u4-documents', 'ap-polling',
+    'ap-u3-documents', 'ap-u3-cases', 'rights-referee',
+    'ap-u4-overview', 'ap-u4-documents',
     'ap-u5-overview', 'ap-u5-cases'
   ].forEach(function (resourceId) {
     if (parsedSiteContent.assignmentUnlocks[resourceId] !== false) errors.push('Later-course resource must remain locked: ' + resourceId);
   });
-  if (parsedSiteContent.currentUnit !== 'gov-2') {
-    errors.push('Unit 2 must be the current homepage unit.');
+  if (parsedSiteContent.currentUnit !== 'gov-3' || !/^(3\.[1-7]|SYN)$/.test(parsedSiteContent.currentLesson)) {
+    errors.push('Select a published Unit 3 lesson or synthesis.');
   }
   const unit2Landing = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const unit2DetailRenderer = unit2Landing.slice(
@@ -1217,8 +1121,8 @@ function validateSharedCourseExperience() {
       !fs.readFileSync(path.join(root, 'docs/constitution-preamble.html'), 'utf8').includes('We the People')) {
     errors.push('The dedicated Constitution Preamble reading page is missing.');
   }
-  if (parsedSiteContent.assignmentUnlocks['california-ballot-2026'] !== true) {
-    errors.push('The 2026 California election tracker must remain open.');
+  if ('california-ballot-2026' in parsedSiteContent.assignmentUnlocks || 'ap-polling' in parsedSiteContent.assignmentUrls) {
+    errors.push('Retired activities must stay out of the assignment settings.');
   }
   [
     'id: "mr-smith-extension", lesson: "ASSESSMENTS"',
@@ -1247,7 +1151,7 @@ function validateSharedCourseExperience() {
         parsedSiteContent.assignmentUrls[resourceId] !== url) {
       errors.push('Unit 0 slide-review card is missing or closed: ' + resourceId);
     }
-    ['index.html', 'lib/reveal.js', 'lib/offline.js'].forEach(function (requiredFile) {
+    ['index.html', '../../shared/reveal.js', '../../shared/unit-0-offline.js'].forEach(function (requiredFile) {
       if (!fs.existsSync(path.join(deckRoot, requiredFile))) errors.push(`Unit 0 lesson ${lessonNumber} deck is missing ${requiredFile}.`);
     });
   });
@@ -1266,7 +1170,7 @@ function validateSharedCourseExperience() {
         parsedSiteContent.assignmentUrls[resourceId] !== url) {
       errors.push('Unit 1 slide card is missing, misplaced, or locked: ' + resourceId);
     }
-    ['index.html', 'lib/reveal.js', 'lib/offline.js'].forEach(function (requiredFile) {
+    (resourceId==='u1-105-slides' ? ['index.html','lib/reveal.js','lib/offline.js'] : ['index.html','../../shared/reveal.js','../../shared/unit-1-offline.js']).forEach(function (requiredFile) {
       if (!fs.existsSync(path.join(deckRoot, requiredFile))) errors.push('Unit 1 deck ' + resourceId + ' is missing ' + requiredFile + '.');
     });
   });

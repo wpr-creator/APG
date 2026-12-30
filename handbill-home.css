@@ -1,0 +1,128 @@
+body#press #main .home-opening{padding-bottom:0}
+body#press #main .home-title{padding-bottom:24px}
+body#press #main .class-panel.poster{padding:0;margin:0;justify-content:end;display:flex;flex-direction:column;isolation:isolate}
+body#press #main .class-panel.poster:before{position:relative;inset:auto;display:block;order:2;clip-path:none;background:transparent url(assets/illustrations/slot.svg) bottom center/100% 100% no-repeat;width:100%;aspect-ratio:620/86;content:"";z-index:-1}
+body#press #main .class-panel .current-unit{width:76%;margin:0 12% -6.1%;transform:none;position:relative;isolation:isolate;overflow:hidden}
+html body#press main#main .class-panel.poster #current-unit{padding:10% 6.2% 7.5%!important}
+body#press #main .class-panel .current-unit:before{content:"";position:absolute;inset:5.4% 4.9% -20% 2%;transform:rotate(-4deg);transform-origin:50% 20%;background:linear-gradient(90deg,#151515c4 0 75%,#15151512),url(assets/illustrations/votes.svg) 0 0/39px 35px,#151515;z-index:-1}
+body#press #main .class-panel .current-unit:after{content:"";position:absolute;right:10%;top:13%;width:13%;aspect-ratio:1;background:url(assets/illustrations/check.svg) center/contain no-repeat;transform:rotate(-4deg)}
+body#press #main .current-unit>*{transform:rotate(-4deg);transform-origin:left center}
+body#press #main .current-unit #current-label{display:block;margin:4% 0 0;font-size:clamp(11px,1vw,15px)}
+body#press #main .current-unit #current-title{font-size:clamp(30px,3.5vw,55px);max-width:92%;margin:15px 0 10px}
+body#press #main .current-unit #current-focus{font-size:clamp(17px,1.46vw,23px);line-height:1.2}
+body#press #main .current-unit .current-action{margin-top:14px;padding-top:10px}
+@media(max-width:760px){body#press #main .class-panel .current-unit{width:77%;margin-inline:11.5%}body#press #main .current-unit #current-title{font-size:clamp(29px,7.9vw,42px)}body#press #main .current-unit #current-label{font-size:10px;padding:5px 7px}}
+@media print,(forced-colors:active){body#press #main #course-title .gov{color:CanvasText;background:none;-webkit-text-stroke:0}}
+body#press #main .class-panel.poster{gap:0}
+body#press #main .class-panel.poster .current-unit{margin-bottom:-5.5%;padding-bottom:8%!important}
+body#press #main .class-panel.poster:before{pointer-events:none}
+body#press #main .class-panel #current-unit:focus-visible{outline:3px solid #b81514;outline-offset:1px}
+
+body#press:before{opacity:.052}body#press:after{content:none}
+body#press .preview-header .course-nav-options a:is(:hover,:focus-visible),body#press #main .all-units:hover{color:#a31615;text-decoration:underline}
+@media(max-width:1100px){body#press .preview-header .preview-nav .course-nav-dropdown .course-nav-options{background:#eee!important}}
+body#press #course-search{border-color:#999;box-shadow:none}body#press #course-search::backdrop{background:#1117}
+body#press #course-search input{border-color:#777;background:#fff}body#press #course-search .search-type{color:#414141}
+body#press #course-search mark{background:transparent;color:#9a1917;text-decoration:underline;text-underline-offset:.09em}
+body#press #course-search input::-webkit-search-cancel-button{filter:grayscale(1) contrast(1.35)}
+body#press #main .current-unit:focus-visible{outline-offset:2px}
+@media(forced-colors:active){body#press :focus-visible{outline-color:Highlight!important}body#press:before{content:none}}
+
+body#press main#main :is(.home-rotunda,.student-desk){margin-top:25px}
+body#press #main #desk-title,body#press #main #home-board-title{font-size:clamp(29px,2.6vw,42px);margin:0;letter-spacing:.01em}
+body#press #main .student-desk .section-heading,body#press #main .home-board-heading{margin:0 0 10px;padding:0;display:flex;align-items:center;justify-content:space-between}
+body#press #main .student-desk .desk-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:0 0;border-top:1px solid #999}
+body#press #main .desk-links h3{margin:0;font:550 clamp(22px,2vw,31px)/1.12 Newsreader,Georgia,serif}
+body#press #main .desk-links .label{display:none}
+body#press #main .home-board-heading>div{width:auto;gap:14px;flex-direction:row-reverse;align-items:center}
+body#press #main #home-board-label{color:#555;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+body#press #main .home-board-heading a{color:#111;white-space:nowrap;font:650 15px var(--sans);text-decoration:none;border-bottom:2px solid #111;padding-bottom:3px}
+.home-board-heading a:after{content:" ↗";color:#b51b17}
+body#press #main .home-rotunda{display:flex;flex-direction:column}
+body#press #main #home-board-list:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;order:1;border-bottom:6px double #171717}
+body#press #main #home-board-list:before{content:"";display:block;background:url(assets/illustrations/dome.svg) center bottom/100% 100% no-repeat;grid-column:1/-1;aspect-ratio:520/118}
+body#press #main #home-board-list li{grid-row:2;display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px;justify-content:center;border:0;padding:10px 4px 12px;position:relative}
+body#press #main #home-board-list li:first-child{grid-column:2}
+body#press #main #home-board-list li:nth-child(2){grid-column:1}
+body#press #main #home-board-list li:nth-child(3){grid-column:3}
+body#press #main #home-board-list li:before,body#press #main #home-board-list li:last-child:after{position:absolute;content:"";inset:0 auto 0 0;width:9px;background:repeating-linear-gradient(90deg,#151515 0 1px,transparent 1px 4px);border-block:5px solid #151515}
+body#press #main #home-board-list li:last-child:after{left:auto;right:0}
+body#press #main #home-board-list .home-board-rank{font:400 20px/1 var(--hb-head);color:#b51b17}
+body#press #main #home-board-list .home-board-name{font:650 clamp(19px,2vw,29px)/1 Newsreader,Georgia,serif;overflow-wrap:anywhere;max-width:90%;text-align:center}
+body#press #main #home-board-list .home-board-points{font:600 14px/1.2 var(--sans);color:#333}
+body#press #main .home-board-status{order:2;font-size:13px;margin:10px 0 0;padding-right:85px}
+body#press #main .home-board-footer{order:3;align-self:end;margin:-18px 0 0}
+body#press #main .home-board-footer button{font-size:12px;padding:0}
+body#press #main .home-live .election-bar{display:grid;grid-template-columns:auto 1fr auto;gap:20px;margin-top:24px;border-top:3px solid #171717;padding:18px 0 0;align-items:center}
+body#press #main .election-kicker,body#press #main #election-progress,body#press #main .running #election-countdown{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body#press #main .election-bar .day{font:400 clamp(32px,3.6vw,62px)/1 var(--hb-head);color:#b71916;text-transform:uppercase;white-space:nowrap}
+.day b{font-size:1.38em;font-weight:400}
+body#press #main .election-bar .election-timing{display:block;min-width:0}
+body#press #main .running .election-timing:before{content:"until the 120th Congress begins";display:block;font:550 clamp(22px,2.3vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+body#press #main .election-timing time{display:block;font:600 13px var(--sans);letter-spacing:.07em;margin-top:6px}
+.chambers{display:flex;gap:6%;width:clamp(265px,30vw,450px);align-items:end}
+.chambers figure{margin:0;flex:2}
+.chambers figure+figure{flex:1}
+.chambers svg{display:block;width:100%}
+.chambers figcaption{text-align:center;font:600 12px var(--sans);margin-top:3px}
+@media(max-width:960px){body#press #main #home-board-label{display:none}}
+@media(max-width:760px){
+body#press #main .home-live{display:contents}
+body#press main#main.front{display:flex;flex-direction:column}
+body#press #main .home-opening{order:0;width:100%;box-sizing:border-box;margin:0}
+body#press #main .student-desk{order:1}
+body#press #main .home-rotunda{order:2;border-top:2px solid #111;padding-top:18px;margin-top:6px}
+body#press #main .student-desk .desk-links a{min-height:52px}
+body#press #main .home-live .election-bar{order:3;grid-template-columns:auto 1fr;gap:16px}
+.chambers{grid-column:1/-1;width:100%}
+body#press #main .election-timing time{font-size:11px}
+body#press #main #home-board-list .home-board-name{font-size:18px}
+}
+body#press #main .student-desk .desk-links a{min-height:clamp(58px,5vw,76px)}
+body#press #main .home-board-footer{border:0;padding:0;min-height:0;margin-top:-17px;position:relative}
+body#press #main .home-board-footer button{min-height:0;height:auto;padding:0}
+body#press #main .home-board-status{padding-right:96px}
+body#press #main #home-board-label{display:block}
+body#press #main .election-bar .day:empty{display:none}
+body#press #main .home-live .election-bar:not(.running){grid-template-columns:1fr auto}
+@media(max-width:960px){body#press #main #home-board-label{display:none}}
+@media(max-width:760px){body#press #main .home-live .election-bar:not(.running){grid-template-columns:1fr}body#press #main .student-desk .desk-links a{min-height:53px}}
+
+body#press #main .student-desk[data-desk] .desk-links{position:relative;isolation:isolate}
+body#press #main .student-desk[data-desk] .desk-links a{position:relative;box-sizing:border-box;min-height:clamp(58px,5vw,76px);margin:0;gap:10px;align-items:center;justify-content:space-between}
+body#press #main .student-desk[data-desk] .desk-links a:focus-visible{outline-offset:2px;z-index:2}
+body#press #main .student-desk[data-desk] .desk-links a h3{font-size:clamp(21px,1.91vw,30px);line-height:1.12}
+.orn{display:flex;align-items:center;justify-content:center;flex:none}
+.orn svg{display:block;width:100%}
+body#press #main .student-desk[data-desk=books] .desk-links{padding:4px 4% 0 0;border-bottom:4px solid #151515}
+body#press #main .student-desk[data-desk=books] .desk-links a{background:var(--cloth,#151515);border:2px solid #111;border-radius:8px 4px 4px 8px;color:var(--type,white);min-height:clamp(54px,4.65vw,72px);padding:0 4% 0 2%;margin:0 0 2px}
+body#press #main .student-desk[data-desk=books] .desk-links a:nth-of-type(1){margin-left:5%;margin-right:2%;--cloth:#515151;--active-tab:#515151}
+body#press #main .student-desk[data-desk=books] .desk-links a:nth-of-type(2){margin-left:1%;--cloth:#f5f5f2;--type:#111}
+body#press #main .student-desk[data-desk=books] .desk-links a:nth-of-type(3){margin-left:3%;margin-right:3%}
+body#press #main .student-desk[data-desk=books] .desk-links a:nth-of-type(4){--cloth:#e0dfdb;--type:#111}
+body#press #main .student-desk[data-desk=books] a h3{color:inherit;flex:1;font-weight:600}
+[data-desk=books] a:before{content:"";pointer-events:none;position:absolute;inset:4px 6px;border-block:1px solid currentColor;opacity:.6}
+[data-desk=books] .vol{align-self:stretch;border-inline:4px double currentColor;width:12%;font:600 17px Georgia}
+[data-desk=books] .orn:last-child{width:14%;max-width:48px}
+@media(max-width:960px){body#press #main .student-desk[data-desk] .desk-links a h3{font-size:clamp(17px,4.8vw,22px)}body#press #main .student-desk[data-desk] .desk-links a{min-height:55px;gap:5px}[data-desk=books] .vol{font-size:13px}[data-desk=books] .tab{font-size:14px}}
+body#press #main .student-desk[data-desk=books] .desk-links a{background-image:linear-gradient(#0000,#0001);padding-right:3%}
+[data-desk=books] .tab{position:absolute;left:calc(100% - 2px);font:bold 16px/1 Arial;width:6.2%;height:46%;align-self:center;background:#1c1c1c;color:#fff;border:none;border-radius:0 4px 4px 0;padding-right:0}
+body#press #main .student-desk[data-desk=books] .desk-links a:is(:hover,:focus-visible) .tab{background:var(--active-tab,#a31615)}
+@media(max-width:960px){[data-desk=books] .tab{font-size:12px;width:7%}}
+
+@media(forced-colors:none){body#press #main .student-desk[data-desk=books] .desk-links a:first-of-type:focus-visible{outline-color:#151515}}
+
+
+body#press #main .election-bar[hidden]{display:none!important}
+body#press #main .home-live:has(.election-bar[hidden]){display:block}
+body#press #main #semester-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:1.1rem 0;margin:2rem 0 0;border-top:2px solid;background:none;color:#161616;min-height:0;scroll-margin-top:5rem}
+body#press #main #semester-notice h2{font:400 clamp(24px,3vw,36px)/1.15 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+body#press #main #semester-notice .reflection-actions{margin:0 0 0 auto;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+body#press #main #semester-notice .current-action{display:inline-flex;align-items:center;min-height:44px;font:600 1rem/1.35 "Public Sans",sans-serif;color:#171717;text-decoration:underline}
+body#press #main #semester-notice [hidden]{display:none!important}
+body#press #main #semester-notice .current-focus{margin:0;font:400 1rem/1.35 "Public Sans",sans-serif}
+@media(max-width:680px){body#press #main #semester-notice .reflection-actions{margin-left:0}}
+
+body#press #main #semester-notice{grid-column:1/-1;order:5;width:100%}
+body#press #main #semester-notice .current-focus:empty,body#press #main #semester-notice[data-earned] a.current-action{display:none}
+body#press #main .home-live:has(.election-bar[hidden]){display:contents}

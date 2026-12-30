@@ -1,0 +1,406 @@
+{
+  "id": "gov-2",
+  "number": "Unit 2",
+  "title": "Interactions Among Branches of Government",
+  "question": "How do the branches shape and carry out policy?",
+  "standards": "AP Unit Weight · 25–36%",
+  "synthesis": {
+    "title": "Among the Branches",
+    "route": "unit2-synthesis.html",
+    "resources": [
+      {
+        "id": "u2-syn-study-map",
+        "title": "SYNTHESIS STUDY MAP",
+        "note": "PDF",
+        "url": "https://drive.google.com/file/d/1UgonuS2I5Q8k40b_HrJexbSaeoUI5_A4/view?usp=drivesdk"
+      },
+      {
+        "id": "u2-syn-lesson-slides",
+        "title": "SYNTHESIS SLIDES",
+        "url": "https://slides.com/westonrogers/apg-u2-syn-among-the-branches"
+      },
+      {
+        "id": "u2-syn-powers-in-motion",
+        "title": "POWERS IN MOTION",
+        "url": "powers-in-motion.html"
+      },
+      {
+        "id": "u2-syn-frq-rubric",
+        "title": "UNIT 2 FRQ RUBRIC",
+        "url": "unit2-frq-self-score.html"
+      },
+      {
+        "id": "u2-syn-concept-practice",
+        "title": "Unit 2 Practice Test",
+        "url": "reflecting-pool.html?practice=unit2-synthesis-concept-practice",
+        "note": "UNGRADED"
+      },
+      {
+        "id": "u2-syn-red-tape",
+        "title": "Room for Discretion",
+        "note": "LESSON 2.4 · LESSON REVIEW",
+        "url": "room-for-discretion.html"
+      },
+      {
+        "id": "u2-syn-beat-the-bench",
+        "title": "Beat the Bench",
+        "note": "LESSON 2.5 · LESSON REVIEW",
+        "url": "beat-the-bench.html"
+      }
+    ]
+  },
+  "lessons": [
+    [
+      "Congress",
+      "How does Congress turn representation into policy?",
+      "AP Topics 2.1–2.3",
+      "Examine chamber structure, leadership, committees, elections, and lawmaking.",
+      "Explain how a congressional rule affects policy"
+    ],
+    [
+      "The Presidency",
+      "How has presidential power expanded and been constrained?",
+      "AP Topics 2.4–2.6",
+      "Analyze formal and informal powers, communication, and checks on the executive.",
+      "Evaluate a presidential action using constitutional evidence"
+    ],
+    [
+      "The Bureaucracy",
+      "Who actually carries out federal policy?",
+      "AP Topics 2.12–2.14",
+      "Examine agencies, delegated authority, discretion, and oversight.",
+      "Explain how implementation can reshape a law"
+    ],
+    [
+      "The Federal Courts",
+      "How does the judiciary shape public policy?",
+      "AP Topics 2.8–2.11",
+      "Study judicial review, selection, precedent, legitimacy, and checks on the courts.",
+      "Use a case to explain the Court’s influence"
+    ],
+    [
+      "Checks and Balances in Action",
+      "What happens when institutions disagree?",
+      "AP Topic 2.15",
+      "Connect institutional powers across a shared policy conflict.",
+      "Trace one action through multiple checks"
+    ]
+  ],
+  "resources": [
+    {
+      "id": "ap-u2-overview",
+      "lesson": "UNIT 2 COURSE HUB",
+      "title": "UNIT 2 OVERVIEW",
+      "url": "unit2.html"
+    },
+    {
+      "id": "ap-u2-documents",
+      "lesson": "FOUNDATIONAL DOCUMENTS",
+      "title": "UNIT 2 DOCUMENTS",
+      "url": "unit2-docs.html"
+    },
+    {
+      "id": "ap-u2-cases",
+      "lesson": "SUPREME COURT CASES",
+      "title": "UNIT 2 CASES",
+      "url": "unit2-cases.html"
+    },
+    {
+      "id": "bill-journey",
+      "lesson": "UNIT 2 EXTENSION",
+      "title": "HOW A BILL BECOMES A LAW",
+      "url": "#bill-journey"
+    },
+    {
+      "id": "presidential-power",
+      "lesson": "UNIT 2 EXTENSION",
+      "title": "CAN THE PRESIDENT DO THAT?",
+      "url": "#presidential-power"
+    },
+    {
+      "id": "presidential-library-u2",
+      "lesson": "UNIT 2 EXTENSION",
+      "title": "PRESIDENTIAL LIBRARY",
+      "url": "#presidents"
+    }
+  ],
+  "catalog": [
+    {
+      "number": "2.1",
+      "title": "Two Houses, One Congress",
+      "materials": [
+        {
+          "id": "u2-201-guided-notes",
+          "title": "2.1 COURSE NOTES",
+          "note": "GOOGLE DOC",
+          "group": "Course Notes & Handouts",
+          "url": "https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit?tab=t.0#heading=h.ysjymt4wwmxa",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-201-congress-key",
+          "title": "CONGRESS IN FOUR FRAMES",
+          "note": "GUIDED NOTES · ANSWER KEY · 4 DIAGRAMS",
+          "group": "Guided Notes & Handouts",
+          "url": "unit2-congress-in-four-frames.html",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-201-lesson-slides",
+          "title": "2.1 LESSON SLIDES",
+          "group": "Lesson Slides",
+          "url": "https://slides.com/westonrogers/apg-21-two-houses-one-congress",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-201-bill-to-law-notes",
+          "title": "FROM BILL TO LAW",
+          "note": "FOCUSED LESSON · PDF",
+          "group": "Focused Lessons",
+          "url": "assets/handouts/unit2/from-bill-to-law.pdf",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-201-follow-the-money-notes",
+          "title": "FOLLOW THE MONEY",
+          "note": "FOCUSED LESSON · PDF",
+          "group": "Focused Lessons",
+          "url": "assets/handouts/unit2/follow-the-money.pdf",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-21-22-concept-practice",
+          "title": "2.1 Two Houses, One Congress Concept Practice",
+          "note": "PRACTICE · IMMEDIATE FEEDBACK",
+          "group": "Practice",
+          "category": "guided-notes",
+          "url": "unit2-concept-practice.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u2-201-guided-notes",
+        "Slides": "u2-201-lesson-slides",
+        "Concept Practice": "u2-21-22-concept-practice"
+      },
+      "essential": {
+        "question": "How does the structure of Congress shape the way national policy is made?",
+        "source": "https://docs.google.com/document/d/1aldBSNJylpZtq3e2y8C4PKA5YEew7t3VARyFD80CkVU/edit"
+      }
+    },
+    {
+      "number": "2.2",
+      "title": "Whose Congress?",
+      "materials": [
+        {
+          "id": "u2-202-guided-notes",
+          "title": "2.2 COURSE NOTES · WHOSE CONGRESS?",
+          "note": "GOOGLE DOC",
+          "group": "Course Notes & Handouts",
+          "url": "https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit?pli=1&tab=t.0#heading=h.pbzv3ae5cdsv",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-202-lesson-slides",
+          "title": "2.2 LESSON SLIDES · WHOSE CONGRESS?",
+          "group": "Lesson Slides",
+          "url": "https://slides.com/westonrogers/apg-22-whose-congress",
+          "category": "guided-notes"
+        },
+        {
+          "id": "u2-202-gerrymander-game",
+          "title": "GERRYMANDER",
+          "note": "A Voting District Puzzle Game",
+          "group": "Practice",
+          "url": "https://gametheorytest.com/gerry/game/",
+          "category": "interactive"
+        },
+        {
+          "id": "u2-203-concept-practice",
+          "title": "2.2 Whose Congress? Concept Practice",
+          "note": "PRACTICE · CASES · IMMEDIATE FEEDBACK",
+          "group": "Practice",
+          "category": "concept-practice",
+          "url": "unit2-topic-23-concept-practice.html"
+        },
+        {
+          "id": "u2-202-districting-frq",
+          "title": "DISTRICTING FRQ PRACTICE",
+          "note": "GOOGLE DOC · TWO CASE COMPARISONS",
+          "group": "Practice",
+          "category": "assessment",
+          "url": "https://docs.google.com/document/d/1eVUxrwW_t8AhvMXx8suKBGoQMMMcpuZrWkr5HRJcsqE/edit?tab=t.0"
+        },
+        {
+          "id": "u2-202-districting-frq-scoring",
+          "title": "DISTRICTING FRQ SCORING GUIDE",
+          "note": "WEB GUIDE · SELF-CHECK",
+          "group": "Practice",
+          "category": "assessment",
+          "url": "unit2-districting-frq-scoring.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u2-202-guided-notes",
+        "Slides": "u2-202-lesson-slides",
+        "Concept Practice": "u2-203-concept-practice"
+      },
+      "essential": {
+        "question": "How do districts and political pressures shape representation in Congress?",
+        "source": "https://docs.google.com/document/d/1rDlqEEdjtR8hnBb6KR_jGlxya4Sgt4TjqVs-m95Pef4/edit"
+      }
+    },
+    {
+      "number": "2.3",
+      "title": "The Energetic Executive",
+      "materials": [
+        {
+          "id": "u2-203-guided-notes",
+          "title": "2.3 COURSE NOTES · THE ENERGETIC EXECUTIVE",
+          "note": "GOOGLE DOC",
+          "group": "Course Notes & Handouts",
+          "category": "guided-notes",
+          "url": "https://docs.google.com/document/d/1RQht3EUtblFY8--n6kCwOQRMhRFzSkcL8JGb05aH5oQ/edit?tab=t.0"
+        },
+        {
+          "id": "u2-203-lesson-slides",
+          "title": "2.3 LESSON SLIDES · THE ENERGETIC EXECUTIVE",
+          "group": "Lesson Slides",
+          "category": "guided-notes",
+          "url": "https://slides.com/westonrogers/apg-23-the-energetic-executive"
+        },
+        {
+          "id": "u2-203-executive-practice",
+          "title": "2.3 The Energetic Executive Concept Practice",
+          "note": "50 QUESTIONS · IMMEDIATE FEEDBACK",
+          "group": "Practice",
+          "category": "concept-practice",
+          "url": "unit2-executive-concept-practice.html"
+        },
+        {
+          "id": "u2-203-federalist-70",
+          "title": "FEDERALIST NO. 70",
+          "note": "ENERGY · UNITY · ACCOUNTABILITY",
+          "group": "Readings & Explanations",
+          "category": "reading",
+          "url": "docs/federalist-70.html"
+        },
+        {
+          "id": "u2-203-presidential-tools",
+          "title": "THE PRESIDENTIAL TOOLBOX",
+          "note": "POWERS · PROCEDURES · LIMITS",
+          "group": "Readings & Explanations",
+          "category": "reading",
+          "url": "presidential-tools.html"
+        },
+        {
+          "id": "u2-203-presidential-roles",
+          "title": "PRESIDENTIAL ROLES",
+          "note": "CLASS DEFINITIONS · EXAMPLES · HISTORICAL IMAGES",
+          "group": "Readings & Explanations",
+          "category": "reading",
+          "url": "presidential-roles.html"
+        },
+        {
+          "id": "u2-203-executive-branch",
+          "title": "THE EXECUTIVE BRANCH",
+          "note": "INTERACTIVE DIAGRAM · DEPARTMENTS · AGENCIES",
+          "group": "Readings & Explanations",
+          "category": "interactive",
+          "url": "executive-branch-diagram.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u2-203-guided-notes",
+        "Slides": "u2-203-lesson-slides",
+        "Concept Practice": "u2-203-executive-practice"
+      },
+      "essential": {
+        "question": "How can a president lead decisively without opening the door to tyranny?",
+        "source": "https://docs.google.com/document/d/1RQht3EUtblFY8--n6kCwOQRMhRFzSkcL8JGb05aH5oQ/edit"
+      }
+    },
+    {
+      "number": "2.4",
+      "title": "The Fourth Branch",
+      "materials": [
+        {
+          "id": "u2-204-guided-notes",
+          "title": "2.4 COURSE NOTES",
+          "url": "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit"
+        },
+        {
+          "id": "u2-204-lesson-slides",
+          "title": "2.4 LESSON SLIDES",
+          "url": "https://slides.com/westonrogers/apg-24-the-fourth-branch"
+        },
+        {
+          "id": "u2-204-concept-practice",
+          "title": "2.4 Concept Practice",
+          "url": "reflecting-pool.html?practice=unit2-bureaucracy-concept-practice",
+          "category": "concept-practice"
+        },
+        {
+          "id": "u2-204-iron-triangles",
+          "title": "IRON TRIANGLES & ISSUE NETWORKS",
+          "url": "iron-triangles.html"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u2-204-guided-notes",
+        "Slides": "u2-204-lesson-slides",
+        "Concept Practice": "u2-204-concept-practice"
+      },
+      "essential": {
+        "question": "How do federal agencies turn laws into action, and who shapes or checks that work?",
+        "source": "https://docs.google.com/document/d/1n9XhYsERbjyjQdznk1v6pHbo4sASVQ59JnC_rjFIX_I/edit"
+      }
+    },
+    {
+      "number": "2.5",
+      "title": "The Least Dangerous?",
+      "materials": [
+        {
+          "id": "u2-205-guided-notes",
+          "title": "2.5 COURSE NOTES",
+          "url": "https://docs.google.com/document/d/1RogksLLsDfpT--_DxZq4XDAjsCQ3esuD4ZwVDp30fHo/edit"
+        },
+        {
+          "id": "u2-205-lesson-slides",
+          "title": "2.5 LESSON SLIDES",
+          "url": "https://slides.com/westonrogers/apg-25-the-least-dangerous"
+        },
+        {
+          "id": "u2-205-marbury",
+          "title": "MARBURY v. MADISON",
+          "url": "cases/marbury-v-madison.html"
+        },
+        {
+          "id": "u2-205-federalist-78",
+          "title": "FEDERALIST NO. 78",
+          "url": "docs/federalist-78.html"
+        },
+        {
+          "id": "u2-205-beat-the-bench",
+          "title": "BEAT THE BENCH",
+          "note": "LESSON REVIEW",
+          "url": "beat-the-bench.html"
+        },
+        {
+          "id": "u2-205-concept-practice",
+          "title": "2.5 Concept Practice",
+          "url": "reflecting-pool.html?practice=unit2-judiciary-concept-practice",
+          "category": "concept-practice"
+        }
+      ],
+      "shortcuts": {
+        "Guided Notes": "u2-205-guided-notes",
+        "Slides": "u2-205-lesson-slides",
+        "Concept Practice": "u2-205-concept-practice"
+      },
+      "essential": {
+        "question": "How do courts shape policy, and what limits their power?",
+        "source": "https://docs.google.com/document/d/1RogksLLsDfpT--_DxZq4XDAjsCQ3esuD4ZwVDp30fHo/edit"
+      }
+    }
+  ]
+}

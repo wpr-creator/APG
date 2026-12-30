@@ -1,0 +1,203 @@
+{
+  "id": "gov-0",
+  "number": "Unit 0",
+  "title": "First Bell",
+  "question": "Who makes the rules—and what changes when we start paying attention?",
+  "standards": "Course launch",
+  "lessons": [
+    [
+      "0.1 — Class Is in Session",
+      "Why does government already matter?",
+      "Course launch",
+      "Compare government and politics, connect both to everyday life, and get connected to the course.",
+      "Join Google Classroom, bookmark the course website, and join AP Classroom"
+    ],
+    [
+      "0.2 — Read the Fine Print",
+      "How will this class work?",
+      "Course launch",
+      "Review the syllabus and classroom expectations, then learn how to navigate course resources.",
+      "Complete the signed syllabus, Self-Guided Tour, and Civic Selfie"
+    ],
+    [
+      "0.3 — Pack Your Field Guides",
+      "What do I already believe and know about government?",
+      "Course launch",
+      "Complete the PEW Political Typology, reflect on the result, and review the course outline.",
+      "Complete Between the Lines"
+    ],
+    [
+      "0.4 — Government Takes the Stage",
+      "How does American government look when it moves from the page to the screen?",
+      "Course launch",
+      "Complete the Civics Field Guide, then connect civic ideas to institutions, power, and participation through Mr. Smith Goes to Washington.",
+      "Complete the Civics Field Guide and Mr. Smith Goes to Washington Extension"
+    ],
+    [
+      "0.5 — Portrait Day",
+      "What can presidents reveal about American government?",
+      "Prepares for Gov 12.4.4",
+      "Explore the presidency through research, art, and a shared classroom display.",
+      "Explore the Presidential Library"
+    ],
+    [
+      "0.6 — The Court Is in Session",
+      "How do AP Government students turn evidence into an argument?",
+      "AP skills baseline",
+      "Organize the AP course tools you will use throughout the year, then make a claim supported by specific evidence.",
+      "Complete the AP Appendum Study Guide and Prove Your Case"
+    ]
+  ],
+  "resources": [
+    {
+      "id": "classroom",
+      "lesson": "0.1 — CLASS IS IN SESSION",
+      "title": "JOIN GOOGLE CLASSROOM",
+      "note": "Use your school account.",
+      "url": "https://classroom.google.com/"
+    },
+    {
+      "id": "course-site",
+      "lesson": "0.1 — CLASS IS IN SESSION",
+      "title": "BOOKMARK COURSE WEBSITE",
+      "url": "#home"
+    },
+    {
+      "id": "ap-classroom",
+      "lesson": "0.1 — CLASS IS IN SESSION",
+      "title": "AP CLASSROOM CHECK-IN",
+      "note": "Use your school account.",
+      "url": "https://myap.collegeboard.org/"
+    },
+    {
+      "id": "u0-01-slides",
+      "lesson": "0.1 — CLASS IS IN SESSION",
+      "title": "0.1 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-01/"
+    },
+    {
+      "id": "syllabus",
+      "lesson": "0.2 — READ THE FINE PRINT",
+      "title": "CLASS SYLLABUS",
+      "url": "https://docs.google.com/document/d/1TLjr73jxE59pkMaMyw--1rpBAGPd8lA7U6F3Xh9IqZY/edit"
+    },
+    {
+      "id": "self-guided-tour",
+      "lesson": "0.2 — READ THE FINE PRINT",
+      "title": "SELF-GUIDED TOUR",
+      "url": "https://docs.google.com/document/d/1tPuBKdMDAK3NZwmKKrHXx-ALRhSJ53r2d0G-RaPkDFc/edit?tab=t.0",
+      "category": "assignment"
+    },
+    {
+      "id": "civic-selfie",
+      "lesson": "0.2 — READ THE FINE PRINT",
+      "title": "CIVIC SELFIE",
+      "url": "civic-selfie.html",
+      "category": "assignment"
+    },
+    {
+      "id": "u0-02-slides",
+      "lesson": "0.2 — READ THE FINE PRINT",
+      "title": "0.2 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-02/"
+    },
+    {
+      "id": "pew-typology",
+      "lesson": "0.3 — PACK YOUR FIELD GUIDES",
+      "title": "PEW POLITICAL TYPOLOGY",
+      "url": "https://www.pewresearch.org/politics/quiz/political-typology/group/99e1939eab70f1619bde23fadf282d77",
+      "category": "assignment"
+    },
+    {
+      "id": "typology-reflection",
+      "lesson": "0.3 — PACK YOUR FIELD GUIDES",
+      "title": "TYPOLOGY REFLECTION: BETWEEN THE LINES",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSe_BuUT-XX1ZFlTxXcSIsflQ__3H6Gc-p-tUZz4pDCrYKLMSw/viewform?usp=dialog",
+      "category": "assignment"
+    },
+    {
+      "id": "u0-03-slides",
+      "lesson": "0.3 — PACK YOUR FIELD GUIDES",
+      "title": "0.3 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-03/"
+    },
+    {
+      "id": "civics-field-guide",
+      "lesson": "0.4 — GOVERNMENT TAKES THE STAGE",
+      "title": "CIVICS FIELD GUIDE",
+      "note": "WORKSHEET",
+      "url": "https://docs.google.com/document/d/1-xEhsGyKlaDogaCCvOtJV70IyeqFgpSwPo2H_wqkoOI/edit?tab=t.0",
+      "category": "assignment"
+    },
+    {
+      "id": "u0-04-slides",
+      "lesson": "0.4 — GOVERNMENT TAKES THE STAGE",
+      "title": "0.4 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-04/"
+    },
+    {
+      "id": "mr-smith-extension",
+      "lesson": "ASSESSMENTS",
+      "title": "MR. SMITH GOES TO WASHINGTON EXTENSION",
+      "status": "SEE MR. ROGERS",
+      "url": ""
+    },
+    {
+      "id": "presidential-library",
+      "lesson": "0.5 — PORTRAIT DAY",
+      "title": "PRESIDENTIAL LIBRARY",
+      "url": "#presidents"
+    },
+    {
+      "id": "u0-05-slides",
+      "lesson": "0.5 — PORTRAIT DAY",
+      "title": "0.5 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-05/"
+    },
+    {
+      "id": "civics-field-test",
+      "lesson": "ASSESSMENTS",
+      "title": "CIVICS FIELD GUIDE TEST",
+      "status": "SEE MR. ROGERS",
+      "url": ""
+    },
+    {
+      "id": "ap-addendum",
+      "lesson": "0.6 — THE COURT IS IN SESSION",
+      "title": "AP APPENDUM STUDY GUIDE",
+      "url": "https://docs.google.com/document/d/12htrxeXMnU5NHfBzkLOXgG6jipT6KQMlK_TrbM6Z7gg/edit?tab=t.0"
+    },
+    {
+      "id": "ap-addendum-test",
+      "lesson": "ASSESSMENTS",
+      "title": "AP ADDENDUM TEST",
+      "status": "SEE MR. ROGERS",
+      "url": ""
+    },
+    {
+      "id": "evidence-in-action",
+      "lesson": "0.6 — THE COURT IS IN SESSION",
+      "title": "PROVE YOUR CASE",
+      "url": "prove-your-case.html",
+      "category": "assignment"
+    },
+    {
+      "id": "u0-06-slides",
+      "lesson": "0.6 — THE COURT IS IN SESSION",
+      "title": "0.6 LESSON SLIDES",
+      "note": "SLIDE REVIEW",
+      "category": "guided-notes",
+      "url": "slides/unit-0/lesson-06/"
+    }
+  ]
+}

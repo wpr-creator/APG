@@ -71,7 +71,7 @@
       if (legacy) destination.pathname = new URL('unit'+legacy[1]+'-synthesis.html',root).pathname;
       link.href = destination.href;
       const name = document.createElement('strong');
-      const unit = destination.pathname.match(/\/unit([12])-synthesis\.html$/)?.[1];
+      const unit = destination.pathname.match(/\/unit([1-5])-synthesis\.html$/)?.[1];
       const label = String(item.label || '')
         .replace(/\bLesson\s+([12])\.0?6\b/gi,'Unit $1 Synthesis')
         .replace(/^([12])\.0?6\b/,'Unit $1 Synthesis');
@@ -108,14 +108,24 @@
         help.hidden = !results.querySelector('a');
         return;
       }
-      request ||= fetch(new URL('search-index.json?v=unit2-synthesis-label',root),{cache:'no-store'})
+      request ||= fetch(new URL('search-index.json?v=rdcae10ac1a9a',root),{cache:'no-store'})
         .then(response=>{if(!response.ok)throw Error();return response.json();})
         .catch(error=>{request=null;throw error;});
       const [catalog,config] = await Promise.all([request,settings,loadEngine()]);
       if (!current()) return;
       entries = window.APG_SEARCH.availableEntries(catalog,config);
     } catch {
-      if (current()) status.textContent='Search could not load. Close and reopen to retry.';
+      if (!current()) return;
+      status.textContent = 'Search couldn’t load.';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'search-more';
+      retry.textContent = 'Retry search';
+      retry.addEventListener('click', () => {
+        input.focus();
+        render();
+      }, {once:true});
+      results.append(retry);
       return;
     }
     const matches=window.APG_SEARCH.search(entries,query,category);
@@ -161,7 +171,7 @@
     if (window.APG_LESSON_SHORTCUTS) return Promise.resolve();
     return shortcutRequest ||= new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = new URL('lesson-shortcuts.js?v=r3dd78c965a26',root);
+      script.src = new URL('lesson-shortcuts.js?v=rd57007ca589b',root);
       script.onload = resolve;
       script.onerror = () => {shortcutRequest=null;resolve();};
       document.head.append(script);
@@ -198,7 +208,7 @@
     if(event.key!=='/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented || dialog.open)return;
     const target=event.target;
     if(target instanceof Element && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]'))return;
-    if(document.querySelector('dialog[open]'))return;
+    if(document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([hidden])'))return;
     event.preventDefault();open();
   });
 })();

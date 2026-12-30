@@ -25,7 +25,11 @@
       const url = settings.assignmentUrls?.[id] ?? resource?.url;
       const scheduled = Date.parse(settings.assignmentUnlockAt?.[id] || '');
       const unlocked = unitId === 'gov-1' ? Boolean(settings.assignmentUnlocks?.[id] || (Number.isFinite(scheduled) && scheduled <= Date.now())) : !(resource?.category === 'concept-practice' || id === 'u2-21-22-concept-practice') || settings.assignmentUnlocks?.[id] || (Number.isFinite(scheduled) && scheduled <= Date.now());
-      if (url && unlocked) link.href = url;
+      if (url && unlocked) {
+        const target = new URL(url, location.href);
+        if (target.origin === location.origin && /\/(cases|docs)\//.test(target.pathname)) target.searchParams.set('lesson', lessonNumber);
+        link.href = target.href;
+      }
       else { link.removeAttribute('href');link.setAttribute('aria-disabled','true');const note=link.querySelector('p');if(note)note.textContent='Not open yet';const action=link.querySelector('.material-action');if(action){action.textContent='Not open yet';action.removeAttribute('aria-hidden');} }
     });
   } catch (_) { /* Supplied lesson links remain accessible. */ }

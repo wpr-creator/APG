@@ -18,7 +18,8 @@ const shortcuts = Object.fromEntries(Object.entries(course.lessonShortcutIds).ma
   return {label, id, url: resource.url};
  })
 ]));
-const lessons = Object.entries(shortcuts).map(([id, refs]) => {
+// The legacy scoring catalog only has graded practice IDs. Blue Book uses the lesson number directly.
+const lessons = Object.entries(shortcuts).filter(([,refs])=>!refs.some(x=>x.url.includes("reflecting-pool.html?lesson="))).map(([id, refs]) => {
  const unit = Number(id.split('.')[0]);
  const title = course.units.find(item => item.id === 'gov-' + unit)?.lessonTitles?.find(([number]) => number === id)?.[1];
  const url = refs.find(ref => ref.label === 'Concept Practice')?.url;
@@ -27,7 +28,7 @@ const lessons = Object.entries(shortcuts).map(([id, refs]) => {
  return {id, unit, title, practice};
 });
 const entries = [];
-for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.html$/.test(name) || /^lesson-[1-5]-[1-5]\.html$/.test(name))) {
+for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.html$/.test(name) || /^lesson-[1-5]-[1-9]\.html$/.test(name))) {
  const html = fs.readFileSync(path.join(root,file),'utf8');
  if (/http-equiv=["']refresh/i.test(html)) continue;
  const syn = file.match(/^unit([1-5])-synthesis/);
@@ -44,7 +45,7 @@ for (const file of fs.readdirSync(root).filter(name => /^unit[1-5]-synthesis\.ht
   if (!resource?.url) throw Error('Missing lesson resource: ' + id);
   const href = tag.match(/\shref="([^"]+)"/)?.[1];
   if (href && href.replaceAll('&amp;', '&') !== resource.url) throw Error('Lesson card must match catalog URL: ' + id);
-  entries.push({type:'Resource', title:displayNumber+' · '+resource.title.replace(/^[12]\.\d\s+/, ''), url:resource.url,
+  entries.push({type:'Resource', title:displayNumber+' · '+resource.title.replace(/^[1-5]\.\d\s+/, ''), url:resource.url,
    detail:[title,resource.note,resource.group].filter(Boolean).join(' · '),
    resourceId:id,unitId:unit.id,...(syn ? {} : {lesson:number}),
    releaseControlled:unit.id==='gov-1'||resource.category==='concept-practice'||id==='u2-21-22-concept-practice'});

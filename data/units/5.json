@@ -1,0 +1,65 @@
+{
+  "id": "gov-5",
+  "number": "Unit 5",
+  "title": "Political Participation",
+  "question": "How can people influence government decisions?",
+  "standards": "AP Unit Weight · 20–27%",
+  "lessons": [
+    [
+      "Voting and Turnout",
+      "Why do some citizens participate more than others?",
+      "AP Topics 5.1–5.2",
+      "Analyze voting rights, turnout, demographics, and institutional barriers.",
+      "Use evidence to explain a turnout pattern"
+    ],
+    [
+      "Political Parties",
+      "How do parties organize political conflict?",
+      "AP Topics 5.3–5.5",
+      "Examine party functions, realignment, coalitions, and third parties.",
+      "Explain how parties connect citizens and government"
+    ],
+    [
+      "Campaigns and Elections",
+      "How do rules and resources shape who wins?",
+      "AP Topics 5.6–5.9",
+      "Analyze nominations, the Electoral College, campaign strategy, and finance.",
+      "Evaluate one structural advantage in an election"
+    ],
+    [
+      "Interest Groups",
+      "How do organized groups influence policy?",
+      "AP Topics 5.10–5.11",
+      "Compare lobbying, litigation, mobilization, and campaign activity.",
+      "Choose an influence strategy for a political goal"
+    ],
+    [
+      "Media",
+      "How does political information shape participation?",
+      "AP Topics 5.12–5.13",
+      "Examine agenda setting, fragmented media, social media, and strategic communication.",
+      "Evaluate the political effect of a media choice"
+    ]
+  ],
+  "resources": [
+    {
+      "id": "u5-who-is-heard",
+      "lesson": "UNIT 5 PRACTICE",
+      "title": "WHO IS TRYING TO BE HEARD?",
+      "note": "INTERACTIVE · INTEREST GROUPS",
+      "url": "who-is-trying-to-be-heard.html"
+    },
+    {
+      "id": "ap-u5-overview",
+      "lesson": "UNIT 5 COURSE HUB",
+      "title": "UNIT 5 OVERVIEW",
+      "url": "unit5.html"
+    },
+    {
+      "id": "ap-u5-cases",
+      "lesson": "SUPREME COURT CASES",
+      "title": "UNIT 5 CASES",
+      "url": "unit5-cases.html"
+    }
+  ]
+}

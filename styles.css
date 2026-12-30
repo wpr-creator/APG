@@ -58,6 +58,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 10px 24px 80px; }
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   animation: civic-background-drift 48s ease-in-out infinite alternate;
 }
+
 /* Editorial homepage: an open, print-inspired cover and field guide. */
 #home { color: #182838; }
 .home-hero {
@@ -504,6 +505,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 1.5rem 24px 3rem; display: 
 .tool-heading { margin-bottom: 1.4rem; padding-bottom: 1rem; display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 3px solid var(--black); }
 .tool-heading h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.8rem); }
 .tool-heading > p { max-width: 300px; margin: 0; color: var(--muted); text-align: right; font-size: .74rem; font-weight: 850; letter-spacing: .06em; }
+
 .document-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .document-card { min-height: 280px; padding: 1.3rem; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--stone-dark); border-top: 7px solid var(--black); }
 .document-card-link { color: var(--black); text-decoration: none; }
@@ -539,7 +541,6 @@ footer { max-width: 1240px; margin: 0 auto; padding: 1.5rem 24px 3rem; display: 
 .amendment-card details { margin-top: .7rem; }
 .amendment-card summary { width: max-content; cursor: pointer; font-size: .74rem; font-weight: 950; }
 .amendment-card details p { padding: .6rem 0; }
-.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .ap-exam-lab {
   margin: 1rem 0 2rem;
   padding: clamp(1.25rem, 4vw, 2.2rem);
@@ -555,22 +556,6 @@ footer { max-width: 1240px; margin: 0 auto; padding: 1.5rem 24px 3rem; display: 
 .ap-exam-lab span { font-size: .72rem; font-weight: 950; letter-spacing: .1em; }
 .ap-exam-lab strong { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.2; }
 .ap-exam-lab:hover { background: #7c3f42; }
-.skill-card { padding: 1.2rem; background: var(--white); border: 1px solid var(--stone-dark); border-top: 7px solid var(--black); }
-.skill-card h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
-.skill-card > p { min-height: 48px; margin: 0 0 1rem; color: var(--muted); font-weight: 650; }
-.skill-levels { display: grid; gap: .5rem; }
-.skill-levels button { min-height: 58px; padding: .7rem; text-align: left; border: 1px solid var(--black); background: var(--white); cursor: pointer; font-size: .72rem; font-weight: 900; }
-.skill-levels button:hover:not(:disabled) { color: var(--white); background: var(--black); }
-.skill-levels button:disabled { color: #777; background: var(--stone); cursor: not-allowed; }
-.skill-workspace { margin-top: 1rem; padding: clamp(1.2rem, 3vw, 2rem); background: var(--white); border: 4px solid var(--black); }
-.skill-workspace h2 { margin: 0 0 .6rem; font-size: 1.6rem; }
-.skill-prompt { font-weight: 750; }
-.skill-options { display: grid; gap: .6rem; }
-.skill-options button { min-height: 50px; padding: .7rem 1rem; text-align: left; border: 1px solid var(--black); background: var(--white); cursor: pointer; font: 700 .9rem Arial, sans-serif; }
-.skill-options button:hover:not(:disabled) { background: var(--stone); }
-.skill-options button[data-result="correct"] { color: var(--white); background: #202020; }
-.skill-options button[data-result="incorrect"] { text-decoration: line-through; background: var(--stone); }
-.skill-feedback { min-height: 1.5rem; font-weight: 800; }
 #madison { background-color: #fff; background-image: radial-gradient(circle at 1px 1px,rgba(0,0,0,.1) 1px,transparent 1.2px); background-size: 17px 17px; }
 #madison .page-intro { padding: clamp(1.5rem,4vw,3rem); color: #000; background: rgba(255,255,255,.97); border: 5px double #000; box-shadow: 9px 9px 0 #e5e5e2,12px 12px 0 #000; }
 #madison .page-intro h1 { margin: .15rem 0; font-family: Impact,"Arial Narrow Bold",sans-serif; font-size: clamp(3.6rem,9vw,8rem); line-height: .88; letter-spacing: .01em; }
@@ -911,7 +896,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 1.5rem 24px 3rem; display: 
   .foundation-tabs button { flex: 0 0 auto; }
   .tool-heading { align-items: start; flex-direction: column; }
   .tool-heading > p { text-align: left; }
-  .document-grid, .case-foundation-grid, .skills-grid, .madison-sides { grid-template-columns: 1fr; }
+  .document-grid, .case-foundation-grid, .madison-sides { grid-template-columns: 1fr; }
   .ap-exam-lab { grid-template-columns: 1fr; }
   .explorer-options { grid-template-columns: 1fr; }
   .rights-case { grid-template-columns: 1fr; }

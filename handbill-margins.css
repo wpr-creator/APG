@@ -1,0 +1,61 @@
+/* Private Handbill. The print is silent, and never receives a pointer or a tab stop. */
+html body .hb-print{display:none!important}
+@media screen and (forced-colors:none){
+html body .hb-print{display:block!important;position:absolute!important;pointer-events:none!important;line-height:0!important;padding:0!important;margin:0!important;text-indent:0!important;color:#161616;box-sizing:border-box}
+html body .hb-engraving{display:block!important;width:100%!important;max-width:none!important;height:auto!important;overflow:visible!important;transform:none;background:none!important;position:static!important}
+.hb-factory,.hb-people,.hb-street,.hb-amendments,.hb-mic,.hb-hinge,.hb-route a,.hb-quill,.hb-voices{position:relative!important}
+html body #main :is(.hb-factory,.hb-street,.hb-people){background-image:none!important;padding-inline-end:0!important}
+#main .hb-factory{padding-bottom:clamp(38px,5vw,52px)!important}
+.hb-factory .hb-print{bottom:-2px;right:0;width:min(100%,505px)}
+#main .hb-people{margin-bottom:clamp(44px,6vw,62px)!important}
+.hb-people .hb-print{top:calc(100% - 1px);left:0;width:min(100%,500px)}
+#main .hb-street{padding-bottom:49px!important;margin-bottom:55px!important;border-bottom:1px solid #b22321!important}
+.hb-street .hb-print{bottom:-33px;right:clamp(0px,5vw,64px);width:300px;max-width:100%;background:#fafafa}
+#comic .hero h1.hb-amendments{border-bottom-color:transparent!important}
+#comic .hero .hb-amendments .hb-print{width:100%;top:100%;left:0}
+#comic .hero:has(.hb-amendments) .hero-lede{margin-top:clamp(30px,5.2vw,65px)}
+html body .hero .hb-mic{border-left:0!important;padding-left:94px!important}
+.hb-mic .hb-print{left:0;top:50%;width:80px;transform:translateY(-50%)}
+html body #main details .hb-hinge{padding-right:98px!important;min-height:46px}
+.hb-hinge .hb-print{right:5px;width:82px;top:50%;transform:translateY(-50%)}
+.hb-hinge .hb-shown,details[open] .hb-hinge .hb-rest{display:none}
+details[open] .hb-hinge .hb-shown{display:inline}
+html body main#top .hb-route a{padding-left:73px;min-height:50px}
+.hb-route a::before{content:'';position:absolute;left:31px;top:0;bottom:0;border-left:2px solid #181817}
+.hb-route a:first-child:before{top:50%}.hb-route a:last-child:before{bottom:50%}
+.hb-route a::after{content:'';position:absolute;left:26px;top:calc(50% - 6px);border-radius:50%;background:#fff;width:12px;height:12px;border:2px solid #181817;box-sizing:border-box}
+.hb-route a .hb-print{top:50%;transform:translateY(-50%);width:55px;left:4px;z-index:1;background:#fcfcfb;visibility:hidden}
+.hb-route a:focus-visible .hb-print,
+.hb-route:not(:has(a:focus-visible)) a:hover .hb-print,
+.hb-route:not(:has(a:focus-visible,a:hover)) a:focus .hb-print,
+.hb-route:not(:has(a:focus,a:hover)) a[aria-current] .hb-print,
+.hb-route:not(:has(a:focus,a:hover,a[aria-current])) a:first-child .hb-print{visibility:visible}
+html body main#top nav a.hb-voices{padding-right:122px;min-height:50px}
+.hb-voices .hb-print{right:0;width:112px;top:50%;transform:translateY(-50%)}
+.hb-quill .hb-print{right:85px;bottom:0;width:103px}
+.hb-quill-reply .hb-print{bottom:auto;top:0;transform:rotate(180deg)}
+.hb-quill div{padding-right:144px}
+@media(max-width:700px){
+ .hb-quill .hb-print{width:68px;right:33px}
+ .hb-quill div{padding-right:79px}
+ .hb-street .hb-print{right:0}
+ .hb-mic .hb-print{width:65px}
+ html body .hero .hb-mic{padding-left:75px!important}
+ .hb-voices .hb-print{width:85px}
+ html body main#top nav a.hb-voices{padding-right:91px}
+}
+@media(max-width:370px){
+ .hb-street .hb-print{right:0;bottom:-28px;width:260px}
+ html body #main details .hb-hinge{padding-right:72px!important}
+ .hb-hinge .hb-print{right:0;width:65px}
+}
+}
+@media screen and (forced-colors:none){
+html body[data-library-reader] #main :is(.hb-factory,.hb-people,.hb-street){position:relative!important;overflow:visible!important}
+html body #main .reader-study-feedback summary.hb-hinge{display:list-item!important;width:100%!important;box-sizing:border-box}
+html body #main .hb-quill .hb-print{right:85px;bottom:0}
+html body #main .hb-quill-reply .hb-print{right:82px;top:0;bottom:auto;transform:scaleX(-1) translateY(-3px)}
+@media(max-width:700px){
+ html body #main .hb-quill .hb-print{right:32px}
+}
+}
