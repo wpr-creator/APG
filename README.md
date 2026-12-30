@@ -16,16 +16,9 @@ Everything tracked here can be public, including drafts, unlinked pages and file
 
 ## Current experience
 
-APG uses the same student-facing shell as the GOV course:
-
-- Home
-- Agenda
-- Units
-- Foundations
-- Glossary
-- Skill Builders
-
-The visual and interaction system comes from GOV, while the curriculum, required documents, Supreme Court cases, vocabulary, exam weights, and resource links are AP Government content.
+Students start on the [homepage](index.html). Resources opens units,
+foundational documents, landmark cases and the glossary. Review includes
+Concept Practice and Recall. Rotunda has its own link.
 
 Unit 0 · First Bell is shared across the courses. Keep its five lesson titles, questions, descriptions, tasks, and sequence identical. Course-specific Classroom information may differ.
 
@@ -43,13 +36,20 @@ Publish only through authenticated Git. Never save publishing credentials in the
 
 ## Maintainer handoff
 
-For work across devices, start with **APG RES: WEBSITE HANDOFF** in the school Drive under **~APG → RES**. Check the history and working tree in the relevant checkout before editing. The Drive handoff records verified deployments, decisions, and next actions. GitHub records source changes.
+For work across devices, start with **APG RES: WEBSITE HANDOFF** in the school Drive under **APG → RES**. Check the history and working tree in the relevant checkout before editing. The Drive handoff records verified deployments, decisions, and next actions. GitHub records source changes.
 
-## Unit 2 Concept Practice
+<a id="unit-2-concept-practice"></a>
+<a id="shared-student-check-in-pilot"></a>
+<a id="game-checkpoints"></a>
+<a id="achievement-completion-records"></a>
+<a id="private-collectible-evidence"></a>
 
-My Progress in the Reflecting Pool counts confirmed saves on the current browser for the selected period and student. The teacher spreadsheet remains the record across devices. A guest or recall attempt does not count.
+## APG Student Services
 
-The 2.4 and 2.5 Core Concept Practice banks are in `pool-practices.json`. Deploy the matching `recordPoolScore` mapping in the Apps Script collector before assigning either as scored work. Verify a confirmed save for each set.
+Use the [service map and release checks](docs/ARCHITECTURE.md#apg-student-services)
+for sign-in, Concept Practice, submissions, scores, checkpoints and awards.
+The school Apps Script project is the source of truth. Keep its private code,
+workbooks and settings out of this repository.
 
 ## Main content files
 
@@ -58,7 +58,7 @@ The 2.4 and 2.5 Core Concept Practice banks are in `pool-practices.json`. Deploy
 - `app.js` — routing, rendering, teacher editor, agenda, and interactive tools
 - `course-data.js` — Unit 0, AP Units 1–5, lesson maps, resources, and starter glossary terms
 - `glossary-data.js` — Full AP Government glossary library
-- `foundations-data.js` — foundational documents, amendments, debates, and skill builders
+- `foundations-data.js` — foundational documents, amendments and debates
 - `site-content.json` — current unit, locks, agenda, upcoming work, and resource availability
 - `us-politics-events.json` — complete 366-day source-linked U.S. political-history calendar
 
@@ -184,89 +184,8 @@ Unit 2 opens the current canonical lesson directly when it is the active unit.
 Use `unit2.html?overview=1` for the lesson overview; the current lesson appears
 first there, and lesson breadcrumbs/footer links preserve access to that list.
 
-## Shared student check-in pilot
-
-The shared header and Reflecting Pool support a single browser session with the
-school score collector. The collector keeps the existing score sheet and
-best-score logic. Optional review and guest practice still run independently.
-The pilot appears only when the collector advertises support.
-
-1. Confirm the private AP Gov Aeries Grade Export workbook's Student ID Map
-   matches the score collector's Rosters tab. Set `APG_CHECK_IN_ROSTER_ID`
-   to that private workbook's ID in the collector’s Script Properties.
-2. Compare the public template with the current private collector. Preserve all private additions when applying a reviewed change. Set
-   `APG_STUDENT_CHECK_IN_SECRET` to a randomly generated secret of at least
-   40 characters. This secret stays server-side and signs the browser session.
-   Students enter their school student number.
-3. Set `APG_STUDENT_CHECK_IN_ENABLED` to `true` for the pilot. Test on a Chromebook
-   using an approved test account. Start with a direct Concept Practice link,
-   confirm a scored attempt under the same existing student row, and open
-   another lesson in a second tab. Verify guest mode and sign-out.
-4. Set `APG_REQUIRE_POOL_SESSION` to `true` after the pilot is verified. To back out, disable that property before disabling the pilot.
-   Other activity integrations continue to use their existing check-ins.
-
-The roster, student numbers and script properties belong only in the
-restricted school workbook and Apps Script project.
-
-### Game checkpoints
-
-The shared account saves assigned Core Concept Practice checkpoints by lesson,
-Rotunda daily climbs, Beat the Bench matches, Harrison Quick Recall, Room for
-Discretion, Red Tape and 260 Days at Work. The school collector keeps checkpoints on the owner-only
-Aeries workbook’s Game Progress tab. The browser also keeps the signed-in
-student’s current checkpoint locally when a connection drops. Rotunda still
-uses its separate leaderboard and verifies classroom completions through
-the collector. Game checkpoints do not create grades.
-
-Guest runs do not sync to the workbook. A sign-in inside an already-open
-standalone game offers a link to reload into the signed-in run, so the existing
-guest run is not reattributed. Review links to third-party websites, including
-GerryMander, have their own storage.
-
-### Lesson and synthesis layouts
+## Lesson and synthesis layouts
 
 Start future lessons from `planning/templates/lesson.html.template` and synthesis pages from the corresponding unit template. Keep `lesson-links.css` and the green SVGs in `assets/lesson-icons.svg`. Use thin dividers, natural height and an icon above each title. Replace each disabled draft slot with a verified resource link and its course resource ID, or omit it. Remove unused sections. Copy the exact essential question from the notes. Add Review Games only when the unit has its own games. Recall belongs only in the shared Review menu and Review page.
 
 Run `node scripts/preview-lesson-layouts.js` to rebuild the local Unit 3–5 examples from the draft unit outlines. Open `index.html` in the sibling folder named after your checkout with the suffix `-lesson-previews`. These examples are disposable and excluded from Git. Keep the unit locks and public routes unchanged until release. Run `node scripts/test-course-entry.js` before publication.
-
-### Achievement completion records
-
-Keep the same activity ID when revising a game, question bank, page title or URL.
-The school collector stores the first signed-in finish per account and ID in
-Activity Completions in the private check-in workbook. Never clear it on replay.
-Core practice and Rotunda use their existing submission handlers. Other finishes
-are client reports for achievements only. A Harrison deck counts after every card
-has been answered. FRQ rubrics and guest play are excluded. New activities need
-a stable ID in the collector and a finish event at the actual end.
-Test with `node scripts/test-first-finish.cjs` and `node scripts/test-pool-scores.js`.
-
-### Private collectible evidence
-
-The school collector keeps the Achievement Progress tab in the same private
-workbook as Activity Completions. One row per account keeps earned IDs and
-compact evidence. No public gallery, score change or FRQ tracking. Exploration
-flags report deliberate actions such as opening a check or its reasoning. They
-do not certify reading or mastery. Guest work is excluded. Never recycle a key.
-Existing Activity Completions are consulted on first use. Do not infer historical
-match wins, climb dates or improvement from a current checkpoint.
-
-* Rotunda attendance uses verified unique school dates. Perfect attendance means
-  all scheduled climbs in a school week. Regular requires two days in each of
-  four consecutive eligible weeks. Weeks with fewer than two climbs are skipped.
-  The later visit on the original browser requests a closed-day result using
-  the original client ID, checked against a private keyed digest. Only a matched
-  result counts for rank one, the 480-point Summit, or five improvements over
-  earlier personal bests. Clearing browser storage can lose a pending lookup.
-* A comeback means five more points than the first tracked Core score at equal
-  length. Returning Scholar counts later-day repeats in three different lessons.
-  Extended awards use only available banks. Prompt mastery combines correct
-  Harrison responses across unit and lesson decks.
-* Match awards use standard ten-card verdicts, with one persistent ID per match.
-  The collector retains up to 500 distinct match results. A clocked-out shift
-  records its agency. Explorer awards use unique explicit interactions, including
-  all three exchange pairs in one triangle and all five actors in each of three
-  networks. The reading awards use the nine required texts and fourteen cases.
-* Update the inventory with `node scripts/build-milestone-rules.cjs` when changing
-  the calendar, prompts, lesson banks or resource keys. Check with `--check`,
-  `node scripts/test-milestone-client.cjs` and `node scripts/test-pool-scores.js`.
-  Release the updated collector at the existing URL before deploying client changes.

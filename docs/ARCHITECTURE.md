@@ -14,7 +14,7 @@ are the files students receive.
 | Daily agenda, availability, and active lesson | `site-content.json` |
 | Documents and cases | `docs/` and `cases/` |
 | Interactive games | `games/<game>/` for game-specific code, with established public launch routes at the root and shared asset collections under `assets/` |
-| Reflecting Pool and Rotunda | Their existing root pages, scripts and data. The private Rotunda Scores checkout depends on the current shared engine and curriculum paths. |
+| Concept Practice and Rotunda | Keep the existing `reflecting-pool.html` and `rotunda.html` routes. See the [service map](#apg-student-services). The private Rotunda Scores checkout depends on the current shared engine and curriculum paths. |
 | Draft unit and synthesis layouts | `planning/templates/`. Treat relative links as relative to the final published route. |
 | Search, checks and generators | `scripts/`. Regenerate `search-index.json` with `node scripts/build-search-index.js` when changing indexed content. |
 | School Apps Script integrations | `integrations/` and the existing integration entry points. Private credentials and student records belong in school-managed systems. |
@@ -114,25 +114,122 @@ Actions runs the same validator for every pull request and every push to
 required shell content, compatibility redirects, calendar integrity, basic
 HTML accessibility, duplicate IDs, macOS metadata, and large-image budgets.
 
-## Reflecting Pool scoring
+<a id="reflecting-pool-scoring"></a>
 
-The Reflecting Pool restores an unfinished practice on the same device after the
-student re-enters the same period and name. Whole-unit and mixed review runs
-use up to 20 questions and stay on the device. A single eligible lesson uses
-its Core Concepts set. The score collector reads the 20 graded questions per lesson from `pool-practices.json`. The remaining lesson questions in `pool-extended.json` are optional and stay on the device. The legacy combined 1.1–1.2 URL remains available for review.
+## APG Student Services
 
-Treat `exit-ticket-script.gs` as a public template. Compare changes against the live private source and preserve school-specific logic. Release only reviewed changes through the existing deployment. The project owner must authorize the URL Fetch scope for the
-server-side question bank. The endpoint responds with `poolScores: true` to
-`?type=pool-health` once the new version is active. The first accepted score
-creates the **Concept Practice Scores** tab on the existing collector
-spreadsheet. The endpoint checks the roster and calculates the score from the
-submitted choices. Keep the spreadsheet teacher-only. Students retry an
-unconfirmed submission from the result screen or by reopening the same
-practice on the same device.
+Use one school Apps Script project and its existing web app URL. The folder,
+project and administration shortcut share a descriptive name. Keep file IDs,
+deployment URLs, activity keys and bookmarked paths stable when labels change.
 
-The WebGPU light pass uses the same scene as the WebGL fallback, so the
-Memorial entrance and pool camera are available on either graphics path.
+| Responsibility | Private project file |
+| --- | --- |
+| Shared configuration and web requests | `Code.gs` handles `doGet` and `doPost` |
+| Student check-in, roster matching and sign-out | `Sessions.gs` |
+| Exit tickets, duplicate receipts and classroom submissions | `Submissions.gs` |
+| Rotunda completions, legacy Core scores and item evidence | `Scoring.gs` |
+| Checkpoints, first finishes, milestones and award claims | `Progress.gs` |
+| Scheduled assessment sync | `Unit2.gs` |
+| Reflection reward | `Winter.gs` |
+| Private Concept Practice index and scans | `BookReader.gs` |
 
+The school identity service and Rotunda leaderboard have separate deployments.
+Keep their existing connections. Keep the student ID map aligned with the
+roster and restrict the workbooks to the existing audience.
+
+### Concept Practice access
+
+Keep [Concept Practice](../reflecting-pool.html) and its older lesson links.
+The Blue Book reader reuses a valid student session or asks for check-in.
+The site can recognize a school account when available. The student number
+is the fallback. A number alone cannot verify who entered it.
+
+The reader checks access on the server for the index and each scan. If the
+embedded teacher check fails, use the teacher sign-in window. Teacher access
+is read-only. A missing or expired session must leave the reader locked.
+Keep guest play in games that support it.
+
+The reader keeps marks per account and merges supported Unit 1 and 2
+checkpoints with the last known revision. Preserve earlier completion receipts.
+Choosing an answer on a scan creates no grade. The older score handler checks
+the roster and scores eligible Core sets against the matching lesson bank.
+It retains the best accepted score in Concept Practice Scores.
+
+### Release checks
+
+1. Compare the saved school project with the deployed version. Record the
+   current version and URL for rollback. `exit-ticket-script.gs` is a public
+   template only. Never replace private source with it.
+2. Use fictional accounts to test check-in, sign-out, rejected requests, retry,
+   progress conflicts, prior credit and teacher access. Run
+   `node scripts/verify-site.cjs` and `node scripts/check-pool-browser.cjs`.
+   The public test suite alone cannot verify the private deployment.
+3. Update the existing web deployment. Preserve its audience, execution
+   identity and script properties. The five-minute sync runs saved Head
+   independently of the web version. Check it after saving.
+4. Check `student-check-in-health`, `activity-finish-health`, `pool-health`
+   and `rotunda-completion-health` through the existing endpoint. Confirm
+   anonymous index and scan requests return no content from the bank.
+   Test current and bookmarked routes in a fresh browser and after sign-out.
+5. For a regression, select the last verified version on the same deployment.
+   Restore saved source separately if a scheduled task is affected. Preserve
+   records and keep the reader private throughout recovery.
+
+### Game checkpoints
+
+The shared account saves checkpoints for supported Concept Practice lessons,
+Rotunda daily climbs, Beat the Bench matches, Harrison Quick Recall, Room for
+Discretion, Red Tape and 260 Days at Work. The service stores them in the private
+Game Progress tab. The browser also keeps the signed-in
+student’s current checkpoint locally when a connection drops. Rotunda still
+uses its separate leaderboard and verifies classroom completions through
+Student Services. Game checkpoints do not create grades.
+
+Guest runs do not sync to the workbook. Signing in during a guest game offers
+a reload into the signed-in run. Earlier guest work stays with the guest. Review links to third-party websites, including
+GerryMander, have their own storage.
+
+### Achievement completion records
+
+Keep the same activity ID when revising a game, question bank, page title or URL.
+Student Services stores the first signed-in finish per account and ID in
+Activity Completions in the private check-in workbook. Never clear it on replay.
+Legacy Core scores and Rotunda completions use their existing handlers. Other finishes
+are client reports for achievements only. A Harrison deck counts after every card
+has been answered. FRQ rubrics and guest play are excluded. New activities need
+a stable ID in Student Services and a finish event at the actual end.
+Test with `node scripts/test-first-finish.cjs` and `node scripts/test-pool-scores.js`.
+
+### Private collectible evidence
+
+Student Services keeps the Achievement Progress tab in the same private
+workbook as Activity Completions. One row per account keeps earned IDs and
+compact evidence. Keep evidence private and separate from grades. Exploration
+flags report deliberate actions such as opening a check or its reasoning. They
+do not certify reading or mastery. Guest work is excluded. Never recycle a key.
+Existing Activity Completions are consulted on first use. Do not infer historical
+match wins, climb dates or improvement from a current checkpoint.
+
+* Rotunda attendance uses verified unique school dates. Perfect attendance means
+  all scheduled climbs in a school week. Regular requires two days in each of
+  four consecutive eligible weeks. Weeks with fewer than two climbs are skipped.
+  The later visit on the original browser requests a closed-day result using
+  the original client ID, checked against a private keyed digest. Only a matched
+  result counts for rank one, the 480-point Summit, or five improvements over
+  earlier personal bests. Clearing browser storage can lose a pending lookup.
+* A comeback means five more points than the first tracked Core score at equal
+  length. Returning Scholar counts later-day repeats in three different lessons.
+  Extended awards use only available banks. Prompt mastery combines correct
+  Harrison responses across unit and lesson decks.
+* Match awards use standard ten-card verdicts, with one persistent ID per match.
+  The collector retains up to 500 distinct match results. A clocked-out shift
+  records its agency. Explorer awards use unique explicit interactions, including
+  all three exchange pairs in one triangle and all five actors in each of three
+  networks. The reading awards use the nine required texts and fourteen cases.
+* Update the inventory with `node scripts/build-milestone-rules.cjs` when changing
+  the calendar, prompts, lesson banks or resource keys. Check with `--check`,
+  `node scripts/test-milestone-client.cjs` and `node scripts/test-pool-scores.js`.
+  Release the updated service at the existing URL before deploying client changes.
 
 ## Privacy checks
 

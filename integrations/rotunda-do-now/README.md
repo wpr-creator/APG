@@ -31,14 +31,13 @@ first names, including the same preferred names as Concept Practice.
 The `rotunda-teacher-mode` link in `rotunda.html` opens the school Apps Script.
 The deployed board verifies teacher access on each classroom read.
 
-Student completion is recorded in the background by the school submission
-collector, `exit-ticket-script.gs`. After the score service completes a daily
-climb, Rotunda submits its session and the period and initials selected at
-the start. The collector confirms that the session finished today and matches
-the period and roster label before it records a single completion. Students
-stay on the results screen. Guest climbs do not light classroom desks.
+[APG Student Services](../../docs/ARCHITECTURE.md#apg-student-services)
+records classroom completions in the background. After a daily climb,
+`Scoring.gs` checks the session against the score service and records one
+completion for the student and school date. Guest climbs leave classroom
+desks unlit. Scores stay in the separate score service.
 
-Deploy the collector to the existing school collector URL before publishing
-frontend changes. Keep the private preferred-name configuration in place.
-The completion tab contains verification and timing information, with scores
-remaining in the score service.
+The board and Student Services have separate deployments. Keep the existing
+URLs and private roster settings. For a change that depends on new completion
+logic, update Student Services first and verify the board before publishing
+the client. The repository’s `exit-ticket-script.gs` is a template only.
