@@ -51,8 +51,8 @@ export function flashcards() {
     return el;
   }
   function clock() {
-    timer.textContent = timed ? '0:' + String(Math.ceil(seconds)).padStart(2,'0') + ' · Stop timer' : 'Start timer';
-    timer.setAttribute('aria-label', timed ? 'Stop timer' : 'Start timer for ten seconds');
+    timer.textContent = timed ? '0:' + String(Math.ceil(seconds)).padStart(2,'0') + ' · Stop Timer' : 'Start Timer';
+    timer.setAttribute('aria-label', timed ? 'Stop Timer' : 'Start Timer for Ten Seconds');
   }
   timer.onclick = () => {
     clearTimeout(tick);
@@ -120,12 +120,12 @@ export function flashcards() {
       if (count(0)) breakdown.push(count(0) + ' missed');
       note.append(bar, breakdown.join(' · '));
       inspect.hidden = !retry.length;
-      if (retry.length) button('Retry ' + retry.length + (retry.length === 1 ? ' card' : ' cards'), 'primary', () => round(retry));
-      button('New round', retry.length ? 'outline' : 'primary', deal);
+      if (retry.length) button('Retry ' + retry.length + (retry.length === 1 ? ' Card' : ' Cards'), 'primary', () => round(retry));
+      button('New Round', retry.length ? 'outline' : 'primary', deal);
     } else if (back) {
       title.textContent = card.correct;
       note.textContent = card.correct === 'Judicial review' ? 'Marbury v. Madison' : card.prompt;
-      ['Missed it','Almost','Got it'].forEach((label,n) => button(label,['miss','almost','primary'][n], () => {
+      ['Missed It','Almost','Got It'].forEach((label,n) => button(label,['miss','almost','primary'][n], () => {
         ratings.push(n);
         state.back = false;
       }));
@@ -133,7 +133,7 @@ export function flashcards() {
       title.textContent = card.prompt;
       seconds = 10;
       clock();
-      const flip = button('Flip card', 'primary', () => { state.back = true; });
+      const flip = button('Flip Card', 'primary', () => { state.back = true; });
       flip.id = 'flip';
       const key = document.createElement('kbd');
       key.textContent = 'Space';

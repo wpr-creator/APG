@@ -7,9 +7,9 @@
   <title>Rapid Recall with RBG · AP Government</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editorial-base.css?v=20261113-complete-rdf7154a8bb41">
-  <link rel="stylesheet" href="harrison-briefing.css?v=rbg3-r348b5cb127f8">
+  <link rel="stylesheet" href="harrison-briefing.css?v=rbg3-ra22bd198ad54">
 
-<link rel="stylesheet" href="course-header.css?v=r09963e3d5a3d"><script defer src="course-data.js?v=r69b1b8e6ec44"></script><script defer src="course-header.js?v=r7da15cde9f97"></script><script type="module" src="harrison-briefing.js?v=rbg3-clock1-r70d3a9fae9a8"></script><script defer data-apg-revision="0c70f7ef03c9" src="page-update.js?v=r81ac9c1273e9"></script></head>
+<link rel="stylesheet" href="course-header.css?v=r09963e3d5a3d"><link rel="stylesheet" href="assets/game-type/reading.css?v=r8139a2ff374a"><link rel="stylesheet" href="assets/game-type/menus.css?v=r7eff9cf209d2"><script defer src="course-data.js?v=r69b1b8e6ec44"></script><script defer src="course-header.js?v=r7da15cde9f97"></script><script type="module" src="harrison-briefing.js?v=rbg3-clock1-rb0f37814cecd"></script><script defer data-apg-revision="b59ee7e83b01" src="page-update.js?v=r81ac9c1273e9"></script></head>
 <body>
   <a class="skip" href="#main">Skip to recall</a>
 <header class="preview-header" data-static-course-header>
@@ -32,19 +32,19 @@
   <main id="main" class="briefing">
     <div class="heading">
       <h1><svg aria-hidden="true" viewBox="0 0 70 26" fill="none" stroke="currentColor" stroke-width="4"><rect x="4" y="3" width="25" height="21" rx="10"/><rect x="41" y="3" width="25" height="21" rx="10"/><path d="M29 11q6-5 12 0M0 9h5m60 0h5"/></svg>Rapid Recall with RBG</h1>
-      <button id="pick" aria-haspopup="dialog" disabled><span id="deck-label">Choose a unit or lesson</span> ▾</button>
+      <button id="pick" aria-haspopup="dialog" disabled><span id="deck-label">Choose a Unit or Lesson</span> ▾</button>
     </div>
     <aside class="briefing-rail" aria-label="Practice settings">
       <dialog id="practice-picker" aria-labelledby="practice-title">
         <form method="dialog"><button aria-label="Close practice menu">×</button></form>
-        <h2 id="practice-title">Choose a unit or lesson</h2>
+        <h2 id="practice-title">Choose a Unit or Lesson</h2>
         <div id="unit-picker" aria-label="Units" role="group"></div>
         <div id="lesson-picker" aria-label="Lessons" role="group"></div>
         <a href="review.html" style="display:inline-block;padding:12px">← Review</a>
       </dialog>
       <dialog id="retry-list" aria-labelledby="retry-title">
         <form method="dialog">
-          <h2 id="retry-title">Cards to retry</h2>
+          <h2 id="retry-title">Cards to Retry</h2>
           <button autofocus>Close</button>
         </form>
         <ol tabindex="0" aria-label="Questions and answers"></ol>
@@ -65,14 +65,14 @@
       <div id="flash">
         <div class="folio"><span id="number"></span><button id="timer" aria-label="Stop timer"></button></div>
         <div class="face" tabindex="-1" aria-live="polite"><h2 id="front"></h2><p id="note"></p>
-          <button id="inspect" aria-haspopup="dialog" aria-controls="retry-list" hidden>View answers</button></div>
+          <button id="inspect" aria-haspopup="dialog" aria-controls="retry-list" hidden>View Answers</button></div>
         <div id="actions"></div>
       </div>
       <div class="response" hidden>
-        <div class="folio"><button id="topics" aria-haspopup="dialog">AP topic progress</button><span id="tally"></span></div>
+        <div class="folio"><button id="topics" aria-haspopup="dialog">AP Topic Progress</button><span id="tally"></span></div>
         <h2 id="question" tabindex="-1"></h2>
         <div id="choices" role="group" aria-labelledby="question"></div>
-        <div class="reply"><p id="feedback" role="status"></p><button id="next" hidden>Next question →</button></div>
+        <div class="reply"><p id="feedback" role="status"></p><button id="next" hidden>Next Question →</button></div>
       </div>
     </section>
     <div class="controls" hidden>

@@ -54,18 +54,24 @@ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCA
     if(await p.isDisabled('#later'))break
     await p.click('#later')
   }while(ids.length<500)
-  assert.deepEqual(ids,Object.keys(bank.rows))
+  assert.deepEqual(ids,Object.keys(bank.rows).filter(id=>/^demo-[12]-/.test(id)))
+  assert.deepEqual(await p.locator('#units button').allTextContents(),['Unit 1','Unit 2'])
+  assert.equal(await p.textContent('#book-scope'),'Units 1–2 · '+ids.length+' questions')
+  await p.fill('#search','demo-3-1')
+  assert.equal(await p.locator('.match').count(),0)
   await p.fill('#search','demo-1-1-1');await p.locator('.match').first().click();await scan(bank.decks['1.1'][0])
   for(const w of [320,390,768,1440]){
     await p.setViewportSize({width:w,height:820})
-    assert(await p.evaluate(()=>document.documentElement.scrollWidth)<=w)
+    await p.evaluate(async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))})
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth)<=w,'Reader overflow at '+w)
   }
-  for(let u=1;u<=5;u++){
+  for(let u=1;u<=2;u++){
     await p.evaluate(u=>{location.hash=u+'-mix'},u)
     await p.waitForFunction(n=>document.querySelector('#title').textContent.startsWith('Unit '+n+' · Mixed'),u)
     assert.equal(await p.locator('#pick option').count(),20)
   }
   for(const [key,deck] of Object.entries(bank.decks)){
+    if(!/^[12][.]/.test(key))continue
     await p.evaluate(x=>{location.hash=x},key);await scan(deck[0])
     assert.equal(await p.locator('#pick option').count(),deck.length)
   }
@@ -79,7 +85,7 @@ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCA
   const last=calls.filter(x=>x.action==='save').at(-1).checkpoint
   assert(last.blueBook.completed&&last.session.saved&&last.attemptKey==='old')
   assert.equal(Object.keys(last.blueBook.marks).length,7)
-  for(const key of ['3.1','3.6','3.7','4.5','5.5']){
+  for(const key of ['1.2','2.1','2.5']){
     const start=calls.length
     await p.goto(base+'reflecting-pool.html?lesson='+key)
     await scan(bank.decks[key][0])
@@ -89,8 +95,22 @@ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCA
     assert(actions.some(x=>x.action==='read'))
     assert(actions.some(x=>x.action==='save'&&x.checkpoint.blueBook.marks[bank.decks[key][0]]))
   }
+  await p.evaluate(()=>localStorage.setItem('blue-book:scans-v1:fixture:3.1','prior fixture'))
+  for(const key of Object.keys(bank.decks).filter(key=>/^[345][.]/.test(key))){
+    await p.evaluate(key=>{location.hash=key},key)
+    await p.waitForFunction(k=>location.hash==='#'+k&&!document.querySelector('#unit-notice').hidden,key)
+    assert(await p.isHidden('#reader'))
+  }
+  for(const path of ['?lesson=3.1','?recall=3.7','?practice=4.2','#unit3','#3-mix','#4-mix','#5-mix','#3.2/demo-3-2-1']){
+    await p.goto(base+'reflecting-pool.html'+path)
+    await p.waitForSelector('#unit-notice')
+    assert(await p.isVisible('#home')&&await p.isHidden('#reader'))
+    assert.deepEqual(await p.locator('#units button').allTextContents(),['Unit 1','Unit 2'])
+  }
+  assert.equal(await p.evaluate(()=>localStorage.getItem('blue-book:scans-v1:fixture:3.1')),'prior fixture')
+  assert(!calls.some(x=>/^pool-[345][.]/.test(x.game)||/^demo-[345]-/.test(x.id)))
   assert(!calls.some(x=>x.type==='pool-score'||x.type==='activity-finish'))
   assert.deepEqual(errors,[])
-  console.log('Protected entry, 27 sample lessons, 5 mixes, search, zoom, completed checkpoint and score isolation passed.')
+  console.log('Protected entry, 10 open lessons, 2 mixes, 17 closed lessons, locked routes, search, zoom, completed checkpoint and score isolation passed.')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

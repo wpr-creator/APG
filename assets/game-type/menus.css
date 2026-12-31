@@ -1,0 +1,10 @@
+/* Only linked from games with the course menu. Keep course pages unchanged. */
+:root{--type-display:Georgia,serif;--type-label:'Courier New',monospace;--type-reading:'Atkinson Hyperlegible Next',Arial,sans-serif}
+body .preview-header .preview-brand strong{font-family:var(--type-display)!important}
+body .preview-header :is(.preview-brand small,.preview-current span,.course-nav-options a,.course-search-button,.course-search-button span,.course-mobile-menu,.course-nav-toggle){font-family:var(--type-reading)!important}
+body .preview-header :is(.preview-nav a,.preview-current small),body .student-check-in,body .preview-header .preview-nav button{font-family:var(--type-label)!important}
+body .resource-lesson-return,body .resource-lesson-return a{font-family:var(--type-reading)}
+@media(min-width:651px) and (max-width:1100px){
+  body .preview-header .preview-nav{min-width:0;flex-wrap:wrap;row-gap:0}
+  body .preview-header .preview-header-inner{grid-template-columns:minmax(9rem,auto) minmax(0,1fr)}
+}

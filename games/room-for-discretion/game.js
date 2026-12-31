@@ -179,7 +179,7 @@ function showResult(ok,reply,meta={},current=M.scene(s),question=M.question(s)){
  const moving=next&&current.art!==next.art;
  const answer=question.recall?question.term:question.options.find(o=>o.ok).label;
  const explanation=question.recall?M.concepts[question.term]:reply;
- const destination=!next?'Open the notebook':moving?R.view(next).name:'Next question';
+ const destination=!next?'Open the Notebook':moving?R.view(next).name:'Next Question';
  affirm(answer,explanation,destination,()=>{
   if(locked)return;
   locked=true;
@@ -199,7 +199,7 @@ function updateRoute(){
  const room=M.rooms[s.index],fraction=room&&s.solved.includes(room.id)?1:0;const pin=$('routeRibbon').querySelector('.thread-pin');if(pin)pin.style.left='max('+window.DiscretionRoute.pinPercent(s,fraction)+'%, '+8.4*window.DiscretionRoute.pinPercent(s,fraction)+'px)';const active=$('routeMarkers').querySelector('[aria-current]');if(active&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,active.offsetLeft-el.clientWidth/2+active.offsetWidth/2);
 }
 function updateProgress(){updateRoute();const pct=s.complete?100:Math.round(s.solved.length/(M.rooms.length+1)*100);$('progress').setAttribute('aria-valuenow',pct);$('progress').firstElementChild.style.width=pct+'%';}
-function renderFinal(){$('routeRibbon').hidden=true;document.documentElement.style.setProperty('--route-height','0px');picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">From bill to enforcement</h2><p>Congress passes a bill. The president signs it into law. Click the steps in order or drag them into place.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><p id="orderResult" class="order-feedback" role="status"></p><div class="finish-row"><button class="primary" id="openReport" hidden>Use these steps in my report</button></div>';
+function renderFinal(){$('routeRibbon').hidden=true;document.documentElement.style.setProperty('--route-height','0px');picture('publication');$('speech').hidden=true;$('exhibit').hidden=true;$('responseArea').hidden=true;$('chapter').textContent='Last stop · Your notebook';const el=$('finalDesk');el.hidden=false;el.innerHTML='<h2 tabindex="-1">From bill to enforcement</h2><p>Congress passes a bill. The president signs it into law. Click the steps in order or drag them into place.</p><div class="order-layout"><div class="order-bank" aria-label="Process slips"></div><ol class="order-trays" aria-label="Process order"></ol></div><p id="orderResult" class="order-feedback" role="status"></p><div class="finish-row"><button class="primary" id="openReport" hidden>Use These Steps in My Report</button></div>';
  el.classList.remove('report-page');
  renderOrder();
  $('openReport').onclick=()=>{if(s.orderPassed){s.reportOpen=true;save();cue('paper');showReport();}};
@@ -211,7 +211,7 @@ function reportHeading(row){
 function showReport(){
  const desk=$('finalDesk');
  desk.classList.add('report-page');
- desk.innerHTML='<h2 tabindex="-1">'+esc(M.essentialQuestion)+'</h2><p>Drag each term to a line, or select a term and then a line. Select a filled line to return its term.</p><div class="word-ink"></div><div class="report-lines"></div><div class="finish-row"><button class="primary" id="finish">File report</button><span id="reportHint" role="status"></span></div>';
+ desk.innerHTML='<h2 tabindex="-1">'+esc(M.essentialQuestion)+'</h2><p>Drag each term to a line, or select a term and then a line. Select a filled line to return its term.</p><div class="word-ink"></div><div class="report-lines"></div><div class="finish-row"><button class="primary" id="finish">File Report</button><span id="reportHint" role="status"></span></div>';
  const bank=desk.querySelector('.word-ink'),lines=desk.querySelector('.report-lines'),hint=$('reportHint');
  let selected='';
  const terms=M.report.map(r=>r[2]).sort();
@@ -357,7 +357,7 @@ function renderOrder(){
  });
 }
 function placeOrder(id,index){startAudio();let old=s.order.indexOf(id),target=index??Array.from({length:5},(_,i)=>i).find(i=>s.order[i]==null);if(target===undefined)return;const displaced=s.order[target]??null;s.order[target]=id;if(old>=0&&old!==target)s.order[old]=displaced;s.orderPassed=false;save();cue('paper');renderOrder();}
-function renderCertificate(){$('certificate').classList.remove('just-filed');$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Route complete';picture('directory');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">FROM BILL TO RULE</h2><p>You completed all five steps.</p><p class="certificate-route">'+M.stages.map(term=>'<strong>'+esc(term)+'</strong>').join(' → ')+'</p><p>Congress passes laws and checks the work. The president sets priorities within the law. Courts can strike down unlawful rules.<br>The <strong>FEDERAL BUREAUCRACY</strong> writes rules, puts them into practice and enforces them.</p><button id="showAnswers">'+((s.legacyReport||M.reportCorrect(s))?'READ MY REPORT':'YOUR RESPONSE')+'</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="unit2-synthesis.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();if(s.legacyReport||M.reportCorrect(s)){
+function renderCertificate(){$('certificate').classList.remove('just-filed');$('speech').hidden=true;$('responseArea').hidden=true;$('exhibit').hidden=true;$('doorArea').replaceChildren();$('chapter').textContent='Route complete';picture('directory');$('certificate').hidden=false;$('certificate').innerHTML='<p class="eyebrow">Room for Discretion</p><h2 class="big-title">FROM BILL TO RULE</h2><p>You completed all five steps.</p><p class="certificate-route">'+M.stages.map(term=>'<strong>'+esc(term)+'</strong>').join(' → ')+'</p><p>Congress passes laws and checks the work. The president sets priorities within the law. Courts can strike down unlawful rules.<br>The <strong>FEDERAL BUREAUCRACY</strong> writes rules, puts them into practice and enforces them.</p><button id="showAnswers">'+((s.legacyReport||M.reportCorrect(s))?'Read My Report':'Your Response')+'</button><div id="savedExplanations" hidden></div><h3>One more thing…</h3><p>You unlocked the other offices.</p><div class="bonus-games"><a id="hardcore" href="games/bill-to-regulation/index.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>Red Tape</h3><p>HARDCORE · The annoying paperwork version.<br>Copiers, passwords, delays. You asked for this.</p></a><a id="workday" href="games/bill-to-regulation/bureaucratic-simulator.html?'+(guest?'guest=1&':'')+'bonus=1"><h3>260 Days at Work</h3><p>OFFICE HORROR · Choose a federal desk.<br>Try to make it to five.</p></a></div><p><a href="lesson-2-4.html">Back to Lesson 2.4</a> · <a href="unit2-synthesis.html">Unit 2 Synthesis</a></p>';$('showAnswers').onclick=()=>{const e=$('savedExplanations');e.hidden=!e.hidden;e.replaceChildren();if(s.legacyReport||M.reportCorrect(s)){
  const heading=document.createElement('h3');heading.textContent=M.essentialQuestion;e.append(heading);
  (s.legacyReport?M.legacyRows:M.report).forEach((r,i)=>{const p=document.createElement('p');p.innerHTML=esc(r[1])+'<strong>'+esc(s.legacyReport?s.earlierWork.reportWords[i]:s.reportWords[i])+'</strong>'+esc(r[3]);e.append(p);});
  if(!e.hidden)e.scrollIntoView({block:'nearest'});
@@ -396,12 +396,12 @@ function renderBasics(){
   $('speech').hidden=$('responseArea').hidden=true;
   const end=$('certificate');
   end.hidden=false;
-  end.innerHTML='<p class="eyebrow">The Fourth Branch</p><h2 class="big-title">Basics complete</h2><p>18 of 18 terms practiced · '+(total-missed.length)+' on the first try</p><p>Congress passes a bill → The president signs it into law → An agency drafts a rule, considers comments and issues a regulation → The agency checks for violations and responds.</p><button id="chooseAgain">Choose a mode</button>';
+  end.innerHTML='<p class="eyebrow">The Fourth Branch</p><h2 class="big-title">Basics complete</h2><p>18 of 18 terms practiced · '+(total-missed.length)+' on the first try</p><p>Congress passes a bill → The president signs it into law → An agency drafts a rule, considers comments and issues a regulation → The agency checks for violations and responds.</p><button id="chooseAgain">Choose a Mode</button>';
   $('chooseAgain').onclick=()=>$('modes').click();
   $('chooseAgain').focus({preventScroll:true});
   if(missed.length){
    const details=document.createElement('details');
-   details.innerHTML='<summary>Review the terms you missed</summary>'+missed.map(id=>'<p>'+teach(B.cards[id][3])+'</p>').join('');
+   details.innerHTML='<summary>Review the Terms You Missed</summary>'+missed.map(id=>'<p>'+teach(B.cards[id][3])+'</p>').join('');
    end.append(details);
   }
   return;
@@ -424,7 +424,7 @@ function renderBasics(){
  $('speechText').textContent=prompt;
  if(answered){
   const next=B.advance(s.basics);
-  const destination=next.index===total&&next.review===undefined?'See results':'Next question';
+  const destination=next.index===total&&next.review===undefined?'See Results':'Next Question';
   affirm(keyTerm,explanation,destination,()=>{
    cue('paper');
    s.basics=next;
@@ -499,11 +499,11 @@ function showTitle(){
  $('resumeBasics').hidden=!s.basics;
  if(s.started){
   $('start').textContent='Restart From Bill to Rule';
-  $('resume').textContent=s.complete?'View completed report':'Resume From Bill to Rule';
+  $('resume').textContent=s.complete?'View Completed Report':'Resume From Bill to Rule';
  }
  if(s.basics){
   $('basics').textContent='Restart Basics';
-  $('resumeBasics').textContent=s.basics.review!==undefined?'Resume Basics · Review':s.basics.index===B.cards.length?'View Basics results':'Resume Basics · '+(s.basics.index+1)+'/18';
+  $('resumeBasics').textContent=s.basics.review!==undefined?'Resume Basics · Review':s.basics.index===B.cards.length?'View Basics Results':'Resume Basics · '+(s.basics.index+1)+'/18';
  }
 }
 document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.ctx.suspend().catch(()=>{});else audio.ctx.resume().catch(()=>{});}save();});window.addEventListener('pagehide',()=>{if(s.started)save();});load();showTitle();

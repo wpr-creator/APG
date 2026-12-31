@@ -121,7 +121,7 @@ const progress = gameProgress('beat-the-bench', {label: saveStatus});
 const resumeMatch = document.createElement('button');
 resumeMatch.type = 'button';
 resumeMatch.className = 'action deal-deck';
-resumeMatch.textContent = 'Resume match';
+resumeMatch.textContent = 'Resume Match';
 resumeMatch.hidden = true;
 modes.append(resumeMatch);
 let savedMatch, matchKey;
@@ -260,7 +260,7 @@ function renderMissedClues() {
     item.append(heading, question, feedback);
     return item;
   }));
-  $('review-summary').textContent = 'Review missed clues (' + misses.length + ')';
+  $('review-summary').textContent = 'Review Missed Clues (' + misses.length + ')';
   review.open = false;
   review.hidden = misses.length === 0;
 }

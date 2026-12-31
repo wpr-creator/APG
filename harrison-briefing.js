@@ -68,7 +68,7 @@ function shuffle(values) {
   return result;
 }
 
-import {flashcards} from './rapid-recall.js?v=rbg3-clock1-r486146b0a5eb';
+import {flashcards} from './rapid-recall.js?v=rbg3-clock1-re118a1acf8fb';
 const flash = flashcards();
 const quiz = document.querySelector('.response');
 const mode = document.querySelector('#quiz');
@@ -179,7 +179,7 @@ function chooseUnit(unit) {
   for (const button of unitPicker.children) {
     button.setAttribute('aria-pressed', String(button.dataset.value === unit));
   }
-  const options = [[unit, 'Whole unit'], ...entriesByUnit.get(unit)];
+  const options = [[unit, 'Whole Unit'], ...entriesByUnit.get(unit)];
   lessonPicker.replaceChildren(...options.map(([id, title]) =>
     pickerButton(title, id, id === selectedSet, () => {
       picker.close();
@@ -209,7 +209,7 @@ try {
   topics = extra.topics;
   practiceSets = new Map();
   for (const {id, unit, title} of catalog) {
-    if (!bank[id]?.length) continue;
+    if (![1,2].includes(Number(unit)) || !bank[id]?.length) continue;
     const unitId = String(unit);
     const description = id + ' · ' + title;
     practiceSets.set(id, lessonCards(bank[id], extra.lessons[id], promptKey));
@@ -221,7 +221,7 @@ try {
   for (const [unit, entries] of entriesByUnit) {
     const cards = entries.flatMap(([id]) => practiceSets.get(id));
     practiceSets.set(unit, [...cards.filter(c => c.legacy), ...cards.filter(c => !c.legacy)]);
-    setTitles.set(unit, 'Unit ' + unit + ' · Whole unit');
+    setTitles.set(unit, 'Unit ' + unit + ' · Whole Unit');
     unitPicker.append(pickerButton('Unit ' + unit, unit, false, () => chooseUnit(unit)));
   }
   const [configuration, restored] = await Promise.all([settings, progress.ready]);

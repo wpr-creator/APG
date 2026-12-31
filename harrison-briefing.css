@@ -2,7 +2,7 @@
 body{min-height:100dvh;display:flex;flex-direction:column;background:#f2ebff}
 body .preview-header-inner{padding-block:7px}
 body .resource-lesson-return{padding-block:4px}
-.briefing{--purple:#7021c6;flex:1;display:flex;flex-direction:column;align-self:center;width:min(100%,1500px);padding:0 4% 0 2%;color:#100f30;font:600 16px/1.35 'Public Sans',Arial,sans-serif}
+.briefing{--purple:#7021c6;flex:1;display:flex;flex-direction:column;align-self:center;width:min(100%,1500px);padding:0 4% 0 2%;color:#100f30;font:600 16px/1.35 var(--type-reading)}
 .briefing :is(h1,h2,p,button){font-family:inherit;color:inherit;letter-spacing:normal;line-height:1.25;margin:0}
 .briefing button{cursor:pointer;font:inherit;padding:10px 14px;border:0;background:transparent;border-radius:12px;min-height:44px}
 .briefing button:hover:not(:disabled){background:#e5d8ff}
@@ -10,7 +10,7 @@ body .resource-lesson-return{padding-block:4px}
 .briefing .face:focus,#question:focus{outline:none}
 .heading,.folio,.reply,.briefing .controls,.heading h1,#actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .heading{padding:1.8dvh 0}
-.heading h1{font-size:clamp(21px,2.25vw,38px);font-weight:850;letter-spacing:-.04em}
+.heading h1{font-size:clamp(21px,2.25vw,38px);font-weight:800;letter-spacing:-.04em}
 .heading svg{width:1.8em;color:var(--purple)}
 #pick{font-size:clamp(16px,1.5vw,25px)}
 .scene{position:relative;flex:1;display:grid;margin-left:11%;background:white;box-shadow:0 12px 40px #53119224;border-radius:clamp(20px,3vw,44px);padding:clamp(18px,3dvh,34px) 4%;min-height:340px}
@@ -35,14 +35,14 @@ body .resource-lesson-return{padding-block:4px}
 #actions .almost{background:#ffdc95}
 .briefing :is(.primary,#next,[aria-pressed=true]:not(#timer)):hover:not(:disabled){background:#491089}
 #actions button:hover{filter:brightness(.92)}
-kbd{font:600 .65em 'Public Sans',Arial,sans-serif;margin-left:12px;border:2px solid;border-radius:7px;padding:3px 7px;vertical-align:middle}
+kbd{font:600 .65em var(--type-reading);margin-left:12px;border:2px solid;border-radius:7px;padding:3px 7px;vertical-align:middle}
 .briefing .controls{flex-wrap:wrap;padding:10px 0 10px 11%;font-size:14px}
 .briefing .controls p{font-size:14px}
 .briefing dialog{margin:auto;padding:20px;width:min(95vw,560px);color:inherit;border:0;border-radius:20px;max-height:86dvh}
 .briefing dialog::backdrop{background:#15093677}
 .briefing dialog h2{font-size:26px;padding:8px}
 .briefing dialog form{float:right;font-size:23px}
-#unit-picker{display:flex;gap:6px;margin:12px 0}
+#unit-picker{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 #lesson-picker{display:grid}
 #lesson-picker button{text-align:left}
 .briefing table{font-size:14px;width:100%;text-align:center;border-collapse:collapse}
@@ -61,6 +61,8 @@ kbd{font:600 .65em 'Public Sans',Arial,sans-serif;margin-left:12px;border:2px so
  .briefing{padding:0 3%}
  .heading{display:grid;justify-items:center;justify-content:center;gap:0;padding:10px 0 3px}
  .heading h1{font-size:23px}
+ #pick{max-width:100%;overflow-wrap:anywhere}
+ .heading{grid-template-columns:minmax(0,1fr)}
  .scene{margin:0;padding:16px 5%}
  .justice{width:96px;top:0;left:0;transform:translate(-15%,-8%);clip-path:ellipse(31% 26% at 44% 27%)}
  .folio{padding-left:56px;font-size:15px;gap:2px;min-height:55px}
@@ -88,3 +90,10 @@ kbd{font:600 .65em 'Public Sans',Arial,sans-serif;margin-left:12px;border:2px so
 #retry-list small,#retry-list strong{display:block;font-weight:750}
 #retry-list small{margin-bottom:6px;color:#55486c}
 #retry-list strong{margin-top:6px;color:var(--purple)}
+
+/* Reserve the tally line before the first answer. Keep the portrait clear. */
+@media(max-width:430px){
+ .response .folio{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(1.35em,auto);justify-items:center;align-content:center;gap:0}
+ .response #topics{min-height:44px}
+ #tally{line-height:1.35;font-variant-numeric:tabular-nums}
+}

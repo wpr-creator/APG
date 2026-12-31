@@ -14,7 +14,7 @@ function promptLogin(message=''){
 }
 function closeBook(message){
  stopped = true
- retry.textContent='Try again'
+ retry.textContent='Try Again'
  version++
  clearTimeout(expiryTimer)
  active?.cancelScan()
@@ -129,15 +129,21 @@ async function enter(){
 }
 enter().catch(()=>closeBook('Couldn’t check your account. Try again.'))
 function openBook(bank,access,firstFinish){
-const {titles,decks,rows,links}=bank
+const {titles,rows,links}=bank
+// Student practice has its own release schedule. Teacher preview remains read-only.
+const openUnits=access.student?[1,2]:[1,2,3,4,5]
+const decks=Object.fromEntries(Object.entries(bank.decks).filter(([lesson])=>
+ openUnits.includes(Number(lesson.split('.')[0]))))
 const $=id=>document.getElementById(id),dialog=$('enlarged'),regular={},at={},units=['','Foundations of American Democracy','Interactions Among Branches of Government','Civil Liberties and Civil Rights','American Political Ideologies and Beliefs','Political Participation']
 const records=Object.values(decks).flat().map(id=>rows[id])
+$('book-scope').textContent='Units 1–'+openUnits.at(-1)+' · '+records.length+' questions'
+$('search').placeholder='Search '+records.length+' questions'
 let unit=1,lesson,items,i=0,marks=regular,review=null
 // Review is independent from each assigned lesson. Select whole stimulus groups.
 function reviewSet(key){
  const match=/^([1-5])-mix$/.exec(key)
  const combined=key==='1-pair'
- if(!match&&!combined)return null
+ if(!combined&&(!match||!openUnits.includes(+match[1])))return null
  if(review?.key===key)return review
  const u=key[0]
  const all=Object.entries(decks).filter(([name])=>combined?['1.1','1.2'].includes(name):name[0]===u)
@@ -163,7 +169,7 @@ function reviewSet(key){
  }
  const synthesis=practice==='unit'+u+'-synthesis-concept-practice'
  const activity=combined||+u>2?null:(synthesis?'synthesis:':'review:')+u
- review={key,ids,answers:{},activity,title:combined?'Lessons 1.1–1.2 · Combined review':'Unit '+u+' · Mixed review'}
+ review={key,ids,answers:{},activity,title:combined?'Lessons 1.1–1.2 · Combined Review':'Unit '+u+' · Mixed Review'}
  return review
 }
 function node(tag,str){const el=document.createElement(tag);el.textContent=str;return el}
@@ -181,11 +187,11 @@ function directory(){
   link.append(node('b',key),node('span',titles[key]),node('small',completed.has(key)?'✓ Completed':seen?seen+' / '+ids.length:ids.length+' items'));$('lessons').append(link)
  }
  $('mix').href='#'+unit+'-mix'
- $('mix').textContent='Mixed review · 20 questions'
+ $('mix').textContent='Mixed Review · 20 questions'
  $('unitCount').textContent='Unit '+unit+' · '+sections+' lessons · '+total+' questions'
  $('tally').textContent=account?identityLabel()+' · '+completed.size+' of '+Object.keys(decks).length+' lessons completed':'Teacher preview. Answers won’t be saved.'
 }
-for(let u=1;u<=5;u++){const b=node('button','Unit '+u);b.dataset.unit=u;b.onclick=()=>location.hash='unit'+u;$('units').append(b)}
+for(const u of openUnits){const b=node('button','Unit '+u);b.dataset.unit=u;b.onclick=()=>location.hash='unit'+u;$('units').append(b)}
 let pageIndex=0, searchText, matches, breaks, lastSearch, lastFilter
 function catalog(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value
@@ -232,13 +238,24 @@ function route(){
  access.cancelScan()
  if(items&&marks===regular)flush(lesson)
  const [key,id]=location.hash.slice(1).split('/')
- if(/^unit[1-5]$/.test(key))unit=+key.slice(-1)
+ const requested=/^(?:unit)?([1-5])(?:$|[.-])/.exec(key)
+ const closed=requested&&!openUnits.includes(+requested[1])
+ $('unit-notice').hidden=!closed
+ $('unit-notice').textContent=closed?'Unit '+requested[1]+' practice isn’t open yet.':''
+ if(!closed&&/^unit[1-5]$/.test(key))unit=+key.slice(-1)
  lesson=key
  const round=reviewSet(key)
  items=round?.ids||(Object.hasOwn(decks,key)?decks[key]:null)
  marks=round?.answers||regular
  $('home').hidden=!!items||key==='catalog';$('reader').hidden=!items;$('catalog').hidden=key!=='catalog';scrollTo(0,0)
- if(key==='catalog'){$('catalogHome').href='#unit'+unit;return catalog()}
+ if(key==='catalog'){
+  // Keep the Lesson Index destination on refresh, Back and Forward.
+  const from=history.state?.blueBookUnit
+  if(openUnits.includes(from))unit=from
+  else history.replaceState({...history.state,blueBookUnit:unit},'')
+  $('catalogHome').href='#unit'+unit
+  return catalog()
+ }
  if(!items){
   directory()
   restoreUnit(unit)
@@ -383,7 +400,7 @@ function update(){
  for(const b of $('answers').children)b.setAttribute('aria-pressed',String(marks[id]===b.textContent))
  const label=!account?'Teacher preview':marks!==regular?'Review · Ungraded':identityLabel()+' · Ungraded'
  $('status').textContent=label+' · '+count+' of '+items.length+' marked'+(completed.has(lesson)||count===items.length?' · ✓ Completed':'')
- $('next').textContent=i+1<items.length?'Turn page →':count<items.length?'First unanswered →':'Lesson index'
+ $('next').textContent=i+1<items.length?'Turn Page →':count<items.length?'First Unanswered →':'Lesson Index'
 }
 function show(){
  if(!owner())return
@@ -443,7 +460,7 @@ const query=new URLSearchParams(location.search)
 const practice=query.get('practice')
 const target=links[practice]||query.get('lesson')||query.get('recall')||practice
 if(!location.hash){
- const initial=practice==='unit1-concept-practice'?'1-pair':Object.hasOwn(decks,target)?target:/^unit[12]-synthesis-concept-practice$/.test(practice)?practice[4]+'-mix':''
+ const initial=practice==='unit1-concept-practice'?'1-pair':Object.hasOwn(bank.decks,target)?target:/^unit[12]-synthesis-concept-practice$/.test(practice)?practice[4]+'-mix':''
  if(initial)history.replaceState(null,'','#'+initial)
 }
 $('book-gate').hidden=true

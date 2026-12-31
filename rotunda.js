@@ -97,7 +97,7 @@ function view(which){
  stopTimer();document.body.dataset.stage=which;fitRound();scene?.setStage(which);for(const name of ['welcome','round','finish'])$('#'+name).hidden=name!==which;}
 function welcome(){view('welcome');scene?.setProgress(0);$('#level-name').textContent='Intern';$('#climb-label').textContent='0 points';const resume=canResume(),done=resume&&save.done,day=schedule();updateStartAvailability();$('#unit-status').textContent=day.open?gameTitle(day.activeDate, day.number):day.nextDate
  ? 'Next: '+gameTitle(day.nextDate, day.nextNumber)+' · '+displayDate(day.nextDate)
- : 'The numbered season is complete.';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=!signedIn?'SIGN IN':done?'VIEW RESULTS':!day.open?'CLIMB CLOSED':resume?'CONTINUE':'START CLIMB';$('#connection-retry').hidden=true;}
+ : 'The numbered season is complete.';$('#welcome-note').textContent=!storageOK?'Progress cannot save in this browser.':'';$('#welcome-note').hidden=storageOK;$('#start').textContent=!signedIn?'Sign In':done?'View Results':!day.open?'Climb Closed':resume?'Continue':'Start Climb';$('#connection-retry').hidden=true;}
 const tiers={0:['No points','miss'],20:['Familiar','bronze'],40:['Less common','teal'],60:['Uncommon','blue'],80:['Rare','gold'],100:['Exceptional','star']};
 function totalPoints(){return state.responses.reduce((n,r)=>n+(r?.points||0),0);}
 function levelFor(points){return E.rankFor(points).title;}
@@ -171,12 +171,12 @@ async function completed(animate=false){
  clearFeedback();revealResult(result);
  const p=current(),choice=p.answers.find(a=>a.id===result.answer);
  $('#answer-form').hidden=true;$('#help-actions').hidden=true;$('#round-complete').hidden=false;
- $('#next').textContent=state.index===state.ids.length-1?'See results ↑':'Next prompt ↑';
+ $('#next').textContent=state.index===state.ids.length-1?'See Results ↑':'Next Prompt ↑';
  $('#reading-link').hidden=!p.href;
  if(p.href)$('#reading-link').href=p.href==='course-tools.html#glossary'?'course-tools.html#words':p.href;
  $('#round-timer').hidden=true;
  $('#what-flew').textContent=result.correct?choice?.label||'Correct':'One answer: '+p.answers[0].label;
- $('#explore').textContent=result.correct?'Other answers':'Review answers';
+ $('#explore').textContent=result.correct?'Other Answers':'Review Answers';
  $('#explore').hidden=p.answers.length===1&&!p.answers[0].explanation;
  $('.scene-center').scrollTop=0;
 }
@@ -402,7 +402,7 @@ window.addEventListener('online',()=>updateSenateFloor(save));
 
 async function finish(){
  $('#finish-classroom-status').textContent='';
- audio.play('finish',totalPoints(),state.responses.map(r=>r?.points||0));delete document.body.dataset.dailyLeader;view('finish');delete $('#finish-rounds').dataset.awards;$('#game').scrollTop=0;state.done=true;updateClimb();renderFinishScores();renderScoreComparison();$('#finish-score-note').textContent=state.mode==='daily'?'Climb points are provisional until checked against the leaderboard.':'';$('#copy-result').textContent='Copy result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
+ audio.play('finish',totalPoints(),state.responses.map(r=>r?.points||0));delete document.body.dataset.dailyLeader;view('finish');delete $('#finish-rounds').dataset.awards;$('#game').scrollTop=0;state.done=true;updateClimb();renderFinishScores();renderScoreComparison();$('#finish-score-note').textContent=state.mode==='daily'?'Climb points are provisional until checked against the leaderboard.':'';$('#copy-result').textContent='Copy Result';persist();$('#finish-placement').textContent='';$('#finish-board').hidden=state.mode!=='daily';$('#finish-title').focus({preventScroll:true});if(innerWidth<=700)$('#game').scrollIntoView({behavior:'instant'});
  void updateSenateFloor(state);
  if(state.mode==='daily'){const id=state.sessionId;try{const board=await online.board(state.date,state.nickname);if(state?.sessionId===id&&document.body.dataset.stage==='finish'){if(board.own&&applyOwnScore(board.own))renderScoreComparison(board);else throw Error();}}catch{if(state?.sessionId===id&&document.body.dataset.stage==='finish'){
   $('#finish-chart-status').textContent='Today’s score comparison is unavailable.';
@@ -413,7 +413,7 @@ async function finish(){
 async function advance(){if(!record()||busy)return;
  busy=true;$('#next').disabled=true;const climbScore=totalPoints();try{sync(await online.next(state));if(state.done){state.climbScore=climbScore;finish();}else render();}catch(error){networkError(advance,error);}finally{busy=false;$('#next').disabled=false;if(state&&!state.done&&!record())startTimer();}}
 $('#next').addEventListener('click',advance);
-async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;climbStudent=currentClimbStudent();const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,student:save.student||climbStudent,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='START CLIMB';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
+async function begin(){if(!bank.length||busy||!curriculum)return;const name=enteredName();if(!name)return;climbStudent=currentClimbStudent();const completedSave=canResume()&&save.done;if(!schedule().open&&!completedSave)return;busy=true;$('#start').disabled=true;$('#start').textContent='Loading…';try{if(completedSave){const result=await online.setName(name,save.date);if(result.hasClimb===false){save=null;sync(await online.start(name));render();}else{state={...save,student:save.student||climbStudent,nickname:result.firstName};persist();await finish();}}else{sync(await online.start(name));if(state.done)await finish();else render();}}catch(error){$('#unit-status').textContent=error.message||'The score service is unavailable. Try again.';}finally{busy=false;updateStartAvailability();$('#start').textContent='Start Climb';if(state&&!state.done&&document.body.dataset.stage==='round')startTimer();}}
 $('#start').addEventListener('click', () => {
  if (!getStudentSession()) { openStudentCheckIn(); return; }
  if (!currentClimbStudent()) { location.reload(); return; }
@@ -425,7 +425,7 @@ function boardScope(){return document.body.dataset.stage==='finish'&&state?.mode
 let boardPeriod='daily',boardRequest=0;
 async function loadBoard(){
  const scope=boardScope(),period=boardPeriod,request=++boardRequest,all=period==='alltime';
- $('#board-date').textContent=all?'ROTUNDA':scope.date+' · PACIFIC';$('#board-title').textContent=all?'All-time top three':'Daily top three';
+ $('#board-date').textContent=all?'ROTUNDA':scope.date+' · PACIFIC';$('#board-title').textContent=all?'All-Time Top Three':'Daily Top Three';
  $('#board-scope').textContent=all?'BEST SINGLE CLIMB':'DAILY CLIMB';
  $('#board-status').textContent='Loading scores…';$('#board-table').hidden=true;$('#board-own').textContent='';
  $('.board-note').textContent=all?'Your highest-scoring completed climb counts. Scores stay with this browser.':'Scores use today’s answer frequencies and may change as more climbs finish. Players use first names.';
