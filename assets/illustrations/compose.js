@@ -1,5 +1,5 @@
 (()=>{
- const style=":host{all:initial;display:block;letter-spacing:normal;text-transform:none}.hb-story{container-type:inline-size;width:100%;position:relative;display:block;color:#191917;text-align:left;letter-spacing:normal;text-transform:none;line-height:normal;font-style:normal;white-space:normal;isolation:isolate}\n.hb-story *{box-sizing:border-box}\n.hb-story .folio{display:block;position:relative;margin:0;padding:0}\n.hb-story .heading{margin:0;position:relative;padding:0;font:400 8cqi/1.08 Press,sans-serif}\n.hb-story .woodcut{display:block;width:100%;height:auto;overflow:visible}\n.hb-story .woodcut text{font-synthesis:none;font-kerning:none;letter-spacing:normal;word-spacing:normal;text-transform:none;text-shadow:none;-webkit-text-stroke:0}\n.hb-story .detail,.hb-story .plain-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}\n@media(forced-colors:active){.hb-story .woodcut{display:none}.hb-story .heading{aspect-ratio:auto!important}.hb-story .plain-name{position:static;white-space:normal;clip-path:none;width:auto;height:auto}}\n@media print{.hb-story .heading{break-inside:avoid}.hb-story .woodcut{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.folio .dateline{display:flex;align-items:center;gap:18px;color:#972320;margin:0 0 8px;font:italic 630 clamp(16px,2cqi,21px)/1.16 Book,Georgia,serif}.dateline span{color:#444;font:550 14px/1.2 \"Public Sans\",Arial,sans-serif}.folio .detail,.folio .plain-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}@media(forced-colors:active){.folio .plain-name{position:static;white-space:normal;clip-path:none;width:auto;height:auto}}"
+ const style=":host{all:initial;display:block;letter-spacing:normal;text-transform:none}.hb-story{container-type:inline-size;width:100%;position:relative;display:block;color:#191917;text-align:left;letter-spacing:normal;text-transform:none;line-height:normal;font-style:normal;white-space:normal;isolation:isolate}\n.hb-story *{box-sizing:border-box}\n.hb-story .folio{display:block;position:relative;margin:0;padding:0}\n.hb-story .heading{margin:0;position:relative;padding:0;font:400 8cqi/1.08 \"Big Shoulders\",sans-serif}\n.hb-story .woodcut{display:block;width:100%;height:auto;overflow:visible}\n.hb-story .woodcut text{font-synthesis:none;font-kerning:none;letter-spacing:normal;word-spacing:normal;text-transform:none;text-shadow:none;-webkit-text-stroke:0}\n.hb-story .detail,.hb-story .plain-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}\n@media(forced-colors:active){.hb-story .woodcut{display:none}.hb-story .heading{aspect-ratio:auto!important}.hb-story .plain-name{position:static;white-space:normal;clip-path:none;width:auto;height:auto}}\n@media print{.hb-story .heading{break-inside:avoid}.hb-story .woodcut{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.folio .dateline{display:flex;align-items:center;gap:18px;color:#972320;margin:0 0 8px;font:italic 630 clamp(16px,2cqi,21px)/1.16 \"Source Serif 4\",Georgia,serif}.dateline span{color:#444;font:550 14px/1.2 \"Atkinson Hyperlegible Next\",Arial,sans-serif}.folio .detail,.folio .plain-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}@media(forced-colors:active){.folio .plain-name{position:static;white-space:normal;clip-path:none;width:auto;height:auto}}"
  // The resting SVG remains in document flow. Clone just the ink on activation.
 function titleView(block,item){
  const title=block.querySelector('.heading'),art=title.querySelector('.woodcut')
@@ -84,7 +84,24 @@ function titleView(block,item){
 
    const sh=host.attachShadow({mode:'open'})
    const st=document.createElement('style');st.textContent=style
-   sh.append(st,t.content.cloneNode(true))
+   // Keep source SVG templates intact. Display one lossless illustration so
+   // changes to the reading or menu fonts cannot reshape the lettering.
+   const fragment=t.content.cloneNode(true)
+   const plate=fragment.querySelector('svg.woodcut')
+   const ink=document.createElementNS(plate.namespaceURI,'image')
+   ink.setAttribute('width',plate.getAttribute('width'))
+   ink.setAttribute('height',plate.getAttribute('height'))
+   ink.addEventListener('error',()=>{
+      const heading=sh.querySelector('.heading')
+      const label=sh.querySelector('.plain-name')
+      heading.style.setProperty('aspect-ratio','auto','important')
+      label.removeAttribute('aria-hidden')
+      label.style.cssText='position:static;clip-path:none;width:auto;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere'
+      heading.replaceChildren(label)
+   },{once:true})
+   ink.setAttribute('href',new URL('assets/illustrations/ink-v1/'+item.i+'.webp',here).href)
+   plate.replaceChildren(ink)
+   sh.append(st,fragment)
    const block=sh.querySelector('.hb-story')
    if(/^(?:unit[1-5]|units\.html|lesson-|read-|cases\/|docs\/|history-|landmark-cases|foundational-documents)/.test(rel)){
       st.textContent+='.inspect-title{all:unset;display:block;width:100%;height:auto;line-height:0;cursor:zoom-in;color:inherit}.inspect-title:focus-visible{outline:3px solid #a6211f;outline-offset:4px}@media(forced-colors:active){.inspect-title{display:none}}'

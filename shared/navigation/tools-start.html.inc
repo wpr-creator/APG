@@ -47,9 +47,9 @@
     </details>
     <details class="course-nav-dropdown">
       <summary><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14"></path></svg>Review</summary>
-      <div class="course-nav-options"><a href="review.html">Review home</a><a href="reflecting-pool.html">Concept Practice</a><a href="harrison-briefing.html">Recall</a></div>
+      <div class="course-nav-options"><a href="review.html">Review Home</a><a href="reflecting-pool.html">Concept Practice</a><a href="harrison-briefing.html">Recall</a></div>
     </details>
-    <a href="rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>ROTUNDA</a>
+    <a href="rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>Rotunda</a>
     </nav>
   </div>
 </header>

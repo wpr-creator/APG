@@ -6,8 +6,8 @@
   --diagram-note-ink: #182d45;
   --diagram-note-paper: #fffdfa;
   --diagram-note-border: #8f9aab;
-  --diagram-note-font: 'Public Sans', Arial, sans-serif;
-  --diagram-note-heading: 'Newsreader', Georgia, serif;
+  --diagram-note-font: "Atkinson Hyperlegible Next", Arial, sans-serif;
+  --diagram-note-heading: "Source Serif 4", Georgia, serif;
 }
 .unit-1:has(.venn-national [aria-expanded="true"]) { --diagram-note-accent: var(--venn-navy); }
 .unit-1:has(.venn-shared [aria-expanded="true"]) { --diagram-note-accent: var(--venn-shared); }
@@ -59,7 +59,7 @@
 .venn-region h2 {
   margin: 0 0 clamp(4px, 1.6vw, 16px);
   color: inherit;
-  font: 650 clamp(15px, 3vw, 36px)/1.02 'Newsreader', Georgia, serif;
+  font: 650 clamp(15px, 3vw, 36px)/1.02 "Source Serif 4", Georgia, serif;
   text-wrap: balance;
 }
 .power-type summary { margin-block: 8px; font-weight: 650; cursor: pointer; }
@@ -104,7 +104,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font: 650 clamp(12px, 2cqw, 19px)/1.15 'Public Sans', Arial, sans-serif;
+  font: 650 clamp(12px, 2cqw, 19px)/1.15 "Atkinson Hyperlegible Next", Arial, sans-serif;
   text-wrap: balance;
   text-decoration: underline dotted;
   text-underline-offset: .2em;
@@ -119,7 +119,7 @@
   border-inline-start: 3px solid var(--venn-red);
   color: var(--venn-navy);
 }
-.conflict h2 { margin: 0 0 6px; font: 650 1.35rem/1.15 'Newsreader', Georgia, serif; }
+.conflict h2 { margin: 0 0 6px; font: 650 1.35rem/1.15 "Source Serif 4", Georgia, serif; }
 .conflict blockquote { margin: 0; font-weight: 650; }
 .conflict p { margin: 6px 0 0; }
 .related-source { display: inline-block; margin-top: 20px; }

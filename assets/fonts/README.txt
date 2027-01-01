@@ -1,5 +1,12 @@
 APG self-hosted fonts
 
+Handbill reading and navigation
+Atkinson Hyperlegible Next, Big Shoulders, Source Serif 4 and Courier Prime.
+Latin WOFF2 files from Fontsource, licensed under SIL OFL 1.1. License files accompany each family.
+Use course-fonts.css for web pages. The illustrated titles have their own lossless display copies.
+
+Earlier assets retained for existing URLs, original-source tooling and independent readers
+
 Sources: https://github.com/google/fonts/tree/main/ofl/
 Families: newsreader, publicsans, ibmplexmono
 Downloaded November 13, 2026 from the official Google Fonts repository.
@@ -8,7 +15,4 @@ Each family has its original SIL Open Font License included alongside the fonts.
 Newsreader retains its variable optical-size and weight axes.
 Public Sans retains its variable weight axis.
 IBM Plex Mono includes regular, medium, and semibold.
-Runtime: course-fonts.css with font-display:swap and existing fallback fonts.
-The Newsreader Latin subsets are used for common characters. The full fonts remain available for extended characters.
-
-IBM Plex Mono Latin subsets use the same unicode range as Newsreader. Original weights remain the fallback for all other glyphs. See scripts/subset-mono.py for the reproducible command.
+The earlier subsets and full fonts are retained for compatibility. See scripts/subset-mono.py for their original build command.

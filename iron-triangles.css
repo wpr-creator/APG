@@ -68,11 +68,11 @@
 .actor-group { top: 71%; right: 0; }
 .actor span:not(.actor-mark), .network-actor-heading small, .iron-topic > span {
   color: #52695e;
-  font: 500 11px 'IBM Plex Mono', monospace;
+  font: 500 11px "Courier Prime", monospace;
   text-transform: uppercase;
   letter-spacing: .045em;
 }
-.actor strong { font: 650 24px/1.1 'Newsreader', Georgia, serif; }
+.actor strong { font: 650 24px/1.1 "Source Serif 4", Georgia, serif; }
 .actor-mark { display: block; width: clamp(114px, 14vw, 174px); height: 78px; object-fit: contain; }
 .actor .actor-mark { margin-bottom: 5px; }
 .actor-mark.actor-badge {
@@ -80,7 +80,7 @@
   width: 72px; height: 72px;
   border: 1px solid #829b88; border-radius: 50%;
   color: #254e43; background: #dde8da;
-  font: 600 20px 'IBM Plex Mono', monospace;
+  font: 600 20px "Courier Prime", monospace;
 }
 .actor-badge[data-role="2"], .actor-badge[data-role="-1"] {
   background: #f1e0d3; border-color: #b17d64; color: #793521;
@@ -96,7 +96,7 @@
   padding: 0;
   color: var(--ink);
   background: #f4f1e7;
-  font: 650 20px/1.15 'Public Sans', sans-serif;
+  font: 650 20px/1.15 "Atkinson Hyperlegible Next", sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -129,7 +129,7 @@
   grid-area: 2 / 2; z-index: 1; justify-self: center;
   max-width: 245px; padding: 16px;
   background: #f4f1e7; text-align: center;
-  font: 650 34px/1.03 'Newsreader', Georgia, serif;
+  font: 650 34px/1.03 "Source Serif 4", Georgia, serif;
 }
 #iron-network-actors { display: contents; }
 #iron-network-actors li { position: relative; list-style: none; text-align: center; }
@@ -207,11 +207,11 @@
 .actor-mark.mark-on-dark { background: #183630; border-radius: 4px; padding: 8px; }
 
 /* Exchange names read alongside the arrows. The numbers match the key below. */
-#arrow-labels .iron-arrow-number{font:600 15px/1 'IBM Plex Mono',monospace}
+#arrow-labels .iron-arrow-number{font:600 15px/1 "Courier Prime",monospace}
 #arrow-labels .iron-arrow-caption{
   position:absolute;top:50%;transform:translateY(-50%);
   width:max-content;max-width:clamp(105px,15vw,195px);padding:3px 6px;
-  background:#f4f1e7;color:#183630;white-space:normal;font:600 13px/1.2 'Public Sans',sans-serif;
+  background:#f4f1e7;color:#183630;white-space:normal;font:600 13px/1.2 "Atkinson Hyperlegible Next",sans-serif;
 }
 #arrow-labels :is(.arrow-0,.arrow-1,.arrow-5) .iron-arrow-caption{right:calc(100% + 6px);text-align:right}
 #arrow-labels :is(.arrow-2,.arrow-3,.arrow-4) .iron-arrow-caption{left:calc(100% + 6px);text-align:left}

@@ -1,12 +1,12 @@
 import {lessonCards, restoreCards, revisit, topicRows} from './harrison-decks.js?v=topics1-r7c174cf8c839';
-import {milestone} from './achievement-events.js?v=rae25800325e3';
+import {milestone} from './achievement-events.js?v=rf9023ecb81c8';
 // Content fingerprints keep the same prompt recognizable when shuffled or moved.
 function promptKey(text) {
   let n=2166136261;
   for (const c of text.trim()) n=Math.imul(n^c.codePointAt(0),16777619);
   return (n>>>0).toString(36);
 }
-import {gameProgress} from './game-progress.js?v=shared-progress-rdf0af160be8e';
+import {gameProgress} from './game-progress.js?v=shared-progress-re0a34305e149';
 const unitPicker = document.querySelector('#unit-picker');
 const lessonPicker = document.querySelector('#lesson-picker');
 const status = document.querySelector('#recall-status');

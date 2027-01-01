@@ -1,4 +1,4 @@
-import {openStudentCheckIn} from '../../student-check-in.js?v=activity-rc5bd3b7dec85'
+import {openStudentCheckIn} from '../../student-check-in.js?v=activity-re474f66f543d'
 
 const end=Date.parse('2026-12-26T00:00:00-08:00')
 const inSeason=()=>Date.now()>=Date.parse('2026-12-24T00:00:00-08:00') && Date.now()<end

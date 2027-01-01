@@ -1,4 +1,4 @@
-const departmentEarned = import('./achievement-events.js?v=rae25800325e3').then(m=>m.bindMilestone()).catch(()=>()=>{});
+const departmentEarned = import('./achievement-events.js?v=rf9023ecb81c8').then(m=>m.bindMilestone()).catch(()=>()=>{});
 /* A measured, fully expanded organization map. All content is local; no runtime API required. */
 (function () {
   'use strict';

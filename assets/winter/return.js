@@ -4,7 +4,7 @@
   const link = notice?.querySelector('a');
   if (!link) return;
   if (window !== top) return;
-  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-rc5bd3b7dec85');
+  const {getStudentSession, openStudentCheckIn, scoreEndpoint} = await import('../../student-check-in.js?v=activity-re474f66f543d');
   const action = document.createElement('button');
   action.type = 'button';
   const status = document.createElement('span');
@@ -23,7 +23,7 @@
       question.textContent = owner ? 'Thanks for the honest feedback. See you in class!' : original[1];
       if (moveFocus) action.focus({preventScroll:true});
     }
-    action.textContent = owner ? 'Open my reward' : checking && requested ? 'Checking…' : 'Already submitted?';
+    action.textContent = owner ? 'Open My Reward' : checking && requested ? 'Checking…' : 'Already Submitted?';
     action.setAttribute('aria-disabled', String(Boolean(checking)));
   }
   async function refresh(explicit = false) {
@@ -84,7 +84,7 @@
   const modal = document.createElement('dialog');
   modal.id = 'semester-welcome';
   modal.className = 'globe';
-  modal.setAttribute('aria-label', 'Your reward');
+  modal.setAttribute('aria-label', 'Your Reward');
   document.body.append(modal);
   let frame, timeout;
   function unavailable() {
@@ -94,13 +94,13 @@
   async function show() {
     if (!owner || owner !== token() || document.querySelector('dialog[open]')) return;
     frame = document.createElement('iframe');
-    frame.title = 'Your reward';
+    frame.title = 'Your Reward';
     const current = frame;
     modal.append(frame);
     modal.showModal();
     timeout = setTimeout(unavailable, 12000);
     try {
-      const scene = await import('./globe.js?v=shake1-r182d8eee36a9');
+      const scene = await import('./globe.js?v=shake1-rf04a1400c5bc');
       if (frame === current && modal.open) frame.srcdoc = scene.default;
     } catch {
       if (frame === current) unavailable();

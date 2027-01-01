@@ -44,7 +44,7 @@ function loadCheckInStyles() {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.dataset.studentCheckIn = '';
-  stylesheet.href = new URL('./student-check-in.css?v=school-progress-r10049a654a34', import.meta.url);
+  stylesheet.href = new URL('./student-check-in.css?v=school-progress-r8f80056866cd', import.meta.url);
   document.head.append(stylesheet);
 }
 
@@ -55,7 +55,7 @@ export function openStudentCheckIn({activity = false} = {}) {
     dialog = document.createElement('dialog');
     dialog.className = 'student-check-in-dialog';
     dialog.setAttribute('aria-labelledby', 'student-check-in-title');
-    dialog.innerHTML = '<form><h2 id="student-check-in-title">AP Gov check-in</h2><label>Student number<input name="studentNumber" inputmode="numeric" pattern="[0-9]{3,14}" required></label><p role="status"></p><div><button type="submit">Sign in</button> <button type="button">Close</button></div></form>';
+    dialog.innerHTML = '<form><h2 id="student-check-in-title">AP Gov Check-In</h2><label>Student number<input name="studentNumber" inputmode="numeric" pattern="[0-9]{3,14}" required></label><p role="status"></p><div><button type="submit">Sign In</button> <button type="button">Close</button></div></form>';
     document.body.append(dialog);
     const form = dialog.querySelector('form');
     const status = dialog.querySelector('[role="status"]');
@@ -98,7 +98,7 @@ export function openStudentCheckIn({activity = false} = {}) {
   }
   if (dialog.open) return dialog;
   dialog.dataset.activity = String(activity);
-  dialog.querySelector('[type="button"]').textContent = activity ? 'Continue as guest' : 'Close';
+  dialog.querySelector('[type="button"]').textContent = activity ? 'Continue as Guest' : 'Close';
   const input = dialog.querySelector('input');
   const status = dialog.querySelector('[role="status"]');
   const submit = dialog.querySelector('[type="submit"]');
@@ -249,7 +249,7 @@ export async function mountStudentCheckIn(nav) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'student-check-in';
-  button.textContent = 'Student check-in';
+  button.textContent = 'Student Check-In';
   const menu = document.createElement('details');
   menu.className = 'course-nav-dropdown student-account';
   const summary = document.createElement('summary');
@@ -261,7 +261,7 @@ export async function mountStudentCheckIn(nav) {
   progress.referrerPolicy = 'no-referrer';
   const signOut = document.createElement('button');
   signOut.type = 'button';
-  signOut.textContent = 'Sign out';
+  signOut.textContent = 'Sign Out';
   const direct = progress.cloneNode(true);
   direct.className = 'school-progress';
   direct.title = 'Open with your school Google account';
@@ -269,7 +269,7 @@ export async function mountStudentCheckIn(nav) {
   menu.append(summary, options);
   const dashboard = progress.cloneNode(true);
   dashboard.href = schoolApp + '?teacher=1';
-  dashboard.textContent = 'Teacher dashboard';
+  dashboard.textContent = 'Teacher Dashboard';
   let teacher = null;
   let checking = true;
   let lastCheck = 0;

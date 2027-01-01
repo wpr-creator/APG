@@ -41,8 +41,8 @@ dialog.student-check-in-dialog {
   display:block; width:100%; margin:0; min-height:44px; text-align:left;
   padding:0 .75rem; color:inherit; background:none; border:0;
   border-top:1px solid var(--line,#cbc9bc); cursor:pointer;
-  font:500 10px/1.4 'IBM Plex Mono',monospace;
-  text-transform:uppercase; letter-spacing:.035em;
+  font:600 15px/1.35 var(--type-reading,Arial,sans-serif);
+  text-transform:none; letter-spacing:.035em;
 }
 .student-account .course-nav-options button:is(:hover,:focus-visible) {
   text-decoration:underline; text-underline-offset:4px;
@@ -50,7 +50,7 @@ dialog.student-check-in-dialog {
 
 body .preview-header .preview-nav a.school-progress {
   white-space:nowrap;
-  text-transform:uppercase;
+  text-transform:none;
 }
 @media (min-width:651px) {
   body .preview-header .preview-nav:has(.school-progress) { flex-wrap:wrap; row-gap:0; }

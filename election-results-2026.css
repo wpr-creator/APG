@@ -1,7 +1,7 @@
 .results { max-width: 1440px; margin: auto; padding: 0 4.5%; }
 .results-hero { padding: 58px 0 42px; border-bottom: 1px solid var(--line); }
 .hero-title { display: flex; align-items: center; gap: 5%; margin: 36px 0; }
-.election-year { font: 500 clamp(100px, 16vw, 230px)/.85 'Newsreader', Georgia, serif; letter-spacing: -.075em; color: var(--teal); }
+.election-year { font: 500 clamp(100px, 16vw, 230px)/.85 "Source Serif 4", Georgia, serif; letter-spacing: -.075em; color: var(--teal); }
 .results-hero h1 { font-size: clamp(48px, 6.4vw, 92px); }
 .results-hero h1 em { color: var(--teal); }
 .hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
@@ -40,9 +40,9 @@
 .proposition { border-top: 1px solid var(--line); padding: 30px 0 35px; }
 .proposition[hidden] { display: none; }
 .prop-top { display: flex; justify-content: space-between; align-items: center; }
-.prop-number { font: 500 72px/1 'Newsreader', Georgia, serif; letter-spacing: -.06em; }
-.prop-number small { display: block; font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .07em; }
-.result-label { font: 600 12px 'Public Sans', Arial, sans-serif; letter-spacing: .06em; padding: 7px 10px; border: 1px solid currentColor; }
+.prop-number { font: 500 72px/1 "Source Serif 4", Georgia, serif; letter-spacing: -.06em; }
+.prop-number small { display: block; font: 500 11px "Courier Prime", monospace; letter-spacing: .07em; }
+.result-label { font: 600 12px "Atkinson Hyperlegible Next", Arial, sans-serif; letter-spacing: .06em; padding: 7px 10px; border: 1px solid currentColor; }
 .result-label.yes { color: var(--teal); }
 .result-label.no { color: var(--rust); }
 .proposition h3 { font-size: clamp(28px, 3vw, 39px); margin: 18px 0 12px; }
@@ -52,7 +52,7 @@
 .proposition details { margin-top: 16px; font-size: 13px; color: var(--muted); }
 .proposition summary { cursor: pointer; min-height: 32px; }
 .proposition details p { margin: 8px 0; }
-.results-footnote { display: block; max-width: none; padding: 24px 0; margin-top: 32px; font: 400 11px/1.6 'Public Sans', Arial, sans-serif; color: var(--muted); }
+.results-footnote { display: block; max-width: none; padding: 24px 0; margin-top: 32px; font: 400 11px/1.6 "Atkinson Hyperlegible Next", Arial, sans-serif; color: var(--muted); }
 .results-footnote p { margin-bottom: 10px; max-width: 950px; }
 .loading { padding: 40px 0; }
 @media (max-width: 1050px) {
@@ -90,7 +90,7 @@
   padding: 10px 16px;
   background: var(--ink);
   color: var(--paper);
-  font: 600 14px 'Public Sans', Arial, sans-serif;
+  font: 600 14px "Atkinson Hyperlegible Next", Arial, sans-serif;
   cursor: pointer;
 }
 #present-results:disabled, .presentation-toolbar button:disabled { opacity: .45; cursor: default; }
@@ -105,7 +105,7 @@
 .presenting-results .presentation-toolbar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line);
-  font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .03em;
+  font: 500 12px "Courier Prime", monospace; letter-spacing: .03em;
 }
 .presentation-toolbar > div { display: flex; gap: 8px; }
 .presenting-results .race.active-slide {
@@ -151,4 +151,4 @@
 }
 @media print { .presentation-toolbar, #present-results { display: none; } }
 
-.presentation-toolbar strong small { display: block; margin-top: 5px; font: 400 10px 'Public Sans', Arial, sans-serif; letter-spacing: 0; color: var(--muted); }
+.presentation-toolbar strong small { display: block; margin-top: 5px; font: 400 10px "Atkinson Hyperlegible Next", Arial, sans-serif; letter-spacing: 0; color: var(--muted); }

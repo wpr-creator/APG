@@ -6,60 +6,60 @@ html body main#main{margin:24px auto 50px;width:92%;max-width:1340px;padding:0;d
 #main .home-title:before{background-image:url(assets/rotunda/capitol-rotunda-dome.jpg);background-position:center 55%;background-size:112% auto;transform:scaleX(-1)}
 #main :is(.home-title,.opening-copy):after{z-index:-1;background:linear-gradient(90deg,#123e36 0%,#123e36f5 10%,#123e360a 70%),repeating-linear-gradient(0deg,#082d2947 0 1px,transparent 1px 3px)}
 #main :is(h1,h2,h3,p,.label,.eq){margin:0;padding:0;color:inherit;max-width:none}
-#main :is(.label,.resource-type,.unit-meta,.election-kicker){display:block;font:650 12px/1.3 'Public Sans',sans-serif;letter-spacing:.074em;color:#a13e22;text-transform:uppercase}
+#main :is(.label,.resource-type,.unit-meta,.election-kicker){display:block;font:650 12px/1.3 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.074em;color:#a13e22;text-transform:uppercase}
 #main :is(.home-title,.opening-copy) .label{color:#edcb91;font-size:13px}
-html body #main :is(#course-title,#title){font:500 clamp(48px,5.25vw,80px)/.98 Newsreader,serif;color:#fffae9;letter-spacing:-.04em;margin:22px 0 0;max-width:68%}
+html body #main :is(#course-title,#title){font:500 clamp(48px,5.25vw,80px)/.98 "Source Serif 4",serif;color:#fffae9;letter-spacing:-.04em;margin:22px 0 0;max-width:68%}
 #main h1 :is(.subject-prefix,em,.and){font:inherit;color:inherit;letter-spacing:inherit}
 #main h1 .subject-prefix,#main #title em{display:block}
-#main .all-units{display:inline-flex;gap:12px;align-items:center;margin-top:18px;color:#edcb91;text-decoration:none;font:600 13px 'Public Sans';letter-spacing:.055em}
+#main .all-units{display:inline-flex;gap:12px;align-items:center;margin-top:18px;color:#edcb91;text-decoration:none;font:600 13px "Atkinson Hyperlegible Next";letter-spacing:.055em}
 #main .all-units:hover{text-decoration:underline}
 #main :is(.class-panel,.essential-question,.primary-materials,.election-bar){grid-column:1/-1}
 #main :is(.class-panel,.essential-question){border:0;border-bottom:3px double #83988b;max-width:none;padding:0;margin:0;background:none}
 #main .current-unit{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 35px;border:none;padding:22px 0;min-height:0;background:none;text-decoration:none;color:#183630}
 #main .current-unit-art{display:none}
-#main #current-title{font:600 clamp(30px,2.65vw,45px)/1.1 Newsreader;letter-spacing:-.03em}
-#main .current-focus:not([hidden]){display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;max-width:none;border:0;color:#35574e;font:400 16px/1.45 'Public Sans'}
+#main #current-title{font:600 clamp(30px,2.65vw,45px)/1.1 "Source Serif 4";letter-spacing:-.03em}
+#main .current-focus:not([hidden]){display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;max-width:none;border:0;color:#35574e;font:400 16px/1.45 "Atkinson Hyperlegible Next"}
 #main .current-focus .label{color:#536a61;font-size:11px}
-#main .current-action{grid-column:2;grid-row:1/4;background:#174f44;color:#fff9eb;padding:15px 18px;font:550 16px/1.2 'Public Sans';display:flex;align-items:center;gap:18px}
+#main .current-action{grid-column:2;grid-row:1/4;background:#174f44;color:#fff9eb;padding:15px 18px;font:550 16px/1.2 "Atkinson Hyperlegible Next";display:flex;align-items:center;gap:18px}
 #main .current-unit:hover .current-action{background:#913b24}
 #main .essential-question{display:flex;align-items:baseline;gap:28px;padding:20px 0 17px}
-#main .eq{font:550 clamp(24px,2.1vw,32px)/1.14 Newsreader;letter-spacing:-.02em;color:#155449}
+#main .eq{font:550 clamp(24px,2.1vw,32px)/1.14 "Source Serif 4";letter-spacing:-.02em;color:#155449}
 #main :is(.student-desk,.home-rotunda,.supporting){padding:0;margin:30px 0 0;display:block;border:none;min-width:0;max-width:none;background:none}
 #main .student-desk{grid-row:3;grid-column:1}
 #main .home-rotunda{grid-row:3;grid-column:2}
 #main .section-heading{display:block;padding:0;margin:0;border:none}
-#main :is(.section-heading,.home-board-heading) h2{font:600 33px/1.1 Newsreader;letter-spacing:-.03em;margin:0 0 10px}
+#main :is(.section-heading,.home-board-heading) h2{font:600 33px/1.1 "Source Serif 4";letter-spacing:-.03em;margin:0 0 10px}
 #main .home-board-heading>div{display:flex;align-items:baseline;justify-content:space-between;flex-direction:row-reverse}
 #main .home-board-heading .label{font-size:11px}
 #main .desk-links,#main .activity-links{display:block;padding:0;border:none}
 #main .desk-links a,#main .activity-links a,#main .primary-materials a{box-shadow:none;text-decoration:none;border:none;border-radius:0;background:none;min-height:0;margin:0;color:#183630}
 #main .desk-links a{display:grid;grid-template-columns:1fr auto 20px;gap:20px;padding:14px 0 11px;border-top:1px solid var(--line);align-items:center}
-#main .desk-links h3{grid-row:1;grid-column:1;font:500 24px/1.14 Newsreader;letter-spacing:-.02em}
+#main .desk-links h3{grid-row:1;grid-column:1;font:500 24px/1.14 "Source Serif 4";letter-spacing:-.02em}
 #main .desk-links .label{font-size:11px;color:#516760}
 #main .home-board-list{padding:0;margin:12px 0 0;list-style:none}
 #main .home-board-list li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;border-top:1px solid var(--line);padding:9px 0}
-#main .home-board-rank,#main .home-board-points{font:500 15px 'IBM Plex Mono';color:#98402a}
-#main .home-board-name{font:500 18px 'Public Sans'}
-#main .home-board-status{font:400 14px/1.35 'Public Sans';color:#495f57}
+#main .home-board-rank,#main .home-board-points{font:500 15px "Courier Prime";color:#98402a}
+#main .home-board-name{font:500 18px "Atkinson Hyperlegible Next"}
+#main .home-board-status{font:400 14px/1.35 "Atkinson Hyperlegible Next";color:#495f57}
 #main .home-board-footer{display:flex;justify-content:space-between;margin-top:12px}
-#main .home-board-footer :is(a,button){border:0;background:none;color:#155449;padding:4px 0;font:600 15px 'Public Sans';cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#main .home-board-footer :is(a,button){border:0;background:none;color:#155449;padding:4px 0;font:600 15px "Atkinson Hyperlegible Next";cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #main .election-bar{grid-row:4;margin-top:29px;border-top:3px double #83988b;display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding:20px 0}
 #main .election-kicker span{display:none}
 #main .election-timing{display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px}
-#main .election-timing strong{font:500 24px/1.2 Newsreader}
-#main time{font:500 14px 'IBM Plex Mono'}
+#main .election-timing strong{font:500 24px/1.2 "Source Serif 4"}
+#main time{font:500 14px "Courier Prime"}
 #main progress{width:100%;height:5px;accent-color:#16594e}
 html body main#main .primary-materials{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;border-bottom:1px solid #a8b6a8;gap:0}
 html body main#main .primary-materials>a{display:grid;grid-template-columns:50px 1fr;gap:5px 16px;align-items:center;padding:6px 2vw;border:0;min-width:0}
 html body main#main .primary-materials>a:first-child{padding-left:0}
 html body main#main .primary-materials>a+a{border-left:1px solid var(--line)}
 #main .lesson-icon{grid-row:1/3;width:50px;height:46px;color:var(--teal);margin:0}
-html body main#main .material-title{font:550 clamp(21px,2vw,31px)/1.13 Newsreader;letter-spacing:-.02em;color:#183630}
-html body main#main .material-action{font:500 14px/1.25 'Public Sans';color:#206052;display:flex;gap:8px;align-items:center;margin:0;border:0;padding:0;text-transform:none;letter-spacing:0}
+html body main#main .material-title{font:550 clamp(21px,2vw,31px)/1.13 "Source Serif 4";letter-spacing:-.02em;color:#183630}
+html body main#main .material-action{font:500 14px/1.25 "Atkinson Hyperlegible Next";color:#206052;display:flex;gap:8px;align-items:center;margin:0;border:0;padding:0;text-transform:none;letter-spacing:0}
 #main .activity-links>a{display:block;position:relative;padding:18px 36px 18px 0;border-top:1px solid var(--line)}
 #main .activity-links .lesson-icon{display:none}
-#main .activity-links h3{font:550 27px/1.15 Newsreader;letter-spacing:-.02em;margin:7px 0 3px}
-#main .activity-links p{font:400 16px/1.42 'Public Sans';color:#405d55}
+#main .activity-links h3{font:550 27px/1.15 "Source Serif 4";letter-spacing:-.02em;margin:7px 0 3px}
+#main .activity-links p{font:400 16px/1.42 "Atkinson Hyperlegible Next";color:#405d55}
 #main .activity-links .arrow{position:absolute;top:41px;right:4px;color:var(--teal)}
 #main :is(.desk-links,.activity-links,.primary-materials) a:is(:hover,:focus-visible) :is(h3,.material-title){text-decoration:underline;text-underline-offset:4px}
 @media(max-width:950px){#main .desk-links a{grid-template-columns:1fr 20px;gap:4px}#main .desk-links .label{grid-column:1}#main .desk-arrow{grid-row:1/3;grid-column:2}#main .current-focus:not([hidden]){display:block}#main .current-focus .label{margin-bottom:5px}#main .home-board-heading>div{display:block}#main .home-board-heading .label{margin-bottom:5px}}
@@ -92,10 +92,10 @@ html body main#main .primary-materials>a+a{border-left:0;border-top:1px solid va
 }
 html body main#main .lesson-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 html body main#main .primary-materials>a{height:auto!important;min-height:0!important;grid-template-rows:auto auto;align-content:center}
-html body main#main .material-title,html body main#main .material-action{height:auto!important;min-height:0!important;margin:0!important;align-self:center;font-family:'Public Sans',sans-serif!important}
-html body main#main .material-title{font-family:Newsreader,serif!important}
+html body main#main .material-title,html body main#main .material-action{height:auto!important;min-height:0!important;margin:0!important;align-self:center;font-family:"Atkinson Hyperlegible Next",sans-serif!important}
+html body main#main .material-title{font-family:"Source Serif 4",serif!important}
 html body main#main .material-action{justify-content:start!important;letter-spacing:0!important}
-html body main#main .eq{font-family:Newsreader,serif!important;font-weight:550!important}
+html body main#main .eq{font-family:"Source Serif 4",serif!important;font-weight:550!important}
 html body main#main .supporting,html body main#main .student-desk,html body main#main .election-bar{opacity:1!important;transform:none!important;animation:none!important}
 html body main#main .home-title:before{transform:none;background-size:cover;background-position:0% 51%;left:53%}
 html body main#main .home-title:after{left:52%;background:linear-gradient(90deg,#123e36 0%,#123e36ed 9%,transparent 62%),repeating-linear-gradient(0deg,#082d2947 0 1px,transparent 1px 3px)}
@@ -119,8 +119,7 @@ html body main#main .home-title .all-units{position:relative}
 html body main#main .supporting{margin-top:24px!important}
 }
 
-@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2);font-weight:400;font-display:swap}
-#press{--paper:#f1e6c6;--ink:#1b1915;--red:#c8201f;--rust:#ad211a;--muted:#4b4134;--teal:#1d1b16;--line:#a39779;background:var(--paper);color:var(--ink);--display:Anton,Impact,sans-serif;--book:Newsreader,Georgia,serif;--sans:"Public Sans",sans-serif}
+#press{--paper:#f1e6c6;--ink:#1b1915;--red:#c8201f;--rust:#ad211a;--muted:#4b4134;--teal:#1d1b16;--line:#a39779;background:var(--paper);color:var(--ink);--display:"Big Shoulders",sans-serif;--book:"Source Serif 4",Georgia,serif;--sans:"Atkinson Hyperlegible Next",sans-serif}
 #press:after{content:"";position:fixed;inset:0;pointer-events:none;background:url(assets/illustrations/stock.svg);opacity:.18;mix-blend-mode:soft-light;z-index:55}
 #press:before{content:"";position:fixed;inset:0;pointer-events:none;background:url(assets/illustrations/stock.svg) 34px 86px/380px;opacity:.085;mix-blend-mode:multiply;z-index:56}
 #press header.preview-header,#press .preview-header-inner{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--ink)!important}
@@ -199,7 +198,7 @@ html body main#main .supporting{margin-top:24px!important}
 #press .preview-header .preview-brand strong{font-size:22px!important}
 #press .preview-header .preview-brand small{font-size:8px!important}
 }
-html body#press #main #title :is(.least,.danger),html body#press #main .section-heading h2,html body#press .preview-header .preview-brand strong{font-family:Anton,Impact,sans-serif!important;font-style:normal!important;font-weight:400!important}
+html body#press #main #title :is(.least,.danger),html body#press #main .section-heading h2,html body#press .preview-header .preview-brand strong{font-family:"Big Shoulders",sans-serif!important;font-style:normal!important;font-weight:400!important}
 html body#press .preview-header .preview-brand strong{text-transform:uppercase!important}
 #press #main #title .least{letter-spacing:.01em!important}
 #press #main #title .danger{letter-spacing:.008em!important}

@@ -41,7 +41,7 @@
       const focus = document.getElementById('current-focus');
       if (focus && focus.dataset.lesson !== lesson?.[0]) focus.hidden = true;
       card.href = lessonUrl || unitUrl;
-      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? syn ? 'Open synthesis' : 'Open lesson' : 'Open unit';
+      card.querySelector('.current-action').firstChild.nodeValue = lessonUrl ? syn ? 'Open Synthesis' : 'Open Lesson' : 'Open Unit';
       const artwork = card.querySelector('.current-unit-art');
       if (artwork) artwork.src = 'assets/unit-art/unit-' + unit.id.at(-1) + '.svg';
     }

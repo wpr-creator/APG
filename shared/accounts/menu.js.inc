@@ -5,7 +5,7 @@ export async function mountStudentCheckIn(nav) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'student-check-in';
-  button.textContent = 'Student check-in';
+  button.textContent = 'Student Check-In';
   const menu = document.createElement('details');
   menu.className = 'course-nav-dropdown student-account';
   const summary = document.createElement('summary');
@@ -17,7 +17,7 @@ export async function mountStudentCheckIn(nav) {
   progress.referrerPolicy = 'no-referrer';
   const signOut = document.createElement('button');
   signOut.type = 'button';
-  signOut.textContent = 'Sign out';
+  signOut.textContent = 'Sign Out';
   const direct = progress.cloneNode(true);
   direct.className = 'school-progress';
   direct.title = 'Open with your school Google account';
@@ -25,7 +25,7 @@ export async function mountStudentCheckIn(nav) {
   menu.append(summary, options);
   const dashboard = progress.cloneNode(true);
   dashboard.href = schoolApp + '?teacher=1';
-  dashboard.textContent = 'Teacher dashboard';
+  dashboard.textContent = 'Teacher Dashboard';
   let teacher = null;
   let checking = true;
   let lastCheck = 0;

@@ -50,7 +50,7 @@
 .ap-exam-lab:hover { background: #7c3f42; }
 #madison { background-color: #fff; background-image: radial-gradient(circle at 1px 1px,rgba(0,0,0,.1) 1px,transparent 1.2px); background-size: 17px 17px; }
 #madison .page-intro { padding: clamp(1.5rem,4vw,3rem); color: #000; background: rgba(255,255,255,.97); border: 5px double #000; box-shadow: 9px 9px 0 #e5e5e2,12px 12px 0 #000; }
-#madison .page-intro h1 { margin: .15rem 0; font-family: Impact,"Arial Narrow Bold",sans-serif; font-size: clamp(3.6rem,9vw,8rem); line-height: .88; letter-spacing: .01em; }
+#madison .page-intro h1 { margin: .15rem 0; font-family: "Big Shoulders","Arial Narrow Bold",sans-serif; font-size: clamp(3.6rem,9vw,8rem); line-height: .88; letter-spacing: .01em; }
 #madison .page-intro p:last-child { margin: .8rem 0 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(1.05rem,2vw,1.35rem); font-weight: 800; }
 .madison-topics { margin: 2.5rem 0 1.25rem; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
 .madison-topics button { min-height: 115px; padding: .8rem; display: grid; align-content: center; gap: .35rem; border: 3px solid #000; background: #fff; font-size: .72rem; }
@@ -59,12 +59,12 @@
 .madison-topics button[aria-pressed="true"] { color: #fff; background: #000; box-shadow: 5px 5px 0 #9f2839; }
 .madison-workspace { background: #fff; border: 5px double #000; box-shadow: 9px 9px 0 #e5e5e2,12px 12px 0 #000; }
 .madison-setup { margin: 0; padding: 1.2rem; color: #000; background: repeating-linear-gradient(#fff 0 31px,#d8d8d8 32px); font-family: Georgia,"Times New Roman",serif; font-size: clamp(1.05rem,2vw,1.3rem); font-weight: 800; }
-.madison-workspace > h2 { margin: 0; padding: clamp(1.2rem,3vw,2rem); color: #fff; background: #000; font-family: Impact,"Arial Narrow Bold",sans-serif; font-size: clamp(2rem,5vw,4.5rem); line-height: .95; }
+.madison-workspace > h2 { margin: 0; padding: clamp(1.2rem,3vw,2rem); color: #fff; background: #000; font-family: "Big Shoulders","Arial Narrow Bold",sans-serif; font-size: clamp(2rem,5vw,4.5rem); line-height: .95; }
 .madison-sides { padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .madison-side { padding: 1.2rem; border: 3px solid #000; }
 .madison-side:nth-child(2) { background: #e8e8e5; }
 .madison-side img { width: 100%; aspect-ratio: 16/9; margin-bottom: 1rem; display: block; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.18); border: 2px solid #000; }
-.madison-side h3 { margin: 0 0 .6rem; font-family: Impact,"Arial Narrow Bold",sans-serif; font-size: clamp(1.5rem,3vw,2.2rem); }
+.madison-side h3 { margin: 0 0 .6rem; font-family: "Big Shoulders","Arial Narrow Bold",sans-serif; font-size: clamp(1.5rem,3vw,2.2rem); }
 .madison-side p { min-height: 110px; margin: 0 0 .8rem; font-family: Georgia,"Times New Roman",serif; font-size: 1.05rem; font-weight: 650; }
 .madison-side strong { font-size: .72rem; letter-spacing: .06em; }
 .madison-connection, .madison-turn { margin: 0 1rem 1rem; padding: 1.2rem; border: 3px solid #000; }

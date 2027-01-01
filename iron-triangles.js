@@ -1,4 +1,4 @@
-const triangleEarned = import('./achievement-events.js?v=rae25800325e3').then(m=>m.bindMilestone()).catch(()=>()=>{});
+const triangleEarned = import('./achievement-events.js?v=rf9023ecb81c8').then(m=>m.bindMilestone()).catch(()=>()=>{});
 const scenarios = [
   {
     awardKey: 'model',

@@ -32,7 +32,7 @@ body#press main#main :is(.home-rotunda,.student-desk){margin-top:25px}
 body#press #main #desk-title,body#press #main #home-board-title{font-size:clamp(29px,2.6vw,42px);margin:0;letter-spacing:.01em}
 body#press #main .student-desk .section-heading,body#press #main .home-board-heading{margin:0 0 10px;padding:0;display:flex;align-items:center;justify-content:space-between}
 body#press #main .student-desk .desk-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:0 0;border-top:1px solid #999}
-body#press #main .desk-links h3{margin:0;font:550 clamp(22px,2vw,31px)/1.12 Newsreader,Georgia,serif}
+body#press #main .desk-links h3{margin:0;font:550 clamp(22px,2vw,31px)/1.12 "Source Serif 4",Georgia,serif}
 body#press #main .desk-links .label{display:none}
 body#press #main .home-board-heading>div{width:auto;gap:14px;flex-direction:row-reverse;align-items:center}
 body#press #main #home-board-label{color:#555;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
@@ -48,7 +48,7 @@ body#press #main #home-board-list li:nth-child(3){grid-column:3}
 body#press #main #home-board-list li:before,body#press #main #home-board-list li:last-child:after{position:absolute;content:"";inset:0 auto 0 0;width:9px;background:repeating-linear-gradient(90deg,#151515 0 1px,transparent 1px 4px);border-block:5px solid #151515}
 body#press #main #home-board-list li:last-child:after{left:auto;right:0}
 body#press #main #home-board-list .home-board-rank{font:400 20px/1 var(--hb-head);color:#b51b17}
-body#press #main #home-board-list .home-board-name{font:650 clamp(19px,2vw,29px)/1 Newsreader,Georgia,serif;overflow-wrap:anywhere;max-width:90%;text-align:center}
+body#press #main #home-board-list .home-board-name{font:650 clamp(19px,2vw,29px)/1 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere;max-width:90%;text-align:center}
 body#press #main #home-board-list .home-board-points{font:600 14px/1.2 var(--sans);color:#333}
 body#press #main .home-board-status{order:2;font-size:13px;margin:10px 0 0;padding-right:85px}
 body#press #main .home-board-footer{order:3;align-self:end;margin:-18px 0 0}
@@ -58,7 +58,7 @@ body#press #main .election-kicker,body#press #main #election-progress,body#press
 body#press #main .election-bar .day{font:400 clamp(32px,3.6vw,62px)/1 var(--hb-head);color:#b71916;text-transform:uppercase;white-space:nowrap}
 .day b{font-size:1.38em;font-weight:400}
 body#press #main .election-bar .election-timing{display:block;min-width:0}
-body#press #main .running .election-timing:before{content:"until the 120th Congress begins";display:block;font:550 clamp(22px,2.3vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+body#press #main .running .election-timing:before{content:"until the 120th Congress begins";display:block;font:550 clamp(22px,2.3vw,36px)/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
 body#press #main .election-timing time{display:block;font:600 13px var(--sans);letter-spacing:.07em;margin-top:6px}
 .chambers{display:flex;gap:6%;width:clamp(265px,30vw,450px);align-items:end}
 .chambers figure{margin:0;flex:2}
@@ -116,11 +116,11 @@ body#press #main .student-desk[data-desk=books] .desk-links a:is(:hover,:focus-v
 body#press #main .election-bar[hidden]{display:none!important}
 body#press #main .home-live:has(.election-bar[hidden]){display:block}
 body#press #main #semester-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:1.1rem 0;margin:2rem 0 0;border-top:2px solid;background:none;color:#161616;min-height:0;scroll-margin-top:5rem}
-body#press #main #semester-notice h2{font:400 clamp(24px,3vw,36px)/1.15 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+body#press #main #semester-notice h2{font:400 clamp(24px,3vw,36px)/1.15 "Big Shoulders",sans-serif;letter-spacing:.01em;margin:0}
 body#press #main #semester-notice .reflection-actions{margin:0 0 0 auto;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-body#press #main #semester-notice .current-action{display:inline-flex;align-items:center;min-height:44px;font:600 1rem/1.35 "Public Sans",sans-serif;color:#171717;text-decoration:underline}
+body#press #main #semester-notice .current-action{display:inline-flex;align-items:center;min-height:44px;font:600 1rem/1.35 "Atkinson Hyperlegible Next",sans-serif;color:#171717;text-decoration:underline}
 body#press #main #semester-notice [hidden]{display:none!important}
-body#press #main #semester-notice .current-focus{margin:0;font:400 1rem/1.35 "Public Sans",sans-serif}
+body#press #main #semester-notice .current-focus{margin:0;font:400 1rem/1.35 "Atkinson Hyperlegible Next",sans-serif}
 @media(max-width:680px){body#press #main #semester-notice .reflection-actions{margin-left:0}}
 
 body#press #main #semester-notice{grid-column:1/-1;order:5;width:100%}

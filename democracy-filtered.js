@@ -1,4 +1,4 @@
-const democracyfilteredFinish = import('./activity-finishes.js?v=r1db4d55aad94').then(m => m.bindFinish()).catch(() => null);
+const democracyfilteredFinish = import('./activity-finishes.js?v=r42ad2431061b').then(m => m.bindFinish()).catch(() => null);
 (() => {
   "use strict";
   const key = "apg-democracy-filtered-v1";
@@ -153,7 +153,7 @@ const democracyfilteredFinish = import('./activity-finishes.js?v=r1db4d55aad94')
   window.addEventListener('apg-student-session', loadRoster);
   async function loadRoster() {
     try {
-      roster = await (await import("./course-roster.js?v=self-raf50df911a15")).fetchCourseRoster();
+      roster = await (await import("./course-roster.js?v=self-r38aaa3f27ea4")).fetchCourseRoster();
       populatePeriods();
     } catch (error) {
       $("#report-status").textContent = "THE CLASS ROSTER IS TEMPORARILY UNAVAILABLE. SEE MR. ROGERS.";

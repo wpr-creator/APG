@@ -4,7 +4,7 @@ const menus = [
     ['Landmark Cases', 'landmark-cases.html'], ['Glossary', 'index.html#words']
   ]],
   ['Review', [
-    ['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'],
+    ['Review Home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'],
     ['Recall', 'harrison-briefing.html']
   ]]
 ];
@@ -23,7 +23,7 @@ function courseHeader(prefix) {
     <a class="preview-brand" href="${prefix}index.html"><img src="${prefix}assets/capitol-mark.svg" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a>
     <nav class="preview-nav" id="course-primary-navigation" aria-label="Course navigation">
     ${items}
-    <a href="${prefix}rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>ROTUNDA</a>
+    <a href="${prefix}rotunda.html"><svg class="course-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 12a7 7 0 0 1 14 0M3 12h18M5 15v4m5-4v4m4-4v4m5-4v4M2 22h20"></path></svg>Rotunda</a>
     </nav>
   </div>
 </header>`;

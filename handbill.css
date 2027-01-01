@@ -1,9 +1,8 @@
-@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--hb-accent:#b21e1b;--hb-head:Anton,Impact,sans-serif}
-body[data-handbill="course"],body#press{--paper:#fff;--ink:#111;--muted:#494949;--line:#aaa;--rust:#333;--teal:#242424;--navy:#171717;--cream:#fff;--wash:#eee;--green:#222;--display:var(--hb-head);--book:Newsreader,Georgia,serif;--sans:"Public Sans",Arial,sans-serif}
+:root{--hb-accent:#b21e1b;--hb-head:"Big Shoulders",sans-serif}
+body[data-handbill="course"],body#press{--paper:#fff;--ink:#111;--muted:#494949;--line:#aaa;--rust:#333;--teal:#242424;--navy:#171717;--cream:#fff;--wash:#eee;--green:#222;--display:var(--hb-head);--book:"Source Serif 4",Georgia,serif;--sans:"Atkinson Hyperlegible Next",Arial,sans-serif}
 body[data-handbill="course"]{background:#fff;color:#111}
 body[data-handbill="course"]::before{content:"";position:fixed;inset:0;pointer-events:none;background:url(assets/illustrations/stock.svg);opacity:.044;mix-blend-mode:multiply;z-index:1}
-body[data-handbill] .preview-header{--ink:#111;--paper:white;--rust:#b21e1b;--muted:#494949;--teal:#222;--line:#aaa;--display:var(--hb-head);--sans:"Public Sans",Arial,sans-serif}
+body[data-handbill] .preview-header{--ink:#111;--paper:white;--rust:#b21e1b;--muted:#494949;--teal:#222;--line:#aaa;--display:var(--hb-head);--sans:"Atkinson Hyperlegible Next",Arial,sans-serif}
 body[data-handbill] header.preview-header,body[data-handbill] .preview-header-inner{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--ink)!important}
 body[data-handbill] header.preview-header{border-bottom:3px solid var(--ink)!important}
 body[data-handbill] .preview-header-inner{max-width:1490px;padding:13px 4%}
@@ -39,11 +38,7 @@ body .student-check-in-dialog h2{font:400 1.65rem/1.1 var(--hb-head);text-transf
 body .student-check-in-dialog button[type=submit]{background:#121212;color:white}
 }
 
-@font-face{font-family:Press;src:url(assets/fonts/anton.woff2);font-weight:400}
-@font-face{font-family:Book;src:url(assets/fonts/newsreader-normal-latin-400-700.woff2);font-weight:400 700}
-@font-face{font-family:Book;src:url(assets/fonts/newsreader-italic-latin-400-700.woff2);font-weight:400 700;font-style:italic}
-
- body .unit-opening:has(.story-cover),body .doc-hero:has(.story-cover),body .case-hero:has(.story-cover),body .document-hero:has(.story-cover){background-image:none!important;padding-right:0!important;padding-top:12px!important;display:block!important}
+body .unit-opening:has(.story-cover),body .doc-hero:has(.story-cover),body .case-hero:has(.story-cover),body .document-hero:has(.story-cover){background-image:none!important;padding-right:0!important;padding-top:12px!important;display:block!important}
  .doc-hero:has(.story-cover)::before,.doc-hero:has(.story-cover)::after,.case-hero:has(.story-cover)::before,.case-hero:has(.story-cover)::after,.document-hero:has(.story-cover)::after,.document-hero:has(.story-cover)::before{display:none!important}
  #hero:has(.story-cover){background:none!important;border:0!important;padding:8px 3%!important}
  #hero:has(.story-cover)+#card-grid{filter:grayscale(1)}
@@ -55,7 +50,7 @@ body .student-check-in-dialog button[type=submit]{background:#121212;color:white
  .opening-copy:has(.story-cover){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important}
  .opening:has(.story-cover) .poster{background:#191917!important;transform:none!important;padding:14px 18px!important;display:block!important;border:none!important;margin:12px 0 16px!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important}
  .opening:has(.story-cover) .poster:before,.opening:has(.story-cover) .poster:after{display:none!important}
- #press #main .opening:has(.story-cover) .poster .eq,.opening:has(.story-cover) .poster .eq{transform:none!important;padding:2px 0!important;font:540 clamp(19px,2vw,28px)/1.14 Book,serif!important;text-align:left!important;color:#fcfaf4!important;letter-spacing:0!important;text-transform:none!important;max-width:none!important;margin:0!important}
+ #press #main .opening:has(.story-cover) .poster .eq,.opening:has(.story-cover) .poster .eq{transform:none!important;padding:2px 0!important;font:540 clamp(19px,2vw,28px)/1.14 "Source Serif 4",serif!important;text-align:left!important;color:#fcfaf4!important;letter-spacing:0!important;text-transform:none!important;max-width:none!important;margin:0!important}
  .opening:has(.story-cover) .poster .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
  .story-cover+.case-reader-lead,.story-cover+.doc-hero-cite{margin-top:14px!important}
  [hidden]{display:none!important}
@@ -68,16 +63,16 @@ body#press #main .class-panel.poster #current-label{font-size:clamp(13px,1vw,17p
 body#press main#main .home-title .all-units{font-size:clamp(16px,1.3vw,22px)}
 body#press #main .lesson .opening-copy>p.label{margin:0}
 .papers{width:min(92%,1160px);margin:30px auto 70px;color:#191917}
-.papers>h1{font:400 clamp(46px,6vw,80px)/1.12 Press,sans-serif;margin:0 0 18px}
-.papers input{font:500 19px/1.4 Book,Georgia,serif;background:transparent;border:1px solid #55534f;width:100%;padding:12px}
+.papers>h1{font:400 clamp(46px,6vw,80px)/1.12 "Big Shoulders",sans-serif;margin:0 0 18px}
+.papers input{font:500 19px/1.4 "Source Serif 4",Georgia,serif;background:transparent;border:1px solid #55534f;width:100%;padding:12px}
 .shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px;margin:28px 0}
-.shelves h2{margin:0 0 4px;font:400 28px/1.4 Press,sans-serif;border-bottom:3px solid}
-.shelves a,.studyLinks a,.local-alert a,.chapter-back,.local-alert button{display:flex;gap:14px;justify-content:space-between;align-items:center;min-height:44px;padding:10px 0;font:550 20px/1.13 Book,Georgia,serif;color:#191917;text-decoration:none;border-bottom:1px solid #c8c5bf}
+.shelves h2{margin:0 0 4px;font:400 28px/1.4 "Big Shoulders",sans-serif;border-bottom:3px solid}
+.shelves a,.studyLinks a,.local-alert a,.chapter-back,.local-alert button{display:flex;gap:14px;justify-content:space-between;align-items:center;min-height:44px;padding:10px 0;font:550 20px/1.13 "Source Serif 4",Georgia,serif;color:#191917;text-decoration:none;border-bottom:1px solid #c8c5bf}
 .shelves a:after,.studyLinks a:after{content:"→";color:#a32621;margin-left:auto}
-.shelves small{font:600 italic 16px/1.15 Book,serif;max-width:85px;color:#96231e}
+.shelves small{font:600 italic 16px/1.15 "Source Serif 4",serif;max-width:85px;color:#96231e}
 .shelves a:hover,.studyLinks a:hover,.chapter-back:hover{color:#9a211a;text-decoration:underline}
 .studyLinks{margin-top:28px}.local-alert{width:min(380px,90vw);padding:24px;background:#fcfaf4;border:2px solid}
-.local-alert p{font:500 22px/1.25 Book,serif;margin:0 0 12px}.local-alert>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.local-alert p{font:500 22px/1.25 "Source Serif 4",serif;margin:0 0 12px}.local-alert>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .local-alert button{cursor:pointer;padding:8px 18px;color:white;background:#181816;border:0}.local-alert::backdrop{background:#0007}
 body .preview-header{position:relative;z-index:500}
 body .preview-nav .course-nav-options{max-height:72vh;overflow:auto}
@@ -89,7 +84,7 @@ body .story-cover+.eq{margin-top:12px}
 body .preview-header .course-nav-options a[aria-current="page"]{text-decoration:underline;text-underline-offset:.23em}
 body .preview-header .course-nav-options a{min-height:37px}
 body .course-page-intro:has(.story-cover),body .page-intro:has(.story-cover){display:block!important;width:100%;max-width:none}
-body .display-note{font:500 19px/1.35 Book,serif}
+body .display-note{font:500 19px/1.35 "Source Serif 4",serif}
 body .chapter-back{border:none;display:inline-flex;min-height:34px}
 @media(max-width:760px){
 body .preview-header[data-menu-open] .preview-nav{max-height:calc(100dvh - 75px);overflow:auto}
@@ -106,6 +101,7 @@ html body{margin:0}
 html body .preview-header{position:sticky;top:0;z-index:520}
 html body .preview-header .preview-brand strong,html body .preview-header .course-mobile-menu{font-weight:400!important;text-transform:none!important}
 html body .preview-header .preview-brand strong{text-transform:none!important}
+html body .preview-header .course-search-button span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important}
 html body .preview-header .preview-nav .course-nav-options a{white-space:normal!important;line-height:1.27!important;text-transform:none!important;letter-spacing:normal!important}
 body .preview-header .course-nav-options{min-width:min(270px,88vw)}
 html body .preview-header .preview-nav .home-lesson-menu .course-nav-options{left:auto;right:0}
@@ -125,7 +121,7 @@ html body .unit-grid .unit-card{padding:20px 18px!important;min-height:176px!imp
 html body .unit-grid .unit-card h3{margin:8px 0!important;line-height:1.1!important}
 html body .unit-grid .unit-with-lessons>a+a{min-height:44px;align-content:center}
 body .chapter-turn{border-top:2px solid #171715;margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-body#press main#main .chapter-turn a{color:#191917;padding:15px 0;font:600 18px/1.28 Book,serif;text-decoration:underline;text-underline-offset:4px;text-transform:none}
+body#press main#main .chapter-turn a{color:#191917;padding:15px 0;font:600 18px/1.28 "Source Serif 4",serif;text-decoration:underline;text-underline-offset:4px;text-transform:none}
 body .chapter-turn a:last-child{margin-left:auto;text-align:right}
 body .shelves small{flex:0 0 70px;font-size:15px}
 body .shelves a{gap:9px}
@@ -136,12 +132,16 @@ body:has(.papers)>.skip:not(:focus){position:absolute;clip-path:inset(50%);width
 body .unit-opening:has(.story-cover) .eq{max-width:none}
 body .resource-index .resource-index-entries .lesson-arrow{display:inline-flex}
 body .preview-nav a,body .preview-header summary{cursor:pointer}
-body .chapter-retrace{display:block;margin:8px auto 4px;width:min(92%,1160px);font:600 16px/1.3 Book,serif;padding:10px 0;color:#231f1c;text-decoration:underline;text-underline-offset:3px}
+body .chapter-retrace{display:block;margin:8px auto 4px;width:min(92%,1160px);font:600 16px/1.3 "Source Serif 4",serif;padding:10px 0;color:#231f1c;text-decoration:underline;text-underline-offset:3px}
 body .chapter-retrace:hover{color:#98251d}
 @media(max-width:1100px){
+  body .preview-header-inner>.course-search-button,body .course-mobile-menu{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;font-size:13px}
+  body .course-mobile-menu{border:1px solid var(--line,#aaa);background:transparent;color:inherit}
   html body .preview-header[data-menu-ready]:not([data-menu-open]) .preview-header-inner .preview-nav{display:none!important}
-  html body .preview-header[data-menu-ready][data-menu-open] .preview-header-inner .preview-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;flex-basis:100%!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;padding:4px 0 12px!important}
+  html body .preview-header[data-menu-ready][data-menu-open] .preview-header-inner .preview-nav{display:flex!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;width:100%!important;flex-basis:100%!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;padding:4px 0 12px!important}
   html body .preview-header .preview-header-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+  html body .preview-header .preview-nav>*{flex:none!important}
+  html body .preview-header .preview-nav :focus-visible{outline-offset:-3px!important}
   html body .preview-header .preview-nav .course-nav-dropdown{width:100%;border:0!important;padding:0!important;margin:0!important}
   html body .preview-header .preview-nav .course-nav-dropdown summary,html body .preview-header .preview-nav>a{height:45px!important;padding:0 10px!important;display:flex!important;align-items:center!important}
   html body .preview-header .preview-nav .course-nav-dropdown .course-nav-options{position:static!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow:visible!important;padding:2px 6px!important;border:0!important;transform:none!important;background:#f1eee7!important}
@@ -163,7 +163,7 @@ html body .preview-header[data-menu-ready] .preview-brand{min-width:0!important}
 body .preview-header .course-search-button{padding-inline:5px!important}
 }
 body#press main#main .home-board-heading #home-board-label{display:block!important;font-size:12px;letter-spacing:normal}
-html body .preview-header .preview-brand strong{font-family:Press,sans-serif!important;font-size:clamp(21px,2vw,26px)!important;letter-spacing:0!important;white-space:nowrap}
+html body .preview-header .preview-brand strong{font-family:"Big Shoulders",sans-serif!important;font-size:clamp(21px,2vw,26px)!important;letter-spacing:0!important;white-space:nowrap}
 html body .preview-header .preview-brand small{white-space:nowrap}
 @media(max-width:355px){html body .preview-header .preview-brand small{display:none!important}}
 body#press #main .primary-materials .material:has(.material-action>span){display:grid!important;grid-template-columns:42px 1fr 28px!important;align-items:center!important;grid-template-rows:auto!important;gap:10px!important;text-align:left!important;min-height:68px!important}
@@ -194,3 +194,14 @@ dialog.inspect-print .put-away:focus-visible{outline:2px solid #a6211f;outline-o
 @media print{dialog.inspect-print{display:none!important}}
 #tab-home .papers{grid-column:1/-1;width:100%;min-width:0}
 #tab-home [hidden][inert]{display:none!important}
+
+/* Street Poster responsive type */
+html body:is(#press,[data-handbill]) header.preview-header .preview-brand strong{font-weight:900!important}
+html body#press main#main .class-panel.poster #current-title{font-size:clamp(26px,3.15vw,54px)!important;line-height:1.06!important}
+html body#press main#main .class-panel.poster #current-title{max-width:96%!important;text-wrap:wrap;letter-spacing:-.012em!important}
+@media(max-width:650px){html body:is(#press,[data-handbill]) header.preview-header .preview-brand strong{font-size:24px!important}}
+@media(max-width:375px){html body:is(#press,[data-handbill]) header.preview-header .preview-brand strong{font-size:21px!important}}
+@media(max-width:760px){html body#press main#main .class-panel.poster #current-title{font-size:clamp(15px,7.4vw,38px)!important}}
+@media(max-width:365px){html body#press #main .class-panel.poster #current-label{font-size:10.5px!important;letter-spacing:.045em!important;padding:5px 6px!important}}
+@media(min-width:761px) and (max-width:910px){html body#press #main .class-panel.poster #current-label{font-size:10px!important;letter-spacing:.04em!important;padding:5px!important}html body#press main#main .class-panel.poster #current-title{font-size:2.95vw!important}}
+@media(max-width:365px){html body:is(#press,[data-handbill]) header.preview-header .preview-brand strong{font-size:17px!important;letter-spacing:0!important}}

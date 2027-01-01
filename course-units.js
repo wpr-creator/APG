@@ -42,7 +42,7 @@
           const bottom = document.createElement('div'); bottom.className = 'unit-card-bottom';
           if (syn || activeLesson) {
             const action = document.createElement('span');
-            action.textContent = syn ? 'Open synthesis' : 'Open lesson ' + activeLesson;
+            action.textContent = syn ? 'Open Synthesis' : 'Open Lesson ' + activeLesson;
             bottom.append(action);
           }
           bottom.append(arrow);
@@ -53,8 +53,8 @@
           group.className = 'unit-with-lessons';
           const browse = document.createElement('a');
           browse.href = 'unit' + number + '.html';
-          browse.textContent = 'Browse all lessons';
-          browse.setAttribute('aria-label', 'Browse all lessons in Unit ' + number);
+          browse.textContent = 'Browse All Lessons';
+          browse.setAttribute('aria-label', 'Browse All Lessons in Unit ' + number);
           group.append(link, browse);
           open.appendChild(group);
         } else {

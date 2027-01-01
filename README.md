@@ -14,6 +14,10 @@ Student site: `https://wpr-creator.github.io/APG/`
 
 Everything tracked here can be public, including drafts, unlinked pages and files under faculty. Keep student records, assessment keys, private banks, local work and recovery copies outside this checkout.
 
+## Release checks
+
+Before any authorized GitHub write, verify that the active account is wpr-creator and the destination is wpr-creator/APG. Stop on a mismatch or if either cannot be verified. Confirm the latest main revision before pushing.
+
 ## Course entry pages
 
 Start at `index.html`. Use `unit3.html` for the seven lessons. Lesson 3.6 covers privacy. The synthesis is a separate page at `unit3-synthesis.html`. The earlier 1.6 and 2.6 bookmarks keep their historic destinations.

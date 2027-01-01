@@ -58,13 +58,13 @@ async function run(settings, ok = true, account = null) {
   const [open] = await run({exitQuestion:'Explain your choice.'});
   assert.equal(open.href,'https://example.test/APG/exit-ticket.html');
   assert.equal(open.dataset.ticketState,'open');
-  assert.equal(open.textContent,'EXIT TICKET');
+  assert.equal(open.textContent,'Exit Ticket');
   assert.equal(open.children.length,1);
   const nav = await run({currentUnit:'gov-2',unitUnlocks:{'gov-1':true,'gov-3':false},exitQuestion:'Explain your choice.'});
   assert.deepEqual(nav.slice(0,2).map(menu=>menu.children[0].children.at(-1)), ['Unit 1','Unit 2']);
   for (const [index, menu] of nav.slice(0,2).entries()) {
     const options = menu.children[1].children;
-    assert.equal(options[0].textContent,'Unit '+(index+1)+' overview');
+    assert.equal(options[0].textContent,'Unit '+(index+1)+' Overview');
     assert.equal(options.at(-1).textContent,'Unit '+(index+1)+' Synthesis');
   }
   assert.equal(nav.at(-1).className,'preview-exit');

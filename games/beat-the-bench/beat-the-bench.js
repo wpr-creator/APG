@@ -1,5 +1,5 @@
-import {milestone} from '../../achievement-events.js?v=rae25800325e3';
-import {gameProgress} from '../../game-progress.js?v=shared-progress-rdf0af160be8e';
+import {milestone} from '../../achievement-events.js?v=rf9023ecb81c8';
+import {gameProgress} from '../../game-progress.js?v=shared-progress-re0a34305e149';
 import {createIllustratedCourt} from './beat-the-bench-anime.js?v=cartoon-recoil-r252fea2275d4';
 import {createBenchAudio} from './beat-the-bench-audio.js?v=cartoon-recoil-r7ed1a376b470';
 

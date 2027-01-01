@@ -1,8 +1,8 @@
-import {milestone} from './achievement-events.js?v=rae25800325e3';
-import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=activity-rc5bd3b7dec85';
+import {milestone} from './achievement-events.js?v=rf9023ecb81c8';
+import {getStudentSession, openStudentCheckIn, scoreEndpoint} from './student-check-in.js?v=activity-re474f66f543d';
 
-import {firstFinish} from './activity-finishes.js?v=r1db4d55aad94';
-import {activityGuest} from './activity-entry.js?v=rf0b1bee41ecc';
+import {firstFinish} from './activity-finishes.js?v=r42ad2431061b';
+import {activityGuest} from './activity-entry.js?v=r5335ca8d630e';
 
 export function gameProgress(game, options = {}) {
   const session = options.guest ? null : getStudentSession();

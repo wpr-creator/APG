@@ -2072,7 +2072,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
   async function loadExitRoster() {
     try {
-      exitRoster = await (await import("./course-roster.js?v=self-raf50df911a15")).fetchCourseRoster();
+      exitRoster = await (await import("./course-roster.js?v=self-r38aaa3f27ea4")).fetchCourseRoster();
     } catch (error) {
       console.warn("Exit-ticket roster could not be loaded.", error);
       document.getElementById("exit-status").textContent = "THE EXIT TICKET IS TEMPORARILY UNAVAILABLE. SEE MR. ROGERS.";

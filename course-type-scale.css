@@ -1,8 +1,8 @@
 /* Shared roles for course text. Page heroes and game art retain their own display scale. */
 :root {
-  --type-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --type-reading: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
-  --type-label: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --type-display: "Source Serif 4", Georgia, 'Times New Roman', serif;
+  --type-reading: "Atkinson Hyperlegible Next", 'Helvetica Neue', Arial, sans-serif;
+  --type-label: "Courier Prime", 'SFMono-Regular', Consolas, monospace;
   --type-source: Georgia, 'Times New Roman', serif;
 
   --type-size-display: clamp(2.35rem, 1.45rem + 3.25vw, 4.55rem);

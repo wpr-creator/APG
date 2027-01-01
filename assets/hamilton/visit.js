@@ -1,4 +1,4 @@
-import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity-rc5bd3b7dec85'
+import {getStudentSession,scoreEndpoint} from '../../student-check-in.js?v=activity-re474f66f543d'
 
 let cancelHoliday, popup, expiry, version=0
 function stop(){
@@ -38,7 +38,7 @@ async function visit(){
   if(!token && !(home && seasonal))return
   // Returning owners can still open Santa at home all year.
   if(home || seasonal) try {
-    const {dispatch}=await import('../norad/dispatch.js?v=receipts-r50a961d12e65')
+    const {dispatch}=await import('../norad/dispatch.js?v=receipts-r04c8a8be8fc9')
     if(!current())return
     const holiday=dispatch(token,send,current,start)
     cancelHoliday=holiday.cancel

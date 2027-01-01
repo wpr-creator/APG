@@ -25,7 +25,7 @@
 
 const UNIT_THEMES = {
   1: {
-    headingFont: "'Archivo', sans-serif", headingWeight: 900, headingStyle: "normal", headingTransform: "uppercase",
+    headingFont: "'Big Shoulders', sans-serif", headingWeight: 900, headingStyle: "normal", headingTransform: "uppercase",
     heroBg: "#2c1810",
     eyebrowColor: "#b8952a",
     heroTitleColor: "#f5ead6",
@@ -35,7 +35,7 @@ const UNIT_THEMES = {
     cardBodyColor: "#5c3d2e", linkColor: "#b8952a"
   },
   2: {
-    headingFont: "'Oswald', sans-serif", headingWeight: 600, headingStyle: "normal", headingTransform: "uppercase",
+    headingFont: "'Big Shoulders', sans-serif", headingWeight: 600, headingStyle: "normal", headingTransform: "uppercase",
     heroBg: "#f5f5f4",
     eyebrowColor: "#8a6d1f",
     heroTitleColor: "#2d2d30",
@@ -46,7 +46,7 @@ const UNIT_THEMES = {
     caseBadgeBg: "#2d2d30", caseBadgeDate: "#c8a951", caseTitleColor: "#2d2d30"
   },
   3: {
-    headingFont: "'Anton', sans-serif", headingWeight: 400, headingStyle: "normal", headingTransform: "uppercase",
+    headingFont: "'Big Shoulders', sans-serif", headingWeight: 400, headingStyle: "normal", headingTransform: "uppercase",
     heroBg: "#0a0a0a",
     eyebrowColor: "#999999",
     heroTitleColor: "white",
@@ -57,7 +57,7 @@ const UNIT_THEMES = {
     caseBadgeBg: "#0a0a0a", caseBadgeDate: "#999999", caseTitleColor: "#0a0a0a"
   },
   4: {
-    headingFont: "'Barlow Condensed', sans-serif", headingWeight: 700, headingStyle: "normal", headingTransform: "uppercase",
+    headingFont: "'Big Shoulders', sans-serif", headingWeight: 700, headingStyle: "normal", headingTransform: "uppercase",
     heroBg: "#1e3a8a",
     eyebrowColor: "#fca5a5",
     heroTitleColor: "white",
@@ -68,7 +68,7 @@ const UNIT_THEMES = {
     caseBadgeBg: "#1e3a8a", caseBadgeDate: "#fca5a5", caseTitleColor: "#1e3a8a"
   },
   5: {
-    headingFont: "'IBM Plex Mono', monospace", headingWeight: 700, headingStyle: "normal", headingTransform: "uppercase",
+    headingFont: "'Courier Prime', monospace", headingWeight: 700, headingStyle: "normal", headingTransform: "uppercase",
     heroBg: "#1a1a1a",
     eyebrowColor: "#9a2323",
     heroTitleColor: "#ffffff",

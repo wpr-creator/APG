@@ -2,10 +2,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 (async () => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  if (!document.documentElement?.hasAttribute?.('data-private-book')) import(new URL('assets/hamilton/visit.js?v=r380b779bcdc0', root)).catch(() => {});
+  if (!document.documentElement?.hasAttribute?.('data-private-book')) import(new URL('assets/hamilton/visit.js?v=r1415a88ea6a6', root)).catch(() => {});
   // Recover interrupted student work even when the next page isn't a game.
   if(window===window.top && !document.documentElement?.hasAttribute?.('data-private-book')){
-    for(const file of ['activity-finishes.js?v=r1db4d55aad94','achievement-events.js?v=rae25800325e3']){
+    for(const file of ['activity-finishes.js?v=r42ad2431061b','achievement-events.js?v=rf9023ecb81c8']){
       import(new URL(file,root)).catch(()=>{})
     }
   }
@@ -16,13 +16,13 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
     header = document.createElement('header');
     header.className = 'preview-header';
-    header.innerHTML = `<div class="preview-header-inner"><a class="preview-brand" href="${new URL('index.html',root)}"><img src="${new URL('assets/capitol-mark.svg',root)}" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a><a class="preview-current" hidden><small>CURRENT LESSON</small><span></span></a><nav class="preview-nav" aria-label="Course navigation"><a href="${new URL('units.html',root)}">UNITS</a><a href="${new URL('index.html#foundations',root)}">LIBRARY</a><a href="${new URL('index.html#words',root)}">GLOSSARY</a><a href="${new URL('review.html',root)}">REVIEW</a><a href="${new URL('rotunda.html',root)}">ROTUNDA</a></nav></div>`;
+    header.innerHTML = `<div class="preview-header-inner"><a class="preview-brand" href="${new URL('index.html',root)}"><img src="${new URL('assets/capitol-mark.svg',root)}" width="38" height="38" alt=""><span><strong>Mr. Rogers</strong><small>AP Government &amp; Politics</small></span></a><a class="preview-current" hidden><small>CURRENT LESSON</small><span></span></a><nav class="preview-nav" aria-label="Course navigation"><a href="${new URL('units.html',root)}">Units</a><a href="${new URL('index.html#foundations',root)}">Library</a><a href="${new URL('index.html#words',root)}">Glossary</a><a href="${new URL('review.html',root)}">Review</a><a href="${new URL('rotunda.html',root)}">Rotunda</a></nav></div>`;
     document.body.prepend(header);
     const skip = document.querySelector('.skip-link, .skip');
     if (skip) document.body.prepend(skip);
   }
   const nav = header.querySelector?.('.preview-nav');
-  import(new URL('student-check-in.js?v=activity-rc5bd3b7dec85', root))
+  import(new URL('student-check-in.js?v=activity-re474f66f543d', root))
     .then(({mountStudentCheckIn}) => mountStudentCheckIn(nav)).catch(() => {});
   const review = nav?.querySelector(':scope > a[href*="review.html"], :scope > a[href*="reflecting-pool.html"]');
   if (review) review.href = new URL('review.html',root).href;
@@ -94,7 +94,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
   }
   if (review) {
     const standalone = nav.querySelector(':scope > a[href*="rotunda.html"]');
-    const choices = [['Review home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
+    const choices = [['Review Home', 'review.html'], ['Concept Practice', 'reflecting-pool.html'], ['Recall', 'harrison-briefing.html']].map(([label, file]) => {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = new URL(file, root).href;
@@ -105,7 +105,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     rotunda.href = new URL('rotunda.html', root).href;
     rotunda.replaceChildren();
     appendMenuIcon(rotunda, 'Rotunda');
-    rotunda.append('ROTUNDA');
+    rotunda.append('Rotunda');
     dropdown.after(rotunda);
   }
   if (nav) {
@@ -122,7 +122,9 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
     nav.before(menu);
     header.setAttribute('data-menu-ready', '');
-    const mobile = matchMedia('(max-width:650px)');
+    // Handbill switches to its stacked navigation at tablet widths.
+    const handbill = document.querySelector('link[href*="handbill.css?v=r5ed9f7cd9013"]');
+    const mobile = matchMedia(handbill ? '(max-width:1100px)' : '(max-width:650px)');
     // Let an open submenu handle the first Escape, including the account menu.
     header.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !mobile.matches || !header.hasAttribute('data-menu-open')) return;
@@ -147,10 +149,10 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     trigger.addEventListener('click', () => {
       const dialog = document.createElement('dialog');
       dialog.className = 'course-projection';
-      dialog.setAttribute('aria-label', source.getAttribute('aria-label') || 'Projector view');
+      dialog.setAttribute('aria-label', source.getAttribute('aria-label') || 'Projector View');
       const close = document.createElement('button');
       close.type = 'button';
-      close.textContent = 'Close projector view';
+      close.textContent = 'Close Projector View';
       close.addEventListener('click', () => dialog.close());
       const copy = source.cloneNode(true);
       copy.removeAttribute('id');
@@ -162,7 +164,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
     });
   }
   const searchScript = document.createElement('script');
-  searchScript.src = new URL('course-search.js?v=quick-r736a835bb559',root).href;
+  searchScript.src = new URL('course-search.js?v=quick-ra0c2cfabe6d9',root).href;
   document.head.appendChild(searchScript);
   // The landing page has no resource tiles, lesson returns or reading navigation.
   if (!document.querySelector('.home-opening')) {
@@ -186,7 +188,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
       exit.className = 'preview-exit';
       exit.href = new URL('exit-ticket.html',root).href;
       exit.dataset.ticketState = 'open';
-      exit.textContent = 'EXIT TICKET';
+      exit.textContent = 'Exit Ticket';
       const arrow = document.createElement('span');
       arrow.textContent = '→';
       arrow.setAttribute('aria-hidden','true');
@@ -211,7 +213,7 @@ try { localStorage.removeItem('pad-github-token-v1'); localStorage.removeItem('a
 
     for (const unit of openUnits) {
       const unitNumber = unit.id.split('-').at(-1);
-      const links = [unitLink(unit.number + ' overview', 'unit' + unitNumber + '.html')];
+      const links = [unitLink(unit.number + ' Overview', 'unit' + unitNumber + '.html')];
       for (const [id, title] of unit.lessonTitles ?? []) {
         if (!unit.lessonResources?.[id]?.length) continue;
         links.push(unitLink(id + ' · ' + title, 'lesson-' + id.replace('.', '-') + '.html'));

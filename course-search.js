@@ -5,14 +5,14 @@
   if (!nav || document.getElementById('course-search')) return;
   const button = document.createElement('button');
   button.className = 'course-search-button'; button.type = 'button';
-  button.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg><span>SEARCH</span>';
+  button.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg><span>Search</span>';
   button.setAttribute('aria-haspopup','dialog');
   button.setAttribute('aria-keyshortcuts','/');
   nav.insertBefore(button,nav.querySelector('.preview-exit'));
   nav.closest('.preview-header')?.dispatchEvent(new CustomEvent('course-search-ready', {detail:button}));
   const dialog = document.createElement('dialog'); dialog.id = 'course-search';
   dialog.setAttribute('aria-labelledby','course-search-title');
-  dialog.innerHTML = `<div class="search-heading"><h2 id="course-search-title">Course search</h2><button type="button" class="search-close" aria-label="Close search">Close <kbd>Esc</kbd></button></div><input aria-labelledby="course-search-title" id="course-search-input" type="search" autocomplete="off" placeholder="Try 2.2, Federalist, or federalism"><div class="search-filters" role="group" aria-label="Search category"><button type="button" data-search-type="All" aria-pressed="true">All</button><button type="button" data-search-type="Lesson" aria-pressed="false">Lessons</button><button type="button" data-search-type="Resource" aria-pressed="false">Materials</button><button type="button" data-search-type="Case" aria-pressed="false">Cases</button><button type="button" data-search-type="Document" aria-pressed="false">Documents</button><button type="button" data-search-type="Term" aria-pressed="false">Terms</button></div><p class="search-status" role="status" aria-live="polite"></p><div class="search-results"></div><p class="search-help" hidden>↑ ↓ to move, Enter to open.</p>`;
+  dialog.innerHTML = `<div class="search-heading"><h2 id="course-search-title">Course Search</h2><button type="button" class="search-close" aria-label="Close Search">Close <kbd>Esc</kbd></button></div><input aria-labelledby="course-search-title" id="course-search-input" type="search" autocomplete="off" placeholder="Try 2.2, Federalist, or federalism"><div class="search-filters" role="group" aria-label="Search category"><button type="button" data-search-type="All" aria-pressed="true">All</button><button type="button" data-search-type="Lesson" aria-pressed="false">Lessons</button><button type="button" data-search-type="Resource" aria-pressed="false">Materials</button><button type="button" data-search-type="Case" aria-pressed="false">Cases</button><button type="button" data-search-type="Document" aria-pressed="false">Documents</button><button type="button" data-search-type="Term" aria-pressed="false">Terms</button></div><p class="search-status" role="status" aria-live="polite"></p><div class="search-results"></div><p class="search-help" hidden>↑ ↓ to move, Enter to open.</p>`;
   document.body.append(dialog);
   const input = dialog.querySelector('input');
   const results = dialog.querySelector('.search-results');
@@ -120,7 +120,7 @@
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.className = 'search-more';
-      retry.textContent = 'Retry search';
+      retry.textContent = 'Retry Search';
       retry.addEventListener('click', () => {
         input.focus();
         render();
@@ -132,7 +132,7 @@
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'search-more';
-    more.textContent = 'Show more results';
+    more.textContent = 'Show More Results';
     const approximate = matches.some(item=>item.approximate);
     function appendBatch() {
       more.remove();

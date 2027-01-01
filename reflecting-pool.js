@@ -1,4 +1,4 @@
-import {getStudentSession,openStudentCheckIn,scoreEndpoint,bookTeacherPass} from './student-check-in.js?v=activity-rc5bd3b7dec85'
+import {getStudentSession,openStudentCheckIn,scoreEndpoint,bookTeacherPass} from './student-check-in.js?v=activity-re474f66f543d'
 
 const gate = document.getElementById('book-gate')
 const statusLine = document.getElementById('loading')
@@ -106,7 +106,7 @@ async function enter(){
  try{
    const {bank}=await readPart('index')
    if(!bank?.rows||!bank?.links||!bank?.decks||!bank?.titles)throw Error()
-   const firstFinish=student?(await import('./activity-finishes.js?v=r1db4d55aad94')).firstFinish:null
+   const firstFinish=student?(await import('./activity-finishes.js?v=r42ad2431061b')).firstFinish:null
    if(!current())throw denied
    active={student,scan,current,cancelScan}
    expiryTimer=setTimeout(expired,Math.max(0,expires-Date.now()))

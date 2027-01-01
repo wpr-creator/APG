@@ -1,4 +1,4 @@
-import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity-rc5bd3b7dec85';
+import {getStudentSession, openStudentCheckIn} from './student-check-in.js?v=activity-re474f66f543d';
 
 // Carry a guest choice through the Review and lesson pickers for one navigation.
 const nextKey = 'apg-guest-destination';

@@ -12,9 +12,9 @@
   border: 1px solid var(--diagram-note-border, #a7b4a2);
   border-inline-start: 4px solid var(--diagram-note-accent, #226d61);
   box-shadow: 0 7px 22px #18363025;
-  font: 400 .95rem/1.5 var(--diagram-note-font, 'Public Sans', Arial, sans-serif);
+  font: 400 .95rem/1.5 var(--diagram-note-font, "Atkinson Hyperlegible Next", Arial, sans-serif);
 }
-.diagram-note h3 { margin: 0 0 5px; font: 650 1.28rem/1.15 var(--diagram-note-heading, 'Newsreader', Georgia, serif); }
+.diagram-note h3 { margin: 0 0 5px; font: 650 1.28rem/1.15 var(--diagram-note-heading, "Source Serif 4", Georgia, serif); }
 .diagram-note p { margin: 0; }
 .diagram-note p + p { margin-top: 8px; }
 .diagram-note-close {

@@ -9,7 +9,7 @@ body {
   font-size: 18px;
   line-height: 1.55;
 }
-h1, h2, h3, .page-header, .eyebrow, .section-kicker, .section-number { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; }
+h1, h2, h3, .page-header, .eyebrow, .section-kicker, .section-number { font-family: "Big Shoulders", Haettenschweiler, "Arial Narrow Bold", sans-serif; }
 .page-header {
   min-height: 58px;
   color: #fff;

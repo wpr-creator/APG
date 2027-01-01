@@ -7,7 +7,7 @@
 .powers-map {min-width:0}
 #branch-map {display:block;width:100%;background:#ebece2;border:1px solid var(--line)}
 .map-node rect {fill:#f3f0e8;stroke:#86968b;stroke-width:1.5}
-.map-node text {font:600 23px 'Newsreader',Georgia,serif;fill:var(--ink)}
+.map-node text {font:600 23px "Source Serif 4",Georgia,serif;fill:var(--ink)}
 .map-node.is-source rect {fill:#d3e0d6;stroke:#226d61;stroke-width:3}
 .map-node.is-target rect {stroke:#a9442e;stroke-width:3}
 .map-node:focus-visible rect,.map-node:hover rect {stroke:#183630;stroke-width:4}
@@ -59,7 +59,7 @@
 .edge-badge { fill:#f3f0e8; stroke:var(--pair-color); stroke-width:2; }
 .edge-caption {
   fill:#183630;
-  font:700 25px 'Public Sans',sans-serif;
+  font:700 25px "Atkinson Hyperlegible Next",sans-serif;
   pointer-events:all;
 }
 .map-edge:is(.is-active,:hover,:focus-visible) .edge-caption {fill:#91412f}
@@ -119,7 +119,7 @@ body:has(.powers) { --diagram-note-width: 375px; --diagram-note-paper: #f3f0e8; 
 #branch-map {max-height:clamp(420px,calc(100svh - 205px),720px)}
 .map-edge.muted, #branch-map:not(.is-overview) .map-edge:not(.is-active){opacity:.25}
 .map-edge:hover,.map-edge:focus-visible {opacity:1!important}
-.seal {fill:#983d28;font:700 16px 'Public Sans',sans-serif}
+.seal {fill:#983d28;font:700 16px "Atkinson Hyperlegible Next",sans-serif}
 #scenario-step {background:none;border-top:1px solid var(--line);padding:12px 0;min-height:0}
 #experiment:not(:empty){padding:8px 0 14px;font-size:16px}
 #experiment meter {width:45%;accent-color:#226d61}

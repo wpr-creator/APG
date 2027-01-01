@@ -46,10 +46,10 @@
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .section-card:nth-child(even) { background: var(--wash); }
-.section-card span { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 4.5rem; line-height: .9; }
+.section-card span { font-family: "Big Shoulders", Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 4.5rem; line-height: .9; }
 .section-card strong {
   margin-top: auto;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: "Big Shoulders", Haettenschweiler, "Arial Narrow Bold", sans-serif;
   font-size: clamp(1.55rem, 2.6vw, 2.3rem);
   line-height: .96;
   text-transform: uppercase;

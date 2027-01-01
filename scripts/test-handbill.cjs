@@ -8,17 +8,36 @@ const settings = require('../site-content.json');
 const index = require('../search-index.json');
 const shortcuts = require('../lesson-shortcuts.json');
 const paths = execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0');
+const artFiles = new Set(paths.filter(f=>f.startsWith('assets/illustrations/ink-v1/')));
 let designs = 0;
 for (const file of paths.filter(f=>f.endsWith('.html') && !f.startsWith('slides/'))) {
   const text = read(file);
   const count = (text.match(/<template data-story=/g)||[]).length;
   if (count) {
     designs += count;
+    for (const [,id] of text.matchAll(/<template data-story="(\d+)"/g)) {
+      const path = 'assets/illustrations/ink-v1/'+id+'.webp';
+      assert(artFiles.delete(path), file+' title image missing or reused: '+path);
+      const image = fs.readFileSync(path);
+      assert.equal(image.toString('ascii',8,16),'WEBPVP8L',path+' must remain lossless');
+      assert((image.readUInt16LE(21) & 0x3fff) + 1 >= 3000,path+' too small for inspection');
+    }
     assert(text.includes('assets/illustrations/compose.js?')&&text.includes('handbill.css?'),file);
     assert(!/print\/(?:local|menu-data)\.js|unit3-preview\/|Sample scores/.test(text),file);
   }
 }
 assert(designs>=113);
+assert.deepEqual([...artFiles],[], 'Unreferenced title images');
+const fonts = read('course-fonts.css');
+const families = [...new Set([...fonts.matchAll(/@font-face\s*\{\s*font-family:\s*"([^"]+)"/g)].map(m=>m[1]))];
+assert.deepEqual(families.sort(), ['Atkinson Hyperlegible Next','Big Shoulders','Courier Prime','Source Serif 4']);
+for(const name of families) assert(paths.includes('assets/fonts/'+name.toLowerCase().replaceAll(' ','-')+'-OFL.txt'), name);
+for(const [,url] of fonts.matchAll(/src:url\("([^"]+)"\)/g)) assert(paths.includes(url),url);
+assert(read('course-type-scale.css').includes('--type-reading: "Atkinson Hyperlegible Next"'));
+assert(!/@font-face/.test(read('handbill.css')), 'Use shared web fonts');
+const stacked = read('handbill.css').match(/@media(\(max-width:\d+px\))\s*\{\s*body \.preview-header-inner>\.course-search-button,body \.course-mobile-menu/);
+assert(stacked && read('course-header.js').includes("handbill ? '"+stacked[1]+"'"),'Align the Handbill menu and search breakpoint');
+assert(read('assets/winter/globe.js').includes('new URL("./",import.meta.url)'), 'Resolve the embedded viewer relative to its module');
 for(const {number,title,materials} of catalog.catalog){
   const file = 'lesson-'+number.replace('.','-')+'.html';
   const page = read(file);

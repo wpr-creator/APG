@@ -1,11 +1,11 @@
 /* Editorial wayfinding: one clear route to the lesson and its materials. */
-.lesson-shortcuts{max-width:1310px;margin:0 auto;padding:22px 0 0;font:400 12px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
+.lesson-shortcuts{max-width:1310px;margin:0 auto;padding:22px 0 0;font:400 12px/1.6 "Atkinson Hyperlegible Next",Arial,sans-serif;color:#56665f}
 .lesson-shortcuts{display:flex;flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:0}
-.lesson-shortcuts a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #c0cbb8;color:#183630;background:transparent;text-decoration:none;font:500 12px/1.5 'Public Sans',Arial,sans-serif}
+.lesson-shortcuts a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #c0cbb8;color:#183630;background:transparent;text-decoration:none;font:500 12px/1.5 "Atkinson Hyperlegible Next",Arial,sans-serif}
 .lesson-shortcuts a:is(:hover,:focus-visible){background:#e2e8d9;border-color:#9aad96}
 body[data-lesson] .opening{padding-top:30px}
 body[data-lesson] :is(.primary-materials,.supporting h2,.case-section h2){scroll-margin-top:150px}
-body[data-lesson] .resource-destination{display:block;font:400 11px/1.6 'Public Sans',Arial,sans-serif;letter-spacing:0;color:#56665f;text-transform:none}
+body[data-lesson] .resource-destination{display:block;font:400 11px/1.6 "Atkinson Hyperlegible Next",Arial,sans-serif;letter-spacing:0;color:#56665f;text-transform:none}
 body[data-lesson] .material>.resource-destination{margin-top:auto;margin-bottom:14px}
 body[data-lesson] .material-action{margin-top:0}
 body[data-lesson] .slides>.resource-destination{color:#d5dece}
@@ -22,7 +22,7 @@ body[data-lesson] .resource-unavailable{opacity:.65;cursor:default}
 body[data-lesson] :is(.material,.activity-links>a).resource-unavailable:is(:hover,:focus-visible){transform:none;box-shadow:none;background:#ebe8de;color:#56665f}
 body[data-lesson] .resource-unavailable .apg-arrow{visibility:hidden}
 body[data-lesson] .resource-unavailable h3{text-decoration:none}
-.lesson-current-badge{display:block;width:fit-content;margin-bottom:14px;padding:5px 9px;background:#183630;color:#f3f0e8;font:500 9px/1.6 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.lesson-current-badge{display:block;width:fit-content;margin-bottom:14px;padding:5px 9px;background:#183630;color:#f3f0e8;font:500 9px/1.6 "Courier Prime",monospace;letter-spacing:.06em}
 @media(max-width:1400px){.lesson-shortcuts{margin-inline:4.5%}}
 @media(max-width:650px){
  .lesson-shortcuts{gap:8px;padding-top:6px}
@@ -36,7 +36,7 @@ body[data-lesson] .resource-unavailable h3{text-decoration:none}
  body[data-lesson] .material-title{margin-block:22px}
 }
 @media print{.lesson-shortcuts{display:none!important}body[data-lesson] .activity-links>a{break-inside:avoid}}
-body[data-lesson] .case-links a>.resource-destination{margin-left:0;font:400 11px/1.6 'Public Sans',Arial,sans-serif;color:#56665f}
+body[data-lesson] .case-links a>.resource-destination{margin-left:0;font:400 11px/1.6 "Atkinson Hyperlegible Next",Arial,sans-serif;color:#56665f}
 body[data-lesson] .case-links a>.apg-arrow{margin-left:auto}
 
 .resource-lesson-return {
@@ -48,7 +48,7 @@ body[data-lesson] .case-links a>.apg-arrow{margin-left:auto}
   background: #f3f0e8;
   border-bottom: 1px solid #cbc9bc;
   color: #226d61;
-  font: 500 .875rem/1.5 'Public Sans', Arial, sans-serif;
+  font: 500 .875rem/1.5 "Atkinson Hyperlegible Next", Arial, sans-serif;
 }
 .resource-lesson-return a {
   display: inline-flex;
