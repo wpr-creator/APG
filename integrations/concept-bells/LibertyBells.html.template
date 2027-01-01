@@ -19,20 +19,24 @@
     .legend strong{color:var(--gold)}
     .legend p{margin:0}
     .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.65vw,12px);padding:0;margin:0;list-style:none}
-    .seat{min-width:0;min-height:clamp(72px,11vh,125px);display:grid;align-content:center;justify-items:center;gap:5px;padding:7px 4px;background:#192b42;border:1px solid #8399ab46;border-radius:3px}
+    .seat{min-width:0;min-height:clamp(72px,11vh,125px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:5px;padding:7px 4px;background:#192b42;border:1px solid #8399ab46;border-radius:3px}
     .seat.complete{border-color:#d4aa59b8;background:#233348}
-    .name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 clamp(13px,1.46vw,24px)/1.1 Georgia,serif}
-    .name.long{font-size:clamp(11px,1.19vw,20px)}
+    .name{max-width:100%;overflow-wrap:anywhere;text-align:center;text-wrap:balance;font:600 clamp(14px,1.46vw,24px)/1.12 Georgia,serif}
+    .name.long{font-size:clamp(13px,1.3vw,21px)}
     .bells{width:min(100%,154px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;text-align:center}
-    .bell{display:grid;justify-items:center;gap:2px;color:#76899e;font:600 clamp(8px,.7vw,11px)/1 system-ui,sans-serif}
+    .bell{display:grid;justify-items:center;gap:2px;color:#a7b9c9;font:600 clamp(10px,.88vw,14px)/1 system-ui,sans-serif}
     .bell svg{width:clamp(11px,1.52vw,24px);height:auto;display:block;fill:currentColor}
+    .bell:not(.lit) svg{fill:none;stroke:currentColor;stroke-width:1.35}
     .bell.lit{color:var(--gold)}
     .bell.lit svg{filter:drop-shadow(0 0 4px #efa84375)}
     .notice{padding:25px 0;color:var(--muted)}
     [hidden]{display:none!important}
     @media(max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
     @media(max-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column}.controls{justify-content:flex-start}}
+    @media(max-width:425px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:426px) and (max-width:540px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-height:780px) and (min-width:901px){main{padding-block:15px}.seat{min-height:78px}}
+    @media(max-height:680px) and (min-width:901px){header{padding-bottom:8px}.legend{margin-block:6px}.seat{padding-block:4px}}
   </style>
 </head>
 <body>
@@ -46,7 +50,7 @@
     <nav class="controls" aria-label="Classroom display controls">
       <button type="button" data-period="1A" aria-pressed="true">1A</button>
       <button type="button" data-period="2B" aria-pressed="false">2B</button>
-      <button type="button" id="fullscreen">Full screen</button>
+      <button type="button" id="fullscreen">Full Screen</button>
     </nav>
   </header>
   <div class="legend">
@@ -160,7 +164,7 @@
     const limit = data.released ? 5 : 4;
     const complete = data.students.filter(student => student.completed.slice(0, limit).every(Boolean)).length;
     summary.textContent = period + ' · ' + complete + ' of ' + data.students.length + ' complete through 2.' + limit;
-    release.textContent = data.released ? 'Gold = complete' : 'Gold = complete · 2.5 not released';
+    release.textContent = data.released ? 'Solid bell = complete' : 'Solid bell = complete · 2.5 not released';
     if (!data.live) {
       notice.textContent = 'Showing the saved tracker snapshot. The live feed is unavailable.';
       notice.hidden = false;
@@ -219,7 +223,7 @@
     }
   });
   document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    fullscreen.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
   });
   setInterval(() => { if (!document.hidden && !pending) refresh(); }, 18000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !pending) refresh(); });
